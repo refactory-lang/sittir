@@ -254,8 +254,6 @@ export const buildArguments = dispatched(() => backend().buildArguments);
 export const buildForStatementConditionsInitializer = dispatched(
 	() => backend().buildForStatementConditionsInitializer
 );
-export const buildSwitchSectionArm1 = dispatched(() => backend().buildSwitchSectionArm1);
-export const buildSwitchSectionArm2 = dispatched(() => backend().buildSwitchSectionArm2);
 export const buildListPatternElements = dispatched(() => backend().buildListPatternElements);
 export const buildSubpatterns = dispatched(() => backend().buildSubpatterns);
 export const buildSwitchExpressionArms = dispatched(() => backend().buildSwitchExpressionArms);
@@ -295,6 +293,7 @@ export const buildTypeArgumentListBound = dispatched(() => backend().buildTypeAr
 export const buildRecordBaseNames = dispatched(() => backend().buildRecordBaseNames);
 export const buildRecordBasePrimaryConstructor = dispatched(() => backend().buildRecordBasePrimaryConstructor);
 export const buildUsingDirectiveAlias = dispatched(() => backend().buildUsingDirectiveAlias);
+export const buildSwitchSectionCase = dispatched(() => backend().buildSwitchSectionCase);
 export const buildInterpolationRegularStart = dispatched(() => backend().buildInterpolationRegularStart);
 export const buildInterpolationVerbatimStart = dispatched(() => backend().buildInterpolationVerbatimStart);
 export const buildInterpolationRawStart = dispatched(() => backend().buildInterpolationRawStart);
@@ -551,8 +550,6 @@ export const _factoryMap = {
 	enum_member_declaration_list_elements: buildEnumMemberDeclarationListElements,
 	arguments: buildArguments,
 	for_statement_conditions_initializer: buildForStatementConditionsInitializer,
-	switch_section_arm1: buildSwitchSectionArm1,
-	switch_section_arm2: buildSwitchSectionArm2,
 	list_pattern_elements: buildListPatternElements,
 	subpatterns: buildSubpatterns,
 	switch_expression_arms: buildSwitchExpressionArms,
@@ -590,6 +587,7 @@ export const _factoryMap = {
 	record_base_names: buildRecordBaseNames,
 	record_base_primary_constructor: buildRecordBasePrimaryConstructor,
 	using_directive_alias: buildUsingDirectiveAlias,
+	switch_section_case: buildSwitchSectionCase,
 	interpolation_regular_start: buildInterpolationRegularStart,
 	interpolation_verbatim_start: buildInterpolationVerbatimStart,
 	interpolation_raw_start: buildInterpolationRawStart,

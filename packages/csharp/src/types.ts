@@ -721,7 +721,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[395, 'or_pattern'],
 	[396, 'declaration_pattern'],
 	[397, '_variable_designation'],
-	[618, '_variable_designation'],
+	[617, '_variable_designation'],
 	[398, 'parenthesized_variable_designation'],
 	[399, 'expression'],
 	[400, 'non_lvalue_expression'],
@@ -843,104 +843,103 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[516, '_tuple_pattern_element'],
 	[517, 'arguments'],
 	[518, 'for_statement_conditions_initializer'],
-	[519, 'switch_section_arm1'],
-	[520, 'switch_section_arm2'],
-	[521, 'list_pattern_elements'],
-	[522, 'subpatterns'],
-	[523, 'switch_expression_arms'],
-	[524, 'anonymous_object_member_declarators'],
-	[525, 'collection_elements'],
-	[526, 'expressions'],
-	[527, 'with_initializers'],
-	[528, 'preproc_line_arm1'],
-	[529, 'preproc_line_arm2'],
-	[530, 'preproc_pragma_arm1'],
-	[531, 'preproc_pragma_arm2'],
-	[532, 'attribute_argument_arm'],
-	[533, 'property_declaration_arm'],
-	[534, 'calling_convention_arm'],
-	[535, 'foreach_statement_initializer_arm'],
-	[536, 'subpattern_arm'],
-	[537, 'query_body_group'],
-	[538, 'anonymous_object_member_declarator_arm'],
-	[539, '_simple_name_expression'],
-	[540, '_primary_expression'],
-	[541, '_unary_operand'],
-	[542, 'slice_pattern'],
-	[543, '_pattern_type'],
-	[544, '_identifier'],
-	[545, 'ref_readonly'],
-	[546, 'ordering'],
-	[547, 'switch_statement_parenthesized'],
-	[548, 'switch_statement_tuple'],
-	[549, 'type_parameter_constraint_class'],
-	[550, 'type_parameter_constraint_struct'],
-	[551, 'type_parameter_constraint_notnull'],
-	[552, 'type_parameter_constraint_unmanaged'],
-	[553, 'type_parameter_constraint_default'],
-	[554, 'enum_declaration_with_body'],
-	[555, 'enum_declaration_without_body'],
-	[556, 'declaration_list_body_with_body'],
-	[557, 'declaration_list_body_without_body'],
-	[558, 'type_argument_list_unbound'],
-	[559, 'type_argument_list_bound'],
-	[560, 'record_base_names'],
-	[561, 'record_base_primary_constructor'],
-	[562, 'using_directive_alias'],
-	[564, 'compilation_unit_repeat1'],
-	[565, '_class_declaration_initializer_repeat1'],
-	[566, '_class_declaration_initializer_repeat2'],
-	[567, '_class_declaration_initializer_repeat3'],
-	[568, '_class_declaration_initializer_repeat4'],
-	[569, '_record_declaration_initializer_repeat1'],
-	[570, 'type_parameter_list_repeat1'],
-	[571, 'base_list_repeat1'],
-	[572, 'type_parameter_constraints_clause_repeat1'],
-	[573, 'conversion_operator_declaration_repeat1'],
-	[574, 'declaration_list_repeat1'],
-	[575, 'accessor_list_repeat1'],
-	[576, 'tuple_pattern_repeat1'],
-	[577, 'block_repeat1'],
-	[578, 'variable_declaration_repeat1'],
-	[579, 'using_variable_declaration_repeat1'],
-	[580, 'array_rank_specifier_repeat1'],
-	[581, 'function_pointer_type_repeat1'],
-	[582, 'tuple_type_repeat1'],
-	[583, 'switch_body_repeat1'],
-	[584, 'try_statement_repeat1'],
-	[585, 'catch_clause_repeat1'],
-	[586, 'positional_pattern_clause_repeat1'],
-	[587, '_query_body_repeat1'],
-	[588, '_query_body_repeat2'],
-	[589, 'order_by_clause_repeat1'],
-	[590, 'interpolated_string_expression_repeat1'],
-	[591, 'interpolated_string_expression_repeat2'],
-	[592, 'interpolated_string_expression_repeat3'],
-	[593, 'implicit_array_creation_expression_repeat1'],
-	[594, 'tuple_expression_repeat1'],
-	[595, 'string_literal_repeat1'],
-	[596, 'preproc_if_in_top_level_repeat1'],
-	[597, 'attributes_repeat1'],
-	[598, '_attribute_argument_list_optional1_repeat1'],
-	[599, 'enum_member_declaration_list_elements_repeat1'],
-	[600, '_record_base_optional1_repeat1'],
-	[601, '_bracketed_parameter_list_optional1_repeat1'],
-	[602, '_argument_list_optional1_repeat1'],
-	[603, 'arguments_repeat1'],
-	[604, '_calling_convention_optional1_repeat1'],
-	[605, 'for_statement_conditions_initializer_repeat1'],
-	[606, 'list_pattern_elements_repeat1'],
-	[607, 'subpatterns_repeat1'],
-	[608, '_parenthesized_variable_designation_optional1_repeat1'],
-	[609, 'switch_expression_arms_repeat1'],
-	[610, 'anonymous_object_member_declarators_repeat1'],
-	[611, 'collection_elements_repeat1'],
-	[612, 'expressions_repeat1'],
-	[613, 'with_initializers_repeat1'],
-	[614, '_preproc_pragma_optional1_repeat1'],
-	[615, 'type_argument_list_bound_repeat1'],
-	[616, 'element_binding_expression'],
-	[617, 'interpolation_quote'],
+	[519, 'list_pattern_elements'],
+	[520, 'subpatterns'],
+	[521, 'switch_expression_arms'],
+	[522, 'anonymous_object_member_declarators'],
+	[523, 'collection_elements'],
+	[524, 'expressions'],
+	[525, 'with_initializers'],
+	[526, 'preproc_line_arm1'],
+	[527, 'preproc_line_arm2'],
+	[528, 'preproc_pragma_arm1'],
+	[529, 'preproc_pragma_arm2'],
+	[530, 'attribute_argument_arm'],
+	[531, 'property_declaration_arm'],
+	[532, 'calling_convention_arm'],
+	[533, 'foreach_statement_initializer_arm'],
+	[534, 'subpattern_arm'],
+	[535, 'query_body_group'],
+	[536, 'anonymous_object_member_declarator_arm'],
+	[537, '_simple_name_expression'],
+	[538, '_primary_expression'],
+	[539, '_unary_operand'],
+	[540, 'slice_pattern'],
+	[541, '_pattern_type'],
+	[542, '_identifier'],
+	[543, 'ref_readonly'],
+	[544, 'ordering'],
+	[545, 'switch_statement_parenthesized'],
+	[546, 'switch_statement_tuple'],
+	[547, 'type_parameter_constraint_class'],
+	[548, 'type_parameter_constraint_struct'],
+	[549, 'type_parameter_constraint_notnull'],
+	[550, 'type_parameter_constraint_unmanaged'],
+	[551, 'type_parameter_constraint_default'],
+	[552, 'enum_declaration_with_body'],
+	[553, 'enum_declaration_without_body'],
+	[554, 'declaration_list_body_with_body'],
+	[555, 'declaration_list_body_without_body'],
+	[556, 'type_argument_list_unbound'],
+	[557, 'type_argument_list_bound'],
+	[558, 'record_base_names'],
+	[559, 'record_base_primary_constructor'],
+	[560, 'using_directive_alias'],
+	[561, 'switch_section_case'],
+	[563, 'compilation_unit_repeat1'],
+	[564, '_class_declaration_initializer_repeat1'],
+	[565, '_class_declaration_initializer_repeat2'],
+	[566, '_class_declaration_initializer_repeat3'],
+	[567, '_class_declaration_initializer_repeat4'],
+	[568, '_record_declaration_initializer_repeat1'],
+	[569, 'type_parameter_list_repeat1'],
+	[570, 'base_list_repeat1'],
+	[571, 'type_parameter_constraints_clause_repeat1'],
+	[572, 'conversion_operator_declaration_repeat1'],
+	[573, 'declaration_list_repeat1'],
+	[574, 'accessor_list_repeat1'],
+	[575, 'tuple_pattern_repeat1'],
+	[576, 'block_repeat1'],
+	[577, 'variable_declaration_repeat1'],
+	[578, 'using_variable_declaration_repeat1'],
+	[579, 'array_rank_specifier_repeat1'],
+	[580, 'function_pointer_type_repeat1'],
+	[581, 'tuple_type_repeat1'],
+	[582, 'switch_body_repeat1'],
+	[583, 'try_statement_repeat1'],
+	[584, 'catch_clause_repeat1'],
+	[585, 'positional_pattern_clause_repeat1'],
+	[586, '_query_body_repeat1'],
+	[587, '_query_body_repeat2'],
+	[588, 'order_by_clause_repeat1'],
+	[589, 'interpolated_string_expression_repeat1'],
+	[590, 'interpolated_string_expression_repeat2'],
+	[591, 'interpolated_string_expression_repeat3'],
+	[592, 'implicit_array_creation_expression_repeat1'],
+	[593, 'tuple_expression_repeat1'],
+	[594, 'string_literal_repeat1'],
+	[595, 'preproc_if_in_top_level_repeat1'],
+	[596, 'attributes_repeat1'],
+	[597, '_attribute_argument_list_optional1_repeat1'],
+	[598, 'enum_member_declaration_list_elements_repeat1'],
+	[599, '_record_base_optional1_repeat1'],
+	[600, '_bracketed_parameter_list_optional1_repeat1'],
+	[601, '_argument_list_optional1_repeat1'],
+	[602, 'arguments_repeat1'],
+	[603, '_calling_convention_optional1_repeat1'],
+	[604, 'for_statement_conditions_initializer_repeat1'],
+	[605, 'list_pattern_elements_repeat1'],
+	[606, 'subpatterns_repeat1'],
+	[607, '_parenthesized_variable_designation_optional1_repeat1'],
+	[608, 'switch_expression_arms_repeat1'],
+	[609, 'anonymous_object_member_declarators_repeat1'],
+	[610, 'collection_elements_repeat1'],
+	[611, 'expressions_repeat1'],
+	[612, 'with_initializers_repeat1'],
+	[613, '_preproc_pragma_optional1_repeat1'],
+	[614, 'type_argument_list_bound_repeat1'],
+	[615, 'element_binding_expression'],
+	[616, 'interpolation_quote'],
 	[65535, 'ERROR']
 ]);
 
@@ -1345,7 +1344,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[395, 'or_pattern'],
 	[396, 'declaration_pattern'],
 	[397, '_variable_designation'],
-	[618, 'variable_designation'],
+	[617, 'variable_designation'],
 	[398, 'parenthesized_variable_designation'],
 	[399, 'expression'],
 	[400, 'non_lvalue_expression'],
@@ -1467,104 +1466,103 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[516, '_tuple_pattern_element'],
 	[517, 'arguments'],
 	[518, 'for_statement_conditions_initializer'],
-	[519, 'switch_section_arm1'],
-	[520, 'switch_section_arm2'],
-	[521, 'list_pattern_elements'],
-	[522, 'subpatterns'],
-	[523, 'switch_expression_arms'],
-	[524, 'anonymous_object_member_declarators'],
-	[525, 'collection_elements'],
-	[526, 'expressions'],
-	[527, 'with_initializers'],
-	[528, 'preproc_line_arm1'],
-	[529, 'preproc_line_arm2'],
-	[530, 'preproc_pragma_arm1'],
-	[531, 'preproc_pragma_arm2'],
-	[532, 'attribute_argument_arm'],
-	[533, 'property_declaration_arm'],
-	[534, 'calling_convention_arm'],
-	[535, 'foreach_statement_initializer_arm'],
-	[536, 'subpattern_arm'],
-	[537, 'query_body_group'],
-	[538, 'anonymous_object_member_declarator_arm'],
-	[539, '_simple_name_expression'],
-	[540, '_primary_expression'],
-	[541, '_unary_operand'],
-	[542, 'slice_pattern'],
-	[543, '_pattern_type'],
-	[544, '_identifier'],
-	[545, 'ref_readonly'],
-	[546, 'ordering'],
-	[547, 'switch_statement_parenthesized'],
-	[548, 'switch_statement_tuple'],
-	[549, 'type_parameter_constraint_class'],
-	[550, 'type_parameter_constraint_struct'],
-	[551, 'type_parameter_constraint_notnull'],
-	[552, 'type_parameter_constraint_unmanaged'],
-	[553, 'type_parameter_constraint_default'],
-	[554, 'enum_declaration_with_body'],
-	[555, 'enum_declaration_without_body'],
-	[556, 'declaration_list_body_with_body'],
-	[557, 'declaration_list_body_without_body'],
-	[558, 'type_argument_list_unbound'],
-	[559, 'type_argument_list_bound'],
-	[560, 'record_base_names'],
-	[561, 'record_base_primary_constructor'],
-	[562, 'using_directive_alias'],
-	[564, 'compilation_unit_repeat1'],
-	[565, '_class_declaration_initializer_repeat1'],
-	[566, '_class_declaration_initializer_repeat2'],
-	[567, '_class_declaration_initializer_repeat3'],
-	[568, '_class_declaration_initializer_repeat4'],
-	[569, '_record_declaration_initializer_repeat1'],
-	[570, 'type_parameter_list_repeat1'],
-	[571, 'base_list_repeat1'],
-	[572, 'type_parameter_constraints_clause_repeat1'],
-	[573, 'conversion_operator_declaration_repeat1'],
-	[574, 'declaration_list_repeat1'],
-	[575, 'accessor_list_repeat1'],
-	[576, 'tuple_pattern_repeat1'],
-	[577, 'block_repeat1'],
-	[578, 'variable_declaration_repeat1'],
-	[579, 'using_variable_declaration_repeat1'],
-	[580, 'array_rank_specifier_repeat1'],
-	[581, 'function_pointer_type_repeat1'],
-	[582, 'tuple_type_repeat1'],
-	[583, 'switch_body_repeat1'],
-	[584, 'try_statement_repeat1'],
-	[585, 'catch_clause_repeat1'],
-	[586, 'positional_pattern_clause_repeat1'],
-	[587, '_query_body_repeat1'],
-	[588, '_query_body_repeat2'],
-	[589, 'order_by_clause_repeat1'],
-	[590, 'interpolated_string_expression_repeat1'],
-	[591, 'interpolated_string_expression_repeat2'],
-	[592, 'interpolated_string_expression_repeat3'],
-	[593, 'implicit_array_creation_expression_repeat1'],
-	[594, 'tuple_expression_repeat1'],
-	[595, 'string_literal_repeat1'],
-	[596, 'preproc_if_in_top_level_repeat1'],
-	[597, 'attributes_repeat1'],
-	[598, '_attribute_argument_list_optional1_repeat1'],
-	[599, 'enum_member_declaration_list_elements_repeat1'],
-	[600, '_record_base_optional1_repeat1'],
-	[601, '_bracketed_parameter_list_optional1_repeat1'],
-	[602, '_argument_list_optional1_repeat1'],
-	[603, 'arguments_repeat1'],
-	[604, '_calling_convention_optional1_repeat1'],
-	[605, 'for_statement_conditions_initializer_repeat1'],
-	[606, 'list_pattern_elements_repeat1'],
-	[607, 'subpatterns_repeat1'],
-	[608, '_parenthesized_variable_designation_optional1_repeat1'],
-	[609, 'switch_expression_arms_repeat1'],
-	[610, 'anonymous_object_member_declarators_repeat1'],
-	[611, 'collection_elements_repeat1'],
-	[612, 'expressions_repeat1'],
-	[613, 'with_initializers_repeat1'],
-	[614, '_preproc_pragma_optional1_repeat1'],
-	[615, 'type_argument_list_bound_repeat1'],
-	[616, 'element_binding_expression'],
-	[617, 'interpolation_quote'],
+	[519, 'list_pattern_elements'],
+	[520, 'subpatterns'],
+	[521, 'switch_expression_arms'],
+	[522, 'anonymous_object_member_declarators'],
+	[523, 'collection_elements'],
+	[524, 'expressions'],
+	[525, 'with_initializers'],
+	[526, 'preproc_line_arm1'],
+	[527, 'preproc_line_arm2'],
+	[528, 'preproc_pragma_arm1'],
+	[529, 'preproc_pragma_arm2'],
+	[530, 'attribute_argument_arm'],
+	[531, 'property_declaration_arm'],
+	[532, 'calling_convention_arm'],
+	[533, 'foreach_statement_initializer_arm'],
+	[534, 'subpattern_arm'],
+	[535, 'query_body_group'],
+	[536, 'anonymous_object_member_declarator_arm'],
+	[537, '_simple_name_expression'],
+	[538, '_primary_expression'],
+	[539, '_unary_operand'],
+	[540, 'slice_pattern'],
+	[541, '_pattern_type'],
+	[542, '_identifier'],
+	[543, 'ref_readonly'],
+	[544, 'ordering'],
+	[545, 'switch_statement_parenthesized'],
+	[546, 'switch_statement_tuple'],
+	[547, 'type_parameter_constraint_class'],
+	[548, 'type_parameter_constraint_struct'],
+	[549, 'type_parameter_constraint_notnull'],
+	[550, 'type_parameter_constraint_unmanaged'],
+	[551, 'type_parameter_constraint_default'],
+	[552, 'enum_declaration_with_body'],
+	[553, 'enum_declaration_without_body'],
+	[554, 'declaration_list_body_with_body'],
+	[555, 'declaration_list_body_without_body'],
+	[556, 'type_argument_list_unbound'],
+	[557, 'type_argument_list_bound'],
+	[558, 'record_base_names'],
+	[559, 'record_base_primary_constructor'],
+	[560, 'using_directive_alias'],
+	[561, 'switch_section_case'],
+	[563, 'compilation_unit_repeat1'],
+	[564, '_class_declaration_initializer_repeat1'],
+	[565, '_class_declaration_initializer_repeat2'],
+	[566, '_class_declaration_initializer_repeat3'],
+	[567, '_class_declaration_initializer_repeat4'],
+	[568, '_record_declaration_initializer_repeat1'],
+	[569, 'type_parameter_list_repeat1'],
+	[570, 'base_list_repeat1'],
+	[571, 'type_parameter_constraints_clause_repeat1'],
+	[572, 'conversion_operator_declaration_repeat1'],
+	[573, 'declaration_list_repeat1'],
+	[574, 'accessor_list_repeat1'],
+	[575, 'tuple_pattern_repeat1'],
+	[576, 'block_repeat1'],
+	[577, 'variable_declaration_repeat1'],
+	[578, 'using_variable_declaration_repeat1'],
+	[579, 'array_rank_specifier_repeat1'],
+	[580, 'function_pointer_type_repeat1'],
+	[581, 'tuple_type_repeat1'],
+	[582, 'switch_body_repeat1'],
+	[583, 'try_statement_repeat1'],
+	[584, 'catch_clause_repeat1'],
+	[585, 'positional_pattern_clause_repeat1'],
+	[586, '_query_body_repeat1'],
+	[587, '_query_body_repeat2'],
+	[588, 'order_by_clause_repeat1'],
+	[589, 'interpolated_string_expression_repeat1'],
+	[590, 'interpolated_string_expression_repeat2'],
+	[591, 'interpolated_string_expression_repeat3'],
+	[592, 'implicit_array_creation_expression_repeat1'],
+	[593, 'tuple_expression_repeat1'],
+	[594, 'string_literal_repeat1'],
+	[595, 'preproc_if_in_top_level_repeat1'],
+	[596, 'attributes_repeat1'],
+	[597, '_attribute_argument_list_optional1_repeat1'],
+	[598, 'enum_member_declaration_list_elements_repeat1'],
+	[599, '_record_base_optional1_repeat1'],
+	[600, '_bracketed_parameter_list_optional1_repeat1'],
+	[601, '_argument_list_optional1_repeat1'],
+	[602, 'arguments_repeat1'],
+	[603, '_calling_convention_optional1_repeat1'],
+	[604, 'for_statement_conditions_initializer_repeat1'],
+	[605, 'list_pattern_elements_repeat1'],
+	[606, 'subpatterns_repeat1'],
+	[607, '_parenthesized_variable_designation_optional1_repeat1'],
+	[608, 'switch_expression_arms_repeat1'],
+	[609, 'anonymous_object_member_declarators_repeat1'],
+	[610, 'collection_elements_repeat1'],
+	[611, 'expressions_repeat1'],
+	[612, 'with_initializers_repeat1'],
+	[613, '_preproc_pragma_optional1_repeat1'],
+	[614, 'type_argument_list_bound_repeat1'],
+	[615, 'element_binding_expression'],
+	[616, 'interpolation_quote'],
 	[65535, 'ERROR']
 ]);
 
@@ -2611,10 +2609,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Arguments;
 		case 'for_statement_conditions_initializer':
 			return TSKindId.ForStatementConditionsInitializer;
-		case 'switch_section_arm1':
-			return TSKindId.SwitchSectionArm1;
-		case 'switch_section_arm2':
-			return TSKindId.SwitchSectionArm2;
 		case 'list_pattern_elements':
 			return TSKindId.ListPatternElements;
 		case 'subpatterns':
@@ -2699,6 +2693,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.RecordBasePrimaryConstructor;
 		case 'using_directive_alias':
 			return TSKindId.UsingDirectiveAlias;
+		case 'switch_section_case':
+			return TSKindId.SwitchSectionCase;
 		case 'compilation_unit_repeat1':
 			return TSKindId.CompilationUnitRepeat1;
 		case '_class_declaration_initializer_repeat1':
@@ -8346,25 +8342,25 @@ export interface SwitchBody {
 
 export interface SwitchSection {
 	readonly $type: TSKindId.SwitchSection;
-	readonly _switch_section_arm2: SwitchSectionArm2 | TSKindId.DefaultKeyword;
+	readonly _switch_section_case: SwitchSectionCase | TSKindId.DefaultKeyword;
 	readonly _statements: readonly Statement[];
 	readonly __slotNames__?: {
-		readonly _switch_section_arm2: 'switchSectionArm2';
+		readonly _switch_section_case: 'switchSectionCase';
 		readonly _statements: 'statements';
 	};
 	readonly __inputHints__?: {
-		readonly switch_section_arm2: KindEnum<'default', TSKindId.DefaultKeyword> | SwitchSectionArm2;
+		readonly switch_section_case: KindEnum<'default', TSKindId.DefaultKeyword> | SwitchSectionCase;
 		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
 	};
 	readonly __slotHints__?: {
-		readonly switchSectionArm2: SlotHint<NonNullable<T.SwitchSection.Config>['switchSectionArm2']>;
+		readonly switchSectionCase: SlotHint<NonNullable<T.SwitchSection.Config>['switchSectionCase']>;
 		readonly statements: SlotHint<
 			Extract<NonNullable<NonNullable<T.SwitchSection.Config>['statements']>, readonly unknown[]>[number][],
 			true,
 			true
 		>;
 	};
-	readonly switchSectionArm2: () => SwitchSectionArm2 | TSKindId.DefaultKeyword;
+	readonly switchSectionCase: () => SwitchSectionCase | TSKindId.DefaultKeyword;
 	readonly statements: () => readonly Statement[];
 }
 
@@ -10165,7 +10161,7 @@ export interface PrefixUnaryExpression {
 
 export interface PointerIndirectionExpression {
 	readonly $type: TSKindId.PointerIndirectionExpression;
-	readonly _unary_operand:
+	readonly _expression:
 		| TSKindId.BaseKeyword
 		| TSKindId.ThisKeyword
 		| Identifier
@@ -10201,10 +10197,10 @@ export interface PointerIndirectionExpression {
 		| AwaitExpression
 		| PointerIndirectionExpression;
 	readonly __slotNames__?: {
-		readonly _unary_operand: 'unaryOperand';
+		readonly _expression: 'expression';
 	};
 	readonly __inputHints__?: {
-		readonly unary_operand:
+		readonly expression:
 			| KindEnum<
 					'base' | 'this' | 'null' | 'true' | 'false',
 					| TSKindId.BaseKeyword
@@ -10247,13 +10243,13 @@ export interface PointerIndirectionExpression {
 			| PointerIndirectionExpression;
 	};
 	readonly __refusedWords__?: {
-		readonly unaryOperand: _W0;
+		readonly expression: _W0;
 	};
 	readonly __shadowedTexts__?: {
-		readonly unaryOperand: _W1;
+		readonly expression: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly unaryOperand: SlotHint<
+		readonly expression: SlotHint<
 			NonNullable<
 				| TSKindId.BaseKeyword
 				| TSKindId.ThisKeyword
@@ -10292,7 +10288,7 @@ export interface PointerIndirectionExpression {
 			>
 		>;
 	};
-	readonly unaryOperand: () =>
+	readonly expression: () =>
 		| TSKindId.BaseKeyword
 		| TSKindId.ThisKeyword
 		| Identifier
@@ -14712,44 +14708,6 @@ export interface ForStatementConditionsInitializer {
 	readonly contents: () => NonEmptyArray<VariableDeclaration | Expression>;
 }
 
-export interface SwitchSectionArm1 {
-	readonly $type: TSKindId.SwitchSectionArm1;
-	readonly _pattern: Pattern;
-	readonly _when_clause?: WhenClause;
-	readonly __slotNames__?: {
-		readonly _pattern: 'pattern';
-		readonly _when_clause: 'whenClause';
-	};
-	readonly __inputHints__?: {
-		readonly pattern: KindEnum<'_', TSKindId.Discard> | Pattern;
-		readonly when_clause?: Expression | undefined;
-	};
-	readonly __wrapperHints__?: {
-		readonly when_clause: WhenClause;
-	};
-	readonly __shadowedTexts__?: {
-		readonly whenClause: _W1;
-	};
-	readonly __slotHints__?: {
-		readonly pattern: SlotHint<NonNullable<T.SwitchSectionArm1.Config>['pattern']>;
-		readonly whenClause: SlotHint<NonNullable<T.SwitchSectionArm1.Config>['whenClause'], true>;
-	};
-	readonly pattern: () => Pattern;
-	readonly whenClause: () => Expression | undefined;
-}
-
-export interface SwitchSectionArm2 {
-	readonly $type: TSKindId.SwitchSectionArm2;
-	readonly _switch_section_arm1: SwitchSectionArm1;
-	readonly __slotNames__?: {
-		readonly _switch_section_arm1: 'switchSectionArm1';
-	};
-	readonly __slotHints__?: {
-		readonly switchSectionArm1: SlotHint<T.SwitchSectionArm1>;
-	};
-	readonly switchSectionArm1: () => SwitchSectionArm1;
-}
-
 export interface ListPatternElements {
 	readonly $type: TSKindId.ListPatternElements;
 	readonly _item: NonEmptyArray<Pattern | SlicePattern | TSKindId.DotDot>;
@@ -15940,6 +15898,32 @@ export interface UsingDirectiveAlias {
 	readonly type: () => Type;
 }
 
+export interface SwitchSectionCase {
+	readonly $type: TSKindId.SwitchSectionCase;
+	readonly _pattern: Pattern;
+	readonly _when_clause?: WhenClause;
+	readonly __slotNames__?: {
+		readonly _pattern: 'pattern';
+		readonly _when_clause: 'whenClause';
+	};
+	readonly __inputHints__?: {
+		readonly pattern: KindEnum<'_', TSKindId.Discard> | Pattern;
+		readonly when_clause?: Expression | undefined;
+	};
+	readonly __wrapperHints__?: {
+		readonly when_clause: WhenClause;
+	};
+	readonly __shadowedTexts__?: {
+		readonly whenClause: _W1;
+	};
+	readonly __slotHints__?: {
+		readonly pattern: SlotHint<NonNullable<T.SwitchSectionCase.Config>['pattern']>;
+		readonly whenClause: SlotHint<NonNullable<T.SwitchSectionCase.Config>['whenClause'], true>;
+	};
+	readonly pattern: () => Pattern;
+	readonly whenClause: () => Expression | undefined;
+}
+
 export interface ElementBindingExpression {
 	readonly $type: TSKindId.ElementBindingExpression;
 	readonly _arguments: Arguments;
@@ -17118,8 +17102,6 @@ export interface OptionsHintMap {
 	enumMemberDeclarationListElements: EnumMemberDeclarationListElements.Hints;
 	arguments: Arguments.Hints;
 	forStatementConditionsInitializer: ForStatementConditionsInitializer.Hints;
-	switchSectionArm1: SwitchSectionArm1.Hints;
-	switchSectionArm2: SwitchSectionArm2.Hints;
 	listPatternElements: ListPatternElements.Hints;
 	subpatterns: Subpatterns.Hints;
 	switchExpressionArms: SwitchExpressionArms.Hints;
@@ -17147,6 +17129,7 @@ export interface OptionsHintMap {
 	recordBaseNames: RecordBaseNames.Hints;
 	recordBasePrimaryConstructor: RecordBasePrimaryConstructor.Hints;
 	usingDirectiveAlias: UsingDirectiveAlias.Hints;
+	switchSectionCase: SwitchSectionCase.Hints;
 	constructorConstraint: ConstructorConstraint.Hints;
 	breakStatement: BreakStatement.Hints;
 	continueStatement: ContinueStatement.Hints;
@@ -22103,27 +22086,6 @@ export namespace ForStatementConditionsInitializer {
 	}
 }
 
-export namespace SwitchSectionArm1 {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-		};
-	}
-}
-
-export namespace SwitchSectionArm2 {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly caseKeyword?: {
-				readonly after?: LayoutKindId;
-			};
-		};
-	}
-}
-
 export namespace ListPatternElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -23015,6 +22977,18 @@ export namespace UsingDirectiveAlias {
 			readonly eq?: {
 				readonly after?: LayoutKindId;
 				readonly before?: LayoutKindId;
+			};
+		};
+	}
+}
+
+export namespace SwitchSectionCase {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly caseKeyword?: {
+				readonly after?: LayoutKindId;
 			};
 		};
 	}
@@ -24763,7 +24737,7 @@ export interface PointerIndirectionExpressionNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	PointerIndirectionExpression.Bound,
-	'unary_operand',
+	'expression',
 	TSKindId.PointerIndirectionExpression,
 	PointerIndirectionExpression.Parsed,
 	never
@@ -26246,36 +26220,6 @@ export interface ForStatementConditionsInitializerNs extends NodeNs<
 	readonly LooseArgs: ForStatementConditionsInitializer.LooseArgs;
 }
 
-export interface SwitchSectionArm1Ns extends NodeNs<
-	SwitchSectionArm1,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	SwitchSectionArm1.Bound,
-	never,
-	TSKindId.SwitchSectionArm1,
-	SwitchSectionArm1.Parsed,
-	never
-> {
-	readonly BuildArgs: SwitchSectionArm1.BuildArgs;
-	readonly LooseArgs: SwitchSectionArm1.LooseArgs;
-}
-
-export interface SwitchSectionArm2Ns extends NodeNs<
-	SwitchSectionArm2,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	SwitchSectionArm2.Bound,
-	'switch_section_arm1',
-	TSKindId.SwitchSectionArm2,
-	SwitchSectionArm2.Parsed,
-	never
-> {
-	readonly BuildArgs: SwitchSectionArm2.BuildArgs;
-	readonly LooseArgs: SwitchSectionArm2.LooseArgs;
-}
-
 export interface ListPatternElementsNs extends NodeNs<
 	ListPatternElements,
 	LeafScalarMap,
@@ -26739,6 +26683,21 @@ export interface UsingDirectiveAliasNs extends NodeNs<
 > {
 	readonly BuildArgs: UsingDirectiveAlias.BuildArgs;
 	readonly LooseArgs: UsingDirectiveAlias.LooseArgs;
+}
+
+export interface SwitchSectionCaseNs extends NodeNs<
+	SwitchSectionCase,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	SwitchSectionCase.Bound,
+	never,
+	TSKindId.SwitchSectionCase,
+	SwitchSectionCase.Parsed,
+	never
+> {
+	readonly BuildArgs: SwitchSectionCase.BuildArgs;
+	readonly LooseArgs: SwitchSectionCase.LooseArgs;
 }
 
 export interface ElementBindingExpressionNs extends NodeNs<
@@ -27212,8 +27171,6 @@ export interface NamespaceMap {
 	[TSKindId.EnumMemberDeclarationListElements]: EnumMemberDeclarationListElementsNs;
 	[TSKindId.Arguments]: ArgumentsNs;
 	[TSKindId.ForStatementConditionsInitializer]: ForStatementConditionsInitializerNs;
-	[TSKindId.SwitchSectionArm1]: SwitchSectionArm1Ns;
-	[TSKindId.SwitchSectionArm2]: SwitchSectionArm2Ns;
 	[TSKindId.ListPatternElements]: ListPatternElementsNs;
 	[TSKindId.Subpatterns]: SubpatternsNs;
 	[TSKindId.SwitchExpressionArms]: SwitchExpressionArmsNs;
@@ -27245,6 +27202,7 @@ export interface NamespaceMap {
 	[TSKindId.RecordBaseNames]: RecordBaseNamesNs;
 	[TSKindId.RecordBasePrimaryConstructor]: RecordBasePrimaryConstructorNs;
 	[TSKindId.UsingDirectiveAlias]: UsingDirectiveAliasNs;
+	[TSKindId.SwitchSectionCase]: SwitchSectionCaseNs;
 	[TSKindId.ElementBindingExpression]: ElementBindingExpressionNs;
 	[TSKindId.ConstructorConstraint]: ConstructorConstraintNs;
 	[TSKindId.ImplicitType]: ImplicitTypeNs;
@@ -27510,8 +27468,6 @@ export interface BoundByKindId {
 	[TSKindId.EnumMemberDeclarationListElements]: EnumMemberDeclarationListElements.Bound;
 	[TSKindId.Arguments]: Arguments.Bound;
 	[TSKindId.ForStatementConditionsInitializer]: ForStatementConditionsInitializer.Bound;
-	[TSKindId.SwitchSectionArm1]: SwitchSectionArm1.Bound;
-	[TSKindId.SwitchSectionArm2]: SwitchSectionArm2.Bound;
 	[TSKindId.ListPatternElements]: ListPatternElements.Bound;
 	[TSKindId.Subpatterns]: Subpatterns.Bound;
 	[TSKindId.SwitchExpressionArms]: SwitchExpressionArms.Bound;
@@ -27543,6 +27499,7 @@ export interface BoundByKindId {
 	[TSKindId.RecordBaseNames]: RecordBaseNames.Bound;
 	[TSKindId.RecordBasePrimaryConstructor]: RecordBasePrimaryConstructor.Bound;
 	[TSKindId.UsingDirectiveAlias]: UsingDirectiveAlias.Bound;
+	[TSKindId.SwitchSectionCase]: SwitchSectionCase.Bound;
 	[TSKindId.ElementBindingExpression]: ElementBindingExpression.Bound;
 	[TSKindId.AttributeTargetSpecifier]: AttributeTargetSpecifier.Bound;
 	[TSKindId.InterpolationFormatClause]: InterpolationFormatClause.Bound;
@@ -27786,8 +27743,6 @@ export interface ParsedByKindId {
 	[TSKindId.EnumMemberDeclarationListElements]: EnumMemberDeclarationListElements.Parsed;
 	[TSKindId.Arguments]: Arguments.Parsed;
 	[TSKindId.ForStatementConditionsInitializer]: ForStatementConditionsInitializer.Parsed;
-	[TSKindId.SwitchSectionArm1]: SwitchSectionArm1.Parsed;
-	[TSKindId.SwitchSectionArm2]: SwitchSectionArm2.Parsed;
 	[TSKindId.ListPatternElements]: ListPatternElements.Parsed;
 	[TSKindId.Subpatterns]: Subpatterns.Parsed;
 	[TSKindId.SwitchExpressionArms]: SwitchExpressionArms.Parsed;
@@ -27819,6 +27774,7 @@ export interface ParsedByKindId {
 	[TSKindId.RecordBaseNames]: RecordBaseNames.Parsed;
 	[TSKindId.RecordBasePrimaryConstructor]: RecordBasePrimaryConstructor.Parsed;
 	[TSKindId.UsingDirectiveAlias]: UsingDirectiveAlias.Parsed;
+	[TSKindId.SwitchSectionCase]: SwitchSectionCase.Parsed;
 	[TSKindId.ElementBindingExpression]: ElementBindingExpression.Parsed;
 	[TSKindId.AttributeTargetSpecifier]: AttributeTargetSpecifier.Parsed;
 	[TSKindId.InterpolationFormatClause]: InterpolationFormatClause.Parsed;
@@ -28288,8 +28244,6 @@ export interface TypeKeyOf {
 	[TSKindId.EnumMemberDeclarationListElements]: 'enumMemberDeclarationListElements';
 	[TSKindId.Arguments]: 'arguments';
 	[TSKindId.ForStatementConditionsInitializer]: 'forStatementConditionsInitializer';
-	[TSKindId.SwitchSectionArm1]: 'switchSectionArm1';
-	[TSKindId.SwitchSectionArm2]: 'switchSectionArm2';
 	[TSKindId.ListPatternElements]: 'listPatternElements';
 	[TSKindId.Subpatterns]: 'subpatterns';
 	[TSKindId.SwitchExpressionArms]: 'switchExpressionArms';
@@ -28321,6 +28275,7 @@ export interface TypeKeyOf {
 	[TSKindId.RecordBaseNames]: 'recordBaseNames';
 	[TSKindId.RecordBasePrimaryConstructor]: 'recordBasePrimaryConstructor';
 	[TSKindId.UsingDirectiveAlias]: 'usingDirectiveAlias';
+	[TSKindId.SwitchSectionCase]: 'switchSectionCase';
 	[TSKindId.ElementBindingExpression]: 'elementBindingExpression';
 	[TSKindId.ConstructorConstraint]: 'constructorConstraint';
 	[TSKindId.ImplicitType]: 'implicitType';
@@ -34887,56 +34842,6 @@ export namespace ForStatementConditionsInitializer {
 	>;
 }
 
-export namespace SwitchSectionArm1 {
-	export type Config = ConfigFor<TSKindId.SwitchSectionArm1>;
-	export interface Bound extends BoundOf<T.SwitchSectionArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.SwitchSectionArm1['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.SwitchSectionArm1, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.SwitchSectionArm1['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.SwitchSectionArm1['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.SwitchSectionArm1>;
-	export type LooseConfig = LooseConfigFor<TSKindId.SwitchSectionArm1>;
-	export type BuildArgs = [config: ConfigOf<T.SwitchSectionArm1>];
-	export type LooseArgs = [config: T.SwitchSectionArm1.Loose];
-	export type Kind = TSKindId.SwitchSectionArm1;
-}
-
-export namespace SwitchSectionArm2 {
-	export type Config = ConfigFor<TSKindId.SwitchSectionArm2>;
-	export interface Bound extends BoundOf<T.SwitchSectionArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.SwitchSectionArm2['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.SwitchSectionArm2, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.SwitchSectionArm2['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.SwitchSectionArm2['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.SwitchSectionArm2>;
-	export type LooseConfig = LooseConfigFor<TSKindId.SwitchSectionArm2>;
-	export type BuildArgs = [value: Admit<T.SwitchSectionArm1>];
-	export type LooseArgs = [value: T.SwitchSectionArm2.Loose];
-	export type Kind = TSKindId.SwitchSectionArm2;
-}
-
 export namespace ListPatternElements {
 	export type Config = ConfigFor<TSKindId.ListPatternElements>;
 	export interface Bound extends BoundOf<T.ListPatternElements, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -36227,6 +36132,31 @@ export namespace UsingDirectiveAlias {
 	export type BuildArgs = [config: ConfigOf<T.UsingDirectiveAlias>];
 	export type LooseArgs = [config: T.UsingDirectiveAlias.Loose];
 	export type Kind = TSKindId.UsingDirectiveAlias;
+}
+
+export namespace SwitchSectionCase {
+	export type Config = ConfigFor<TSKindId.SwitchSectionCase>;
+	export interface Bound extends BoundOf<T.SwitchSectionCase, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.SwitchSectionCase['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.SwitchSectionCase, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.SwitchSectionCase['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.SwitchSectionCase['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.SwitchSectionCase>;
+	export type LooseConfig = LooseConfigFor<TSKindId.SwitchSectionCase>;
+	export type BuildArgs = [config: ConfigOf<T.SwitchSectionCase>];
+	export type LooseArgs = [config: T.SwitchSectionCase.Loose];
+	export type Kind = TSKindId.SwitchSectionCase;
 }
 
 export namespace ElementBindingExpression {

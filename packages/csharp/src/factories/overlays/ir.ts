@@ -662,377 +662,238 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			} as const)
 		);
 	const listPattern: Overlay.Routes<Builders>['listPattern'] = $at('listPattern$seated');
-	const switchSectionArm1$constant: Overlay.Routes<Builders>['switchSectionArm1$constant'] =
-		K.switchSectionArm1$constant($at('buildSwitchSectionArm1'), $at('buildConstantPattern'));
-	const switchSectionArm1$declaration: Overlay.Routes<Builders>['switchSectionArm1$declaration'] =
-		K.switchSectionArm1$declaration($at('buildSwitchSectionArm1'), $at('buildDeclarationPattern'));
-	const switchSectionArm1$discard: Overlay.Routes<Builders>['switchSectionArm1$discard'] = K.switchSectionArm1$discard(
-		$at('buildSwitchSectionArm1'),
+	const switchSectionCase$constant: Overlay.Routes<Builders>['switchSectionCase$constant'] =
+		K.switchSectionCase$constant($at('buildSwitchSectionCase'), $at('buildConstantPattern'));
+	const switchSectionCase$declaration: Overlay.Routes<Builders>['switchSectionCase$declaration'] =
+		K.switchSectionCase$declaration($at('buildSwitchSectionCase'), $at('buildDeclarationPattern'));
+	const switchSectionCase$discard: Overlay.Routes<Builders>['switchSectionCase$discard'] = K.switchSectionCase$discard(
+		$at('buildSwitchSectionCase'),
 		$at('buildWhenClause'),
 		TSKindId.WhenClause,
-		TSKindId.SwitchSectionArm1,
+		TSKindId.SwitchSectionCase,
 		{ pattern: TSKindId.Discard },
 		$loose
 	);
-	const switchSectionArm1$recursive: Overlay.Routes<Builders>['switchSectionArm1$recursive'] =
-		K.switchSectionArm1$recursive($at('buildSwitchSectionArm1'), recursivePattern);
-	const switchSectionArm1$var: Overlay.Routes<Builders>['switchSectionArm1$var'] = K.switchSectionArm1$var(
-		$at('buildSwitchSectionArm1'),
+	const switchSectionCase$recursive: Overlay.Routes<Builders>['switchSectionCase$recursive'] =
+		K.switchSectionCase$recursive($at('buildSwitchSectionCase'), recursivePattern);
+	const switchSectionCase$var: Overlay.Routes<Builders>['switchSectionCase$var'] = K.switchSectionCase$var(
+		$at('buildSwitchSectionCase'),
 		$at('buildVarPattern')
 	);
-	const switchSectionArm1$negated: Overlay.Routes<Builders>['switchSectionArm1$negated'] = K.switchSectionArm1$negated(
-		$at('buildSwitchSectionArm1'),
+	const switchSectionCase$negated: Overlay.Routes<Builders>['switchSectionCase$negated'] = K.switchSectionCase$negated(
+		$at('buildSwitchSectionCase'),
 		$at('buildNegatedPattern')
 	);
-	const switchSectionArm1$parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSectionArm1$parenthesizedWithDesignation'] =
-		K.switchSectionArm1$parenthesizedWithDesignation(
-			$at('buildSwitchSectionArm1'),
+	const switchSectionCase$parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation'] =
+		K.switchSectionCase$parenthesizedWithDesignation(
+			$at('buildSwitchSectionCase'),
 			$at('buildParenthesizedPatternWithDesignation')
 		);
-	const switchSectionArm1$parenthesized: Overlay.Routes<Builders>['switchSectionArm1$parenthesized'] =
-		K.switchSectionArm1$parenthesized($at('buildSwitchSectionArm1'), $at('buildParenthesizedPattern'));
-	const switchSectionArm1$relational: Overlay.Routes<Builders>['switchSectionArm1$relational'] =
-		K.switchSectionArm1$relational($at('buildSwitchSectionArm1'), $at('buildRelationalPattern'));
-	const switchSectionArm1$or: Overlay.Routes<Builders>['switchSectionArm1$or'] = K.switchSectionArm1$or(
-		$at('buildSwitchSectionArm1'),
+	const switchSectionCase$parenthesized: Overlay.Routes<Builders>['switchSectionCase$parenthesized'] =
+		K.switchSectionCase$parenthesized($at('buildSwitchSectionCase'), $at('buildParenthesizedPattern'));
+	const switchSectionCase$relational: Overlay.Routes<Builders>['switchSectionCase$relational'] =
+		K.switchSectionCase$relational($at('buildSwitchSectionCase'), $at('buildRelationalPattern'));
+	const switchSectionCase$or: Overlay.Routes<Builders>['switchSectionCase$or'] = K.switchSectionCase$or(
+		$at('buildSwitchSectionCase'),
 		$at('buildOrPattern')
 	);
-	const switchSectionArm1$and: Overlay.Routes<Builders>['switchSectionArm1$and'] = K.switchSectionArm1$and(
-		$at('buildSwitchSectionArm1'),
+	const switchSectionCase$and: Overlay.Routes<Builders>['switchSectionCase$and'] = K.switchSectionCase$and(
+		$at('buildSwitchSectionCase'),
 		$at('buildAndPattern')
 	);
-	const switchSectionArm1$list: Overlay.Routes<Builders>['switchSectionArm1$list'] = K.switchSectionArm1$list(
-		$at('buildSwitchSectionArm1'),
+	const switchSectionCase$list: Overlay.Routes<Builders>['switchSectionCase$list'] = K.switchSectionCase$list(
+		$at('buildSwitchSectionCase'),
 		listPattern
 	);
-	const switchSectionArm1$type: Overlay.Routes<Builders>['switchSectionArm1$type'] = K.switchSectionArm1$type(
-		$at('buildSwitchSectionArm1'),
+	const switchSectionCase$type: Overlay.Routes<Builders>['switchSectionCase$type'] = K.switchSectionCase$type(
+		$at('buildSwitchSectionCase'),
 		$at('buildTypePattern')
 	);
-	const switchSectionArm1$declaration$discard: Overlay.Routes<Builders>['switchSectionArm1$declaration$discard'] =
-		K.switchSectionArm1$declaration$discard($at('buildSwitchSectionArm1'), declarationPattern.discard);
-	const switchSectionArm1$declaration$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionArm1$declaration$parenthesizedVariableDesignation'] =
-		K.switchSectionArm1$declaration$parenthesizedVariableDesignation(
-			$at('buildSwitchSectionArm1'),
+	const switchSectionCase$declaration$discard: Overlay.Routes<Builders>['switchSectionCase$declaration$discard'] =
+		K.switchSectionCase$declaration$discard($at('buildSwitchSectionCase'), declarationPattern.discard);
+	const switchSectionCase$declaration$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$declaration$parenthesizedVariableDesignation'] =
+		K.switchSectionCase$declaration$parenthesizedVariableDesignation(
+			$at('buildSwitchSectionCase'),
 			declarationPattern.parenthesizedVariableDesignation
 		);
-	const switchSectionArm1$recursive$discard: Overlay.Routes<Builders>['switchSectionArm1$recursive$discard'] =
-		K.switchSectionArm1$recursive$discard($at('buildSwitchSectionArm1'), recursivePattern.discard);
-	const switchSectionArm1$recursive$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionArm1$recursive$parenthesizedVariableDesignation'] =
-		K.switchSectionArm1$recursive$parenthesizedVariableDesignation(
-			$at('buildSwitchSectionArm1'),
+	const switchSectionCase$recursive$discard: Overlay.Routes<Builders>['switchSectionCase$recursive$discard'] =
+		K.switchSectionCase$recursive$discard($at('buildSwitchSectionCase'), recursivePattern.discard);
+	const switchSectionCase$recursive$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$recursive$parenthesizedVariableDesignation'] =
+		K.switchSectionCase$recursive$parenthesizedVariableDesignation(
+			$at('buildSwitchSectionCase'),
 			recursivePattern.parenthesizedVariableDesignation
 		);
-	const switchSectionArm1$var$discard: Overlay.Routes<Builders>['switchSectionArm1$var$discard'] =
-		K.switchSectionArm1$var$discard($at('buildSwitchSectionArm1'), varPattern.discard);
-	const switchSectionArm1$var$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionArm1$var$parenthesizedVariableDesignation'] =
-		K.switchSectionArm1$var$parenthesizedVariableDesignation(
-			$at('buildSwitchSectionArm1'),
+	const switchSectionCase$var$discard: Overlay.Routes<Builders>['switchSectionCase$var$discard'] =
+		K.switchSectionCase$var$discard($at('buildSwitchSectionCase'), varPattern.discard);
+	const switchSectionCase$var$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation'] =
+		K.switchSectionCase$var$parenthesizedVariableDesignation(
+			$at('buildSwitchSectionCase'),
 			varPattern.parenthesizedVariableDesignation
 		);
-	const switchSectionArm1$parenthesizedWithDesignation$discard: Overlay.Routes<Builders>['switchSectionArm1$parenthesizedWithDesignation$discard'] =
-		K.switchSectionArm1$parenthesizedWithDesignation$discard(
-			$at('buildSwitchSectionArm1'),
+	const switchSectionCase$parenthesizedWithDesignation$discard: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$discard'] =
+		K.switchSectionCase$parenthesizedWithDesignation$discard(
+			$at('buildSwitchSectionCase'),
 			parenthesizedPatternWithDesignation.discard
 		);
-	const switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'] =
-		K.switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation(
-			$at('buildSwitchSectionArm1'),
+	const switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation'] =
+		K.switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation(
+			$at('buildSwitchSectionCase'),
 			parenthesizedPatternWithDesignation.parenthesizedVariableDesignation
 		);
-	const switchSectionArm1: Overlay.Routes<Builders>['switchSectionArm1'] = Object.freeze({
-		constant: switchSectionArm1$constant,
+	const switchSectionCase: Overlay.Routes<Builders>['switchSectionCase'] = Object.freeze({
+		constant: switchSectionCase$constant,
 		declaration: Object.freeze(
-			Object.assign(switchSectionArm1$declaration, {
-				discard: switchSectionArm1$declaration$discard,
-				parenthesizedVariableDesignation: switchSectionArm1$declaration$parenthesizedVariableDesignation
+			Object.assign(switchSectionCase$declaration, {
+				discard: switchSectionCase$declaration$discard,
+				parenthesizedVariableDesignation: switchSectionCase$declaration$parenthesizedVariableDesignation
 			} as const)
 		),
-		discard: switchSectionArm1$discard,
+		discard: switchSectionCase$discard,
 		recursive: Object.freeze(
-			Object.assign(switchSectionArm1$recursive, {
-				discard: switchSectionArm1$recursive$discard,
-				parenthesizedVariableDesignation: switchSectionArm1$recursive$parenthesizedVariableDesignation
+			Object.assign(switchSectionCase$recursive, {
+				discard: switchSectionCase$recursive$discard,
+				parenthesizedVariableDesignation: switchSectionCase$recursive$parenthesizedVariableDesignation
 			} as const)
 		),
 		var: Object.freeze(
-			Object.assign(switchSectionArm1$var, {
-				discard: switchSectionArm1$var$discard,
-				parenthesizedVariableDesignation: switchSectionArm1$var$parenthesizedVariableDesignation
+			Object.assign(switchSectionCase$var, {
+				discard: switchSectionCase$var$discard,
+				parenthesizedVariableDesignation: switchSectionCase$var$parenthesizedVariableDesignation
 			} as const)
 		),
-		negated: switchSectionArm1$negated,
+		negated: switchSectionCase$negated,
 		parenthesizedWithDesignation: Object.freeze(
-			Object.assign(switchSectionArm1$parenthesizedWithDesignation, {
-				discard: switchSectionArm1$parenthesizedWithDesignation$discard,
+			Object.assign(switchSectionCase$parenthesizedWithDesignation, {
+				discard: switchSectionCase$parenthesizedWithDesignation$discard,
 				parenthesizedVariableDesignation:
-					switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation
+					switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation
 			} as const)
 		),
-		parenthesized: switchSectionArm1$parenthesized,
-		relational: switchSectionArm1$relational,
-		or: switchSectionArm1$or,
-		and: switchSectionArm1$and,
-		list: switchSectionArm1$list,
-		type: switchSectionArm1$type
+		parenthesized: switchSectionCase$parenthesized,
+		relational: switchSectionCase$relational,
+		or: switchSectionCase$or,
+		and: switchSectionCase$and,
+		list: switchSectionCase$list,
+		type: switchSectionCase$type
 	} as const);
-	const switchSectionArm2$switchSectionArm1: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1'] =
-		K.switchSectionArm2$switchSectionArm1(F.buildSwitchSectionArm2, $at('buildSwitchSectionArm1'));
-	const switchSectionArm2$switchSectionArm1$constant: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$constant'] =
-		K.switchSectionArm2$switchSectionArm1$constant(F.buildSwitchSectionArm2, switchSectionArm1.constant);
-	const switchSectionArm2$switchSectionArm1$declaration: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$declaration'] =
-		K.switchSectionArm2$switchSectionArm1$declaration(F.buildSwitchSectionArm2, switchSectionArm1.declaration);
-	const switchSectionArm2$switchSectionArm1$discard: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$discard'] =
-		K.switchSectionArm2$switchSectionArm1$discard(F.buildSwitchSectionArm2, switchSectionArm1.discard);
-	const switchSectionArm2$switchSectionArm1$recursive: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$recursive'] =
-		K.switchSectionArm2$switchSectionArm1$recursive(F.buildSwitchSectionArm2, switchSectionArm1.recursive);
-	const switchSectionArm2$switchSectionArm1$var: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$var'] =
-		K.switchSectionArm2$switchSectionArm1$var(F.buildSwitchSectionArm2, switchSectionArm1.var);
-	const switchSectionArm2$switchSectionArm1$negated: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$negated'] =
-		K.switchSectionArm2$switchSectionArm1$negated(F.buildSwitchSectionArm2, switchSectionArm1.negated);
-	const switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation'] =
-		K.switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation(
-			F.buildSwitchSectionArm2,
-			switchSectionArm1.parenthesizedWithDesignation
-		);
-	const switchSectionArm2$switchSectionArm1$parenthesized: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$parenthesized'] =
-		K.switchSectionArm2$switchSectionArm1$parenthesized(F.buildSwitchSectionArm2, switchSectionArm1.parenthesized);
-	const switchSectionArm2$switchSectionArm1$relational: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$relational'] =
-		K.switchSectionArm2$switchSectionArm1$relational(F.buildSwitchSectionArm2, switchSectionArm1.relational);
-	const switchSectionArm2$switchSectionArm1$or: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$or'] =
-		K.switchSectionArm2$switchSectionArm1$or(F.buildSwitchSectionArm2, switchSectionArm1.or);
-	const switchSectionArm2$switchSectionArm1$and: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$and'] =
-		K.switchSectionArm2$switchSectionArm1$and(F.buildSwitchSectionArm2, switchSectionArm1.and);
-	const switchSectionArm2$switchSectionArm1$list: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$list'] =
-		K.switchSectionArm2$switchSectionArm1$list(F.buildSwitchSectionArm2, switchSectionArm1.list);
-	const switchSectionArm2$switchSectionArm1$type: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$type'] =
-		K.switchSectionArm2$switchSectionArm1$type(F.buildSwitchSectionArm2, switchSectionArm1.type);
-	const switchSectionArm2$switchSectionArm1$declaration$discard: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$declaration$discard'] =
-		K.switchSectionArm2$switchSectionArm1$declaration$discard(
-			F.buildSwitchSectionArm2,
-			switchSectionArm1.declaration.discard
-		);
-	const switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'] =
-		K.switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation(
-			F.buildSwitchSectionArm2,
-			switchSectionArm1.declaration.parenthesizedVariableDesignation
-		);
-	const switchSectionArm2$switchSectionArm1$recursive$discard: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$recursive$discard'] =
-		K.switchSectionArm2$switchSectionArm1$recursive$discard(
-			F.buildSwitchSectionArm2,
-			switchSectionArm1.recursive.discard
-		);
-	const switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'] =
-		K.switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation(
-			F.buildSwitchSectionArm2,
-			switchSectionArm1.recursive.parenthesizedVariableDesignation
-		);
-	const switchSectionArm2$switchSectionArm1$var$discard: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$var$discard'] =
-		K.switchSectionArm2$switchSectionArm1$var$discard(F.buildSwitchSectionArm2, switchSectionArm1.var.discard);
-	const switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation'] =
-		K.switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation(
-			F.buildSwitchSectionArm2,
-			switchSectionArm1.var.parenthesizedVariableDesignation
-		);
-	const switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard'] =
-		K.switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard(
-			F.buildSwitchSectionArm2,
-			switchSectionArm1.parenthesizedWithDesignation.discard
-		);
-	const switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'] =
-		K.switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation(
-			F.buildSwitchSectionArm2,
-			switchSectionArm1.parenthesizedWithDesignation.parenthesizedVariableDesignation
-		);
-	const switchSectionArm2: Overlay.Routes<Builders>['switchSectionArm2'] = Object.freeze({
-		switchSectionArm1: Object.freeze(
-			Object.assign(switchSectionArm2$switchSectionArm1, {
-				constant: switchSectionArm2$switchSectionArm1$constant,
-				declaration: Object.freeze(
-					Object.assign(switchSectionArm2$switchSectionArm1$declaration, {
-						discard: switchSectionArm2$switchSectionArm1$declaration$discard,
-						parenthesizedVariableDesignation:
-							switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation
-					} as const)
-				),
-				discard: switchSectionArm2$switchSectionArm1$discard,
-				recursive: Object.freeze(
-					Object.assign(switchSectionArm2$switchSectionArm1$recursive, {
-						discard: switchSectionArm2$switchSectionArm1$recursive$discard,
-						parenthesizedVariableDesignation:
-							switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation
-					} as const)
-				),
-				var: Object.freeze(
-					Object.assign(switchSectionArm2$switchSectionArm1$var, {
-						discard: switchSectionArm2$switchSectionArm1$var$discard,
-						parenthesizedVariableDesignation: switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation
-					} as const)
-				),
-				negated: switchSectionArm2$switchSectionArm1$negated,
-				parenthesizedWithDesignation: Object.freeze(
-					Object.assign(switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation, {
-						discard: switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard,
-						parenthesizedVariableDesignation:
-							switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation
-					} as const)
-				),
-				parenthesized: switchSectionArm2$switchSectionArm1$parenthesized,
-				relational: switchSectionArm2$switchSectionArm1$relational,
-				or: switchSectionArm2$switchSectionArm1$or,
-				and: switchSectionArm2$switchSectionArm1$and,
-				list: switchSectionArm2$switchSectionArm1$list,
-				type: switchSectionArm2$switchSectionArm1$type
-			} as const)
-		)
-	} as const);
-	const switchSection$arm2: Overlay.Routes<Builders>['switchSection$arm2'] = K.switchSection$arm2(
+	const switchSection$case: Overlay.Routes<Builders>['switchSection$case'] = K.switchSection$case(
 		$at('buildSwitchSection'),
-		$at('buildSwitchSectionArm2')
+		$at('buildSwitchSectionCase')
 	);
 	const switchSection$default: Overlay.Routes<Builders>['switchSection$default'] = K.switchSection$default(
 		$at('buildSwitchSection'),
 		TSKindId.SwitchSection,
-		{ switchSectionArm2: TSKindId.DefaultKeyword },
+		{ switchSectionCase: TSKindId.DefaultKeyword },
 		$loose
 	);
-	const switchSection$arm2$switchSectionArm1: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1'] =
-		K.switchSection$arm2$switchSectionArm1($at('buildSwitchSection'), switchSectionArm2.switchSectionArm1);
-	const switchSection$arm2$switchSectionArm1$constant: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$constant'] =
-		K.switchSection$arm2$switchSectionArm1$constant(
+	const switchSection$case$constant: Overlay.Routes<Builders>['switchSection$case$constant'] =
+		K.switchSection$case$constant($at('buildSwitchSection'), switchSectionCase.constant);
+	const switchSection$case$declaration: Overlay.Routes<Builders>['switchSection$case$declaration'] =
+		K.switchSection$case$declaration($at('buildSwitchSection'), switchSectionCase.declaration);
+	const switchSection$case$discard: Overlay.Routes<Builders>['switchSection$case$discard'] =
+		K.switchSection$case$discard($at('buildSwitchSection'), switchSectionCase.discard);
+	const switchSection$case$recursive: Overlay.Routes<Builders>['switchSection$case$recursive'] =
+		K.switchSection$case$recursive($at('buildSwitchSection'), switchSectionCase.recursive);
+	const switchSection$case$var: Overlay.Routes<Builders>['switchSection$case$var'] = K.switchSection$case$var(
+		$at('buildSwitchSection'),
+		switchSectionCase.var
+	);
+	const switchSection$case$negated: Overlay.Routes<Builders>['switchSection$case$negated'] =
+		K.switchSection$case$negated($at('buildSwitchSection'), switchSectionCase.negated);
+	const switchSection$case$parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation'] =
+		K.switchSection$case$parenthesizedWithDesignation(
 			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.constant
+			switchSectionCase.parenthesizedWithDesignation
 		);
-	const switchSection$arm2$switchSectionArm1$declaration: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$declaration'] =
-		K.switchSection$arm2$switchSectionArm1$declaration(
+	const switchSection$case$parenthesized: Overlay.Routes<Builders>['switchSection$case$parenthesized'] =
+		K.switchSection$case$parenthesized($at('buildSwitchSection'), switchSectionCase.parenthesized);
+	const switchSection$case$relational: Overlay.Routes<Builders>['switchSection$case$relational'] =
+		K.switchSection$case$relational($at('buildSwitchSection'), switchSectionCase.relational);
+	const switchSection$case$or: Overlay.Routes<Builders>['switchSection$case$or'] = K.switchSection$case$or(
+		$at('buildSwitchSection'),
+		switchSectionCase.or
+	);
+	const switchSection$case$and: Overlay.Routes<Builders>['switchSection$case$and'] = K.switchSection$case$and(
+		$at('buildSwitchSection'),
+		switchSectionCase.and
+	);
+	const switchSection$case$list: Overlay.Routes<Builders>['switchSection$case$list'] = K.switchSection$case$list(
+		$at('buildSwitchSection'),
+		switchSectionCase.list
+	);
+	const switchSection$case$type: Overlay.Routes<Builders>['switchSection$case$type'] = K.switchSection$case$type(
+		$at('buildSwitchSection'),
+		switchSectionCase.type
+	);
+	const switchSection$case$declaration$discard: Overlay.Routes<Builders>['switchSection$case$declaration$discard'] =
+		K.switchSection$case$declaration$discard($at('buildSwitchSection'), switchSectionCase.declaration.discard);
+	const switchSection$case$declaration$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$declaration$parenthesizedVariableDesignation'] =
+		K.switchSection$case$declaration$parenthesizedVariableDesignation(
 			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.declaration
+			switchSectionCase.declaration.parenthesizedVariableDesignation
 		);
-	const switchSection$arm2$switchSectionArm1$discard: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$discard'] =
-		K.switchSection$arm2$switchSectionArm1$discard(
+	const switchSection$case$recursive$discard: Overlay.Routes<Builders>['switchSection$case$recursive$discard'] =
+		K.switchSection$case$recursive$discard($at('buildSwitchSection'), switchSectionCase.recursive.discard);
+	const switchSection$case$recursive$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$recursive$parenthesizedVariableDesignation'] =
+		K.switchSection$case$recursive$parenthesizedVariableDesignation(
 			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.discard
+			switchSectionCase.recursive.parenthesizedVariableDesignation
 		);
-	const switchSection$arm2$switchSectionArm1$recursive: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$recursive'] =
-		K.switchSection$arm2$switchSectionArm1$recursive(
+	const switchSection$case$var$discard: Overlay.Routes<Builders>['switchSection$case$var$discard'] =
+		K.switchSection$case$var$discard($at('buildSwitchSection'), switchSectionCase.var.discard);
+	const switchSection$case$var$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$var$parenthesizedVariableDesignation'] =
+		K.switchSection$case$var$parenthesizedVariableDesignation(
 			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.recursive
+			switchSectionCase.var.parenthesizedVariableDesignation
 		);
-	const switchSection$arm2$switchSectionArm1$var: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$var'] =
-		K.switchSection$arm2$switchSectionArm1$var($at('buildSwitchSection'), switchSectionArm2.switchSectionArm1.var);
-	const switchSection$arm2$switchSectionArm1$negated: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$negated'] =
-		K.switchSection$arm2$switchSectionArm1$negated(
+	const switchSection$case$parenthesizedWithDesignation$discard: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$discard'] =
+		K.switchSection$case$parenthesizedWithDesignation$discard(
 			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.negated
+			switchSectionCase.parenthesizedWithDesignation.discard
 		);
-	const switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation'] =
-		K.switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation(
+	const switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation'] =
+		K.switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation(
 			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.parenthesizedWithDesignation
-		);
-	const switchSection$arm2$switchSectionArm1$parenthesized: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$parenthesized'] =
-		K.switchSection$arm2$switchSectionArm1$parenthesized(
-			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.parenthesized
-		);
-	const switchSection$arm2$switchSectionArm1$relational: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$relational'] =
-		K.switchSection$arm2$switchSectionArm1$relational(
-			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.relational
-		);
-	const switchSection$arm2$switchSectionArm1$or: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$or'] =
-		K.switchSection$arm2$switchSectionArm1$or($at('buildSwitchSection'), switchSectionArm2.switchSectionArm1.or);
-	const switchSection$arm2$switchSectionArm1$and: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$and'] =
-		K.switchSection$arm2$switchSectionArm1$and($at('buildSwitchSection'), switchSectionArm2.switchSectionArm1.and);
-	const switchSection$arm2$switchSectionArm1$list: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$list'] =
-		K.switchSection$arm2$switchSectionArm1$list($at('buildSwitchSection'), switchSectionArm2.switchSectionArm1.list);
-	const switchSection$arm2$switchSectionArm1$type: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$type'] =
-		K.switchSection$arm2$switchSectionArm1$type($at('buildSwitchSection'), switchSectionArm2.switchSectionArm1.type);
-	const switchSection$arm2$switchSectionArm1$declaration$discard: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$declaration$discard'] =
-		K.switchSection$arm2$switchSectionArm1$declaration$discard(
-			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.declaration.discard
-		);
-	const switchSection$arm2$switchSectionArm1$declaration$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$declaration$parenthesizedVariableDesignation'] =
-		K.switchSection$arm2$switchSectionArm1$declaration$parenthesizedVariableDesignation(
-			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.declaration.parenthesizedVariableDesignation
-		);
-	const switchSection$arm2$switchSectionArm1$recursive$discard: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$recursive$discard'] =
-		K.switchSection$arm2$switchSectionArm1$recursive$discard(
-			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.recursive.discard
-		);
-	const switchSection$arm2$switchSectionArm1$recursive$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$recursive$parenthesizedVariableDesignation'] =
-		K.switchSection$arm2$switchSectionArm1$recursive$parenthesizedVariableDesignation(
-			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.recursive.parenthesizedVariableDesignation
-		);
-	const switchSection$arm2$switchSectionArm1$var$discard: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$var$discard'] =
-		K.switchSection$arm2$switchSectionArm1$var$discard(
-			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.var.discard
-		);
-	const switchSection$arm2$switchSectionArm1$var$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$var$parenthesizedVariableDesignation'] =
-		K.switchSection$arm2$switchSectionArm1$var$parenthesizedVariableDesignation(
-			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.var.parenthesizedVariableDesignation
-		);
-	const switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$discard: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$discard'] =
-		K.switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$discard(
-			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.parenthesizedWithDesignation.discard
-		);
-	const switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation'] =
-		K.switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation(
-			$at('buildSwitchSection'),
-			switchSectionArm2.switchSectionArm1.parenthesizedWithDesignation.parenthesizedVariableDesignation
+			switchSectionCase.parenthesizedWithDesignation.parenthesizedVariableDesignation
 		);
 	const switchSection: Overlay.Routes<Builders>['switchSection'] = Object.freeze(
 		Object.assign(delegate($at('buildSwitchSection')), {
-			arm2: Object.freeze(
-				Object.assign(switchSection$arm2, {
-					switchSectionArm1: Object.freeze(
-						Object.assign(switchSection$arm2$switchSectionArm1, {
-							constant: switchSection$arm2$switchSectionArm1$constant,
-							declaration: Object.freeze(
-								Object.assign(switchSection$arm2$switchSectionArm1$declaration, {
-									discard: switchSection$arm2$switchSectionArm1$declaration$discard,
-									parenthesizedVariableDesignation:
-										switchSection$arm2$switchSectionArm1$declaration$parenthesizedVariableDesignation
-								} as const)
-							),
-							discard: switchSection$arm2$switchSectionArm1$discard,
-							recursive: Object.freeze(
-								Object.assign(switchSection$arm2$switchSectionArm1$recursive, {
-									discard: switchSection$arm2$switchSectionArm1$recursive$discard,
-									parenthesizedVariableDesignation:
-										switchSection$arm2$switchSectionArm1$recursive$parenthesizedVariableDesignation
-								} as const)
-							),
-							var: Object.freeze(
-								Object.assign(switchSection$arm2$switchSectionArm1$var, {
-									discard: switchSection$arm2$switchSectionArm1$var$discard,
-									parenthesizedVariableDesignation:
-										switchSection$arm2$switchSectionArm1$var$parenthesizedVariableDesignation
-								} as const)
-							),
-							negated: switchSection$arm2$switchSectionArm1$negated,
-							parenthesizedWithDesignation: Object.freeze(
-								Object.assign(switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation, {
-									discard: switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$discard,
-									parenthesizedVariableDesignation:
-										switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation
-								} as const)
-							),
-							parenthesized: switchSection$arm2$switchSectionArm1$parenthesized,
-							relational: switchSection$arm2$switchSectionArm1$relational,
-							or: switchSection$arm2$switchSectionArm1$or,
-							and: switchSection$arm2$switchSectionArm1$and,
-							list: switchSection$arm2$switchSectionArm1$list,
-							type: switchSection$arm2$switchSectionArm1$type
+			case: Object.freeze(
+				Object.assign(switchSection$case, {
+					constant: switchSection$case$constant,
+					declaration: Object.freeze(
+						Object.assign(switchSection$case$declaration, {
+							discard: switchSection$case$declaration$discard,
+							parenthesizedVariableDesignation: switchSection$case$declaration$parenthesizedVariableDesignation
 						} as const)
-					)
+					),
+					discard: switchSection$case$discard,
+					recursive: Object.freeze(
+						Object.assign(switchSection$case$recursive, {
+							discard: switchSection$case$recursive$discard,
+							parenthesizedVariableDesignation: switchSection$case$recursive$parenthesizedVariableDesignation
+						} as const)
+					),
+					var: Object.freeze(
+						Object.assign(switchSection$case$var, {
+							discard: switchSection$case$var$discard,
+							parenthesizedVariableDesignation: switchSection$case$var$parenthesizedVariableDesignation
+						} as const)
+					),
+					negated: switchSection$case$negated,
+					parenthesizedWithDesignation: Object.freeze(
+						Object.assign(switchSection$case$parenthesizedWithDesignation, {
+							discard: switchSection$case$parenthesizedWithDesignation$discard,
+							parenthesizedVariableDesignation:
+								switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation
+						} as const)
+					),
+					parenthesized: switchSection$case$parenthesized,
+					relational: switchSection$case$relational,
+					or: switchSection$case$or,
+					and: switchSection$case$and,
+					list: switchSection$case$list,
+					type: switchSection$case$type
 				} as const)
 			),
 			default: switchSection$default

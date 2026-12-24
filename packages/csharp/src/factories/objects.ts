@@ -8387,30 +8387,30 @@ export function objectSwitchBody$with$switchSections(this: WithMembers, ...args:
 }
 
 export function buildSwitchSection<
-	SwitchSectionArm2Slot extends T.SwitchSection.Config['switchSectionArm2'],
+	SwitchSectionCaseSlot extends T.SwitchSection.Config['switchSectionCase'],
 	StatementsSlot extends T.SwitchSection.Config['statements']
 >(
 	config: RefusingConfig<
 		T.SwitchSection.Config,
-		{ switchSectionArm2: SwitchSectionArm2Slot; statements: StatementsSlot }
+		{ switchSectionCase: SwitchSectionCaseSlot; statements: StatementsSlot }
 	>
 ): T.SwitchSection.Bound;
 export function buildSwitchSection(config: T.SwitchSection.Config): T.SwitchSection.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchSection, [config]);
-	const _switch_section_arm2 = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_arm2']>>(
-		config.switchSectionArm2
+	const _switch_section_case = kindIdStorage<NonNullable<T.SwitchSection['_switch_section_case']>>(
+		config.switchSectionCase
 	);
 	const _statements = listStorage<NonNullable<T.SwitchSection['_statements']>>(config.statements ?? [], kindIdStorage);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'switch_section', { switchSectionArm2: _switch_section_arm2, statements: _statements });
+		admitChildren(handle, 'switch_section', { switchSectionCase: _switch_section_case, statements: _statements });
 	const node = {
 		$type: TSKindId.SwitchSection as const,
-		_switch_section_arm2,
+		_switch_section_case,
 		_statements,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		switchSectionArm2: objectSwitchSection$switchSectionArm2,
+		switchSectionCase: objectSwitchSection$switchSectionCase,
 		statements: objectSwitchSection$statements,
 		$render: objectRender,
 		toString: handleToString,
@@ -8425,7 +8425,7 @@ export function buildSwitchSection(config: T.SwitchSection.Config): T.SwitchSect
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		switchSectionArm2: objectSwitchSection$with$switchSectionArm2,
+		switchSectionCase: objectSwitchSection$with$switchSectionCase,
 		statements: objectSwitchSection$with$statements,
 		[RECEIVER]: node
 	};
@@ -8437,9 +8437,9 @@ function buildSwitchSection$with(node: Held, setter: string, args: readonly unkn
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.SwitchSection.Config;
 	switch (setter) {
-		case 'switchSectionArm2':
-			return applySetter(args, (value: Admit<NonNullable<T.SwitchSection.Config>['switchSectionArm2']>) =>
-				rebuilt(node, handle, () => buildSwitchSection({ ...config, switchSectionArm2: value }))
+		case 'switchSectionCase':
+			return applySetter(args, (value: Admit<NonNullable<T.SwitchSection.Config>['switchSectionCase']>) =>
+				rebuilt(node, handle, () => buildSwitchSection({ ...config, switchSectionCase: value }))
 			);
 		case 'statements':
 			return applySetter(
@@ -8453,14 +8453,14 @@ function buildSwitchSection$with(node: Held, setter: string, args: readonly unkn
 	}
 	throw new Error(`switch_section has no $with.${setter}`);
 }
-export function objectSwitchSection$switchSectionArm2(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_switch_section_arm2');
+export function objectSwitchSection$switchSectionCase(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_switch_section_case');
 }
 export function objectSwitchSection$statements(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlots(this, '_statements');
 }
-export function objectSwitchSection$with$switchSectionArm2(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'switchSectionArm2', args);
+export function objectSwitchSection$with$switchSectionCase(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'switchSectionCase', args);
 }
 export function objectSwitchSection$with$statements(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'statements', args);
@@ -11663,7 +11663,7 @@ export function buildPointerIndirectionExpression<
 		| T.PointerIndirectionExpression
 	>
 >(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerIndirectionExpression, 'unaryOperand'>>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerIndirectionExpression, 'expression'>>
 ): T.PointerIndirectionExpression.Bound;
 export function buildPointerIndirectionExpression(
 	value: Admit<
@@ -11703,15 +11703,15 @@ export function buildPointerIndirectionExpression(
 		| T.PointerIndirectionExpression
 	>
 ): T.PointerIndirectionExpression.Bound {
-	const _unary_operand = kindIdStorage<NonNullable<T.PointerIndirectionExpression['_unary_operand']>>(value);
+	const _expression = kindIdStorage<NonNullable<T.PointerIndirectionExpression['_expression']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'pointer_indirection_expression', { unaryOperand: _unary_operand });
+	if (handle !== undefined) admitChildren(handle, 'pointer_indirection_expression', { expression: _expression });
 	const node = {
 		$type: TSKindId.PointerIndirectionExpression as const,
-		_unary_operand,
+		_expression,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		unaryOperand: objectPointerIndirectionExpression$unaryOperand,
+		expression: objectPointerIndirectionExpression$expression,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11723,7 +11723,7 @@ export function buildPointerIndirectionExpression(
 		[WITH]: buildPointerIndirectionExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { unaryOperand: objectPointerIndirectionExpression$with$unaryOperand, [RECEIVER]: node };
+	node.$with = { expression: objectPointerIndirectionExpression$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PointerIndirectionExpression.Bound;
 }
@@ -11731,7 +11731,7 @@ export function buildPointerIndirectionExpression(
 function buildPointerIndirectionExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'unaryOperand':
+		case 'expression':
 			return applySetter(
 				args,
 				(
@@ -11778,13 +11778,11 @@ function buildPointerIndirectionExpression$with(node: Held, setter: string, args
 	}
 	throw new Error(`pointer_indirection_expression has no $with.${setter}`);
 }
-export function objectPointerIndirectionExpression$unaryOperand(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_unary_operand');
+export function objectPointerIndirectionExpression$expression(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_expression');
 }
-export function objectPointerIndirectionExpression$with$unaryOperand(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'unaryOperand', args);
+export function objectPointerIndirectionExpression$with$expression(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'expression', args);
 }
 
 export function buildQueryExpression<
@@ -21434,138 +21432,6 @@ export function objectForStatementConditionsInitializer$with$contents(this: With
 	return callSetter(this, 'contents', args);
 }
 
-export function buildSwitchSectionArm1<
-	PatternSlot extends T.SwitchSectionArm1.Config['pattern'],
-	WhenClauseSlot extends T.SwitchSectionArm1.Config['whenClause']
->(
-	config: RefusingConfig<T.SwitchSectionArm1.Config, { pattern: PatternSlot; whenClause: WhenClauseSlot }>
-): T.SwitchSectionArm1.Bound;
-export function buildSwitchSectionArm1(config: T.SwitchSectionArm1.Config): T.SwitchSectionArm1.Bound {
-	currentHandle()?.admit?.(TSKindId.SwitchSectionArm1, [config]);
-	const _pattern = kindIdStorage<NonNullable<T.SwitchSectionArm1['_pattern']>>(config.pattern);
-	const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'switch_section_arm1', { pattern: _pattern, whenClause: _when_clause });
-	const node = {
-		$type: TSKindId.SwitchSectionArm1 as const,
-		_pattern,
-		_when_clause,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		pattern: objectSwitchSectionArm1$pattern,
-		whenClause: objectSwitchSectionArm1$whenClause,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildSwitchSectionArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		pattern: objectSwitchSectionArm1$with$pattern,
-		whenClause: objectSwitchSectionArm1$with$whenClause,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.SwitchSectionArm1.Bound;
-}
-
-function buildSwitchSectionArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.SwitchSectionArm1.Config;
-	switch (setter) {
-		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.SwitchSectionArm1.Config>['pattern']>) =>
-				rebuilt(node, handle, () => buildSwitchSectionArm1({ ...config, pattern: value }))
-			);
-		case 'whenClause':
-			return hoistedWith(
-				node,
-				'whenClause',
-				'_when_clause',
-				'expression',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.SwitchSectionArm1.Config>['whenClause']>) =>
-						rebuilt(node, handle, () => buildSwitchSectionArm1({ ...config, whenClause: value }))
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildWhenClause(v), TSKindId.WhenClause)),
-				TSKindId.WhenClause
-			);
-	}
-	throw new Error(`switch_section_arm1 has no $with.${setter}`);
-}
-export function objectSwitchSectionArm1$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_pattern');
-}
-const objectSwitchSectionArm1$whenClause$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
-export function objectSwitchSectionArm1$whenClause(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_when_clause'), objectSwitchSectionArm1$whenClause$hops, false);
-}
-export function objectSwitchSectionArm1$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'pattern', args);
-}
-export function objectSwitchSectionArm1$with$whenClause(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'whenClause', args);
-}
-
-export function buildSwitchSectionArm2<V extends Admit<T.SwitchSectionArm1>>(
-	value: V & RefuseUndeclared<V>
-): T.SwitchSectionArm2.Bound;
-export function buildSwitchSectionArm2(value: Admit<T.SwitchSectionArm1>): T.SwitchSectionArm2.Bound {
-	const _switch_section_arm1 = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'switch_section_arm2', { switchSectionArm1: _switch_section_arm1 });
-	const node = {
-		$type: TSKindId.SwitchSectionArm2 as const,
-		_switch_section_arm1,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		switchSectionArm1: objectSwitchSectionArm2$switchSectionArm1,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildSwitchSectionArm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { switchSectionArm1: objectSwitchSectionArm2$with$switchSectionArm1, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.SwitchSectionArm2.Bound;
-}
-
-function buildSwitchSectionArm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'switchSectionArm1':
-			return applySetter(args, (value: Admit<T.SwitchSectionArm1>) =>
-				rebuilt(node, handle, () => buildSwitchSectionArm2(value))
-			);
-	}
-	throw new Error(`switch_section_arm2 has no $with.${setter}`);
-}
-export function objectSwitchSectionArm2$switchSectionArm1(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_switch_section_arm1');
-}
-export function objectSwitchSectionArm2$with$switchSectionArm1(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'switchSectionArm1', args);
-}
-
 export function buildListPatternElements<A extends NonEmptyArgs<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternElements>;
@@ -24902,6 +24768,92 @@ export function objectUsingDirectiveAlias$with$type(this: WithMembers, ...args: 
 	return callSetter(this, 'type', args);
 }
 
+export function buildSwitchSectionCase<
+	PatternSlot extends T.SwitchSectionCase.Config['pattern'],
+	WhenClauseSlot extends T.SwitchSectionCase.Config['whenClause']
+>(
+	config: RefusingConfig<T.SwitchSectionCase.Config, { pattern: PatternSlot; whenClause: WhenClauseSlot }>
+): T.SwitchSectionCase.Bound;
+export function buildSwitchSectionCase(config: T.SwitchSectionCase.Config): T.SwitchSectionCase.Bound {
+	currentHandle()?.admit?.(TSKindId.SwitchSectionCase, [config]);
+	const _pattern = kindIdStorage<NonNullable<T.SwitchSectionCase['_pattern']>>(config.pattern);
+	const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'switch_section_case', { pattern: _pattern, whenClause: _when_clause });
+	const node = {
+		$type: TSKindId.SwitchSectionCase as const,
+		_pattern,
+		_when_clause,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		pattern: objectSwitchSectionCase$pattern,
+		whenClause: objectSwitchSectionCase$whenClause,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildSwitchSectionCase$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		pattern: objectSwitchSectionCase$with$pattern,
+		whenClause: objectSwitchSectionCase$with$whenClause,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.SwitchSectionCase.Bound;
+}
+
+function buildSwitchSectionCase$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.SwitchSectionCase.Config;
+	switch (setter) {
+		case 'pattern':
+			return applySetter(args, (value: Admit<NonNullable<T.SwitchSectionCase.Config>['pattern']>) =>
+				rebuilt(node, handle, () => buildSwitchSectionCase({ ...config, pattern: value }))
+			);
+		case 'whenClause':
+			return hoistedWith(
+				node,
+				'whenClause',
+				'_when_clause',
+				'expression',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.SwitchSectionCase.Config>['whenClause']>) =>
+						rebuilt(node, handle, () => buildSwitchSectionCase({ ...config, whenClause: value }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildWhenClause(v), TSKindId.WhenClause)),
+				TSKindId.WhenClause
+			);
+	}
+	throw new Error(`switch_section_case has no $with.${setter}`);
+}
+export function objectSwitchSectionCase$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_pattern');
+}
+const objectSwitchSectionCase$whenClause$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
+export function objectSwitchSectionCase$whenClause(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_when_clause'), objectSwitchSectionCase$whenClause$hops, false);
+}
+export function objectSwitchSectionCase$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'pattern', args);
+}
+export function objectSwitchSectionCase$with$whenClause(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'whenClause', args);
+}
+
 export function buildInterpolationRegularStart(text: string): LeafLiteral<T.InterpolationRegularStart.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`interpolation_regular_start: text must be a string: ${describeValue(text)}`);
@@ -25655,8 +25607,6 @@ export type FluentKindMap = {
 	enum_member_declaration_list_elements: T.EnumMemberDeclarationListElements.Bound;
 	arguments: T.Arguments.Bound;
 	for_statement_conditions_initializer: T.ForStatementConditionsInitializer.Bound;
-	switch_section_arm1: T.SwitchSectionArm1.Bound;
-	switch_section_arm2: T.SwitchSectionArm2.Bound;
 	list_pattern_elements: T.ListPatternElements.Bound;
 	subpatterns: T.Subpatterns.Bound;
 	switch_expression_arms: T.SwitchExpressionArms.Bound;
@@ -25694,6 +25644,7 @@ export type FluentKindMap = {
 	record_base_names: T.RecordBaseNames.Bound;
 	record_base_primary_constructor: T.RecordBasePrimaryConstructor.Bound;
 	using_directive_alias: T.UsingDirectiveAlias.Bound;
+	switch_section_case: T.SwitchSectionCase.Bound;
 	interpolation_regular_start: T.InterpolationRegularStart;
 	interpolation_verbatim_start: T.InterpolationVerbatimStart;
 	interpolation_raw_start: T.InterpolationRawStart;
@@ -25951,8 +25902,6 @@ export const _factoryMap = {
 	enum_member_declaration_list_elements: buildEnumMemberDeclarationListElements,
 	arguments: buildArguments,
 	for_statement_conditions_initializer: buildForStatementConditionsInitializer,
-	switch_section_arm1: buildSwitchSectionArm1,
-	switch_section_arm2: buildSwitchSectionArm2,
 	list_pattern_elements: buildListPatternElements,
 	subpatterns: buildSubpatterns,
 	switch_expression_arms: buildSwitchExpressionArms,
@@ -25990,6 +25939,7 @@ export const _factoryMap = {
 	record_base_names: buildRecordBaseNames,
 	record_base_primary_constructor: buildRecordBasePrimaryConstructor,
 	using_directive_alias: buildUsingDirectiveAlias,
+	switch_section_case: buildSwitchSectionCase,
 	interpolation_regular_start: buildInterpolationRegularStart,
 	interpolation_verbatim_start: buildInterpolationVerbatimStart,
 	interpolation_raw_start: buildInterpolationRawStart,

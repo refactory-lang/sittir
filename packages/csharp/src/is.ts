@@ -1602,25 +1602,14 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.SwitchSection;
 		};
-		readonly arm2: {
-			<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.SwitchSection;
-			};
-			switchSectionArm1<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.SwitchSection;
-			};
+		case<
+			T extends {
+				readonly $type: number;
+			}
+		>(
+			v: T
+		): v is T & {
+			readonly $type: TSKindId.SwitchSection;
 		};
 	};
 	throwStatement<
@@ -3927,38 +3916,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ForStatementConditionsInitializer;
 	};
-	switchSectionArm1<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.SwitchSectionArm1;
-	};
-	switchSectionArm2<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.SwitchSectionArm2;
-	};
 	listPatternElements<
 		T extends
 			| {
@@ -4454,6 +4411,22 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.UsingDirectiveAlias;
+	};
+	switchSectionCase<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.SwitchSectionCase;
 	};
 	elementBindingExpression<
 		T extends
@@ -6605,24 +6578,24 @@ export interface IsGuards {
 	};
 }
 
-const _supertype_typeDeclaration_ids = new Set<number>([268, 270, 554, 555, 276, 278, 280]);
-const _supertype_enumDeclaration_ids = new Set<number>([554, 555]);
-const _supertype_recordBase_ids = new Set<number>([560, 561]);
-const _supertype_declarationListBody_ids = new Set<number>([556, 557]);
-const _supertype_typeParameterConstraint_ids = new Set<number>([549, 550, 551, 552, 553]);
+const _supertype_typeDeclaration_ids = new Set<number>([268, 270, 552, 553, 276, 278, 280]);
+const _supertype_enumDeclaration_ids = new Set<number>([552, 553]);
+const _supertype_recordBase_ids = new Set<number>([558, 559]);
+const _supertype_declarationListBody_ids = new Set<number>([554, 555]);
+const _supertype_typeParameterConstraint_ids = new Set<number>([547, 548, 549, 550, 551]);
 const _supertype_declaration_ids = new Set<number>([
-	268, 270, 554, 555, 278, 296, 300, 301, 302, 280, 297, 299, 305, 276, 265, 292, 293, 307, 257, 486
+	268, 270, 552, 553, 278, 296, 300, 301, 302, 280, 297, 299, 305, 276, 265, 292, 293, 307, 257, 486
 ]);
-const _supertype_typeArgumentList_ids = new Set<number>([558, 559]);
+const _supertype_typeArgumentList_ids = new Set<number>([556, 557]);
 const _supertype_type_ids = new Set<number>([
 	331, 332, 325, 327, 1, 328, 335, 336, 338, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93,
 	346, 342, 344
 ]);
 const _supertype_statement_ids = new Set<number>([
-	316, 349, 350, 351, 352, 353, 354, 355, 356, 358, 359, 360, 547, 548, 364, 365, 370, 371, 372, 374, 375, 376, 377,
+	316, 349, 350, 351, 352, 353, 354, 355, 356, 358, 359, 360, 545, 546, 364, 365, 370, 371, 372, 374, 375, 376, 377,
 	378, 379, 489
 ]);
-const _supertype_switchStatement_ids = new Set<number>([547, 548]);
+const _supertype_switchStatement_ids = new Set<number>([545, 546]);
 const _supertype_pattern_ids = new Set<number>([383, 396, 113, 388, 385, 393, 382, 384, 392, 395, 394, 387, 386]);
 const _supertype_expression_ids = new Set<number>([
 	69, 404, 437, 422, 423, 163, 479, 197, 198, 199, 200, 201, 202, 203, 172, 173, 482, 170, 484, 403, 429, 405, 406, 434,
@@ -6860,8 +6833,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_TupleType_guard = _g(TSKindId.TupleType);
 	const _kind_TupleElement_guard = _g(TSKindId.TupleElement);
 	const _kind_SwitchBody_guard = _g(TSKindId.SwitchBody);
-	const _kind_SwitchSectionArm1_guard = _g(TSKindId.SwitchSectionArm1);
-	const _kind_SwitchSectionArm2_guard = _g(TSKindId.SwitchSectionArm2);
+	const _kind_SwitchSectionCase_guard = _g(TSKindId.SwitchSectionCase);
 	const _kind_SwitchSection_guard = _g(TSKindId.SwitchSection);
 	const _kind_CatchClause_guard = _g(TSKindId.CatchClause);
 	const _kind_CatchDeclaration_guard = _g(TSKindId.CatchDeclaration);
@@ -7035,13 +7007,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm: _at(_kind_CallingConvention_guard, 'callingConventionArm', _kind_CallingConventionArm_guard)
 	});
 	const _form_SwitchSection_guard = _vg(_g(TSKindId.SwitchSection), {
-		arm2: _at(
-			_kind_SwitchSection_guard,
-			'switchSectionArm2',
-			_vg(_g(TSKindId.SwitchSectionArm2), {
-				switchSectionArm1: _at(_kind_SwitchSectionArm2_guard, 'switchSectionArm1', _kind_SwitchSectionArm1_guard)
-			})
-		)
+		case: _at(_kind_SwitchSection_guard, 'switchSectionCase', _kind_SwitchSectionCase_guard)
 	});
 	const _form_Subpattern_guard = _vg(_g(TSKindId.Subpattern), {
 		arm: _at(_kind_Subpattern_guard, 'subpatternArm', _kind_SubpatternArm_guard)
@@ -7417,8 +7383,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		enumMemberDeclarationListElements: _kind_EnumMemberDeclarationListElements_guard,
 		arguments: _kind_Arguments_guard,
 		forStatementConditionsInitializer: _kind_ForStatementConditionsInitializer_guard,
-		switchSectionArm1: _kind_SwitchSectionArm1_guard,
-		switchSectionArm2: _kind_SwitchSectionArm2_guard,
 		listPatternElements: _kind_ListPatternElements_guard,
 		subpatterns: _kind_Subpatterns_guard,
 		switchExpressionArms: _kind_SwitchExpressionArms_guard,
@@ -7450,6 +7414,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		recordBaseNames: _kind_RecordBaseNames_guard,
 		recordBasePrimaryConstructor: _kind_RecordBasePrimaryConstructor_guard,
 		usingDirectiveAlias: _kind_UsingDirectiveAlias_guard,
+		switchSectionCase: _kind_SwitchSectionCase_guard,
 		elementBindingExpression: _kind_ElementBindingExpression_guard,
 		kind: (
 			v: {

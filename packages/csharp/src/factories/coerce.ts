@@ -373,19 +373,19 @@ function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object
 	return optioned(_untagged(kind, rest), options);
 }
 
-function _resolveByKind<K extends keyof _FromMap>(
-	kind: K,
+function _resolveByKind(
+	kind: keyof _FromMap,
 	rest: _LooseFieldInput,
 	options?: object,
 	refused?: ReadonlyMap<string, string>,
 	where?: string
-): ReturnType<_FromMap[K]> {
+): AnyUntypedNode | number {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
-	if (typeof text === 'string') return _buildGuardedText(text, kind, refused, where) as ReturnType<_FromMap[K]>;
+	if (typeof text === 'string') return _buildGuardedText(text, kind, refused, where) as AnyUntypedNode | number;
 	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
-		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
-	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
+		return _buildWithOptions(kind, rest, options) as AnyUntypedNode | number;
+	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => AnyUntypedNode | number;
 	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "\u2026" }`);
@@ -484,7 +484,7 @@ const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 151, 152, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163,
 	164, 167, 172, 173, 174, 176, 177, 178, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194,
 	196, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231,
-	232, 245, 246, 247, 248, 249, 250, 251, 252, 291, 331, 349, 351, 353, 545, 550, 551, 552, 557
+	232, 245, 246, 247, 248, 249, 250, 251, 252, 291, 331, 349, 351, 353, 543, 548, 549, 550, 555
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	global_statement: new Set([
@@ -493,7 +493,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		350, 351, 352, 353, 354, 355, 356, 358, 359, 360, 364, 365, 370, 371, 372, 374, 375, 376, 377, 378, 379, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 489, 492, 524, 525, 526, 538, 547, 548
+		484, 489, 492, 522, 523, 524, 536, 545, 546
 	]),
 	extern_alias_directive: new Set([1]),
 	file_scoped_namespace_declaration: new Set([1, 325, 327, 328]),
@@ -504,14 +504,14 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	bracketed_argument_list: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 315, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403,
 		404, 405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449,
 		452, 453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477,
-		479, 482, 484, 492, 517, 524, 525, 526, 538
+		479, 482, 484, 492, 517, 522, 523, 524, 536
 	]),
 	nullable_type: new Set([
 		1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 325, 327, 328, 332, 346
@@ -519,42 +519,42 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	pointer_type: new Set([
 		1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 325, 327, 328, 332, 335, 336, 338, 346
 	]),
-	calling_convention: new Set([534]),
+	calling_convention: new Set([532]),
 	scoped_type: new Set([1, 325, 327, 328, 342]),
 	expression_statement: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	return_statement: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	yield_statement: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	throw_statement: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	catch_filter_clause: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	finally_clause: new Set([316]),
 	unsafe_statement: new Set([316]),
@@ -563,14 +563,14 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	parenthesized_pattern: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 113, 163, 166, 170, 172, 173,
 		197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 382,
 		383, 384, 385, 386, 387, 388, 392, 393, 394, 395, 396, 398, 403, 404, 405, 406, 407, 408, 422, 423, 424, 425, 426,
 		427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 460, 461, 462,
-		463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 524, 525, 526, 538
+		463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 522, 523, 524, 536
 	]),
 	var_pattern: new Set([1, 113, 398]),
 	type_pattern: new Set([
@@ -582,14 +582,14 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 382,
 		383, 384, 385, 386, 387, 388, 391, 392, 393, 394, 395, 396, 398, 403, 404, 405, 406, 407, 408, 422, 423, 424, 425,
 		426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 460, 461,
-		462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 522, 524, 525, 526, 538
+		462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 520, 522, 523, 524, 536
 	]),
 	negated_pattern: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 113, 163, 166, 170, 172, 173,
 		197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 382,
 		383, 384, 385, 386, 387, 388, 392, 393, 394, 395, 396, 398, 403, 404, 405, 406, 407, 408, 422, 423, 424, 425, 426,
 		427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 460, 461, 462,
-		463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 524, 525, 526, 538
+		463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 522, 523, 524, 536
 	]),
 	_variable_designation: new Set([1, 113, 398]),
 	pointer_indirection_expression: new Set([
@@ -597,7 +597,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	join_into_clause: new Set([1]),
 	where_clause: new Set([
@@ -605,42 +605,42 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	select_clause: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	when_clause: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	await_expression: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	throw_expression: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	interpolation_alignment_clause: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	member_binding_expression: new Set([1, 328]),
 	parenthesized_expression: new Set([
@@ -648,63 +648,63 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	parenthesized_lvalue_expression: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	anonymous_object_creation_expression: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	implicit_stackalloc_expression: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	collection_expression: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	collection_element: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	expression_element: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	spread_element: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	initializer_expression: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	default_expression: new Set([
 		1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 325, 327, 328, 331, 332, 335, 336, 338,
@@ -723,21 +723,21 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	ref_expression: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	reftype_expression: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	character_literal: new Set([166, 204, 205, 206, 207]),
 	preproc_else_in_expression: new Set([
@@ -745,7 +745,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	preproc_else_in_enum_member_declaration: new Set([275]),
 	preproc_else_in_attribute_list: new Set([262]),
@@ -758,22 +758,21 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 315, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403,
 		404, 405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449,
 		452, 453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477,
-		479, 482, 484, 492, 524, 525, 526, 538
+		479, 482, 484, 492, 522, 523, 524, 536
 	]),
-	switch_section_arm2: new Set([519]),
 	list_pattern_elements: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 113, 163, 166, 170, 172, 173,
 		197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 382,
 		383, 384, 385, 386, 387, 388, 392, 393, 394, 395, 396, 398, 403, 404, 405, 406, 407, 408, 422, 423, 424, 425, 426,
 		427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 460, 461, 462,
-		463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 524, 525, 526, 538, 542
+		463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 522, 523, 524, 536, 540
 	]),
 	subpatterns: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 113, 163, 166, 170, 172, 173,
 		197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 382,
 		383, 384, 385, 386, 387, 388, 391, 392, 393, 394, 395, 396, 398, 403, 404, 405, 406, 407, 408, 422, 423, 424, 425,
 		426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 460, 461,
-		462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 524, 525, 526, 538
+		462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 522, 523, 524, 536
 	]),
 	switch_expression_arms: new Set([432]),
 	anonymous_object_member_declarators: new Set([
@@ -781,21 +780,21 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	collection_elements: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	expressions: new Set([
 		1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 166, 170, 172, 173, 197,
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403, 404,
 		405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452,
 		453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482,
-		484, 492, 524, 525, 526, 538
+		484, 492, 522, 523, 524, 536
 	]),
 	with_initializers: new Set([468]),
 	slice_pattern: new Set([
@@ -803,7 +802,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 382,
 		383, 384, 385, 386, 387, 388, 392, 393, 394, 395, 396, 398, 403, 404, 405, 406, 407, 408, 422, 423, 424, 425, 426,
 		427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 460, 461, 462,
-		463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 524, 525, 526, 538
+		463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 522, 523, 524, 536
 	]),
 	type_parameter_constraint_default: new Set([
 		1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 291, 325, 327, 328, 331, 332, 335, 336,
@@ -815,7 +814,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 315, 325, 327, 328, 331, 332, 335, 336, 338, 342, 344, 346, 403,
 		404, 405, 406, 407, 408, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449,
 		452, 453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477,
-		479, 482, 484, 492, 517, 524, 525, 526, 538
+		479, 482, 484, 492, 517, 522, 523, 524, 536
 	])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
@@ -1116,7 +1115,6 @@ const _wrapKindIds: {
 	enum_member_declaration_list_elements: TSKindId.EnumMemberDeclarationListElements,
 	arguments: TSKindId.Arguments,
 	for_statement_conditions_initializer: TSKindId.ForStatementConditionsInitializer,
-	switch_section_arm2: TSKindId.SwitchSectionArm2,
 	list_pattern_elements: TSKindId.ListPatternElements,
 	subpatterns: TSKindId.Subpatterns,
 	switch_expression_arms: TSKindId.SwitchExpressionArms,
@@ -1477,7 +1475,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'preproc_else_in_attribute_list',
 	'preproc_parenthesized_expression',
 	'unary_expression',
-	'switch_section_arm2',
 	'slice_pattern',
 	'type_parameter_constraint_default',
 	'declaration_list_body_with_body',
@@ -1658,8 +1655,6 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return (coerceToArguments as (...args: readonly unknown[]) => unknown)(...items);
 		case 'for_statement_conditions_initializer':
 			return (coerceToForStatementConditionsInitializer as (...args: readonly unknown[]) => unknown)(...items);
-		case 'switch_section_arm2':
-			return F.buildSwitchSectionArm2(children[0] as Parameters<typeof F.buildSwitchSectionArm2>[0]);
 		case 'list_pattern_elements':
 			return (coerceToListPatternElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'subpatterns':
@@ -8099,13 +8094,13 @@ export function coerceToSwitchBody(...input: T.SwitchBody.LooseArgs): ReturnType
 	);
 }
 
-export function resolveSwitchSection_switchSectionArm2(
-	value: T.SwitchSection.LooseConfig['switchSectionArm2']
-): Admit<T.SwitchSection['_switch_section_arm2']> {
+export function resolveSwitchSection_switchSectionCase(
+	value: T.SwitchSection.LooseConfig['switchSectionCase']
+): Admit<T.SwitchSection['_switch_section_case']> {
 	return _keywordOr(value, [['default', TSKindId.DefaultKeyword] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.DefaultKeyword], () =>
-				_resolveOneBranch<T.SwitchSectionArm2 | TSKindId.DefaultKeyword>(value, 'switch_section_arm2', [
+				_resolveOneBranch<T.SwitchSectionCase | TSKindId.DefaultKeyword>(value, 'switch_section_case', [
 					TSKindId.DefaultKeyword
 				])
 			),
@@ -8132,7 +8127,7 @@ export function coerceToSwitchSection(input: T.SwitchSection.Loose): ReturnType<
 		return input as unknown as ReturnType<typeof F.buildSwitchSection>;
 	currentHandle()?.admit?.(TSKindId.SwitchSection, [input]);
 	return F.buildSwitchSection({
-		switchSectionArm2: resolveSwitchSection_switchSectionArm2(input.switchSectionArm2),
+		switchSectionCase: resolveSwitchSection_switchSectionCase(input.switchSectionCase),
 		statements: resolveSwitchSection_statements(input.statements)
 	});
 }
@@ -10095,9 +10090,9 @@ export function coerceToPrefixUnaryExpression(
 	});
 }
 
-export function resolvePointerIndirectionExpression_unaryOperand(
-	value: T.PointerIndirectionExpression.LooseConfig['unaryOperand']
-): Admit<T.PointerIndirectionExpression['_unary_operand']> {
+export function resolvePointerIndirectionExpression_expression(
+	value: T.PointerIndirectionExpression.LooseConfig['expression']
+): Admit<T.PointerIndirectionExpression['_expression']> {
 	return _keywordOr(value, [['base', TSKindId.BaseKeyword] as const, ['this', TSKindId.ThisKeyword] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.BaseKeyword, TSKindId.ThisKeyword], () =>
@@ -10136,7 +10131,7 @@ export function resolvePointerIndirectionExpression_unaryOperand(
 					| T.CastExpression
 					| T.AwaitExpression
 					| T.PointerIndirectionExpression
-				>(value, _K44, _K46, undefined, _S5, 'PointerIndirectionExpression.unaryOperand', _members0)
+				>(value, _K44, _K46, undefined, _S5, 'PointerIndirectionExpression.expression', _members0)
 			),
 			[['base', TSKindId.BaseKeyword] as const, ['this', TSKindId.ThisKeyword] as const]
 		)
@@ -10147,8 +10142,8 @@ export function coerceToPointerIndirectionExpression<const I extends T.PointerIn
 	input: RefusingInput<
 		I,
 		| T.PointerIndirectionExpression.Loose
-		| RefusedWordsAt<T.PointerIndirectionExpression, 'unaryOperand'>
-		| ShadowedTextsAt<T.PointerIndirectionExpression, 'unaryOperand'>
+		| RefusedWordsAt<T.PointerIndirectionExpression, 'expression'>
+		| ShadowedTextsAt<T.PointerIndirectionExpression, 'expression'>
 	>
 ): ReturnType<typeof F.buildPointerIndirectionExpression>;
 
@@ -10157,17 +10152,17 @@ export function coerceToPointerIndirectionExpression(
 ): ReturnType<typeof F.buildPointerIndirectionExpression> {
 	if (
 		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'unaryOperand', TSKindId.PointerIndirectionExpression)
+		isWrapperConfig(input, 'expression', TSKindId.PointerIndirectionExpression)
 	)
 		currentHandle()?.admit?.(TSKindId.PointerIndirectionExpression, [input], undefined, true);
 	return F.buildPointerIndirectionExpression(
 		_keywordOr(
-			configFieldOr(input, 'unaryOperand', () => input, TSKindId.PointerIndirectionExpression),
+			configFieldOr(input, 'expression', () => input, TSKindId.PointerIndirectionExpression),
 			[['base', TSKindId.BaseKeyword] as const, ['this', TSKindId.ThisKeyword] as const],
 			() =>
 				coerceMixedEnumStorage(
 					_resolveKindEnum(
-						configFieldOr(input, 'unaryOperand', () => input, TSKindId.PointerIndirectionExpression),
+						configFieldOr(input, 'expression', () => input, TSKindId.PointerIndirectionExpression),
 						[TSKindId.BaseKeyword, TSKindId.ThisKeyword],
 						() =>
 							_resolveOne<
@@ -10206,12 +10201,12 @@ export function coerceToPointerIndirectionExpression(
 								| T.AwaitExpression
 								| T.PointerIndirectionExpression
 							>(
-								configFieldOr(input, 'unaryOperand', () => input, TSKindId.PointerIndirectionExpression),
+								configFieldOr(input, 'expression', () => input, TSKindId.PointerIndirectionExpression),
 								_K44,
 								_K46,
 								undefined,
 								_S5,
-								'PointerIndirectionExpression.unaryOperand',
+								'PointerIndirectionExpression.expression',
 								_members0
 							)
 					),
@@ -15012,67 +15007,6 @@ export function coerceToForStatementConditionsInitializer(
 	);
 }
 
-export function resolveSwitchSectionArm1_pattern(
-	value: T.SwitchSectionArm1.LooseConfig['pattern']
-): Admit<T.SwitchSectionArm1['_pattern']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
-		[]
-	);
-}
-
-export function resolveSwitchSectionArm1_whenClause(
-	value: T.SwitchSectionArm1.LooseConfig['whenClause']
-): T.SwitchSectionArm1.Config['whenClause'] {
-	return _resolveOneBranch<T.WhenClause>(
-		value,
-		'when_clause',
-		undefined,
-		true
-	) as unknown as T.SwitchSectionArm1.Config['whenClause'];
-}
-
-export function coerceToSwitchSectionArm1<const I extends T.SwitchSectionArm1.Loose>(
-	input: RefusingInput<I, T.SwitchSectionArm1.Loose>
-): ReturnType<typeof F.buildSwitchSectionArm1>;
-
-export function coerceToSwitchSectionArm1(
-	input: T.SwitchSectionArm1.Loose
-): ReturnType<typeof F.buildSwitchSectionArm1> {
-	if (!_isLooseConfig<T.SwitchSectionArm1.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildSwitchSectionArm1>;
-	currentHandle()?.admit?.(TSKindId.SwitchSectionArm1, [input]);
-	return F.buildSwitchSectionArm1({
-		pattern: resolveSwitchSectionArm1_pattern(input.pattern),
-		whenClause: resolveSwitchSectionArm1_whenClause(input.whenClause)
-	});
-}
-
-export function resolveSwitchSectionArm2_switchSectionArm1(
-	value: T.SwitchSectionArm2.LooseConfig['switchSectionArm1']
-): Admit<T.SwitchSectionArm2['_switch_section_arm1']> {
-	return _resolveOneBranch<T.SwitchSectionArm1>(value, 'switch_section_arm1');
-}
-
-export function coerceToSwitchSectionArm2<const I extends T.SwitchSectionArm2.Loose>(
-	input: RefusingInput<I, T.SwitchSectionArm2.Loose>
-): ReturnType<typeof F.buildSwitchSectionArm2>;
-
-export function coerceToSwitchSectionArm2(
-	input: T.SwitchSectionArm2.Loose
-): ReturnType<typeof F.buildSwitchSectionArm2> {
-	if (isNodeOfKind(input, TSKindId.SwitchSectionArm2))
-		return input as unknown as ReturnType<typeof F.buildSwitchSectionArm2>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'switchSectionArm1', TSKindId.SwitchSectionArm2))
-		currentHandle()?.admit?.(TSKindId.SwitchSectionArm2, [input], undefined, true);
-	return F.buildSwitchSectionArm2(
-		_resolveOneBranch<T.SwitchSectionArm1>(
-			configFieldOr(input, 'switchSectionArm1', () => input, TSKindId.SwitchSectionArm2),
-			'switch_section_arm1'
-		)
-	);
-}
-
 export function coerceToListPatternElements<const A extends T.ListPatternElements.LooseArgs>(
 	...args: RefusingInput<A, T.ListPatternElements.LooseArgs>
 ): ReturnType<typeof F.buildListPatternElements>;
@@ -16607,6 +16541,42 @@ export function coerceToUsingDirectiveAlias(
 	});
 }
 
+export function resolveSwitchSectionCase_pattern(
+	value: T.SwitchSectionCase.LooseConfig['pattern']
+): Admit<T.SwitchSectionCase['_pattern']> {
+	return coerceMixedEnumStorage(
+		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K36, _K37)),
+		[]
+	);
+}
+
+export function resolveSwitchSectionCase_whenClause(
+	value: T.SwitchSectionCase.LooseConfig['whenClause']
+): T.SwitchSectionCase.Config['whenClause'] {
+	return _resolveOneBranch<T.WhenClause>(
+		value,
+		'when_clause',
+		undefined,
+		true
+	) as unknown as T.SwitchSectionCase.Config['whenClause'];
+}
+
+export function coerceToSwitchSectionCase<const I extends T.SwitchSectionCase.Loose>(
+	input: RefusingInput<I, T.SwitchSectionCase.Loose>
+): ReturnType<typeof F.buildSwitchSectionCase>;
+
+export function coerceToSwitchSectionCase(
+	input: T.SwitchSectionCase.Loose
+): ReturnType<typeof F.buildSwitchSectionCase> {
+	if (!_isLooseConfig<T.SwitchSectionCase.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildSwitchSectionCase>;
+	currentHandle()?.admit?.(TSKindId.SwitchSectionCase, [input]);
+	return F.buildSwitchSectionCase({
+		pattern: resolveSwitchSectionCase_pattern(input.pattern),
+		whenClause: resolveSwitchSectionCase_whenClause(input.whenClause)
+	});
+}
+
 export function coerceToInterpolationRegularStart<const I extends T.InterpolationRegularStart.Loose>(
 	input: RefusingInput<I, T.InterpolationRegularStart.Loose>
 ): ReturnType<typeof F.buildInterpolationRegularStart>;
@@ -17004,8 +16974,6 @@ export interface _FromMap {
 	readonly enum_member_declaration_list_elements: typeof coerceToEnumMemberDeclarationListElements;
 	readonly arguments: typeof coerceToArguments;
 	readonly for_statement_conditions_initializer: typeof coerceToForStatementConditionsInitializer;
-	readonly switch_section_arm1: typeof coerceToSwitchSectionArm1;
-	readonly switch_section_arm2: typeof coerceToSwitchSectionArm2;
 	readonly list_pattern_elements: typeof coerceToListPatternElements;
 	readonly subpatterns: typeof coerceToSubpatterns;
 	readonly switch_expression_arms: typeof coerceToSwitchExpressionArms;
@@ -17043,6 +17011,7 @@ export interface _FromMap {
 	readonly record_base_names: typeof coerceToRecordBaseNames;
 	readonly record_base_primary_constructor: typeof coerceToRecordBasePrimaryConstructor;
 	readonly using_directive_alias: typeof coerceToUsingDirectiveAlias;
+	readonly switch_section_case: typeof coerceToSwitchSectionCase;
 	readonly interpolation_regular_start: typeof coerceToInterpolationRegularStart;
 	readonly interpolation_verbatim_start: typeof coerceToInterpolationVerbatimStart;
 	readonly interpolation_raw_start: typeof coerceToInterpolationRawStart;
@@ -17298,8 +17267,6 @@ export const _fromMap: _FromMap = {
 	enum_member_declaration_list_elements: coerceToEnumMemberDeclarationListElements,
 	arguments: coerceToArguments,
 	for_statement_conditions_initializer: coerceToForStatementConditionsInitializer,
-	switch_section_arm1: coerceToSwitchSectionArm1,
-	switch_section_arm2: coerceToSwitchSectionArm2,
 	list_pattern_elements: coerceToListPatternElements,
 	subpatterns: coerceToSubpatterns,
 	switch_expression_arms: coerceToSwitchExpressionArms,
@@ -17337,6 +17304,7 @@ export const _fromMap: _FromMap = {
 	record_base_names: coerceToRecordBaseNames,
 	record_base_primary_constructor: coerceToRecordBasePrimaryConstructor,
 	using_directive_alias: coerceToUsingDirectiveAlias,
+	switch_section_case: coerceToSwitchSectionCase,
 	interpolation_regular_start: coerceToInterpolationRegularStart,
 	interpolation_verbatim_start: coerceToInterpolationVerbatimStart,
 	interpolation_raw_start: coerceToInterpolationRawStart,
@@ -17522,7 +17490,7 @@ export const _slotKeys: {
 	lock_statement: ['expression', 'statement'],
 	yield_statement: ['expression'],
 	switch_body: ['switchSections'],
-	switch_section: ['switchSectionArm2', 'statements'],
+	switch_section: ['switchSectionCase', 'statements'],
 	throw_statement: ['expression'],
 	try_statement: ['body', 'catchClauses', 'finallyClause'],
 	catch_clause: ['elements', 'body'],
@@ -17568,7 +17536,7 @@ export const _slotKeys: {
 	binary_expression: ['left', 'operator', 'right'],
 	postfix_unary_expression: ['expression', 'operator'],
 	prefix_unary_expression: ['operator', 'expression'],
-	pointer_indirection_expression: ['unaryOperand'],
+	pointer_indirection_expression: ['expression'],
 	query_expression: ['fromClause', 'queryClauses', 'selectOrGroupClause', 'queryBodyGroups'],
 	from_clause: ['type', 'name', 'expression'],
 	join_clause: ['type', 'name', 'source', 'left', 'right', 'joinIntoClause'],
@@ -17682,8 +17650,6 @@ export const _slotKeys: {
 	enum_member_declaration_list_elements: ['items'],
 	arguments: ['items'],
 	for_statement_conditions_initializer: ['contents'],
-	switch_section_arm1: ['pattern', 'whenClause'],
-	switch_section_arm2: ['switchSectionArm1'],
 	list_pattern_elements: ['items'],
 	subpatterns: ['items'],
 	switch_expression_arms: ['items'],
@@ -17715,5 +17681,6 @@ export const _slotKeys: {
 	record_base_names: ['names'],
 	record_base_primary_constructor: ['primaryConstructorBaseType', 'names'],
 	using_directive_alias: ['name', 'type'],
+	switch_section_case: ['pattern', 'whenClause'],
 	element_binding_expression: ['arguments']
 });

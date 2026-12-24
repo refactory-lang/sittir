@@ -73,7 +73,7 @@ const DIFFERENTIALS: readonly Differential[] = [
 					'only ours reads constant_pattern in subpattern at 40-41',
 					'only ours reads constant_pattern in subpattern at 43-44',
 					'only ours reads positional_pattern_clause in recursive_pattern at 39-45',
-					'only ours reads recursive_pattern in switch_section_arm1 at 39-45',
+					'only ours reads recursive_pattern in switch_section_case at 39-45',
 					'only ours reads subpattern in positional_pattern_clause at 40-41',
 					'only ours reads subpattern in positional_pattern_clause at 43-44',
 					'only upstream reads argument in tuple_expression at 40-41',
@@ -368,7 +368,7 @@ const DIFFERENTIALS: readonly Differential[] = [
 				differs: [
 					'only ours reads constant_pattern in subpattern at 41-42',
 					'only ours reads positional_pattern_clause in recursive_pattern at 40-43',
-					'only ours reads recursive_pattern in switch_section_arm1 at 39-43',
+					'only ours reads recursive_pattern in switch_section_case at 39-43',
 					'only ours reads subpattern in positional_pattern_clause at 41-42',
 					'only upstream reads argument in argument_list at 41-42',
 					'only upstream reads argument_list in invocation_expression at 40-43',
@@ -399,7 +399,7 @@ const DIFFERENTIALS: readonly Differential[] = [
 				differs: [
 					'only ours reads argument in argument_list at 46-47',
 					'only ours reads argument_list in invocation_expression at 45-48',
-					'only ours reads constant_pattern in switch_section_arm1 at 39-48',
+					'only ours reads constant_pattern in switch_section_case at 39-48',
 					'only ours reads invocation_expression in constant_pattern at 39-48',
 					'only upstream reads declaration_pattern in switch_section at 39-48',
 					'only upstream reads parenthesized_variable_designation in declaration_pattern at 45-48'

@@ -6488,7 +6488,7 @@ export function wrapSwitchSection(data: T.SwitchSection, tree: TreeHandle): T.Sw
 		...data,
 		$type: TSKindId.SwitchSection as const,
 		$with: undefined as unknown as object,
-		switchSectionArm2: O.objectSwitchSection$switchSectionArm2,
+		switchSectionCase: O.objectSwitchSection$switchSectionCase,
 		statements: O.objectSwitchSection$statements,
 		$render: objectRender,
 		toString: handleToString,
@@ -6507,7 +6507,7 @@ export function wrapSwitchSection(data: T.SwitchSection, tree: TreeHandle): T.Sw
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		switchSectionArm2: O.objectSwitchSection$with$switchSectionArm2,
+		switchSectionCase: O.objectSwitchSection$with$switchSectionCase,
 		statements: O.objectSwitchSection$with$statements,
 		[RECEIVER]: node
 	};
@@ -6519,13 +6519,13 @@ function wrapSwitchSection$with(node: Held, setter: string, args: readonly unkno
 	const data = node[INPUT] as T.SwitchSection;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'switchSectionArm2':
-			return applySetter(args, (v: NonNullable<T.SwitchSection['_switch_section_arm2']>) =>
+		case 'switchSectionCase':
+			return applySetter(args, (v: NonNullable<T.SwitchSection['_switch_section_case']>) =>
 				rebuilt(node, handle, () =>
 					wrapSwitchSection(
 						{
 							...$edited(data),
-							_switch_section_arm2: admitSlot(handle, TSKindId.SwitchSection, 'switchSectionArm2', v)
+							_switch_section_case: admitSlot(handle, TSKindId.SwitchSection, 'switchSectionCase', v)
 						},
 						tree
 					)
@@ -9204,7 +9204,7 @@ export function wrapPointerIndirectionExpression(
 		...data,
 		$type: TSKindId.PointerIndirectionExpression as const,
 		$with: undefined as unknown as object,
-		unaryOperand: O.objectPointerIndirectionExpression$unaryOperand,
+		expression: O.objectPointerIndirectionExpression$expression,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -9221,7 +9221,7 @@ export function wrapPointerIndirectionExpression(
 		[WITH]: wrapPointerIndirectionExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { unaryOperand: O.objectPointerIndirectionExpression$with$unaryOperand, [RECEIVER]: node };
+	node.$with = { expression: O.objectPointerIndirectionExpression$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PointerIndirectionExpression.Parsed;
 }
@@ -9230,13 +9230,13 @@ function wrapPointerIndirectionExpression$with(node: Held, setter: string, args:
 	const data = node[INPUT] as T.PointerIndirectionExpression;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'unaryOperand':
-			return applySetter(args, (v: NonNullable<T.PointerIndirectionExpression['_unary_operand']>) =>
+		case 'expression':
+			return applySetter(args, (v: NonNullable<T.PointerIndirectionExpression['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapPointerIndirectionExpression(
 						{
 							...$edited(data),
-							_unary_operand: admitSlot(handle, TSKindId.PointerIndirectionExpression, 'unaryOperand', v)
+							_expression: admitSlot(handle, TSKindId.PointerIndirectionExpression, 'expression', v)
 						},
 						tree
 					)
@@ -16523,133 +16523,6 @@ function wrapForStatementConditionsInitializer$with(node: Held, setter: string, 
 	throw new Error(`for_statement_conditions_initializer has no $with.${setter}`);
 }
 
-export function wrapSwitchSectionArm1(data: T.SwitchSectionArm1, tree: TreeHandle): T.SwitchSectionArm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.SwitchSectionArm1 as const,
-		$with: undefined as unknown as object,
-		pattern: O.objectSwitchSectionArm1$pattern,
-		whenClause: O.objectSwitchSectionArm1$whenClause,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapSwitchSectionArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		pattern: O.objectSwitchSectionArm1$with$pattern,
-		whenClause: O.objectSwitchSectionArm1$with$whenClause,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.SwitchSectionArm1.Parsed;
-}
-function wrapSwitchSectionArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.SwitchSectionArm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'pattern':
-			return applySetter(args, (v: NonNullable<T.SwitchSectionArm1['_pattern']>) =>
-				rebuilt(node, handle, () =>
-					wrapSwitchSectionArm1(
-						{ ...$edited(data), _pattern: admitSlot(handle, TSKindId.SwitchSectionArm1, 'pattern', v) },
-						tree
-					)
-				)
-			);
-		case 'whenClause':
-			return hoistedWith(
-				node,
-				'whenClause',
-				'_when_clause',
-				'expression',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (v: NonNullable<T.SwitchSectionArm1['_when_clause']>) =>
-						rebuilt(node, handle, () =>
-							wrapSwitchSectionArm1(
-								{ ...$edited(data), _when_clause: admitSlot(handle, TSKindId.SwitchSectionArm1, 'whenClause', v) },
-								tree
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildWhenClause(v), TSKindId.WhenClause)),
-				TSKindId.WhenClause
-			);
-	}
-	throw new Error(`switch_section_arm1 has no $with.${setter}`);
-}
-
-function wrapSwitchSectionArm1$whenClause$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.WhenClause | undefined>(this, '_when_clause', tree);
-}
-
-export function wrapSwitchSectionArm2(data: T.SwitchSectionArm2, tree: TreeHandle): T.SwitchSectionArm2.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.SwitchSectionArm2 as const,
-		$with: undefined as unknown as object,
-		switchSectionArm1: O.objectSwitchSectionArm2$switchSectionArm1,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapSwitchSectionArm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { switchSectionArm1: O.objectSwitchSectionArm2$with$switchSectionArm1, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.SwitchSectionArm2.Parsed;
-}
-function wrapSwitchSectionArm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.SwitchSectionArm2;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'switchSectionArm1':
-			return applySetter(args, (v: NonNullable<T.SwitchSectionArm2['_switch_section_arm1']>) =>
-				rebuilt(node, handle, () =>
-					wrapSwitchSectionArm2(
-						{
-							...$edited(data),
-							_switch_section_arm1: admitSlot(handle, TSKindId.SwitchSectionArm2, 'switchSectionArm1', v)
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`switch_section_arm2 has no $with.${setter}`);
-}
-
 function wrapListPatternElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
 }
@@ -19325,6 +19198,85 @@ function wrapUsingDirectiveAlias$with(node: Held, setter: string, args: readonly
 			);
 	}
 	throw new Error(`using_directive_alias has no $with.${setter}`);
+}
+
+export function wrapSwitchSectionCase(data: T.SwitchSectionCase, tree: TreeHandle): T.SwitchSectionCase.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.SwitchSectionCase as const,
+		$with: undefined as unknown as object,
+		pattern: O.objectSwitchSectionCase$pattern,
+		whenClause: O.objectSwitchSectionCase$whenClause,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapSwitchSectionCase$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		pattern: O.objectSwitchSectionCase$with$pattern,
+		whenClause: O.objectSwitchSectionCase$with$whenClause,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.SwitchSectionCase.Parsed;
+}
+function wrapSwitchSectionCase$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.SwitchSectionCase;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'pattern':
+			return applySetter(args, (v: NonNullable<T.SwitchSectionCase['_pattern']>) =>
+				rebuilt(node, handle, () =>
+					wrapSwitchSectionCase(
+						{ ...$edited(data), _pattern: admitSlot(handle, TSKindId.SwitchSectionCase, 'pattern', v) },
+						tree
+					)
+				)
+			);
+		case 'whenClause':
+			return hoistedWith(
+				node,
+				'whenClause',
+				'_when_clause',
+				'expression',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.SwitchSectionCase['_when_clause']>) =>
+						rebuilt(node, handle, () =>
+							wrapSwitchSectionCase(
+								{ ...$edited(data), _when_clause: admitSlot(handle, TSKindId.SwitchSectionCase, 'whenClause', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildWhenClause(v), TSKindId.WhenClause)),
+				TSKindId.WhenClause
+			);
+	}
+	throw new Error(`switch_section_case has no $with.${setter}`);
+}
+
+function wrapSwitchSectionCase$whenClause$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.WhenClause | undefined>(this, '_when_clause', tree);
 }
 
 export function wrapElementBindingExpression(
@@ -22717,8 +22669,8 @@ function viewSwitchBody(data: RecordPosition, tree: TreeHandle): T.SwitchBody.Pa
 	return node as unknown as T.SwitchBody.Parsed;
 }
 
-function viewSwitchSection$switchSectionArm2(this: RecordHandle) {
-	return viewSlot<T.SwitchSectionArm2 | TSKindId.DefaultKeyword>(this, 2);
+function viewSwitchSection$switchSectionCase(this: RecordHandle) {
+	return viewSlot<T.SwitchSectionCase | TSKindId.DefaultKeyword>(this, 2);
 }
 function viewSwitchSection$statements(this: RecordHandle) {
 	return viewSlots<T.Statement>(this, 3, true);
@@ -22731,7 +22683,7 @@ function viewSwitchSection(data: RecordPosition, tree: TreeHandle): T.SwitchSect
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		switchSectionArm2: viewSwitchSection$switchSectionArm2,
+		switchSectionCase: viewSwitchSection$switchSectionCase,
 		statements: viewSwitchSection$statements,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -22744,7 +22696,7 @@ function viewSwitchSection(data: RecordPosition, tree: TreeHandle): T.SwitchSect
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { switchSectionArm2: $with$switchSectionArm2, statements: $with$statements, [RECEIVER]: node };
+	node.$with = { switchSectionCase: $with$switchSectionCase, statements: $with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchSection.Parsed;
 }
@@ -24165,7 +24117,7 @@ function viewPrefixUnaryExpression(data: RecordPosition, tree: TreeHandle): T.Pr
 	return node as unknown as T.PrefixUnaryExpression.Parsed;
 }
 
-function viewPointerIndirectionExpression$unaryOperand(this: RecordHandle) {
+function viewPointerIndirectionExpression$expression(this: RecordHandle) {
 	return viewSlot<
 		| TSKindId.BaseKeyword
 		| TSKindId.ThisKeyword
@@ -24214,7 +24166,7 @@ function viewPointerIndirectionExpression(
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		unaryOperand: viewPointerIndirectionExpression$unaryOperand,
+		expression: viewPointerIndirectionExpression$expression,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -24226,7 +24178,7 @@ function viewPointerIndirectionExpression(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { unaryOperand: $with$unaryOperand, [RECEIVER]: node };
+	node.$with = { expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.PointerIndirectionExpression.Parsed;
 }
@@ -28294,77 +28246,6 @@ function viewForStatementConditionsInitializer(
 	return node as unknown as T.ForStatementConditionsInitializer.Parsed;
 }
 
-function viewSwitchSectionArm1$pattern(this: RecordHandle) {
-	return viewSlot<T.Pattern>(this, 2);
-}
-function viewSwitchSectionArm1$whenClause(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.WhenClause | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2);
-			}
-		],
-		false
-	);
-}
-function viewSwitchSectionArm1$whenClause$native(this: RecordHandle) {
-	return viewSlot<T.WhenClause | undefined>(this, 3);
-}
-function viewSwitchSectionArm1(data: RecordPosition, tree: TreeHandle): T.SwitchSectionArm1.Parsed {
-	const node = {
-		$type: TSKindId.SwitchSectionArm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		pattern: viewSwitchSectionArm1$pattern,
-		whenClause: viewSwitchSectionArm1$whenClause,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { pattern: $with$pattern, whenClause: $with$whenClause, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.SwitchSectionArm1.Parsed;
-}
-
-function viewSwitchSectionArm2$switchSectionArm1(this: RecordHandle) {
-	return viewSlot<T.SwitchSectionArm1>(this, 2);
-}
-function viewSwitchSectionArm2(data: RecordPosition, tree: TreeHandle): T.SwitchSectionArm2.Parsed {
-	const node = {
-		$type: TSKindId.SwitchSectionArm2 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		switchSectionArm1: viewSwitchSectionArm2$switchSectionArm1,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { switchSectionArm1: $with$switchSectionArm1, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.SwitchSectionArm2.Parsed;
-}
-
 function viewListPatternElements$items(this: RecordHandle) {
 	return viewSlots<T.Pattern | T.SlicePattern | TSKindId.DotDot>(this, 2, true);
 }
@@ -29754,6 +29635,49 @@ function viewUsingDirectiveAlias(data: RecordPosition, tree: TreeHandle): T.Usin
 	return node as unknown as T.UsingDirectiveAlias.Parsed;
 }
 
+function viewSwitchSectionCase$pattern(this: RecordHandle) {
+	return viewSlot<T.Pattern>(this, 2);
+}
+function viewSwitchSectionCase$whenClause(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.WhenClause | undefined>(this, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Expression>(this, 2);
+			}
+		],
+		false
+	);
+}
+function viewSwitchSectionCase$whenClause$native(this: RecordHandle) {
+	return viewSlot<T.WhenClause | undefined>(this, 3);
+}
+function viewSwitchSectionCase(data: RecordPosition, tree: TreeHandle): T.SwitchSectionCase.Parsed {
+	const node = {
+		$type: TSKindId.SwitchSectionCase as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		pattern: viewSwitchSectionCase$pattern,
+		whenClause: viewSwitchSectionCase$whenClause,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { pattern: $with$pattern, whenClause: $with$whenClause, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.SwitchSectionCase.Parsed;
+}
+
 function viewElementBindingExpression$arguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.Arguments>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
@@ -30182,11 +30106,8 @@ function $with$subscript(this: Received<RecordPosition>, ...args: unknown[]): un
 function $with$switchExpressionArms(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.switchExpressionArms'), _wrap, 'switchExpressionArms', args);
 }
-function $with$switchSectionArm1(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.switchSectionArm1'), _wrap, 'switchSectionArm1', args);
-}
-function $with$switchSectionArm2(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.switchSectionArm2'), _wrap, 'switchSectionArm2', args);
+function $with$switchSectionCase(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.switchSectionCase'), _wrap, 'switchSectionCase', args);
 }
 function $with$switchSections(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.switchSections'), _wrap, 'switchSections', args);
@@ -30228,9 +30149,6 @@ function $with$typeParameters(this: Received<RecordPosition>, ...args: unknown[]
 }
 function $with$types(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.types'), _wrap, 'types', args);
-}
-function $with$unaryOperand(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.unaryOperand'), _wrap, 'unaryOperand', args);
 }
 function $with$unsafe(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.unsafe'), _wrap, 'unsafe', args);
@@ -30381,7 +30299,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ArgumentList]: (d, t) => wrapArgumentList(d as unknown as T.ArgumentList, t),
 	[TSKindId.TuplePattern]: (d, t) => wrapTuplePattern(d as unknown as T.TuplePattern, t),
 	[TSKindId.Argument]: (d, t) => wrapArgument(d as unknown as T.Argument, t),
-	[563]: (d, t) => wrapArgument(d as unknown as T.Argument, t),
+	[562]: (d, t) => wrapArgument(d as unknown as T.Argument, t),
 	[TSKindId.Block]: (d, t) => wrapBlock(d as unknown as T.Block, t),
 	[TSKindId.ArrowExpressionClause]: (d, t) => wrapArrowExpressionClause(d as unknown as T.ArrowExpressionClause, t),
 	[TSKindId.VariableDeclaration]: (d, t) => wrapVariableDeclaration(d as unknown as T.VariableDeclaration, t),
@@ -30582,8 +30500,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Arguments]: (d, t) => wrapArguments(d as unknown as T.Arguments, t),
 	[TSKindId.ForStatementConditionsInitializer]: (d, t) =>
 		wrapForStatementConditionsInitializer(d as unknown as T.ForStatementConditionsInitializer, t),
-	[TSKindId.SwitchSectionArm1]: (d, t) => wrapSwitchSectionArm1(d as unknown as T.SwitchSectionArm1, t),
-	[TSKindId.SwitchSectionArm2]: (d, t) => wrapSwitchSectionArm2(d as unknown as T.SwitchSectionArm2, t),
 	[TSKindId.ListPatternElements]: (d, t) => wrapListPatternElements(d as unknown as T.ListPatternElements, t),
 	[TSKindId.Subpatterns]: (d, t) => wrapSubpatterns(d as unknown as T.Subpatterns, t),
 	[TSKindId.SwitchExpressionArms]: (d, t) => wrapSwitchExpressionArms(d as unknown as T.SwitchExpressionArms, t),
@@ -30625,6 +30541,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.RecordBasePrimaryConstructor]: (d, t) =>
 		wrapRecordBasePrimaryConstructor(d as unknown as T.RecordBasePrimaryConstructor, t),
 	[TSKindId.UsingDirectiveAlias]: (d, t) => wrapUsingDirectiveAlias(d as unknown as T.UsingDirectiveAlias, t),
+	[TSKindId.SwitchSectionCase]: (d, t) => wrapSwitchSectionCase(d as unknown as T.SwitchSectionCase, t),
 	[TSKindId.ElementBindingExpression]: (d, t) =>
 		wrapElementBindingExpression(d as unknown as T.ElementBindingExpression, t),
 	[TSKindId.AttributeTargetSpecifier]: (d, t) => wrapLeaf(d, t),
@@ -30704,7 +30621,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ArgumentList]: viewArgumentList,
 	[TSKindId.TuplePattern]: viewTuplePattern,
 	[TSKindId.Argument]: viewArgument,
-	[563]: viewArgument,
+	[562]: viewArgument,
 	[TSKindId.Block]: viewBlock,
 	[TSKindId.ArrowExpressionClause]: viewArrowExpressionClause,
 	[TSKindId.VariableDeclaration]: viewVariableDeclaration,
@@ -30871,8 +30788,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.EnumMemberDeclarationListElements]: viewEnumMemberDeclarationListElements,
 	[TSKindId.Arguments]: viewArguments,
 	[TSKindId.ForStatementConditionsInitializer]: viewForStatementConditionsInitializer,
-	[TSKindId.SwitchSectionArm1]: viewSwitchSectionArm1,
-	[TSKindId.SwitchSectionArm2]: viewSwitchSectionArm2,
 	[TSKindId.ListPatternElements]: viewListPatternElements,
 	[TSKindId.Subpatterns]: viewSubpatterns,
 	[TSKindId.SwitchExpressionArms]: viewSwitchExpressionArms,
@@ -30904,6 +30819,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.RecordBaseNames]: viewRecordBaseNames,
 	[TSKindId.RecordBasePrimaryConstructor]: viewRecordBasePrimaryConstructor,
 	[TSKindId.UsingDirectiveAlias]: viewUsingDirectiveAlias,
+	[TSKindId.SwitchSectionCase]: viewSwitchSectionCase,
 	[TSKindId.ElementBindingExpression]: viewElementBindingExpression
 };
 
@@ -31237,13 +31153,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapWithExpression$withInitializers$native.call(this);
 		}
 	}),
-	[TSKindId.SwitchSectionArm1]: Object.freeze({
-		whenClause(this: object) {
-			return isRecordPosition(this)
-				? viewSwitchSectionArm1$whenClause$native.call(this as unknown as RecordHandle)
-				: wrapSwitchSectionArm1$whenClause$native.call(this);
-		}
-	}),
 	[TSKindId.CollectionElements]: Object.freeze({
 		items(this: object) {
 			return isRecordPosition(this)
@@ -31301,6 +31210,13 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewDeclarationListBodyWithBody$body$native.call(this as unknown as RecordHandle)
 				: wrapDeclarationListBodyWithBody$body$native.call(this);
+		}
+	}),
+	[TSKindId.SwitchSectionCase]: Object.freeze({
+		whenClause(this: object) {
+			return isRecordPosition(this)
+				? viewSwitchSectionCase$whenClause$native.call(this as unknown as RecordHandle)
+				: wrapSwitchSectionCase$whenClause$native.call(this);
 		}
 	}),
 	[TSKindId.ElementBindingExpression]: Object.freeze({

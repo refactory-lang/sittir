@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "113ce9718e764317481e3d6bb17adff014e8e75a79aac7782b0de448aad19a14",
-		"wasm": "184646b87a93d5d55163e1d8471038141ddd5e4761fbf9fd6b44191ffb391846"
+		"source": "54955dc54b779302cf952c0912f377d649e7266c5874f0c320afbd56d5029ef2",
+		"wasm": "586ed575f5b1ec0b56e069e2d74e0c27cc2c873814cc72eb213b739df4de58ed"
 	},
-	"inputs": "5bf85c08d30a2daf2bed4b81c2bfec3a92d65934d36b3e969bb1075c48758822",
+	"inputs": "82138ad0207e23003101aa993057c33a111bdeca625c0e0b71f325973be1a42d",
 	"seams": [
 		{"seam":"__for_statement_conditions_optional1:members.0","next":"proven"},
 		{"seam":"__for_statement_conditions_optional1:members.1/content/members.1","next":"proven"},
@@ -196,7 +196,8 @@
 		{"seam":"switch_expression_arms:members.1/content/members.1","next":"proven"},
 		{"seam":"switch_section:members.2","next":"proven"},
 		{"seam":"switch_section:members.2/content","next":"proven"},
-		{"seam":"switch_section_arm2:members.1","next":"proven"},
+		{"seam":"switch_section_case:members.1","next":"proven"},
+		{"seam":"switch_section_case:members.1/members.0","next":"proven"},
 		{"seam":"switch_statement_parenthesized:members.1/members.1","next":"proven"},
 		{"seam":"throw_expression:members.1","next":"proven"},
 		{"seam":"throw_statement:members.1","next":"proven"},
@@ -323,8 +324,7 @@
 		"switch_expression_arm",
 		"switch_expression_arms",
 		"switch_section",
-		"switch_section_arm1",
-		"switch_section_arm2",
+		"switch_section_case",
 		"throw_expression",
 		"tuple_element",
 		"type",
@@ -345,7 +345,7 @@
 		"with_initializers"
 	],
 	"blocked": [
-		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2435,2473,2492,2496,2499,2580,2581,2586,2605,2754,2769,2785,2789,2790,2827,2828,2884,2922,2959,3094,3096,3106,3131,4064,4173,4307,4308,4313,4314,4322,4536,4793,4795,4801,4875],"reasons":["the tight text does not parse as built"]}
+		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2435,2469,2492,2497,2498,2585,2587,2588,2710,2766,2773,2782,2788,2790,2816,2834,2890,2922,2959,3060,3061,3083,3142,4132,4273,4308,4311,4313,4315,4316,4539,4803,4819,4844,4853],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"character_literal:members.1/members.0","previous":"'","next":"0","witness":"corpus","reason":"the space lexes into the next token"},

@@ -2033,20 +2033,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('switch_section', () => {
 		it('factory produces correct type', () => {
 			const node = ir.switchSection({
-				switchSectionArm2: {
-					$type: TSKindId.SwitchSectionArm2,
-					switchSectionArm1: { $type: TSKindId.SwitchSectionArm1, pattern: TSKindId.Discard as never } as never
-				} as never
+				switchSectionCase: { $type: TSKindId.SwitchSectionCase, pattern: TSKindId.Discard as never } as never
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.switchSection({
-				switchSectionArm2: {
-					$type: TSKindId.SwitchSectionArm2,
-					switchSectionArm1: { $type: TSKindId.SwitchSectionArm1, pattern: TSKindId.Discard as never } as never
-				} as never
+				switchSectionCase: { $type: TSKindId.SwitchSectionCase, pattern: TSKindId.Discard as never } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -2054,54 +2048,42 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	});
 
 	describe('switch_section sub-factories', () => {
-		it('arm2 builds the parent', () => {
-			const node = ir.switchSection.arm2({
-				switchSectionArm2: { $type: TSKindId.SwitchSectionArm1, pattern: TSKindId.Discard as never } as never
-			});
+		it('case builds the parent', () => {
+			const node = ir.switchSection.case({ pattern: TSKindId.Discard as never });
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('default builds the parent', () => {
 			const node = ir.switchSection.default();
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			const seated = (node as any).switchSectionArm2();
+			const seated = (node as any).switchSectionCase();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DefaultKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1 builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1({
-				switchSectionArm2: [{ pattern: TSKindId.Discard as never }]
+		it('case.constant builds the parent', () => {
+			const node = ir.switchSection.case.constant({ switchSectionCase: [{ pattern: TSKindId.BaseKeyword as never }] });
+			expect(node.$type).toBe(TSKindId.SwitchSection);
+			expect((node as any).switchSectionCase()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('case.declaration builds the parent', () => {
+			const node = ir.switchSection.case.declaration({
+				switchSectionCase: [{ type: TSKindId.ImplicitType as never, variableDesignation: TSKindId.Discard as never }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.constant builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.constant({
-				switchSectionArm2: [{ pattern: TSKindId.BaseKeyword as never }]
-			});
+		it('case.discard builds the parent', () => {
+			const node = ir.switchSection.case.discard({ switchSectionCase: [] });
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.declaration builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.declaration({
-				switchSectionArm2: [{ type: TSKindId.ImplicitType as never, variableDesignation: TSKindId.Discard as never }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm2.switchSectionArm1.discard builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.discard({ switchSectionArm2: [] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm2.switchSectionArm1.recursive builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.recursive({
-				switchSectionArm2: [
+		it('case.recursive builds the parent', () => {
+			const node = ir.switchSection.case.recursive({
+				switchSectionCase: [
 					{
 						type: { $type: TSKindId.Identifier, text: 'test' } as never,
 						positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
@@ -2110,100 +2092,92 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.var builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.var({
-				switchSectionArm2: [{ pattern: TSKindId.Discard as never }]
+		it('case.var builds the parent', () => {
+			const node = ir.switchSection.case.var({ switchSectionCase: [{ pattern: TSKindId.Discard as never }] });
+			expect(node.$type).toBe(TSKindId.SwitchSection);
+			expect((node as any).switchSectionCase()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('case.negated builds the parent', () => {
+			const node = ir.switchSection.case.negated({ switchSectionCase: [{ pattern: TSKindId.Discard as never }] });
+			expect(node.$type).toBe(TSKindId.SwitchSection);
+			expect((node as any).switchSectionCase()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('case.parenthesizedWithDesignation builds the parent', () => {
+			const node = ir.switchSection.case.parenthesizedWithDesignation({
+				switchSectionCase: [{ pattern: TSKindId.Discard as never, variableDesignation: TSKindId.Discard as never }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.negated builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.negated({
-				switchSectionArm2: [{ pattern: TSKindId.Discard as never }]
+		it('case.parenthesized builds the parent', () => {
+			const node = ir.switchSection.case.parenthesized({ switchSectionCase: [{ pattern: TSKindId.Discard as never }] });
+			expect(node.$type).toBe(TSKindId.SwitchSection);
+			expect((node as any).switchSectionCase()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('case.relational builds the parent', () => {
+			const node = ir.switchSection.case.relational({
+				switchSectionCase: [{ operator: '<', expression: TSKindId.BaseKeyword as never }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.parenthesizedWithDesignation builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.parenthesizedWithDesignation({
-				switchSectionArm2: [{ pattern: TSKindId.Discard as never, variableDesignation: TSKindId.Discard as never }]
+		it('case.or builds the parent', () => {
+			const node = ir.switchSection.case.or({
+				switchSectionCase: [{ left: TSKindId.Discard as never, right: TSKindId.Discard as never }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.parenthesized builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.parenthesized({
-				switchSectionArm2: [{ pattern: TSKindId.Discard as never }]
+		it('case.and builds the parent', () => {
+			const node = ir.switchSection.case.and({
+				switchSectionCase: [{ left: TSKindId.Discard as never, right: TSKindId.Discard as never }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.relational builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.relational({
-				switchSectionArm2: [{ operator: '<', expression: TSKindId.BaseKeyword as never }]
+		it('case.list builds the parent', () => {
+			const node = ir.switchSection.case.list({ switchSectionCase: [{}] });
+			expect(node.$type).toBe(TSKindId.SwitchSection);
+			expect((node as any).switchSectionCase()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('case.type builds the parent', () => {
+			const node = ir.switchSection.case.type({ switchSectionCase: [{ pattern: TSKindId.ImplicitType as never }] });
+			expect(node.$type).toBe(TSKindId.SwitchSection);
+			expect((node as any).switchSectionCase()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('case.declaration.discard builds the parent', () => {
+			const node = ir.switchSection.case.declaration.discard({
+				switchSectionCase: [{ pattern: [TSKindId.ImplicitType as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.or builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.or({
-				switchSectionArm2: [{ left: TSKindId.Discard as never, right: TSKindId.Discard as never }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm2.switchSectionArm1.and builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.and({
-				switchSectionArm2: [{ left: TSKindId.Discard as never, right: TSKindId.Discard as never }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm2.switchSectionArm1.list builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.list({ switchSectionArm2: [{}] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm2.switchSectionArm1.type builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.type({
-				switchSectionArm2: [{ pattern: TSKindId.ImplicitType as never }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm2.switchSectionArm1.declaration.discard builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.declaration.discard({
-				switchSectionArm2: [{ pattern: [TSKindId.ImplicitType as never] }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm2.switchSectionArm1.declaration.parenthesizedVariableDesignation builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.declaration.parenthesizedVariableDesignation({
-				switchSectionArm2: [
+		it('case.declaration.parenthesizedVariableDesignation builds the parent', () => {
+			const node = ir.switchSection.case.declaration.parenthesizedVariableDesignation({
+				switchSectionCase: [
 					{ pattern: [{ type: TSKindId.ImplicitType as never, variableDesignation: [TSKindId.Discard as never] }] }
 				]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.recursive.discard builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.recursive.discard({
-				switchSectionArm2: [
+		it('case.recursive.discard builds the parent', () => {
+			const node = ir.switchSection.case.recursive.discard({
+				switchSectionCase: [
 					{
 						pattern: [
 							{
@@ -2215,12 +2189,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.recursive.parenthesizedVariableDesignation builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.recursive.parenthesizedVariableDesignation({
-				switchSectionArm2: [
+		it('case.recursive.parenthesizedVariableDesignation builds the parent', () => {
+			const node = ir.switchSection.case.recursive.parenthesizedVariableDesignation({
+				switchSectionCase: [
 					{
 						pattern: [
 							{
@@ -2233,40 +2207,39 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.var.discard builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.var.discard({ switchSectionArm2: [{ pattern: [] }] });
+		it('case.var.discard builds the parent', () => {
+			const node = ir.switchSection.case.var.discard({ switchSectionCase: [{ pattern: [] }] });
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.var.parenthesizedVariableDesignation builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.var.parenthesizedVariableDesignation({
-				switchSectionArm2: [{ pattern: [TSKindId.Discard as never] }]
+		it('case.var.parenthesizedVariableDesignation builds the parent', () => {
+			const node = ir.switchSection.case.var.parenthesizedVariableDesignation({
+				switchSectionCase: [{ pattern: [TSKindId.Discard as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.parenthesizedWithDesignation.discard builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.parenthesizedWithDesignation.discard({
-				switchSectionArm2: [{ pattern: [TSKindId.Discard as never] }]
+		it('case.parenthesizedWithDesignation.discard builds the parent', () => {
+			const node = ir.switchSection.case.parenthesizedWithDesignation.discard({
+				switchSectionCase: [{ pattern: [TSKindId.Discard as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('arm2.switchSectionArm1.parenthesizedWithDesignation.parenthesizedVariableDesignation builds the parent', () => {
-			const node =
-				ir.switchSection.arm2.switchSectionArm1.parenthesizedWithDesignation.parenthesizedVariableDesignation({
-					switchSectionArm2: [
-						{ pattern: [{ pattern: TSKindId.Discard as never, variableDesignation: [TSKindId.Discard as never] }] }
-					]
-				});
+		it('case.parenthesizedWithDesignation.parenthesizedVariableDesignation builds the parent', () => {
+			const node = ir.switchSection.case.parenthesizedWithDesignation.parenthesizedVariableDesignation({
+				switchSectionCase: [
+					{ pattern: [{ pattern: TSKindId.Discard as never, variableDesignation: [TSKindId.Discard as never] }] }
+				]
+			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchSectionArm2()).toBeDefined();
+			expect((node as any).switchSectionCase()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
@@ -3098,14 +3071,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('base builds the parent', () => {
 			const node = ir.pointerIndirectionExpression.base();
 			expect(node.$type).toBe(TSKindId.PointerIndirectionExpression);
-			const seated = (node as any).unaryOperand();
+			const seated = (node as any).expression();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('this builds the parent', () => {
 			const node = ir.pointerIndirectionExpression.this();
 			expect(node.$type).toBe(TSKindId.PointerIndirectionExpression);
-			const seated = (node as any).unaryOperand();
+			const seated = (node as any).expression();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
@@ -5322,10 +5295,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				body: [
 					{
 						$type: TSKindId.SwitchSection,
-						switchSectionArm2: {
-							$type: TSKindId.SwitchSectionArm2,
-							switchSectionArm1: { $type: TSKindId.SwitchSectionArm1, pattern: TSKindId.Discard as never } as never
-						} as never,
+						switchSectionCase: { $type: TSKindId.SwitchSectionCase, pattern: TSKindId.Discard as never } as never,
 						statements: []
 					} as never
 				]
@@ -5339,10 +5309,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				body: [
 					{
 						$type: TSKindId.SwitchSection,
-						switchSectionArm2: {
-							$type: TSKindId.SwitchSectionArm2,
-							switchSectionArm1: { $type: TSKindId.SwitchSectionArm1, pattern: TSKindId.Discard as never } as never
-						} as never,
+						switchSectionCase: { $type: TSKindId.SwitchSectionCase, pattern: TSKindId.Discard as never } as never,
 						statements: []
 					} as never
 				]
@@ -5362,10 +5329,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				body: [
 					{
 						$type: TSKindId.SwitchSection,
-						switchSectionArm2: {
-							$type: TSKindId.SwitchSectionArm2,
-							switchSectionArm1: { $type: TSKindId.SwitchSectionArm1, pattern: TSKindId.Discard as never } as never
-						} as never,
+						switchSectionCase: { $type: TSKindId.SwitchSectionCase, pattern: TSKindId.Discard as never } as never,
 						statements: []
 					} as never
 				]
@@ -5382,10 +5346,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				body: [
 					{
 						$type: TSKindId.SwitchSection,
-						switchSectionArm2: {
-							$type: TSKindId.SwitchSectionArm2,
-							switchSectionArm1: { $type: TSKindId.SwitchSectionArm1, pattern: TSKindId.Discard as never } as never
-						} as never,
+						switchSectionCase: { $type: TSKindId.SwitchSectionCase, pattern: TSKindId.Discard as never } as never,
 						statements: []
 					} as never
 				]
