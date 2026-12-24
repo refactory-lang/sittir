@@ -112,6 +112,37 @@ describe('the tree of a portable parse in arena storage', () => {
 	});
 });
 
+describe.each([
+	['arena', /was released/],
+	['object', /^if a:\n    b\n$/]
+] as const)('what a portable engine built on %s storage', (nodeStorage, afterwards) => {
+	const rendered = (render: () => { toString(): string }): string => {
+		try {
+			return render().toString();
+		} catch (cause) {
+			return (cause as Error).message;
+		}
+	};
+
+	it('is held until it is released', async () => {
+		using engine = await createEngine(python, { api: 'portable', nodeStorage });
+		const node = engine.build.statement.if(IF as never);
+		expect(engine.render(node).toString()).toBe(SOURCE);
+		engine.release(node);
+		expect(rendered(() => engine.render(node))).toMatch(afterwards);
+	});
+
+	it('is released with the scope it was built in, unless the scope keeps it', async () => {
+		using engine = await createEngine(python, { api: 'portable', nodeStorage });
+		const [dropped, held] = (() => {
+			using scope = engine.scope();
+			return [engine.build.statement.if(IF as never), scope.keep(engine.build.statement.if(IF as never))];
+		})();
+		expect(rendered(() => engine.render(dropped))).toMatch(afterwards);
+		expect(engine.render(held).toString()).toBe(SOURCE);
+	});
+});
+
 describe('the options of a portable engine', () => {
 	it('renders with the options it was made with', async () => {
 		using engine = await createEngine(python, { api: 'portable', render: { layout: { indent: '\t' } } });

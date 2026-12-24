@@ -516,6 +516,8 @@ async function assemblePortableEngine<API extends PortableLanguageAPI>(language:
 		project: projected,
 		render: (node, renderOptions) => engine.render(node as RenderArgument<API, 'strict'>, renderOptions),
 		isNode: engine.isNode,
+		release: engine.release,
+		scope: engine.scope,
 		dispose: engine.dispose,
 		[Symbol.dispose]: engine.dispose
 	};

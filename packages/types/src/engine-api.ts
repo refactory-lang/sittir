@@ -661,9 +661,9 @@ export interface PortableEngine<API extends PortableLanguageAPI> extends EngineI
 	 */
 	readonly build: API['portable']['build'];
 	/**
-	 * Parses `source` and returns the whole source as one structure: plain data, read once. A node the vocabulary can't express, or one a syntax
-	 * error sits on, stays in its slot as the node itself ({@link isNode} tells it apart), and a build puts it back as it is. Comments are left
-	 * out. The parse's memory is freed before this returns, unless a node stayed; then the engine keeps it
+	 * Parses `source` and returns the whole source as one structure: plain data, read once. It returns a structure that loses nothing of the file
+	 * but its comments, or it throws `ParseErrors`. A node the vocabulary can't express, or one a syntax error sits on, stays in its slot as the
+	 * node itself ({@link isNode} tells it apart), and a build puts it back as it is. The parse's memory is freed before this returns, unless a node stayed; then the engine keeps it
 	 * until it is disposed. A root that a parse hook saw is freed with it.
 	 *
 	 * @param source - The text, or its UTF-8 bytes, as {@link Engine.parse} takes it.
@@ -683,6 +683,10 @@ export interface PortableEngine<API extends PortableLanguageAPI> extends EngineI
 	readonly render: (node: API['node'], options?: API['options']) => Rendered;
 	/** Whether `value` is a node of this engine's language, which tells a node kept in a structure from the structures around it. */
 	readonly isNode: (value: unknown) => value is API['node'];
+	/** Releases what a node this engine built holds, as {@link Engine.release} does. A structure holds nothing to release. */
+	readonly release: Engine<API>['release'];
+	/** Opens a commit scope, whose close releases the nodes built in it, as {@link Engine.scope} does. */
+	readonly scope: Engine<API>['scope'];
 	/** Frees the engine: a node it built is not rendered or read after it. */
 	readonly dispose: () => void;
 	/** Per vocabulary path, the grammar kind ids that read as it or a path under it (`$ids`), and the paths under it. */

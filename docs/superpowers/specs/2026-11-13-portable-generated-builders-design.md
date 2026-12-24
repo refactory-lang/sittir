@@ -8,8 +8,8 @@
 
 - Codegen writes each grammar's portable layer as code: one typed function per vocabulary path that calls the grammar's strict builders, and one generated projection from a node's kind to its portable structure.
 - Nothing interprets a table at run time. The build table and the read table are the emitter's input inside codegen. They aren't shipped, and no run-time code walks them.
-- The generated modules may be large, as long as they tree-shake (the user, 2026-12-15: "I don't mind as long as we can tree shake"). Each is side-effect-free ESM: importing it registers, patches and builds nothing. So a bundle that never projects a node carries none of the projection, and a bundle test pins that. A bundle that projects keeps every arm, since any kind can arrive.
-- The portable engine is `createEngine(language, { api: 'portable' })`. It carries the generated `build` namespace, `parse(source)` (which returns the source's projection), `project(node)`, `render`, `kinds` and `is`.
+- The generated modules may be large, as long as they tree-shake (the user, 2026-12-15: "I don't mind as long as we can tree shake"). Each is side-effect-free ESM: importing it registers, patches and builds nothing. So a bundle that never creates the portable engine loads none of the portable modules, and one that only builds, through `portableBuild`, carries no projection; a bundle test pins both. No package exports `portableBuild`: a caller reaches it through `language.load()`. The portable engine always loads the projection, since its `parse` returns structures synchronously, and it keeps every arm, since any kind can arrive.
+- The portable engine is `createEngine(language, { api: 'portable' })`. It carries the generated `build` namespace, `parse(source)` (which returns the source's projection), `project(node)`, `render`, `release`, `scope`, `kinds` and `is`.
 - The emitter is the compiler's first dogfooded consumer. It writes every node of the generated modules through the `@sittir/typescript` builders of the pinned build (`bootstrap.json`), never through strings.
 
 ## The surface
@@ -44,6 +44,8 @@ The same calls against typescript give `get x() {\n  return 1;\n}`. A portable g
   - every node a path claims, as its structure;
   - a node it can't express, kept in place as the node itself: the node a parse error sits on, an unclaimed kind, a modifier no arm builds. The slot's node arm types it (decision 2), `engine.isNode` tells it apart, and a build passes it through. Probed: python `x = = 1` keeps its `1` as an `integer_decimal_plain` node.
   - no comments, as today's read, so a whole-program round trip through the projection drops them.
+- **When it throws:** `parse` returns a structure that loses nothing of the file but its comments, or it throws `ParseErrors`, naming how many syntax errors there are and where the first is. That happens when an error sits on the file itself, so that no structure below the root holds it: python's `f(`, typescript's `let x: Array<*>`. `project` still returns such a root as the node it is.
+- **What it holds afterwards:** nothing, unless a node was kept. A kept node lives as long as its tree, so the engine keeps that tree until it is disposed. `release` and `scope`, as on every engine, free what `build` returns.
 - **What `project(node)` is for:**
   - a node the engine built: `engine.project(getter)` gives its structure;
   - a node from a low-level engine of the same language, such as a subtree a tool already holds;

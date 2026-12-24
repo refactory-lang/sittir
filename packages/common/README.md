@@ -28,9 +28,10 @@ py.render(loop).toString(); // "while a:\n    b\n"
 py.is.statement.loop.while(loop); // true
 ```
 
-- `parse(source)` reads the whole source once and holds no tree. Comments are left out.
+- `parse(source)` reads the whole source once. It returns a structure that loses nothing of the file but its comments, or it throws `ParseErrors`, when a syntax error sits on the file itself. It frees its tree before it returns, unless a node of the tree stayed in the structure.
 - `project(node)` gives the structure of a node another engine of the language parsed or built. A node the vocabulary can't express stays in its slot as the node itself, which `isNode` tells apart, and a callback receives each one with the reason.
 - `build` has a function for each path the language can build. Python, Rust and TypeScript build what they read. Java and Go build only some of their paths so far.
+- `release` and `scope` free what `build` returned, as on any engine. What is never released lasts until the engine is disposed.
 - `kinds` and `is` classify nodes by path. A language's guards take a node of the language or a kind id of it. A keyword leaf is a kind id (rust's `u8`, `true` or `self`), classified by its kind and its fixed text: `rust.is.portable.type.primitive.boolean(rust.kinds.BoolKeyword)` is true. Reading a kind id needs the language's rows, so it throws until an engine of the language exists.
 
 The engine takes the options every engine takes. An `intercept` hook sees the language's own nodes: `parse` gets the root before it is projected, and `render` gets the node a builder made. Queries and edits belong to the grammar-specific engine.
