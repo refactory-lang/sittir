@@ -62,6 +62,8 @@ interface AskedSlot {
 	readonly narrows: () => boolean;
 }
 
+type SwitchCases = readonly ReturnType<B['switchCase']>[];
+
 interface UnwrittenArm {
 	readonly name: string;
 	readonly path: string;
@@ -896,6 +898,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	let slotFunctions = new Map<string, readonly Statement[]>();
 	let itemTypes = new Map<string, ItemType>();
 	let armFunctions = new Map<string, Statement>();
+	let writtenCases = new Map<string, SwitchCases>();
 	let grew = false;
 
 	const textSeatsOf = (slot: PortableSlotRoute, skip: number): readonly PortableSeat[] => slot.seats.filter((seat) => fillsWithout(seat, skip));
@@ -1167,7 +1170,14 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 	type ExactSlot = ReturnType<typeof exactSlotOf>;
 
-	const structureCases = ({ structures, decided, tails, takerPaths, valuedPaths }: ExactSlot, value: Primary, placed: (path: string) => Statement[], taken: (path: string) => Statement[], otherwise: () => Statement, nothing: () => Statement): Statement[] => {
+	const keptCases = (name: string, build: () => SwitchCases): SwitchCases => {
+		const written = writtenCases.get(name) ?? tracked(name, build);
+		writtenCases.set(name, written);
+		uses(name);
+		return written;
+	};
+
+	const structureCases = (name: string, { structures, decided, tails, takerPaths, valuedPaths }: ExactSlot, value: Primary, placed: (path: string) => Statement[], taken: (path: string) => Statement[], otherwise: () => Statement, nothing: () => Statement): Statement[] => {
 		if (structures.length === 0 && takerPaths.length === 0) return [nothing()];
 		if (valuedPaths.length === 0 && decided !== undefined && structures.length === 1 && structures[0] === decided) return placed(decided);
 		const tailCase = (path: string) => {
@@ -1175,7 +1185,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			return tail === undefined ? [] : [t.switchCase({ labels: str(tail), statements: [] })];
 		};
 		const cases = [
-			...structures.flatMap((path) => [...(path === decided ? [t.switchCase({ labels: id('undefined'), statements: [] })] : []), ...tailCase(path), t.switchCase({ labels: str(path), statements: placed(path) })]),
+			...structures.flatMap((path) => keptCases(`${name} ${path}`, () => [...(path === decided ? [t.switchCase({ labels: id('undefined'), statements: [] })] : []), ...tailCase(path), t.switchCase({ labels: str(path), statements: placed(path) })])),
 			...takerPaths.flatMap((path) => [...tailCase(path), t.switchCase({ labels: str(path), statements: taken(path) })])
 		];
 		return [t.switchStatement({ value: paren(dot(value, '$path')), body: t.switchBody(...cases, t.switchDefault({ statements: [otherwise()] })) })];
@@ -1241,6 +1251,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const refused = () => unbuilt(`${owner}.${slot.name}`, value);
 		statements.push(
 			...structureCases(
+				name,
 				at,
 				value,
 				(path) => caseOf(owner, arm, path, slot, skip, value, every),
@@ -1282,6 +1293,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			when(or([binary(item, '===', id('undefined')), binary(t.unaryExpression({ operator: 'typeof', argument: item }), '!==', str('object'))])!, none()),
 			when(call(id(uses('isNode')), item), block(...placedByKind(owner, slot, 0, item, none))),
 			...structureCases(
+				name,
 				fitting,
 				item,
 				(path) => armChoice(path, slot, item, (fit) => placedArm(path, slot, fit, 0, item) ?? unbuilt(`${owner}.${slot.name}`, item), none),
@@ -1349,7 +1361,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		statements.push(...scalarKinds(value));
 		statements.push(when(call(id(uses('isNode')), value), ret(dot(value, '$type'))));
 		const fitting = { ...at, structures: at.structures.filter((path) => fittingOf(path, slot.seats).length > 0) };
-		statements.push(...structureCases(fitting, value, (path) => choiceKinds(path, slot, value), (path) => [...scalarKinds(dot(value, '$value'), path), none()], none, none));
+		statements.push(...structureCases(name, fitting, value, (path) => choiceKinds(path, slot, value), (path) => [...scalarKinds(dot(value, '$value'), path), none()], none, none));
 		recordItemType(name, at, texts);
 		slotFunctions.set(name, [constant(name, arrow('value', slotItemType(owner, arm, at, name), block(...statements), union(['number', 'undefined'])))]);
 		return name;
@@ -2077,6 +2089,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		slotItems = new Map();
 		groupMembers = new Map();
 		armFunctions = new Map();
+		writtenCases = new Map();
 		deps = new Map();
 		pathFunctions = [];
 		roots = [];
@@ -2145,14 +2158,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			tracked(identifierOf(path), () => rooted(path, pathInputType(path), valueChoice(path, build, id('input'))));
 		}
 	} while (settle() || grew);
-	const live = new Set<string>();
-	const reach = (name: string): void => {
-		if (live.has(name)) return;
-		live.add(name);
-		for (const next of deps.get(name) ?? []) reach(next);
-	};
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
-	for (const name of roots) reach(name);
+	const live = new Set(roots);
+	for (const name of live) for (const next of deps.get(name) ?? []) live.add(next);
 	const slotsDeclarations = sorted([...settled].filter(([key]) => live.has(`${key}$Slots`)), ([key]) => key).map(([key, slots]) => slotsDeclaration(key, slots));
 	const unions = new InternedUnions<TypeNode>('_I', String);
 	const declared = (name: string, types: readonly TypeNode[]): Statement => t.typeAliasDeclaration({ name, value: union(types.length === 0 ? ['never'] : types) });
