@@ -34,11 +34,11 @@ export interface TreeHandle {
 	/** The entries of `side` of the node at descendant `index`: the ones a write gave it, else the ones the tree's trivia table assigns it, each reached from `holder`, the view whose side it is, which an arena's tree needs. */
 	triviaSide?(index: number, side: TriviaSideName, holder?: object): WireNode[] | undefined;
 	/** Replaces `side` of the node at descendant `index`, reached through `read`, with `entries`. */
-	writeTriviaSide?(index: number, read: ReadIdentity | undefined, side: TriviaSideName, entries: readonly WireNode[]): void;
+	writeTriviaSide?(index: number, read: ReadIdentity | undefined, side: TriviaSideName, entries: readonly WireNode[], holder?: object): void;
 	/** The sides of the unit children of the node at descendant `index`, by slot and item (`NodeLayout.units`), each entry reached from `holder`, the node's view, which an arena's tree needs. */
 	unitSides?(index: number, holder?: object): UnitSidesWire[];
 	/** Replaces every side of the unit children of the node at descendant `index`, reached through `read`, with `units`, by slot and item (`NodeLayout.units`). */
-	writeUnitSides?(index: number, read: ReadIdentity | undefined, units: readonly UnitSidesWire[]): void;
+	writeUnitSides?(index: number, read: ReadIdentity | undefined, units: readonly UnitSidesWire[], holder?: object): void;
 	/** The stored layout of each list slot of the node at descendant `index`, reached through `read`, that stores any (`NodeLayout.slots`). */
 	slotLayouts?(index: number, read: ReadIdentity | undefined): SlotLayoutWire[];
 	/** What `triviaSide`, `unitSides` and `slotLayouts` give for the node at descendant `index`, in one call. Only a tree in object storage has it. */

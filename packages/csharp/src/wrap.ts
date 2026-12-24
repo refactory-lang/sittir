@@ -4,7 +4,6 @@ import {
 	restItems,
 	fillsSlot,
 	refuseLostArm,
-	withOptions,
 	admitSplicedEnvelope,
 	admitSlot,
 	markEdited as $edited,
@@ -17217,20 +17216,23 @@ function wrapAttributes$with(node: Held, setter: string, args: readonly unknown[
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
 							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										wrapAttributes(
-											{
-												...$edited(data),
-												_item: admitSlot(
-													handle,
-													TSKindId.Attributes,
-													'items',
-													restItems(v.slice(1)) as unknown as typeof v
-												)
-											},
-											tree
-										),
-										v[0] as object
+								? wrapAttributes(
+										{
+											...$edited(data),
+											_item: admitSlot(
+												handle,
+												TSKindId.Attributes,
+												'items',
+												restItems(v.slice(1)) as unknown as typeof v
+											),
+											_delimiter:
+												(
+													v[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? data._delimiter
+										},
+										tree
 									)
 								: wrapAttributes(
 										{ ...$edited(data), _item: admitSlot(handle, TSKindId.Attributes, 'items', restItems(v)) },
@@ -17340,20 +17342,23 @@ function wrapEnumMemberDeclarationListElements$with(node: Held, setter: string, 
 						!Array.isArray(v[0]) &&
 						!('$type' in (v[0] as object)) &&
 						Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-							? withOptions(
-									wrapEnumMemberDeclarationListElements(
-										{
-											...$edited(data),
-											_item: admitSlot(
-												handle,
-												TSKindId.EnumMemberDeclarationListElements,
-												'items',
-												restItems(v.slice(1)) as unknown as typeof v
-											)
-										},
-										tree
-									),
-									v[0] as object
+							? wrapEnumMemberDeclarationListElements(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.EnumMemberDeclarationListElements,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										),
+										_delimiter:
+											(
+												v[0] as unknown as {
+													delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+												}
+											).delimiter ?? data._delimiter
+									},
+									tree
 								)
 							: wrapEnumMemberDeclarationListElements(
 									{
@@ -17470,20 +17475,23 @@ function wrapArguments$with(node: Held, setter: string, args: readonly unknown[]
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
 							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										wrapArguments(
-											{
-												...$edited(data),
-												_item: admitSlot(
-													handle,
-													TSKindId.Arguments,
-													'items',
-													restItems(v.slice(1)) as unknown as typeof v
-												)
-											},
-											tree
-										),
-										v[0] as object
+								? wrapArguments(
+										{
+											...$edited(data),
+											_item: admitSlot(
+												handle,
+												TSKindId.Arguments,
+												'items',
+												restItems(v.slice(1)) as unknown as typeof v
+											),
+											_delimiter:
+												(
+													v[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? data._delimiter
+										},
+										tree
 									)
 								: wrapArguments(
 										{ ...$edited(data), _item: admitSlot(handle, TSKindId.Arguments, 'items', restItems(v)) },
@@ -17777,20 +17785,23 @@ function wrapListPatternElements$with(node: Held, setter: string, args: readonly
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapListPatternElements(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.ListPatternElements,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapListPatternElements(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.ListPatternElements,
+										'items',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_delimiter:
+										(
+											v[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? data._delimiter
+								},
+								tree
 							)
 						: wrapListPatternElements(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.ListPatternElements, 'items', restItems(v)) },
@@ -17904,20 +17915,23 @@ function wrapSubpatterns$with(node: Held, setter: string, args: readonly unknown
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
 							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										wrapSubpatterns(
-											{
-												...$edited(data),
-												_item: admitSlot(
-													handle,
-													TSKindId.Subpatterns,
-													'items',
-													restItems(v.slice(1)) as unknown as typeof v
-												)
-											},
-											tree
-										),
-										v[0] as object
+								? wrapSubpatterns(
+										{
+											...$edited(data),
+											_item: admitSlot(
+												handle,
+												TSKindId.Subpatterns,
+												'items',
+												restItems(v.slice(1)) as unknown as typeof v
+											),
+											_delimiter:
+												(
+													v[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? data._delimiter
+										},
+										tree
 									)
 								: wrapSubpatterns(
 										{ ...$edited(data), _item: admitSlot(handle, TSKindId.Subpatterns, 'items', restItems(v)) },
@@ -18025,20 +18039,23 @@ function wrapSwitchExpressionArms$with(node: Held, setter: string, args: readonl
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapSwitchExpressionArms(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.SwitchExpressionArms,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapSwitchExpressionArms(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.SwitchExpressionArms,
+										'items',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_delimiter:
+										(
+											v[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? data._delimiter
+								},
+								tree
 							)
 						: wrapSwitchExpressionArms(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.SwitchExpressionArms, 'items', restItems(v)) },
@@ -18150,20 +18167,23 @@ function wrapAnonymousObjectMemberDeclarators$with(node: Held, setter: string, a
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
 							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										wrapAnonymousObjectMemberDeclarators(
-											{
-												...$edited(data),
-												_item: admitSlot(
-													handle,
-													TSKindId.AnonymousObjectMemberDeclarators,
-													'items',
-													restItems(v.slice(1)) as unknown as typeof v
-												)
-											},
-											tree
-										),
-										v[0] as object
+								? wrapAnonymousObjectMemberDeclarators(
+										{
+											...$edited(data),
+											_item: admitSlot(
+												handle,
+												TSKindId.AnonymousObjectMemberDeclarators,
+												'items',
+												restItems(v.slice(1)) as unknown as typeof v
+											),
+											_delimiter:
+												(
+													v[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? data._delimiter
+										},
+										tree
 									)
 								: wrapAnonymousObjectMemberDeclarators(
 										{
@@ -18282,20 +18302,23 @@ function wrapCollectionElements$with(node: Held, setter: string, args: readonly 
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
 							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										wrapCollectionElements(
-											{
-												...$edited(data),
-												_item: admitSlot(
-													handle,
-													TSKindId.CollectionElements,
-													'items',
-													restItems(v.slice(1)) as unknown as typeof v
-												)
-											},
-											tree
-										),
-										v[0] as object
+								? wrapCollectionElements(
+										{
+											...$edited(data),
+											_item: admitSlot(
+												handle,
+												TSKindId.CollectionElements,
+												'items',
+												restItems(v.slice(1)) as unknown as typeof v
+											),
+											_delimiter:
+												(
+													v[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? data._delimiter
+										},
+										tree
 									)
 								: wrapCollectionElements(
 										{ ...$edited(data), _item: admitSlot(handle, TSKindId.CollectionElements, 'items', restItems(v)) },
@@ -18409,20 +18432,18 @@ function wrapExpressions$with(node: Held, setter: string, args: readonly unknown
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapExpressions(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.Expressions,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapExpressions(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.Expressions, 'items', restItems(v.slice(1)) as unknown as typeof v),
+									_delimiter:
+										(
+											v[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? data._delimiter
+								},
+								tree
 							)
 						: wrapExpressions(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.Expressions, 'items', restItems(v)) },
@@ -18526,20 +18547,23 @@ function wrapWithInitializers$with(node: Held, setter: string, args: readonly un
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapWithInitializers(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.WithInitializers,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapWithInitializers(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.WithInitializers,
+										'items',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_delimiter:
+										(
+											v[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? data._delimiter
+								},
+								tree
 							)
 						: wrapWithInitializers(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.WithInitializers, 'items', restItems(v)) },

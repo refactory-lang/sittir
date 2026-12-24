@@ -24,7 +24,7 @@ import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseR
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { cacheOf, freedRecord, linkUnder, parsedLeaf, parsedPosition } from './record-view.ts';
 import { spelledMember } from './spelled.ts';
-import { HANDLE, heldRootOf, isExpired, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, OTHER_READ, refuseExpiredLink, RELEASE_COUNT, resolveRoot, type ArenaOwner, type LeafHandle, type LeafMaker, type LeafSite, type Link, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate } from './handle.ts';
+import { HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_READ_ROUTES, NO_STEP, noteChange, OTHER_READ, OWN_LINK, ownStartOf, refuseExpiredLink, RELEASE_COUNT, resolveRoot, takeMembers, type LeafHandle, type LeafMaker, type LeafSite, type Link, type NoReadRoute, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TreeOwner } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
 import { forEachTriviaList, mapTriviaEntries, standsForReplaced, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { Source } from './source.ts';
@@ -61,6 +61,10 @@ export interface BuiltDraft extends BuiltPlace {
 	readonly kept: Readonly<Record<number, unknown>> | undefined;
 	patched: number[] | undefined;
 	placedSides: { readonly key: number; readonly cells: readonly number[] }[] | undefined;
+	start: RouteRoot | undefined;
+	holds: boolean;
+	claim: Claim | undefined;
+	origins: Map<number, number> | undefined;
 }
 
 type Wrap = (data: object, tree: TreeHandle) => unknown;
@@ -126,8 +130,15 @@ const SHORTEST_SLICED_STRING = 13;
 const EXACT_SPAN_READS = 3;
 const READ_AHEAD_BYTES = 4096;
 
+interface Claim {
+	readonly node: RecordHandle;
+	readonly place: RouteRoot;
+	readonly takes: boolean;
+	made: object | undefined;
+}
+
 interface CommitMark {
-	readonly id: number;
+	readonly unread: RouteRoot;
 	readonly minted: number;
 	readonly kept: Set<unknown>;
 	closed: boolean;
@@ -310,11 +321,14 @@ function popcount(word: number): number {
 
 const sideHolds = new WeakMap<object, Map<string, readonly TreeToken[]>>();
 const NO_ERRORS: readonly unknown[] = Object.freeze([]);
-const BUILT_OWNER_START: Link = Object.freeze(startOf(builtRoot()));
-const OTHER_READ_ROOT: RouteRoot = { read: undefined, noRead: OTHER_READ };
-const OUTSIDE_ARENA: SideRoute = Object.freeze({ link: startOf(OTHER_READ_ROOT), step: -1 });
+const BUILT_OWNER: NoReadRoute = NO_READ_ROUTES[0];
+const UNREAD = -1;
+const SIDES_AFTER_SLOTS = 2 ** 40;
+const UNSCOPED = unreadIn(0);
+const OUTSIDE_ARENA: SideRoute = Object.freeze({ link: Object.freeze(startOf(UNREAD, 0, 0, OTHER_READ)), step: NO_STEP });
 const UNROUTED_VIEW = 'this view of a read was reached by no route from its root, so it names no read';
 const DISPOSED_ENGINE = 'engine disposed; write it through a live engine';
+const PLACED_WHILE_UPDATED = '$update: a callback is editing this tree: place its root once the callback has ended';
 const NO_VIEW = "a side of an arena's node is read through a view of the node, and no view was given";
 
 function noLongerHolds(holder: number, node: string): string {
@@ -325,23 +339,45 @@ function isSameSpan(one: ByteSpan, other: ByteSpan): boolean {
 	return one.start === other.start && one.end === other.end;
 }
 
+function noRoot(at: number): string {
+	return `the record at ${at} is not the root its route starts at`;
+}
+
 function noStep(at: number): string {
 	return `the route to the record at ${at} names no step from its holder, so nothing says which slot holds it`;
 }
 
-function startOf(root: RouteRoot): Link {
-	return { link: null, word: -1, item: -1, at: -1, allocation: 0, root };
+function startOf(at: number, allocation: number, scope: number, read: Link['read']): RouteRoot {
+	const start = { link: null, word: OWN_LINK, item: -1, at, allocation, read, root: undefined as RouteRoot | undefined, scope, owner: undefined, layout: undefined };
+	start.root = start as RouteRoot;
+	return start as RouteRoot;
 }
 
-function builtRoot(owner?: ArenaOwner): RouteRoot {
-	return { read: undefined, noRead: 'a built owner', owner, layout: undefined };
+function unreadIn(scope: number): RouteRoot {
+	return Object.freeze(startOf(UNREAD, 0, scope, BUILT_OWNER));
+}
+
+function stepsFromTop(from: Link): { readonly top: Link; readonly steps: readonly number[] } {
+	const steps: number[] = [];
+	let top = from;
+	for (; top.link !== null; top = top.link) steps.push(top.item, top.word < 0 ? SIDES_AFTER_SLOTS - top.word : top.word);
+	return { top, steps: steps.reverse() };
+}
+
+function precedes(one: Link, other: Link | null, made: Link | undefined): boolean {
+	if (other === null) return false;
+	const [first, second] = [stepsFromTop(one), stepsFromTop(other)];
+	if (first.top !== second.top) return first.top === made;
+	const at = first.steps.findIndex((step, n) => step !== second.steps[n]);
+	return at >= 0 ? at >= second.steps.length ? false : first.steps[at]! < second.steps[at]! : first.steps.length < second.steps.length;
 }
 
 export interface OwnerRoute {
-	readonly start: Link;
-	readonly at: number;
+	readonly start: RouteRoot;
 	readonly steps: readonly RouteStep[];
 }
+
+type Placed = { -readonly [K in keyof Routed]-?: NonNullable<Routed[K]> };
 
 const RELEASED_WORDS = new Uint32Array(0);
 const RELEASED_BYTES = new Uint8Array(0);
@@ -388,6 +424,11 @@ interface RecordCopy {
 	readonly record: BuiltPlace;
 	readonly from: number;
 	readonly kind: number;
+}
+
+interface Copies {
+	readonly pooled: boolean;
+	readonly records: RecordCopy[];
 }
 
 interface LeafHolder {
@@ -452,11 +493,16 @@ export class Arena {
 	#scopeStart = 0;
 	readonly #commits: CommitMark[] = [];
 	#commitCount = 0;
-	readonly #moved: number[] = [];
+	readonly #moved: (object | undefined)[] = [];
 	#movedCount = 0;
-	readonly #undos: ((() => void) | undefined)[] = [];
-	#undosCount = 0;
+	readonly #overwritten: { readonly at: number; readonly header: number; readonly side: number }[] = [];
 	#scopes = 0;
+	#unread = UNSCOPED;
+	#updated: RouteRoot | undefined;
+	#receiver: object | undefined;
+	#rewritten: object | undefined;
+	readonly #givenAt: number[] = [];
+	readonly #claims: Claim[] = [];
 
 	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
 		const { format, owner, kinds, words, textRefs, bump, release, cross, crossKeepingFailure, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty } = records;
@@ -498,7 +544,7 @@ export class Arena {
 				if (entries === undefined || entries.length === 0) return entries;
 				return readEntries(this.tree, entries, { link: this.#linkFrom(holder), step: this.#sideStep(at, side) });
 			},
-			writeTriviaSide: (at, read, side, entries) => this.writeSide(at, side, entries, read),
+			writeTriviaSide: (at, read, side, entries, holder) => this.writeSide(at, side, entries, read, holder),
 			unitSides: (at, holder) => {
 				const units = this.readUnitSides(at);
 				if (units.length === 0) return units;
@@ -509,7 +555,7 @@ export class Arena {
 					return { link, step: sideStep(siteKey(word, item, side, this.format)!) };
 				});
 			},
-			writeUnitSides: (at, read, units) => this.writeUnitSides(at, units, read)
+			writeUnitSides: (at, read, units, holder) => this.writeUnitSides(at, units, read, holder)
 		};
 		registerTree(this.token, this.tree);
 		bindTree(this.tree, handle);
@@ -613,29 +659,44 @@ export class Arena {
 	scope<T>(build: () => T): T {
 		const minted = this.#mintedCount;
 		const moved = this.#movedCount;
-		const undos = this.#undosCount;
+		const overwritten = this.#overwritten.length;
+		const claims = this.#claims.length;
 		if (this.#scopes === 0) this.#scopeStart = minted;
 		this.#scopes++;
 		try {
-			return build();
+			const built = build();
+			if (this.#scopes === 1) this.#settlePlaces(built);
+			return built;
 		} catch (error) {
-			this.#abandon(minted, moved, undos);
+			for (let claim = this.#claims.length; claim > claims; claim--) this.#disclaim(this.#claims.pop()!);
+			this.#abandon(minted, moved, overwritten);
 			throw error;
 		} finally {
 			if (--this.#scopes === 0) {
 				if (this.#commits.length === 0) this.#forgetMinted(0);
-				this.#movedCount = 0;
-				this.#forgetUndos(0);
+				this.#forgetMoved(0);
+				for (let past = this.#overwritten.pop(); past !== undefined; past = this.#overwritten.pop()) if (past.side !== 0) this.drop(past.side, this.format.held.side);
 			}
 		}
 	}
 
-	#abandon(minted: number, moved: number, undos: number): void {
-		for (let n = this.#undosCount - 1; n >= undos; n--) this.#undos[n]!();
-		for (let n = this.#movedCount - 1; n >= moved; n--) this.#giveBack(this.#moved[n]!);
+	#abandon(minted: number, moved: number, overwritten: number): void {
+		while (this.#overwritten.length > overwritten) {
+			const { at, header, side } = this.#overwritten.pop()!;
+			const words = this.#chunk(at, 2);
+			const base = wordOf(at, this.format);
+			const written = words[base + 1]!;
+			words[base] = header;
+			words[base + 1] = side;
+			if (written !== 0) this.drop(written, this.format.held.side);
+		}
+		for (let n = this.#movedCount - 2; n >= moved; n -= 2) {
+			const node = this.#moved[n] as RecordHandle;
+			this.#unplace(node, this.#moved[n + 1] as RouteRoot);
+			this.#giveBack(node.$at);
+		}
 		for (let n = this.#mintedCount - 1; n >= minted; n--) this.release(this.#minted[n]!);
-		this.#movedCount = moved;
-		this.#forgetUndos(undos);
+		this.#forgetMoved(moved);
 		this.#forgetMinted(minted);
 	}
 
@@ -644,9 +705,9 @@ export class Arena {
 		this.#mintedCount = from;
 	}
 
-	#forgetUndos(from: number): void {
-		for (let n = from; n < this.#undosCount; n++) this.#undos[n] = undefined;
-		this.#undosCount = from;
+	#forgetMoved(from: number): void {
+		for (let n = from; n < this.#movedCount; n++) this.#moved[n] = undefined;
+		this.#movedCount = from;
 	}
 
 	refuseUpdateInBuild(): void {
@@ -673,8 +734,9 @@ export class Arena {
 	}
 
 	#open(): CommitMark {
-		const mark: CommitMark = { id: ++this.#commitCount, minted: this.#mintedCount, kept: new Set(), closed: false };
+		const mark: CommitMark = { unread: unreadIn(++this.#commitCount), minted: this.#mintedCount, kept: new Set(), closed: false };
 		this.#commits.push(mark);
+		this.#unread = mark.unread;
 		return mark;
 	}
 
@@ -688,7 +750,7 @@ export class Arena {
 	}
 
 	#keep<N extends object>(mark: CommitMark, node: N): N {
-		if (mark.closed || !isLive(this.#handle.current)) throw new Error(`keep: commit scope ${mark.id} is closed, so it keeps nothing more`);
+		if (mark.closed || !isLive(this.#handle.current)) throw new Error(`keep: commit scope ${mark.unread.scope} is closed, so it keeps nothing more`);
 		const arena = handleArenaOf(node);
 		if (arena === undefined) return node;
 		if (arena !== this) throw new Error('an engine keeps only the nodes its own builders returned');
@@ -712,12 +774,14 @@ export class Arena {
 		if (!isLive(this.#handle.current)) {
 			for (const open of this.#commits) open.closed = true;
 			this.#commits.length = 0;
+			this.#unread = UNSCOPED;
 			return;
 		}
 		const inner = this.#commits.at(-1)!;
-		if (inner !== mark) throw new Error(`commit scope ${mark.id} closed while scope ${inner.id}, opened inside it, is still open: close scope ${inner.id} first`);
-		if (this.#scopes > 0) throw new Error(`commit scope ${mark.id} closed while a build is running`);
+		if (inner !== mark) throw new Error(`commit scope ${mark.unread.scope} closed while scope ${inner.unread.scope}, opened inside it, is still open: close scope ${inner.unread.scope} first`);
+		if (this.#scopes > 0) throw new Error(`commit scope ${mark.unread.scope} closed while a build is running`);
 		this.#commits.pop();
+		this.#unread = this.#commits.at(-1)?.unread ?? UNSCOPED;
 		mark.closed = true;
 		if (keepAll) {
 			if (this.#commits.length > 0) return;
@@ -794,30 +858,165 @@ export class Arena {
 		return { counts: table.counts, index: ordinal };
 	}
 
-	/** Holds the entry at `at` once more for a holder that takes the handle naming it, a builder's or a read's: moves the count that handle holds, else takes one more. Answers whether it moved the handle's count. */
-	adopt(at: number): boolean {
-		if (this.#move(at)) return true;
-		const { counts, index } = this.#countAt(at);
-		this.#countOneMore(at, counts, index);
-		return false;
+	place(node: RecordHandle, record: BuiltDraft, word: number, item: number): number {
+		const at = node.$at;
+		if (this.#take(node)) {
+			this.#placeAt(node, this.#startIn(record), word, item);
+			return at;
+		}
+		if (this.parsed(at)) {
+			this.hold(at);
+			return at;
+		}
+		if (this.#isGiven(node)) {
+			this.hold(at);
+			this.#givenAt.push(record.at, word, item);
+			return at;
+		}
+		const own = this.#ownCell(builtCell(at), false) >>> 2;
+		if (record.copyOf !== undefined) (record.origins ??= new Map()).set(own, at);
+		if (this.#isClaimed(node)) this.#claim(node, this.#placeOf(own, this.#startIn(record), word, item), false);
+		return own;
 	}
 
-	#move(at: number): boolean {
+	#ownCell(cell: number, run: boolean): number {
+		const copies: Copies = { pooled: false, records: [] };
+		const own = run ? this.#rowCopy(this.#rowCells(cell), copies) : this.#cellCopy(cell, copies);
+		try {
+			this.#fillCopies(copies);
+		} catch (error) {
+			this.dropCell(own, run);
+			throw error;
+		}
+		return own;
+	}
+
+	#take(node: RecordHandle): boolean {
+		const { $at: at, $link: link, $cellWord: word } = node;
+		if (word !== OWN_LINK || link == null || link.link !== null || this.parsed(at) || this.#isReceiver(node)) return false;
+		if (isBeingUpdated(link)) throw new Error(PLACED_WHILE_UPDATED);
+		if ((link as RouteRoot).scope < this.#unread.scope) return false;
 		this.#crossReleases();
 		const { counts, index } = this.#countAt(at);
 		const byte = counts[index]!;
 		const { countOwned } = this.format;
 		if ((byte & countOwned) === 0 || this.#kept(at)) return false;
 		counts[index] = byte & ~countOwned;
-		if (this.#scopes > 0) this.#moved[this.#movedCount++] = at;
 		return true;
 	}
 
-	/** Gives the handle of the entry at `at` back the count `#move` moved from it, the last move this scope made. */
-	#unmove(at: number): void {
+	#claim(node: RecordHandle, place: RouteRoot, takes: boolean): Claim {
+		const claim: Claim = { node, place, takes, made: undefined };
+		this.#claims.push(claim);
+		return claim;
+	}
+
+	#disclaim({ node, takes }: Claim): void {
+		if (takes) this.#untake(node.$at);
+	}
+
+	#settlePlaces(built: unknown): void {
+		if (this.#claims.length > 0) this.#settleClaims(built);
+		if (this.#movedCount === 0 || !isInCallback()) return;
+		for (let n = 0; n < this.#movedCount; n += 2) noteChange(ownStartOf(this.#moved[n]!));
+	}
+
+	#settleClaims(built: unknown): void {
+		const link = isRecordPosition(built) ? this.linkOf(built) : null;
+		const top = link === null ? undefined : stepsFromTop(link).top;
+		for (let n = 0; n < this.#claims.length; n++) {
+			const { node, place, takes, made } = this.#claims[n]!;
+			if (!takes && !precedes(place, this.linkOf(node), top)) continue;
+			const at = node.$at;
+			this.#succeed(node, place);
+			if (made !== undefined) takeMembers(node, made);
+			if (!takes) continue;
+			noteChange(ownStartOf(node));
+			this.drop(at, this.format.held.record);
+		}
+		this.#claims.length = 0;
+	}
+
+	#succeed(node: RecordHandle, next: RouteRoot): void {
+		const view = node as Placed;
+		if (view.$cellWord !== OWN_LINK || view.$link.at === UNREAD) {
+			Object.assign(view, { $at: next.at, $words: this.#chunk(next.at, 1), $cache: undefined, $link: next, $cellWord: OWN_LINK, $item: -1 });
+			return;
+		}
+		const start = view.$link as RouteRoot;
+		this.#unplace(node, start);
+		this.#replaceStart(start, next);
+		this.#follow(node);
+	}
+
+	#replaceStart(start: RouteRoot, next: RouteRoot): void {
+		const owner: TreeOwner<RouteRoot> = start.owner ?? { start, follow: (view) => this.#follow(view as RecordHandle) };
+		owner.start = next;
+		next.owner = owner;
+		start.owner = owner;
+	}
+
+	#placedHere(node: RecordHandle): boolean {
+		if (this.#scopes === 0) return false;
+		const { $link: link, $cellWord: word } = node;
+		const holder = word === OWN_LINK ? link?.link : link;
+		return holder != null && holder.at !== UNREAD && !this.parsed(holder.at) && this.#mintedHere(holder.at);
+	}
+
+	#isClaimed(node: RecordHandle): boolean {
+		return this.#placedHere(node) || this.#claims.some((claim) => claim.takes && claim.node === node);
+	}
+
+	#placeOf(at: number, holder: Link, word: number, item: number): RouteRoot {
+		const place = startOf(at, this.#allocationOf(at), this.#unread.scope, BUILT_OWNER);
+		place.link = holder;
+		place.word = word;
+		place.item = item;
+		place.root = holder.root;
+		return place;
+	}
+
+	#untake(at: number): void {
 		const { counts, index } = this.#countAt(at);
 		counts[index] = counts[index]! | this.format.countOwned;
-		if (this.#scopes > 0 && this.#moved[this.#movedCount - 1] === at) this.#movedCount--;
+	}
+
+	#placeAt(node: RecordHandle, holder: Link, word: number, item: number): void {
+		const own = node.$link as RouteRoot;
+		if (this.#scopes > 0) {
+			this.#moved[this.#movedCount++] = node;
+			this.#moved[this.#movedCount++] = own;
+		}
+		if (own.at === UNREAD) {
+			const view = node as Placed;
+			view.$link = holder;
+			view.$cellWord = word;
+			view.$item = item;
+		} else {
+			own.link = holder;
+			own.word = word;
+			own.item = item;
+			own.root = holder.root;
+		}
+		if (this.#scopes === 0) noteChange(ownStartOf(node));
+	}
+
+	#unplace(node: RecordHandle, own: RouteRoot): void {
+		if (own.at === UNREAD) {
+			const view = node as Placed;
+			view.$link = own;
+			view.$cellWord = OWN_LINK;
+			view.$item = -1;
+			return;
+		}
+		own.link = null;
+		own.word = OWN_LINK;
+		own.item = -1;
+		own.root = own;
+	}
+
+	#startIn(record: BuiltDraft): RouteRoot {
+		return (record.start ??= startOf(record.at, this.#allocations[chunkOf(record.at, this.format)]!, this.#unread.scope, BUILT_OWNER));
 	}
 
 	/** Takes one more count of the entry at `at`, a builder's or a read's, for a holder that only names it: a count the handle naming it holds stays with that handle. */
@@ -887,7 +1086,7 @@ export class Arena {
 		const root = this.#roots.get(at);
 		if (root !== undefined && this.#ownedByHandle(at)) {
 			this.#roots.delete(at);
-			if (root.read !== undefined) this.#errors.delete(root.read[0]);
+			if (typeof root.read !== 'string') this.#errors.delete(root.read[0]);
 		}
 		const counted = this.#countedAt(at);
 		if (counted === undefined) return;
@@ -964,9 +1163,10 @@ export class Arena {
 	}
 
 	#follow(view: RecordHandle): void {
-		const { at, start } = view.$link!.root.owner!;
-		Object.assign(view, { $at: at, $words: this.#chunk(at, 1), $cache: undefined, $_layout: undefined, $link: start });
-		standFor(view, this.#sourceOfBuilt(at));
+		if (view.$cellWord !== OWN_LINK) return;
+		const { start } = view.$link!.root.owner!;
+		Object.assign(view, { $at: start.at, $words: this.#chunk(start.at, 1), $cache: undefined, $_layout: undefined, $link: start });
+		standFor(view, this.#sourceOfBuilt(start.at));
 	}
 
 	#sourceOfBuilt(at: number): SourceIdentity | undefined {
@@ -1009,16 +1209,23 @@ export class Arena {
 	draft(kind: number, words: number, copyOf?: number, kept?: Readonly<Record<number, unknown>>): BuiltDraft {
 		const { data, base, at } = this.#mint(words);
 		data[base] = this.header(kind);
-		return { data, base, at, words, copyOf, kept, patched: undefined, placedSides: undefined };
+		return { data, base, at, words, copyOf, kept, patched: undefined, placedSides: undefined, start: undefined, holds: false, claim: undefined, origins: undefined };
 	}
 
-	copy(source: object, kind: number): BuiltDraft {
+	copy(source: object, kind: number, holds = false): BuiltDraft {
 		const ref = arenaRefOf(source);
 		if (ref?.at === undefined || ref.arena !== this) throw new Error(`a $with of a kind ${kind} record copies a record of its own engine, not ${foreignValue(source)}`);
 		const found = (source as RecordHandle).$type;
 		if (found !== kind) throw new Error(`a $with of a kind ${kind} record was handed a record of kind ${found}`);
 		const record = this.#copyOf(ref.at, kind, cacheOf(source as RecordHandle));
 		record.data[record.base + 1] = this.#sideOf(this.#builtSideOf(ref.at));
+		const node = source as RecordHandle;
+		const given = this.#isGiven(node);
+		const rewrites = !given && node === this.#rewritten;
+		const takes = rewrites && this.#take(node);
+		if (takes || (rewrites && this.#isClaimed(node))) record.claim = this.#claim(node, this.#startIn(record), takes);
+		if (given || takes) this.#givenAt.push(record.at, 0, 0);
+		record.holds = holds || given || takes;
 		return record;
 	}
 
@@ -1362,17 +1569,18 @@ export class Arena {
 	}
 
 	/** Replaces `side` of the node the key `at` names (`keyName`) with `entries`. A built record keeps a side of gap kinds alone as its header's codes for the side where they fit, and any other side whole as its row (`#uncodedRow`). A node a parse left keeps them as the row of an entry of its read's list of replaced ranges (`#writeReplaced`). */
-	writeSide(at: number, side: TriviaSideName, entries: readonly WireNode[], read: ReadIdentity | undefined): void {
+	writeSide(at: number, side: TriviaSideName, entries: readonly WireNode[], read: ReadIdentity | undefined, holder?: object): void {
 		const { node, site } = keyName(at, this.format.nodeId);
-		if (site !== 0 || this.parsed(node)) return this.#writeReplaced(at, node, site, side, entries, read);
+		if (site !== 0 || this.parsed(node)) return this.#writeReplaced(at, node, site, side, entries, read, holder);
 		const row = this.#placedRow(this.#sideWordOf(at), site, side);
 		const kept = this.#keptEntries(entries, this.#heldOrPlaced(row));
 		if (side === 'inner') this.#keepFlanks(at, row, kept.map((entry) => entry.cell));
 		this.#setRow(at, side, this.#uncodedRow(at, side, kept));
+		this.#placeEntries(kept, holder, this.#sideStep(at, side));
 	}
 
 	/** `side` of the node a parse left that `key` names, the record at `node` or its cell at the packed `site`, replaced with `entries`: an entry of its read's list of replaced ranges whose row holds them whole, at the byte the side starts at in the source (`#sideOffset`), in place of the entry it held for the side. A list one count holds that held one is written over, its row too where it can be (`#placeRowOver`), and a row it no longer names given back; any other list is written anew, holding each row it keeps once more, and the old one given back. A cell's inner side is refused unless empty, and so is the inner side of a node that is not empty. */
-	#writeReplaced(key: number, node: number, site: number, side: TriviaSideName, entries: readonly WireNode[], read: ReadIdentity | undefined): void {
+	#writeReplaced(key: number, node: number, site: number, side: TriviaSideName, entries: readonly WireNode[], read: ReadIdentity | undefined, holder: object | undefined): void {
 		if (side === 'inner' && site !== 0) {
 			if (entries.length > 0) throw new Error(NO_INSIDE);
 			return;
@@ -1388,7 +1596,9 @@ export class Arena {
 		const ranges = this.#replacedOf(directory);
 		const at = ranges.findIndex((range) => range.node === node && range.site === site && range.side === code);
 		const old = ranges[at];
-		const cells = this.#keptEntries(entries, this.#heldOrPlaced(this.#placedRow(this.#sideWordOf(node), site, side), old?.row)).map((entry) => entry.cell);
+		const entered = this.#keptEntries(entries, this.#heldOrPlaced(this.#placedRow(this.#sideWordOf(node), site, side), old?.row));
+		this.#placeEntries(entered, holder, this.#sideStep(key, side));
+		const cells = entered.map((entry) => entry.cell);
 		const kept = ranges.filter((_, n) => n !== at);
 		const inPlace = old !== undefined && this.#countOf(list >>> 2) === 1;
 		if (!inPlace) for (const range of kept) if (range.row !== 0) this.hold(range.row >>> 2);
@@ -1433,13 +1643,21 @@ export class Arena {
 	}
 
 	/** Replaces `side` of the built leaf at the site `holder`, `word` and `item` name with `entries`, the site's row holding them anew. */
-	writeLeafSide(holder: number, word: number, item: number, side: TriviaSideName, entries: readonly WireNode[]): void {
+	writeLeafSide(holder: number, word: number, item: number, side: TriviaSideName, entries: readonly WireNode[], leaf?: object): void {
 		if (holder === 0) throw new Error(RECORD_ZERO);
-		this.#writeSiteSide(holder, word, item, side, entries);
+		if (side === 'inner') {
+			if (entries.length > 0) throw new Error(NO_INSIDE);
+			return;
+		}
+		if (this.parsed(holder)) throw new Error(READ_SIDE);
+		const key = siteKey(word, item, side, this.format)!;
+		const kept = this.#keptEntries(entries, this.#heldOrPlaced(sideSiteRow(this, this.#sideWordOf(holder), key)));
+		this.#setRow(holder, key, kept.map((entry) => entry.cell));
+		this.#placeEntries(kept, leaf, sideStep(key));
 	}
 
 	/** Gives the units the built record at `at` holds the sides `units` gives, in place of every unit side it had. For a record a read left, each side `units` gives is written as a read node's side is, and every other side of its units stays. */
-	writeUnitSides(at: number, units: readonly UnitSidesWire[], read: ReadIdentity | undefined): void {
+	writeUnitSides(at: number, units: readonly UnitSidesWire[], read: ReadIdentity | undefined, holder?: object): void {
 		const kind = this.kindAt(at);
 		const placed = units.map((unit) => ({ unit, ...this.#slotSite(kind, unit.slot, unit.item) }));
 		if (this.parsed(at)) {
@@ -1447,7 +1665,7 @@ export class Arena {
 				const key = coordinateIndex({ $node: at, $site: [word, item] } as unknown as NodeCoordinate, this.format.nodeId);
 				for (const side of TRIVIA_SIDES) {
 					const entries = unit[side];
-					if (entries !== undefined) this.writeSide(key, side, entries, read);
+					if (entries !== undefined) this.writeSide(key, side, entries, read, holder);
 				}
 			}
 			return;
@@ -1459,11 +1677,11 @@ export class Arena {
 				return entries === undefined ? [] : [{ key: siteKey(word, item, side, this.format)!, entries }];
 			})
 		);
-		this.#writeSites(at, this.#keptSites(sides, this.#sideWordOf(at)), (key) => this.#siteHoldsUnit(at, kind, key));
+		this.#writeSites(at, this.#keptSites(sides, this.#sideWordOf(at), holder), (key) => this.#siteHoldsUnit(at, kind, key));
 	}
 
 	/** `sides`, each the entries of one site's side, kept as a side keeps them (`#keptEntries`), each as its key and its row's cells; an entry refused gives back every count taken before it. */
-	#keptSites(sides: readonly { readonly key: number; readonly entries: readonly WireNode[] }[], sideWord: number): { readonly key: number; readonly cells: readonly number[] }[] {
+	#keptSites(sides: readonly { readonly key: number; readonly entries: readonly WireNode[] }[], sideWord: number, holder: object | undefined): { readonly key: number; readonly cells: readonly number[] }[] {
 		const kept: { readonly key: number; readonly entries: readonly KeptEntry[] }[] = [];
 		try {
 			for (const { key, entries } of sides) kept.push({ key, entries: this.#keptEntries(entries, this.#heldOrPlaced(sideSiteRow(this, sideWord, key))) });
@@ -1471,6 +1689,7 @@ export class Arena {
 			for (let n = kept.length - 1; n >= 0; n--) for (let m = kept[n]!.entries.length - 1; m >= 0; m--) this.#giveBackKept(kept[n]!.entries[m]!);
 			throw error;
 		}
+		for (const { key, entries } of kept) this.#placeEntries(entries, holder, sideStep(key));
 		return kept.map(({ key, entries }) => ({ key, cells: entries.map((entry) => entry.cell) }));
 	}
 
@@ -1489,23 +1708,13 @@ export class Arena {
 		this.#writeOver(at, side, old, rows);
 	}
 
-	#writeSiteSide(holder: number, word: number, item: number, side: TriviaSideName, entries: readonly WireNode[]): void {
-		if (side === 'inner') {
-			if (entries.length > 0) throw new Error(NO_INSIDE);
-			return;
-		}
-		if (this.parsed(holder)) throw new Error(READ_SIDE);
-		const key = siteKey(word, item, side, this.format)!;
-		this.#setRow(holder, key, this.#keptEntries(entries, this.#heldOrPlaced(sideSiteRow(this, this.#sideWordOf(holder), key))).map((entry) => entry.cell));
-	}
-
 	/** `entries` as the side holds them: a layout member as its unit, a kind with text as a whole TextRef, which holds its TextRef chunk once more, and a record as `record` keeps it, by default as the side's own (`#placedRecord`). Refuses any other entry, and a node named by no record a read left, before it takes any count; an entry refused while it takes them (a record already released, a kind no TextRef's head holds) gives back every count taken before it. */
-	#keptEntries(entries: readonly WireNode[], record: (at: number, copies: RecordCopy[]) => KeptEntry = this.#placedRecord): KeptEntry[] {
+	#keptEntries(entries: readonly WireNode[], record: (entry: KeptRecord, copies: Copies) => KeptEntry = this.#placedRecord): KeptEntry[] {
 		const forms = entries.map((entry) => keptForm(entry, this));
 		const kept: KeptEntry[] = [];
-		const copies: RecordCopy[] = [];
+		const copies: Copies = { pooled: true, records: [] };
 		try {
-			for (const form of forms) kept.push(form.form === 'record' ? record(form.at, copies) : form.form === 'layout' ? { cell: unitCell(form.kind, this.format), layout: form.kind, counted: false } : { cell: this.#textCell(form.kind, form.text), counted: true });
+			for (const form of forms) kept.push(form.form === 'record' ? record(form, copies) : form.form === 'layout' ? { cell: unitCell(form.kind, this.format), layout: form.kind, counted: false } : { cell: this.#textCell(form.kind, form.text), counted: true });
 			this.#fillCopies(copies);
 		} catch (error) {
 			for (let n = kept.length - 1; n >= 0; n--) this.#giveBackKept(kept[n]!);
@@ -1514,19 +1723,29 @@ export class Arena {
 		return kept;
 	}
 
-	readonly #placedRecord = (at: number, copies: RecordCopy[]): KeptEntry => {
-		if (!this.parsed(at) && this.#move(at)) return { cell: builtCell(at), counted: true, moved: true };
+	readonly #placedRecord = ({ at, node }: KeptRecord, copies: Copies): KeptEntry => {
+		if (node !== undefined && this.#take(node)) return { cell: builtCell(at), counted: true, taken: node };
 		this.refuseReleased(at);
-		return { cell: this.#cellCopy(builtCell(at), copies), counted: true };
+		return { cell: this.#cellCopy(builtCell(at), copies), counted: true, claimed: node !== undefined && this.#isClaimed(node) ? node : undefined };
 	};
 
-	#heldOrPlaced(row: number | undefined, written = 0): (at: number, copies: RecordCopy[]) => KeptEntry {
+	#heldOrPlaced(row: number | undefined, written = 0): (entry: KeptRecord, copies: Copies) => KeptEntry {
 		if ((row === undefined || row === 0) && written === 0) return this.#placedRecord;
 		const held = new Set([row ?? 0, written].flatMap((each) => Array.from(this.#rowCells(each), (cell) => cell >>> 2)));
-		return (at, copies) => (held.delete(at) ? this.#heldRecord(at) : this.#placedRecord(at, copies));
+		return (entry, copies) => (held.delete(entry.at) ? this.#heldRecord(entry) : this.#placedRecord(entry, copies));
 	}
 
-	readonly #heldRecord = (at: number): KeptEntry => {
+	#placeEntries(kept: readonly KeptEntry[], holder: object | undefined, step: number): void {
+		for (const [item, { cell, taken, claimed }] of kept.entries()) {
+			if (taken === undefined && claimed === undefined) continue;
+			const link = this.sideLink(holder === undefined ? null : linkUnder(holder, this), cell >>> 2) ?? OUTSIDE_ARENA.link!;
+			const word = link === OUTSIDE_ARENA.link ? NO_STEP : step;
+			if (taken !== undefined) this.#placeAt(taken, link, word, item);
+			else this.#claim(claimed!, this.#placeOf(cell >>> 2, link, word, item), false);
+		}
+	}
+
+	readonly #heldRecord = ({ at }: KeptRecord): KeptEntry => {
 		this.hold(at);
 		return { cell: builtCell(at), counted: true };
 	};
@@ -1537,9 +1756,13 @@ export class Arena {
 		return builtCell(at);
 	}
 
-	#cellCopy(cell: number, copies: RecordCopy[]): number {
+	#cellCopy(cell: number, copies: Copies): number {
 		const held = decodeCell(this, cell);
 		if (held.form === 'absent' || held.form === 'unit') return cell;
+		if (!copies.pooled && (held.form !== 'child' || this.parsed(held.at))) {
+			this.holdCell(cell);
+			return cell;
+		}
 		const edges = cell & 3;
 		if (held.form === 'child') {
 			const { kind, at } = held;
@@ -1550,7 +1773,7 @@ export class Arena {
 			}
 			const record = this.#place(this.#widthOf(kind), 1);
 			record.data[record.base] = this.header(kind);
-			copies.push({ record, from: at, kind });
+			copies.records.push({ record, from: at, kind });
 			return builtCell(record.at, edges);
 		}
 		const { kind, length } = this.#textRefFields(held.text);
@@ -1559,23 +1782,24 @@ export class Arena {
 		return cell;
 	}
 
-	#rowCopy(cells: ArrayLike<number>, copies: RecordCopy[]): number {
+	#rowCopy(cells: ArrayLike<number>, copies: Copies): number {
 		if (cells.length === 0) return 0;
 		const run = this.run(cells.length);
 		for (let n = 0; n < cells.length; n++) run.data[run.base + 1 + n] = this.#cellCopy(cells[n]!, copies);
 		return builtCell(run.at);
 	}
 
-	#copyRows(rows: EditableRows, copies: RecordCopy[]): void {
+	#copyRows(rows: EditableRows, copies: Copies): void {
 		for (const side of TRIVIA_SIDES) if (rows[side] !== undefined) rows[side] = this.#rowCopy(this.#rowCells(rows[side]), copies);
 		rows.sites = rows.sites.map(([key, row]) => [key, this.#rowCopy(this.#rowCells(row), copies)] as const);
 	}
 
-	#fillCopies(copies: RecordCopy[]): void {
-		for (let copy = copies.pop(); copy !== undefined; copy = copies.pop()) {
+	#fillCopies(copies: Copies): void {
+		for (let copy = copies.records.pop(); copy !== undefined; copy = copies.records.pop()) {
 			const { record, from, kind } = copy;
 			this.#copyCells(record, from, kind, (cell, run) => (run ? this.#rowCopy(this.#rowCells(cell), copies) : this.#cellCopy(cell, copies)));
-			record.data[record.base + 1] = this.#sideOf({ ...this.#builtSideOf(from), sides: undefined, flanks: undefined });
+			const side = this.#builtSideOf(from);
+			record.data[record.base + 1] = this.#sideOf(copies.pooled ? { ...side, sides: undefined, flanks: undefined } : side);
 			const { layout, rows } = this.#sidesAt(from);
 			this.#copyRows(rows, copies);
 			this.#placeSides(record, layout, rows);
@@ -1588,7 +1812,7 @@ export class Arena {
 	}
 
 	#giveBackKept(entry: KeptEntry): void {
-		if (entry.moved === true) this.#unmove(entry.cell >>> 2);
+		if (entry.taken !== undefined) this.#untake(entry.taken.$at);
 		else if (entry.counted) this.dropCell(entry.cell, false);
 	}
 
@@ -1921,7 +2145,31 @@ export class Arena {
 	view(record: BuiltDraft, word?: number, child?: unknown): object {
 		const kind = headerKind(record.data[record.base]!, this.format);
 		if (record.copyOf !== undefined || record.placedSides !== undefined) this.#writeCarried(record, kind);
-		return this.#view(record.at, kind, record.data, word === undefined ? undefined : { $link: null, [RELEASE_COUNT]: this.#releaseCount, [word]: child }, BUILT_OWNER_START, -1, -1);
+		if (record.copyOf !== undefined && !record.holds) this.#ownChildren(record, kind);
+		const cache = word === undefined || !this.#standsAt(child, record, word) ? undefined : { $link: null, [RELEASE_COUNT]: this.#releaseCount, [word]: child };
+		const view = this.#view(record.at, kind, record.data, cache, record.start ?? this.#unread, OWN_LINK, -1);
+		if (record.claim !== undefined) record.claim.made = view;
+		return view;
+	}
+
+	#ownChildren(record: BuiltDraft, kind: number): void {
+		const { data, base } = record;
+		const patched = record.patched ?? NO_WORDS;
+		for (const place of this.placesOf(kind)) {
+			if (!isCellPlace(place) || patched.includes(place[0])) continue;
+			const [word, run] = place;
+			const held = data[base + word]!;
+			if (!this.#isBuilt(held)) continue;
+			data[base + word] = this.#ownCell(held, run);
+			this.dropCell(held, run);
+		}
+	}
+
+	#standsAt(child: unknown, record: BuiltDraft, word: number): boolean {
+		if (typeof child !== 'object' || child === null) return true;
+		const { $link: link, $cellWord: at } = child as Routed;
+		if (record.start === undefined || link == null) return false;
+		return at === OWN_LINK ? link.link === record.start && link.word === word : link === record.start && at === word;
 	}
 
 	/**
@@ -1962,7 +2210,7 @@ export class Arena {
 	}
 
 	#writeCarried(record: BuiltDraft, kind: number): void {
-		const copies: RecordCopy[] = [];
+		const copies: Copies = { pooled: true, records: [] };
 		const { layout, rows } = record.copyOf === undefined ? { layout: 0, rows: editableRows(undefined) } : this.#carriedSides(record, record.copyOf, kind);
 		this.#copyRows(rows, copies);
 		for (const { key, cells } of record.placedSides ?? []) setRowAt(rows, key, this.#rowCopy(cells, copies));
@@ -1973,7 +2221,7 @@ export class Arena {
 	#carriedSides(record: BuiltDraft, from: number, kind: number): RecordSides {
 		const sides = this.#sidesAt(from);
 		const patched = record.patched ?? NO_WORDS;
-		if (sides.rows.sites.length > 0) sides.rows.sites = this.#carriedSites(from, record.at, kind, sides.rows.sites, (word) => patched.includes(word));
+		if (sides.rows.sites.length > 0) sides.rows.sites = this.#carriedSites(from, record.at, kind, sides.rows.sites, (word) => patched.includes(word), record.origins);
 		return sides;
 	}
 
@@ -2000,7 +2248,7 @@ export class Arena {
 		return { layout, rows };
 	}
 
-	#carriedSites(from: number, to: number, kind: number, sites: EditableRows['sites'], moves: (word: number) => boolean): EditableRows['sites'] {
+	#carriedSites(from: number, to: number, kind: number, sites: EditableRows['sites'], moves: (word: number) => boolean, origins?: ReadonlyMap<number, number>): EditableRows['sites'] {
 		const kept: (readonly [key: number, cell: number])[] = [];
 		const moved = new Map<number, (readonly [key: number, cell: number])[]>();
 		const places = this.placesOf(kind);
@@ -2014,13 +2262,13 @@ export class Arena {
 			} else if (flag === undefined || this.#holdsUnit(to, flag, item)) kept.push(site);
 		}
 		if (moved.size === 0) return kept;
-		for (const [word, rows] of moved) kept.push(...this.#realignedSites(from, to, this.#cellPlace(kind, word), rows));
+		for (const [word, rows] of moved) kept.push(...this.#realignedSites(from, to, this.#cellPlace(kind, word), rows, origins));
 		return kept.sort(([a], [b]) => a - b);
 	}
 
-	#realignedSites(from: number, to: number, place: CellPlace, sites: EditableRows['sites']): EditableRows['sites'] {
+	#realignedSites(from: number, to: number, place: CellPlace, sites: EditableRows['sites'], origins: ReadonlyMap<number, number> | undefined): EditableRows['sites'] {
 		if (!sites.some(([key]) => this.#holdsUnit(from, place, siteOfKey(key, this.format).item))) return [];
-		const aligned = alignedItems(this.#identitiesAt(from, place), this.#identitiesAt(to, place));
+		const aligned = alignedItems(this.#identitiesAt(from, place), this.#identitiesAt(to, place, origins));
 		return sites.flatMap(([key, cell]) => {
 			const { word, item, side } = siteOfKey(key, this.format);
 			const at = this.#holdsUnit(from, place, item) ? aligned.get(item) : undefined;
@@ -2028,34 +2276,28 @@ export class Arena {
 		});
 	}
 
-	#identitiesAt(at: number, [word, run]: CellPlace): readonly unknown[] {
+	#identitiesAt(at: number, [word, run]: CellPlace, origins?: ReadonlyMap<number, number>): readonly unknown[] {
 		const cell = this.words(at, word + 1)[wordOf(at, this.format) + word]!;
 		return Array.from(run ? this.#rowCells(cell) : [cell], (held) => {
 			const item = decodeCell(this, held);
 			if (item.form === 'unit') return item.kind;
-			return item.form === 'child' ? -item.at : item.form === 'leaf' ? -item.text : undefined;
+			return item.form === 'child' ? -(origins?.get(item.at) ?? item.at) : item.form === 'leaf' ? -item.text : undefined;
 		});
 	}
 
-	inPlaceOf(record: BuiltDraft, word: number, value: unknown): unknown {
-		const held = decodeCell(this, record.data[record.base + word]!);
-		if (held.form !== 'child' || typeof value !== 'object' || value === null) return value;
-		const { $type: kind } = value as { readonly $type?: unknown };
-		if (kind !== held.kind || !standsForReplaced(this.engine().trivia, held.kind)) return value;
-		const at = builtRecordOf(value, this);
-		if (at === undefined || at === held.at) return value;
-		const own = this.#builtSideOf(at);
-		if (own.sides !== undefined) return value;
-		return this.#takingOver(at, own, held.at, held.kind) ?? value;
-	}
-
-	#takingOver(at: number, own: BuiltSide, held: number, kind: number): object | undefined {
-		const from = this.#builtSideOf(held);
-		const given = this.#sidesAt(held);
-		if (from.sides === undefined && from.slots === undefined && given.layout === 0 && !holdsRows(given.rows)) return undefined;
+	takeOver(record: BuiltDraft, word: number, replaced: number): void {
+		const held = decodeCell(this, replaced);
+		const placed = decodeCell(this, record.data[record.base + word]!);
+		if (held.form !== 'child' || placed.form !== 'child' || placed.kind !== held.kind || placed.at === held.at || this.parsed(placed.at) || !standsForReplaced(this.engine().trivia, held.kind)) return;
+		const { kind } = held;
+		const own = this.#builtSideOf(placed.at);
+		const from = this.#builtSideOf(held.at);
+		const given = this.#sidesAt(held.at);
+		if (own.sides !== undefined || (from.sides === undefined && from.slots === undefined && given.layout === 0 && !holdsRows(given.rows))) return;
+		const at = this.#countOf(placed.at) === 1 ? placed.at : this.#givenCopy(record, word, placed.at, kind);
 		const { rows, layout: ownLayout } = this.#sidesAt(at);
 		const bits = this.#layoutBits;
-		const leafHoldsThem = this.#holdsLeafOf(held, at, kind, rows.sites);
+		const leafHoldsThem = this.#holdsLeafOf(held.at, at, kind, rows.sites);
 		const gained = editableRows(undefined);
 		let layout = ownLayout;
 		for (const side of TRIVIA_SIDES) {
@@ -2063,26 +2305,38 @@ export class Arena {
 			gained[side] = given.rows[side];
 			layout = (layout | (given.layout & bits[side])) >>> 0;
 		}
-		gained.sites = this.#carriedSites(held, at, kind, given.rows.sites, () => true).filter(([key]) => rowAt(rows, key) === undefined);
-		return this.scope(() => {
-			const copies: RecordCopy[] = [];
-			const fresh = this.#mintedHere(at);
-			const target = fresh ? at : this.#copyOf(at, kind).at;
-			const side = this.#sideOf({ ...own, sides: from.sides, slots: own.slots ?? from.slots });
-			this.#copyRows(gained, copies);
-			if (fresh) this.#holdRows(rows);
-			else this.#copyRows(rows, copies);
-			for (const name of TRIVIA_SIDES) rows[name] ??= gained[name];
-			for (const [key, row] of gained.sites) setRowAt(rows, key, row);
-			const data = this.#chunk(target, 2);
-			const base = wordOf(target, this.format);
-			const before = data[base + 1]!;
-			data[base + 1] = side;
-			this.#placeSides({ data, base, at: target, words: 2 }, layout, rows);
-			if (before !== 0) this.drop(before, this.format.held.side);
-			this.#fillCopies(copies);
-			return fresh ? undefined : this.#view(target, kind, data, undefined, BUILT_OWNER_START, -1, -1);
-		});
+		gained.sites = this.#carriedSites(held.at, at, kind, given.rows.sites, () => true).filter(([key]) => rowAt(rows, key) === undefined);
+		const copies: Copies = { pooled: true, records: [] };
+		const side = this.#sideOf({ ...own, sides: from.sides, slots: own.slots ?? from.slots });
+		this.#copyRows(gained, copies);
+		this.#holdRows(rows);
+		for (const name of TRIVIA_SIDES) rows[name] ??= gained[name];
+		for (const [key, row] of gained.sites) setRowAt(rows, key, row);
+		const data = this.#chunk(at, 2);
+		const base = wordOf(at, this.format);
+		const past = { at, header: data[base]!, side: data[base + 1]! };
+		data[base + 1] = side;
+		this.#placeSides({ data, base, at, words: 2 }, layout, rows);
+		if (!this.#mintedHere(at)) this.#overwritten.push(past);
+		else if (past.side !== 0) this.drop(past.side, this.format.held.side);
+		this.#fillCopies(copies);
+	}
+
+	#givenCopy(record: BuiltDraft, word: number, from: number, kind: number): number {
+		const { data, base, at } = this.#copyOf(from, kind);
+		const side = this.#builtSideOf(from);
+		const { rows, layout } = this.#sidesAt(from);
+		const copies: Copies = { pooled: true, records: [] };
+		data[base + 1] = this.#sideOf(side);
+		this.#copyRows(rows, copies);
+		this.#placeSides({ data, base, at, words: 2 }, layout, rows);
+		this.#fillCopies(copies);
+		record.data[record.base + word] = builtCell(at);
+		const { counts, index } = this.#countAt(at);
+		counts[index] = counts[index]! & ~this.format.countOwned;
+		this.drop(from, this.format.held.record);
+		this.#givenAt.push(at, 0, 0);
+		return at;
 	}
 
 	#holdsLeafOf(read: number, at: number, kind: number, sites: EditableRows['sites']): boolean {
@@ -2158,23 +2412,23 @@ export class Arena {
 	}
 
 	/** The handle of the compound record at `at`, reached by the step `word`, `item` from the holder whose link is `link`. */
-	node(at: number, link: Link | null = null, word = -1, item = -1): object {
+	node(at: number, link: Link | null = null, word = NO_STEP, item = -1): object {
 		return this.parsed(at) ? this.#readView(at, undefined, link, word, item) : this.#view(at, this.kindAt(at), this.#chunk(at, 2), undefined, link, word, item);
 	}
 
 	linkOf(holder: RecordPosition): Link | null {
-		const link = holder.$link ?? null;
-		return link === null ? null : this.linkTo(link === BUILT_OWNER_START ? this.#ownStart(holder) : link, holder.$cellWord ?? -1, holder.$item ?? -1, holder.$at);
+		const { $link: link = null, $cellWord: word = NO_STEP, $item: item = -1, $at: at } = holder;
+		if (link === null) return null;
+		return word === OWN_LINK ? this.#ownStart(holder, link as RouteRoot) : this.linkTo(link, word, item, at);
 	}
 
-	#ownStart(root: RecordPosition): Link {
-		const start = startOf(builtRoot());
-		(root as { $link?: Link | null }).$link = start;
-		return start;
+	#ownStart(root: RecordPosition, start: RouteRoot): RouteRoot {
+		if (start.at !== UNREAD) return start;
+		return ((root as Placed).$link = startOf(root.$at, this.#allocationOf(root.$at), start.scope, BUILT_OWNER)) as RouteRoot;
 	}
 
 	linkTo(link: Link, word: number, item: number, at: number): Link {
-		return { link, word, item, at, allocation: this.#allocationOf(at), root: link.root };
+		return { link, word, item, at, allocation: this.#allocationOf(at), read: link.read, root: link.root };
 	}
 
 	#allocationOf(at: number): number {
@@ -2191,13 +2445,13 @@ export class Arena {
 		const link = this.#linkOfView(node);
 		if (link === null) throw new Error(UNROUTED_VIEW);
 		refuseExpiredLink(link);
-		return link.root.read;
+		return typeof link.read === 'string' ? undefined : link.read;
 	}
 
 	rootOfView(view: object): RouteRoot | undefined {
 		const link = this.#linkOfView(view);
-		if (link === BUILT_OWNER_START) return this.#ownStart(view as RecordPosition).root;
-		return link === null ? undefined : heldRootOf(link);
+		if (link === null) return undefined;
+		return link.at === UNREAD ? this.#ownStart(view as RecordPosition, link as RouteRoot) : heldRootOf(link);
 	}
 
 	refuseStaleRoute(view: object): void {
@@ -2211,10 +2465,13 @@ export class Arena {
 		resolveRoot(view);
 		if (view.$link == null) throw new Error(UNROUTED_VIEW);
 		refuseExpiredLink(view.$link);
-		this.refuseReleasedRead(view.$at, (view as RecordHandle).$words);
-		this.#refuseOtherKind(view.$at, view.$type);
-		const start = view.$link === BUILT_OWNER_START ? this.#ownStart(view) : view.$link;
-		return this.#routeUp(view.$at, view.$cellWord ?? -1, view.$item ?? -1, start, []);
+		const { $at: at, $type: kind, $link: link, $cellWord: word = NO_STEP, $item: item = -1 } = view;
+		this.refuseReleasedRead(at, (view as RecordHandle).$words);
+		this.#refuseOtherKind(at, kind);
+		if (word !== OWN_LINK) return this.#routeUp(link, [this.#stepTo(at, link, word, item)]);
+		const start = this.#ownStart(view, link as RouteRoot);
+		if (start.at !== at) throw new Error(start.root === start ? noRoot(at) : noStep(at));
+		return this.#routeUp(start, []);
 	}
 
 	#leafRoute(view: object): OwnerRoute {
@@ -2232,22 +2489,22 @@ export class Arena {
 			const holds = cell?.form === 'leaf' && cell.kind === kind && (built === undefined ? isSameSpan(this.textRefSlice(cell.text).span, named!.$span) : cell.text === built.$textRef.at);
 			if (!holds) throw new Error(noLongerHolds(link.at, `the leaf of kind ${kind}`));
 		}
-		return this.#routeUp(link.at, link.word, link.item, link.link!, site === undefined ? [] : [this.#stepsAt(link.at, site[0]!, site[1]!)]);
+		return this.#routeUp(link, site === undefined ? [] : [this.#stepsAt(link.at, site[0]!, site[1]!)]);
 	}
 
-	#routeUp(from: number, step: number, place: number, under: Link, steps: (readonly RouteStep[])[]): OwnerRoute {
-		let [at, word, item, link] = [from, step, place, under];
-		while (link.link !== null) {
-			if (word === -1) throw new Error(noStep(at));
-			this.#refuseOtherHolder(link);
-			if (this.#recordAtStep(link.at, word, item) !== at) throw new Error(noLongerHolds(link.at, `the record at ${at}`));
-			steps.push(this.#stepsAt(link.at, word, item));
-			({ at, word, item, link } = link as Link & { readonly link: Link });
-		}
-		const { root } = link;
-		if (root === OTHER_READ_ROOT) throw new Error(noStep(at));
-		if (root.owner === undefined ? root.read !== undefined && this.#roots.get(at) !== root : root.owner.at !== at) throw new Error(`the record at ${at} is not the root its route starts at`);
-		return { start: link, at, steps: steps.reverse().flat() };
+	#routeUp(from: Link, steps: (readonly RouteStep[])[]): OwnerRoute {
+		let link = from;
+		for (; link.link !== null; link = link.link) steps.push(this.#stepTo(link.at, link.link, link.word, link.item));
+		const start = heldRootOf(link);
+		if (typeof start.read !== 'string' && this.#roots.get(start.at) !== start) throw new Error(noRoot(start.at));
+		return { start, steps: steps.reverse().flat() };
+	}
+
+	#stepTo(at: number, holder: Link, word: number, item: number): readonly RouteStep[] {
+		if (word === NO_STEP) throw new Error(noStep(at));
+		this.#refuseOtherHolder(holder);
+		if (this.#recordAtStep(holder.at, word, item) !== at) throw new Error(noLongerHolds(holder.at, `the record at ${at}`));
+		return this.#stepsAt(holder.at, word, item);
 	}
 
 	#stepsAt(holder: number, word: number, item: number): readonly RouteStep[] {
@@ -2259,25 +2516,102 @@ export class Arena {
 		return [{ key: slot, item: unit }, entry];
 	}
 
-	rootOf({ start, at }: OwnerRoute): object {
-		const root = this.node(at, start);
-		if (!this.parsed(at)) standFor(root, this.#sourceOfBuilt(at));
+	rootOf({ start }: OwnerRoute): object {
+		const root = this.node(start.at, start, OWN_LINK);
+		if (!this.parsed(start.at)) standFor(root, this.#sourceOfBuilt(start.at));
 		return root;
 	}
 
-	replaceRoot({ start, at }: OwnerRoute, made: RecordHandle): void {
-		const { root } = start;
-		const next = made.$link == null || made.$link === BUILT_OWNER_START ? this.#ownStart(made) : made.$link;
-		const owner: ArenaOwner = root.owner ?? { at, start, follow: (view) => this.#follow(view as RecordHandle) };
-		owner.at = made.$at;
-		owner.start = next;
-		next.root.owner = owner;
-		root.owner = owner;
-		if (root.layout !== undefined) root.layout.at = undefined;
+	replaceRoot({ start }: OwnerRoute, made: RecordHandle): void {
+		const { at } = start;
+		const next = this.#ownStart(made, made.$link as RouteRoot);
+		this.#replaceStart(start, next);
+		noteChange(next);
+		if (start.layout !== undefined) start.layout.at = undefined;
 		this.#takeOverScope(at, made.$at);
 		this.release(at);
+		this.#settleGiven();
 		this.#releaseCount++;
 		this.#leafHolder = undefined;
+	}
+
+	updating<T>({ start }: OwnerRoute, build: () => T): T {
+		const unread = this.#unread;
+		if (unread.scope !== start.scope) this.#unread = unreadIn(start.scope);
+		this.#updated = start;
+		try {
+			return this.scope(build);
+		} finally {
+			this.#unread = unread;
+			this.#updated = undefined;
+			this.#givenAt.length = 0;
+		}
+	}
+
+	editing<T>(receiver: object, build: () => T): T {
+		if (this.#receiver !== undefined || this.#updated !== undefined) return this.scope(build);
+		this.#receiver = receiver;
+		try {
+			return this.scope(build);
+		} finally {
+			this.#receiver = undefined;
+		}
+	}
+
+	rewriting<T>(node: object, build: () => T): T {
+		const outer = this.#rewritten;
+		this.#rewritten = node;
+		try {
+			return build();
+		} finally {
+			this.#rewritten = outer;
+		}
+	}
+
+	#isGiven(node: object): boolean {
+		if (this.#updated === undefined) return false;
+		const link = this.#linkOfView(node);
+		return link !== null && heldRootOf(link) === this.#updated;
+	}
+
+	#isReceiver(root: RecordHandle): boolean {
+		if (this.#receiver === undefined) return false;
+		if (this.#receiver === root) return true;
+		const link = this.#linkOfView(this.#receiver);
+		return link !== null && link.at !== UNREAD && heldRootOf(link) === root.$link;
+	}
+
+	#settleGiven(): void {
+		this.#crossReleases();
+		const at = this.#givenAt;
+		for (let n = at.length - 3; n >= 0; n -= 3) {
+			const [holder, word, item] = [at[n]!, at[n + 1]!, at[n + 2]!];
+			const places = this.placesOf(this.kindAt(holder)).filter((place): place is CellPlace => isCellPlace(place) && (word === 0 || place[0] === word));
+			for (const [cell, run] of places) this.#ownGiven(holder, cell, run, word === 0 ? -1 : item);
+		}
+	}
+
+	#ownGiven(holder: number, word: number, run: boolean, item: number): void {
+		const words = this.#chunk(holder, word + 1);
+		const at = wordOf(holder, this.format) + word;
+		const cell = words[at]!;
+		if (!run) return this.#ownCellAt(words, at, false);
+		if (!this.#isBuilt(cell)) return;
+		const list = cell >>> 2;
+		if (item >= 0) return this.#ownCellAt(this.#chunk(list, item + 2), wordOf(list, this.format) + 1 + item, false);
+		if (this.#countOf(list) > 1) this.#ownCellAt(words, at, true);
+	}
+
+	#ownCellAt(words: WritableWords, at: number, run: boolean): void {
+		const cell = words[at]!;
+		if (!this.#isBuilt(cell) || this.#countOf(cell >>> 2) === 1) return;
+		words[at] = this.#ownCell(cell, run);
+		this.dropCell(cell, run);
+	}
+
+	#isBuilt(cell: number): boolean {
+		const at = cell >>> 2;
+		return this.#words.has(chunkOf(at, this.format));
 	}
 
 	#takeOverScope(from: number, to: number): void {
@@ -2316,8 +2650,9 @@ export class Arena {
 	}
 
 	sideLink(holder: Link | null, entry: number): Link | null {
-		if (holder === null || holder.root.read === undefined || (this.parsed(entry) && this.readOf(entry) === holder.root.read[0])) return holder;
-		return { ...holder, root: OTHER_READ_ROOT };
+		if (holder === null || typeof holder.read === 'string' || (this.parsed(entry) && this.readOf(entry) === holder.read[0])) return holder;
+		const { link, word, item, at, allocation, root } = holder;
+		return { link, word, item, at, allocation, read: OTHER_READ, root };
 	}
 
 	/** The text `span` covers in the source the read's record at `node` was read from, `known` that source's entry when its caller already has it. */
@@ -2450,7 +2785,7 @@ export class Arena {
 	}
 
 	/** The node a read left that `name` names past a call: the handle of its record, or, for a node a cell of the record names, its read data, its kind, span and source taken from its TextRef when `name` carries one. */
-	named(name: { readonly $node: number; readonly $site?: CellSite; readonly $span: { readonly start: number; readonly end: number }; readonly $type: number } | NamedLeaf, link: Link | null = null, word = -1, item = -1): unknown {
+	named(name: { readonly $node: number; readonly $site?: CellSite; readonly $span: { readonly start: number; readonly end: number }; readonly $type: number } | NamedLeaf, link: Link | null = null, word = NO_STEP, item = -1): unknown {
 		if ('$textRef' in name) {
 			const { kind, entry, span } = this.textRefSlice(name.$textRef);
 			return parsedLeaf(this, name.$node, kind, span, name.$site, this.liveWords(name.$node), undefined, entry, link);
@@ -2467,8 +2802,8 @@ export class Arena {
 	parse(source: string | object, options?: ParseOptions, file?: { readonly text?: string }): object {
 		const { root, errors, source: entry, length, read, allocation } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
-		const start = startOf({ read: [read, allocation], noRead: undefined, owner: undefined, layout: undefined });
-		this.#roots.set(root, start.root);
+		const start = startOf(root, this.#allocationOf(root), this.#unread.scope, [read, allocation]);
+		this.#roots.set(root, start);
 		const sources = chunkOf(entry, this.format);
 		this.#sweepIfFreed(sources);
 		(this.#sourceTexts[sources] ??= new Map()).set(entry, {
@@ -2482,10 +2817,10 @@ export class Arena {
 		if (this.#commits.length > 0) this.#recordMinted(root, this.#chunk(root, 1));
 		const regions = Object.freeze(errors);
 		if (regions.length > 0) this.#errors.set(read, { allocation, regions });
-		const view = this.#readView(root, regions, start, -1, -1);
+		const view = this.#readView(root, regions, start, OWN_LINK, -1);
 		if ((view as { readonly $errors?: unknown }).$errors === undefined) Object.assign(view, { $errors: regions });
 		if (!isRecordPosition(view)) this.#holdRootWithoutView(view, root);
-		else start.root.layout = view.$_layout;
+		else start.layout = view.$_layout;
 		return view;
 	}
 
@@ -2526,6 +2861,7 @@ export class Arena {
 export interface RecordEntry {
 	readonly $type: number;
 	readonly $record: number;
+	readonly $handle?: RecordHandle;
 }
 
 export function isRecordEntry(entry: unknown): entry is RecordEntry {
@@ -2644,10 +2980,16 @@ interface KeptEntry {
 	readonly cell: number;
 	readonly layout?: number;
 	readonly counted: boolean;
-	readonly moved?: boolean;
+	readonly taken?: RecordHandle;
+	readonly claimed?: RecordHandle | undefined;
 }
 
-type KeptForm = { readonly form: 'layout'; readonly kind: number } | { readonly form: 'record'; readonly at: number } | { readonly form: 'text'; readonly kind: number; readonly text: string };
+interface KeptRecord {
+	readonly at: number;
+	readonly node: RecordHandle | undefined;
+}
+
+type KeptForm = { readonly form: 'layout'; readonly kind: number } | ({ readonly form: 'record' } & KeptRecord) | { readonly form: 'text'; readonly kind: number; readonly text: string };
 
 const NO_INSIDE = 'a record writer does not write an inner side on a node with no record, which has no inside';
 const READ_SIDE = "a record writer does not write a side of a read's node, which its read's list of replaced ranges holds";
@@ -2658,11 +3000,11 @@ const SITE_SIDE_NAMES = ['leading', 'trailing'] as const;
 /** What a side holds for the wire `entry` (`Arena.#keptEntries`). */
 function keptForm(entry: WireNode, arena: Arena): KeptForm {
 	if (typeof entry === 'number') return { form: 'layout', kind: entry };
-	const value = entry as { readonly $type?: unknown; readonly $record?: unknown; readonly $node?: unknown; readonly $site?: unknown; readonly $text?: unknown };
-	if (typeof value.$record === 'number') return { form: 'record', at: value.$record };
+	const value = entry as { readonly $type?: unknown; readonly $record?: unknown; readonly $handle?: RecordHandle; readonly $node?: unknown; readonly $site?: unknown; readonly $text?: unknown };
+	if (typeof value.$record === 'number') return { form: 'record', at: value.$record, node: value.$handle };
 	if (typeof value.$node === 'number') {
 		if (value.$site !== undefined || typeof value.$type !== 'number' || !arena.parsed(value.$node)) throw new Error('a record writer does not write a coordinate in a side naming no record a read left');
-		return { form: 'record', at: value.$node };
+		return { form: 'record', at: value.$node, node: undefined };
 	}
 	if (typeof value.$type === 'number' && typeof value.$text === 'string') return { form: 'text', kind: value.$type, text: value.$text };
 	throw new Error('a record writer does not write a trivia value written as no record, layout member or text');
@@ -2735,7 +3077,7 @@ export function sideEntryOf(entry: object, arena: Arena | undefined, holder: Eng
 	if (built === undefined) return unreadRecordOf(entry, arena) ?? readCoordinateOf(entry);
 	if (built.arena !== arena) throw new Error(OTHER_ENGINE_RECORD);
 	built.arena.refuseReleased(built.at);
-	return { $type: (entry as { readonly $type: number }).$type, $record: built.at };
+	return { $type: (entry as { readonly $type: number }).$type, $record: built.at, $handle: entry as RecordHandle };
 }
 
 function unreadRecordOf(entry: object, arena: Arena | undefined): RecordEntry | undefined {
@@ -2810,8 +3152,8 @@ function cellOf(arena: Arena, value: unknown, record: BuiltDraft, word: number, 
 		arena.holdText(textRef.at);
 		return builtCell(textRef.at);
 	}
-	if (typeof value === 'object') refuseOtherEngine(BUILT_RECORD, value, arena.owner);
 	const ref = arenaRefOf(value);
+	if (typeof value === 'object' && ref?.arena !== arena) refuseOtherEngine(BUILT_RECORD, value, arena.owner);
 	if (isLeafLiteral(value)) {
 		arena.refuseOtherLanguage(value);
 		const textRef = arena.textRef(value.$type, value[LEAF_TEXT]);
@@ -2820,10 +3162,7 @@ function cellOf(arena: Arena, value: unknown, record: BuiltDraft, word: number, 
 	}
 	if (ref === undefined && typeof value === 'object') return parsedCell(arena, value, record, word, item);
 	if (ref === undefined) throw new Error(`a built record holds only nodes its own engine built, not ${foreignValue(value)}`);
-	if (ref.at !== undefined) {
-		arena.adopt(ref.at);
-		return builtCell(ref.at);
-	}
+	if (ref.at !== undefined) return builtCell(arena.place(value as RecordHandle, record, word, item));
 	const leaf = value as LeafHandle;
 	refuseReleasedLeaf(leaf, arena);
 	const textRef = arena.placeTextRef(leaf, leaf.$type, ref.text);
@@ -2927,24 +3266,24 @@ function keepsAt(arena: Arena, record: BuiltDraft, word: number, value: unknown)
 	return cell.form === 'text' && typeof value === 'string' && arena.memberAt(headerKind(record.data[record.base]!, arena.format), word, arena.textOf(cell.text)) === value;
 }
 
-function patchedAt(arena: Arena, record: BuiltDraft, word: number, list: boolean): void {
-	arena.dropCell(record.data[record.base + word]!, list);
-	record.data[record.base + word] = 0;
+export function patchCell(arena: Arena, record: BuiltDraft, word: number, value: unknown): void {
+	if (keepsAt(arena, record, word, value)) return;
+	const replaced = record.data[record.base + word]!;
+	storeCell(arena, record, word, value);
 	(record.patched ??= []).push(word);
-}
-
-export function patchCell(arena: Arena, record: BuiltDraft, word: number, value: unknown): unknown {
-	if (keepsAt(arena, record, word, value)) return value;
-	const placed = arena.inPlaceOf(record, word, value);
-	patchedAt(arena, record, word, false);
-	storeCell(arena, record, word, placed);
-	return placed;
+	try {
+		arena.takeOver(record, word, replaced);
+	} finally {
+		arena.dropCell(replaced, false);
+	}
 }
 
 export function patchList(arena: Arena, record: BuiltDraft, word: number, items: readonly unknown[]): void {
 	const kept = record.kept?.[word];
 	if (Array.isArray(kept) && kept.length === items.length && items.every((item, n) => item === kept[n])) return;
-	patchedAt(arena, record, word, true);
+	arena.dropCell(record.data[record.base + word]!, true);
+	record.data[record.base + word] = 0;
+	(record.patched ??= []).push(word);
 	storeList(arena, record, word, items);
 }
 

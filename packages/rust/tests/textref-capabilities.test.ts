@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sharedEngine } from '@sittir/common/testing';
 import { LINK, readStored, sideOf, snapshotOf, writeTrivia, type Link } from '@sittir/common/utils';
-import { NO_READ_ROUTES, type NoReadRoute, type RouteRoot } from '../../common/src/handle.ts';
+import { NO_READ_ROUTES, type NoReadRoute } from '../../common/src/handle.ts';
+import type { ReadIdentity } from '../../common/src/read.ts';
 import { chunkOf, type CellFormat } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
 
@@ -176,7 +177,7 @@ describe.each(storages)("what an owner's end does to its views, in %s storage", 
 type Routed = { readonly $link?: Link | null; readonly $cellWord?: number; readonly $item?: number; readonly $at?: number };
 type RoutedArena = {
 	linkOf(holder: object): Link | null;
-	readOfView(node: object): unknown;
+	readOfView(node: object): ReadIdentity | undefined;
 	refuseStaleRoute(view: object): void;
 	words(at: number, length: number): unknown;
 	node(at: number): object;
@@ -185,6 +186,7 @@ type RoutedArena = {
 };
 const routeOf = (node: unknown): Routed => node as Routed;
 const arenaOf = (node: unknown): RoutedArena => (node as { readonly $tree: { readonly arena: RoutedArena } }).$tree.arena;
+const readOf = (node: unknown): ReadIdentity => arenaOf(node).readOfView(node as object)!;
 const leafLinkOf = (leaf: unknown): Link | null | undefined => (leaf as { readonly $_layout: { readonly at: { readonly [LINK]?: Link | null } } }).$_layout.at[LINK];
 
 describe('the route a view carries, in arena storage', () => {
@@ -195,15 +197,14 @@ describe('the route a view carries, in arena storage', () => {
 		const [f, h] = root.statements();
 		if (f === undefined || h === undefined || !engine.is.functionItem(f)) throw new Error('expected two functions');
 		const start = routeOf(root).$link!;
-		const link = routeOf(f).$link!;
-		expect([start.at, start.link, routeOf(root).$cellWord, routeOf(root).$item]).toEqual([-1, null, -1, -1]);
-		expect([routeOf(h).$link === link, link.at, link.link === start, link.root === start.root]).toEqual([true, routeOf(root).$at, true, true]);
-		expect([link.allocation > 0, link.allocation]).toEqual([true, start.root.read![1]]);
+		const read = readOf(root);
+		expect([start.at, start.link, start.root === start, routeOf(root).$cellWord, routeOf(root).$item]).toEqual([routeOf(root).$at, null, true, -1, -1]);
+		expect([routeOf(f).$link === start, routeOf(h).$link === start]).toEqual([true, true]);
+		expect([start.allocation > 0, start.allocation]).toEqual([true, read[1]]);
 		expect([routeOf(f).$item, routeOf(h).$item, routeOf(f).$cellWord === routeOf(h).$cellWord]).toEqual([0, 1, true]);
 		const leaf = leafLinkOf(f.name())!;
-		expect([leaf.at, leaf.link === link, leaf.word, leaf.item, leaf.root === start.root]).toEqual([routeOf(f).$at, true, routeOf(f).$cellWord, 0, true]);
-		const read = start.root.read!;
-		const other = routeOf(engine.parse('fn f(a: i32) {}\nfn h() {}\n')).$link!.root.read!;
+		expect([leaf.at, leaf.link === start, leaf.word, leaf.item, leaf.root === start, leaf.read === read]).toEqual([routeOf(f).$at, true, routeOf(f).$cellWord, 0, true, true]);
+		const other = routeOf(engine.parse('fn f(a: i32) {}\nfn h() {}\n')).$link!.read;
 		expect([read.length, other.length, other[0] === read[0] && other[1] === read[1]]).toEqual([2, 2, false]);
 	});
 
@@ -251,7 +252,7 @@ describe('the route a view carries, in arena storage', () => {
 	it("each native node-key call names the read its view's route starts at, a built owner's none, and a view no route reached refuses", () => {
 		const root = engine.parse('fn f(a: i32) {\n    // c\n    g();\n}\n');
 		const arena = arenaOf(root);
-		const read = routeOf(root).$link!.root.read;
+		const { read } = routeOf(root).$link!;
 		const methods = ['snapshotLayouts', 'slotLayouts', 'slotSeparator', 'isEmpty', 'writeTriviaSide', 'writeUnitSides'] as const;
 		const spies = methods.map((method) => vi.spyOn(arena.tree, method));
 		const reads = (): unknown[] => spies.flatMap((spy) => spy.mock.calls.map((call) => call[1]));
@@ -281,12 +282,12 @@ describe('the route a view carries, in arena storage', () => {
 		const other = engine.parse('fn h() {}\n');
 		const item = root.statements()[0]!;
 		if (!engine.is.functionItem(item)) throw new Error('expected a function');
-		const [at, allocation] = routeOf(root).$link!.root.read!;
+		const [at, allocation] = readOf(root);
 		const named = vi.spyOn(arenaOf(root), 'readOfView');
 		try {
 			for (const [read, refusal] of [
 				[[at, allocation + 1], /released/],
-				[routeOf(other).$link!.root.read!, /wrote no record/]
+				[readOf(other), /wrote no record/]
 			] as const) {
 				named.mockReturnValue(read);
 				expect(() => String(item.$render())).toThrow(refusal);
@@ -309,9 +310,9 @@ describe('the route a view carries, in arena storage', () => {
 		letOf(one).$trivia.leading(own!);
 		const [left, placed] = letOf(one).$trivia.trailing();
 		const [copied] = letOf(one).$trivia.leading();
-		const root = routeOf(one).$link!.root;
-		expect([left, placed, copied].map((entry) => routeOf(entry).$link!.root === root)).toEqual([true, false, false]);
-		expect([placed, copied].map((entry) => routeOf(entry).$link!.root.read)).toEqual([undefined, undefined]);
+		const { root, read } = routeOf(one).$link!;
+		expect([left, placed, copied].map((entry) => routeOf(entry).$link!.root === root)).toEqual([true, true, true]);
+		expect([left, placed, copied].map((entry) => routeOf(entry).$link!.read)).toEqual([read, NO_READ_ROUTES[1], NO_READ_ROUTES[1]]);
 		expect([routeOf(left).$cellWord! < -1, routeOf(left).$cellWord === routeOf(placed).$cellWord, routeOf(left).$item, routeOf(placed).$item]).toEqual([true, true, 0, 1]);
 	});
 
@@ -324,7 +325,7 @@ describe('the route a view carries, in arena storage', () => {
 		const body = (placed as typeof donor).body();
 		expect(JSON.stringify(body.$snapshot())).toContain('"g"');
 		expect(String(body.$render())).toContain('g();');
-		expect([routeOf(placed).$link?.root.read, routeOf(body).$link?.root.read]).toEqual([undefined, undefined]);
+		expect([routeOf(placed).$link?.read, routeOf(body).$link?.read]).toEqual([NO_READ_ROUTES[1], NO_READ_ROUTES[1]]);
 	});
 });
 
@@ -421,7 +422,7 @@ describe('the route a query gives a node, in arena storage', () => {
 		if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function');
 		const shared = item.$with.name(engine.build.identifier('g')).body();
 		const [first] = nodesOf(shared.$query().$children);
-		expect([routeTo(first!).root, stepsTo(routeOf(first).$link).length]).toEqual([{ read: undefined, noRead: 'a built owner' }, 3]);
+		expect([routeOf(first).$link!.read, stepsTo(routeOf(first).$link).length]).toEqual([NO_READ_ROUTES[0], 2]);
 	});
 
 	it('shares one link among the hits of a batch that one holder holds', () => {
@@ -604,10 +605,6 @@ describe('the read a native entry is given, in arena storage', async () => {
 	});
 
 	it('is missing for the two routes that name no read, and for no other', () => {
-		// @ts-expect-error a root with no read names its route
-		const unnamed: RouteRoot = { read: undefined };
-		expect(unnamed.read).toBeUndefined();
-
 		const source = 'fn f() {\n    let a = b; // x\n}\n';
 		const renamed = () => functionIn(source).item.$with.name(engine.build.identifier('g'));
 		const { item: holder } = functionIn(source);
@@ -618,13 +615,13 @@ describe('the read a native entry is given, in arena storage', async () => {
 		};
 		expect(Object.keys(views)).toEqual([...NO_READ_ROUTES]);
 		for (const [route, view] of Object.entries(views)) {
-			expect(routeOf(view).$link!.root).toEqual({ read: undefined, noRead: route });
+			expect(routeOf(view).$link!.read).toBe(route);
 			const reads = readsGiven(() => askEach(view as object));
 			expect([route, reads.length > 2, reads.every((read) => read === undefined)]).toEqual([route, true, true]);
 		}
 
 		const { root } = functionIn('fn f<T>(a: i32,  b: u8) -> T {\n    // one\n    let v = [g(1), h(2, 3)]; /* two */\n    if v { k(); }\n    ;\n    v\n}\n');
-		const read = routeOf(root).$link!.root.read;
+		const read = routeOf(root).$link!.read;
 		let asked = 0;
 		const walk = (node: object): void => {
 			if (routeOf(node).$at !== undefined) {
@@ -684,7 +681,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 	it('names, for a render of node data, each read whose records the data holds, and none of a built record', () => {
 		const { root, item } = functionIn('fn f(a: i32) { g(); }\n');
 		const other = functionIn('fn h(b: u8) { k(); }\n');
-		const [read, second] = [routeOf(root).$link!.root.read!, routeOf(other.root).$link!.root.read!];
+		const [read, second] = [readOf(root), readOf(other.root)];
 		const at = (view: unknown): number => routeOf(view).$at!;
 		const own = dataOf(item);
 		const text = String(engine.render(own));
@@ -730,7 +727,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 		if (!engine.is.functionItem(last)) throw new Error('expected a function');
 		const holder = letIn(engine.parse('fn f() {\n    let a = b;\n}\n'));
 		const arena = arenaOf(donor);
-		const read = routeOf(donor).$link!.root.read!;
+		const read = readOf(donor);
 		const answers = (view: unknown): (() => unknown) => {
 			const at = routeOf(view).$at!;
 			expect(chunkOf(at, arena.format)).not.toBe(chunkOf(read[0], arena.format));

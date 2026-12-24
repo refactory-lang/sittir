@@ -4,7 +4,6 @@ import {
 	restItems,
 	fillsSlot,
 	refuseLostArm,
-	withOptions,
 	admitSlot,
 	markEdited as $edited,
 	RECEIVER,
@@ -809,20 +808,20 @@ function wrapVarSpecList$with(node: Held, setter: string, args: readonly unknown
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								wrapVarSpecList(
-									{
-										...$edited(data),
-										_var_spec: admitSlot(
-											handle,
-											TSKindId.VarSpecList,
-											'varSpecs',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapVarSpecList(
+								{
+									...$edited(data),
+									_var_spec: admitSlot(
+										handle,
+										TSKindId.VarSpecList,
+										'varSpecs',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_separator:
+										(v[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? data._separator
+								},
+								tree
 							)
 						: wrapVarSpecList(
 								{ ...$edited(data), _var_spec: admitSlot(handle, TSKindId.VarSpecList, 'varSpecs', restItems(v)) },
@@ -8633,20 +8632,20 @@ function wrapImportSpecs$with(node: Held, setter: string, args: readonly unknown
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
 							Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
-								? withOptions(
-										wrapImportSpecs(
-											{
-												...$edited(data),
-												_item: admitSlot(
-													handle,
-													TSKindId.ImportSpecs,
-													'items',
-													restItems(v.slice(1)) as unknown as typeof v
-												)
-											},
-											tree
-										),
-										v[0] as object
+								? wrapImportSpecs(
+										{
+											...$edited(data),
+											_item: admitSlot(
+												handle,
+												TSKindId.ImportSpecs,
+												'items',
+												restItems(v.slice(1)) as unknown as typeof v
+											),
+											_separator:
+												(v[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+													.separator ?? data._separator
+										},
+										tree
 									)
 								: wrapImportSpecs(
 										{ ...$edited(data), _item: admitSlot(handle, TSKindId.ImportSpecs, 'items', restItems(v)) },
@@ -8753,20 +8752,23 @@ function wrapTypeParameterDeclarations$with(node: Held, setter: string, args: re
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapTypeParameterDeclarations(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.TypeParameterDeclarations,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapTypeParameterDeclarations(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.TypeParameterDeclarations,
+										'items',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_delimiter:
+										(
+											v[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? data._delimiter
+								},
+								tree
 							)
 						: wrapTypeParameterDeclarations(
 								{
@@ -8876,20 +8878,23 @@ function wrapParameterListElements$with(node: Held, setter: string, args: readon
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapParameterListElements(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.ParameterListElements,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapParameterListElements(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.ParameterListElements,
+										'items',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_delimiter:
+										(
+											v[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? data._delimiter
+								},
+								tree
 							)
 						: wrapParameterListElements(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.ParameterListElements, 'items', restItems(v)) },
@@ -8996,20 +9001,20 @@ function wrapTypeDeclarationElements$with(node: Held, setter: string, args: read
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								wrapTypeDeclarationElements(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.TypeDeclarationElements,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapTypeDeclarationElements(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.TypeDeclarationElements,
+										'items',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_separator:
+										(v[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? data._separator
+								},
+								tree
 							)
 						: wrapTypeDeclarationElements(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TypeDeclarationElements, 'items', restItems(v)) },
@@ -9108,15 +9113,18 @@ function wrapTypeElems$with(node: Held, setter: string, args: readonly unknown[]
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapTypeElems(
-									{
-										...$edited(data),
-										_item: admitSlot(handle, TSKindId.TypeElems, 'items', restItems(v.slice(1)) as unknown as typeof v)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapTypeElems(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.TypeElems, 'items', restItems(v.slice(1)) as unknown as typeof v),
+									_delimiter:
+										(
+											v[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? data._delimiter
+								},
+								tree
 							)
 						: wrapTypeElems(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TypeElems, 'items', restItems(v)) },
@@ -9220,20 +9228,20 @@ function wrapFieldDeclarations$with(node: Held, setter: string, args: readonly u
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								wrapFieldDeclarations(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.FieldDeclarations,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapFieldDeclarations(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.FieldDeclarations,
+										'items',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_separator:
+										(v[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? data._separator
+								},
+								tree
 							)
 						: wrapFieldDeclarations(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.FieldDeclarations, 'items', restItems(v)) },
@@ -9336,20 +9344,20 @@ function wrapInterfaceElems$with(node: Held, setter: string, args: readonly unkn
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								wrapInterfaceElems(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.InterfaceElems,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapInterfaceElems(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.InterfaceElems,
+										'items',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_separator:
+										(v[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? data._separator
+								},
+								tree
 							)
 						: wrapInterfaceElems(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.InterfaceElems, 'items', restItems(v)) },
@@ -9448,15 +9456,15 @@ function wrapStatements$with(node: Held, setter: string, args: readonly unknown[
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								wrapStatements(
-									{
-										...$edited(data),
-										_item: admitSlot(handle, TSKindId.Statements, 'items', restItems(v.slice(1)) as unknown as typeof v)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapStatements(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.Statements, 'items', restItems(v.slice(1)) as unknown as typeof v),
+									_separator:
+										(v[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? data._separator
+								},
+								tree
 							)
 						: wrapStatements(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.Statements, 'items', restItems(v)) },
@@ -9802,20 +9810,23 @@ function wrapArgumentListElements$with(node: Held, setter: string, args: readonl
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapArgumentListElements(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.ArgumentListElements,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapArgumentListElements(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.ArgumentListElements,
+										'items',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_delimiter:
+										(
+											v[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? data._delimiter
+								},
+								tree
 							)
 						: wrapArgumentListElements(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.ArgumentListElements, 'items', restItems(v)) },
@@ -9915,15 +9926,18 @@ function wrapTypes$with(node: Held, setter: string, args: readonly unknown[]): u
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapTypes(
-									{
-										...$edited(data),
-										_item: admitSlot(handle, TSKindId.Types, 'items', restItems(v.slice(1)) as unknown as typeof v)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapTypes(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.Types, 'items', restItems(v.slice(1)) as unknown as typeof v),
+									_delimiter:
+										(
+											v[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? data._delimiter
+								},
+								tree
 							)
 						: wrapTypes({ ...$edited(data), _item: admitSlot(handle, TSKindId.Types, 'items', restItems(v)) }, tree)
 				)
@@ -10027,20 +10041,23 @@ function wrapLiteralValueElements$with(node: Held, setter: string, args: readonl
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapLiteralValueElements(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.LiteralValueElements,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapLiteralValueElements(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.LiteralValueElements,
+										'items',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_delimiter:
+										(
+											v[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? data._delimiter
+								},
+								tree
 							)
 						: wrapLiteralValueElements(
 								{ ...$edited(data), _item: admitSlot(handle, TSKindId.LiteralValueElements, 'items', restItems(v)) },
@@ -10248,20 +10265,20 @@ function wrapConstDeclarationArm$with(node: Held, setter: string, args: readonly
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
 					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								wrapConstDeclarationArm(
-									{
-										...$edited(data),
-										_const_spec: admitSlot(
-											handle,
-											TSKindId.ConstDeclarationArm,
-											'constSpecs',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+						? wrapConstDeclarationArm(
+								{
+									...$edited(data),
+									_const_spec: admitSlot(
+										handle,
+										TSKindId.ConstDeclarationArm,
+										'constSpecs',
+										restItems(v.slice(1)) as unknown as typeof v
+									),
+									_separator:
+										(v[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? data._separator
+								},
+								tree
 							)
 						: wrapConstDeclarationArm(
 								{

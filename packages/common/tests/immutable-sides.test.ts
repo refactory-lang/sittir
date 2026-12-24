@@ -165,13 +165,23 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 			expect(String(closure.$with.value(fresh))).toBe('let a = async /* k */ move | | g;');
 		});
 
-		const unchanged = nodeStorage === 'object' ? it.fails : it;
-		unchanged('is not changed itself', () => {
+		it('is that place from then on, with the comments it has there', () => {
 			const given = list(nine());
 			const whole = engine.build.arrayExpression.list(nine());
 			array().$with.elements(given);
 			letOf('/* 1 */ [1, 2] /* 7 */').$with.value(whole);
-			expect([String(given), String(whole)]).toEqual(['9', '[9]']);
+			expect([String(given), String(whole)]).toEqual(['9, /* end */', '/* 1 */ [9] /* 7 */']);
+		});
+
+		const copied = nodeStorage === 'object' ? it.fails : it;
+		copied('is a copy there when another tree holds it already, which that leaves as it was', () => {
+			const given = list(nine());
+			const own = engine.build.arrayExpression.list(given);
+			const whole = engine.build.letDeclaration({ name: g(), value: engine.build.arrayExpression.list(nine()) });
+			const value = whole.value();
+			array().$with.elements(given);
+			letOf('/* 1 */ [1, 2] /* 7 */').$with.value(value);
+			expect([given, own, value, whole].map(String)).toEqual(['9', '[9]', '[9]', 'let g = [9];']);
 		});
 	});
 });

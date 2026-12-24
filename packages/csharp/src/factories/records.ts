@@ -43,7 +43,6 @@ import {
 	leafLiteral,
 	describeValue,
 	restItems,
-	withOptions,
 	toElement,
 	admitSplicedEnvelope,
 	countStorage,
@@ -1816,8 +1815,8 @@ function _buildEnumMemberDeclarationList$patch(
 	handle?.verifyStored?.(TSKindId.EnumMemberDeclarationList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumMemberDeclarationList as const);
-		const carried = patchCell(arena, record, 2, _elements);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _elements);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.EnumMemberDeclarationList.Bound;
 	});
 }
@@ -8153,8 +8152,8 @@ function _buildBracketedArgumentList$patch(source: object, value: Admit<T.Argume
 	handle?.verifyStored?.(TSKindId.BracketedArgumentList as const, { _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BracketedArgumentList as const);
-		const carried = patchCell(arena, record, 2, _arguments);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _arguments);
+		const node = arena.view(record, 2, _arguments);
 		return node as unknown as T.BracketedArgumentList.Bound;
 	});
 }
@@ -13637,8 +13636,8 @@ function _buildPropertyPatternClause$patch(
 	handle?.verifyStored?.(TSKindId.PropertyPatternClause as const, { _subpatterns });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PropertyPatternClause as const);
-		const carried = patchCell(arena, record, 2, _subpatterns);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _subpatterns);
+		const node = arena.view(record, 2, _subpatterns);
 		return node as unknown as T.PropertyPatternClause.Bound;
 	});
 }
@@ -18793,8 +18792,8 @@ function _buildAnonymousObjectCreationExpression$patch(
 	handle?.verifyStored?.(TSKindId.AnonymousObjectCreationExpression as const, { _anonymous_object_member_declarators });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AnonymousObjectCreationExpression as const);
-		const carried = patchCell(arena, record, 2, _anonymous_object_member_declarators);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _anonymous_object_member_declarators);
+		const node = arena.view(record, 2, _anonymous_object_member_declarators);
 		return node as unknown as T.AnonymousObjectCreationExpression.Bound;
 	});
 }
@@ -19421,8 +19420,8 @@ function _buildCollectionExpression$patch(
 	handle?.verifyStored?.(TSKindId.CollectionExpression as const, { _collection_elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CollectionExpression as const);
-		const carried = patchCell(arena, record, 2, _collection_elements);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _collection_elements);
+		const node = arena.view(record, 2, _collection_elements);
 		return node as unknown as T.CollectionExpression.Bound;
 	});
 }
@@ -19659,8 +19658,8 @@ function _buildInitializerExpression$patch(
 	handle?.verifyStored?.(TSKindId.InitializerExpression as const, { _expressions });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InitializerExpression as const);
-		const carried = patchCell(arena, record, 2, _expressions);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _expressions);
+		const node = arena.view(record, 2, _expressions);
 		return node as unknown as T.InitializerExpression.Bound;
 	});
 }
@@ -26053,9 +26052,22 @@ function withAttributes(node: object, setter: string, args: readonly unknown[]):
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										_buildAttributes$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-										vs[0] as object
+								? _buildAttributes$patch(
+										node,
+										restItems(vs.slice(1)) as unknown as typeof vs,
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ??
+												(
+													listSettingsOf(node) as
+														| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+														| undefined
+												)?.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 									)
 								: _buildAttributes$set(node, 'items', restItems(vs))
 					)
@@ -26212,13 +26224,22 @@ function withEnumMemberDeclarationListElements(node: object, setter: string, arg
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
 						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-							? withOptions(
-									_buildEnumMemberDeclarationListElements$set(
-										node,
-										'items',
-										restItems(vs.slice(1)) as unknown as typeof vs
-									),
-									vs[0] as object
+							? _buildEnumMemberDeclarationListElements$patch(
+									node,
+									restItems(vs.slice(1)) as unknown as typeof vs,
+									{
+										delimiter:
+											(
+												vs[0] as unknown as {
+													delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+												}
+											).delimiter ??
+											(
+												listSettingsOf(node) as
+													| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+													| undefined
+											)?.delimiter
+									} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 								)
 							: _buildEnumMemberDeclarationListElements$set(node, 'items', restItems(vs))
 					)
@@ -26370,9 +26391,22 @@ function withArguments(node: object, setter: string, args: readonly unknown[]): 
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										_buildArguments$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-										vs[0] as object
+								? _buildArguments$patch(
+										node,
+										restItems(vs.slice(1)) as unknown as typeof vs,
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ??
+												(
+													listSettingsOf(node) as
+														| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+														| undefined
+												)?.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 									)
 								: _buildArguments$set(node, 'items', restItems(vs))
 					)
@@ -26726,9 +26760,22 @@ function withListPatternElements(node: object, setter: string, args: readonly un
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildListPatternElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildListPatternElements$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										(
+											listSettingsOf(node) as
+												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+												| undefined
+										)?.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
 						: _buildListPatternElements$set(node, 'items', restItems(vs))
 				)
@@ -26880,9 +26927,22 @@ function withSubpatterns(node: object, setter: string, args: readonly unknown[])
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										_buildSubpatterns$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-										vs[0] as object
+								? _buildSubpatterns$patch(
+										node,
+										restItems(vs.slice(1)) as unknown as typeof vs,
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ??
+												(
+													listSettingsOf(node) as
+														| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+														| undefined
+												)?.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 									)
 								: _buildSubpatterns$set(node, 'items', restItems(vs))
 					)
@@ -27027,9 +27087,22 @@ function withSwitchExpressionArms(node: object, setter: string, args: readonly u
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildSwitchExpressionArms$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildSwitchExpressionArms$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										(
+											listSettingsOf(node) as
+												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+												| undefined
+										)?.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
 						: _buildSwitchExpressionArms$set(node, 'items', restItems(vs))
 				)
@@ -27192,13 +27265,22 @@ function withAnonymousObjectMemberDeclarators(node: object, setter: string, args
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										_buildAnonymousObjectMemberDeclarators$set(
-											node,
-											'items',
-											restItems(vs.slice(1)) as unknown as typeof vs
-										),
-										vs[0] as object
+								? _buildAnonymousObjectMemberDeclarators$patch(
+										node,
+										restItems(vs.slice(1)) as unknown as typeof vs,
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ??
+												(
+													listSettingsOf(node) as
+														| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+														| undefined
+												)?.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 									)
 								: _buildAnonymousObjectMemberDeclarators$set(node, 'items', restItems(vs))
 					)
@@ -27349,9 +27431,22 @@ function withCollectionElements(node: object, setter: string, args: readonly unk
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										_buildCollectionElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-										vs[0] as object
+								? _buildCollectionElements$patch(
+										node,
+										restItems(vs.slice(1)) as unknown as typeof vs,
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ??
+												(
+													listSettingsOf(node) as
+														| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+														| undefined
+												)?.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 									)
 								: _buildCollectionElements$set(node, 'items', restItems(vs))
 						)
@@ -27496,9 +27591,22 @@ function withExpressions(node: object, setter: string, args: readonly unknown[])
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildExpressions$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildExpressions$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										(
+											listSettingsOf(node) as
+												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+												| undefined
+										)?.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
 						: _buildExpressions$set(node, 'items', restItems(vs))
 				)
@@ -27638,9 +27746,22 @@ function withWithInitializers(node: object, setter: string, args: readonly unkno
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildWithInitializers$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildWithInitializers$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										(
+											listSettingsOf(node) as
+												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+												| undefined
+										)?.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
 						: _buildWithInitializers$set(node, 'items', restItems(vs))
 				)

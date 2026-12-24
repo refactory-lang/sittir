@@ -443,20 +443,19 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		expect(existsSync(join(directory, 'a.rs'))).toBe(false);
 	});
 
-	it.each(['create', 'render'] as const)('a node a throwing %s callback placed into what it built goes with it', async (verb) => {
+	it.each(['create', 'render'] as const)('a node a throwing %s callback placed into what it built stays as it was', async (verb) => {
 		const engine = await engineOf();
-		const start = live(engine);
 		const outer = engine.build.expressionStatement.withSemi(engine.build.identifier('a'));
+		const start = live(engine);
 		expect(failing(verb, engine, (build) => build.sourceFile({ statements: [outer] } as never))).toThrow('callback failed');
 		expect(live(engine)).toBe(start);
-		if (nodeStorage === 'arena') expect(() => engine.render(outer).toString()).toThrow(/was released/);
-		else expect(engine.render(outer).toString()).toBe('a;');
+		expect(engine.render(outer).toString()).toBe('a;');
 	});
 
 	it.each(['create', 'render'] as const)('a %s callback that throws after disposing a nested render keeps its own error and holds nothing', async (verb) => {
 		const engine = await engineOf();
-		const start = live(engine);
 		const outer = engine.build.expressionStatement.withSemi(engine.build.identifier('a'));
+		const start = live(engine);
 		const call = failing(verb, engine, (build) => {
 			engine.render((inner) => inner.sourceFile({ statements: [outer] } as never))[Symbol.dispose]();
 			build.sourceFile({});

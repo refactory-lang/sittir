@@ -44,7 +44,6 @@ import {
 	leafLiteral,
 	describeValue,
 	restItems,
-	withOptions,
 	blankArmStored,
 	toElement,
 	coerceKindEnumStorage,
@@ -930,9 +929,19 @@ function withVarSpecList(node: object, setter: string, args: readonly unknown[])
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								_buildVarSpecList$set(node, 'varSpecs', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildVarSpecList$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ??
+										(
+											listSettingsOf(node) as
+												| { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+												| undefined
+										)?.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 							)
 						: _buildVarSpecList$set(node, 'varSpecs', restItems(vs))
 				)
@@ -1611,8 +1620,8 @@ function _buildTypeParameterList$patch(
 	handle?.verifyStored?.(TSKindId.TypeParameterList as const, { _type_parameter_declarations });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParameterList as const);
-		const carried = patchCell(arena, record, 2, _type_parameter_declarations);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _type_parameter_declarations);
+		const node = arena.view(record, 2, _type_parameter_declarations);
 		return node as unknown as T.TypeParameterList.Bound;
 	});
 }
@@ -1873,8 +1882,8 @@ function _buildParameterList$patch(source: object, value?: Admit<T.ParameterList
 	handle?.verifyStored?.(TSKindId.ParameterList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ParameterList as const);
-		const carried = patchCell(arena, record, 2, _elements);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _elements);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.ParameterList.Bound;
 	});
 }
@@ -2800,8 +2809,8 @@ function _buildTypeArguments$patch(source: object, value: Admit<T.TypeElems>): T
 	handle?.verifyStored?.(TSKindId.TypeArguments as const, { _type_elems });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeArguments as const);
-		const carried = patchCell(arena, record, 2, _type_elems);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _type_elems);
+		const node = arena.view(record, 2, _type_elems);
 		return node as unknown as T.TypeArguments.Bound;
 	});
 }
@@ -6896,8 +6905,8 @@ function _buildArgumentList$patch(source: object, value?: Admit<T.ArgumentListEl
 	handle?.verifyStored?.(TSKindId.ArgumentList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArgumentList as const);
-		const carried = patchCell(arena, record, 2, _elements);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _elements);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.ArgumentList.Bound;
 	});
 }
@@ -7895,8 +7904,8 @@ function _buildLiteralValue$patch(source: object, value?: Admit<T.LiteralValueEl
 	handle?.verifyStored?.(TSKindId.LiteralValue as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LiteralValue as const);
-		const carried = patchCell(arena, record, 2, _elements);
-		const node = arena.view(record, 2, carried);
+		patchCell(arena, record, 2, _elements);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.LiteralValue.Bound;
 	});
 }
@@ -10848,9 +10857,19 @@ function withImportSpecs(node: object, setter: string, args: readonly unknown[])
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-								? withOptions(
-										_buildImportSpecs$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-										vs[0] as object
+								? _buildImportSpecs$patch(
+										node,
+										restItems(vs.slice(1)) as unknown as typeof vs,
+										{
+											separator:
+												(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+													.separator ??
+												(
+													listSettingsOf(node) as
+														| { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+														| undefined
+												)?.separator
+										} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 									)
 								: _buildImportSpecs$set(node, 'items', restItems(vs))
 					)
@@ -10995,9 +11014,22 @@ function withTypeParameterDeclarations(node: object, setter: string, args: reado
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildTypeParameterDeclarations$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildTypeParameterDeclarations$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										(
+											listSettingsOf(node) as
+												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+												| undefined
+										)?.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
 						: _buildTypeParameterDeclarations$set(node, 'items', restItems(vs))
 				)
@@ -11151,9 +11183,22 @@ function withParameterListElements(node: object, setter: string, args: readonly 
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildParameterListElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildParameterListElements$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										(
+											listSettingsOf(node) as
+												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+												| undefined
+										)?.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
 						: _buildParameterListElements$set(node, 'items', restItems(vs))
 				)
@@ -11294,9 +11339,19 @@ function withTypeDeclarationElements(node: object, setter: string, args: readonl
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								_buildTypeDeclarationElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildTypeDeclarationElements$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ??
+										(
+											listSettingsOf(node) as
+												| { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+												| undefined
+										)?.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 							)
 						: _buildTypeDeclarationElements$set(node, 'items', restItems(vs))
 				)
@@ -11431,9 +11486,22 @@ function withTypeElems(node: object, setter: string, args: readonly unknown[]): 
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildTypeElems$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildTypeElems$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										(
+											listSettingsOf(node) as
+												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+												| undefined
+										)?.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
 						: _buildTypeElems$set(node, 'items', restItems(vs))
 				)
@@ -11573,9 +11641,19 @@ function withFieldDeclarations(node: object, setter: string, args: readonly unkn
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								_buildFieldDeclarations$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildFieldDeclarations$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ??
+										(
+											listSettingsOf(node) as
+												| { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+												| undefined
+										)?.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 							)
 						: _buildFieldDeclarations$set(node, 'items', restItems(vs))
 				)
@@ -11715,9 +11793,19 @@ function withInterfaceElems(node: object, setter: string, args: readonly unknown
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								_buildInterfaceElems$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildInterfaceElems$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ??
+										(
+											listSettingsOf(node) as
+												| { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+												| undefined
+										)?.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 							)
 						: _buildInterfaceElems$set(node, 'items', restItems(vs))
 				)
@@ -11857,9 +11945,19 @@ function withStatements(node: object, setter: string, args: readonly unknown[]):
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								_buildStatements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildStatements$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ??
+										(
+											listSettingsOf(node) as
+												| { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+												| undefined
+										)?.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 							)
 						: _buildStatements$set(node, 'items', restItems(vs))
 				)
@@ -12365,9 +12463,22 @@ function withArgumentListElements(node: object, setter: string, args: readonly u
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildArgumentListElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildArgumentListElements$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										(
+											listSettingsOf(node) as
+												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+												| undefined
+										)?.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
 						: _buildArgumentListElements$set(node, 'items', restItems(vs))
 				)
@@ -12495,9 +12606,22 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildTypes$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildTypes$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										(
+											listSettingsOf(node) as
+												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+												| undefined
+										)?.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
 						: _buildTypes$set(node, 'items', restItems(vs))
 				)
@@ -12641,9 +12765,22 @@ function withLiteralValueElements(node: object, setter: string, args: readonly u
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildLiteralValueElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildLiteralValueElements$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										(
+											listSettingsOf(node) as
+												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+												| undefined
+										)?.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
 						: _buildLiteralValueElements$set(node, 'items', restItems(vs))
 				)
@@ -12969,9 +13106,19 @@ function withConstDeclarationArm(node: object, setter: string, args: readonly un
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								_buildConstDeclarationArm$set(node, 'constSpecs', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
+						? _buildConstDeclarationArm$patch(
+								node,
+								restItems(vs.slice(1)) as unknown as typeof vs,
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ??
+										(
+											listSettingsOf(node) as
+												| { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
+												| undefined
+										)?.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
 							)
 						: _buildConstDeclarationArm$set(node, 'constSpecs', restItems(vs))
 				)

@@ -2,7 +2,9 @@
 // and in both storages: a draft that assigns a slot a value makes the structure
 // and the text the direct setter makes from it, and refuses what it refuses.
 // The values are the slot's own and those other nodes of the kind hold in it,
-// so a value of another arm of a choice is among them. A draft reads each slot
+// so a value of another arm of a choice is among them. A built tree is released
+// once it was visited, so the values it gives later nodes are read from copies
+// of their holders. A draft reads each slot
 // as the accessor does, but for a kind id in a slot that can hold a node, which
 // it reads as an object of that kind: every slot the corpus shows holding a node
 // does so throughout. A list taken apart and put back one item at a time is
@@ -63,6 +65,17 @@ const sorted = (_: string, value: unknown): unknown =>
 const withoutComments = (key: string, value: unknown): unknown => (key === '$trivia' ? undefined : sorted(key, value));
 const unspaced = (made: string): string => made.replace(/\s+/g, '');
 
+type Donor = (view: View, name: string, own: unknown) => unknown;
+
+const itself: Donor = (_view, _name, own) => own;
+
+const inCopy: Donor = (view, name, own) => {
+	const copy = withDraft(view as never, (draft) => void Object.assign(draft as object, { [name]: own })) as unknown as View;
+	expect(copy).not.toBe(view);
+	const read = copy[name];
+	return typeof read === 'function' ? (read as () => unknown).call(copy) : read;
+};
+
 class Edits {
 	readonly differ = new Map<string, string>();
 	readonly #seen = new Map<string, number>();
@@ -70,13 +83,15 @@ class Edits {
 	readonly #render: (node: unknown) => string;
 	readonly #kindName: (kind: number) => string | undefined;
 	readonly #comment: string | undefined;
+	readonly #donor: Donor;
 	readonly #donors = new Map<string, unknown[]>();
 	readonly #holdNodes = new Set<string>();
 	readonly #kindIdsRead = new Map<string, Set<string>>();
 	compared = 0;
 
-	constructor(render: (node: unknown) => string, kindName: (kind: number) => string | undefined, comment: string | undefined) {
+	constructor(render: (node: unknown) => string, kindName: (kind: number) => string | undefined, comment: string | undefined, donor: Donor) {
 		this.#comment = comment;
+		this.#donor = donor;
 		this.#render = render;
 		this.#kindName = kindName;
 	}
@@ -121,7 +136,7 @@ class Edits {
 		if (ids !== objects) this.#kindIdsRead.set(slot, (this.#kindIdsRead.get(slot) ?? new Set()).add(read === ids ? 'ids' : 'objects'));
 		const kept = this.#assigned(view, name, set, own, slot, at);
 		for (const donor of this.#donors.get(slot) ?? []) this.#assigned(view, name, set, donor, `${slot} from another node`, at);
-		if (own !== undefined) this.#donors.set(slot, [...(this.#donors.get(slot) ?? []), own]);
+		if (own !== undefined) this.#donors.set(slot, [...(this.#donors.get(slot) ?? []), this.#donor(view, name, own)]);
 		if (list !== undefined && list.length > 0) {
 			const again = this.#outcome(() =>
 				withDraft(view as never, (draft) => {
@@ -194,9 +209,9 @@ const rendering =
 		}
 	};
 
-async function editsOf(grammar: string, engine: object): Promise<Edits> {
+async function editsOf(grammar: string, engine: object, donor: Donor): Promise<Edits> {
 	const names = await loadStorageKindNameFromId(grammar);
-	return new Edits(rendering(engine as never), (kind) => names(kind), COMMENTS[grammar]);
+	return new Edits(rendering(engine as never), (kind) => names(kind), COMMENTS[grammar], donor);
 }
 
 function expectAgreement(edits: Edits, grammar: string): void {
@@ -215,7 +230,7 @@ describe.each(['object', 'arena'] as const)('in %s storage', (storage) => {
 			async () => {
 				useValidationNodeStorage(storage);
 				const engine = await loadNativeEngine(grammar);
-				const edits = await editsOf(grammar, engine);
+				const edits = await editsOf(grammar, engine, itself);
 				for (const { name, source } of await loadCorpusEntries(grammar)) edits.visit(engine.parse(source) as never, name);
 				expectAgreement(edits, grammar);
 				expect([...edits.reprinted].sort()).toEqual(REPRINTED[grammar] ?? []);
@@ -228,7 +243,7 @@ describe.each(['object', 'arena'] as const)('in %s storage', (storage) => {
 			async () => {
 				useValidationNodeStorage(storage);
 				const engine = await loadNativeEngine(grammar);
-				const edits = await editsOf(grammar, engine);
+				const edits = await editsOf(grammar, engine, inCopy);
 				await validateFactoryStorage(grammar, 'native', { onBuilt: (built, at) => edits.visit(built as never, at.entry) });
 				expectAgreement(edits, grammar);
 			},

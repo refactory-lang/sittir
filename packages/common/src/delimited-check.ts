@@ -95,7 +95,7 @@ function textWithoutComments(engine: LiveEngine, node: AnyUntypedNode): string {
 	if (sidesOf(node) === undefined) return engine.render(node).toString();
 	const arena = handleArenaOf(node);
 	if (arena === undefined) return engine.render({ ...node, $_layout: { ...(node as { readonly $_layout?: NodeDataLayout }).$_layout, trivia: undefined } } as AnyUntypedNode).toString();
-	const bare = arena.view(arena.copy(node, node.$type as number)) as AnyUntypedNode;
+	const bare = arena.view(arena.copy(node, node.$type as number, true)) as AnyUntypedNode;
 	try {
 		writeTrivia(bare, { leading: [], trailing: [] });
 		return engine.render(bare).toString();

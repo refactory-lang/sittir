@@ -13292,7 +13292,7 @@ A text leaf's record tail: the builder returns the leaf's literal (`leafLiteral`
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
-A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A list owner's builders hand `arena.view` the list they stored in the slot it keeps its list in (`ownedListSlot`), with that slot's word: the record builder the list it was given or made, the copying builder the one `patchCell` placed (`ownedListPatch`). A kind without record places gets the refusal instead.
+A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A list owner's builders hand `arena.view` the list they stored in the slot it keeps its list in (`ownedListSlot`), with that slot's word. A kind without record places gets the refusal instead.
 
 ### `packages/codegen/src/emitters/record-construction.ts::ownedListSlot`
 
@@ -13300,11 +13300,7 @@ The slot a list owner's record keeps its list in, among the slots its builders p
 
 ### `packages/codegen/src/emitters/record-construction.ts::slotPatch`
 
-The lines a copying builder stores one slot with, by its place: a count's word, a flag's bit, a list's run (`patchList`), or one cell (`patchCell`). Each patch keeps the source's cell where the value is the one the source already holds. A list owner's list slot is stored by `ownedListPatch` instead.
-
-### `packages/codegen/src/emitters/record-construction.ts::ownedListPatch`
-
-The lines a copying builder stores a list owner's list slot with: it patches the cell and binds the list `patchCell` placed there to `carried`, which is a copy of the one given where that list took over what stood beside the old one, so the builder hands that same object to `arena.view` as the slot the owner's view reads when it is created (`Arena::view`). The owner's view then holds that list's items as its own and makes no second view of the list.
+The lines a copying builder stores one slot with, by its place: a count's word, a flag's bit, a list's run (`patchList`), or one cell (`patchCell`). Each patch keeps the source's cell where the value is the one the source already holds.
 
 ### `packages/codegen/src/emitters/factories.ts::sharedNames`
 
@@ -14808,11 +14804,11 @@ The config object of the element group of a kind built from items (`buildsFromIt
 
 ### `packages/codegen/src/emitters/factories.ts::itemsOptionsOf`
 
-The slot a kind's builder fills with its items and the option keys the builder takes before them, or `undefined` when it takes none: a list gives its content slot and its option keys (`listOptionKeys`), a compound its spread slot and the keys of its leading options. The parsed node's items setter splits a leading options object by them.
+The slot a kind's builder fills with its items and the options the builder takes before them, with their type (`LeadingOptions`), or `undefined` when it takes none: a list gives its content slot and its option keys (`listOptionKeys`), a compound its spread slot and its leading options. The parsed node's items setter splits a leading options object by them.
 
 ### `packages/codegen/src/emitters/factories.ts::leadingOptionsSet`
 
-A setter body that takes the options a builder takes before its items. When the arguments lead with an options object for `keys` (a plain object, neither an array nor a node, every key one of `keys`), the items after it are set and the options applied over the result with `withOptions`, so an option not given keeps the list's own; otherwise the items are set as given. `set` renders the body for an items expression and `param` names the rest parameter. With no keys it is `set` of all the arguments. The test is written inline, by the function that writes a builder's own (`leadingOptionsSplit`), so a setter and its builder split the same arguments alike with no call.
+A setter body that takes the options a builder takes before its items. When the arguments lead with an options object for the kind's `options` (a plain object, neither an array nor a node, every key one of theirs), `setWith` renders the body for the items after it, given each option by its key, and sets items and options in one build. A setter that set the items first and the options on the result would throw the first result away, with the nodes that had moved there. An option not given keeps the node's own. Otherwise `set` renders the body for all the arguments as items, and for a kind with no options that is the whole body. `param` names the rest parameter. The test is written inline, by the function that writes a builder's own (`leadingOptionsSplit`), so a setter and its builder split the same arguments alike with no call.
 
 ### `packages/codegen/src/emitters/factories.ts::heldArgumentsType`
 
@@ -14849,6 +14845,10 @@ The loose type of a node passed whole: the kind's `T.<Kind>.Loose`, or for a kin
 ### `packages/codegen/src/emitters/factories.ts::forwardedKindsOf`
 
 The nodes a forwarding builder hands its arguments to: its `forwardedTargetKind` as its one slot holds it (`kindsHeldAs`). Empty when it forwards nothing.
+
+### `packages/codegen/src/emitters/factories.ts::GivenOption`
+
+How a setter's body reads one option of the options object its arguments lead with: the expression for the option of the given key (`leadingOptionsSet`).
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

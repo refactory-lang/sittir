@@ -194,7 +194,7 @@ The stored data of a route's root, with its layout and source identity put back 
 
 The link an object-storage node's children are reached through. A root gets a start of its own here, at its first child read, before any slot of it holds a view. `undefined` for a built node, whose children are roots themselves, for an arena view, and for a node no route reached.
 
-### `packages/common/src/object-route.ts::takeMembers`
+### `packages/common/src/handle.ts::takeMembers`
 
 Gives a root handle the slots of the node an edit made of it and drops those the new node lacks, so every reference to the root sees the edit. The handle keeps its own methods, its link and the errors its parse reported.
 
@@ -1373,19 +1373,25 @@ It first gives the record the comments and layout it holds, in one side record o
 
 Then each side of a leaf the record was given (`placedSides`, from `leafTextRef` and `placeLeafSides`) is written at that leaf's site. Each row is written anew and each comment in it copied, as a side write copies one (`Arena::writeSide`), since the record or leaf it came from keeps its own. Writing them here, after every slot and the list settings are stored, keeps a settings write from replacing the side word the rows hang from.
 
-Given a word, the handle's cache starts holding `child` as the slot at that word, stamped with the arena's release count as `cacheOf` stamps a cache. A list owner's builders pass the list they stored in the slot the owner's view reads when it is created (`ownerListParts`), so the view holds that list's items as its own rather than making a second view of the list and filling its items again. The cache is the object the slot's first read would make, so it costs nothing more.
+A copy then gets its own of each built child and list its edit left in place, copied with everything below it (`Arena::copy`).
+
+Given a word, the handle's cache starts holding `child` as the slot at that word, stamped with the arena's release count as `cacheOf` stamps a cache. It does so only when the slot holds `child` itself, not a copy of it (`Arena::place`). A list owner's builders pass the list they stored in the slot the owner's view reads when it is created (`ownerListParts`), so the view holds that list's items as its own rather than making a second view of the list and filling its items again. The cache is the object the slot's first read would make, so it costs nothing more.
 
 ### `packages/common/src/built-arena.ts::Arena::copy`
 
 A new record of the same kind holding what a record of this arena holds, whether a read or a builder wrote it: each cell its kind's builders write, held once more (`placesOf`), its list's settings and its slots' stored layout, the flanks of a document of comments alone (`BuiltSide`), and the name of the parsed node it stands for. A copied comment lies in no source, so without the flanks such a document would lose its blank start and gain a final line break. A `$with` setter or a draft then changes some of its cells and `view` gives it the comments, copied. What only a read's record has, its run, its place in the read and the text of a token kept as it was spelled (`$verbatim`), is not copied. It refuses a node of another engine and a record of another kind.
 
+`view` then gives the copy its own of each built child and list it still holds, so the two records share nothing a builder made. A child a read left stays held once more by both. With `holds`, the built children stay shared as well: for a copy that is read once and thrown away. So they do in a copy whose source ends with the edit, which takes its children over: a node of the tree an `$update` is changing (`updating`), and a root a draft puts a changed copy in the place of (`rewriting`).
+
 ### `packages/common/src/built-arena.ts::Arena::memberAt`
 
 What the slot whose cell is at `word` of a record of `kind` reads a text as: the member the text is a spelling of (`spelledMember`), by the slot's row in the engine's slot table, else the text itself. A setter given the member its slot already reads leaves the slot as it is spelled (`patchCell`): `B"a"` given the prefix `b` stays `B"a"`.
 
-### `packages/common/src/built-arena.ts::Arena::inPlaceOf`
+### `packages/common/src/built-arena.ts::Arena::takeOver`
 
-The node a cell is given where it replaces a list or a wrapper of the same kind (`standsForReplaced`), which takes over what stood beside the one it replaces: each side it holds none of, the rows beside the units both hold, the last separator, and its name as the parsed node there. What it takes over is copied, as `view` copies it. A side it holds, an empty one too, stays its own. The node the caller gave is not changed: it is copied, unless the edit under way made it. Any other value is returned as it is.
+Gives a list or a wrapper put in the place of one of its kind (`standsForReplaced`) what stood beside that one, which the cell `replaced` names: each side it holds none of, the rows beside the units both hold, the last separator, and its name as the parsed node there. What it takes over is copied, as `view` copies it. A side it holds, an empty one too, stays its own.
+
+It is written on the record at `word` itself, which the edit has just placed there and nothing else holds. A record the tree of an `$update` holds as well is copied first. A build that throws puts back what the record had. A record a read left is given nothing.
 
 ### `packages/common/src/built-arena.ts::Arena::setListOptions`
 
@@ -1393,7 +1399,7 @@ Gives a list's record the delimiters setting and the separator its builder or it
 
 ### `packages/common/src/built-arena.ts::patchCell`
 
-Writes `value` to the one-value slot whose cell is at `word` of a copy of a record (`Arena::copy`) and answers what the slot now holds. A slot that reads as `value` already is left as it is spelled. A list or a wrapper given in the place of one of its kind takes over what stood beside that one, on a copy, so the answer can be another node than the one given (`Arena::inPlaceOf`).
+Writes `value` to the one-value slot whose cell is at `word` of a copy of a record (`Arena::copy`). A slot that reads as `value` already is left as it is spelled. A list or a wrapper given in the place of one of its kind then takes over what stood beside that one (`Arena::takeOver`).
 
 ### `packages/common/src/built-arena.ts::Arena::placeLeafSides`
 
@@ -1541,7 +1547,7 @@ The view of the record at `at` that a child cell names, minted on each call: a r
 
 ### `packages/common/src/built-arena.ts::Arena::hold`
 
-Takes one more count of the entry at `at` for a holder that only names it, a builder's entry or a read's alike: a side record naming the node an edit was rebuilt from, a rebuild's copy of a cell. A count the handle naming the entry holds (`OWNED`) stays with that handle, so the caller's tree or built node keeps answering after the holder is released. A holder that takes the handle uses `adopt` instead. A read's records are counted in the read chunk's meta (`ParsedChunk`), as a builder's are in theirs, so a parsed record a built one still names outlives its root's release. No view holds a count: a view is a borrow, and a parsed node named only by views stops answering when its root is released.
+Takes one more count of the entry at `at` for a holder that only names it, a builder's entry or a read's alike: a side record naming the node an edit was rebuilt from, a rebuild's copy of a cell. A count the handle naming the entry holds (`OWNED`) stays with that handle, so the caller's tree or built node keeps answering after the holder is released. A node a caller gives for a cell goes through `place` instead. A read's records are counted in the read chunk's meta (`ParsedChunk`), as a builder's are in theirs, so a parsed record a built one still names outlives its root's release. No view holds a count: a view is a borrow, and a parsed node named only by views stops answering when its root is released.
 
 ### `packages/common/src/built-arena.ts::storeFlag`
 
@@ -1597,11 +1603,22 @@ What a records parse answers: the address of the root's record, null when the ro
 
 ### `packages/common/src/built-arena.ts::ParsedChunk`
 
-A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk; and `allocation`, the chunk's allocation identity, which the arena keeps by chunk number for the links it makes (`Arena::linkOf`). A chunk of its sources answers its `meta` alone: JavaScript never holds a source's bytes, and reads an entry's text through `ArenaRecords.entryText`; the meta's view tells it whether the chunk is still held. The arena counts a read's records through `meta` as it counts a builder's: a built cell that takes a parsed node adopts it (`Arena.adopt`), a side record that names a parsed record takes one more count of it (`Arena.hold`), and each drops its count when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
+A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk; and `allocation`, the chunk's allocation identity, which the arena keeps by chunk number for the links it makes (`Arena::linkOf`). A chunk of its sources answers its `meta` alone: JavaScript never holds a source's bytes, and reads an entry's text through `ArenaRecords.entryText`; the meta's view tells it whether the chunk is still held. The arena counts a read's records through `meta` as it counts a builder's: a built cell a parsed node is placed in (`Arena.place`) and a side record that names a parsed record each take one more count of it (`Arena.hold`), and drop it when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
 
-### `packages/common/src/built-arena.ts::Arena::adopt`
+### `packages/common/src/built-arena.ts::Arena::place`
 
-Holds the entry at `at` once more for a holder that takes the handle naming it: a value placed into a built record's cell. A record whose count its handle holds (`OWNED`), a builder's or a parse's root's, gives that count to the holder instead of taking one more, unless a commit scope keeps the handle's; any other entry takes one more, as `hold` does. Native's `ArenaChunks::adopt` is the same operation, and its `ArenaChunks::hold` the other.
+The address the cell at `word` and `item` of the drafted `record` gets for `node`, a record's handle.
+
+- A root a builder or an edit made moves there at its first placement. The cell names its own record, the count its handle holds (`OWNED`) becomes the cell's, and the handle, with every view read from it before, becomes a view of that place (`RouteRoot`).
+- A node a read left stays where it was read, and the cell holds its record once more.
+- A node of the tree an `$update` is changing is held once more too, until the update has released the old tree (`updating`).
+- Anything else is copied with everything below it: a node that stands somewhere already, a root a commit scope keeps or one made outside the open scope, and the node a `$with` starts from.
+
+The root of a tree whose `$update` callback is still running is refused, since the update would put another record in its place.
+
+One call can place a root several times. The first place is the root's: the first in the order of the slots of the node the call returns, a node's sides after its slots, and not the first written. Each later use is noted, and when the outermost scope ends, the handle goes to the earliest place that stands in what the call returns. If the root's record is not the one there, the handle alone goes over: that place holds a copy, and views read from the root before are out of date.
+
+A build that throws has moved nothing: each root it took stands alone again. When the outermost scope ends without an error the moves are final, and the draft whose callback is running learns of them (`noteChange`).
 
 ### `packages/common/src/built-arena.ts::Arena::holdsRootWithoutView`
 
@@ -1613,7 +1630,7 @@ Hands the engine one release of the entry at `at` in form `held` (`NativeEngineL
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::cross`
 
-Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`). The arena calls it before it holds, adopts or checks a count, and before it reuses a leaf's `TextRef` (`textRef`, `placeTextRef`), while a release it handed over may still wait, and only then. So a record that release leaves unheld, a child of a released root among them, is refused at once, and a `TextRef` is not reused from a chunk that release frees, nor a pool entry from a string chunk it empties: the chunk is freed when the release crosses, so a leaf built after it writes them anew.
+Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`). The arena calls it before it holds, takes or checks a count, and before it reuses a leaf's `TextRef` (`textRef`, `placeTextRef`), while a release it handed over may still wait, and only then. So a record that release leaves unheld, a child of a released root among them, is refused at once, and a `TextRef` is not reused from a chunk that release frees, nor a pool entry from a string chunk it empties: the chunk is freed when the release crosses, so a leaf built after it writes them anew.
 
 ### `packages/common/src/built-arena.ts::Arena::textOf`
 
@@ -1669,11 +1686,11 @@ The little-endian `u32` at a byte offset of a string chunk's view: a source entr
 
 ### `packages/common/src/built-arena.ts::Arena::writeSide`
 
-Replaces one side of a node, named by its key, with the entries a `$trivia` write gives, written into the arena's chunks. The tree's `writeTriviaSide` calls it for every node, built or parsed. Which of the two a node is comes from the record's own chunk (`parsed`), not from the caller. The caller does supply the read the node's route starts at, which the native calls a parsed node's write makes take (`isEmpty`, `unitSpan`).
+Replaces one side of a node, named by its key, with the entries a `$trivia` write gives, written into the arena's chunks. The tree's `writeTriviaSide` calls it for every node, built or parsed. Which of the two a node is comes from the record's own chunk (`parsed`), not from the caller. The caller does supply the read the node's route starts at, which the native calls a parsed node's write makes take (`isEmpty`, `unitSpan`), and the view it writes through, which the route of a comment that moves here goes on from.
 
 A parsed node's side is a range of its source that the side's entries replace. The arena writes an entry into the parse's list of replaced ranges: the node, its side, the byte the side starts at, and a row holding the entries whole, with no header codes. A trailing side starts where the node ends. A leading or inner side starts where the first record the parse placed there starts, else where the node starts. A leaf's span comes from its cell, and a unit's, which no cell keeps, from native (`ArenaRecords.unitSpan`), the only native call such a write makes. A list one count holds that already has an entry for the side is written over, its row too where it can be. Any other list is written anew in a builder's chunk, holding each row it keeps once more, and the old list is given back (`held.replaced`). The parse's records keep the rows it placed. An inner side of a unit or a leaf takes no entries, and neither does the inner side of a node that is not empty.
 
-An entry is kept as a cell, the same way a cell slot keeps a value: a layout member as its unit, a kind with text as a leaf entry, which holds its string chunk once more, and a comment's record as one that is the side's own. A comment the side already holds, or that the parse placed there, stays that record. So putting a comment before those there leaves them what they were, their place in the source included, and giving back what a write took away restores it. A built record whose handle holds its count gives that count to the side. Any other, a read's or one already placed, is copied: its typed children and their comments with it, its list settings, and each text that is a slice of a read's source as a whole text of the pool. A comment whose kind has no slots, and an `ERROR`, is copied as its text. So a comment put in several places is a record of its own at each, and none of them keeps the read it came from. A C# directive is several tokens, and what stands between them, blanks and a comment of its own, is in none of its slots (`triviaWithoutFullForm`), so a copy of one would lose it. A parsed one is held once more instead: it prints from the source it was read from, and keeps that read. Any other entry, or a node named by a site, is refused before anything is written.
+An entry is kept as a cell, the same way a cell slot keeps a value: a layout member as its unit, a kind with text as a leaf entry, which holds its string chunk once more, and a comment's record as one that is the side's own. A comment the side already holds, or that the parse placed there, stays that record. So putting a comment before those there leaves them what they were, their place in the source included, and giving back what a write took away restores it. A comment a builder made, placed for the first time, moves to the side as a node moves to a cell (`Arena::place`), and its handle becomes a view of the entry there. Any other, a read's or one already placed, is copied: its typed children and their comments with it, its list settings, and each text that is a slice of a read's source as a whole text of the pool. A comment whose kind has no slots, and an `ERROR`, is copied as its text. So a comment put in several places is a record of its own at each, and none of them keeps the read it came from. A C# directive is several tokens, and what stands between them, blanks and a comment of its own, is in none of its slots (`triviaWithoutFullForm`), so a copy of one would lose it. A parsed one is held once more instead: it prints from the source it was read from, and keeps that read. Any other entry, or a node named by a site, is refused before anything is written.
 
 A leading or trailing side of gap members alone, no more than the header keeps codes for, goes into the header's layout codes and has no row. Any other side, an inner or an empty one among them, is a row that holds the whole side, and the header keeps no codes for it. The row is written over the old one when one count holds the old run and the new one is no longer; otherwise it is placed anew and the old one released. The record's side record of rows is written in place when only this record holds it and its fields stay the same. Otherwise it is written anew over the side record it names, and the old one is given back.
 
@@ -1819,7 +1836,7 @@ Runs `place`, and while it runs, `leafTextRef` keeps what it read of the last ho
 
 Names a read's node placed in a built record by a `TextRef`, the one its holder's cell names: the leaf at the node's site, or, for a record named with no site at a kind not its own, the record's own node at the site its side record gives it (`#ownSite`). Placed at a kind other than that `TextRef`'s, the node gets a `TextRef` of the placed kind over the same slice: the cell's words with the head's kind replaced (`#retypedTextRef`), written beside the builders' `TextRef`s. That `TextRef` chunk takes one count of the read's source string chunk the first time it names an entry there (`#countEntry`), as native's `write_text_ref` does and native's chunk free gives back (`named_strings`), so the source outlives the read. It takes one count of the `TextRef` chunk for the built cell, as any built cell naming a `TextRef` does, and nothing keeps the read's holder record. It refuses an item a node's name cannot give (`leafItemPastNames`; `storeList` refuses one before it writes the list), a record named with no site whose side record names no own node, and a site whose cell names no text.
 
-The node's sides are occurrence facts of its site, as a unit's are, so they move as a unit's do: each side of it that holds an entry, whether the read gave it or a write did, the record's own sides for its own node, is kept on the draft for the site in the built record as the cells the read holds it in, and `view` writes them there, each comment copied. Those cells are the row's as they are, or, for a side of the record's own node that its header keeps, the gap kinds as units. For a side the read's list of replaced ranges holds, its row is used in place of the record's. The read and its list are looked up once per leaf. Inside `placingLeaves` they are looked up once per run of a holder's leaves, until a write or a release drops them. A write on the placed leaf goes to that site from then on, and a write on the read's node stays the read's; object storage, which holds the read's node itself, shares it both ways. The placed leaf is a built leaf: it has no read coordinate, so its NodeId, `$equals` against the read's node, query address (a built leaf has no `$query`) and coordinate span are a built leaf's. A record's own node placed into a copy of that same record brings no sides to its site: the copy has them as the record's own. Where a new list holds the own node of the list it replaces, the comments stay at the leaf, and the list takes none (`inPlaceOf`). Native's record writer places a read's leaf the same way, but holds each comment's record once more (`arena::write::coordinate_cell`, `read_text_ref`, `TriviaStore::kept_sides`, `TriviaStore::write_kept_sides_in`).
+The node's sides are occurrence facts of its site, as a unit's are, so they move as a unit's do: each side of it that holds an entry, whether the read gave it or a write did, the record's own sides for its own node, is kept on the draft for the site in the built record as the cells the read holds it in, and `view` writes them there, each comment copied. Those cells are the row's as they are, or, for a side of the record's own node that its header keeps, the gap kinds as units. For a side the read's list of replaced ranges holds, its row is used in place of the record's. The read and its list are looked up once per leaf. Inside `placingLeaves` they are looked up once per run of a holder's leaves, until a write or a release drops them. A write on the placed leaf goes to that site from then on, and a write on the read's node stays the read's; object storage, which holds the read's node itself, shares it both ways. The placed leaf is a built leaf: it has no read coordinate, so its NodeId, `$equals` against the read's node, query address (a built leaf has no `$query`) and coordinate span are a built leaf's. A record's own node placed into a copy of that same record brings no sides to its site: the copy has them as the record's own. Where a new list holds the own node of the list it replaces, the comments stay at the leaf, and the list takes none (`takeOver`). Native's record writer places a read's leaf the same way, but holds each comment's record once more (`arena::write::coordinate_cell`, `read_text_ref`, `TriviaStore::kept_sides`, `TriviaStore::write_kept_sides_in`).
 
 ### `packages/common/src/built-arena.ts::placedCoordinateOf`
 
@@ -1845,23 +1862,25 @@ Whether the record at `at`, in the chunk `words` is the words view of, is still 
 
 ### `packages/common/src/built-arena.ts::Arena::linkOf`
 
-Makes the link the record view `holder` gives its children: its own last step, its address, the allocation identity of the chunk it lies in, and its route's root. `null` for a holder no route reached, whose children no route reaches either. `holderLink` keeps what it answers. All built roots share one start until a child of one is read, when that root gets its own, so a builder's result costs no start.
+Makes the link the record view `holder` gives its children: its own last step, its address, the allocation identity of the chunk it lies in, and what its route is read under and starts at. A root gives its own start (`RouteRoot`). `null` for a holder no route reached, whose children no route reaches either. `holderLink` keeps what it answers.
+
+The built roots of one commit scope share a frozen start. A root gets its own when a record is placed in it or a child of it is first read, so the start of a node that holds only leaves costs nothing.
 
 ### `packages/common/src/built-arena.ts::Arena::linkTo`
 
-The link of the record at `at` as a holder, reached under `link` by the cell word and item naming it: with `link`'s root and the allocation identity of the chunk the record lies in. That identity crosses with the chunk's words, so naming a record of a chunk no view has read yet reads the chunk first, and naming a released record is refused; no link holds an identity the arena does not know. `linkOf` makes a record view's own, and a query makes one for each record on its hits' routes (`routeLinks`), where no view of the record exists.
+The link of the record at `at` as a holder, reached under `link` by the cell word and item naming it: with `link`'s read and root, and the allocation identity of the chunk the record lies in. That identity crosses with the chunk's words, so naming a record of a chunk no view has read yet reads the chunk first, and naming a released record is refused; no link holds an identity the arena does not know. `linkOf` makes a record view's own, and a query makes one for each record on its hits' routes (`routeLinks`), where no view of the record exists.
 
 ### `packages/common/src/built-arena.ts::Arena::readOfView`
 
-The read a view's route starts at, which the native node-key entries take: its link's root's, or its coordinate's link's for a parsed leaf. `undefined` for a root that names no read (`RouteRoot`). Refuses a view read before an `$update` changed its tree, and one no route reached, rather than let native find a read from its address.
+The read a view is read under, which the native node-key entries take: its link's (`Link.read`), or its coordinate's link's for a parsed leaf. `undefined` for a link that names none (`NO_READ_ROUTES`). Refuses a view read before an `$update` changed its tree, and one no route reached, rather than let native find a read from its address.
 
 ### `packages/common/src/built-arena.ts::Arena::sideLink`
 
-The link a record a side holds is reached through: its holder's, when the holder's own read left that record; else a copy whose root names no read. A write can place any record in a read's side, and one another read left, or a built one holding another read's records, would be refused under the holder's read.
+The link a record a side holds is reached through: its holder's, when the holder's own read left that record; else a copy of it that names no read (`OTHER_READ`). A write can place any record in a read's side, and one another read left, or a built one holding another read's records, would be refused under the holder's read.
 
 ### `packages/common/src/built-arena.ts::SideRoute`
 
-How the entries of one side are reached: the link of the side's holder, and the side as an entry's `$cellWord` encodes it (`Routed`); each entry's index is its item. A caller with no holder view in hand, such as a side an object-storage tree keeps, passes none, and its entries' root names no read.
+How the entries of one side are reached: the link of the side's holder, and the side as an entry's `$cellWord` encodes it (`Routed`); each entry's index is its item. A caller with no holder view in hand, such as a side an object-storage tree keeps, passes none, and its entries' link names no read.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseStaleRoute`
 
@@ -1877,11 +1896,11 @@ The route an edit follows down to a view from the root its owner holds. It makes
 
 ### `packages/common/src/built-arena.ts::OwnerRoute`
 
-What `Arena::routeTo` returns: the start link of the routes, the address of the root's record, and the steps down from it.
+What `Arena::routeTo` returns: the root of the view's tree, found by going up through every holder the view's own root was placed in, and the steps down from it.
 
 ### `packages/common/src/built-arena.ts::Arena::rootOfView`
 
-The root of the tree a view belongs to (`heldRootOf`), which every view of one tree shares; `undefined` for a view no route reached. A built root none of whose children was read gets a start of its own here, since until then all built roots share one.
+The root of the tree a view belongs to (`heldRootOf`), which every view of one tree shares; `undefined` for a view no route reached. A built root that still holds the start it shares with others (`linkOf`) gets one of its own here.
 
 ### `packages/common/src/built-arena.ts::Arena::rootOf`
 
@@ -1889,7 +1908,7 @@ A view of the root a route starts at. For a built root the view also stands for 
 
 ### `packages/common/src/built-arena.ts::Arena::replaceRoot`
 
-Makes `made`, the root an edit rebuilt, what its owner holds: the owner takes its address and start, and the old root is released. Every view of the old tree is thereby out of date, and the release count moves so that each finds out at its next read; no list of views is kept. A scope that would have released the old root releases the new one.
+Makes `made`, the root an edit rebuilt, what its owner holds: the owner takes its address and start, and the old root is released. Every view of the old tree is thereby out of date, and the release count moves so that each finds out at its next read; no list of views is kept. A scope that would have released the old root releases the new one. What the new tree took from the old one (`updating`) is then its own: a record the callback put in two places is copied for each place but the first.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseUpdateInBuild`
 
@@ -1937,7 +1956,7 @@ Records how an engine stores its nodes, for the live engine and its identity ali
 
 ### `packages/common/src/built-ref.ts::arenaRefOf`
 
-What a built node names: its arena, its record's address, and a leaf's interned text; `undefined` for any other value, a copy of a built node included. The map lives in a module that imports nothing at run time, so the arena (`adoptBuilt`) and the node data that finds a built record's trivia table (`tableAt`) share it without importing each other.
+What a built node names: its arena, its record's address, and a leaf's interned text; `undefined` for any other value, a copy of a built node included.
 
 ### `packages/common/src/built-ref.ts::sameLeafSite`
 
@@ -2631,18 +2650,22 @@ The member under which a parsed leaf's coordinate holds the last link of its rou
 
 ### `packages/common/src/handle.ts::Link`
 
-One holder on the routes of the children it hydrates: the holder's own last step (`link`, `word`, `item`), its address with its chunk's allocation identity, and the route's root. A holder makes one at its first child hydration and all its children share it (`holderLink`), so a cached accessor read makes none. It holds addresses, never a view, so a child kept past its parent keeps no parent view alive.
+One holder on the routes of the children it hydrates: the holder's own last step (`link`, `word`, `item`), its address with its chunk's allocation identity, what its children are read under (`read`: the identity of a read, or the route that names none, one of `NO_READ_ROUTES`), and the route's root. A holder makes one at its first child hydration and all its children share it (`holderLink`), so a cached accessor read makes none; a root's is its own start (`RouteRoot`). It holds addresses, never a view, so a child kept past its parent keeps no parent view alive.
 
 ### `packages/common/src/handle.ts::RouteRoot`
 
-What a route starts at. A parse's root holds its read's identity (`read`), stamped when `Arena::parse` makes the view, so an old root view never takes the identity of a later read at its address. A root with no read says which route it is (`noRead`, one of `NO_READ_ROUTES`), so no root can lack a read unnamed. Every link of a route shares its root. After an `$update` replaced what the root held, `owner` names the tree it belonged to (`TreeOwner`). `layout` is the parsed root view's layout: the update clears its coordinate, so a root handle stops answering for source its tree no longer is.
+What a route starts at: the link of a root's own record. `root` names itself while the root stands alone. `read` is the read's identity for a parse's root, stamped when `Arena::parse` makes the view, so an old root view never takes the identity of a later read at its address; a built root names the route it is instead (`NO_READ_ROUTES`). `scope` is the commit scope the root was made in, 0 outside any.
+
+Placing the root in a holder writes the place into this same object: `link`, `word` and `item` become the step from the holder, and `root` becomes the holder's root. The root's handle and every view read from it before hang on this object, so their routes lead on into the holder's tree, and nothing walks the subtree to say so.
+
+`owner` names what the root's tree is now, once an `$update` replaced what the root held or its handle went to a copy of it (`TreeOwner`). `layout` is the parsed root view's layout: the update clears its coordinate, so a root handle stops answering for source its tree no longer is.
 
 ### `packages/common/src/handle.ts::Routed`
 
 The members a view's route occupies.
 
-- `$link`: the link its holder made (`Link`). A root holds a start link (`at` -1, no `link`), which carries the route's root. `null` marks a view no route reached, which `Arena::readOfView` refuses. A parsed leaf holds its link in its coordinate instead (`RoutedCoordinate`).
-- `$cellWord`: the word of the cell its holder names it by. `-1` for a root. An entry of a side holds the side instead, as `-2` less the side's key (`siteKey`, or the side's code for the holder's own side), so no side reads as a cell.
+- `$link`: the link its holder made (`Link`), or a root's own start (`RouteRoot`), which it keeps when it is placed. A built root that no record was placed in and no child was read from holds a frozen start (`at` -1) the roots of its commit scope share. `null` marks a view no route reached, which `Arena::readOfView` refuses. A parsed leaf holds its link in its coordinate instead (`RoutedCoordinate`).
+- `$cellWord`: the word of the cell its holder names it by. `OWN_LINK` says that `$link` is the node's own start, and `NO_STEP` that nothing says which cell it is. An entry of a side holds the side instead, as `-2` less the side's key (`siteKey`, or the side's code for the holder's own side), so no side reads as a cell.
 - `$item`: its item index in its holder's slot, 0 for a one-cell slot, or its index among a side's entries; `-1` for a root.
 
 An object-storage node keeps a link of another kind under `$link` (`LinkedObject`).
@@ -2657,7 +2680,7 @@ A parsed leaf's coordinate as the holder of its route: a parsed leaf is node dat
 
 ### `packages/common/src/handle.ts::NO_READ_ROUTES`
 
-The two routes whose root names no read, each because the read is not the route's to name:
+The two routes whose links name no read (`Link.read`), each because the read is not the route's to name:
 
 - a built owner: a builder's record belongs to no read, and what it holds of a read it shares with that read.
 - a side's record its holder's read did not leave: a side may hold a built record or another read's (`Arena::sideLink`).
@@ -2666,7 +2689,7 @@ A native entry called under one takes the read the record itself names (`Engine:
 
 ### `packages/common/src/handle.ts::OTHER_READ`
 
-The route of a side's record its holder's read did not leave. Every such record shares one root, which names no read, so the tree one belongs to is found at the start of its route (`heldRootOf`).
+The route of a side's record its holder's read did not leave. Its link has the holder's step and root and names no read, so the entry belongs to its holder's tree, and a native call for it takes the read its record itself names.
 
 ### `packages/common/src/handle.ts::RouteStep`
 
@@ -2674,15 +2697,11 @@ One step down a route: item `item` of the slot a kind stores under `key` (-1 for
 
 ### `packages/common/src/handle.ts::TreeOwner`
 
-What stands for one tree while its root is replaced: `start`, the start of the routes into what it holds now, and `follow`. A root gets its owner at its first `$update`; a tree that was never updated has none. A view is of an earlier state of its tree when its route's root is not the owner's current one (`isReplaced`). An owner holds no root handle, so a view never keeps one alive.
+What stands for one tree while its root is replaced: `start`, the start of the routes into what it holds now, and `follow`. A root gets its owner at its first `$update`, or when its handle goes to a copy of it (`Arena::place`); any other tree has none. A view is of an earlier state of its tree when its route's root is not the owner's current one (`isReplaced`). An owner holds no root handle, so a view never keeps one alive.
 
 ### `packages/common/src/handle.ts::TreeOwner::follow`
 
 Makes a root handle a view of what its owner holds now, in place, so the reference a caller has stays the root of the tree.
-
-### `packages/common/src/handle.ts::ArenaOwner`
-
-`TreeOwner` in arena storage, with the address of the record it holds.
 
 ### `packages/common/src/handle.ts::ObjectRoot`
 
@@ -2708,15 +2727,15 @@ The items a list holds by index get a link from `ROOT` as well. They are plain p
 
 ### `packages/common/src/handle.ts::isReplaced`
 
-Whether an `$update` has since replaced what a route's root held.
+Whether something else has since taken the place of what a route's root held: what an `$update` made of it, or the copy its handle went to.
 
 ### `packages/common/src/handle.ts::heldRootOf`
 
-The root of the tree a link belongs to: the link's own, or the one at the start of its route when the link's own is the shared one of `OTHER_READ`.
+The root of the tree a link belongs to: up from the link's own root through every holder that root was placed in since.
 
 ### `packages/common/src/handle.ts::isExpired`
 
-Whether the view a link reached was read before an `$update` changed its tree.
+Whether the view a link reached was read before an `$update` changed its tree, or the tree of a holder its root was placed in since.
 
 ### `packages/common/src/handle.ts::refuseExpiredLink`
 
@@ -2980,11 +2999,11 @@ A leaf's kind and its checked text.
 
 ### `packages/common/src/draft.ts::DraftSlotsData`
 
-A compound's or list's kind and its stored slots, under the storage keys a node of the kind has.
+A compound's or list's kind and its stored slots, under the storage keys a node of the kind has. `given` says when the builder took them (`changeCount`), so that a node among them that is changed afterwards is refused.
 
 ### `packages/common/src/draft.ts::DraftOptionsData`
 
-A node a builder was given and set options on: an ordinary one, or a part of the draft. The node is kept, not its slots, so its comments and layout are read from it when the value is made into a node. `calls` names, for each option, the builder call that set it (`build.string`), because the option's value is refused only then, after that call has returned.
+A node a builder was given and set options on: an ordinary one, or a part of the draft. The node is kept, not its slots, so its comments and layout are read from it when the value is made into a node. `calls` names, for each option, the builder call that set it (`build.string`), because the option's value is refused only then, after that call has returned. `given` says when the node was given (`changeCount`); an option set later does not renew it.
 
 ### `packages/common/src/draft.ts::TextCheck`
 
@@ -3068,6 +3087,56 @@ Drops the engine, every draft node's data and the parts it was shown. A builder 
 
 The setter of a node's `$with` that sets one option, bound to the node. It throws, naming the option, for a value with no such setter.
 
+### `packages/common/src/handle.ts::OWN_LINK`
+
+The `$cellWord` of a handle whose `$link` is the node's own start (`RouteRoot`) and not its holder's link. A root's handle keeps it when the root is placed: the start then names the place.
+
+### `packages/common/src/handle.ts::NO_STEP`
+
+The `$cellWord` of a view whose holder is known and whose cell there is not: the word of a record's header, which no slot and no side has. An edit refuses such a view (`Arena::routeTo`).
+
+### `packages/common/src/handle.ts::hasHolder`
+
+Whether a view stands in a holder. A node a builder or an edit just returned does not, until it is placed.
+
+### `packages/common/src/handle.ts::whileEditing`
+
+Runs a draft's `callback` and then its commit, `publish`, with the tree of `root` marked as being edited: by an `$update` when `updates` is true, else by a `$with`. Both storages mark a tree here, each by its own root (`isBeingEdited`, `isBeingUpdated`).
+
+The two are apart because only the callback runs the caller's code. A root changed while a callback runs may be one an open draft was given before, so it is noted (`noteChange`). The notes are dropped when the last edit ends.
+
+### `packages/common/src/handle.ts::isBeingEdited`
+
+Whether a draft of the tree of `root` is open, by either editor. `$update` refuses the tree then (`updateDraft`).
+
+### `packages/common/src/handle.ts::isBeingUpdated`
+
+Whether an `$update` of the tree of `root` is running. Its root can't be placed until the callback has ended (`Arena::place`). A `$with` replaces nothing, so it is not asked about: the node it starts from can be placed while it runs, as a copy.
+
+### `packages/common/src/handle.ts::isInCallback`
+
+Whether the callback of some draft is running. While an edit inside it commits, it still is; while the outermost edit commits, it no longer is.
+
+### `packages/common/src/handle.ts::ownStartOf`
+
+What names the root `view` is a handle of, for a note about it (`noteChange`): the start its handles share, and the handle itself when there is none. A root nothing was read from has only the start all such roots of its scope share, and its first change gives it one of its own or makes it a view inside a tree. A view inside a tree answers with itself.
+
+### `packages/common/src/handle.ts::noteChange`
+
+Notes that the root `start` names (`ownStartOf`) was placed or updated, with the number of the change, if a draft's callback is running. An open draft may have been given the root before, and refuses it then (`isChangedSince`). Outside a callback there is no such draft and nothing is noted.
+
+It is called where a change is final: when the outermost build has ended, and by the commit of an update. A build or an edit that throws leaves the root as it was and notes nothing.
+
+### `packages/common/src/handle.ts::changeCount`
+
+How many changes were noted so far (`noteChange`). A draft keeps the number with each construction, written value and side it takes in, so that giving it many nodes costs what giving it one does. `isChangedSince` compares it when the result is made.
+
+### `packages/common/src/handle.ts::isChangedSince`
+
+Whether the root `view` is a handle of was placed or updated after the first `count` changes, which is after a draft was given it (`changeCount`). The number belongs to the use and not to the node: a node given twice with a change in between is out of date in the first use alone.
+
+A view inside a tree never is: whether its tree changed is told by its own route (`refuseExpired`). Nor is a root the commit itself has just placed, since that is noted when the commit has ended, so a root given twice passes both times.
+
 ### `packages/common/src/draft.ts::stageNode`
 
 The ending of a draft builder of a compound or list: stages the kind and its stored slots in the session whose builder is running.
@@ -3113,6 +3182,7 @@ Edits the tree `node` belongs to, at the place `node` stands in it, and returns 
 Refused before the callback runs:
 
 - a view read before an earlier change, and a node no route reaches;
+- a leaf built on its own: it is a value, copied into each place it is put in, so it has no tree to change and no way to those places;
 - a tree a callback is editing already, by either editor: the inner commit would take the tree away from under the outer draft;
 - an item of a list that stands alone. The list holds its items as plain properties, so after the commit `list[0]` would still be the old item, and a link from the items to the list would keep everything read of it alive. Updating the list itself does the same job.
 
@@ -3122,7 +3192,7 @@ A callback that throws, writes nothing or leaves something that cannot be made c
 
 One callback's edit of one node: the one it is opened on, or the one its steps lead to from there, for an edit of a whole tree through one of its views. Everything the callback can reach is a view over an item, and an item is a kind, what it started from (a stored node or a construction) and the slots written or read since. Views reach the edit through one token, which the end of the callback empties, so a view kept past it is refused and holds neither the edit nor the engine.
 
-Reads are lazy: an item reads a stored slot the first time it is asked for, without making a view of the stored child. A view, once shown, is the same object for as long as the item lives, wherever it is placed, so an edit through one place shows in every other. An item displaced from a list or a slot stays usable, and counts again if it is placed again. A node placed from another tree is refused when that tree changed since, unless something else took its place.
+Reads are lazy: an item reads a stored slot the first time it is asked for, without making a view of the stored child. A view, once shown, is the same object for as long as the item lives, wherever it is placed, so an edit through one place shows in every other. An item displaced from a list or a slot stays usable, and counts again if it is placed again. When the result is made, a node the draft was given and still holds is refused if it was changed after it was given: the tree it was read from was updated (`refuseExpired`), or, for a node that stood alone, it was updated or placed elsewhere (`isChangedSince`). What was done to it stays done. A node given again after such a change is taken as it is then.
 
 A kind id in a slot that can hold a node is shown as an object with `$type` and `$trivia`, whether or not a comment stands beside it. The holder keeps such a comment, so the item remembers the place it was read from (`UnitSite`) and takes the comment along when it moves. An item made from an assigned kind id has no such place, and takes the comment of an equal one it replaces. A slot that holds only keywords, operators or terminators is shown as its accessor gives it. A kind of fixed tokens alone has neither slots nor a text, and its view has no `text`.
 
@@ -3449,6 +3519,20 @@ The position of a record a cell names, with its route from the holder, without m
 ### `packages/common/src/built-arena.ts::Arena::writtenPlaces`
 
 The place rows of a kind builders write slot by slot, or `undefined` for one they do not; `placesOf` throws for that one.
+
+### `packages/common/src/built-arena.ts::Arena::updating`
+
+Runs `build`, which makes and publishes what an `$update` puts in the place of the tree at `start`, as one scope. The update releases the old tree at its commit, so until then a node of it placed in the new one is held once more, neither copied nor moved, and `replaceRoot` settles what stands in two places.
+
+What `build` makes belongs to the commit scope the tree was made in. So a root of a scope opened since moves into the tree and outlives its scope there.
+
+### `packages/common/src/built-arena.ts::Arena::editing`
+
+Runs `build`, in which a `$with` makes a changed copy of `receiver`, as one scope. A `$with` leaves its receiver as it was, so the root the receiver belongs to does not move into the result: placed there, it is copied.
+
+### `packages/common/src/built-arena.ts::Arena::rewriting`
+
+Runs `build`, in which a draft puts a changed copy of `node` in the place it was given. If `node` is a root that would move there (`place`), its handle goes to the copy, which takes its children over instead of copying them. So a node placed in a draft and changed there is, afterwards, the changed one. No other copy made while `build` runs takes a root.
 
 ### `packages/common/src/runtime.ts::wordAt`
 

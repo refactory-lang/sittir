@@ -1,4 +1,4 @@
-import { HANDLE_FIELDS, INPUT, OPTIONS, READ_TREE, resolveRoot, ROOT, type LinkedObject, type ObjectLink, type ObjectRoot, type TreeOwner } from './handle.ts';
+import { INPUT, noteChange, OPTIONS, READ_TREE, resolveRoot, ROOT, takeMembers, type LinkedObject, type ObjectLink, type ObjectRoot, type TreeOwner } from './handle.ts';
 import { carryParsedTree, carryPlace, isStorageKey, placeOf, standFor } from './node-data.ts';
 import type { TreeHandle } from './read.ts';
 import { SOURCE } from './source-stamp.ts';
@@ -63,14 +63,7 @@ export function linkOf(node: object): ObjectLink | undefined {
 	return (own.$link = startOf({ held: storedSlots(own), tree: own[READ_TREE] as TreeHandle | undefined, owner: undefined, layout, place: isRead(own) ? undefined : placeOf(node) }));
 }
 
-const KEPT_MEMBERS: ReadonlySet<string> = new Set([...HANDLE_FIELDS, '$with', '$trivia', '$query', '$snapshot', '$errors']);
 const HELD_FACTS: readonly symbol[] = [TREE, SOURCE, INPUT, OPTIONS, READ_TREE];
-
-export function takeMembers(root: object, made: object): void {
-	const [to, from] = [root as Members, made as Members];
-	for (const key of Object.keys(to)) if (!(key in from)) delete to[key];
-	for (const key of Object.keys(from)) if (!KEPT_MEMBERS.has(key)) to[key] = from[key];
-}
 
 export function takeNode(root: object, made: object): void {
 	takeMembers(root, made);
@@ -100,4 +93,5 @@ export function replaceHeld(root: ObjectRoot, made: object): void {
 	root.owner = owner;
 	root.held = undefined;
 	if (root.layout?.at !== undefined) root.layout.at = undefined;
+	noteChange(start);
 }

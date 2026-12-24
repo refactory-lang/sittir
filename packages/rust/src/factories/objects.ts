@@ -77,7 +77,6 @@ import {
 	LEAF_HOLDER,
 	objectInner,
 	restItems,
-	withOptions,
 	blankArmRead
 } from '@sittir/common/utils';
 import * as D from './data.js';
@@ -13166,9 +13165,16 @@ function buildMacroRules$with(node: Held, setter: string, args: readonly unknown
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildMacroRules(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildMacroRules(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildMacroRules(options, ...restItems(vs))
 				)
@@ -13322,9 +13328,16 @@ function buildEnumVariantListElements$with(node: Held, setter: string, args: rea
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										buildEnumVariantListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-										vs[0] as object
+								? buildEnumVariantListElements(
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? options.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
 									)
 								: buildEnumVariantListElements(options, ...restItems(vs))
 					)
@@ -13487,9 +13500,16 @@ function buildFieldDeclarationListElements$with(node: Held, setter: string, args
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										buildFieldDeclarationListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-										vs[0] as object
+								? buildFieldDeclarationListElements(
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? options.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
 									)
 								: buildFieldDeclarationListElements(options, ...restItems(vs))
 					)
@@ -13653,12 +13673,16 @@ function buildOrderedFieldDeclarationListElements$with(node: Held, setter: strin
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										buildOrderedFieldDeclarationListElements(
-											options,
-											...(restItems(vs.slice(1)) as unknown as typeof vs)
-										),
-										vs[0] as object
+								? buildOrderedFieldDeclarationListElements(
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? options.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
 									)
 								: buildOrderedFieldDeclarationListElements(options, ...restItems(vs))
 					)
@@ -13801,9 +13825,16 @@ function buildWherePredicates$with(node: Held, setter: string, args: readonly un
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildWherePredicates(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildWherePredicates(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildWherePredicates(options, ...restItems(vs))
 				)
@@ -13983,9 +14014,16 @@ function buildTypeParametersElements$with(node: Held, setter: string, args: read
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										buildTypeParametersElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-										vs[0] as object
+								? buildTypeParametersElements(
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? options.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
 									)
 								: buildTypeParametersElements(options, ...restItems(vs))
 					)
@@ -14235,9 +14273,16 @@ function buildUseClauses$with(node: Held, setter: string, args: readonly unknown
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
 						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-							? withOptions(
-									buildUseClauses(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-									vs[0] as object
+							? buildUseClauses(
+									{
+										delimiter:
+											(
+												vs[0] as unknown as {
+													delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+												}
+											).delimiter ?? options.delimiter
+									} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+									...(restItems(vs.slice(1)) as unknown as typeof vs)
 								)
 							: buildUseClauses(options, ...restItems(vs))
 					)
@@ -14411,9 +14456,16 @@ function buildParametersElements$with(node: Held, setter: string, args: readonly
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										buildParametersElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-										vs[0] as object
+								? buildParametersElements(
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? options.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
 									)
 								: buildParametersElements(options, ...restItems(vs))
 					)
@@ -14547,7 +14599,17 @@ function buildLifetimes$with(node: Held, setter: string, args: readonly unknown[
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(buildLifetimes(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
+						? buildLifetimes(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
+							)
 						: buildLifetimes(options, ...restItems(vs))
 				)
 			);
@@ -14679,7 +14741,17 @@ function buildTypes$with(node: Held, setter: string, args: readonly unknown[]): 
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(buildTypes(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
+						? buildTypes(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
+							)
 						: buildTypes(options, ...restItems(vs))
 				)
 			);
@@ -14815,9 +14887,16 @@ function buildUseBoundsElements$with(node: Held, setter: string, args: readonly 
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildUseBoundsElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildUseBoundsElements(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildUseBoundsElements(options, ...restItems(vs))
 				)
@@ -14977,9 +15056,16 @@ function buildTypeArgumentsElements$with(node: Held, setter: string, args: reado
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										buildTypeArgumentsElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-										vs[0] as object
+								? buildTypeArgumentsElements(
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? options.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
 									)
 								: buildTypeArgumentsElements(options, ...restItems(vs))
 					)
@@ -15132,9 +15218,16 @@ function buildArgumentsElements$with(node: Held, setter: string, args: readonly 
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										buildArgumentsElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-										vs[0] as object
+								? buildArgumentsElements(
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? options.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
 									)
 								: buildArgumentsElements(options, ...restItems(vs))
 					)
@@ -15282,9 +15375,16 @@ function buildFieldInitializerListElements$with(node: Held, setter: string, args
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
 						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-							? withOptions(
-									buildFieldInitializerListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-									vs[0] as object
+							? buildFieldInitializerListElements(
+									{
+										delimiter:
+											(
+												vs[0] as unknown as {
+													delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+												}
+											).delimiter ?? options.delimiter
+									} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+									...(restItems(vs.slice(1)) as unknown as typeof vs)
 								)
 							: buildFieldInitializerListElements(options, ...restItems(vs))
 					)
@@ -15421,9 +15521,16 @@ function buildTuplePatternElements$with(node: Held, setter: string, args: readon
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildTuplePatternElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildTuplePatternElements(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildTuplePatternElements(options, ...restItems(vs))
 				)
@@ -15556,7 +15663,17 @@ function buildPatterns$with(node: Held, setter: string, args: readonly unknown[]
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(buildPatterns(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
+						? buildPatterns(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
+							)
 						: buildPatterns(options, ...restItems(vs))
 				)
 			);
@@ -15696,9 +15813,16 @@ function buildStructPatternElements$with(node: Held, setter: string, args: reado
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildStructPatternElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildStructPatternElements(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildStructPatternElements(options, ...restItems(vs))
 				)
@@ -15997,9 +16121,16 @@ function buildArrayExpressionListElements$with(node: Held, setter: string, args:
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildArrayExpressionListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildArrayExpressionListElements(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildArrayExpressionListElements(options, ...restItems(vs))
 				)
@@ -16138,14 +16269,20 @@ function buildTupleExpressionElements$with(node: Held, setter: string, args: rea
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildTupleExpressionElements(
-									(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 && options.delimiter === Delimiter.None
-										? { ...options, delimiter: undefined }
-										: options,
-									...(restItems(vs.slice(1)) as unknown as typeof vs)
-								),
-								vs[0] as object
+						? buildTupleExpressionElements(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ??
+										((restItems(vs.slice(1)) as unknown as typeof vs).length === 1 &&
+										options.delimiter === Delimiter.None
+											? undefined
+											: options.delimiter)
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildTupleExpressionElements(
 								restItems(vs).length === 1 && options.delimiter === Delimiter.None

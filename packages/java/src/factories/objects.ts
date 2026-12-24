@@ -73,8 +73,7 @@ import {
 	LEAF_LITERAL,
 	LEAF_HOLDER,
 	objectInner,
-	restItems,
-	withOptions
+	restItems
 } from '@sittir/common/utils';
 import * as D from './data.js';
 
@@ -13125,9 +13124,16 @@ function buildResources$with(node: Held, setter: string, args: readonly unknown[
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										buildResources(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-										vs[0] as object
+								? buildResources(
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? options.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
 									)
 								: buildResources(options, ...restItems(vs))
 						)
@@ -13287,9 +13293,16 @@ function buildElementValues$with(node: Held, setter: string, args: readonly unkn
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
 						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-							? withOptions(
-									buildElementValues(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-									vs[0] as object
+							? buildElementValues(
+									{
+										delimiter:
+											(
+												vs[0] as unknown as {
+													delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+												}
+											).delimiter ?? options.delimiter
+									} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+									...(restItems(vs.slice(1)) as unknown as typeof vs)
 								)
 							: buildElementValues(options, ...restItems(vs))
 					)
@@ -13440,9 +13453,16 @@ function buildEnumConstants$with(node: Held, setter: string, args: readonly unkn
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-								? withOptions(
-										buildEnumConstants(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-										vs[0] as object
+								? buildEnumConstants(
+										{
+											delimiter:
+												(
+													vs[0] as unknown as {
+														delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+													}
+												).delimiter ?? options.delimiter
+										} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
 									)
 								: buildEnumConstants(options, ...restItems(vs))
 					)
@@ -13781,9 +13801,16 @@ function buildVariableInitializers$with(node: Held, setter: string, args: readon
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildVariableInitializers(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildVariableInitializers(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildVariableInitializers(options, ...restItems(vs))
 				)

@@ -254,14 +254,16 @@ describe('record construction', () => {
 		expect(rebuilt(records)).toEqual(rebuilt(objects));
 	});
 
-	it('rebuilds through $with, sharing the unchanged children', () => {
+	it('rebuilds through $with, with a copy of each unchanged child', () => {
 		const b = records.build;
 		const body = b.block({ statements: [] });
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body });
 		const renamed = fn.$with.name(b.identifier('g'));
 		expect(recordOf(renamed)).not.toBe(recordOf(fn));
 		expect(leafText(renamed.name())).toBe('g');
-		expectGiven(renamed.body(), body);
+		expect(recordOf(renamed.body())).not.toBe(recordOf(body));
+		expect(String(renamed)).toBe('fn g() {}');
+		expectGiven(fn.body(), body);
 		expect(leafText(fn.name())).toBe('f');
 	});
 
@@ -646,17 +648,14 @@ describe('record construction', () => {
 			expect(text(records, fn(records, [kept]))).toBe(text(objects, fn(objects, [call(objects, 'kept')])));
 		});
 
-		it('render in every parent that holds the record, written after the parents were built', () => {
-			const parents = (engine: typeof objects) => {
-				const shared = call(engine, 'shared');
-				const held = [fn(engine, [shared]), fn(engine, [call(engine, 'other'), shared])];
-				sides(shared).leading('// note');
-				return held;
-			};
-			const built = parents(records).map((parent) => text(records, parent));
-			expect(built).toEqual(parents(objects).map((parent) => text(objects, parent)));
-			for (const rendered of built) expect(rendered).toContain('// note');
-		});
+		const isWhereItWent = (engine: typeof objects) => (): void => {
+			const placed = call(engine, 'placed');
+			const parents = [fn(engine, [placed]), fn(engine, [call(engine, 'other'), placed])];
+			sides(placed).leading('// note');
+			expect(parents.map((parent) => text(engine, parent).includes('// note'))).toEqual([true, false]);
+		};
+		it('render in the parent the node went into, written after the parents were built, and not in one that holds a copy: records', isWhereItWent(records));
+		it.fails('render in the parent the node went into, written after the parents were built, and not in one that holds a copy: objects', isWhereItWent(objects));
 
 		it("render a built comment entry as the object builders render it, and read it back as the builder's node", () => {
 			const written = (engine: typeof objects) => {

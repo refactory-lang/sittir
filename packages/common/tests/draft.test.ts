@@ -241,7 +241,7 @@ describe.each(storages)("a callback's builders, in %s storage", (nodeStorage) =>
 		const before = engine.diagnostics.arenaMemory?.();
 		const trailing = build.enumVariantListElements({ delimiter: Delimiter.Trailing }, list);
 		expect(engine.diagnostics.arenaMemory?.()).toEqual(before);
-		expect(dataOf(trailing)).toEqual({ form: 'options', kind: kinds.EnumVariantListElements, node: list, options: { delimiter: Delimiter.Trailing }, calls: { delimiter: 'build.enumVariantListElements' } });
+		expect(dataOf(trailing)).toEqual({ form: 'options', kind: kinds.EnumVariantListElements, node: list, options: { delimiter: Delimiter.Trailing }, calls: { delimiter: 'build.enumVariantListElements' }, given: 0 });
 		const again = session.build(() => session.withOptions(trailing, { delimiter: Delimiter.None }), undefined, []);
 		expect(dataOf(again)).toMatchObject({ form: 'options', options: { delimiter: Delimiter.None } });
 		for (const value of [list, build.identifier('x')]) expect(() => session.withOptions(value, { nothing: 1 })).toThrow("cannot set the option 'nothing': the node has no $with setter for it");

@@ -5,7 +5,7 @@ import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfTo
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
-import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type LinkedObject, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
+import { HANDLE_FIELDS, hasHolder, isLeafHandle, isParsedPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
 import { hydrateStored, ownerOf } from './engine-scope.ts';
 import { routeReadOf, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
@@ -560,7 +560,7 @@ function couldHoldIn(outer: ByteSpan | undefined, item: unknown): boolean {
 	if (!isRecord(item)) return false;
 	const inner = coordinateOf(item)?.$span;
 	if (outer !== undefined) return inner !== undefined && outer.start <= inner.start && inner.end <= outer.end;
-	return inner !== undefined || typeof item.$type !== 'number' || (item as LinkedObject).$link?.link != null || ownerOf(item) === undefined;
+	return inner !== undefined || typeof item.$type !== 'number' || hasHolder(item) || ownerOf(item) === undefined;
 }
 
 export interface WrappedItems {

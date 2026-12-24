@@ -473,12 +473,30 @@ describe('a built arena', () => {
 		const copiedAt = builtRecordOf(copy, arena)!;
 		expect(copiedAt).not.toBe(at);
 		const [kind, side, ...cells] = placed(arena, copy, 13);
-		expect([kind, ...cells]).toEqual([9, ...placed(arena, node, 13).slice(2)]);
+		const [run, of] = [cells, placed(arena, node, 13).slice(2)].map((held) => held[9]! >>> 2);
+		expect([kind, ...cells.slice(0, 9), cells[10], run === of]).toEqual([9, ...Array<number>(10).fill(0), false]);
+		const [copiedRun, ownRun] = [run!, of!].map((list) => Array.from(arena.words(list, 2).subarray(wordOf(list, format!), wordOf(list, format!) + 2)));
+		expect([copiedRun![0], copiedRun]).toEqual([1, ownRun]);
 		const under = sideUnderRows(arena, side!);
 		expect(under).not.toBe(side);
 		expect(decodeBuiltSide(arena.words(under, 1), wordOf(under, format!), format!)).toEqual({ sides: undefined, delimiter: 3, separator: 6, slots: undefined });
 		arena.writeLeafSide(at, 11, 0, 'leading', [5]);
 		expect([at, copiedAt].map((holder) => arena.leafSide(holder, 11, 0, 'leading', null))).toEqual([[5], [3]]);
+	});
+
+	it.each([
+		['the second', (_first: object, second: object) => second],
+		['the first', (first: object, _second: object) => first]
+	])('makes a node a build places in two records its place in the one the build returns: %s', (_, returned) => {
+		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 7 }, places: { 9: [[2, false, '_item']] } });
+		const node = arena.view(arena.draft(9, 7));
+		const holding = (): object => {
+			const record = arena.record(9);
+			storeCell(arena, record, 2, node);
+			return arena.view(record);
+		};
+		const holder = arena.scope(() => returned(holding(), holding()));
+		expect(arena.rootOfView(node)).toBe(arena.rootOfView(holder));
 	});
 
 	it('answers the handle of a record by its address', () => {

@@ -107,10 +107,6 @@ function slotPatch({ place, local }: PlacedSlot): string[] {
 	return [`  patchCell(arena, record, ${place.word}, ${local});`];
 }
 
-function ownedListPatch({ place, local }: PlacedSlot): string[] {
-	return [`  const carried = patchCell(arena, record, ${place.word}, ${local});`];
-}
-
 export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: BuiltViewTable): RecordParts {
 	const places = recordPlacesOf(spec.node, nodeMap);
 	const layout = nodeRecordLayout(spec.node, nodeMap);
@@ -125,7 +121,9 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 	});
 	const options = spec.listOptions;
 	const listOptions = options === undefined ? undefined : `${options.delimiter ? '_delimiter' : 'undefined'}, ${options.separator ? '_separator' : 'undefined'}`;
-	const tailOf = (record: string, store: (slot: PlacedSlot) => readonly string[], viewArgs: string): string[] => [
+	const owned = ownedListSlot(spec.node, placed, spec.ownerStorage);
+	const viewArgs = owned === undefined ? '' : `, ${owned.place.word}, ${owned.local}`;
+	const tailOf = (record: string, store: (slot: PlacedSlot) => readonly string[]): string[] => [
 		'  const arena = engineArenaOf(handle);',
 		`  handle?.verifyStored?.(${spec.kind}, { ${spec.slots.map((slot) => slot.storageKey).join(', ')} });`,
 		'  return arena.scope(() => {',
@@ -137,9 +135,8 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 		`    return node as unknown as ${spec.result};`,
 		'  });'
 	];
-	const owned = ownedListSlot(spec.node, placed, spec.ownerStorage);
-	const tail = tailOf(`arena.record(${spec.kind})`, slotStore, owned === undefined ? '' : `, ${owned.place.word}, ${owned.local}`);
-	const patchTail = tailOf(`arena.copy(source, ${spec.kind})`, (slot) => (slot === owned ? ownedListPatch(slot) : slotPatch(slot)), owned === undefined ? '' : `, ${owned.place.word}, carried`);
+	const tail = tailOf(`arena.record(${spec.kind})`, slotStore);
+	const patchTail = tailOf(`arena.copy(source, ${spec.kind})`, slotPatch);
 	const slotTail = (storageKey: string): string[] => {
 		if (spec.check !== undefined) throw new Error(`recordParts: ${spec.node.kind} checks its slots together, so no one slot is written alone`);
 		const at = placed.findIndex((candidate) => candidate.local === storageKey);

@@ -248,7 +248,7 @@ describe('the release count across a side written over, arena storage', () => {
 		const held = builtFn(rs, 'g');
 		const name = held.name();
 		const { arena, at } = arenaRefOf(fn)! as unknown as { arena: SideWriter; at: number };
-		arena.writeSide(at, 'leading', [{ $record: arenaRefOf(held)!.at, $type: rs.kinds.FunctionItem }]);
+		arena.writeSide(at, 'leading', [{ $record: arenaRefOf(held)!.at, $handle: held, $type: rs.kinds.FunctionItem }]);
 		expect(name.$text()).toBe('g');
 		fn.$trivia.trailing(rs.build.comment(' b'));
 		arena.writeSide(at, 'leading', []);

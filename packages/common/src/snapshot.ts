@@ -5,7 +5,7 @@ import { treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { TriviaSides } from './trivia.ts';
 import { recordEntryNode, isRecordEntry, readCoordinate } from './built-arena.ts';
 import { linkUnder, storedSlotValues } from './record-view.ts';
-import { resolveRoot, type Link } from './handle.ts';
+import { NO_STEP, resolveRoot, type Link } from './handle.ts';
 import { hydrateOn } from './engine-scope.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -102,7 +102,7 @@ function measureOf(tree: SnapshotTree, row: number, value: object): Measure {
 }
 
 function detachedLayout(layout: Record<string, unknown>, { tree, own, link }: Measure): Record<string, unknown> {
-	const route = link === null ? undefined : { link, step: -1 };
+	const route = link === null ? undefined : { link, step: NO_STEP };
 	const visit = (entry: unknown): unknown => {
 		if (isRecordEntry(entry)) return snapshotIn(recordEntryNode(entry, tree, route), undefined);
 		if (isCoordinate(entry)) return snapshotIn('$node' in entry ? hydrateOn(tree, tree.arena?.named(entry as never, link) ?? entry) : readCoordinate(tree, entry, own), undefined);

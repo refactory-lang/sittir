@@ -146,7 +146,7 @@ export function objectText(this: Held & { readonly [LEAF_LITERAL]?: LeafLiteral 
 
 export function rebuilt<R>(source: object, handle: EngineHandle | undefined, build: () => R): R {
 	const arena = handle?.arena;
-	return arena === undefined ? rebuiltNode(source, handle, build) : arena.scope(() => rebuiltNode(source, handle, build));
+	return arena === undefined ? rebuiltNode(source, handle, build) : arena.editing(source, () => rebuiltNode(source, handle, build));
 }
 
 function rebuiltNode<R>(source: object, handle: EngineHandle | undefined, build: () => R): R {
@@ -217,7 +217,7 @@ export function writeTrivia(node: object, trivia: NodeTrivia): void {
 	if (sited !== undefined && leaf !== undefined) {
 		refuseReleasedLeaf(sited, leaf.arena);
 		const [holder, word, item] = siteOf(sited.$site);
-		writeSiteSides(leaf.arena, holder!, word!, item!, trivia, wireSides(node, trivia));
+		writeSiteSides(leaf.arena, [holder!, word!, item!], sited, trivia, wireSides(node, trivia));
 		return;
 	}
 	const at = tableAt(node);
@@ -233,7 +233,7 @@ export function writeTrivia(node: object, trivia: NodeTrivia): void {
 		const entries = trivia[side];
 		const wire = wired[side];
 		if (entries === undefined || wire === undefined) continue;
-		at.tree.writeTriviaSide(at.index, read, side, wire);
+		at.tree.writeTriviaSide(at.index, read, side, wire, node);
 		holdSideEntries(at.tree, `${at.index}:${side}`, entries);
 	}
 }
@@ -248,12 +248,12 @@ function wireSides(node: object, trivia: NodeTrivia): TriviaSides<WireNode> {
 	return mapTriviaEntries(trivia as TriviaSides<TriviaEntry>, (entries) => entries.map(wire));
 }
 
-function writeSiteSides(arena: Arena, holder: number, word: number, item: number, trivia: NodeTrivia, wired: TriviaSides<WireNode>): void {
+function writeSiteSides(arena: Arena, [holder, word, item]: readonly [holder: number, word: number, item: number], leaf: object, trivia: NodeTrivia, wired: TriviaSides<WireNode>): void {
 	for (const side of TRIVIA_SIDES) {
 		const entries = trivia[side];
 		const wire = wired[side];
 		if (entries === undefined || wire === undefined) continue;
-		arena.writeLeafSide(holder, word, item, side, wire);
+		arena.writeLeafSide(holder, word, item, side, wire, leaf);
 		holdSideEntries(arena.tree, `${holder}.${word}.${item}:${side}`, entries);
 	}
 }
@@ -266,7 +266,7 @@ export function writeUnitSides(node: object, units: readonly UnitSidesWire[]): v
 		return;
 	}
 	const wire = entryWire(node);
-	at.tree.writeUnitSides(at.index, at.tree.arena?.readOfView(node), units.map((unit) => ({ ...unit, ...mapTriviaEntries(unit as TriviaSides<TriviaEntry>, (entries) => entries.map(wire)) })));
+	at.tree.writeUnitSides(at.index, at.tree.arena?.readOfView(node), units.map((unit) => ({ ...unit, ...mapTriviaEntries(unit as TriviaSides<TriviaEntry>, (entries) => entries.map(wire)) })), node);
 	holdSideEntries(at.tree, `${at.index}:units`, units.flatMap((unit) => TRIVIA_SIDES.flatMap((side) => unit[side] ?? [])));
 }
 

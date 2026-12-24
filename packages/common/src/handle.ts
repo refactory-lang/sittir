@@ -18,17 +18,10 @@ export interface TreeOwner<S> {
 	follow(view: object): void;
 }
 
-export interface ArenaOwner extends TreeOwner<Link> {
-	at: number;
-}
-
 interface OwnedRoot<O> {
-	readonly noRead?: NoReadRoute | undefined;
 	owner?: O | undefined;
 	layout?: { at?: NodeCoordinate | undefined } | undefined;
 }
-
-export type RouteRoot = OwnedRoot<ArenaOwner> & ({ readonly read: ReadIdentity; readonly noRead: undefined } | { readonly read: undefined; readonly noRead: NoReadRoute });
 
 export interface Link {
 	readonly link: Link | null;
@@ -36,8 +29,20 @@ export interface Link {
 	readonly item: number;
 	readonly at: number;
 	readonly allocation: number;
+	readonly read: ReadIdentity | NoReadRoute;
 	readonly root: RouteRoot;
 }
+
+export interface RouteRoot extends Link, OwnedRoot<TreeOwner<RouteRoot>> {
+	link: Link | null;
+	word: number;
+	item: number;
+	root: RouteRoot;
+	readonly scope: number;
+}
+
+export const OWN_LINK = -1;
+export const NO_STEP = 0;
 
 export interface ObjectRoot extends OwnedRoot<TreeOwner<ObjectLink>> {
 	held: object | undefined;
@@ -70,20 +75,93 @@ export function standAlone<T>(made: T): T {
 
 const EXPIRED_VIEW = 'this node was read before $update changed its tree: read it again from its root';
 
-export function isReplaced(root: { readonly owner?: { readonly start: { readonly root: object } } | undefined }): boolean {
-	return root.owner !== undefined && root.owner.start.root !== root;
-}
-
 type AnyLink = Link | ObjectLink;
 
-export function heldRootOf<L extends AnyLink>(link: L): L['root'] {
-	let start: AnyLink = link;
-	if (link.root.noRead === OTHER_READ) while (start.link !== null) start = start.link;
-	return start.root;
+interface AnyRoot {
+	readonly root?: AnyRoot;
+	readonly owner?: { readonly start: { readonly root: object } } | undefined;
+}
+
+export function isReplaced(root: AnyRoot): boolean {
+	const start = root.owner?.start;
+	return start !== undefined && start !== root && start.root !== root;
+}
+
+export function heldRootOf({ root }: Link): RouteRoot {
+	let held = root;
+	while (held.root !== held) held = held.root;
+	return held;
 }
 
 export function isExpired(link: AnyLink): boolean {
-	return isReplaced(heldRootOf(link));
+	let root: AnyRoot = link.root;
+	while (!isReplaced(root)) {
+		if (root.root === undefined || root.root === root) return false;
+		root = root.root;
+	}
+	return true;
+}
+
+const edits: { readonly root: object; readonly updates: boolean }[] = [];
+const lastChanges = new Map<object, number>();
+let callbacks = 0;
+let changes = 0;
+
+export function whileEditing<T>(root: object, updates: boolean, callback: () => void, publish: () => T): T {
+	edits.push({ root, updates });
+	try {
+		inCallback(callback);
+		return publish();
+	} finally {
+		edits.pop();
+		if (edits.length === 0) {
+			lastChanges.clear();
+			changes = 0;
+		}
+	}
+}
+
+function inCallback(callback: () => void): void {
+	callbacks++;
+	try {
+		callback();
+	} finally {
+		callbacks--;
+	}
+}
+
+export function isInCallback(): boolean {
+	return callbacks > 0;
+}
+
+export function isBeingEdited(root: object): boolean {
+	return edits.some((edit) => edit.root === root);
+}
+
+export function isBeingUpdated(root: object): boolean {
+	return edits.some((edit) => edit.updates && edit.root === root);
+}
+
+export function ownStartOf(view: object): object {
+	const { $link: link, $cellWord: word } = view as { readonly $link?: AnyLink | null; readonly $cellWord?: number };
+	return link == null || ('at' in link && word !== OWN_LINK) ? view : link;
+}
+
+export function noteChange(start: object): void {
+	if (isInCallback()) lastChanges.set(start, ++changes);
+}
+
+export function changeCount(): number {
+	return changes;
+}
+
+export function isChangedSince(view: object, count: number): boolean {
+	return count < changes && (lastChanges.get(ownStartOf(view)) ?? 0) > count;
+}
+
+export function hasHolder(view: object): boolean {
+	const { $link: link, $cellWord: word } = view as { readonly $link?: AnyLink | null; readonly $cellWord?: number };
+	return link != null && (link.link !== null || ('at' in link && word !== OWN_LINK));
 }
 
 export function refuseExpiredLink(link: AnyLink | null | undefined): void {
@@ -181,6 +259,14 @@ export function optionSetter(node: unknown, option: string): (value: unknown) =>
 }
 
 export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$textRef', '$site', '$link', '$cellWord', '$item']);
+
+const KEPT_MEMBERS: ReadonlySet<string> = new Set([...HANDLE_FIELDS, '$with', '$trivia', '$query', '$snapshot', '$errors']);
+
+export function takeMembers(root: object, made: object): void {
+	const [to, from] = [root as Record<PropertyKey, unknown>, made as Record<PropertyKey, unknown>];
+	for (const key of Object.keys(to)) if (!(key in from)) delete to[key];
+	for (const key of Object.keys(from)) if (!KEPT_MEMBERS.has(key)) to[key] = from[key];
+}
 
 export function handleDispose(this: { readonly $tree: TreeHandle; readonly $at?: number }): void {
 	this.$tree.arena?.releaseHandle(this);

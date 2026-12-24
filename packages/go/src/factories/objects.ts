@@ -77,7 +77,6 @@ import {
 	LEAF_HOLDER,
 	objectInner,
 	restItems,
-	withOptions,
 	blankArmRead
 } from '@sittir/common/utils';
 import * as D from './data.js';
@@ -992,9 +991,13 @@ function buildVarSpecList$with(node: Held, setter: string, args: readonly unknow
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								buildVarSpecList(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildVarSpecList(
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? options.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildVarSpecList(options, ...restItems(vs))
 				)
@@ -9940,9 +9943,13 @@ function buildImportSpecs$with(node: Held, setter: string, args: readonly unknow
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-								? withOptions(
-										buildImportSpecs(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-										vs[0] as object
+								? buildImportSpecs(
+										{
+											separator:
+												(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+													.separator ?? options.separator
+										} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null },
+										...(restItems(vs.slice(1)) as unknown as typeof vs)
 									)
 								: buildImportSpecs(options, ...restItems(vs))
 					)
@@ -10083,9 +10090,16 @@ function buildTypeParameterDeclarations$with(node: Held, setter: string, args: r
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildTypeParameterDeclarations(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildTypeParameterDeclarations(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildTypeParameterDeclarations(options, ...restItems(vs))
 				)
@@ -10228,9 +10242,16 @@ function buildParameterListElements$with(node: Held, setter: string, args: reado
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildParameterListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildParameterListElements(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildParameterListElements(options, ...restItems(vs))
 				)
@@ -10367,9 +10388,13 @@ function buildTypeDeclarationElements$with(node: Held, setter: string, args: rea
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								buildTypeDeclarationElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildTypeDeclarationElements(
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? options.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildTypeDeclarationElements(options, ...restItems(vs))
 				)
@@ -10505,7 +10530,17 @@ function buildTypeElems$with(node: Held, setter: string, args: readonly unknown[
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(buildTypeElems(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
+						? buildTypeElems(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
+							)
 						: buildTypeElems(options, ...restItems(vs))
 				)
 			);
@@ -10641,9 +10676,13 @@ function buildFieldDeclarations$with(node: Held, setter: string, args: readonly 
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								buildFieldDeclarations(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildFieldDeclarations(
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? options.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildFieldDeclarations(options, ...restItems(vs))
 				)
@@ -10783,9 +10822,13 @@ function buildInterfaceElems$with(node: Held, setter: string, args: readonly unk
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								buildInterfaceElems(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildInterfaceElems(
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? options.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildInterfaceElems(options, ...restItems(vs))
 				)
@@ -10921,9 +10964,13 @@ function buildStatements$with(node: Held, setter: string, args: readonly unknown
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								buildStatements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildStatements(
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? options.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildStatements(options, ...restItems(vs))
 				)
@@ -11333,9 +11380,16 @@ function buildArgumentListElements$with(node: Held, setter: string, args: readon
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildArgumentListElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildArgumentListElements(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildArgumentListElements(options, ...restItems(vs))
 				)
@@ -11468,7 +11522,17 @@ function buildTypes$with(node: Held, setter: string, args: readonly unknown[]): 
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(buildTypes(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)), vs[0] as object)
+						? buildTypes(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
+							)
 						: buildTypes(options, ...restItems(vs))
 				)
 			);
@@ -11604,9 +11668,16 @@ function buildLiteralValueElements$with(node: Held, setter: string, args: readon
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildLiteralValueElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildLiteralValueElements(
+								{
+									delimiter:
+										(
+											vs[0] as unknown as {
+												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+											}
+										).delimiter ?? options.delimiter
+								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildLiteralValueElements(options, ...restItems(vs))
 				)
@@ -11888,9 +11959,13 @@ function buildConstDeclarationArm$with(node: Held, setter: string, args: readonl
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								buildConstDeclarationArm(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
+						? buildConstDeclarationArm(
+								{
+									separator:
+										(vs[0] as unknown as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null })
+											.separator ?? options.separator
+								} as { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null },
+								...(restItems(vs.slice(1)) as unknown as typeof vs)
 							)
 						: buildConstDeclarationArm(options, ...restItems(vs))
 				)

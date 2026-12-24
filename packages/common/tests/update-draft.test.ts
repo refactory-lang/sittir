@@ -74,6 +74,30 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		expect(text(root)).toBe(FILE.replace('fn f', 'fn /* n */ f /* t */').replace('fn h', 'fn z'));
 	});
 
+	it.each([
+		['on its own', () => build.identifier('x')],
+		[
+			'on its own, once it is placed',
+			() => {
+				const leaf = build.identifier('x');
+				build.callExpression({ function: leaf, arguments: build.arguments(leaf) });
+				return leaf;
+			}
+		]
+	])('refuses a leaf built %s before its callback runs, and names the way to change it', (_, make) => {
+		const leaf = make();
+		const callback = vi.fn();
+		expect(() => update(leaf, callback)).toThrow('$update: a leaf built on its own has no way to the places it was put in: update the node that holds it, node.$update((draft) => …)');
+		expect(callback).not.toHaveBeenCalled();
+		expect(leaf.$text()).toBe('x');
+	});
+
+	(nodeStorage === 'object' ? it.fails : it)('changes the comments of a leaf where it stands in what was built', () => {
+		const call = build.callExpression({ function: build.identifier('x'), arguments: build.arguments() });
+		update(call.function(), (draft) => draft.$trivia.with({ leading: ['/* n */'] }));
+		expect(text(call)).toBe('/* n */ x()');
+	});
+
 	it('changes what a query found, from the root, from a node inside it and from another hit', () => {
 		const second = (root: any): any => root.$query().$descendants.ofType(rust.kinds.Parameter).at(1);
 		const inside = (root: any): any => root.statements()[0].$query().$descendants.ofType(rust.kinds.Parameter).at(1);
@@ -346,8 +370,8 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 type Donor = 'a built node' | 'a result of $with' | 'a parsed node';
 type Holder = 'a setter' | '$with' | '$update' | 'a builder';
 
-// A placement still shares the placed node with whoever holds it: object storage keeps the node itself in the
-// slot, and arena storage moves the only count of its record there. The cases that show it are expected to fail.
+// Object storage still keeps the placed node itself in the slot, so no tree has it alone. The cases that show it
+// are expected to fail.
 describe.each(['object', 'arena'] as const)('a node and the tree it was placed in, in %s storage', (nodeStorage) => {
 	let engine: Engine<RustAPI>;
 	let build: any;
@@ -393,20 +417,46 @@ describe.each(['object', 'arena'] as const)('a node and the tree it was placed i
 		'the root': [(root) => update(root, (draft) => void (draft.statements[0].name = 'n')), 'fn n(a: T) {}'],
 		'the root, which drops it': [(root) => update(root, (draft) => void draft.statements.pop()), '']
 	};
-	const placements = (Object.keys(donors) as Donor[]).flatMap((donor) => (Object.keys(holders) as Holder[]).map((holder) => [donor, holder] as const));
+	const holds = Object.keys(holders) as Holder[];
+	const refused = (node: unknown): void => {
+		const callback = vi.fn();
+		expect(() => update(node, callback)).toThrow(EXPIRED);
+		expect(callback).not.toHaveBeenCalled();
+	};
 
-	for (const [donor, holder] of placements) {
-		pinned(nodeStorage === 'object' && donor !== 'a parsed node')(`leaves the tree ${holder} placed ${donor} in as it was when the node is updated`, () => {
-			const { node, from } = donors[donor]();
+	for (const [donor, holder] of (['a built node', 'a result of $with'] as const).flatMap((donor) => holds.map((holder) => [donor, holder] as const))) {
+		pinned(nodeStorage === 'object')(`makes ${donor} its place in the tree ${holder} put it in, which an update through it changes once`, () => {
+			const { node } = donors[donor]();
+			const root = holders[holder](node);
+			expect([root.statements()[0].$equals(node), node.$equals(root.statements()[0])]).toEqual([true, true]);
+			update(node, renamed('n'));
+			expect(flat(root)).toBe('fn n(a: T) {}');
+			refused(node);
+		});
+
+		for (const [through, [change, after]] of Object.entries(changes)) {
+			pinned(nodeStorage === 'object')(`makes ${donor} a view of what was there once the tree ${holder} put it in is updated through ${through}`, () => {
+				const { node } = donors[donor]();
+				const root = holders[holder](node);
+				change(root);
+				expect(flat(root)).toBe(after);
+				refused(node);
+			});
+		}
+	}
+
+	for (const holder of holds) {
+		it(`leaves the tree ${holder} placed a parsed node in as it was when the node is updated`, () => {
+			const { node, from } = donors['a parsed node']();
 			const root = holders[holder](node);
 			update(node, renamed('n'));
 			expect([flat(from), flat(root)]).toEqual(['fn n(a: T) {}', 'fn k(a: T) {}']);
 		});
 
 		for (const [through, [change, after]] of Object.entries(changes)) {
-			const isShared = nodeStorage === 'arena' ? donor !== 'a parsed node' : holder === 'a builder' && (through === 'it' || through === 'a child of it');
-			pinned(isShared)(`leaves ${donor} as it was when the tree ${holder} placed it in is updated through ${through}`, () => {
-				const { node, from } = donors[donor]();
+			const isShared = nodeStorage === 'object' && holder === 'a builder' && (through === 'it' || through === 'a child of it');
+			pinned(isShared)(`leaves a parsed node as it was when the tree ${holder} placed it in is updated through ${through}`, () => {
+				const { node, from } = donors['a parsed node']();
 				const root = holders[holder](node);
 				change(root);
 				expect([flat(root), flat(node), flat(node.parameters()[0]), flat(from)]).toEqual([after, 'fn k(a: T) {}', 'a: T', 'fn k(a: T) {}']);
@@ -414,30 +464,23 @@ describe.each(['object', 'arena'] as const)('a node and the tree it was placed i
 		}
 	}
 
-	pinned(nodeStorage === 'object')('leaves a tree as it was when a node inside what was placed in it is updated', () => {
+	pinned(nodeStorage === 'object')('changes a tree when a node inside what was placed in it is updated', () => {
 		const inner = parameter('a');
 		const root = file().$with.statements(functionOf('k', inner));
 		root.statements()[0].name();
 		update(inner, renamed('n'));
-		expect([flat(inner), flat(root)]).toEqual(['n: T', 'fn k(a: T) {}']);
+		expect(flat(root)).toBe('fn k(n: T) {}');
+		refused(inner);
 	});
 
-	pinned(nodeStorage === 'object')('gives each tree a node was placed in between two updates what the node was then', () => {
-		const shared = parameter('a');
+	pinned(nodeStorage === 'object')('gives each tree a node is placed in after its first what the node was then', () => {
+		const first = functionOf('f', parameter('a'));
 		const made = ['b', 'c', 'd'].map((name) => {
-			update(shared, renamed(name));
-			return functionOf('f', shared);
+			update(first.parameters()[0], renamed(name));
+			return functionOf('f', first.parameters()[0]);
 		});
-		expect(made.map(flat)).toEqual(['fn f(b: T) {}', 'fn f(c: T) {}', 'fn f(d: T) {}']);
+		expect([first, ...made].map(flat)).toEqual(['fn f(d: T) {}', 'fn f(b: T) {}', 'fn f(c: T) {}', 'fn f(d: T) {}']);
 	});
-
-	for (const donor of ['a built node', 'a parsed node'] as const) {
-		pinned(nodeStorage === 'arena' || donor === 'a parsed node')(`tells ${donor} and its placement apart`, () => {
-			const { node } = donors[donor]();
-			const placed = file().$with.statements(node).statements()[0];
-			expect([placed.$equals(node), node.$equals(placed)]).toEqual([false, false]);
-		});
-	}
 });
 
 describe('$update in arena storage, with the addresses of the tree it replaced used again', () => {

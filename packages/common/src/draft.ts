@@ -2,7 +2,7 @@ import type { AnyUntypedNode, QuerySlots } from '@sittir/types';
 import { admitEngines, currentHandle, inEngine, isLive, type EngineHandle } from './engine-scope.ts';
 import type { DraftKind, DraftKinds, DraftLeaves } from './draft-kinds.ts';
 import { leafLiteral, type LeafLiteral, type LeafView } from './leaf-literal.ts';
-import { optionSetter } from './handle.ts';
+import { changeCount, optionSetter } from './handle.ts';
 import { nodeText, sidesOf, slotOf } from './node-data.ts';
 import { Source } from './source.ts';
 import type { DraftItem } from './with-draft.ts';
@@ -23,6 +23,7 @@ export interface DraftSlotsData {
 	readonly form: 'slots';
 	readonly kind: number;
 	readonly slots: Stored;
+	readonly given: number;
 }
 
 export interface DraftOptionsData {
@@ -31,6 +32,7 @@ export interface DraftOptionsData {
 	readonly node: AnyUntypedNode;
 	readonly options: Stored;
 	readonly calls: Readonly<Record<string, string>>;
+	readonly given: number;
 }
 
 export type DraftData = DraftLeafData | DraftSlotsData | DraftOptionsData;
@@ -157,7 +159,7 @@ export class DraftSession {
 
 	node(kind: number, slots: Stored): DraftNode {
 		this.#refuseTexts?.(kind, slots);
-		return this.#keep({ form: 'slots', kind, slots: this.#admitted(kind, slots) });
+		return this.#keep({ form: 'slots', kind, slots: this.#admitted(kind, slots), given: changeCount() });
 	}
 
 	literal({ kind, text }: DraftLeafData, handle: EngineHandle): LeafLiteral {
@@ -181,7 +183,7 @@ export class DraftSession {
 		}
 		const staged = data?.form === 'options' ? data : undefined;
 		const calls = Object.fromEntries(Object.keys(given).map((option) => [option, this.#call]));
-		return this.#keep({ form: 'options', kind: node.$type as number, node, options: Object.freeze({ ...staged?.options, ...given }), calls: Object.freeze({ ...staged?.calls, ...calls }) });
+		return this.#keep({ form: 'options', kind: node.$type as number, node, options: Object.freeze({ ...staged?.options, ...given }), calls: Object.freeze({ ...staged?.calls, ...calls }), given: staged?.given ?? changeCount() });
 	}
 
 	dataOf(value: DraftNode): DraftData {
