@@ -17,8 +17,8 @@ const refusedText = {
 
 export function emitNodeTests(builders: B, input: NodeTestsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, str, values, constant } = codeKit(t);
-	const value = (expression: ValueExpression): Expression => valueNodeOf(t, expression, refusedText);
+	const { id, str, values, constant } = codeKit(t, kinds);
+	const value = (expression: ValueExpression): Expression => valueNodeOf(t, kinds, expression, refusedText);
 	const statement = (expression: ValueExpression) => t.expressionStatement(value(expression));
 	const note = (text: string) => t.comment.line(` ${text}`);
 	const source = (name: string) => nameValue(name);
@@ -51,7 +51,7 @@ export function emitNodeTests(builders: B, input: NodeTestsEmitInput, pin: strin
 	};
 	const thunk = (statements: ReturnType<typeof stated>[]) => t.arrowFunction.callSignature({ parameters: t.formalParameters(), body: t.statementBlock(...statements) });
 	const titled = (callee: ValueExpression, title: string, body: Expression) =>
-		t.expressionStatement(t.callExpressionCall({ function: value(callee) as never, arguments: t.arguments(str(title), body) }));
+		t.expressionStatement(t.callExpressionCall({ callee: value(callee) as never, arguments: t.arguments(str(title), body) }));
 	const skippable = (name: string, knownFailure: string | undefined) => (knownFailure === undefined ? source(name) : dottedValue(name, 'skip'));
 	const reason = (knownFailure: string | undefined) => (knownFailure === undefined ? [] : `known-failing: ${knownFailure}`.split('\n').map(note));
 	const reasoned = <S extends ReturnType<typeof titled>>(node: S, knownFailure: string | undefined) =>
@@ -77,13 +77,13 @@ export function emitNodeTests(builders: B, input: NodeTestsEmitInput, pin: strin
 	const isNodeOf = (argument: ValueExpression) => of('isNode', argument);
 	const expectBuiltNode = t.functionDeclaration({
 		name: 'expectBuiltNode',
-		parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'node', type: t.typeAnnotation('object') }))),
+		parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'node', type: t.typeAnnotation(kinds.ObjectKeyword) }))),
 		returnType: t.typeAnnotation(kinds.VoidKeyword),
 		body: t.statementBlock(
 			expectation(of('sourceOf', node), dottedValue('Source', 'Factory')),
 			t.expressionStatement(
 				t.callExpressionCall({
-					function: t.memberExpression({ object: t.callExpressionCall({ function: 'expect', arguments: t.arguments(t.binaryExpression.in({ left: str('$source'), right: id('node') })) }), operator: '.', property: 'toBe' }),
+					callee: t.memberExpression({ object: t.callExpressionCall({ callee: 'expect', arguments: t.arguments(t.binaryExpression.in({ left: str('$source'), right: id('node') })) }), operator: '.', property: 'toBe' }),
 					arguments: t.arguments(t.false)
 				})
 			),

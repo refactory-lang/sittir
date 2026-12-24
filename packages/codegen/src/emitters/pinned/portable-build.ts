@@ -17,6 +17,7 @@ import type {
 import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFlat, writeFrame, type FrameCode, type Given, type Part } from './portable-frames.ts';
 import { InternedUnions } from '../interned-unions.ts';
 import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
+import type { PinnedKinds } from './engine.ts';
 import { modifierFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, holdsList, containersKey, kindsWithWrappers, modifierSeatsOf, mountHolderOf, readsWhole, seatsOfBuilt, setsOn } from '@sittir/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
@@ -83,9 +84,16 @@ const sameSlots = (a: NarrowedSlots, b: NarrowedSlots): boolean =>
 
 const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'respelled', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches'];
 
-export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
+export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, builderRef, str, num, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, key, typeRef, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, kinded } = codeKit(t);
+	const { id, dot, call, builderRef, str, num, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, key, typeRef, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, objectOf } = codeKit(t, kinds);
+	const stringType = kinds.StringKeyword;
+	const numberType = kinds.NumberKeyword;
+	const booleanType = kinds.BooleanKeyword;
+	const unknownType = kinds.UnknownKeyword;
+	const neverType = kinds.NeverKeyword;
+	const undefinedType = t.literalType(t.undefined);
+	const kinded = union([numberType, shaped('$type', numberType)]);
 	const { table } = input;
 	const found: (readonly [diagnostic: PortableEmitDiagnostic, scope: string | undefined])[] = [];
 	const fail = (message: string): never => {
@@ -205,7 +213,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const slots = slotItems.get(key) ?? slotItems.set(key, new Map()).get(key)!;
 			(slots.get(at.name) ?? slots.set(at.name, new Set()).get(at.name)!).add(recorded);
 		}
-		return settled.get(group)?.has(at.name) === true ? t.lookupType({ type: slotsOf(group), indexType: t.literalType(str(at.name)) }) : `${recorded}$Item`;
+		return settled.get(group)?.has(at.name) === true ? t.lookupType({ objectType: slotsOf(group), indexType: t.literalType(str(at.name)) }) : `${recorded}$Item`;
 	};
 	const slotsDeclaration = (key: string, slots: ReadonlySet<string>): Statement =>
 		t.typeAliasDeclaration({
@@ -214,11 +222,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				[...slots].sort().map((slot) => {
 					const held = [...(slotItems.get(key)?.get(slot) ?? [])].sort().map((recorded) => `${recorded}$Item`);
 					const group = unheld.get(key)?.get(slot);
-					return [slot, held.length > 0 ? union(held) : group === undefined ? 'never' : t.lookupType({ type: `${group}$Slots`, indexType: t.literalType(str(slot)) })] as const;
+					return [slot, held.length > 0 ? union(held) : group === undefined ? neverType : t.lookupType({ objectType: `${group}$Slots`, indexType: t.literalType(str(slot)) })] as const;
 				})
 			)
 		});
-	const nodesType = (path: string) => t.lookupType({ type: t.lookupType({ type: input.map, indexType: t.literalType(str('nodes')) }), indexType: t.literalType(str(path)) });
+	const nodesType = (path: string) => t.lookupType({ objectType: t.lookupType({ objectType: input.map, indexType: t.literalType(str('nodes')) }), indexType: t.literalType(str(path)) });
 	let refs = new Set<string>();
 	let deps = new Map<string, ReadonlySet<string>>();
 	let scope: string | undefined;
@@ -242,24 +250,24 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const untexted = (owner: string, value: Expression) => ret(call(id(uses('untexted')), str(owner), value));
 	const unbuiltHelper = constant(
 		'unbuilt',
-		arrow('owner', 'string', block(raise(binary(binary(binary(id('owner'), '+', str(': ')), '+', paren(binary(dot(id('value'), '$path'), '??', id('owner')))), '+', str(' is not generated')))), 'never', [['value', shaped('$path', 'string', true)]])
+		arrow('owner', stringType, block(raise(binary(binary(binary(id('owner'), '+', str(': ')), '+', paren(binary(dot(id('value'), '$path'), '??', id('owner')))), '+', str(' is not generated')))), neverType, [['value', shaped('$path', stringType, true)]])
 	);
-	const seatKind = t.lookupType({ type: 'T', indexType: 'number' });
+	const seatKind = t.lookupType({ objectType: 'T', indexType: numberType });
 	const seatedHelper = constant(
 		'seated',
 		t.arrowFunction.callSignature({
 			typeParameters: t.typeParameters(
 				t.typeParametersElements(
 					t.typeParameter({ name: 'V', constraint: t.constraint(kinded) }),
-					t.typeParameter({ const: true, name: 'T', constraint: t.constraint(t.readonlyType(t.arrayType('number'))) })
+					t.typeParameter({ const: true, name: 'T', constraint: t.constraint(t.readonlyType(t.arrayType(numberType))) })
 				)
 			),
 			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'value', type: t.typeAnnotation('V') }), t.requiredParameter({ name: 'kinds', type: t.typeAnnotation('T') }))),
-			returnType: t.typePredicateAnnotation(t.typePredicate({ name: 'value', type: typeRef('Extract', 'V', union([seatKind, shaped('$type', seatKind)])) })),
+			returnType: t.typePredicateAnnotation(t.typePredicate({ parameter: 'value', type: typeRef('Extract', 'V', union([seatKind, shaped('$type', seatKind)])) })),
 			body: call(dot(id('kinds'), 'includes'), kindOf(id('value')))
 		})
 	);
-	const lists = () => typeRef('Exclude', typeRef('Extract', 'V', t.readonlyType(t.arrayType('unknown'))), kinded);
+	const lists = () => typeRef('Exclude', typeRef('Extract', 'V', t.readonlyType(t.arrayType(unknownType))), kinded);
 	const listedHelper = constant(
 		'listed',
 		t.arrowFunction.callSignature({
@@ -267,11 +275,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'value', type: t.typeAnnotation('V') }))),
 			returnType: t.typePredicateAnnotation(
 				t.typePredicate({
-					name: 'value',
+					parameter: 'value',
 					type: t.conditionalType({
-						left: t.tupleType(lists()),
-						right: t.tupleType('never'),
-						consequence: t.intersectionType({ left: 'V', right: t.readonlyType(t.arrayType('never')) }),
+						checkType: t.tupleType(lists()),
+						extendsType: t.tupleType(neverType),
+						consequence: t.andTypeExpression('V', t.readonlyType(t.arrayType(neverType))),
 						alternative: lists()
 					})
 				})
@@ -279,14 +287,14 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			body: call(dot(id('Array'), 'isArray'), id('value'))
 		})
 	);
-	const unspelledHelper = constant('unspelled', arrow('owner', 'string', block(raise(binary(binary(id('owner'), '+', str(' cannot spell ')), '+', id('value')))), 'never', [['value', union(['number', 'bigint'])]]));
-	const missingHelper = constant('missing', arrow('owner', 'string', block(raise(binary(id('owner'), '+', str(' is required')))), 'never'));
-	const unlistedHelper = constant('unlisted', arrow('owner', 'string', block(raise(binary(id('owner'), '+', str(' holds one value, not a list')))), 'never'));
+	const unspelledHelper = constant('unspelled', arrow('owner', stringType, block(raise(binary(binary(id('owner'), '+', str(' cannot spell ')), '+', id('value')))), neverType, [['value', union([numberType, 'bigint'])]]));
+	const missingHelper = constant('missing', arrow('owner', stringType, block(raise(binary(id('owner'), '+', str(' is required')))), neverType));
+	const unlistedHelper = constant('unlisted', arrow('owner', stringType, block(raise(binary(id('owner'), '+', str(' holds one value, not a list')))), neverType));
 	const onlyOfHelper = constant(
 		'onlyOf',
 		t.arrowFunction.callSignature({
 			typeParameters: t.typeParameters(t.typeParametersElements(t.typeParameter({ name: 'T' }))),
-			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'owner', type: t.typeAnnotation('string') }), t.requiredParameter({ name: 'items', type: t.typeAnnotation(typeRef('ReadonlyArray', 'T')) }))),
+			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'owner', type: t.typeAnnotation(stringType) }), t.requiredParameter({ name: 'items', type: t.typeAnnotation(typeRef('ReadonlyArray', 'T')) }))),
 			returnType: t.typeAnnotation('T'),
 			body: block(
 				constant('item', t.subscriptExpression({ object: id('items'), index: num(0) })),
@@ -295,7 +303,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			)
 		})
 	);
-	const unroutedHelper = constant('unrouted', arrow('owner', 'string', block(raise(binary(binary(id('owner'), '+', str(' has no slot ')), '+', id('slot')))), 'never', [['slot', 'string']]));
+	const unroutedHelper = constant('unrouted', arrow('owner', stringType, block(raise(binary(binary(id('owner'), '+', str(' has no slot ')), '+', id('slot')))), neverType, [['slot', stringType]]));
 	const count = binary(id('count'), '??', dot(id('items'), 'length'));
 	const dividedAtHelper = constant(
 		'dividedAt',
@@ -303,9 +311,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			typeParameters: t.typeParameters(t.typeParametersElements(t.typeParameter({ name: 'T' }))),
 			parameters: t.formalParameters(
 				t.formalParametersElements(
-					t.requiredParameter({ name: 'owner', type: t.typeAnnotation('string') }),
+					t.requiredParameter({ name: 'owner', type: t.typeAnnotation(stringType) }),
 					t.requiredParameter({ name: 'items', type: t.typeAnnotation(typeRef('ReadonlyArray', 'T')) }),
-					t.requiredParameter({ name: 'count', type: t.typeAnnotation(union(['number', 'undefined'])) })
+					t.requiredParameter({ name: 'count', type: t.typeAnnotation(union([numberType, undefinedType])) })
 				)
 			),
 			body: block(
@@ -318,25 +326,25 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			)
 		})
 	);
-	const unflaggedHelper = constant('unflagged', arrow('owner', 'string', block(raise(binary(binary(id('owner'), '+', str(' builds no modifier ')), '+', id('flag')))), 'never', [['flag', 'string']]));
+	const unflaggedHelper = constant('unflagged', arrow('owner', stringType, block(raise(binary(binary(id('owner'), '+', str(' builds no modifier ')), '+', id('flag')))), neverType, [['flag', stringType]]));
 	const unbranchedHelper = constant(
 		'unbranched',
-		arrow('owner', 'string', block(raise(binary(binary(binary(binary(id('owner'), '+', str(': ')), '+', id('slot')), '+', str(' needs ')), '+', id('needed')))), 'never', [
-			['slot', 'string'],
-			['needed', 'string']
+		arrow('owner', stringType, block(raise(binary(binary(binary(binary(id('owner'), '+', str(': ')), '+', id('slot')), '+', str(' needs ')), '+', id('needed')))), neverType, [
+			['slot', stringType],
+			['needed', stringType]
 		])
 	);
 	const isNodeHelper = constant(
 		'isNode',
 		t.arrowFunction.callSignature({
-			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'value', type: t.typeAnnotation('unknown') }))),
-			returnType: t.typePredicateAnnotation(t.typePredicate({ name: 'value', type: input.node })),
+			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'value', type: t.typeAnnotation(unknownType) }))),
+			returnType: t.typePredicateAnnotation(t.typePredicate({ parameter: 'value', type: input.node })),
 			body: call(id('isAnyNode'), id('value'))
 		})
 	);
-	const untextedHelper = constant('untexted', arrow('owner', 'string', block(raise(binary(binary(binary(id('owner'), '+', str(' has no route that seats the text "')), '+', id('value')), '+', str('"')))), 'never', [['value', 'string']]));
-	const unnumberedHelper = constant('unnumbered', arrow('owner', 'string', block(raise(binary(binary(binary(id('owner'), '+', str(' builds no ')), '+', id('scalar')), '+', str(' number')))), 'never', [['scalar', 'string']]));
-	const unseatedHelper = constant('unseated', arrow('owner', 'string', block(raise(binary(binary(id('owner'), '+', str(' has no seat for kind ')), '+', paren(kindOf(id('value')))))), 'never', [['value', kinded]]));
+	const untextedHelper = constant('untexted', arrow('owner', stringType, block(raise(binary(binary(binary(id('owner'), '+', str(' has no route that seats the text "')), '+', id('value')), '+', str('"')))), neverType, [['value', stringType]]));
+	const unnumberedHelper = constant('unnumbered', arrow('owner', stringType, block(raise(binary(binary(binary(id('owner'), '+', str(' builds no ')), '+', id('scalar')), '+', str(' number')))), neverType, [['scalar', stringType]]));
+	const unseatedHelper = constant('unseated', arrow('owner', stringType, block(raise(binary(binary(id('owner'), '+', str(' has no seat for kind ')), '+', paren(kindOf(id('value')))))), neverType, [['value', kinded]]));
 	const objectTypeOf = (members: readonly (readonly [name: string, type: TypeNode, optional?: true])[]) =>
 		t.objectType({ opening: '{', members: members.map(([name, type, optional]) => t.propertySignature({ readonly: true, name, ...(optional === undefined ? {} : { optional }), type: t.typeAnnotation(type) })), closing: '}' });
 	const sitsInHelper = constant(
@@ -344,20 +352,20 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		t.arrowFunction.callSignature({
 			parameters: t.formalParameters(
 				t.formalParametersElements(
-					t.requiredParameter({ name: 'value', type: t.typeAnnotation('unknown') }),
-					t.requiredParameter({ name: 'paths', type: t.typeAnnotation(typeRef('ReadonlyArray', 'unknown')) }),
-					t.requiredParameter({ name: 'kinds', type: t.typeAnnotation(typeRef('ReadonlyArray', 'unknown')) })
+					t.requiredParameter({ name: 'value', type: t.typeAnnotation(unknownType) }),
+					t.requiredParameter({ name: 'paths', type: t.typeAnnotation(typeRef('ReadonlyArray', unknownType)) }),
+					t.requiredParameter({ name: 'kinds', type: t.typeAnnotation(typeRef('ReadonlyArray', unknownType)) })
 				)
 			),
-			returnType: t.typeAnnotation('boolean'),
+			returnType: t.typeAnnotation(booleanType),
 			body: block(
 				when(binary(binary(t.unaryExpression({ operator: 'typeof', argument: id('value') }), '!==', str('object')), '||', binary(id('value'), '===', t.null)), ret(call(dot(id('kinds'), 'includes'), id('value')))),
-				t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: 'held', type: t.typeAnnotation(objectTypeOf([['$path', 'unknown', true], ['$type', 'unknown', true]])), value: id('value') })] }),
+				t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: 'held', type: t.typeAnnotation(objectTypeOf([['$path', unknownType, true], ['$type', unknownType, true]])), value: id('value') })] }),
 				ret(ternary(binary(dot(id('held'), '$type'), '===', id('undefined')), call(dot(id('paths'), 'includes'), dot(id('held'), '$path')), call(dot(id('kinds'), 'includes'), dot(id('held'), '$type'))))
 			)
 		})
 	);
-	const unsetHelper = constant('unset', arrow('owner', 'string', block(raise(binary(binary(binary(id('owner'), '+', str(': $at names ')), '+', id('fact')), '+', str(', which it does not set')))), 'never', [['fact', 'string']]));
+	const unsetHelper = constant('unset', arrow('owner', stringType, block(raise(binary(binary(binary(id('owner'), '+', str(': $at names ')), '+', id('fact')), '+', str(', which it does not set')))), neverType, [['fact', stringType]]));
 	type Named = string | readonly [string, TypeNode];
 	const parameterOf = (name: Named) => (typeof name === 'string' ? t.requiredParameter({ name }) : t.requiredParameter({ name: name[0], type: t.typeAnnotation(name[1]) }));
 	const lambda = (body: Expression, first: Named, ...rest: readonly Named[]) =>
@@ -365,8 +373,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const withoutFlagsHelper = constant(
 		'withoutFlags',
 		t.arrowFunction.callSignature({
-			typeParameters: t.typeParameters(t.typeParametersElements(t.typeParameter({ name: 'T', constraint: t.constraint(shaped('$modifiers', t.readonlyType(t.arrayType('string')), true)) }))),
-			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'value', type: t.typeAnnotation('T') }), t.requiredParameter({ name: 'flags', type: t.typeAnnotation(typeRef('ReadonlyArray', 'string')) }))),
+			typeParameters: t.typeParameters(t.typeParametersElements(t.typeParameter({ name: 'T', constraint: t.constraint(shaped('$modifiers', t.readonlyType(t.arrayType(stringType)), true)) }))),
+			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'value', type: t.typeAnnotation('T') }), t.requiredParameter({ name: 'flags', type: t.typeAnnotation(typeRef('ReadonlyArray', stringType)) }))),
 			returnType: t.typeAnnotation('T'),
 			body: paren(
 				t.object(
@@ -389,14 +397,14 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			parameters: t.formalParameters(
 				t.formalParametersElements(
 					t.requiredParameter({ name: 'held', type: t.typeAnnotation(spelledItems) }),
-					t.requiredParameter({ name: 'spelled', type: t.typeAnnotation(typeRef('ReadonlyArray', objectTypeOf([['index', union(['number', 'undefined'])], ['item', 'T']]))) })
+					t.requiredParameter({ name: 'spelled', type: t.typeAnnotation(typeRef('ReadonlyArray', objectTypeOf([['index', union([numberType, undefinedType])], ['item', 'T']]))) })
 				)
 			),
 			body: t.array(
 				t.spreadElement(call(dot(id('spelled'), 'flatMap'), lambda(ternary(unindexed, t.array(item), t.array()), 'at'))),
 				t.spreadElement(
 					t.callExpressionCall({
-						function: dot(
+						callee: dot(
 							call(dot(call(dot(id('spelled'), 'flatMap'), lambda(ternary(unindexed, t.array(), t.array(obj([['index', index], ['item', item]]))), 'at')), 'sort'), lambda(binary(dot(id('a'), 'index'), '-', dot(id('b'), 'index')), 'a', 'b')),
 							'reduce'
 						),
@@ -414,8 +422,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const unroutedInHelper = constant(
 		'unroutedIn',
 		t.arrowFunction.callSignature({
-			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'input', type: t.typeAnnotation('unknown') }), t.requiredParameter({ name: 'routed', type: t.typeAnnotation(typeRef('ReadonlyArray', 'string')) }))),
-			returnType: t.typeAnnotation(union(['string', 'undefined'])),
+			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'input', type: t.typeAnnotation(unknownType) }), t.requiredParameter({ name: 'routed', type: t.typeAnnotation(typeRef('ReadonlyArray', stringType)) }))),
+			returnType: t.typeAnnotation(union([stringType, undefinedType])),
 			body: ternary(
 				and([typeIs(id('input'), 'object'), binary(id('input'), '!==', t.null)])!,
 				t.subscriptExpression({
@@ -439,7 +447,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	);
 	const noSpellingHelper = constant(
 		'noSpelling',
-		arrow('owner', 'string', block(raise(binary(binary(id('owner'), '+', str(' has no spelling ')), '+', call(dot(id('JSON'), 'stringify'), id('spelling'))))), 'never', [['spelling', union(['string', 'undefined'])]])
+		arrow('owner', stringType, block(raise(binary(binary(id('owner'), '+', str(' has no spelling ')), '+', call(dot(id('JSON'), 'stringify'), id('spelling'))))), neverType, [['spelling', union([stringType, undefinedType])]])
 	);
 	const holes = new Set(input.holes.map(([holder, key]) => `${holder} ${key}`));
 	const takesHoles = (slot: PortableSlotRoute): boolean => slot.seats.some((seat) => holes.has(`${seat.at[0]} ${seat.at[1]}`));
@@ -554,7 +562,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		shapeOf: (builder) => shapeOf(builder),
 		optionsOf: (builder) => new Set(table.options?.[builder] ?? []),
 		build: (builder, ...args) => call(builderRef(builder), ...args.map(argumentOf)),
-		config: (entries) => t.object(...entries.map((entry) => ('spread' in entry ? t.spreadElement(entry.spread) : t.pair({ key: key(entry[0]), value: entry[1] })))),
+		config: (entries) => objectOf(entries.map((entry) => ('spread' in entry ? t.spreadElement(entry.spread) : t.pair({ key: key(entry[0]), value: entry[1] })))),
 		list: (...items) => t.array(...items.map(argumentOf)),
 		fixed: (value) => t.asExpression({ expression: value, type: 'const' }),
 		filled: (key, items) => call(id(uses('atLeast')), str(key), num(1), items),
@@ -919,7 +927,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return leaves.length === 0 ? choices : [...choices, { seat: leaves[0]! }];
 	};
 
-	const stringBranch = (owner: string, holder: PortableBuildArm, exact: PortableEmitSlot, slot: PortableSlotRoute, skip: number, value: Expression, texted: boolean): Statement[] | undefined => {
+	const stringBranch = (owner: string, holder: PortableBuildArm, exact: PortableEmitSlot, slot: PortableSlotRoute, skip: number, value: Primary, texted: boolean): Statement[] | undefined => {
 		const seats = textSeatsOf(slot, skip);
 		if (!placesText(seats, texted)) return undefined;
 		const tokens = tokensOf(seats);
@@ -1021,7 +1029,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return [...statements, refused()];
 	};
 
-	const caseOf = (owner: string, holder: PortableBuildArm, path: string, slot: PortableSlotRoute, skip: number, value: Expression, every: readonly PortableSeat[], shown: Expression = value): Statement[] => {
+	const caseOf = (owner: string, holder: PortableBuildArm, path: string, slot: PortableSlotRoute, skip: number, value: Primary, every: readonly PortableSeat[], shown: Expression = value): Statement[] => {
 		if (fittingOf(path, slot.seats).length === 0) {
 			if (fittingOf(path, every).length === 0) {
 				const others = (rowOf(owner)?.arms ?? []).flatMap((arm) => seatsNamed(arm, slot.name));
@@ -1093,7 +1101,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const values = BOOLEANS.filter((scalar) => slot.takers?.[scalar] !== undefined && (at === undefined || slot.takers?.[scalar] === at));
 		const untaken = at === undefined && BOOLEANS.some((scalar) => admitted.includes(scalar) && slot.takers?.[scalar] === undefined);
 		if (values.length === 0 && !untaken) return [];
-		return [when(typeIs(value, 'boolean'), block(...values.map((scalar) => when(binary(value, '===', scalar), taken(scalar))), ...(untaken ? [refused()] : [])))];
+		return [when(typeIs(value, 'boolean'), block(...values.map((scalar) => when(binary(value, '===', scalar === 'true' ? t.true : t.false), taken(scalar))), ...(untaken ? [refused()] : [])))];
 	};
 
 	const scalarCases = (slot: PortableSlotRoute, value: Expression, admitted: readonly string[], taken: (scalar: Scalar) => Consequence, plain: Parameters<typeof numberCases>[4], refused: () => Consequence, at?: string): Statement[] => [
@@ -1136,7 +1144,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				const held = derived(slot, { seats });
 				const at = exactSlotOf(owner, arm, held);
 				const placed = stringBranch(owner, arm, at.exact, held, 0, id('value'), at.texted) ?? fail(`${slot.name} seats no text in ${builder}`);
-				slotFunctions.set(name, [constant(name, arrow('value', 'string', block(...placed)))]);
+				slotFunctions.set(name, [constant(name, arrow('value', stringType, block(...placed)))]);
 			});
 		return id(uses(name));
 	};
@@ -1205,12 +1213,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const recordItemType = (name: string, { owner, name: slotName, exact, parted, drops, holds, decided, tails, valued, valuedPaths, free }: ExactSlot, texts: boolean): void => {
 		const placed = exact.paths.filter((path) => viewed.has(path) && !drops.includes(path));
 		const ownNodes = (path: string): TypeNode =>
-			t.lookupType({ type: t.lookupType({ type: t.lookupType({ type: t.lookupType({ type: input.map, indexType: t.literalType(str('narrowings')) }), indexType: t.literalType(str(owner)) }), indexType: t.literalType(str(slotName)) }), indexType: t.literalType(str(path)) });
-		const scalarType = (scalar: string): TypeNode => (scalar === 'true' ? t.literalType(t.true) : scalar === 'false' ? t.literalType(t.false) : scalar === 'integer' || scalar === 'float' ? 'number' : scalar);
+			t.lookupType({ objectType: t.lookupType({ objectType: t.lookupType({ objectType: t.lookupType({ objectType: input.map, indexType: t.literalType(str('narrowings')) }), indexType: t.literalType(str(owner)) }), indexType: t.literalType(str(slotName)) }), indexType: t.literalType(str(path)) });
+		const scalarType = (scalar: string): TypeNode => (scalar === 'true' ? t.literalType(t.true) : scalar === 'false' ? t.literalType(t.false) : scalar === 'integer' || scalar === 'float' || scalar === 'number' ? numberType : scalar);
 		const valueOf = (path: string): TypeNode => union([...new Set(valued.flatMap(([scalar, taker]) => (taker === path ? [scalar === 'integer' || scalar === 'float' ? 'number' : scalar] : [])))].map(scalarType));
 		const shared: TypeNode[] = [
-			...(exact.string || (texts && !free && exact.texts.length === 0) ? ['string'] : []),
-			...parted.map((held) => objectTypeOf([['$path', t.literalType(str(held))], ['$value', 'string']])),
+			...(exact.string || (texts && !free && exact.texts.length === 0) ? ([stringType] satisfies TypeNode[]) : []),
+			...parted.map((held) => objectTypeOf([['$path', t.literalType(str(held))], ['$value', stringType]])),
 			...exact.texts.map((literal) => t.literalType(str(literal))),
 			...exact.paths.filter(textTyped).map((path) => typeRef(uses('Text'), input.map, t.literalType(str(path)))),
 			...exact.scalars.map(scalarType),
@@ -1251,7 +1259,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 		const at = exactSlotOf(owner, arm, slot);
 		const statements: Statement[] = [];
-		if (takesHoles(slot) && (slot.multiple || skip > 0)) statements.push(when(binary(value, '===', 'null'), ret('null')));
+		if (takesHoles(slot) && (slot.multiple || skip > 0)) statements.push(when(binary(value, '===', t.null), ret(t.null)));
 		const part = partOf(slot);
 		const text = stringBranch(owner, arm, at.exact, slot, skip, part === undefined ? value : dot(value, '$value'), at.texted);
 		if (part === undefined) statements.push(when(typeIs(value, 'string'), block(...(text ?? [untexted(`${owner}.${slot.name}`, value)]))));
@@ -1268,7 +1276,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				(path) => caseOf(owner, arm, path, slot, skip, value, every),
 				(path) => [...scalarBranches(owner, slot, skip, dot(value, '$value'), at.exact.scalars, path), refused()],
 				refused,
-				() => t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(str(`${owner}.${slot.name} takes no structure`)) }))
+				() => t.throwStatement(t.newExpression({ callee: 'Error', arguments: t.arguments(str(`${owner}.${slot.name} takes no structure`)) }))
 			)
 		);
 		recordItemType(name, at, text !== undefined);
@@ -1290,7 +1298,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const none = (): Consequence => ret(id('undefined'));
 		const first = t.subscriptExpression({ object: value, index: num(0) });
 		const single = when(or([not(call(id(uses('listed')), value)), binary(dot(value, 'length'), '!==', num(1))])!, none());
-		const given = t.lookupType({ type: armParamType(owner, arm), indexType: t.literalType(str(route.name)) });
+		const given = t.lookupType({ objectType: armParamType(owner, arm), indexType: t.literalType(str(route.name)) });
 		if (arm.owners === undefined) {
 			slotFunctions.set(name, [constant(name, arrow('value', given, block(single, constant('item', first), when(binary(item, '===', id('undefined')), none()), ret(call(id(slotFunction(owner, arm, slot, 0)), item)))))]);
 			return name;
@@ -1300,7 +1308,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const shared = listItemOf(owner, arm, route.name);
 		const statements: Statement[] = [
 			single,
-			t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: 'item', type: t.typeAnnotation(union([slotItemType(owner, arm, at, shared ?? name), 'undefined'])), value: first })] }),
+			t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: 'item', type: t.typeAnnotation(union([slotItemType(owner, arm, at, shared ?? name), undefinedType])), value: first })] }),
 			when(or([binary(item, '===', id('undefined')), binary(t.unaryExpression({ operator: 'typeof', argument: item }), '!==', str('object'))])!, none()),
 			when(call(id(uses('isNode')), item), block(...placedByKind(owner, slot, 0, item, none))),
 			...structureCases(
@@ -1328,7 +1336,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const value = id('value');
 		const none = () => ret(id('undefined'));
 		const statements: Statement[] = [];
-		if (takesHoles(slot) && slot.multiple) statements.push(when(binary(value, '===', 'null'), none()));
+		if (takesHoles(slot) && slot.multiple) statements.push(when(binary(value, '===', t.null), none()));
 		const seats = textSeatsOf(slot, 0);
 		const texts = placesText(seats, at.texted);
 		if (texts) {
@@ -1361,7 +1369,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const fitting = { ...at, structures: at.structures.filter((path) => fittingOf(path, slot.seats).length > 0) };
 		statements.push(...structureCases(name, fitting, value, (path) => choiceKinds(path, slot, value), (path) => [...scalarKinds(dot(value, '$value'), path), none()], none, none));
 		recordItemType(name, at, texts);
-		slotFunctions.set(name, [constant(name, arrow('value', slotItemType(owner, arm, at, name), block(...statements), union(['number', 'undefined'])))]);
+		slotFunctions.set(name, [constant(name, arrow('value', slotItemType(owner, arm, at, name), block(...statements), union([numberType, undefinedType])))]);
 		return name;
 	};
 
@@ -1770,7 +1778,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const readsOwnText = (claim: PortableOwnTextClaim): Statement => {
 				const [before = '', after = ''] = claim.fixed!.split('\0');
 				const whole = binary(binary(str(before), '+', text), '+', str(after));
-				const pattern = paren(t.newExpression({ function: 'RegExp', arguments: t.arguments(str(claim.pattern!), str('u')) }));
+				const pattern = paren(t.newExpression({ callee: 'RegExp', arguments: t.arguments(str(claim.pattern!), str('u')) }));
 				return when(not(call(dot(pattern, 'test'), whole)), raise(str(`portable build: the ${claim.kind} built for ${path} does not read as ${path}`)));
 			};
 			return [constant('text', givenText(path, input())), ...(ownText === undefined ? [] : [readsOwnText(ownText)]), ret(formBuilt(path, arm, arm.builder, arm.slots, input, [entry]))];
@@ -2105,7 +2113,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const statements: Statement[] = [];
 			const value = id('input');
 			let generated = arms.length > 0;
-			let type: TypeNode = 'never';
+			let type: TypeNode = neverType;
 			let returns: TypeNode | undefined;
 			try {
 				if (held.length > 0) fail(`arm ${held[0]!.kind} builds only in its holder`);
@@ -2167,7 +2175,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	for (const name of live) for (const next of deps.get(name) ?? []) live.add(next);
 	const slotsDeclarations = sorted([...settled].filter(([key]) => live.has(`${key}$Slots`)), ([key]) => key).map(([key, slots]) => slotsDeclaration(key, slots));
 	const unions = new InternedUnions<TypeNode>('_I', String);
-	const declared = (name: string, types: readonly TypeNode[]): Statement => t.typeAliasDeclaration({ name, value: union(types.length === 0 ? ['never'] : types) });
+	const declared = (name: string, types: readonly TypeNode[]): Statement => t.typeAliasDeclaration({ name, value: union(types.length === 0 ? [neverType] : types) });
 	const items = new Map(
 		sorted([...itemTypes].filter(([name]) => live.has(name)), ([name]) => name).map(([name, { shared, own }]) => [name, declared(`${name}$Item`, [...(shared.length < 2 ? shared : [unions.nameOf(union(shared))]), ...own])] as const)
 	);
@@ -2207,10 +2215,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return t.importClause(first === undefined ? t.namedImports() : t.namedImports(first, ...rest));
 	};
 	const aliasedClause = (names: readonly string[]) => {
-		const [first, ...rest] = names.map((name) => t.importSpecifier.as({ name, alias: foldAlias(name) }));
+		const [first, ...rest] = names.map((name) => t.importSpecifier.as({ export: name, name: foldAlias(name) }));
 		return t.importClause(first === undefined ? t.namedImports() : t.namedImports(first, ...rest));
 	};
-	const typeImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: clauseOf(names), source: str(source) });
+	const typeImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ typeOnly: true, importClause: clauseOf(names), source: str(source) });
 	const foldNames = [...new Set(Object.values(input.folds ?? {}))].filter((name) => live.has(foldAlias(name))).sort();
 	const narrowedNames = [...new Set(Object.values(input.narrowings))].filter((name) => live.has(name)).sort();
 	const copyNames = narrowedNames.filter((name) => input.copies?.includes(name) === true);
@@ -2225,7 +2233,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			pathFunctions.length === 0
 				? [exported.$trivia.leading(header)]
 				: [
-						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ name: 'ir', alias: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
+						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ export: 'ir', name: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
 						typeImport(['ArmInput', 'BuildInput', 'PathInput', 'TailInput', 'Text', 'Unmapped'].filter((name) => live.has(name)), input.imports.vocabulary),
 						typeImport([input.map, ...copyNames], input.imports.map),
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
@@ -2233,12 +2241,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						...(memberNames.length === 0 ? [] : [typeImport(memberNames, input.imports.internal)]),
 						...(foldNames.length === 0
 							? []
-							: [t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: aliasedClause(foldNames), source: str(input.imports.types) })]),
+							: [t.importStatement.clauseFrom({ typeOnly: true, importClause: aliasedClause(foldNames), source: str(input.imports.types) })]),
 						...(utilNames.length === 0 ? [] : [valueImport(utilNames, input.imports.utils)]),
 						...(live.has('isNode')
 							? [
 									typeImport([input.node], input.imports.types),
-									t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ name: 'isNode', alias: 'isAnyNode' }))), source: str(input.imports.nodes) })
+									t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ export: 'isNode', name: 'isAnyNode' }))), source: str(input.imports.nodes) })
 								]
 							: []),
 						...helpers.filter(([name]) => live.has(name)).map(([, helper]) => helper),
@@ -2253,7 +2261,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	return { program, diagnostics: sorted([...new Map(found.filter(([, at]) => at === undefined || live.has(at)).map(([diagnostic]) => [JSON.stringify(diagnostic), diagnostic])).values()], ({ path }) => path) };
 }
 
-export function emitPortableBuild(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): EmitBuilt {
-	const { program, diagnostics } = emitPortableModule(builders, input, pin);
+export function emitPortableBuild(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): EmitBuilt {
+	const { program, diagnostics } = emitPortableModule(builders, input, pin, kinds);
 	return { root: program, diagnostics: diagnostics.map((diagnostic) => ({ ...diagnostic, module: 'src/portable/build.ts' as const })) };
 }

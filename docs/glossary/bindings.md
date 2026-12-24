@@ -2417,6 +2417,10 @@ One top-level item of a rebuilt file: its source text, and either the render of 
 
 Parses the file with the pinned engine, reads each top-level item's slots with the accessors the pinned build's `querySlots` table names for its kind, builds the item again through the pinned builders from the item's children built the same way, and renders it. A kind with no slots is built from its source text; a node whose only slot is its items is built from those items as arguments; a node whose one slot is absent is built with no argument, since an empty config would read as that slot's group being present; any other node is built from a config keyed by slot accessor. A kind the pinned builders have no builder for reaches its parent as a bag of its slots tagged with its kind id, or as its source text when it has none. Any error a builder or the render raises refuses that one item.
 
+### `packages/codegen/src/bindings/pinned-rebuild.ts::rebuiltItem`
+
+The answer for one top-level item: its source text beside what `rendered` returns, or beside the first line of the error it throws. A refusal stays with its item, so one builder gap doesn't hide the rest of the file's results.
+
 ### `packages/codegen/src/bindings/pinned-rebuild.ts::isBag`
 
 Whether a rebuilt value is such a tagged bag: a plain object with a kind id and no `$render`, which every built node has.
@@ -2424,6 +2428,10 @@ Whether a rebuilt value is such a tagged bag: a plain object with a kind id and 
 ### `packages/codegen/src/bindings/pinned-rebuild.ts::hoistedOf`
 
 The slots of a child's bag that its parent reads as accessors of its own, outside the parent's slot rows. A parent builder that flattens a child takes these under the child's slot keys and replaces whatever stands under the child's own key, so they are added beside it. A builder that doesn't flatten the child ignores them.
+
+### `packages/codegen/src/bindings/read.ts::pinnedLine`
+
+One message of the pinned child's protocol, in either direction, as a line of JSON. Each side splits its input with `readline`, which ends a line at U+2028 and U+2029 as well as at a newline, and JSON leaves both raw inside a string, so both are written escaped.
 
 ### `packages/codegen/src/bindings/read.ts::rebuildFile`
 

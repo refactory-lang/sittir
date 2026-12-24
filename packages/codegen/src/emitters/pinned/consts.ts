@@ -1,15 +1,16 @@
 import type { ConstsEmitInput } from '../inputs/consts-options.ts';
 import { codeKit, pinnedGapsOf, type B, type Built } from './code.ts';
+import type { PinnedKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 
-export function emitConsts(builders: B, input: ConstsEmitInput, pin: string): EmitBuilt {
+export function emitConsts(builders: B, input: ConstsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { str, key, obj, typeRef, typeImported, specifier, doc, header, num, binary } = codeKit(t);
+	const { str, key, obj, objectOf, typeRef, typeImported, specifier, doc, header, num, binary } = codeKit(t, kinds);
 	const exported = (content: Built<B['lexicalDeclaration']> | Built<B['enumDeclaration']>) => t.exportStatementDefaultDeclaration({ content });
 	const constant = (name: string, value: Parameters<typeof obj>[0][number][1], type?: Parameters<B['typeAnnotation']>[0]) =>
 		exported(t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }), value })] }));
-	const interiors = t.object(
-		...input.interiors.map(({ kind, regex, slots }) =>
+	const interiors = objectOf(
+		input.interiors.map(({ kind, regex, slots }) =>
 			t.pair({
 				key: key(kind),
 				value: obj([
@@ -23,12 +24,12 @@ export function emitConsts(builders: B, input: ConstsEmitInput, pin: string): Em
 		'TOKEN_INTERIORS',
 		t.satisfiesExpression({
 			expression: t.asExpression({ expression: interiors, type: 'const' }),
-			type: t.objectType.curly({ members: [t.indexSignature.colon({ readonly: true, name: 'kind', indexType: 'string', type: t.typeAnnotation('TokenInterior') })] })
+			type: t.objectType.curly({ members: [t.indexSignature({ readonly: true, name: 'kind', indexType: kinds.StringKeyword, type: t.typeAnnotation('TokenInterior') })] })
 		})
 	).$trivia.leading(doc('Slot structure of every token whose lexed text carries literal affixes, flags or enums around its content.'), '\n');
 	const innerSites = constant(
 		'INNER_SITES',
-		t.newExpression({ function: 'Set', typeArguments: t.typeArguments('string'), arguments: t.arguments(t.array(...input.innerKinds.map(str))) }),
+		t.newExpression({ callee: 'Set', typeArguments: t.typeArguments(kinds.StringKeyword), arguments: t.arguments(t.array(...input.innerKinds.map(str))) }),
 		typeRef('ReadonlySet', 'string')
 	).$trivia.leading(doc('The kinds whose template renders an inner side, where an empty node of the kind holds its trivia.'), '\n');
 	const bitflags = input.bitflags.map(({ name, kind, field, none, members }) => {

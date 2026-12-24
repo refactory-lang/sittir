@@ -156,7 +156,7 @@ export function printValueExpression(value: ValueExpression): string {
 		case 'arrayValue':
 			return `[${value.elements.map(printValueExpression).join(', ')}]`;
 		case 'subscriptValue':
-			return `${printValueExpression(value.object)}[${printValueExpression(value.index)}]`;
+			return `${printObject(value.object)}[${printValueExpression(value.index)}]`;
 		case 'nullValue':
 			return 'null';
 		case 'booleanValue':

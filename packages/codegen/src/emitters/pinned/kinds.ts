@@ -1,11 +1,12 @@
 import type { KindsEmitInput } from '../inputs/kinds.ts';
 import { codeKit, pinnedGapsOf, type B } from './code.ts';
+import type { PinnedKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 
-export function emitKinds(builders: B, input: KindsEmitInput, pin: string): EmitBuilt {
+export function emitKinds(builders: B, input: KindsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	if (!input.members.some(({ member }) => member === input.errorMember)) throw new Error(`the kinds input names the error member '${input.errorMember}', which is not among its members`);
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, num, header, typeImported, specifier } = codeKit(t);
+	const { id, dot, call, num, header, typeImported, specifier } = codeKit(t, kinds);
 	const [first, ...rest] = input.members.map(({ member, id: value }) => t.enumAssignment({ name: member, value: num(value) }));
 	const enumeration = t.enumDeclaration({ name: 'TSKindId', body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: 0 }, first, ...rest)) });
 	const root = t.program({

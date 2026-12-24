@@ -551,11 +551,11 @@ The node a pinned builder returns.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::Expression`
 
-Any expression the pinned builders take: what a pair's `value` takes.
+Any expression the pinned builders take: the pinned build's expression supertype, with the built forms of an identifier, a decimal number, `true` and `false`.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::Primary`
 
-An expression a member access or a call can stand on: what a member expression's `object` takes.
+An expression a member access or a call can stand on: the pinned build's primary expression supertype, or a built identifier.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::Argument`
 
@@ -575,7 +575,11 @@ A `Statement` an `if` takes as its consequence: any but a declaration.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::TypeNode`
 
-The types the emitters write: a type name, a generic, a literal, a union, a lookup, a `typeof` query, an object type or a readonly type.
+The types the emitters write: a type identifier given as its name, any of the pinned build's types (a keyword type is its kind id), or a rest type.
+
+### `packages/codegen/src/emitters/pinned/code.ts::UnionArm`
+
+A type a union or an intersection takes as one member. The pinned `or_type_expression` holds no union of its own, so `codeKit`'s `union` spreads the members of a union it is handed before it builds.
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEntry`
 

@@ -1,10 +1,11 @@
 import type { GrammarShapeEmitInput, Json } from '../inputs/grammar-shape.ts';
 import { codeKit, pinnedGapsOf, type B, type Expression } from './code.ts';
+import type { PinnedKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 
-export function emitGrammarShape(builders: B, input: GrammarShapeEmitInput, pin: string): EmitBuilt {
+export function emitGrammarShape(builders: B, input: GrammarShapeEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, str, num, obj, typeImported, specifier } = codeKit(t);
+	const { id, str, num, obj, typeImported, specifier } = codeKit(t, kinds);
 	const value = (json: Json): Expression => {
 		if (typeof json === 'string') return str(json);
 		if (typeof json === 'number') return json < 0 ? t.unaryExpression({ operator: '-', argument: num(-json) }) : num(json);
