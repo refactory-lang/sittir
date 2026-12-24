@@ -563,7 +563,7 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * construction a result dropped without a release stays in memory until the synchronous run that
 	 * built it ends, and a release lets go of it at once. The node itself reads on.
 	 *
-	 * @throws When `node` was built by another engine.
+	 * @throws When another engine parsed or built `node`.
 	 */
 	readonly release: (node: { readonly $type: API['kindId'] }) => void;
 	/**

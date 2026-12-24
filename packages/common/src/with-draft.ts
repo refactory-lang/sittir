@@ -10,7 +10,7 @@ import { draftArray, DraftList, UNREAD } from './draft-list.ts';
 import { admitEngines, engineOf, hydrateStored, inEngine, Part, type EngineHandle, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
 import { changeCount, isBeingEdited, isChangedSince, isLeafLiteral, NOT_EDITABLE, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
-import { couldHold, inOwnWrappers, isSameItem, joinedUnits, nodeText, realignedUnits, unitSidesOf, type KnownItems } from './node-data.ts';
+import { couldHold, inOwnWrappers, isSameItem, joinedUnits, nodeIdentity, nodeText, realignedUnits, unitSidesOf, type KnownItems } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
 import type { TriviaSideName } from './read.ts';
 import { listSettingsOf } from './record-view.ts';
@@ -927,7 +927,8 @@ export class DraftEdit implements PartEdit {
 			const node = base.form === 'node' ? base.stored.node : this.#optioned(base);
 			if (item.sides === undefined) return changes.size === 0 ? node : this.#rewritten(node, item, changes, copied);
 			if (this.#isLeaf(item)) return this.#session.literal({ form: 'leaf', kind, text: nodeText(node)! }, this.#handle);
-			return this.#sided(item, this.#rewritten(node, item, changes, copied));
+			const inner = this.#handle.arena === undefined || item.sides.inner === undefined ? undefined : this.#storedSide(item, 'inner');
+			return this.#sided(item, this.#rewritten(node, item, changes, copied), inner);
 		}
 		const changed = this.#keyed(kind, changes);
 		const given = { ...Object.fromEntries(Object.entries(base.slots).map(([key, value]) => [key, key in changed ? undefined : this.#settledSlot(value, base.given)])), ...changed };
@@ -952,9 +953,23 @@ export class DraftEdit implements PartEdit {
 		}, node);
 	}
 
-	#sided(item: DraftItem, made: unknown): unknown {
-		if (item.sides !== undefined) setSides(made as object, this.#handle, this.#sideEntries(item.sides));
+	#sided(item: DraftItem, made: unknown, inner: readonly unknown[] = []): unknown {
+		if (item.sides === undefined) return made;
+		const given = this.#sideEntries(item.sides);
+		setSides(made as object, this.#handle, inner.some(isNode) ? { ...given, inner: this.#carriedInner(made as object, given.inner!, inner) } : given);
 		return made;
+	}
+
+	#carriedInner(made: object, given: readonly unknown[], stood: readonly unknown[]): readonly unknown[] {
+		const { arena } = this.#handle;
+		const places = new Map(stood.map((entry, at) => [nodeIdentity(entry, arena), at]));
+		const carried = sideRead(made, this.#handle, 'inner');
+		return given.map((entry) => {
+			const name = nodeIdentity(entry, arena);
+			const at = isNode(entry) ? places.get(name) : undefined;
+			places.delete(name);
+			return at === undefined ? entry : carried[at];
+		});
 	}
 
 	#sideEntries(sides: TriviaSides<unknown>): TriviaSides<unknown> {

@@ -40,7 +40,8 @@ import { refuseReviver } from './json-refusal.ts';
 import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeArenaRecords, saverOf, type TextWriter } from './engine.ts';
 import { currentText, pendingFile, type FileVerb } from './pending.ts';
 import { portable, portableGuardsOf, registerPortableRows } from './portable/index.ts';
-import { isEmptyNode as isEmptyUntypedNode, isErrorNode, isFactoryNode, isNode, isParsedNode } from './utils.ts';
+import type { Held } from './handle.ts';
+import { handleOf, isEmptyNode as isEmptyUntypedNode, isErrorNode, isFactoryNode, isNode, isParsedNode } from './utils.ts';
 
 type Middleware<Call, Result> = (call: Call, next: () => Result) => Result;
 
@@ -468,6 +469,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 			return pendingWrite(path, 'write', root);
 		},
 		release(node) {
+			const owner = handleOf(node as unknown as Held);
+			if (owner !== undefined && owner !== handle) throw new Error('an engine releases only the nodes its own builders returned');
 			native.release(node);
 			handle.objects?.release(node);
 		},

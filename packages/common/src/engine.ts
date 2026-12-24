@@ -847,9 +847,7 @@ export function createNativeEngine<
 				release(node) {
 					const read = treeOf(node)?.arena;
 					const arena = handleArenaOf(node) ?? (read?.holdsRootWithoutView(node) ? read : undefined);
-					if (arena === undefined) return;
-					if (arena.owner !== engine.handle) throw new Error('an engine releases only the nodes its own builders returned');
-					arena.releaseHandle(node);
+					arena?.releaseHandle(node);
 				},
 
 				dispose() {

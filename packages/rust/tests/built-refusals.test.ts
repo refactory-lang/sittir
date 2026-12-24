@@ -60,3 +60,25 @@ describe('a build refused while its record is drafted, in arena storage', () => 
 		expect(rs.render(rs.build.binaryExpression({ left: shared, operator: '+', right: rs.build.identifier('b') })).toString()).toBe('shared + b');
 	});
 });
+
+describe.each([
+	['object', 'object'],
+	['arena', 'arena'],
+	['arena', 'object'],
+	['object', 'arena']
+] as const)('a release by an engine in %s storage of what an engine in %s storage parsed or built', (own, others) => {
+	it('is refused, but for a leaf built on its own, which has no engine; each engine goes on releasing its own', async () => {
+		using rs = await createEngine(rust, { nodeStorage: own });
+		using other = await createEngine(rust, { nodeStorage: others });
+		const { build } = other;
+		const statement = () => build.expressionStatement.withSemi(build.identifier('a'));
+		const block = build.block({ statements: [statement()] });
+		const root = other.parse('fn f() {}\n');
+		const nodes = [statement(), block, block.statements()[0]!, build.blockComment(' c '), root, root.statements()[0]!].filter((node) => typeof node === 'object');
+		for (const node of nodes) expect(() => rs.release(node), String(node)).toThrow('an engine releases only the nodes its own builders returned');
+		const kept = rs.build.block({ statements: [rs.build.expressionStatement.withSemi(rs.build.identifier('b'))] });
+		rs.release(build.identifier('c'));
+		for (const node of nodes) other.release(node);
+		expect(String(kept)).toBe('{\n    b;\n}');
+	});
+});

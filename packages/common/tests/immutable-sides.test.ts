@@ -4,7 +4,7 @@ import csharp from '../../csharp/src/index.ts';
 import go from '../../go/src/index.ts';
 import java from '../../java/src/index.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
-import { withDraft } from '../src/with-draft.ts';
+import { updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Side = 'leading' | 'trailing';
@@ -383,11 +383,12 @@ describe.each(['object', 'arena'] as const)('the blank start and the last line b
 		expect([given(read()), edit(given(read())), given(edit(read())), edit(given(edit(read())))].map(String)).toEqual([printed, printed, printed, printed]);
 	});
 
-	const inDraft = nodeStorage === 'arena' ? it.fails : it;
-	inDraft('stay at an end whose comment a draft gives back', async () => {
+	it.each([...picks, ['all of them in another order', (own: readonly unknown[]) => own.toReversed(), '\n/* c */\n/* b */\n/* a */'], ['one of them twice', (own: readonly unknown[]) => [own[0], ...own], '/* a */\n/* a */\n/* b */\n/* c */\n']] as typeof picks)('stay at an end whose comment a draft gives back: %s', async (_, pick, printed) => {
 		using engine: any = await rust.createEngine({ nodeStorage });
-		const given = picks.map(([, pick]) => withDraft(engine.parse(source), (draft: any) => draft.$trivia.with({ inner: pick(draft.$trivia.inner(), engine) })));
-		expect(given.map(String)).toEqual(picks.map(([, , printed]) => printed));
+		const give = (draft: any): void => draft.$trivia.with({ inner: pick(draft.$trivia.inner(), engine) });
+		const [read, edited, updated] = [engine.parse(source), edit(engine.parse(source)), engine.parse(source)];
+		updateDraft(updated, give);
+		expect([withDraft(read, give), withDraft(edited, give), updated, read, edited].map(String)).toEqual([printed, printed, printed, source, source]);
 	});
 
 	it("are the document's own, so a comment of it placed in another brings none", async () => {
