@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { holds } from '../../common/src/query-holds.ts';
+import { identityOf } from '../../common/tests/support/occurrences.ts';
+import { conditionReads } from '../../common/tests/support/probed.ts';
+import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
 import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
 import { createEngine } from '@sittir/common';
+import { nodeAddressOf, treeOf } from '@sittir/common/utils';
 import type { QueryPlan } from '@sittir/types';
+import { rows } from '../src/portable/index.ts';
 
 const py = await createEngine(python);
 const K = py.kinds;
@@ -31,7 +36,7 @@ const textOf = (source: string, node: unknown): string => {
 	return source.slice(span.start, span.end);
 };
 const firstLine = (source: string, node: unknown): string => textOf(source, node).split('\n')[0]!;
-const occurrence = (node: unknown): string => `${(node as Spanned).$type}@${spanOf(node).start}-${spanOf(node).end}`;
+const occurrence = (node: unknown): string => identityOf(node);
 
 const root = py.parse(SOURCE);
 const descendants = () => root.$query().$descendants;
@@ -163,7 +168,7 @@ describe('traversal', () => {
 type NameRecorder = { readonly name: { eq(text: string): never; match(pattern: RegExp): never } };
 type Combinable = { and(other: unknown): never; not(): never };
 
-const slotOf = (kind: number, accessor: string) => ({ slots: { [kind]: hooks.querySlots[kind]!.find(([name]) => name === accessor)![1] } });
+const slotOf = slotSubjects(hooks.querySlots);
 
 describe('where', () => {
 	const NAME = slotOf(K.FunctionDefinition, 'name');
@@ -192,6 +197,24 @@ describe('where', () => {
 			expect(native.length).toBeGreaterThan(0);
 		});
 	}
+
+	it.each(['arena', 'object'] as const)('counts a keyword as often as it is written, natively and in the JavaScript evaluator, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(python, { nodeStorage });
+		const [prefix] = engine.parse('from ..a import b\n').$query().$descendants.ofType(engine.kinds.ImportPrefix);
+		const dots = slotOf(K.ImportPrefix, 'dots');
+		const isDot: QueryPlan = { op: 'is', self: true, types: [K.Dot] };
+		const plans: readonly (readonly [QueryPlan, boolean])[] = [
+			[{ op: 'present', ...dots }, true],
+			[{ op: 'count', ...dots, min: 2 }, true],
+			[{ op: 'count', ...dots, min: 3 }, false],
+			[{ op: 'is', ...dots, types: [K.Dot] }, true],
+			[{ op: 'child', ...dots, anchor: 'rest', of: isDot }, true],
+			[{ op: 'child', ...dots, anchor: 'only', of: isDot }, false]
+		];
+		const natively = plans.map(([plan]) => treeOf(prefix!)!.query!.planHolds([nodeAddressOf(prefix!)!], plan)[0]);
+		expect(natively).toEqual(plans.map(([, expected]) => expected));
+		expect(plans.map(([plan]) => conditionReads(rows, prefix!, { up: 0, via: [], plan }))).toEqual(natively);
+	});
 
 	it('evaluates over a slot view and over the children', () => {
 		const defs = [

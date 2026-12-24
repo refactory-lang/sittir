@@ -6,6 +6,7 @@ import typescript from '@sittir/typescript';
 import { createEngine } from '../src/create-engine.ts';
 import { portableRuntime } from '../src/engine-boundary.ts';
 import { portable } from '../src/portable/index.ts';
+import { identityOf } from './support/occurrences.ts';
 
 type Node = { readonly $type: number; readonly $_layout: { readonly at: { readonly $span: { readonly start: number; readonly end: number } } }; $render(): string };
 type Item = Node | number;
@@ -23,7 +24,6 @@ const descendants = (engine: Parser, source: string): View =>
 	(engine.parse(source) as { $query(): { readonly $descendants: View } }).$query().$descendants;
 const kindOf = (item: Item): number => (typeof item === 'number' ? item : item.$type);
 const texts = (view: View): string[] => [...view].map((item) => (typeof item === 'number' ? `#${item}` : item.$render()));
-const keyOf = (item: Item): string => (typeof item === 'number' ? `#${item}` : `${item.$type}@${item.$_layout.at.$span.start}-${item.$_layout.at.$span.end}`);
 const kindAt = (path: string): unknown => path.split('.').reduce<unknown>((at, segment) => (at as Record<string, unknown>)[segment], kinds);
 const source = (path: string): string => readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8');
 
@@ -92,8 +92,8 @@ describe('ofType takes a namespace as the guards do', async () => {
 	it('selects the nodes the namespace guard holds for, on one tree', () => {
 		const view = descendants(ts, SOURCE);
 		const all = [...view];
-		expect([...view.ofType(kinds.declaration.member)].map(keyOf)).toEqual(all.filter(guards.member).map(keyOf));
-		expect([...view.ofType(kinds.declaration.type)].map(keyOf)).toEqual(all.filter(guards.type).map(keyOf));
+		expect([...view.ofType(kinds.declaration.member)].map((item) => identityOf(item))).toEqual(all.filter(guards.member).map((item) => identityOf(item)));
+		expect([...view.ofType(kinds.declaration.type)].map((item) => identityOf(item))).toEqual(all.filter(guards.type).map((item) => identityOf(item)));
 	});
 
 	it('selects the members of a type body and not the types', () => {
@@ -213,8 +213,8 @@ describe('ofType keeps exactly what the language guard holds for', () => {
 		const all = [...view];
 		const disagreements: string[] = [];
 		for (const path of Object.keys(rows.table.paths)) {
-			const selected = [...view.ofType(kindAt(path))].map(keyOf);
-			const held = all.filter(guardAt(path)).map(keyOf);
+			const selected = [...view.ofType(kindAt(path))].map((item) => identityOf(item));
+			const held = all.filter(guardAt(path)).map((item) => identityOf(item));
 			if (JSON.stringify(selected) !== JSON.stringify(held)) disagreements.push(`${path}: ofType ${selected.length}, guard ${held.length}`);
 		}
 		expect(disagreements).toEqual([]);
@@ -227,8 +227,8 @@ describe('ofType keeps exactly what the language guard holds for', () => {
 		const all = [...view];
 		const disagreements: string[] = [];
 		for (const kind of Object.values(engine.kinds as Record<string, unknown>).filter((value): value is number => typeof value === 'number')) {
-			const selected = [...view.ofType(kind)].map(keyOf);
-			const held = all.filter((item) => membership.isMember(kind, kindOf(item))).map(keyOf);
+			const selected = [...view.ofType(kind)].map((item) => identityOf(item));
+			const held = all.filter((item) => membership.isMember(kind, kindOf(item))).map((item) => identityOf(item));
 			if (JSON.stringify(selected) !== JSON.stringify(held)) disagreements.push(`${engine.trivia.kindName(kind)}: ofType ${selected.length}, guard ${held.length}`);
 		}
 		expect(disagreements).toEqual([]);

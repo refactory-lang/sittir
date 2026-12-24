@@ -4,12 +4,15 @@ import { isDeepStrictEqual } from 'node:util';
 import { afterAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { REPO_ROOT } from '@sittir/codegen/grammars';
-import type { PortableBuildTable, PortableRows, PortableSlotRoute } from '@sittir/types';
+import type { PortableBuildTable, PortableCondition, PortableRows, PortableSlotRoute, QueryPlan } from '@sittir/types';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
 import { projectionInputOf } from '../../codegen/src/emitters/projection-input.ts';
 import { classifierOf, factsOf, modifierHolders, modifierHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../../common/src/portable/classify.ts';
 import { portableReader } from '../../common/src/portable/read.ts';
+import { conditionReads, isProbe, probeOf } from '../../common/tests/support/probed.ts';
+import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
+import { nodeAddressOf, treeOf } from '../../common/src/utils.ts';
 import { languageByName } from '../src/languages.ts';
 
 mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: true });
@@ -220,6 +223,100 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	it('reads a route that counts a split, as the interpreter does', async () => {
 		const want = await agrees('split', unchanged, 'type A<T> where T: Clone = Vec<T> where T: Copy;\n');
 		expect(JSON.stringify(want)).toContain('"bounds"');
+	});
+});
+
+interface Tested {
+	readonly name: string;
+	readonly kind: string;
+	readonly plan: (subject: ReturnType<typeof slotSubjects>, kinds: Readonly<Record<string, number>>) => QueryPlan;
+	readonly sources: readonly (readonly [source: string, holds: boolean])[];
+}
+
+const TESTED: Readonly<Record<string, readonly Tested[]>> = {
+	rust: [
+		{
+			name: 'two steps past the first value, which two values may meet',
+			kind: 'TupleTypeElements',
+			plan: (subject, kinds) => {
+				const rest = (type: string): QueryPlan => ({ op: 'child', ...subject(kinds.TupleTypeElements!, 'items'), anchor: 'rest', of: { op: 'is', self: true, types: [kinds[type]!] } });
+				return { op: 'and', of: [rest('U8Keyword'), rest('Identifier')] };
+			},
+			sources: [
+				['type T = (A, u8, B);\n', true],
+				['type T = (A, B, u8);\n', true],
+				['type T = (u8, A);\n', false]
+			]
+		},
+		{
+			name: 'a step to the first value, by what only a node holds',
+			kind: 'TupleTypeElements',
+			plan: (subject, kinds) => ({ op: 'child', ...subject(kinds.TupleTypeElements!, 'items'), anchor: 'first', of: { op: 'eq', ...subject(kinds.ReferenceType!, 'type'), text: 'str' } }),
+			sources: [
+				['type T = (&str, u8);\n', true],
+				['type T = (u8, &str);\n', false]
+			]
+		},
+		{
+			name: 'a step into a token, whose parts are no values it holds',
+			kind: 'IntegerLiteralDecimal',
+			plan: (subject, kinds) => ({ op: 'child', ...subject(kinds.IntegerLiteralDecimal!, 'suffix'), of: { op: 'not', of: { op: 'is', self: true, types: [kinds.Identifier!] } } }),
+			sources: [['const N: u8 = 1u8;\n', false]]
+		},
+		{
+			name: 'a step to a unit, tested by what it is not',
+			kind: 'Parameter',
+			plan: (subject, kinds) => ({ op: 'child', ...subject(kinds.Parameter!, 'type'), of: { op: 'not', of: { op: 'is', self: true, types: [kinds.U16Keyword!] } } }),
+			sources: [
+				['fn f(a: u8) {}\n', true],
+				['fn f(a: u16) {}\n', false]
+			]
+		}
+	],
+	python: [
+		{
+			name: 'a keyword counted as often as it is written',
+			kind: 'ImportPrefix',
+			plan: (subject, kinds) => ({ op: 'count', ...subject(kinds.ImportPrefix!, 'dots'), min: 2 }),
+			sources: [
+				['from .a import b\n', false],
+				['from ..a import b\n', true]
+			]
+		}
+	]
+};
+
+describe.skipIf(!isBootstrapped(bootstrapDir())).each(Object.entries(TESTED))('a condition of %s reads the same in the generated reader, the interpreter and natively', async (grammar, tested) => {
+	const rows = await rowsOf(grammar);
+	const language = await languageByName(grammar);
+	const kinds = await (async () => {
+		using engine = await createEngine(language);
+		return engine.kinds as unknown as Readonly<Record<string, number>>;
+	})();
+	const conditionOf = ({ plan }: Tested): PortableCondition => ({ up: 0, via: [], plan: plan(slotSubjects(rows.querySlots), kinds) });
+	const pathOf = async (each: Tested): Promise<(node: object) => string | undefined> => {
+		const input = await inputFor(grammar, unchanged);
+		const entries = { ...input.entries, [kinds[each.kind]!]: [{ ...probeOf(conditionOf(each)), refinedBy: [], kindId: false }] };
+		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', { ...input, entries, retain: ['pathOf'] });
+		expect(diagnostics).toEqual([]);
+		const file = join(dir, `condition-${grammar}-${tested.indexOf(each)}.ts`);
+		writeFileSync(file, `${text}\nexport { pathOf };\n`);
+		return ((await import(file)) as { pathOf: (node: object) => string | undefined }).pathOf;
+	};
+	const generated = new Map<Tested, ReturnType<typeof pathOf>>();
+	const generatedPath = (each: Tested) => generated.get(each) ?? generated.set(each, pathOf(each)).get(each)!;
+
+	describe.each(['arena', 'object'] as const)('in %s storage', (nodeStorage) => {
+		it.each(tested)('$name', async (each) => {
+			using engine = await createEngine(language, { nodeStorage });
+			const path = await generatedPath(each);
+			for (const [source, expected] of each.sources) {
+				const [node] = engine.query(engine.parse(source)).$descendants.ofType(kinds[each.kind] as never) as Iterable<{ readonly $type: number }>;
+				const condition = conditionOf(each);
+				const native = treeOf(node!)!.query!.planHolds([nodeAddressOf(node as never)!], condition.plan as QueryPlan)[0];
+				expect({ source, native, interpreted: conditionReads(rows, node!, condition), generated: isProbe(path(node!)) }).toEqual({ source, native: expected, interpreted: expected, generated: expected });
+			}
+		});
 	});
 });
 

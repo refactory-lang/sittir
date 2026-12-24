@@ -6,6 +6,9 @@ import python from '@sittir/python';
 import typescript from '@sittir/typescript';
 import { createEngine } from '../src/create-engine.ts';
 import { slotItems } from '../src/query-holds.ts';
+import { spanSlicer } from '../src/span.ts';
+import { spanOf } from '../src/utils.ts';
+import { identityOf } from './support/occurrences.ts';
 import { hooks as rustHooks } from '../../rust/src/api.ts';
 import { hooks as pythonHooks } from '../../python/src/api.ts';
 import { hooks as typescriptHooks } from '../../typescript/src/api.ts';
@@ -23,12 +26,12 @@ const GRAMMARS = [
 	['typescript', () => createEngine(typescript), typescriptHooks.querySlots, source('packages/common/src/query.ts')]
 ] as const;
 
-const at = (node: Node): string => `${node.$type}@${node.$_layout.at.$span.start}-${node.$_layout.at.$span.end}`;
+const at = (node: Node): string => identityOf(node);
 
-const textOf = (text: string, item: unknown): string | undefined => {
+const textOf = (slice: ReturnType<typeof spanSlicer>, item: unknown): string | undefined => {
 	if (typeof item === 'string') return item;
-	const span = (item as Partial<Node> | null)?.$_layout?.at.$span;
-	return span === undefined ? undefined : Buffer.from(text).subarray(span.start, span.end).toString('utf8');
+	const span = typeof item === 'object' && item !== null ? spanOf(item) : undefined;
+	return span === undefined ? undefined : slice(span);
 };
 
 describe('a where over a slot selects the nodes its read gives the slot', () => {
@@ -38,6 +41,7 @@ describe('a where over a slot selects the nodes its read gives the slot', () => 
 		const all = () => root.$query().$descendants;
 		const byKind = new Map<number, Node[]>();
 		for (const node of all()) byKind.set(node.$type, [...(byKind.get(node.$type) ?? []), node]);
+		const slice = spanSlicer(text);
 		const disagreements: string[] = [];
 		let checked = 0;
 		for (const [kind, nodes] of byKind) {
@@ -48,7 +52,7 @@ describe('a where over a slot selects the nodes its read gives the slot', () => 
 				const present = native((c) => (keyword === undefined ? c[accessor]!.match(/^/) : c[accessor]!.eq(true)));
 				if (JSON.stringify(present) !== JSON.stringify(expected)) disagreements.push(`${kind}.${accessor}: read ${expected.length}, query ${present.length}`);
 				const first = nodes.find((node) => held(node).length > 0);
-				const firstText = keyword === undefined && first !== undefined ? textOf(text, held(first)[0]) : undefined;
+				const firstText = keyword === undefined && first !== undefined ? textOf(slice, held(first)[0]) : undefined;
 				if (firstText !== undefined && !native((c) => c[accessor]!.eq(firstText)).includes(at(first!))) disagreements.push(`${kind}.${accessor}: eq ${JSON.stringify(firstText)} misses ${at(first!)}`);
 				checked++;
 			}
