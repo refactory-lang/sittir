@@ -211,6 +211,14 @@ const CAST_MISREAD = [
 const CAST_OPERAND_REJECTED = [
 	{ text: 'class C { Object q = (A & B) (C) x; }\n', form: ['(', { symbol: '_type' }, '&', { symbol: '_type' }, ')', { symbol: 'cast_expression' }], kind: 'cast_expression' }
 ] as const;
+const POSTFIX_OPERAND = [
+	{
+		text: 'class C { int x = switch (a) { default -> 1; }++; }\n',
+		form: [{ symbol: 'switch_expression' }, '++'],
+		kind: 'update_expression',
+		production: 'JLS 15.14 PostfixExpression: Primary, ExpressionName, or either followed by `++` or `--`'
+	}
+] as const;
 const POSTFIX_MISREAD = [{ text: 'class C { int f(int a) { return -a++; } }\n', form: [expressionSymbol, '++'], kind: 'unary_expression', nodeText: '-a++' }] as const;
 
 const RESERVED_WORD_WITNESSES = [
@@ -350,10 +358,28 @@ export default grammar(enrich(base), wire({
 				['misreads-valid-syntax', CAST_MISREAD],
 				['rejects-valid-syntax', CAST_OPERAND_REJECTED]
 			],
-			($, original) => prec(original.value, prec.dynamic(-1, edit(original.content.members[1], { 'value:': $.expression })))
+			($, original) =>
+				prec(
+					original.value,
+					prec.dynamic(
+						-1,
+						edit(original.content.members[1], {
+							'value:': choice($.primary_expression, $.unary_expression, $.update_expression, $.cast_expression, $.switch_expression, $.lambda_expression)
+						})
+					)
+				)
 		),
-		update_expression: reauthored('misreads-valid-syntax', POSTFIX_MISREAD, (_$, original) =>
-			choice(...original.content.members.map((arm: GrammarRule, index: number) => prec.left(index < 2 ? original.value + 1 : original.value, arm)))
+		update_expression: reauthored(
+			[
+				['misreads-valid-syntax', POSTFIX_MISREAD],
+				['accepts-invalid-syntax', POSTFIX_OPERAND]
+			],
+			($, original) =>
+				choice(
+					...original.content.members.map((arm: GrammarRule, index: number) =>
+						index < 2 ? prec.left(original.value + 1, edit(arm, { 'expression:': choice($.primary_expression, $.update_expression_postfix) })) : prec.left(original.value, arm)
+					)
+				)
 		),
 		asterisk: reauthored('semantic-gap', WILDCARD_WITNESSES, ($) => seq(field('path', $._name), '.', '*')),
 		instanceof_expression: reauthored(

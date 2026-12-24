@@ -1269,7 +1269,27 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "cast_expression",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "switch_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -4977,7 +4997,11 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression_postfix",
             "named": true
           }
         ]

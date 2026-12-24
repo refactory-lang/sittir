@@ -12439,7 +12439,14 @@ function viewCastExpression$types(this: RecordHandle) {
 	return viewSlots<T.Type>(this, 2, true);
 }
 function viewCastExpression$value(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3);
+	return viewSlot<
+		| T.PrimaryExpression
+		| T.UnaryExpression
+		| T.UpdateExpression
+		| T.CastExpression
+		| T.SwitchExpression
+		| T.LambdaExpression
+	>(this, 3);
 }
 function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpression.Parsed {
 	const node = {
@@ -18373,7 +18380,7 @@ function viewTryStatementFinally(data: RecordPosition, tree: TreeHandle): T.TryS
 }
 
 function viewUpdateExpressionPostfix$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
+	return viewSlot<T.PrimaryExpression | T.UpdateExpressionPostfix>(this, 2);
 }
 function viewUpdateExpressionPostfix$operator(this: RecordHandle) {
 	return childSlot(this, 3);

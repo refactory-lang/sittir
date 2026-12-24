@@ -11150,8 +11150,8 @@ export const build: PortableBuildTable = {
 									at: [173, 'value'],
 									kinds: [
 										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
-										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
-										199, 307, 308, 326, 329, 330, 333, 334
+										165, 173, 177, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 326, 329,
+										330, 333, 334
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -12587,6 +12587,44 @@ export const build: PortableBuildTable = {
 							required: ['expression']
 						}
 					],
+					holders: [
+						[169, 'expression'],
+						[173, 'value'],
+						[174, 'right'],
+						[175, 'left'],
+						[175, 'right'],
+						[176, 'left'],
+						[177, 'body'],
+						[179, 'condition'],
+						[179, 'consequence'],
+						[179, 'alternative'],
+						[180, 'operand'],
+						[184, 'expression'],
+						[185, 'expression'],
+						[191, 'index'],
+						[193, 'expressions'],
+						[209, 'expression'],
+						[212, 'expression'],
+						[214, 'content'],
+						[218, 'expression'],
+						[219, 'expression'],
+						[221, 'expression'],
+						[232, 'condition'],
+						[232, 'updates'],
+						[233, 'value'],
+						[237, 'contents'],
+						[238, 'value'],
+						[278, 'value'],
+						[285, 'value'],
+						[312, 'items'],
+						[316, 'items'],
+						[320, 'contents'],
+						[322, 'condition'],
+						[322, 'message'],
+						[323, 'value'],
+						[324, 'inits'],
+						[334, 'expression']
+					],
 					valueless: true
 				},
 				{
@@ -12606,8 +12644,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'expression'],
 									kinds: [
 										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
-										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
-										199, 307, 308, 326, 329, 330, 333, 334
+										165, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 326, 329, 330, 333
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -12713,6 +12750,44 @@ export const build: PortableBuildTable = {
 							required: ['expression']
 						}
 					],
+					holders: [
+						[169, 'expression'],
+						[173, 'value'],
+						[174, 'right'],
+						[175, 'left'],
+						[175, 'right'],
+						[176, 'left'],
+						[177, 'body'],
+						[179, 'condition'],
+						[179, 'consequence'],
+						[179, 'alternative'],
+						[180, 'operand'],
+						[184, 'expression'],
+						[185, 'expression'],
+						[191, 'index'],
+						[193, 'expressions'],
+						[209, 'expression'],
+						[212, 'expression'],
+						[214, 'content'],
+						[218, 'expression'],
+						[219, 'expression'],
+						[221, 'expression'],
+						[232, 'condition'],
+						[232, 'updates'],
+						[233, 'value'],
+						[237, 'contents'],
+						[238, 'value'],
+						[278, 'value'],
+						[285, 'value'],
+						[312, 'items'],
+						[316, 'items'],
+						[320, 'contents'],
+						[322, 'condition'],
+						[322, 'message'],
+						[323, 'value'],
+						[324, 'inits'],
+						[334, 'expression']
+					],
 					valueless: true
 				},
 				{
@@ -12732,8 +12807,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'expression'],
 									kinds: [
 										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
-										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
-										199, 307, 308, 326, 329, 330, 333, 334
+										165, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 326, 329, 330, 333
 									],
 									leaf: 'identifier',
 									texts: [1],

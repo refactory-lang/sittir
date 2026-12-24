@@ -4500,7 +4500,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	322: { condition: { prefix: { types: [334], kinds: [] } }, message: { prefix: { types: [334], kinds: [] } } },
 	323: { value: { prefix: { types: [334], kinds: [] } } },
 	324: { inits: { prefix: { types: [334], kinds: [] } } },
-	333: { expression: { prefix: { types: [334], kinds: [] } } },
 	334: { expression: { prefix: { types: [334], kinds: [] } } }
 } satisfies QuerySlotModifiers);
 
@@ -4666,9 +4665,6 @@ declare module '../types.js' {
 	}
 	interface ForStatementArm {
 		readonly __slotModifiers__?: { readonly inits: 'prefix' };
-	}
-	interface UpdateExpressionPostfix {
-		readonly __slotModifiers__?: { readonly expression: 'prefix' };
 	}
 	interface UpdateExpressionPrefix {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };

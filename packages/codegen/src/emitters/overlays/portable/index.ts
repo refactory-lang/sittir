@@ -126,6 +126,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 				})
 			),
 			textChoices: build.textChoices,
+			valueBuilds: Object.fromEntries(Object.entries(build.table.values ?? {}).filter(([path]) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has('$value'))),
 			ownTextClaims: ownTextClaimsOf(routes.readEntries, readTest, nodeMap),
 			decided: Object.fromEntries(typed.decided.map(([path, slotKinds]) => [path, Object.fromEntries(slotKinds)])),
 			narrowings: Object.fromEntries([...foldNarrowingsOf(nodeMap, kindEntries).keys()].flatMap((member) => (member.kindId === undefined ? [] : [[member.kindId, foldNarrowingNameOf(member)] as const]))),

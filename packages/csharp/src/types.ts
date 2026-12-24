@@ -32350,14 +32350,14 @@ export namespace ForStatement {
 		config:
 			| ConfigOf<T.ForStatement>
 			| (OmitEach<NonNullable<ConfigOf<T.ForStatement>>, 'initializer'> & {
-					initializer: T.ForStatementConditionsInitializer.BuildArgs;
+					initializer: T.ForStatementConditionsInitializer.BuildArgs | undefined;
 			  })
 	];
 	export type LooseArgs = [
 		config:
 			| T.ForStatement.Loose
 			| (OmitEach<NonNullable<T.ForStatement.Loose>, 'initializer'> & {
-					initializer: T.ForStatementConditionsInitializer.LooseArgs;
+					initializer: T.ForStatementConditionsInitializer.LooseArgs | undefined;
 			  })
 	];
 	export type Kind = TSKindId.ForStatement;
@@ -33077,13 +33077,15 @@ export namespace ListPattern {
 		config?:
 			| Partial<ConfigOf<T.ListPattern>>
 			| (OmitEach<NonNullable<Partial<ConfigOf<T.ListPattern>>>, 'elements'> & {
-					elements: T.ListPatternElements.BuildArgs;
+					elements: T.ListPatternElements.BuildArgs | undefined;
 			  })
 	];
 	export type LooseArgs = [
 		config?:
 			| T.ListPattern.Loose
-			| (OmitEach<NonNullable<T.ListPattern.Loose>, 'elements'> & { elements: T.ListPatternElements.LooseArgs })
+			| (OmitEach<NonNullable<T.ListPattern.Loose>, 'elements'> & {
+					elements: T.ListPatternElements.LooseArgs | undefined;
+			  })
 	];
 	export type Kind = TSKindId.ListPattern;
 }
@@ -34213,14 +34215,14 @@ export namespace SwitchExpression {
 		config:
 			| ConfigOf<T.SwitchExpression>
 			| (OmitEach<NonNullable<ConfigOf<T.SwitchExpression>>, 'switchExpressionArms'> & {
-					switchExpressionArms: T.SwitchExpressionArms.BuildArgs;
+					switchExpressionArms: T.SwitchExpressionArms.BuildArgs | undefined;
 			  })
 	];
 	export type LooseArgs = [
 		config:
 			| T.SwitchExpression.Loose
 			| (OmitEach<NonNullable<T.SwitchExpression.Loose>, 'switchExpressionArms'> & {
-					switchExpressionArms: T.SwitchExpressionArms.LooseArgs;
+					switchExpressionArms: T.SwitchExpressionArms.LooseArgs | undefined;
 			  })
 	];
 	export type Kind = TSKindId.SwitchExpression;
@@ -34985,14 +34987,14 @@ export namespace WithExpression {
 		config:
 			| ConfigOf<T.WithExpression>
 			| (OmitEach<NonNullable<ConfigOf<T.WithExpression>>, 'withInitializers'> & {
-					withInitializers: T.WithInitializers.BuildArgs;
+					withInitializers: T.WithInitializers.BuildArgs | undefined;
 			  })
 	];
 	export type LooseArgs = [
 		config:
 			| T.WithExpression.Loose
 			| (OmitEach<NonNullable<T.WithExpression.Loose>, 'withInitializers'> & {
-					withInitializers: T.WithInitializers.LooseArgs;
+					withInitializers: T.WithInitializers.LooseArgs | undefined;
 			  })
 	];
 	export type Kind = TSKindId.WithExpression;

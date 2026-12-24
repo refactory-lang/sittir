@@ -668,13 +668,6 @@
 			"snapshot": "{ public: true, private: true, readonly: true };"
 		},
 		{
-			"entry": "Assignment to non-null LHS",
-			"line": 1,
-			"class": "whitespace",
-			"live": "foo! = bar;",
-			"snapshot": "foo ! = bar;"
-		},
-		{
 			"entry": "Ternary expression",
 			"line": 1,
 			"class": "whitespace",

@@ -28135,12 +28135,16 @@ export namespace TupleStructPattern {
 	export type BuildArgs = [
 		config:
 			| ConfigOf<T.TupleStructPattern>
-			| (OmitEach<NonNullable<ConfigOf<T.TupleStructPattern>>, 'arguments'> & { arguments: T.Patterns.BuildArgs })
+			| (OmitEach<NonNullable<ConfigOf<T.TupleStructPattern>>, 'arguments'> & {
+					arguments: T.Patterns.BuildArgs | undefined;
+			  })
 	];
 	export type LooseArgs = [
 		config:
 			| T.TupleStructPattern.Loose
-			| (OmitEach<NonNullable<T.TupleStructPattern.Loose>, 'arguments'> & { arguments: T.Patterns.LooseArgs })
+			| (OmitEach<NonNullable<T.TupleStructPattern.Loose>, 'arguments'> & {
+					arguments: T.Patterns.LooseArgs | undefined;
+			  })
 	];
 	export type Kind = TSKindId.TupleStructPattern;
 }
@@ -28168,12 +28172,16 @@ export namespace StructPattern {
 	export type BuildArgs = [
 		config:
 			| ConfigOf<T.StructPattern>
-			| (OmitEach<NonNullable<ConfigOf<T.StructPattern>>, 'fields'> & { fields: T.StructPatternElements.BuildArgs })
+			| (OmitEach<NonNullable<ConfigOf<T.StructPattern>>, 'fields'> & {
+					fields: T.StructPatternElements.BuildArgs | undefined;
+			  })
 	];
 	export type LooseArgs = [
 		config:
 			| T.StructPattern.Loose
-			| (OmitEach<NonNullable<T.StructPattern.Loose>, 'fields'> & { fields: T.StructPatternElements.LooseArgs })
+			| (OmitEach<NonNullable<T.StructPattern.Loose>, 'fields'> & {
+					fields: T.StructPatternElements.LooseArgs | undefined;
+			  })
 	];
 	export type Kind = TSKindId.StructPattern;
 }
@@ -32252,12 +32260,16 @@ export namespace MacroDefinitionParen {
 	export type BuildArgs = [
 		config:
 			| ConfigOf<T.MacroDefinitionParen>
-			| (OmitEach<NonNullable<ConfigOf<T.MacroDefinitionParen>>, 'macroRules'> & { macroRules: T.MacroRules.BuildArgs })
+			| (OmitEach<NonNullable<ConfigOf<T.MacroDefinitionParen>>, 'macroRules'> & {
+					macroRules: T.MacroRules.BuildArgs | undefined;
+			  })
 	];
 	export type LooseArgs = [
 		config:
 			| T.MacroDefinitionParen.Loose
-			| (OmitEach<NonNullable<T.MacroDefinitionParen.Loose>, 'macroRules'> & { macroRules: T.MacroRules.LooseArgs })
+			| (OmitEach<NonNullable<T.MacroDefinitionParen.Loose>, 'macroRules'> & {
+					macroRules: T.MacroRules.LooseArgs | undefined;
+			  })
 	];
 	export type Kind = TSKindId.MacroDefinitionParen;
 }
@@ -32287,13 +32299,15 @@ export namespace MacroDefinitionBracket {
 		config:
 			| ConfigOf<T.MacroDefinitionBracket>
 			| (OmitEach<NonNullable<ConfigOf<T.MacroDefinitionBracket>>, 'macroRules'> & {
-					macroRules: T.MacroRules.BuildArgs;
+					macroRules: T.MacroRules.BuildArgs | undefined;
 			  })
 	];
 	export type LooseArgs = [
 		config:
 			| T.MacroDefinitionBracket.Loose
-			| (OmitEach<NonNullable<T.MacroDefinitionBracket.Loose>, 'macroRules'> & { macroRules: T.MacroRules.LooseArgs })
+			| (OmitEach<NonNullable<T.MacroDefinitionBracket.Loose>, 'macroRules'> & {
+					macroRules: T.MacroRules.LooseArgs | undefined;
+			  })
 	];
 	export type Kind = TSKindId.MacroDefinitionBracket;
 }
@@ -32322,12 +32336,16 @@ export namespace MacroDefinitionBrace {
 	export type BuildArgs = [
 		config:
 			| ConfigOf<T.MacroDefinitionBrace>
-			| (OmitEach<NonNullable<ConfigOf<T.MacroDefinitionBrace>>, 'macroRules'> & { macroRules: T.MacroRules.BuildArgs })
+			| (OmitEach<NonNullable<ConfigOf<T.MacroDefinitionBrace>>, 'macroRules'> & {
+					macroRules: T.MacroRules.BuildArgs | undefined;
+			  })
 	];
 	export type LooseArgs = [
 		config:
 			| T.MacroDefinitionBrace.Loose
-			| (OmitEach<NonNullable<T.MacroDefinitionBrace.Loose>, 'macroRules'> & { macroRules: T.MacroRules.LooseArgs })
+			| (OmitEach<NonNullable<T.MacroDefinitionBrace.Loose>, 'macroRules'> & {
+					macroRules: T.MacroRules.LooseArgs | undefined;
+			  })
 	];
 	export type Kind = TSKindId.MacroDefinitionBrace;
 }
@@ -33304,7 +33322,7 @@ export namespace ParametersElementsReceiver {
 								))
 					>,
 					'parametersElementsReceiverGroup'
-			  > & { parametersElementsReceiverGroup: T.ParametersElementsReceiverGroup.BuildArgs })
+			  > & { parametersElementsReceiverGroup: T.ParametersElementsReceiverGroup.BuildArgs | undefined })
 	];
 	export type LooseArgs = [
 		config:
@@ -33328,7 +33346,7 @@ export namespace ParametersElementsReceiver {
 								))
 					>,
 					'parametersElementsReceiverGroup'
-			  > & { parametersElementsReceiverGroup: T.ParametersElementsReceiverGroup.LooseArgs })
+			  > & { parametersElementsReceiverGroup: T.ParametersElementsReceiverGroup.LooseArgs | undefined })
 	];
 	export type Kind = TSKindId.ParametersElementsReceiver;
 }
@@ -33676,7 +33694,7 @@ export namespace MacroType {
 
 export namespace ClosureParameter {
 	export type Config = ConfigFor<TSKindId.ClosureParameter>;
-	export type Types = SupertypeSurface<Pattern, BoundByKindId>;
+	export type Types = Admit<Pattern>;
 	export interface Bound extends BoundOf<T.ClosureParameter, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ClosureParameter['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
