@@ -1077,6 +1077,31 @@ On the rest, the user asked for "a cohesive standard for imports and exports" fi
 
 `type.expression.function.typeParameters` stays in `generic-signatures`. Typescript and rust (`for<'a> fn(&'a T)`) fill it and go can't, and no feature is composed by the first two alone. The slots that stay visible where their path can't fill them are the user's next question on this area, after this PR.
 
+### F: builder forms named after a token (the user, 2026-12-23)
+
+A form is named for what it means, never for the token that tells it from its siblings. The user approved the names ("Yes, all 16"). They are one small PR of sittir-design's, after issue 1550's. Nothing is built. Each row is an API row.
+
+| # | language, source | today → after | the word comes from |
+|---|---|---|---|
+| F1 | rust `x;` | `expressionStatement.withSemi` → `.terminated` | our modifier `terminated` (rustc's own `StmtKind::Semi` is a token) |
+| F2 | rust `extern "C";` | `foreignModItemSemi` goes, and `foreignModItemBody` becomes `foreignModItem` | rustc 1.100.1 refuses it ("expected `{}`, found `;`"). **Waits for the user:** this drops a form and what it parses, which the question didn't say |
+| F3 | rust `A => x,` and `A => { … }` | `matchArmWithComma`, `matchArmBlockEnding` → `matchArm.expression`, `matchArm.block` | what the arm's body is; rustc has one `Arm` |
+| F4 | rust `struct S { a: u8 }` | `structItemBrace` → `structItemNamed` | syn `Fields::Named`; its siblings are `tuple` and `unit` |
+| F5 | rust `fn(u8) -> T` | `functionTypeFnForm` → `functionTypePointer`; its sibling `functionTypeTraitForm` → `functionTypeTrait` | the Reference's "function pointer type" |
+| F6 | rust `*const T`, `*mut T` | `pointerTypeConst`, `pointerTypeMut` → `pointerTypeImmutable`, `pointerTypeMutable` | rustc `Mutability` |
+| F7 | rust `&mut x`, `&raw const x`, `&raw mut x` | `referenceExpressionMut`, `referenceExpressionRawConst`, `referenceExpressionRawMut` → `referenceExpressionMutable`, `referenceExpressionRaw`, `referenceExpressionRawMutable` | rustc `BorrowKind::Raw`, `Mutability` |
+| F8 | rust `pub`, `pub(crate)`, `pub(in a)` | `visibilityModifier.pub`, `.pub.scope`, `.pub.scope.inPath` → `.public`, `.public.scope`, `.public.scope.path` | our `public` |
+| F9 | ts `import { a as b }` | `importSpecifierAs` → `importSpecifierRenamed` | what it does; tsc keeps the old name in `propertyName` |
+| F10 | ts `export = x` | `exportStatementEqualsExport` → `exportStatementAssignment` | tsc `ExportAssignment` |
+| F11 | ts `export default x` | `exportStatementDefaultDeclaration.defaultKw` → `.default` | our `statement.export.default` |
+| F12 | ts `export * from "m"`, `export * as n from "m"`, `export { a } from "m"` | `exportStatementDefaultFrom.starFrom`, `.nsFrom`, `.clauseFrom` → `.all`, `.namespace`, `.named` | our `statement.export.all`; tsc `NamespaceExport`, `NamedExports` |
+| F13 | ts `for (var …)`, `for (let …)`, `for (using …)` | `forDeclaration`'s and `forInitializer`'s `VarKind`, `LetConstKind`, `UsingKind` → `FunctionScoped`, `BlockScoped`, `Disposable` | our `function_scoped` and `disposable`; tsc `BlockScoped` |
+| F14 | py `x = 1`, `x: int = 1`, `x: int` | `assignmentEq`, `assignmentTyped`, `assignmentType` → `assignmentUntyped`, `assignmentTyped`, `assignmentUninitialized` | what tells each from the other two; CPython has no separate words for the last two, both `AnnAssign` |
+| F15 | py `except E as e` | `exceptClause.exception.as` → `.named` | CPython `ExceptHandler.name` |
+| F16 | py `with (a, b):` | `withClauseParen` → `withClauseParenthesized` | only the abbreviation goes |
+
+**Kept, because the token is the meaning:** `paren`, `bracket` and `brace` of rust's token trees and macro definitions (rustc's `Delimiter`), typescript's `binaryExpressionIn`, `stringDouble` and `stringSingle`, and go's `little_u` and `big_u` (the Go spec's words). Rust's `lineCommentExtraSlashes` (`//// x`), which rustc reads as an ordinary comment, isn't in the list: whether it folds into `lineCommentRegular` isn't checked. Names that say nothing at all, such as `intLiteralArm1`, are a list of their own.
+
 ## The tooling PR, before this one
 
 Codegen fixes the rows surfaced, one PR from `master`, each red first, landing before this PR; validation +0 −0. `sittir-engine-api` builds it, on `fix/vocabulary-tooling` (the user, 2026-12-12); this plan keeps each item's text, and design sends engine-api each item's details and any new item. Then `master` merges into this branch and the rows waiting on them go green.

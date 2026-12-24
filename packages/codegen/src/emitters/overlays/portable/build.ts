@@ -29,7 +29,7 @@ import { Delimiter } from '@sittir/model/delimiter';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { modifierFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-seats';
-import { builtSlots, builtSteps, containerSlots, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
+import { builtSlots, builtSteps, containerSlots, holds, portablePathHasFacts, readableEntries, takesTextValue, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
@@ -2019,7 +2019,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			return node.kindId === undefined || members.length === 0 ? [] : [[node.kindId, members] as const];
 		})
 		.sort(([a], [b]) => a - b);
-	const table: PortableBuildTable = {
+	const unstamped: PortableBuildTable = {
 		builders: Object.fromEntries([...builders].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
 		...(optionKeys.size === 0 ? {} : { options: Object.fromEntries([...optionKeys].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
 		...(branches.size === 0 ? {} : { branches: Object.fromEntries([...branches].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
@@ -2030,6 +2030,19 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		features,
 		...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) }),
 		...(wordSites.length === 0 ? {} : { wordSites, slotWords })
+	};
+	const takesValue = (path: string, arm: PortableBuildArm): boolean =>
+		takesTextValue(unstamped, arm) ||
+		arm.scalar !== undefined ||
+		arm.literal?.value !== undefined ||
+		unstamped.values?.[path] !== undefined ||
+		declares(path, VALUE) ||
+		arm.when.some((test) => 'text' in test || 'literal' in test || ('spelled' in test && test.spelled === '$value'));
+	const table: PortableBuildTable = {
+		...unstamped,
+		paths: Object.fromEntries(
+			Object.entries(unstamped.paths).map(([path, row]) => [path, { ...row, arms: row.arms.map((arm) => (takesValue(path, arm) ? arm : { ...arm, valueless: true as const })) }])
+		)
 	};
 	const structuralKinds = new Map<number, string>();
 	for (const node of nodeMap.nodes.values()) {

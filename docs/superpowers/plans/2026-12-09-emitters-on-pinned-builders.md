@@ -26,6 +26,9 @@
 - **The split rule.** Everything in a module that depends on what it is generated from (the grammar, or the vocabulary or source file a tool generates from) comes from its emit input. What every module of its kind spells the same way is the emitter's own.
 - **Builders.** Emitters use the pinned engine's default builders, wrapped by `pinnedGapsOf`, as the portable emitter does.
 
+**No table at run time**
+- Generated code reads no generated table at run time (the user, 2026-12-23: "I don't like using generated tables at run time"). What the generator knows at a call is written there as code. Task 14b does this for the loose builders, and Tasks 6 and 7 of `docs/superpowers/plans/2026-11-13-portable-generated-builders.md` for the portable ones. No emitter adds a table.
+
 **Emit inputs**
 - Emit inputs are plain data: strings, numbers, booleans, arrays and plain objects.
 - They never hold the source text of a construct: a type, an expression or a statement.
@@ -485,7 +488,7 @@ The recipe, for every file `overlays/builder-namespace.ts` returns: `src/factori
 The recipe, for `src/factories/coerce.ts` (`emitters/from.ts`).
 
 **Shape (ruled):** the module's emit input is an ordered item list, written through the types-module emitter.
-- **Tables** (the interned kind lists and site maps, the leaf registry, the wrap tables, the bare-routing tables, the from-map, the slot keys) are structured constant items: a name, a type expression and a value expression. Arrow-function table values stay in a named text field, listed site by site in the none-remains test, unless they come from a few patterns, which become a small union.
+- **Tables** (the interned kind lists and site maps, the leaf registry, the wrap tables, the bare-routing tables, the from-map, the slot keys) are structured constant items: a name, a type expression and a value expression. Arrow-function table values stay in a named text field, listed site by site in the none-remains test, unless they come from a few patterns, which become a small union. Task 14b removes them all.
 - **Coercer functions** stay named text in Task 13. Their signatures come from helpers that return whole declarations, so they move to Task 14 with those helpers.
 - **Fixed helpers** (identical in every grammar) are one named text field on the emitter's side; the helpers that differ per grammar (`_resolveOne` and `_resolveOneLeaf` in two versions, `_resolveScalar`, `_wrapWithChildren`) are in the input.
 - **Imports** are derived from the model, after the change that adds a name to `pruneUnusedImports`' list in `from.ts` is on master; its test (an import is present exactly when the grammar needs it) keeps passing against the derived imports.
@@ -505,9 +508,9 @@ The recipe, for:
 - `raw.ts`'s emit input lists the builder names and forms (`function` or `const`) from `objects.ts`'s emit input. `finalizeDispatch` no longer reads `objects`.
 - Each builder's parameters are structured: `{ name, type, optional, default? }`. Whether a body reads `config` is a field, so `renameUnusedConfigParam`, `declarationParams`, `relax` and the signature `.replace` calls are deleted. The same goes for the optional rewrite in `shared.ts`.
 
-- **The fixed coercer helpers leave text.** Measure them as shared functions in `@sittir/common` that take each module's tables, against today's module-local functions, on the loose-build rows. If nothing slows down, move them; if something does, the numbers go to sittir-brainstorm.
+- **The fixed coercer helpers leave text** with Task 14b, which replaces most of them. They were first written once in `@sittir/common`, taking each module's tables, at 2.1 to 2.6 kB more per grammar and loose builds 1.3 to 1.4 % slower (two equal trees differed by 0.6 to 0.8 %). The user closed that change, since it kept the tables (2026-12-23).
 
-- **The coercer signatures.** The shared signature helpers (`refusingParam`, `declaredOverload`, `withEmptyOverload`, `seatFunction`) return a structured signature (name, type parameters, overloads, parameters, return type) that every caller prints: 37 calls (`from.ts` 12, `factories.ts` 14, `polymorphs.ts` 5, `shared.ts` 6). Each constraint, parameter type and return type a text helper writes is a `verbatimType` leaf until that helper is converted; a type that is already plain is structured at once. The none-remains test lists the coercer functions as text until they are converted, and counts the leaves by helper; the counts only fall, and Task 14 is done when they reach zero. The shared-function measurement below waits for the structured signatures.
+- **The coercer signatures.** The shared signature helpers (`refusingParam`, `declaredOverload`, `withEmptyOverload`, `seatFunction`) return a structured signature (name, type parameters, overloads, parameters, return type) that every caller prints: 37 calls (`from.ts` 12, `factories.ts` 14, `polymorphs.ts` 5, `shared.ts` 6). Each constraint, parameter type and return type a text helper writes is a `verbatimType` leaf until that helper is converted; a type that is already plain is structured at once. The none-remains test lists the coercer functions as text until they are converted, and counts the leaves by helper; the counts only fall, and Task 14 is done when they reach zero. The helpers' own change, Task 14b, comes after the structured signatures.
 
 **Signature order of work** (each step token-identical in all eight grammars):
 1. `FactorySurface` holds parameter lists (label, optional, rest, type, initializer) in place of `params`, `looseParams`, `rowParams`, `rowLooseParams` and `args`, printed where they are written. `appendParam`, `withTrailingOptions`, `withLeadingOptions`, `declarationParams` and `relax` work on the lists, so their regular expressions go.
@@ -515,6 +518,53 @@ The recipe, for:
 3. `declaredOverload`, `withEmptyOverload` and `seatFunction` return signatures; `factories.ts`, `from.ts`, `polymorphs.ts` and `shared.ts` print them.
 
 May split into two PRs (objects and records, then raw) if the diff passes review size.
+
+### Task 14b: The loose builders without run-time tables
+
+**Status:** not started. It starts once the change to one-slot kinds inside a slot is merged (sittir-engine-api, `fix/one-slot-kinds-inside-a-slot`), since that edits the same emitter, and it comes before Task 15.
+
+**Ruled** (the user, 2026-12-23): "I don't like using generated tables at run time", then, for this module, "Close it, generate code". The portable builders already follow the rule ("Nothing interprets a table at run time", `docs/superpowers/specs/2026-11-13-portable-generated-builders-design.md`). It replaces Task 13's **Tables** and Task 14's shared copy of the fixed helpers, which still read them.
+
+**Today.** A loose builder turns a value's kind id into a kind name and looks for the name in the slot's list. If it isn't there, a second table says which one-slot kind of the slot takes it. The builder is then found by name in a third. The generator knows each of these answers when it writes the call.
+
+**End state**
+- **`src/factories/coerce.ts` holds imports, types and functions.** No top-level constant is an object, an array, a `Map` or a `Set`. These go: the leaf registry, the text kinds by rank, the text leaves of an envelope, the affixed and slotless text kinds, `_fromMap` and `_FromMap`, `_fromOptioned`, `_slotKeys`, the four keyword-branch tables, `_KIND_ID_STORED`, `_BARE_ACCEPTS`, `_ENUMS_OF_MEMBER`, the four wrap tables with `_wrapWithChildren`'s switch on a name, the interned kind lists (`_K…`, `_super_…`), the refused words (`_S…`) and the member lists (`_members…`).
+- **One function per distinct slot.** Slots share a function when they take the same: the same leaf and branch kinds, stored kind ids, default, refused words, members refused by text, and meaning of an empty array. It takes the value and the slot's name, for its errors. It is named after the supertype where the kinds are one (`_resolve_expression`), and numbered by first use elsewhere (`_resolve0`), as the lists are today.
+- **What it does.** A `switch` on the kind id serves a node, a stored kind id and a `$type` config, and each `case` calls the coercer or builder directly. The slot's fixed texts and patterns are tried in today's order, one `if` each. Refused words and refused members are `case`s. A slot with one kind calls that kind's coercer directly.
+- **Kind names stand in error text only.** The keys an error calls stray come from a destructuring of the config, not from a list of keys.
+- **Numbers and booleans** go through one function per module, which calls the literal builders directly.
+- **No new export,** here or in `@sittir/common`.
+- **A bundle holds what it reaches.** Today it holds everything, for three reasons, and only the first is a table. `_fromOptioned` is built by a call at the top level, which a bundler must keep, with every coercer it names. `coerce.ts` holds the whole of `raw.ts` in one constant (`const F = RawBuilders as PlainBuilders<…>`), so it keeps every builder. And each builder in `raw.ts` is picked from the whole storage module (`backend().buildModule`), inside a top-level call. So `coerce.ts` calls the builders through its import, each `raw.ts` builder names its own object-storage function, and its top-level call is marked `/* @__PURE__ */`.
+
+Sizes on `master` at 98bdbfd90, distinct slots out of all calls:
+
+| grammar | several kinds | one branch kind | one leaf kind | tables in the module, kB |
+|---|---|---|---|---|
+| typescript | 79 of 309 | 56 of 161 | 7 of 56 | 78 of 580 |
+| rust | 65 of 255 | 67 of 199 | 8 of 49 | 82 of 563 |
+| python | 57 of 224 | 55 of 107 | 3 of 26 | 62 of 411 |
+| csharp | 65 of 364 | 73 of 139 | 21 of 100 | 105 of 655 |
+| java | 55 of 215 | 52 of 123 | 4 of 29 | 47 of 346 |
+| go | 32 of 182 | 41 of 78 | 4 of 35 | 37 of 293 |
+| scm | 10 of 28 | 4 of 7 | 4 of 11 | 5 of 58 |
+| regex | 9 of 15 | 7 of 15 | 7 of 18 | 9 of 80 |
+
+**Behaviour.** Every input builds what it builds today, and what is refused today is refused. A refusal's text may change: it names the slot and what the slot takes, in place of a helper's name. This is the one task whose generated file says something else than before, so the constraint that only layout moves doesn't apply to `coerce.ts`.
+
+**Readers of today's tables, outside the module**
+- `packages/tools/src/validate/from.ts` and `packages/tools/src/grammar-internals.ts` read `_fromMap`. They take a kind's coercer from the module's exports, by the name the model stamps (`fromFunctionName`), which `node-model.json5` then carries.
+- `packages/codegen/tests/option-keys-one-source.test.ts` reads `_slotKeys`. It builds with each option key instead.
+- Tests that read the emitted text or `_fromMap`: `packages/codegen/src/emitters/__tests__/from-*.test.ts`, `hoisted-form-from.test.ts`, `lexed-options-adapter.test.ts` and `packages/tools/tests/{grammar-internals,validate-from,shared-display-validation}.test.ts`, `packages/tools/tests/probe/separated-list-flank-capture.test.ts`. They pin what is built.
+- `docs/factory-surface-issues.md` names `_leafRegistry` in "The loose rebuild is the loose gate", and says in "The contract" that today's modules read tables. Both sentences change with the PR.
+
+**The emit input** states, for each function, what each input becomes: the kind ids taken as they are; for each one-slot kind, its coercer and the ids its slot takes; the ids that several of them take; the texts and patterns in order, each with its builder; the refused words and members with their reasons; the default's coercer; and what an empty array is. The emitter spells the function from that, so no line of these functions is text. The facts come from the derivations that fill the tables today (`slotResolverKinds`, `bareAccepts`, `wordSiteOf`, `shadowedTextIdPairs`, `defaultArmKindOf`, `leafTextChecks`, `scalarResolutionOf`, `collectWrapChildrenEntries`), each read once per slot.
+
+- [ ] **Step 1: Record today's answers.** In all eight grammars, every coercer and field resolver runs on: `undefined`, `null`, `[]`; a node of every kind and every kind id; every fixed text, one text per pattern, each refused word and each refused member; `true` and `false`; numbers and bigints, negative, fractional and with an exponent; a `$type` config for every kind, and a config without a tag; arrays of one and of two. The record holds what is built (kind and text) or that it was refused. Start from the probes that compared the shared helpers with `master` (44,620 inputs).
+- [ ] **Step 2: The failing test.** In every grammar, the top-level statements of `coerce.ts` are imports, types and functions.
+- [ ] **Step 3: The facts and the emitter,** as above.
+- [ ] **Step 4: Gate.** Step 1's record is equal, refusal texts aside. Then the recipe's step 8, the validation report row for row.
+- [ ] **Step 5: A bundle holds what it reaches,** in a commit of its own, tests first. In each grammar, a bundle of one strict builder and a bundle of one coercer hold no builder and no coercer the first one doesn't reach. For python today, minified: `buildGlobalStatement` alone is 334 kB, 268 of them `objects.ts`, and `coerceToGlobalStatement` alone is 517 kB, where all coercers together are 538 kB. `.claude/architecture.md` calls the IR namespaces tree-shakeable, which is true only from here on.
+- [ ] **Step 6: Measure, for the PR text.** Per grammar, the built module minified and gzipped, and step 5's two bundles. Loose builds in both storages against `master`, beside `master` against itself. If a grammar's module grows or a loose build is slower than two equal trees differ, the numbers go to sittir-brainstorm before the PR.
 
 ### Task 15: Wrap
 
