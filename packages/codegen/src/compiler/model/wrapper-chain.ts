@@ -119,7 +119,7 @@ function holdsOnlyNodes(slot: AssembledNonterminal): boolean {
 	return slot.values.length > 0 && slot.values.every(isNodeRef);
 }
 
-function onlyNodeKind(slot: AssembledNonterminal): string | undefined {
+export function onlyNodeKind(slot: AssembledNonterminal): string | undefined {
 	if (!holdsOnlyNodes(slot)) return undefined;
 	const kinds = kindsOf(slot);
 	return kinds.length === 1 ? kinds[0] : undefined;
@@ -155,7 +155,7 @@ function holdsList(slot: AssembledNonterminal): boolean {
 	return slot.values.some((value) => isRepeatedMultiplicity(value.multiplicity));
 }
 
-function canBeEmpty(slot: AssembledNonterminal): boolean {
+export function canBeEmpty(slot: AssembledNonterminal): boolean {
 	return !isRequired(slot) || (holdsList(slot) && !isNonEmpty(slot));
 }
 

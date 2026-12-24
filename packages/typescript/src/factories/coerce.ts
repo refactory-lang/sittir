@@ -4580,7 +4580,12 @@ export function resolveClass_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.Class.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(
+				value,
+				'type_parameters',
+				undefined,
+				true
+			)) as unknown as T.Class.Config['typeParameters'];
 }
 
 export function resolveClass_heritage(value: T.Class.LooseConfig['heritage']): T.Class.Config['heritage'] {
@@ -4638,7 +4643,9 @@ export function resolveClassDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.ClassDeclaration.Config['typeParameters'];
 }
 
@@ -4740,7 +4747,9 @@ export function resolveFunctionExpression_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.FunctionExpression.Config['typeParameters'];
 }
 
@@ -4812,7 +4821,9 @@ export function resolveFunctionDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.FunctionDeclaration.Config['typeParameters'];
 }
 
@@ -4898,7 +4909,9 @@ export function resolveGeneratorFunction_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.GeneratorFunction.Config['typeParameters'];
 }
 
@@ -4970,7 +4983,9 @@ export function resolveGeneratorFunctionDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.GeneratorFunctionDeclaration.Config['typeParameters'];
 }
 
@@ -5093,14 +5108,16 @@ export function resolveNewExpression_typeArguments(
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments'
+				'type_arguments',
+				undefined,
+				true
 			)) as unknown as T.NewExpression.Config['typeArguments'];
 }
 
 export function resolveNewExpression_arguments(
 	value: T.NewExpression.LooseConfig['arguments']
 ): Admit<T.NewExpression['_arguments']> {
-	return _resolveOneBranch<T.Arguments>(value, 'arguments', undefined, true);
+	return _resolveOneBranch<T.Arguments>(value, 'arguments');
 }
 
 export function coerceToNewExpression<const I extends T.NewExpression.Loose>(
@@ -5904,7 +5921,9 @@ export function resolveDecoratorCallExpression_typeArguments(
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments'
+				'type_arguments',
+				undefined,
+				true
 			)) as unknown as T.DecoratorCallExpression.Config['typeArguments'];
 }
 
@@ -6251,7 +6270,9 @@ export function resolveFunctionSignature_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.FunctionSignature.Config['typeParameters'];
 }
 
@@ -6545,7 +6566,9 @@ export function resolveExtendsClauseSingle_typeArguments(
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments'
+				'type_arguments',
+				undefined,
+				true
 			)) as unknown as T.ExtendsClauseSingle.Config['typeArguments'];
 }
 
@@ -6644,7 +6667,9 @@ export function resolveAbstractClassDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.AbstractClassDeclaration.Config['typeParameters'];
 }
 
@@ -6698,7 +6723,7 @@ export function resolveModule_name(value: T.Module.LooseConfig['name']): Admit<T
 }
 
 export function resolveModule_body(value: T.Module.LooseConfig['body']): Admit<T.Module['_body']> {
-	return _resolveOneBranch<T.StatementBlock>(value, 'statement_block', undefined, true);
+	return _resolveOneBranch<T.StatementBlock>(value, 'statement_block');
 }
 
 export function coerceToModule<const I extends T.Module.Loose>(
@@ -6730,7 +6755,7 @@ export function resolveInternalModule_name(
 export function resolveInternalModule_body(
 	value: T.InternalModule.LooseConfig['body']
 ): Admit<T.InternalModule['_body']> {
-	return _resolveOneBranch<T.StatementBlock>(value, 'statement_block', undefined, true);
+	return _resolveOneBranch<T.StatementBlock>(value, 'statement_block');
 }
 
 export function coerceToInternalModule<const I extends T.InternalModule.Loose>(
@@ -6762,7 +6787,9 @@ export function resolveInterfaceDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.InterfaceDeclaration.Config['typeParameters'];
 }
 
@@ -6957,7 +6984,9 @@ export function resolveTypeAliasDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.TypeAliasDeclaration.Config['typeParameters'];
 }
 
@@ -7448,7 +7477,9 @@ export function resolveConstructorType_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.ConstructorType.Config['typeParameters'];
 }
 
@@ -8341,7 +8372,9 @@ export function resolveCallSignature_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.CallSignature.Config['typeParameters'];
 }
 
@@ -8653,7 +8686,9 @@ export function resolveConstructSignature_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.ConstructSignature.Config['typeParameters'];
 }
 
@@ -8889,7 +8924,9 @@ export function resolveFunctionType_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.FunctionType.Config['typeParameters'];
 }
 
@@ -9500,7 +9537,12 @@ export function resolveImportType_typeArguments(
 ): T.ImportType.Config['typeArguments'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
-		: _resolveOneBranch<T.TypeArguments>(value, 'type_arguments')) as unknown as T.ImportType.Config['typeArguments'];
+		: _resolveOneBranch<T.TypeArguments>(
+				value,
+				'type_arguments',
+				undefined,
+				true
+			)) as unknown as T.ImportType.Config['typeArguments'];
 }
 
 export function coerceToImportType<const I extends T.ImportType.Loose>(
@@ -11409,7 +11451,9 @@ export function resolveCallExpressionCall_typeArguments(
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments'
+				'type_arguments',
+				undefined,
+				true
 			)) as unknown as T.CallExpressionCall.Config['typeArguments'];
 }
 
@@ -11501,7 +11545,9 @@ export function resolveCallExpressionMember_typeArguments(
 		? F.buildTypeArguments(coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments'
+				'type_arguments',
+				undefined,
+				true
 			)) as unknown as T.CallExpressionMember.Config['typeArguments'];
 }
 
@@ -12548,7 +12594,9 @@ export function resolveMethodDefinitionPlain_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.MethodDefinitionPlain.Config['typeParameters'];
 }
 
@@ -12814,7 +12862,9 @@ export function resolveMethodSignaturePlain_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.MethodSignaturePlain.Config['typeParameters'];
 }
 
@@ -13145,7 +13195,9 @@ export function resolveAbstractMethodSignaturePlain_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.AbstractMethodSignaturePlain.Config['typeParameters'];
 }
 

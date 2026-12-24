@@ -54,7 +54,7 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { LIST_ROW_TYPES, bareNodeKindsAt, soleWrappedKindOf, defaultArrayKind, emptyArrayIsAbsent, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
+import { LIST_ROW_TYPES, bareNodesType, soleWrappedKindOf, defaultArrayKind, emptyArrayIsAbsent, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
@@ -1554,10 +1554,8 @@ function fieldInputHintMembers(
 		return texts.length === 0 ? [] : [entry(field.propertyName, wordUnions.nameOf(stringUnionType([...new Set(texts)])), false)];
 	});
 	const bareNodes = slots.flatMap((field) => {
-		const kinds = bareNodeKindsAt(kind, field, nodeMap, kindEntries);
-		if (kinds === undefined) return [];
-		const ids = kinds.flatMap((held) => findKindEntry(kindEntries, held) ?? []).sort((a, b) => a.id - b.id);
-		return [entry(field.name, ids.length === 0 ? predefinedType('never') : nodeUnions.nameOf(unionType(ids.map(kindIdType))), false)];
+		const nodes = bareNodesType(kind, field, nodeMap, kindEntries);
+		return nodes === undefined ? [] : [entry(field.name, nodes.kind === 'predefinedType' ? nodes : nodeUnions.nameOf(nodes), false)];
 	});
 	const defaultForm: PropertySignature[] =
 		pinned.length < 2 ? [] : [{ name: '__defaultForm__', readonly: true, optional: true, type: unionType(pinned.map((field) => literalType(field.name))) }];
@@ -1648,7 +1646,7 @@ function formNamespaces(node: AssembledNode, forms: readonly BuilderForm[], nsKe
 		const members: NamespaceMember[] = [{ kind: 'typeAlias', name: 'Config', exported: true, type: omitRegisteredType(base, storageNodeOf(node)) }];
 		const formSpelling = spellingTypeExpression(storageNodeOf(node), nodeMap, kindEntries);
 		if (formSpelling !== undefined) members.push({ kind: 'typeAlias', name: 'Options', exported: true, type: formSpelling });
-		const reads = pinnedReads(form.pins, nodeMap, kindEntries).map(({ slot, param }): PropertySignature => ({ name: propertyName(slot.propertyName), readonly: true, type: functionType(verbatimType(param)) }));
+		const reads = pinnedReads(form.pins, nodeMap, kindEntries).map(({ slot, entry }): PropertySignature => ({ name: propertyName(slot.propertyName), readonly: true, type: functionType(kindIdType(entry)) }));
 		members.push({ kind: 'interface', name: 'Bound', exported: true, extends: [qualifiedIdentifier(`T.${node.typeName}`, 'Bound')], members: reads });
 		return { kind: 'namespace', name: formTypeName(form), exported: true, members } satisfies NamespaceItem;
 	});

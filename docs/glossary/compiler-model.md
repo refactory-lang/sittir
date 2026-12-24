@@ -7488,6 +7488,14 @@ The slots named as `inner` on what `holder` holds, one for each different copy, 
 
 `heldSlotsOf` as one slot, for what a slot reads as: where the holder holds different copies, the values of all of them, each read with the widest count of any (`node-map.ts::dedupeValues`), whichever copy comes first.
 
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::canBeEmpty`
+
+Whether a node can be built with nothing in the slot: the slot is optional, or it holds a list that needs no item.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::onlyNodeKind`
+
+The one kind of a slot that holds nodes of one kind and nothing else. `undefined` when it has other kinds, or a token beside the nodes.
+
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldListItems`
 
 The list a chain ends at and its item slot, where the chain's last slot holds one list kind that is no wrapper itself, or `undefined`. The slot then reads as that list's items.
@@ -8532,6 +8540,10 @@ Derives `SlotTextKinds` from the facts the bare routes read, and picks `arm` by 
 ### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
 
 Stamps the bare routes of each slot it is given once, at the end of the surface pass. `deriveSurface` gives it every node's slots and the slots of every wrapper chain, because a chain that holds two copies of one kind has a slot of its own, joined from theirs (`heldSlotOf`). Each slot derives its routes on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm. A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::itemsSlotOf`
+
+The slot a kind's items stand in, and the kind that has that slot: a list's element slot, the element slot of the list a list owner forwards to (`listViewTarget`), or the one slot of a kind whose sole slot repeats, such as a block's statements. `undefined` for a kind that is not made of items. The name of a list's own items setter, its element config and the kinds its items can be all come from here.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampBareRoutes`
 

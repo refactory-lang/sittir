@@ -4011,7 +4011,12 @@ export function resolveUnionItem_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.UnionItem.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(
+				value,
+				'type_parameters',
+				undefined,
+				true
+			)) as unknown as T.UnionItem.Config['typeParameters'];
 }
 
 export function resolveUnionItem_whereClause(
@@ -4071,7 +4076,12 @@ export function resolveEnumItem_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.EnumItem.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(
+				value,
+				'type_parameters',
+				undefined,
+				true
+			)) as unknown as T.EnumItem.Config['typeParameters'];
 }
 
 export function resolveEnumItem_whereClause(
@@ -4526,7 +4536,12 @@ export function resolveTypeItem_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.TypeItem.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(
+				value,
+				'type_parameters',
+				undefined,
+				true
+			)) as unknown as T.TypeItem.Config['typeParameters'];
 }
 
 export function resolveTypeItem_whereClause(
@@ -4617,7 +4632,9 @@ export function resolveFunctionItem_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.FunctionItem.Config['typeParameters'];
 }
 
@@ -4732,7 +4749,9 @@ export function resolveFunctionSignatureItem_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.FunctionSignatureItem.Config['typeParameters'];
 }
 
@@ -4840,7 +4859,12 @@ export function resolveImplItem_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.ImplItem.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(
+				value,
+				'type_parameters',
+				undefined,
+				true
+			)) as unknown as T.ImplItem.Config['typeParameters'];
 }
 
 export function resolveImplItem_trait(value: T.ImplItem.LooseConfig['trait']): Admit<T.ImplItem['_trait']> {
@@ -4919,7 +4943,12 @@ export function resolveTraitItem_typeParameters(
 		? F.buildTypeParameters(
 				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
 			)
-		: _resolveOneBranch<T.TypeParameters>(value, 'type_parameters')) as unknown as T.TraitItem.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParameters>(
+				value,
+				'type_parameters',
+				undefined,
+				true
+			)) as unknown as T.TraitItem.Config['typeParameters'];
 }
 
 export function resolveTraitItem_bounds(value: T.TraitItem.LooseConfig['bounds']): T.TraitItem.Config['bounds'] {
@@ -4983,7 +5012,9 @@ export function resolveAssociatedType_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.AssociatedType.Config['typeParameters'];
 }
 
@@ -6161,7 +6192,12 @@ export function resolveTypeBinding_typeArguments(
 		? F.buildTypeArguments(
 				coerceToTypeArgumentsElements(...(value as unknown as Parameters<typeof coerceToTypeArgumentsElements>))
 			)
-		: _resolveOneBranch<T.TypeArguments>(value, 'type_arguments')) as unknown as T.TypeBinding.Config['typeArguments'];
+		: _resolveOneBranch<T.TypeArguments>(
+				value,
+				'type_arguments',
+				undefined,
+				true
+			)) as unknown as T.TypeBinding.Config['typeArguments'];
 }
 
 export function resolveTypeBinding_type(value: T.TypeBinding.LooseConfig['type']): Admit<T.TypeBinding['_type']> {
@@ -11294,7 +11330,9 @@ export function resolveFunctionTypeFnForm_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.FunctionTypeFnForm.Config['typeParameters'];
 }
 
@@ -11391,7 +11429,9 @@ export function resolveWherePredicateTypeBound_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.WherePredicateTypeBound.Config['typeParameters'];
 }
 
@@ -12582,7 +12622,9 @@ export function resolveStructItemBrace_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.StructItemBrace.Config['typeParameters'];
 }
 
@@ -12650,7 +12692,9 @@ export function resolveStructItemTuple_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.StructItemTuple.Config['typeParameters'];
 }
 
@@ -12718,7 +12762,9 @@ export function resolveStructItemUnit_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.StructItemUnit.Config['typeParameters'];
 }
 
@@ -14010,7 +14056,9 @@ export function resolveMethodDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.MethodDeclaration.Config['typeParameters'];
 }
 
@@ -14129,7 +14177,9 @@ export function resolveSignatureMethodDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameters>(
 				value,
-				'type_parameters'
+				'type_parameters',
+				undefined,
+				true
 			)) as unknown as T.SignatureMethodDeclaration.Config['typeParameters'];
 }
 

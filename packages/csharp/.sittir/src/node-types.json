@@ -1522,12 +1522,12 @@
     "type": "base_list",
     "named": true,
     "fields": {
-      "element": {
+      "type": {
         "multiple": true,
         "required": true,
         "types": [
           {
-            "type": "argument_list",
+            "type": "primary_constructor_base_type",
             "named": true
           },
           {

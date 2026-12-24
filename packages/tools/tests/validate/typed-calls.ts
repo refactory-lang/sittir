@@ -17,6 +17,17 @@ export const slotsOf = (node: Node): readonly (readonly [key: string, value: unk
 		return value === undefined ? [] : [[key, value] as const];
 	});
 
+/** What `print` writes, without its spacing, or the error it throws. */
+export function outcomeOf(print: () => unknown): string {
+	try {
+		return written(String(print()));
+	} catch (error) {
+		return `throws: ${(error as Error).message.slice(0, 120)}`;
+	}
+}
+
+export const written = (text: string): string => text.replace(/\s+/g, '');
+
 export interface Call {
 	readonly what: string;
 	readonly text: string;

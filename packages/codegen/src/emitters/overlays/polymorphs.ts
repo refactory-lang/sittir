@@ -10,10 +10,10 @@ import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, quoteKey, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
-import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, listHasOptions, omitRegistered, rowTuple, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
+import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, listHasOptions, omitRegistered, rowTuple, valueKindEntry, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
 import { coOptionalBranchOfNode, formArgumentsOf, type FormArguments } from '../../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf, type BuilderForm, type SlotPin } from '../../compiler/model/refine-forms.ts';
-import { kindDiscriminantExpr, kindDiscriminantType } from '../kind-discriminant.ts';
+import { kindDiscriminantExpr, kindDiscriminantType, kindIdRef } from '../kind-discriminant.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { ValueExpression } from '../inputs/value-expression.ts';
 import { genericType, printTypeExpression, replaceTypeIdentifiers, typeIdentifier, typeofType, verbatimType } from '../type-expression.ts';
@@ -1008,10 +1008,10 @@ function formRowOf(node: AssembledNode, { given, optional }: ReadForm, config: s
 
 export const formTypeName = (form: Pick<BuilderForm, 'name'>): string => pascalCase(form.name);
 
-export function pinnedReads(pins: readonly SlotPin[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly { readonly slot: AssembledNonterminal; readonly param: string }[] {
+export function pinnedReads(pins: readonly SlotPin[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly { readonly slot: AssembledNonterminal; readonly entry: KindEnumEntry }[] {
 	return pins.flatMap(({ slot, storage }) => {
-		const param = valueKindIdExpr(storage, resolveFieldStorageInfo(slot, nodeMap), kindEntries);
-		return param === undefined ? [] : [{ slot, param }];
+		const entry = valueKindEntry(storage, resolveFieldStorageInfo(slot, nodeMap), kindEntries);
+		return entry === undefined ? [] : [{ slot, entry }];
 	});
 }
 
@@ -1086,7 +1086,7 @@ function foldTypeHolding(node: AssembledNode, known: Extract<FoldInput, { readon
 }
 
 function foldTypeOfPins(node: AssembledNode, pins: readonly SlotPin[], wires: PolymorphWires): string | undefined {
-	return foldTypeHolding(node, pinnedReads(pins, wires.nodeMap, wires.kindEntries), wires);
+	return foldTypeHolding(node, pinnedReads(pins, wires.nodeMap, wires.kindEntries).map(({ slot, entry }) => ({ slot, param: kindIdRef(entry) })), wires);
 }
 
 function emitForm(parent: AssembledNode, parentKey: string, form: BuilderForm, wires: PolymorphWires, refs: FlavorRefs, built: string | undefined): SubEmission {

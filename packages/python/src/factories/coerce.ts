@@ -3411,7 +3411,9 @@ export function resolveFunctionDefinition_typeParameters(
 		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
 		: _resolveOneBranch<T.TypeParams>(
 				value,
-				'type_params'
+				'type_params',
+				undefined,
+				true
 			)) as unknown as T.FunctionDefinition.Config['typeParameters'];
 }
 
@@ -3719,7 +3721,9 @@ export function resolveTypeAliasStatement_typeParameters(
 		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
 		: _resolveOneBranch<T.TypeParams>(
 				value,
-				'type_params'
+				'type_params',
+				undefined,
+				true
 			)) as unknown as T.TypeAliasStatement.Config['typeParameters'];
 }
 
@@ -3757,7 +3761,12 @@ export function resolveClassDefinition_typeParameters(
 ): T.ClassDefinition.Config['typeParameters'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
-		: _resolveOneBranch<T.TypeParams>(value, 'type_params')) as unknown as T.ClassDefinition.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParams>(
+				value,
+				'type_params',
+				undefined,
+				true
+			)) as unknown as T.ClassDefinition.Config['typeParameters'];
 }
 
 export function resolveClassDefinition_bases(
@@ -6238,7 +6247,7 @@ export function resolveInterpolation_conversion(
 export function resolveInterpolation_formatSpec(
 	value: T.Interpolation.LooseConfig['formatSpec']
 ): Admit<T.Interpolation['_format_spec']> {
-	return _resolveOneBranch<T.FormatSpecifier>(value, 'format_specifier', undefined, true);
+	return _resolveOneBranch<T.FormatSpecifier>(value, 'format_specifier');
 }
 
 export function coerceToInterpolation<const I extends T.Interpolation.Loose>(
@@ -10024,7 +10033,9 @@ export function resolveConstructorDeclaration_typeParameters(
 		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
 		: _resolveOneBranch<T.TypeParams>(
 				value,
-				'type_params'
+				'type_params',
+				undefined,
+				true
 			)) as unknown as T.ConstructorDeclaration.Config['typeParameters'];
 }
 
@@ -10367,7 +10378,9 @@ export function resolveLambdaExpression_parameters(
 			)
 		: _resolveOneBranch<T.LambdaParameters>(
 				value,
-				'lambda_parameters'
+				'lambda_parameters',
+				undefined,
+				true
 			)) as unknown as T.LambdaExpression.Config['parameters'];
 }
 
@@ -10429,7 +10442,7 @@ export function resolveFormatExpression_conversion(
 export function resolveFormatExpression_formatSpec(
 	value: T.FormatExpression.LooseConfig['formatSpec']
 ): Admit<T.FormatExpression['_format_spec']> {
-	return _resolveOneBranch<T.FormatSpecifier>(value, 'format_specifier', undefined, true);
+	return _resolveOneBranch<T.FormatSpecifier>(value, 'format_specifier');
 }
 
 export function coerceToFormatExpression<const I extends T.FormatExpression.Loose>(
@@ -10465,7 +10478,12 @@ export function resolveMethodDeclaration_typeParameters(
 ): T.MethodDeclaration.Config['typeParameters'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
-		: _resolveOneBranch<T.TypeParams>(value, 'type_params')) as unknown as T.MethodDeclaration.Config['typeParameters'];
+		: _resolveOneBranch<T.TypeParams>(
+				value,
+				'type_params',
+				undefined,
+				true
+			)) as unknown as T.MethodDeclaration.Config['typeParameters'];
 }
 
 export function resolveMethodDeclaration_parameters(

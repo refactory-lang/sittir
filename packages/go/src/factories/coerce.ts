@@ -1787,7 +1787,9 @@ export function resolveFunctionDeclaration_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameterList>(
 				value,
-				'type_parameter_list'
+				'type_parameter_list',
+				undefined,
+				true
 			)) as unknown as T.FunctionDeclaration.Config['typeParameters'];
 }
 
@@ -2098,7 +2100,9 @@ export function resolveTypeAlias_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameterList>(
 				value,
-				'type_parameter_list'
+				'type_parameter_list',
+				undefined,
+				true
 			)) as unknown as T.TypeAlias.Config['typeParameters'];
 }
 
@@ -2157,7 +2161,9 @@ export function resolveTypeSpec_typeParameters(
 			)
 		: _resolveOneBranch<T.TypeParameterList>(
 				value,
-				'type_parameter_list'
+				'type_parameter_list',
+				undefined,
+				true
 			)) as unknown as T.TypeSpec.Config['typeParameters'];
 }
 
@@ -5833,7 +5839,9 @@ export function resolveCallExpressionArm2_typeArguments(
 		? F.buildTypeArguments(coerceToTypeElems(...(value as unknown as Parameters<typeof coerceToTypeElems>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
-				'type_arguments'
+				'type_arguments',
+				undefined,
+				true
 			)) as unknown as T.CallExpressionArm2.Config['typeArguments'];
 }
 

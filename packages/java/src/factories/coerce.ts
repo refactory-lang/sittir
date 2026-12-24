@@ -2991,7 +2991,7 @@ export function coerceToObjectCreationExpression(
 export function resolveUnqualifiedObjectCreationExpression_typeArguments(
 	value: T.UnqualifiedObjectCreationExpression.LooseConfig['typeArguments']
 ): Admit<T.UnqualifiedObjectCreationExpression['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments');
 }
 
 export function resolveUnqualifiedObjectCreationExpression_annotations(
@@ -3020,7 +3020,7 @@ export function resolveUnqualifiedObjectCreationExpression_arguments(
 export function resolveUnqualifiedObjectCreationExpression_classBody(
 	value: T.UnqualifiedObjectCreationExpression.LooseConfig['classBody']
 ): Admit<T.UnqualifiedObjectCreationExpression['_class_body']> {
-	return _resolveOneBranch<T.ClassBody>(value, 'class_body', undefined, true);
+	return _resolveOneBranch<T.ClassBody>(value, 'class_body');
 }
 
 export function coerceToUnqualifiedObjectCreationExpression<
@@ -3229,7 +3229,7 @@ export function resolveMethodReference_content(
 export function resolveMethodReference_typeArguments(
 	value: T.MethodReference.LooseConfig['typeArguments']
 ): Admit<T.MethodReference['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments');
 }
 
 export function resolveMethodReference_method(
@@ -4166,7 +4166,7 @@ export function resolveCatchFormalParameter_name(
 export function resolveCatchFormalParameter_dimensions(
 	value: T.CatchFormalParameter.LooseConfig['dimensions']
 ): Admit<T.CatchFormalParameter['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
 }
 
 export function coerceToCatchFormalParameter<const I extends T.CatchFormalParameter.Loose>(
@@ -4517,7 +4517,7 @@ export function resolveEnhancedForStatement_name(
 export function resolveEnhancedForStatement_dimensions(
 	value: T.EnhancedForStatement.LooseConfig['dimensions']
 ): Admit<T.EnhancedForStatement['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
 }
 
 export function resolveEnhancedForStatement_value(
@@ -5099,7 +5099,9 @@ export function resolveEnumDeclaration_interfaces(
 		? F.buildSuperInterfaces(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
 		: _resolveOneBranch<T.SuperInterfaces>(
 				value,
-				'super_interfaces'
+				'super_interfaces',
+				undefined,
+				true
 			)) as unknown as T.EnumDeclaration.Config['interfaces'];
 }
 
@@ -5141,7 +5143,7 @@ export function resolveEnumBody_enumConstants(
 export function resolveEnumBody_enumBodyDeclarations(
 	value: T.EnumBody.LooseConfig['enumBodyDeclarations']
 ): Admit<T.EnumBody['_enum_body_declarations']> {
-	return _resolveOneBranch<T.EnumBodyDeclarations>(value, 'enum_body_declarations', undefined, true);
+	return _resolveOneBranch<T.EnumBodyDeclarations>(value, 'enum_body_declarations');
 }
 
 export function coerceToEnumBody(): T.EmptyEnumBody;
@@ -5213,11 +5215,11 @@ export function resolveEnumConstant_name(value: T.EnumConstant.LooseConfig['name
 export function resolveEnumConstant_arguments(
 	value: T.EnumConstant.LooseConfig['arguments']
 ): Admit<T.EnumConstant['_arguments']> {
-	return _resolveOneBranch<T.ArgumentList>(value, 'argument_list', undefined, true);
+	return _resolveOneBranch<T.ArgumentList>(value, 'argument_list');
 }
 
 export function resolveEnumConstant_body(value: T.EnumConstant.LooseConfig['body']): Admit<T.EnumConstant['_body']> {
-	return _resolveOneBranch<T.ClassBody>(value, 'class_body', undefined, true);
+	return _resolveOneBranch<T.ClassBody>(value, 'class_body');
 }
 
 export function coerceToEnumConstant<const I extends T.EnumConstant.Loose>(
@@ -5279,7 +5281,9 @@ export function resolveClassDeclaration_implements(
 		? F.buildSuperInterfaces(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
 		: _resolveOneBranch<T.SuperInterfaces>(
 				value,
-				'super_interfaces'
+				'super_interfaces',
+				undefined,
+				true
 			)) as unknown as T.ClassDeclaration.Config['implements'];
 }
 
@@ -5288,7 +5292,12 @@ export function resolveClassDeclaration_permits(
 ): T.ClassDeclaration.Config['permits'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildPermits(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
-		: _resolveOneBranch<T.Permits>(value, 'permits')) as unknown as T.ClassDeclaration.Config['permits'];
+		: _resolveOneBranch<T.Permits>(
+				value,
+				'permits',
+				undefined,
+				true
+			)) as unknown as T.ClassDeclaration.Config['permits'];
 }
 
 export function resolveClassDeclaration_body(
@@ -5938,7 +5947,9 @@ export function resolveRecordDeclaration_implements(
 		? F.buildSuperInterfaces(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
 		: _resolveOneBranch<T.SuperInterfaces>(
 				value,
-				'super_interfaces'
+				'super_interfaces',
+				undefined,
+				true
 			)) as unknown as T.RecordDeclaration.Config['implements'];
 }
 
@@ -6072,7 +6083,7 @@ export function resolveAnnotationTypeElementDeclaration_name(
 export function resolveAnnotationTypeElementDeclaration_dimensions(
 	value: T.AnnotationTypeElementDeclaration.LooseConfig['dimensions']
 ): Admit<T.AnnotationTypeElementDeclaration['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
 }
 
 export function resolveAnnotationTypeElementDeclaration_value(
@@ -6144,7 +6155,9 @@ export function resolveInterfaceDeclaration_extendsInterfaces(
 		? F.buildExtendsInterfaces(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
 		: _resolveOneBranch<T.ExtendsInterfaces>(
 				value,
-				'extends_interfaces'
+				'extends_interfaces',
+				undefined,
+				true
 			)) as unknown as T.InterfaceDeclaration.Config['extendsInterfaces'];
 }
 
@@ -6153,7 +6166,12 @@ export function resolveInterfaceDeclaration_permits(
 ): T.InterfaceDeclaration.Config['permits'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildPermits(coerceToTypeList(...(value as unknown as Parameters<typeof coerceToTypeList>)))
-		: _resolveOneBranch<T.Permits>(value, 'permits')) as unknown as T.InterfaceDeclaration.Config['permits'];
+		: _resolveOneBranch<T.Permits>(
+				value,
+				'permits',
+				undefined,
+				true
+			)) as unknown as T.InterfaceDeclaration.Config['permits'];
 }
 
 export function resolveInterfaceDeclaration_body(
@@ -6318,7 +6336,7 @@ export function resolveVariableDeclarator_name(
 export function resolveVariableDeclarator_dimensions(
 	value: T.VariableDeclarator.LooseConfig['dimensions']
 ): Admit<T.VariableDeclarator['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
 }
 
 export function resolveVariableDeclarator_value(
@@ -6571,7 +6589,7 @@ export function resolveFormalParameter_name(
 export function resolveFormalParameter_dimensions(
 	value: T.FormalParameter.LooseConfig['dimensions']
 ): Admit<T.FormalParameter['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
 }
 
 export function coerceToFormalParameter<const I extends T.FormalParameter.Loose>(
@@ -6801,7 +6819,7 @@ export function resolveMethodDeclaration_parameters(
 export function resolveMethodDeclaration_dimensions(
 	value: T.MethodDeclaration.LooseConfig['dimensions']
 ): Admit<T.MethodDeclaration['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
 }
 
 export function resolveMethodDeclaration_throws(
@@ -6815,7 +6833,7 @@ export function resolveMethodDeclaration_throws(
 export function resolveMethodDeclaration_body(
 	value: T.MethodDeclaration.LooseConfig['body']
 ): Admit<T.MethodDeclaration['_body']> {
-	return _resolveOneBranch<T.Block>(value, 'block', undefined, true);
+	return _resolveOneBranch<T.Block>(value, 'block');
 }
 
 export function coerceToMethodDeclaration<const I extends T.MethodDeclaration.Loose>(
@@ -7658,7 +7676,7 @@ export function coerceToEnumConstants(...input: T.EnumConstants.LooseArgs): Retu
 export function resolveExplicitConstructorInvocationArm1_typeArguments(
 	value: T.ExplicitConstructorInvocationArm1.LooseConfig['typeArguments']
 ): Admit<T.ExplicitConstructorInvocationArm1['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments');
 }
 
 export function resolveExplicitConstructorInvocationArm1_constructor_(
@@ -7700,7 +7718,7 @@ export function resolveExplicitConstructorInvocationArm2_object(
 export function resolveExplicitConstructorInvocationArm2_typeArguments(
 	value: T.ExplicitConstructorInvocationArm2.LooseConfig['typeArguments']
 ): Admit<T.ExplicitConstructorInvocationArm2['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments');
 }
 
 export function coerceToExplicitConstructorInvocationArm2<const I extends T.ExplicitConstructorInvocationArm2.Loose>(
@@ -7870,7 +7888,7 @@ export function resolveObjectCreationExpressionArm_primaryExpression(
 export function resolveObjectCreationExpressionArm_typeArguments(
 	value: T.ObjectCreationExpressionArm.LooseConfig['typeArguments']
 ): Admit<T.ObjectCreationExpressionArm['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments');
 }
 
 export function resolveObjectCreationExpressionArm_annotations(
@@ -7904,7 +7922,7 @@ export function resolveObjectCreationExpressionArm_arguments(
 export function resolveObjectCreationExpressionArm_classBody(
 	value: T.ObjectCreationExpressionArm.LooseConfig['classBody']
 ): Admit<T.ObjectCreationExpressionArm['_class_body']> {
-	return _resolveOneBranch<T.ClassBody>(value, 'class_body', undefined, true);
+	return _resolveOneBranch<T.ClassBody>(value, 'class_body');
 }
 
 export function coerceToObjectCreationExpressionArm<const I extends T.ObjectCreationExpressionArm.Loose>(
@@ -7950,7 +7968,7 @@ export function resolveMethodInvocationArm_object(
 export function resolveMethodInvocationArm_typeArguments(
 	value: T.MethodInvocationArm.LooseConfig['typeArguments']
 ): Admit<T.MethodInvocationArm['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments');
 }
 
 export function resolveMethodInvocationArm_property(
@@ -8163,7 +8181,7 @@ export function resolveResourceArm_name(value: T.ResourceArm.LooseConfig['name']
 export function resolveResourceArm_dimensions(
 	value: T.ResourceArm.LooseConfig['dimensions']
 ): Admit<T.ResourceArm['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
 }
 
 export function resolveResourceArm_value(value: T.ResourceArm.LooseConfig['value']): Admit<T.ResourceArm['_value']> {

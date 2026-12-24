@@ -1759,7 +1759,7 @@ elements: the leading options object is split off before it is called.
 // (`altKindDiscriminants`) — no runtime `kindIdFromName` re-resolution.
 ```
 
-A single branch kind at an optional slot resolves through `_resolveOneBranch(value, kind, alt, true)`: the trailing flag marks the slot optional, so an empty array is the slot absent (`undefined`) instead of an elements node the non-empty guard would reject. A required slot passes no flag. A leaf call takes the slot's site last (`_S<n>, '<Kind>.<slot>'`) when the slot has one; a branch call never does, since text sent to a branch becomes a word in that branch's own slot.
+A single branch kind at a slot where an empty array is the slot left out (`shared.ts::emptyArrayIsAbsent`) resolves through `_resolveOneBranch(value, kind, alt, true)`: the trailing flag, `emptyIsAbsent`, turns an empty array into `undefined`. Everywhere else the array builds the kind with nothing in it. A leaf call takes the slot's site last (`_S<n>, '<Kind>.<slot>'`) when the slot has one; a branch call never does, since text sent to a branch becomes a word in that branch's own slot.
 
 ### `packages/codegen/src/emitters/from.ts::altKindDiscriminants`
 
@@ -6791,9 +6791,21 @@ What a one-kind slot's value is built from: the slot that holds the kind whose b
 
 The node kinds the slot takes besides its own (`from.ts::bareNodeKindsOf`), for the slot the input really goes to: the last slot of the wrapper chain, and there the repeated slot of its one kind. The kind that holds that repeated slot is among them, since the slot takes its node through the wrappers above it: rust's `extern` takes a string literal, and the items are the string's parts. A list whose item sits in a wrapper also takes the wrapper's content as an item, as C#'s arguments take an expression, so the wrapper's content slot answers for it, and the kinds that slot holds are among the ids: C#'s property pattern takes a pattern alone.
 
+### `packages/codegen/src/emitters/shared.ts::bareNodesType`
+
+The kinds of `bareNodeKindsAt` as a type: a union of their ids, `never` when there are none, `undefined` when the slot has no filter. A kind's interface carries it as the slot's `__bareNodes__` mark, and its coercer reads the mark there (`BareNodesAt`). A copy folded into the kind it shows as has no interface of its own, so its coercer gets the ids written out.
+
 ### `packages/codegen/src/emitters/shared.ts::emptyArrayIsAbsent`
 
-Whether an empty array at the slot is the slot left out: it is optional, holds one thing, and its default list needs an item. Rust's `parameters([])` is `()`, as `parameters()` is. Where the default list may be empty, an empty array builds the empty list, which can differ from leaving the slot out: python's `body: []` is a block with no statements.
+Whether an empty array at the slot is the slot left out. It is where the slot is optional, holds one thing, and the list the array would build can't stand empty (`standsEmpty`): rust's `parameters([])` is `()`, as `parameters()` is.
+
+Where the list, or the wrapper that holds it, can stand empty, the array builds it with nothing in it, which says something else than no value at all. Java's `body: []` is `{ }` and a method without the key ends in `;`. C#'s `delegate () { }` converts only to a delegate without parameters, and `delegate { }` to any. Setters read an empty array the same way.
+
+A slot of one kind takes an array for that kind if the kind holds a list. Any other sole kind has no use for one, so an empty array there is no value.
+
+### `packages/codegen/src/emitters/shared.ts::standsEmpty`
+
+Whether a node of the kind can be built with nothing in it: a list without a minimum, or a kind whose every slot can be empty (`canBeEmpty`) or holds the one kind that stands empty itself, as typescript's `finally` holds a block. A type parameter list can't, because it needs its list and that list needs an item. `within` holds the kinds being asked about, so a kind that holds its own kind ends the walk.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyTemplateEmission`
 
@@ -9159,6 +9171,10 @@ The rest-parameter type of a list slot's setter (`isListStorage`), or nothing fo
 
 A slot's setter as parts: the accessor `name`, the `input` type text, whether the slot is `optional`, and whether the setter takes the input as `rest` arguments.
 
+### `packages/codegen/src/emitters/factories.ts::valueKindEntry`
+
+The catalog row of the kind a value is stored as, or `undefined` when it is not stored as a kind id. `valueKindIdExpr` writes that row's id and says when there is none.
+
 ### `packages/codegen/src/emitters/factories.ts::valueKindIdExpr`
 
 ```text
@@ -11206,7 +11222,7 @@ The name of a declared form's namespace under its kind's: `T.MemberExpression.Op
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::pinnedReads`
 
-What each slot a form sets reads on the node it builds: the kind id it stores. The form's own `Bound` narrows the slot's reader to it, and a fold's builder takes it as the slot's known read (`foldTypeOfPins`). A slot stored as text is left out, so its reader stays the kind's.
+What each slot a form sets reads on the node it builds: the catalog row of the kind id it stores. The form's own `Bound` narrows the slot's reader to it, and a fold's builder takes it as the slot's known read (`foldTypeOfPins`). A slot stored as text is left out, so its reader stays the kind's.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::bareFormOf`
 
@@ -12517,7 +12533,7 @@ The options a separated list's factory takes, each with the expression a list ow
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotTargets`
 
-The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the slot that holds it, the wrappers around it, and whether a wrapper above it is optional (`empty`). A chain whose items are already wrapped in a list further up is not a target.
+The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the slot that holds it, the wrappers around it, and `emptied`: the wrappers down to the first that can do without what it holds, or `undefined` where each needs it. A list that needs an item gets those wrappers in its spec as `empty`, a call that builds them with nothing inside, and a setter given an empty array uses it. A chain whose items are already wrapped in a list further up is not a target.
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotHints`
 
@@ -12635,7 +12651,7 @@ The storage of a refine form's narrowed slot: the kind id the narrowing literal 
 
 ### `packages/codegen/src/emitters/node-members.ts::seatedSetters`
 
-The setters of a node as its literal writes them, after its seats. A list slot's setter runs through `listSlotWith`, an elements slot's through `elementsWith`, nested once per group the slot seats, each building its own group's configs and passing the rest on. Each key a group seat flattens onto the node gets a setter that runs `seatWith` over the seat's slot setter, and a key that spells its slot replaces that slot's own setter. A seat with no slot setter to wrap, a wrapped list owner among them, adds no keys.
+The setters of a node as its literal writes them, after its seats. A list slot's setter runs through `listSlotWith`, an elements slot's through `elementsWith`, both given the node, since what it holds decides where a given item goes; an elements slot's is nested once per group the slot seats, each building its own group's configs and passing the rest on. Each key a group seat flattens onto the node gets a setter that runs `seatWith` over the seat's slot setter, and a key that spells its slot replaces that slot's own setter. A seat with no slot setter to wrap, a wrapped list owner among them, adds no keys.
 
 ### `packages/codegen/src/emitters/node-members.ts::ownerViewParts`
 
@@ -13115,6 +13131,14 @@ A slot's factory metadata read back from the slot itself: its model name (`slotP
 ### `packages/codegen/src/emitters/membership.ts::membershipKindsOf`
 
 The kinds a value of any of `names` can read as, each once: a supertype's transitive parse kinds (`expandToConcreteParseKinds`), with each enum kind among them replaced by its members (`memberKindsOf`). The enum kind's own id is left out: a read stores the member id and never the enum's, a query walk yields such a node as that member id rather than as a coordinate, and a coordinate's `$type` is the shared stamp, so no value a guard or `ofType` meets has the enum's kind. It is the one membership derivation: the `is` guards' rows in `_members` (so `isMember`, `membersOf` and a query's `ofType` read the same sets), the same rows as types in `KindMembers` (which the guards and a query view's `ofType` narrow through), and the portable flag tables' kinds (`emitPortable`'s `typesOf`, `slotFlagsOf`'s `kindsOf`) all come from it.
+
+### `packages/codegen/src/emitters/membership.ts::nestsIn`
+
+Whether a value of one of `wholes`, the kinds that stand for all a slot holds, can also be found inside it: as its content (`contents`), as an item of a list among them, or as what such an item's transparent wrapper holds. A setter given one such node cannot tell from its kind which was meant, so it asks what the slot holds, and only the slots this names pay for the question.
+
+### `packages/codegen/src/emitters/membership.ts::listNests`
+
+`nestsIn` for a list slot: whether an item of `list` can be of the list's own kind or of another kind the slot takes in its place (`forms`).
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordPlacesOf`
 
@@ -14508,7 +14532,7 @@ Type-checks a probe with tsrs and returns its diagnostics, through `tsrsDiagnost
 
 ### `packages/codegen/src/emitters/factories.ts::hoistedListKind`
 
-The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind and whether a wrapper slot above the list is optional (`empty`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
+The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind, and those of them that can be built without the list (`emptied`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
 
 ### `packages/codegen/src/emitters/factories.ts::chainItemsAt`
 
@@ -14744,7 +14768,7 @@ How a list whose one item always spells its separator treats a `Delimiter.None`,
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
-What a hoisted slot's `$with` setter takes from the emitter: the storage key, the wrapper slot it sets through, whether the holder slot is optional, whether the slot reads as many values (`multiple`), the list spec, the wrap expression, the kind the value may already be, and the placed setter bodies for a whole wrapper and for a list.
+What a hoisted slot's `$with` setter takes from the emitter: the storage key, the wrapper slot it sets through, whether the holder slot is optional, whether the slot reads as many values (`multiple`), the list spec, the wrap expression, the kind the value may already be, whether a wrapper of that kind can hold one of its own (`nests`), and the placed setter bodies for a whole wrapper and for a list.
 
 The setter of a slot with `multiple` turns a lone array into its items before anything else looks at them. A read value then passes straight back, and an empty array empties the slot as no arguments do.
 

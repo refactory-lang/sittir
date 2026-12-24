@@ -30,7 +30,7 @@ describe("a form is the kind's builder with some slots set", () => {
 	it('presets the pinned slots on the builder the engine passes in', async () => {
 		const { wiring, combinators, warnings } = await emit(TWO, PLUS);
 		expect(wiring).toContain("= K.owner$plusForm($at('buildOwner'), TSKindId.Owner, { operator: TSKindId.Plus });");
-		expect(combinators).toContain('_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);');
+		expect(combinators).toContain('_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);');
 		expect(warnings).toEqual([]);
 	});
 
