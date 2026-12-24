@@ -1113,8 +1113,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const slotFunctionStem = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute): string => {
-		const own = arm.slots.filter((route) => route.name === slot.name && buildsOnlyItem(originOf(route)) === buildsOnlyItem(originOf(slot)));
-		const at = [...new Set([...own, ...ownedBy(arm.kind, slot.name)].map(routeKey))].indexOf(routeKey(slot));
+		const at = [...new Set([...arm.slots.filter((route) => route.name === slot.name), ...ownedBy(arm.kind, slot.name)].map(routeKey))].indexOf(routeKey(slot));
 		if (at < 0) return fail(`${slot.name} is no route of arm ${arm.kind}`);
 		const arity = arities.get(slot);
 		return `${armFunctionName(owner, arm)}_${slot.name}${at > 0 ? `$${at}` : ''}${arity === undefined ? '' : `$${arity}`}`;

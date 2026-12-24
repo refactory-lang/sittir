@@ -10662,17 +10662,17 @@ type statement_exec$Slots = {
 	readonly locals: statement_exec$177_locals$Item;
 };
 type statement_if$Slots = {
-	readonly alternative: statement_if$156_alternative$Item;
+	readonly alternative: statement_if$156_alternative$1$Item;
 	readonly condition: statement_if$156_condition$Item;
 	readonly statements: statement_if$156_statements$Item;
 };
 type statement_if$156_157$Slots = {
-	readonly alternative: statement_if$156_alternative$Item | statement_if$157_alternative$Item;
+	readonly alternative: statement_if$156_alternative$1$Item | statement_if$157_alternative$1$Item;
 	readonly condition: statement_if$156_condition$Item | statement_if$157_condition$Item;
 	readonly statements: statement_if$156_statements$Item | statement_if$157_statements$Item;
 };
 type statement_if$157$Slots = {
-	readonly alternative: statement_if$157_alternative$Item;
+	readonly alternative: statement_if$157_alternative$1$Item;
 	readonly condition: statement_if$157_condition$Item;
 	readonly statements: statement_if$157_statements$Item;
 };
@@ -75371,10 +75371,10 @@ const statement_global$175_names = (value: statement_global$175_names$Item) => {
 			return unbuilt('statement.global.names', value);
 	}
 };
-type statement_if$156_alternative$Item =
+type statement_if$156_alternative$1$Item =
 	| _I55
 	| PythonMap['narrowings']['statement.if']['alternative']['expression.lambda'];
-const statement_if$156_alternative = (value: statement_if$156_157$Slots['alternative']) => {
+const statement_if$156_alternative$1 = (value: statement_if$156_157$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'break':
@@ -76931,10 +76931,10 @@ const statement_if$156_statements = (value: statement_if$156_157$Slots['statemen
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_if$157_alternative$Item =
+type statement_if$157_alternative$1$Item =
 	| _I55
 	| PythonMap['narrowings']['statement.if']['alternative']['expression.lambda'];
-const statement_if$157_alternative = (value: statement_if$156_157$Slots['alternative']) => {
+const statement_if$157_alternative$1 = (value: statement_if$156_157$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'break':
@@ -91534,8 +91534,8 @@ const statement_if$156 = (
 				: b.elseClause(
 						b.suiteBlock(
 							b.block(
-								statement_if$156_alternative(alternative$first),
-								...alternative$rest.map(statement_if$156_alternative)
+								statement_if$156_alternative$1(alternative$first),
+								...alternative$rest.map(statement_if$156_alternative$1)
 							)
 						)
 					)
@@ -91581,8 +91581,8 @@ const statement_if$157 = (
 				: b.elseClause(
 						b.suiteBlock(
 							b.block(
-								statement_if$157_alternative(alternative$first),
-								...alternative$rest.map(statement_if$157_alternative)
+								statement_if$157_alternative$1(alternative$first),
+								...alternative$rest.map(statement_if$157_alternative$1)
 							)
 						)
 					)

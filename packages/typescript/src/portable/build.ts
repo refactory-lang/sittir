@@ -149243,7 +149243,7 @@ const statement_if$211_alternative = (value: statement_if$Slots['alternative']) 
 			return unbuilt('statement.if.alternative', value);
 	}
 };
-const statement_if$211_alternative$only = (
+const statement_if$211_alternative$1$only = (
 	value: ArmInput<PathInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>['alternative']
 ) => {
 	if (!listed(value) || value.length !== 1) return undefined;
@@ -176046,7 +176046,7 @@ const statement_if$211 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	{
-		const alternative$only = statement_if$211_alternative$only(input.alternative);
+		const alternative$only = statement_if$211_alternative$1$only(input.alternative);
 		if (alternative$only !== undefined)
 			return b.ifStatement({
 				condition: statement_if$211_condition(input.condition),
