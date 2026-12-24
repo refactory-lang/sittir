@@ -67,21 +67,22 @@ const ringOfPicks = (length: number): BuildInput => {
 };
 
 const containedTwice = (): BuildInput => {
-	const [HOLDER, ITEM, NOTE, PLAIN, FRAMED] = [1, 2, 3, 4, 5];
+	const [HOLDER, ITEM, NOTE, MARK, PLAIN, FRAMED] = [1, 2, 3, 4, 5, 6];
 	const itemIn = (builder: string, note: PortableSlotRoute): Omit<PortableSeat, 'at'> => ({ kinds: [ITEM], within: [{ builder, key: 'content', slots: [note] }] });
 	return inputOf(
 		{
-			builders: { holder: 'config', item: 'nullary', note: 'nullary', plain: 'config', framed: 'config', frame: 'config' },
+			builders: { holder: 'config', item: 'nullary', note: 'nullary', mark: 'nullary', plain: 'config', framed: 'config', frame: 'config' },
 			paths: {
 				holder: {
 					root: true,
-					arms: [armOf(HOLDER, 'holder', routeOf(HOLDER, 'first', itemIn('plain', slotOf(PLAIN, 'note', NOTE))), routeOf(HOLDER, 'second', itemIn('framed', routeOf(FRAMED, 'note', { kinds: [NOTE], within: [{ builder: 'frame', key: 'inner' }] }))))]
+					arms: [armOf(HOLDER, 'holder', routeOf(HOLDER, 'first', itemIn('plain', slotOf(PLAIN, 'note', NOTE, MARK))), routeOf(HOLDER, 'second', itemIn('framed', routeOf(FRAMED, 'note', { kinds: [NOTE], within: [{ builder: 'frame', key: 'inner' }] }))))]
 				},
 				item: { root: true, arms: [armOf(ITEM, 'item')] },
-				note: { root: true, arms: [armOf(NOTE, 'note')] }
+				note: { root: true, arms: [armOf(NOTE, 'note')] },
+				mark: { root: true, arms: [armOf(MARK, 'mark')] }
 			}
 		},
-		{ holder: { first: exactOf('item'), second: exactOf('item') }, item: { note: { ...exactOf('note'), optional: true } } }
+		{ holder: { first: exactOf('item'), second: exactOf('item') }, item: { note: { ...exactOf('note', 'mark'), optional: true } } }
 	);
 };
 
@@ -122,12 +123,17 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the functions of paths that ho
 		expect(diagnostics).toEqual([]);
 	}, 150_000);
 
-	it('are one for each container, where two containers hold a slot of the same name in their own ways', () => {
+	it('are one for each container, where two containers hold a slot of the same name in their own ways, and what only one of them takes gets a diagnostic', () => {
 		const { text, diagnostics } = runThroughPin(emitProbe('src/portable/build.ts', containedTwice()));
 		expect(text).toContain('b.plain({ content: item$2(value), note: value.note === undefined ? missing(\'item.note\') : item$2_note(value.note) })');
 		expect(text).toContain('b.framed({ content: item$2(value), note: value.note === undefined ? missing(\'item.note\') : item$2_note$1(value.note) })');
-		expect(text.match(/case 'note':\n.*;/g)).toEqual(["case 'note':\n      return note$3(value);", "case 'note':\n      return b.frame({ inner: note$3(value) });"]);
-		expect(diagnostics).toEqual([]);
+		expect(text.match(/case '(?:note|mark)':\n.*;/g)).toEqual([
+			"case 'note':\n      return note$3(value);",
+			"case 'mark':\n      return mark$4(value);",
+			"case 'note':\n      return b.frame({ inner: note$3(value) });",
+			"case 'mark':\n      return unbuilt('item.note', value);"
+		]);
+		expect(diagnostics).toEqual([expect.objectContaining({ code: 'portable-emit-unplaced-arm', path: 'item', slot: 'note', message: expect.stringMatching(/^mark /) })]);
 	}, 150_000);
 
 	it('write each case of a wide slot once, though each case stops its function until the arm it names is written', () => {

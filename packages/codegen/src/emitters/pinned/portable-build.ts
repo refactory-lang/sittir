@@ -465,7 +465,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		};
 	const origins = new WeakMap<PortableSlotRoute, PortableSlotRoute>();
 	const originOf = (route: PortableSlotRoute): PortableSlotRoute => origins.get(route) ?? route;
-	const routeKey = (route: PortableSlotRoute): string => JSON.stringify([originOf(route).steps, originOf(route).seats]);
+	const routeKey = (route: PortableSlotRoute): string => JSON.stringify(originOf(route));
 	const derived = (route: PortableSlotRoute, changes: Partial<PortableSlotRoute>): PortableSlotRoute => {
 		const made = { ...route, ...changes };
 		origins.set(made, originOf(route));
@@ -919,7 +919,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return leaves.length === 0 ? choices : [...choices, { seat: leaves[0]! }];
 	};
 
-	const stringBranch = (owner: string, holder: PortableBuildArm, exact: PortableEmitSlot, slot: PortableSlotRoute, skip: number, value: Expression, every: readonly PortableSeat[], texted: boolean): Statement[] | undefined => {
+	const stringBranch = (owner: string, holder: PortableBuildArm, exact: PortableEmitSlot, slot: PortableSlotRoute, skip: number, value: Expression, texted: boolean): Statement[] | undefined => {
 		const seats = textSeatsOf(slot, skip);
 		if (!placesText(seats, texted)) return undefined;
 		const tokens = tokensOf(seats);
@@ -1122,7 +1122,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const slotFunction = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, skip: number, seats = slot.seats): string => {
 		if (seats.some((seat) => seat.final === true) && seats.some((seat) => seat.many === true && seat.final !== true)) return fail(`${slot.name}, a list whose last position is its own, built by one function for every item`);
 		const name = `${slotFunctionStem(owner, arm, slot)}${seats.some((seat) => seat.final === true) ? '$last' : skip === 0 ? '' : '$item'}`;
-		return uses(slotFunctions.has(name) ? name : tracked(name, () => slotFunctionOf(name, owner, arm, readSeated(derived(slot, { seats })), skip, seatsNamed(arm, slot.name))));
+		const own = builtSlotsOf(arm).filter((route) => route.name === slot.name);
+		const every = (own.length === 0 ? [originOf(slot)] : own).flatMap((route) => route.seats);
+		return uses(slotFunctions.has(name) ? name : tracked(name, () => slotFunctionOf(name, owner, arm, readSeated(derived(slot, { seats })), skip, every)));
 	};
 
 	const textFunction = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, builder: string): Primary => {
@@ -1133,7 +1135,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			tracked(name, () => {
 				const held = derived(slot, { seats });
 				const at = exactSlotOf(owner, arm, held);
-				const placed = stringBranch(owner, arm, at.exact, held, 0, id('value'), seats, at.texted) ?? fail(`${slot.name} seats no text in ${builder}`);
+				const placed = stringBranch(owner, arm, at.exact, held, 0, id('value'), at.texted) ?? fail(`${slot.name} seats no text in ${builder}`);
 				slotFunctions.set(name, [constant(name, arrow('value', 'string', block(...placed)))]);
 			});
 		return id(uses(name));
@@ -1251,7 +1253,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const statements: Statement[] = [];
 		if (takesHoles(slot) && (slot.multiple || skip > 0)) statements.push(when(binary(value, '===', 'null'), ret('null')));
 		const part = partOf(slot);
-		const text = stringBranch(owner, arm, at.exact, slot, skip, part === undefined ? value : dot(value, '$value'), every, at.texted);
+		const text = stringBranch(owner, arm, at.exact, slot, skip, part === undefined ? value : dot(value, '$value'), at.texted);
 		if (part === undefined) statements.push(when(typeIs(value, 'string'), block(...(text ?? [untexted(`${owner}.${slot.name}`, value)]))));
 		else statements.push(when(typeIs(value, 'string'), untexted(`${owner}.${slot.name}`, value)), when(partIs(value, part), block(...(text ?? [untexted(`${owner}.${slot.name}`, dot(value, '$value'))]))));
 		for (const held of at.parted) if (held !== part) statements.push(when(partIs(value, held), unbuilt(`${owner}.${slot.name}`, value)));
