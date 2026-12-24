@@ -1,7 +1,7 @@
 import { createEngine } from '@sittir/common';
 import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
-import { calleeOf, GRAMMARS, isNode, written, type Builder, type Node, type Root } from './typed-calls.ts';
+import { calleeOf, GRAMMARS, isNode, outcomeOf, written, type Builder, type Node, type Root } from './typed-calls.ts';
 
 describe.each(GRAMMARS)('a builder given one node of another kind (%s)', (grammar) => {
 	it.each(['compileTimeOnly', 'runtime'] as const)('holds it or throws, and never returns or drops it (%s)', async (verifyStructure) => {
@@ -39,5 +39,28 @@ describe.each(GRAMMARS)('a builder given one node of another kind (%s)', (gramma
 			}
 		}
 		expect({ returned: [...returned], dropped: [...dropped] }).toEqual({ returned: [], dropped: [] });
+	}, 240_000);
+
+	it.each(['object', 'arena'] as const)('takes as its own every node its guard takes, a form of a choice among them (%s storage)', async (nodeStorage) => {
+		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
+		using engine = await createEngine(lang, { nodeStorage });
+		const names = new Map(Object.entries(engine.kinds as unknown as Record<string, number>).map(([name, kind]) => [kind, name]));
+		const builders = engine.build as unknown as Record<string, Builder | undefined>;
+		const guards = Object.entries(engine.is as unknown as Record<string, ((node: Node) => boolean) | undefined>).filter(([name, guard]) => typeof guard === 'function' && typeof builders[name] === 'function');
+		const refused = new Set<string>();
+		let taken = 0;
+		for (const entry of loadCorpusEntries(grammar)) {
+			const root = engine.parse(entry.source) as unknown as Root;
+			for (const node of [root, ...root.$query().$descendants]) {
+				for (const [name, guard] of guards) {
+					if (guard!(node) !== true) continue;
+					taken++;
+					const outcome = outcomeOf(() => builders[name]!(node as never));
+					if (outcome.includes('a node of its own kind')) refused.add(`${name}: ${names.get(node.$type)} ${outcome}`);
+				}
+			}
+		}
+		expect(taken).toBeGreaterThan(0);
+		expect([...refused]).toEqual([]);
 	}, 240_000);
 });

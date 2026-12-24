@@ -664,9 +664,22 @@ function wrapMissingNode$with(node: Held, setter: string, args: readonly unknown
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.MissingNode['_name']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapMissingNode({ ...$edited(data), _name: admitSlot(handle, TSKindId.MissingNode, 'name', v) }, tree)
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.String as const,
+							items: 'stringContent',
+							optional: true,
+							make: RAW.buildString,
+							arrays: true
+						},
+						(v: NonNullable<T.MissingNode['_name']>) =>
+							wrapMissingNode({ ...$edited(data), _name: admitSlot(handle, TSKindId.MissingNode, 'name', v) }, tree)
+					)
 				)
 			);
 		case 'elements':
@@ -720,9 +733,22 @@ function wrapAnonymousNode$with(node: Held, setter: string, args: readonly unkno
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.AnonymousNode['_name']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapAnonymousNode({ ...$edited(data), _name: admitSlot(handle, TSKindId.AnonymousNode, 'name', v) }, tree)
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.String as const,
+							items: 'stringContent',
+							optional: false,
+							make: RAW.buildString,
+							arrays: true
+						},
+						(v: NonNullable<T.AnonymousNode['_name']>) =>
+							wrapAnonymousNode({ ...$edited(data), _name: admitSlot(handle, TSKindId.AnonymousNode, 'name', v) }, tree)
+					)
 				)
 			);
 		case 'elements':
@@ -1290,11 +1316,24 @@ function wrapNamedNodeSupertyped$with(node: Held, setter: string, args: readonly
 				)
 			);
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.NamedNodeSupertyped['_name']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapNamedNodeSupertyped(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.NamedNodeSupertyped, 'name', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.ImmediateString as const,
+							items: 'stringContent',
+							optional: false,
+							make: RAW.buildImmediateString,
+							arrays: true
+						},
+						(v: NonNullable<T.NamedNodeSupertyped['_name']>) =>
+							wrapNamedNodeSupertyped(
+								{ ...$edited(data), _name: admitSlot(handle, TSKindId.NamedNodeSupertyped, 'name', v) },
+								tree
+							)
 					)
 				)
 			);

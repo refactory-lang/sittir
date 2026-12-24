@@ -255,17 +255,45 @@ function wrapMacroRule$with(node: Held, setter: string, args: readonly unknown[]
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'matcher':
-			return applySetter(args, (v: NonNullable<T.MacroRule['_matcher']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapMacroRule({ ...$edited(data), _matcher: admitSlot(handle, TSKindId.MacroRule, 'matcher', v) }, tree)
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'matcher',
+							kind: TSKindId.ParenTokenTreeMacro as const,
+							items: 'tokens',
+							nests: true,
+							optional: false,
+							make: RAW.buildParenTokenTreeMacro,
+							arrays: true
+						},
+						(v: NonNullable<T.MacroRule['_matcher']>) =>
+							wrapMacroRule({ ...$edited(data), _matcher: admitSlot(handle, TSKindId.MacroRule, 'matcher', v) }, tree)
+					)
 				)
 			);
 		case 'transcriber':
-			return applySetter(args, (v: NonNullable<T.MacroRule['_transcriber']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapMacroRule(
-						{ ...$edited(data), _transcriber: admitSlot(handle, TSKindId.MacroRule, 'transcriber', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'transcriber',
+							kind: TSKindId.ParenTokenTreeMacro as const,
+							items: 'tokens',
+							nests: true,
+							optional: false,
+							make: RAW.buildParenTokenTreeMacro,
+							arrays: true
+						},
+						(v: NonNullable<T.MacroRule['_transcriber']>) =>
+							wrapMacroRule(
+								{ ...$edited(data), _transcriber: admitSlot(handle, TSKindId.MacroRule, 'transcriber', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -1339,9 +1367,28 @@ function wrapEnumVariant$with(node: Held, setter: string, args: readonly unknown
 				)
 			);
 		case 'body':
-			return applySetter(args, (v: NonNullable<T.EnumVariant['_body']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapEnumVariant({ ...$edited(data), _body: admitSlot(handle, TSKindId.EnumVariant, 'body', v) }, tree)
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'body',
+							kind: TSKindId.FieldDeclarationList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => RAW.buildFieldDeclarationList(),
+							make: RAW.buildFieldDeclarationList,
+							element: {
+								keys: ['attributeItems', 'fieldDeclaration'],
+								make: RAW.buildAttributedFieldDeclaration,
+								wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
+							},
+							arrays: true
+						},
+						(v: NonNullable<T.EnumVariant['_body']>) =>
+							wrapEnumVariant({ ...$edited(data), _body: admitSlot(handle, TSKindId.EnumVariant, 'body', v) }, tree)
+					)
 				)
 			);
 		case 'value':
@@ -4305,11 +4352,25 @@ function wrapUseDeclaration$with(node: Held, setter: string, args: readonly unkn
 				TSKindId.VisibilityModifier
 			);
 		case 'argument':
-			return applySetter(args, (v: NonNullable<T.UseDeclaration['_argument']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapUseDeclaration(
-						{ ...$edited(data), _argument: admitSlot(handle, TSKindId.UseDeclaration, 'argument', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'argument',
+							kind: TSKindId.UseList as const,
+							items: 'useClauses',
+							nests: true,
+							optional: false,
+							make: RAW.buildUseList,
+							arrays: true
+						},
+						(v: NonNullable<T.UseDeclaration['_argument']>) =>
+							wrapUseDeclaration(
+								{ ...$edited(data), _argument: admitSlot(handle, TSKindId.UseDeclaration, 'argument', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -4699,9 +4760,30 @@ function wrapParameters$with(node: Held, setter: string, args: readonly unknown[
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (v: NonNullable<T.Parameters['_elements']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapParameters({ ...$edited(data), _elements: admitSlot(handle, TSKindId.Parameters, 'elements', v) }, tree)
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'elements',
+							kind: TSKindId.ParametersElements as const,
+							items: 'items',
+							optional: true,
+							make: RAW.buildParametersElements,
+							element: {
+								keys: ['attributeItem', 'content'],
+								make: RAW.buildAttributedParameter,
+								wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+							},
+							arrays: true
+						},
+						(v: NonNullable<T.Parameters['_elements']>) =>
+							wrapParameters(
+								{ ...$edited(data), _elements: admitSlot(handle, TSKindId.Parameters, 'elements', v) },
+								tree
+							)
+					)
 				)
 			);
 	}
@@ -6275,11 +6357,25 @@ function wrapMacroInvocation$with(node: Held, setter: string, args: readonly unk
 				)
 			);
 		case 'arguments':
-			return applySetter(args, (v: NonNullable<T.MacroInvocation['_arguments']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapMacroInvocation(
-						{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.MacroInvocation, 'arguments', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'arguments',
+							kind: TSKindId.DelimTokenTreeParen as const,
+							items: 'tokens',
+							nests: true,
+							optional: false,
+							make: RAW.buildDelimTokenTreeParen,
+							arrays: true
+						},
+						(v: NonNullable<T.MacroInvocation['_arguments']>) =>
+							wrapMacroInvocation(
+								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.MacroInvocation, 'arguments', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -13491,22 +13587,37 @@ function wrapAttributeInput$with(node: Held, setter: string, args: readonly unkn
 				)
 			);
 		case 'arguments':
-			return applySetter(args, (v: NonNullable<T.AttributeInput['_arguments']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					fillsSlot(v)
-						? wrapAttributeInput(
-								{
-									...$edited(data),
-									_value: undefined,
-									_arguments: admitSlot(handle, TSKindId.AttributeInput, 'arguments', v)
-								},
-								tree
-							)
-						: (refuseLostArm(node, handle, '_arguments', false),
-							wrapAttributeInput(
-								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.AttributeInput, 'arguments', v) },
-								tree
-							))
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'arguments',
+							kind: TSKindId.DelimTokenTreeParen as const,
+							items: 'tokens',
+							nests: true,
+							optional: true,
+							empty: () => RAW.buildDelimTokenTreeParen(),
+							make: RAW.buildDelimTokenTreeParen,
+							arrays: true
+						},
+						(v: NonNullable<T.AttributeInput['_arguments']>) =>
+							fillsSlot(v)
+								? wrapAttributeInput(
+										{
+											...$edited(data),
+											_value: undefined,
+											_arguments: admitSlot(handle, TSKindId.AttributeInput, 'arguments', v)
+										},
+										tree
+									)
+								: (refuseLostArm(node, handle, '_arguments', false),
+									wrapAttributeInput(
+										{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.AttributeInput, 'arguments', v) },
+										tree
+									))
+					)
 				)
 			);
 	}
@@ -19445,9 +19556,26 @@ function wrapMacroType$with(node: Held, setter: string, args: readonly unknown[]
 				)
 			);
 		case 'arguments':
-			return applySetter(args, (v: NonNullable<T.MacroType['_arguments']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapMacroType({ ...$edited(data), _arguments: admitSlot(handle, TSKindId.MacroType, 'arguments', v) }, tree)
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'arguments',
+							kind: TSKindId.DelimTokenTreeParen as const,
+							items: 'tokens',
+							nests: true,
+							optional: false,
+							make: RAW.buildDelimTokenTreeParen,
+							arrays: true
+						},
+						(v: NonNullable<T.MacroType['_arguments']>) =>
+							wrapMacroType(
+								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.MacroType, 'arguments', v) },
+								tree
+							)
+					)
 				)
 			);
 	}
@@ -19585,11 +19713,25 @@ function wrapMacroPattern$with(node: Held, setter: string, args: readonly unknow
 				)
 			);
 		case 'arguments':
-			return applySetter(args, (v: NonNullable<T.MacroPattern['_arguments']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapMacroPattern(
-						{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.MacroPattern, 'arguments', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'arguments',
+							kind: TSKindId.DelimTokenTreeParen as const,
+							items: 'tokens',
+							nests: true,
+							optional: false,
+							make: RAW.buildDelimTokenTreeParen,
+							arrays: true
+						},
+						(v: NonNullable<T.MacroPattern['_arguments']>) =>
+							wrapMacroPattern(
+								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.MacroPattern, 'arguments', v) },
+								tree
+							)
 					)
 				)
 			);

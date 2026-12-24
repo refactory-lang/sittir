@@ -547,6 +547,7 @@ interface ListSlotSpec {
 	readonly element?: ElementConfig;
 	readonly forms?: readonly number[];
 	readonly units?: readonly number[];
+	readonly arrays?: true;
 }
 
 type Members = Record<string, (...args: unknown[]) => unknown>;
@@ -730,7 +731,7 @@ export function listSlotWith(
 	set: (...args: never[]) => unknown
 ): unknown {
 	const run = set as (...args: unknown[]) => unknown;
-	return (args.length === 0 && spec.optional) || leavesOut(args, spec) ? run() : run(listSlotValue(args, spec, node, spec.slot));
+	return (args.length === 0 && (spec.optional || spec.arrays === true)) || leavesOut(args, spec) ? run() : run(listSlotValue(args, spec, node, spec.slot));
 }
 
 const isEmptyArray = (args: readonly unknown[]): boolean => args.length === 1 && Array.isArray(args[0]) && args[0].length === 0;
@@ -747,7 +748,7 @@ function isWholeListSlotValue(value: unknown, spec: Omit<ListSlotSpec, 'slot'>):
 function listSlotValue(args: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'>, holder?: object, slot?: string): unknown {
 	const make = spec.make as (...args: unknown[]) => unknown;
 	if (args.length === 0) return make();
-	const whole = args.length === 1 && isWholeListSlotValue(args[0], spec);
+	const whole = args.length === 1 && (spec.arrays === true ? !Array.isArray(args[0]) : isWholeListSlotValue(args[0], spec));
 	if (whole && !(spec.nests === true && couldHold(holder, args[0]))) return args[0];
 	const held = holder === undefined ? undefined : readSlot(holder, slot!);
 	const list = isNodeOfKind(held, spec.kind) ? (held as object) : undefined;
@@ -869,6 +870,10 @@ export function isNodeValue(v: unknown): v is AnyUntypedNode | NodeCoordinate {
 
 export function isNodeOfKind(v: unknown, kind: number): boolean {
 	return (v as { readonly $type?: unknown } | null | undefined)?.$type === kind && isNodeValue(v);
+}
+
+export function nodeOfKind(v: unknown, kind: number): unknown {
+	return isNodeOfKind(v, kind) ? v : undefined;
 }
 
 export function ownNode(v: unknown, kind: number, builder: string): unknown {

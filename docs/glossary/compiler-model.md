@@ -7298,6 +7298,10 @@ empty or a stutter of its group's name.
 
 The flattened variant parents, as stamped on the node map (`deriveFlattenedVariantParents`).
 
+### `packages/codegen/src/compiler/model/ir-surface.ts::otherFormsOf`
+
+The forms of a choice that its builder doesn't build: every form, those of a choice nested in it included, but the default one the builder goes to. A form stored as its kind id has no node and is left out. The choice's route takes a node of any of them as its own (`choiceBuilder`).
+
 ### `packages/codegen/src/compiler/model/ir-surface.ts::armRoutesOf`
 
 The arm routes, as stamped on the node map (`deriveArmRoutes`).
@@ -7954,7 +7958,14 @@ compound, the element slot for a list, nothing for anything else.
 
 ### `packages/codegen/src/compiler/model/from.ts::bareNodeKindsOf`
 
-The node kinds a slot of several kinds takes besides those it holds: each that one of the slot's kinds is chosen for and that ends in a place which holds it. The kind chosen is the only one that takes the node and writes nothing of its own (`kindsTakenAlone`), else the only one that takes it bare (`bareAccepts`), else the slot's declared default when that takes it and is no list (`kindsTakenByDefault`). The builder routes such a node to that kind, whose own slot then routes it again, so both steps are asked here: a node for which no kind can be chosen, or that the chosen kind can't place in turn, is left out. TypeScript's assignment target is the second case, since a unary expression could go into an object pattern or a non-null expression, both of which a target may be. `undefined` for a slot of one kind, which wraps whatever its kind's own slot takes.
+The node kinds a slot of several kinds takes besides those it holds: each that one of the slot's kinds is chosen for and that ends in a place which holds it. The kind is chosen in this order, and the generated `_placeKind` goes by the same one:
+
+1. the only kind that takes the node and writes nothing of its own (`kindsTakenAlone`);
+2. the only kind that takes it bare (`kindsTakenBare`);
+3. the slot's declared default, when that takes it and holds no list (`kindsTakenByDefault`);
+4. the kind an array builds at the slot (`arrayKindAt`), when the node can be one of its items (`kindsTakenAsItem`): the node alone is then a list of one.
+
+The builder routes such a node to that kind, whose own slot then routes it again, so both steps are asked here: a node for which no kind can be chosen, or that the chosen kind can't place in turn, is left out. TypeScript's assignment target is the second case, since a unary expression could go into an object pattern or a non-null expression, both of which a target may be. Where the slot holds a kind only in a narrower form, the form decides what it takes (`narrowerFormsAt`). `undefined` for a slot of one kind, which wraps whatever its kind's own slot takes.
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenAlone`
 
@@ -7964,7 +7975,53 @@ The model asks it to choose a slot's kind for a node or a text, and the coercer 
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByDefault`
 
-What a kind takes when it is a slot's declared default and nothing else decides: everything it takes bare, with or without text of its own. It is empty for a kind that holds a list, because such a default says which kind an array builds, not where a lone node goes.
+What a kind takes when it is a slot's declared default and nothing else decides: everything it takes bare, with or without text of its own. It is empty for a kind that holds a list, because such a default says which kind an array builds. A lone node goes there as the array's one item, by the step after this one (`kindsTakenAsItem`).
+
+### `packages/codegen/src/compiler/model/from.ts::kindsTakenBare`
+
+The kinds a node may have to go into `kind` bare, by whatever steps its own slot takes. For a kind of the grammar it is what the model stamped (`bareAccepts`); for a narrower form of one it is worked out from the form's own slots and kept per node map, since a form takes less than its kind.
+
+A kind that folds a fixed word (`foldsFixedWord`: java's `qualified_this`, typescript's `for_declaration_var_kind`) takes nothing bare. A lone node can't say whether the word is there, so taking it would add or drop the word without a trace.
+
+### `packages/codegen/src/compiler/model/from.ts::kindsTakenAsItem`
+
+The kinds a node may have to be one item of the list `list` builds, following each kind on the way down to where the node is held. It is the last step of placing a node (`bareNodeKindsOf`), so a node counts only if every slot on that way can choose a kind for it. The generated `_takesAsItem` holds the same answer as code.
+
+### `packages/codegen/src/compiler/model/from.ts::wrapsChildren`
+
+Whether a kind can be built from its children alone: a list, or a kind whose factory takes them directly (`classifyChildFactorySurface`). Hidden kinds that users never see, kinds folded into another, and kinds without a factory are left out. `shared.ts::isWrapChildrenKind` adds that the kind has an id.
+
+### `packages/codegen/src/compiler/model/from.ts::arrayKindAt`
+
+The kind an array builds at a slot: the slot's only kind with a structure, or its declared default where there are several, if that kind takes an array. A kind takes one when what its builder holds is a list, when its only slot repeats, or when its only slot takes an array in turn. `undefined` where an array says nothing: the types refuse it and the build throws.
+
+This is the one place that decides it. The loose types, the coercers, the setters and the empty-array rule all ask here, so a setter takes the arrays its builder takes and no others. A slot that holds one list among kinds of equal rank has no array kind, though only one of them could be built from items: at python's type slots that kind is the union type, so `[a, b]` would mean `a | b` without anyone having said so.
+
+### `packages/codegen/src/compiler/model/from.ts::arrayFormAt`
+
+The form the slot holds its array kind in, when that form takes fewer items than the kind does. `undefined` where the slot holds the kind whole, or in a form that takes every item. The types ask it so that an array offers the items the form can hold (`types.ts::bareArrayType`).
+
+### `packages/codegen/src/compiler/model/from.ts::defaultArrayKind`
+
+`arrayKindAt` for the slot's declared default only. The loose types ask it to write `BareArray` for a slot whose default the interface can't show; at a slot with one kind that has a structure, the types find the arrays by themselves.
+
+### `packages/codegen/src/compiler/model/from.ts::SlotArms`
+
+What placing a value at a slot goes by: the kinds the slot holds, sorted into leaves and kinds with a structure, the declared default, the kind an array builds there (`list`), and the narrower forms the slot holds some kinds in (`forms`). `armsOf` reads it off a slot.
+
+### `packages/codegen/src/compiler/model/from.ts::armsOf`
+
+The facts a slot places a value by (`SlotArms`). The slot of a list's items is read the same way as any other, so a node is placed by one rule at every level.
+
+### `packages/codegen/src/compiler/model/from.ts::narrowerFormsAt`
+
+The kinds a slot holds only in a narrower form, each with the forms, whether it names them itself or through a supertype: an embedded field of go's holds a pointer type only as the form that may stand there, and a rust macro's matcher holds its token trees only as the forms with matcher tokens in them. Such a form takes less than its kind, so what the slot takes bare is asked of the form. A kind the slot also holds whole is not listed.
+
+### `packages/codegen/src/compiler/model/from.ts::takerFormsAt`
+
+The form each of a slot's structured kinds decides by, in the slot's order, or `undefined` where the forms choose the same kind for every node as the kinds themselves do. The coercers pass it to `_placeKind`, which then looks up a form's row and still builds the kind. A kind whose forms together take all it takes decides by itself.
+
+A slot that holds one kind in several forms that together take less than it halts codegen (`slot-forms-of-one-kind`): a node put there could go into one of them, and nothing says which.
 
 ### `packages/codegen/src/compiler/model/from.ts::holdsList`
 

@@ -1491,14 +1491,27 @@ function wrapTemplateExpression$with(node: Held, setter: string, args: readonly 
 				)
 			);
 		case 'templateArgument':
-			return applySetter(args, (v: NonNullable<T.TemplateExpression['_template_argument']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapTemplateExpression(
+					listSlotWith(
+						node,
+						args,
 						{
-							...$edited(data),
-							_template_argument: admitSlot(handle, TSKindId.TemplateExpression, 'templateArgument', v)
+							slot: 'templateArgument',
+							kind: TSKindId.StringLiteralLine as const,
+							items: 'elements',
+							optional: false,
+							make: RAW.buildStringLiteralLine,
+							arrays: true
 						},
-						tree
+						(v: NonNullable<T.TemplateExpression['_template_argument']>) =>
+							wrapTemplateExpression(
+								{
+									...$edited(data),
+									_template_argument: admitSlot(handle, TSKindId.TemplateExpression, 'templateArgument', v)
+								},
+								tree
+							)
 					)
 				)
 			);
@@ -3715,11 +3728,27 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 				handle,
 				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.TryWithResourcesStatement['_resources']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapTryWithResourcesStatement(
-								{ ...$edited(data), _resources: admitSlot(handle, TSKindId.TryWithResourcesStatement, 'resources', v) },
-								tree
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'resources',
+									kind: TSKindId.ResourceSpecification as const,
+									items: 'resources',
+									optional: false,
+									make: RAW.buildResourceSpecification,
+									arrays: true
+								},
+								(v: NonNullable<T.TryWithResourcesStatement['_resources']>) =>
+									wrapTryWithResourcesStatement(
+										{
+											...$edited(data),
+											_resources: admitSlot(handle, TSKindId.TryWithResourcesStatement, 'resources', v)
+										},
+										tree
+									)
 							)
 						)
 					),
@@ -3792,14 +3821,28 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 				)
 			);
 		case 'finallyClause':
-			return applySetter(args, (v: NonNullable<T.TryWithResourcesStatement['_finally_clause']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapTryWithResourcesStatement(
+					listSlotWith(
+						node,
+						args,
 						{
-							...$edited(data),
-							_finally_clause: admitSlot(handle, TSKindId.TryWithResourcesStatement, 'finallyClause', v)
+							slot: 'finallyClause',
+							kind: TSKindId.FinallyClause as const,
+							items: 'block',
+							optional: true,
+							empty: () => RAW.buildFinallyClause(),
+							make: RAW.buildFinallyClause,
+							arrays: true
 						},
-						tree
+						(v: NonNullable<T.TryWithResourcesStatement['_finally_clause']>) =>
+							wrapTryWithResourcesStatement(
+								{
+									...$edited(data),
+									_finally_clause: admitSlot(handle, TSKindId.TryWithResourcesStatement, 'finallyClause', v)
+								},
+								tree
+							)
 					)
 				)
 			);
@@ -3905,11 +3948,24 @@ function wrapResourceSpecification$with(node: Held, setter: string, args: readon
 				handle,
 				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.ResourceSpecification['_resources']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapResourceSpecification(
-								{ ...$edited(data), _resources: admitSlot(handle, TSKindId.ResourceSpecification, 'resources', v) },
-								tree
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'resources',
+									kind: TSKindId.Resources as const,
+									items: 'items',
+									optional: false,
+									make: RAW.buildResources,
+									arrays: true
+								},
+								(v: NonNullable<T.ResourceSpecification['_resources']>) =>
+									wrapResourceSpecification(
+										{ ...$edited(data), _resources: admitSlot(handle, TSKindId.ResourceSpecification, 'resources', v) },
+										tree
+									)
 							)
 						)
 					),
@@ -4583,11 +4639,25 @@ function wrapElementValuePair$with(node: Held, setter: string, args: readonly un
 				)
 			);
 		case 'value':
-			return applySetter(args, (v: NonNullable<T.ElementValuePair['_value']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapElementValuePair(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ElementValuePair, 'value', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'value',
+							kind: TSKindId.ElementValueArrayInitializer as const,
+							items: 'elementValues',
+							nests: true,
+							optional: false,
+							make: RAW.buildElementValueArrayInitializer,
+							arrays: true
+						},
+						(v: NonNullable<T.ElementValuePair['_value']>) =>
+							wrapElementValuePair(
+								{ ...$edited(data), _value: admitSlot(handle, TSKindId.ElementValuePair, 'value', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -7611,11 +7681,26 @@ function wrapAnnotationTypeElementDeclaration$with(node: Held, setter: string, a
 				)
 			);
 		case 'value':
-			return applySetter(args, (v: NonNullable<T.AnnotationTypeElementDeclaration['_value']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapAnnotationTypeElementDeclaration(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.AnnotationTypeElementDeclaration, 'value', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'value',
+							kind: TSKindId.ElementValueArrayInitializer as const,
+							items: 'elementValues',
+							nests: true,
+							optional: true,
+							empty: () => RAW.buildElementValueArrayInitializer(),
+							make: RAW.buildElementValueArrayInitializer,
+							arrays: true
+						},
+						(v: NonNullable<T.AnnotationTypeElementDeclaration['_value']>) =>
+							wrapAnnotationTypeElementDeclaration(
+								{ ...$edited(data), _value: admitSlot(handle, TSKindId.AnnotationTypeElementDeclaration, 'value', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -8155,11 +8240,26 @@ function wrapVariableDeclarator$with(node: Held, setter: string, args: readonly 
 				)
 			);
 		case 'value':
-			return applySetter(args, (v: NonNullable<T.VariableDeclarator['_value']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapVariableDeclarator(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.VariableDeclarator, 'value', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'value',
+							kind: TSKindId.ArrayInitializer as const,
+							items: 'variableInitializers',
+							nests: true,
+							optional: true,
+							empty: () => RAW.buildArrayInitializer(),
+							make: RAW.buildArrayInitializer,
+							arrays: true
+						},
+						(v: NonNullable<T.VariableDeclarator['_value']>) =>
+							wrapVariableDeclarator(
+								{ ...$edited(data), _value: admitSlot(handle, TSKindId.VariableDeclarator, 'value', v) },
+								tree
+							)
 					)
 				)
 			);

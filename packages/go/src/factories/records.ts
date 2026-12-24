@@ -583,8 +583,22 @@ function withConstDeclaration(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.ConstSpec | T.ConstDeclarationArm>) =>
-				rebuilt(node, handle, () => buildConstDeclaration$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.ConstDeclarationArm as const,
+							items: 'constSpecs',
+							optional: false,
+							make: buildConstDeclarationArm,
+							arrays: true
+						},
+						(value: Admit<T.ConstSpec | T.ConstDeclarationArm>) => buildConstDeclaration$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`const_declaration has no $with.${setter}`);
@@ -758,8 +772,22 @@ function withVarDeclaration(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.VarSpec | T.VarSpecList>) =>
-				rebuilt(node, handle, () => buildVarDeclaration$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.VarSpecList as const,
+							items: 'varSpecs',
+							optional: false,
+							make: buildVarSpecList,
+							arrays: true
+						},
+						(value: Admit<T.VarSpec | T.VarSpecList>) => buildVarDeclaration$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`var_declaration has no $with.${setter}`);
@@ -1337,8 +1365,24 @@ function withFunctionDeclaration(node: object, setter: string, args: readonly un
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType>) =>
-				rebuilt(node, handle, () => buildFunctionDeclaration$set(node, 'returnType', { returnType: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'returnType',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildParameterList(),
+							make: buildParameterList,
+							arrays: true
+						},
+						(value?: Admit<T.ParameterList | T.SimpleType>) =>
+							buildFunctionDeclaration$set(node, 'returnType', { returnType: value })
+					)
+				)
 			);
 		case 'body':
 			return applySetter(args, (value?: Admit<T.Block>) =>
@@ -1677,8 +1721,24 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType>) =>
-				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'returnType', { returnType: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'returnType',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildParameterList(),
+							make: buildParameterList,
+							arrays: true
+						},
+						(value?: Admit<T.ParameterList | T.SimpleType>) =>
+							buildMethodDeclaration$set(node, 'returnType', { returnType: value })
+					)
+				)
 			);
 		case 'body':
 			return applySetter(args, (value?: Admit<T.Block>) =>
@@ -3972,8 +4032,24 @@ function withMethodElem(node: object, setter: string, args: readonly unknown[]):
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType>) =>
-				rebuilt(node, handle, () => buildMethodElem$set(node, 'returnType', { returnType: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'returnType',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildParameterList(),
+							make: buildParameterList,
+							arrays: true
+						},
+						(value?: Admit<T.ParameterList | T.SimpleType>) =>
+							buildMethodElem$set(node, 'returnType', { returnType: value })
+					)
+				)
 			);
 	}
 	throw new Error(`method_elem has no $with.${setter}`);
@@ -4272,8 +4348,23 @@ function withFunctionType(node: object, setter: string, args: readonly unknown[]
 				TSKindId.ParameterList
 			);
 		case 'result':
-			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType>) =>
-				rebuilt(node, handle, () => buildFunctionType$set(node, 'result', { result: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'result',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildParameterList(),
+							make: buildParameterList,
+							arrays: true
+						},
+						(value?: Admit<T.ParameterList | T.SimpleType>) => buildFunctionType$set(node, 'result', { result: value })
+					)
+				)
 			);
 	}
 	throw new Error(`function_type has no $with.${setter}`);
@@ -8495,8 +8586,22 @@ function withLiteralElement(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.LiteralValue>>) =>
-				rebuilt(node, handle, () => buildLiteralElement$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.LiteralValue as const,
+							items: 'elements',
+							optional: false,
+							make: buildLiteralValue,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.Expression | T.LiteralValue>>) => buildLiteralElement$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`literal_element has no $with.${setter}`);
@@ -8968,8 +9073,24 @@ function withFuncLiteral(node: object, setter: string, args: readonly unknown[])
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType>) =>
-				rebuilt(node, handle, () => buildFuncLiteral$set(node, 'returnType', { returnType: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'returnType',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildParameterList(),
+							make: buildParameterList,
+							arrays: true
+						},
+						(value?: Admit<T.ParameterList | T.SimpleType>) =>
+							buildFuncLiteral$set(node, 'returnType', { returnType: value })
+					)
+				)
 			);
 		case 'body':
 			return hoistedWith(

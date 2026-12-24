@@ -1128,7 +1128,7 @@ type WidenValue<
 			| WidenScalarKindId<BareKindId<T>, Scalars>
 			| WidenStringKindId<BareKindId<T>, Strings>
 			| WidenBranches<BranchMembers<T>, Scalars, Strings, Depth, NsMap, Visited, Nodes>
-			| WidenBareArrays<T, Scalars, Strings, Depth, NsMap, Visited>
+			| WidenBareArrays<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>
 			| OtherMembers<T>;
 
 /** @internal — the keyword-presence brand members (boolean keyword, counted
@@ -1199,7 +1199,7 @@ type BranchMembers<T> = T extends { readonly $type: number }
 type OtherMembers<T> = T extends
 	| readonly unknown[]
 	| number
-	| BareArray<unknown>
+	| BareArray<unknown, PropertyKey>
 	| { readonly __booleanKeyword__?: unknown }
 	| { readonly $type: number }
 	? never
@@ -1236,21 +1236,26 @@ type BareArmsHeld<T, Scalars, Strings, Depth extends number[], NsMap, Visited ex
 type ExceptBagsAndArrays<V> = V extends string | number | bigint | boolean | null | undefined | { readonly $type: unknown } ? V : never;
 
 /**
- * A bare array of the items of `T`. Among the kinds of a slot it stands for the arrays the slot takes: the grammar names
- * `T` the slot's default, so an array there is `T`'s items. The generator writes it into loose types only, and the
- * widening replaces it, so no value has this type.
+ * A bare array of the items of `T`, which its slot `Key` holds. Among the kinds of a slot it stands for the arrays the
+ * slot takes: the grammar names `T` the slot's default, so an array there is `T`'s items. The generator writes it into
+ * loose types only, and the widening replaces it, so no value has this type.
  */
-export interface BareArray<T> {
+export interface BareArray<T, Key extends PropertyKey> {
 	readonly __bareArray__: T;
+	readonly __bareArraySlot__: Key;
 }
 
-/** @internal — the arrays of the kinds a slot names by {@link BareArray}: those of each kind's bare slot. A list may
- *  hold its own kind, so a kind entered before is entered again, up to {@link MaxBareHops} hops. */
-type WidenBareArrays<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = Visited['length'] extends MaxBareHops
+/** @internal — the arrays of the kinds a slot names by {@link BareArray}: those of the slot it names. A node or a tagged
+ *  bag alone is such an array's only item, where its kind is one of `Nodes`. A list may hold its own kind, so a kind
+ *  entered before is entered again, up to {@link MaxBareHops} hops. */
+type WidenBareArrays<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[], Nodes> = Visited['length'] extends MaxBareHops
 	? never
-	: T extends BareArray<infer K>
-		? Extract<HeldBareLoose<K, Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]>
+	: T extends BareArray<infer K extends { readonly $type: number }, infer Key>
+		? ArrayOrItem<BareLoose<K, Key, Scalars, Strings, Depth, NsMap, [...Visited, K['$type']]>, Nodes>
 		: never;
+
+/** @internal — the arrays in `V`, and the nodes and tagged bags in it whose kind is one of `Nodes` ({@link BareNodesAt}). */
+type ArrayOrItem<V, Nodes> = Extract<V, readonly unknown[]> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }>, Nodes>);
 
 /** @internal — the kind ids of the nodes in `T`. */
 type KindsOf<T> = T extends { readonly $type: infer K } ? K : never;

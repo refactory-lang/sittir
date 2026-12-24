@@ -106,7 +106,7 @@ import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, cl
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
 import { bareTextTables, isAffixedLeaf } from '../compiler/model/bare-text.ts';
-import { bareContentSlot, bareNodeKindsOf, defaultArmKindOf, holdsList, slotResolverKinds, soleKindOf } from '../compiler/model/from.ts';
+import { arrayKindAt, bareContentSlot, bareNodeKindsOf, holdsList, slotResolverKinds, soleKindOf, wrapsChildren } from '../compiler/model/from.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
@@ -753,25 +753,7 @@ export function isWrapChildrenKind(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): boolean {
-	const nodeStorage = storageNodeOf(node);
-	const compound = nodeStorage instanceof AbstractAssembledCompound;
-	if (!compound && !(nodeStorage instanceof AssembledList)) return false;
-	if (!node.rawFactoryName || node.foldedInto !== undefined) return false;
-	if (node.surfaceHidden && !node.userFacing) return false;
-	if (!hasCatalogEntry(kindEntries, kind)) return false;
-	return nodeStorage instanceof AssembledList || classifyChildFactorySurface(node, nodeMap) !== null;
-}
-
-export function defaultArrayKind(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): AssembledNode | undefined {
-	const kind = defaultArmKindOf(slot, nodeMap);
-	return kind === undefined ? undefined : arrayKindOf(slot, kind, nodeMap, kindEntries);
-}
-
-function arrayKindOf(slot: AssembledNonterminal, kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): AssembledNode | undefined {
-	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries) || fromBareInput(node, nodeMap) === null) return undefined;
-	const target = storageNodeOf(constructorHolderOf(slot, node, nodeMap).kind);
-	return target instanceof AssembledList || (isSlotBearingCompound(target) && target.slots.some(isMultiple)) ? node : undefined;
+	return hasCatalogEntry(kindEntries, kind) && wrapsChildren(node, nodeMap);
 }
 
 export function soleWrappedKindOf(
@@ -785,7 +767,8 @@ export function soleWrappedKindOf(
 	if (kind === undefined || node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries)) return undefined;
 	const { holder, kind: target } = constructorHolderOf(slot, node, nodeMap);
 	const storage = storageNodeOf(target);
-	return isSlotBearingCompound(storage) ? { holder, slots: storage.slots, list: storage.slots.find((held) => isMultiple(held)) } : undefined;
+	const sole = soleSlotFacts(target, nodeMap);
+	return isSlotBearingCompound(storage) ? { holder, slots: storage.slots, list: sole?.multiple === true ? sole.slot : undefined } : undefined;
 }
 
 function bareNodeKindsAt(owner: string, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] | undefined {
@@ -812,7 +795,7 @@ export function emptyArrayIsAbsent(slot: AssembledNonterminal, ctx: InnerSideCtx
 	if (isRequired(slot) || isMultiple(slot)) return false;
 	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
 	if (leafKinds.length > 0 || branchKinds.length !== 1) {
-		const list = defaultArrayKind(slot, nodeMap, kindEntries);
+		const list = arrayKindAt(slot, nodeMap);
 		return list !== undefined && !standsEmpty(list, ctx, slot);
 	}
 	const only = nodeMap.nodes.get(branchKinds[0]!)!;

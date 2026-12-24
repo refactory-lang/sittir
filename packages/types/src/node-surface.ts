@@ -858,6 +858,9 @@ export type ListOptions<O> = O & { readonly $type?: never };
  */
 export type ListItems<A extends readonly unknown[]> = Readonly<A> & { readonly $type?: never };
 
+/** The arguments among `Args` that are one array of a list's items. */
+export type ArrayArgs<Args extends readonly unknown[]> = Extract<Args, readonly [ListItems<readonly unknown[]>]>;
+
 type ClearingSetter<Cleared, Result> = Cleared extends true ? (items: readonly []) => Result : unknown;
 
 type ItemsSetter<Self, Of, K extends keyof SlotHintsOf<Of>, Args extends readonly unknown[], ByBound, Reflect extends boolean> = <const A extends Args>(

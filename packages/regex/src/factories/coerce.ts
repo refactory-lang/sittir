@@ -195,6 +195,7 @@ function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 			(c) =>
 				c === name ||
 				_BARE_ACCEPTS[c]?.has(tag as number) ||
+				_takesAsItem(c, name) ||
 				(candidates.length === 1 ? _takesBare(c, name) : _takesAlone(c, name))
 		)
 	)
@@ -425,6 +426,10 @@ function _takesByDefault(_holder: string, _kind: string | undefined): boolean {
 	return false;
 }
 
+function _takesAsItem(_holder: string, _kind: string | undefined): boolean {
+	return false;
+}
+
 function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
 	if (v === undefined || v === null || Array.isArray(v)) return v;
 	switch (holder) {
@@ -445,13 +450,19 @@ function _armOfText(
 	branchKinds: readonly string[],
 	defaultArm: string | undefined
 ): string | undefined {
+	const list = branchKinds.length === 1 ? branchKinds[0] : defaultArm;
 	for (const kind of _TEXT_KINDS_BY_RANK) {
 		const arms = branchKinds.filter((b) => _takesAlone(b, kind));
 		const byDefault = defaultArm !== undefined && _takesByDefault(defaultArm, kind);
-		if ((arms.length === 0 && !byDefault) || !_isTextOf(_leafRegistry[kind]!, v)) continue;
-		return arms.length === 1 ? arms[0] : byDefault ? defaultArm : undefined;
+		const asItem = list !== undefined && _takesAsItem(list, kind);
+		if ((arms.length === 0 && !byDefault && !asItem) || !_isTextOf(_leafRegistry[kind]!, v)) continue;
+		return arms.length === 1 ? arms[0] : byDefault ? defaultArm : asItem ? list : undefined;
 	}
 	return undefined;
+}
+
+function _listOf(kind: string, items: readonly unknown[]): unknown {
+	return kind in _wrapKindIds ? _wrapArray(kind, items) : _resolveByName(kind, items as _LooseFieldInput);
 }
 
 function _placeKind(
@@ -459,7 +470,8 @@ function _placeKind(
 	kindId: number,
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
-	defaultArm: string | undefined
+	defaultArm: string | undefined,
+	forms: readonly string[]
 ): unknown {
 	const kindName = KIND_NAMES.get(kindId);
 	if (
@@ -469,14 +481,16 @@ function _placeKind(
 			(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))
 	)
 		return v;
-	const alone = branchKinds.filter((b) => _takesAlone(b, kindName));
-	const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
+	const alone = branchKinds.filter((_, i) => _takesAlone(forms[i]!, kindName));
+	const arms = alone.length > 0 ? alone : branchKinds.filter((_, i) => _BARE_ACCEPTS[forms[i]!]?.has(kindId) === true);
 	const arm =
 		arms.length <= 1
 			? arms[0]
 			: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
 				(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
 	if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);
+	const list = branchKinds.length === 1 ? branchKinds[0] : defaultArm;
+	if (list !== undefined && _takesAsItem(list, kindName)) return _listOf(list, [v]);
 	if (arms.length > 1 && !isNodeValue(v)) {
 		throw new Error(
 			`_resolveOne: a bare ${kindName ?? kindId} fits more than one arm: [${arms.join(', ')}]; name the arm explicitly`
@@ -492,19 +506,26 @@ function _resolveOne<T>(
 	defaultArm?: string,
 	refused?: ReadonlyMap<string, string>,
 	where?: string,
-	members?: () => readonly (readonly [string, number])[]
+	members?: () => readonly (readonly [string, number])[],
+	forms: readonly string[] = branchKinds
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
 	if (typeof kindId === 'number') {
-		const placed = _placeKind(v, kindId, leafKinds, branchKinds, defaultArm);
+		const placed = _placeKind(v, kindId, leafKinds, branchKinds, defaultArm, forms);
 		if (placed !== undefined || isNodeValue(v)) return (placed ?? v) as Admit<T>;
 	}
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
 		const scalar = _resolveScalar(v);
 		if (scalar !== undefined)
-			return (_placeKind(scalar, isNodeValue(scalar) ? scalar.$type : scalar, leafKinds, branchKinds, defaultArm) ??
-				scalar) as Admit<T>;
+			return (_placeKind(
+				scalar,
+				isNodeValue(scalar) ? scalar.$type : scalar,
+				leafKinds,
+				branchKinds,
+				defaultArm,
+				forms
+			) ?? scalar) as Admit<T>;
 	}
 	if (typeof v === 'string') {
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);
@@ -535,7 +556,11 @@ function _resolveOne<T>(
 			refused,
 			where
 		) as _LooseFieldInput;
-		return (isNodeValue(built) ? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm) : built) as Admit<T>;
+		return (
+			isNodeValue(built)
+				? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm, undefined, undefined, undefined, forms)
+				: built
+		) as Admit<T>;
 	}
 	if (branchKinds.length === 1 && typeof v === 'object' && !Array.isArray(v)) {
 		const bk = branchKinds[0]!;
@@ -551,10 +576,8 @@ function _resolveOne<T>(
 					: typeof v === 'string'
 						? _armOfText(v, leafKinds, branchKinds, defaultArm)
 						: undefined;
-		if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) {
-			return _wrapArray(target, v) as Admit<T>;
-		}
-		if (target !== undefined && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;
+		if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) return _listOf(target, v) as Admit<T>;
+		if (target !== undefined && !Array.isArray(v) && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
 			_refuseMember(v, members, where);
 			throw new Error(
@@ -588,11 +611,12 @@ function _resolveMany<T>(
 	defaultArm?: string,
 	refused?: ReadonlyMap<string, string>,
 	where?: string,
-	members?: () => readonly (readonly [string, number])[]
+	members?: () => readonly (readonly [string, number])[],
+	forms?: readonly string[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members));
+	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members, forms));
 }
 
 function _listElements(
@@ -883,7 +907,7 @@ export function coerceToAlternation<const A extends T.Alternation.LooseArgs>(
 ): ReturnType<typeof F.buildAlternation>;
 
 export function coerceToAlternation(...input: T.Alternation.LooseArgs): ReturnType<typeof F.buildAlternation> {
-	currentHandle()?.admit?.(TSKindId.Alternation, input);
+	currentHandle()?.admit?.(TSKindId.Alternation, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Alternation))
 		return input[0] as unknown as ReturnType<typeof F.buildAlternation>;
 	if (input.length === 1 && isWrapperConfig(input[0], 'terms', TSKindId.Alternation))
@@ -901,7 +925,7 @@ export function coerceToTerm<const A extends T.Term.LooseArgs>(
 ): ReturnType<typeof F.buildTerm>;
 
 export function coerceToTerm(...input: T.Term.LooseArgs): ReturnType<typeof F.buildTerm> {
-	currentHandle()?.admit?.(TSKindId.Term, input);
+	currentHandle()?.admit?.(TSKindId.Term, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Term))
 		return input[0] as unknown as ReturnType<typeof F.buildTerm>;
 	if (input.length === 1 && isWrapperConfig(input[0], 'termGroups', TSKindId.Term))
@@ -988,7 +1012,7 @@ export function coerceToLookaheadAssertion(
 		return ownNode(input, TSKindId.LookaheadAssertion, 'LookaheadAssertion') as unknown as ReturnType<
 			typeof F.buildLookaheadAssertion
 		>;
-	currentHandle()?.admit?.(TSKindId.LookaheadAssertion, [input]);
+	currentHandle()?.admit?.(TSKindId.LookaheadAssertion, [input], undefined, true);
 	return F.buildLookaheadAssertion({
 		operator: resolveLookaheadAssertion_operator(input.operator),
 		pattern: resolveLookaheadAssertion_pattern(input.pattern)
@@ -1021,7 +1045,7 @@ export function coerceToLookbehindAssertion(
 		return ownNode(input, TSKindId.LookbehindAssertion, 'LookbehindAssertion') as unknown as ReturnType<
 			typeof F.buildLookbehindAssertion
 		>;
-	currentHandle()?.admit?.(TSKindId.LookbehindAssertion, [input]);
+	currentHandle()?.admit?.(TSKindId.LookbehindAssertion, [input], undefined, true);
 	return F.buildLookbehindAssertion({
 		operator: resolveLookbehindAssertion_operator(input.operator),
 		pattern: resolveLookbehindAssertion_pattern(input.pattern)
@@ -1083,7 +1107,7 @@ export function coerceToCharacterClass(input?: T.CharacterClass.Loose): ReturnTy
 		return ownNode(input, TSKindId.CharacterClass, 'CharacterClass') as unknown as ReturnType<
 			typeof F.buildCharacterClass
 		>;
-	currentHandle()?.admit?.(TSKindId.CharacterClass, [input]);
+	currentHandle()?.admit?.(TSKindId.CharacterClass, [input], undefined, true);
 	return F.buildCharacterClass({
 		negation: resolveCharacterClass_negation(input?.negation),
 		leading: resolveCharacterClass_leading(input?.leading),
@@ -1159,7 +1183,7 @@ export function coerceToClassRange<const I extends T.ClassRange.Loose>(
 export function coerceToClassRange(input: T.ClassRange.Loose): ReturnType<typeof F.buildClassRange> {
 	if (!_isLooseConfig<T.ClassRange.LooseConfig>(input))
 		return ownNode(input, TSKindId.ClassRange, 'ClassRange') as unknown as ReturnType<typeof F.buildClassRange>;
-	currentHandle()?.admit?.(TSKindId.ClassRange, [input]);
+	currentHandle()?.admit?.(TSKindId.ClassRange, [input], undefined, true);
 	return F.buildClassRange({
 		start: resolveClassRange_start(input.start),
 		end: resolveClassRange_end(input.end)
@@ -1235,7 +1259,7 @@ export function coerceToNamedCapturingGroup(
 		return ownNode(input, TSKindId.NamedCapturingGroup, 'NamedCapturingGroup') as unknown as ReturnType<
 			typeof F.buildNamedCapturingGroup
 		>;
-	currentHandle()?.admit?.(TSKindId.NamedCapturingGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.NamedCapturingGroup, [input], undefined, true);
 	return F.buildNamedCapturingGroup({
 		operator: resolveNamedCapturingGroup_operator(input.operator),
 		groupName: resolveNamedCapturingGroup_groupName(input.groupName),
@@ -1291,7 +1315,7 @@ export function coerceToZeroOrMore(input?: undefined): ReturnType<typeof F.build
 export function coerceToZeroOrMore(input?: T.ZeroOrMore.Loose): ReturnType<typeof F.buildZeroOrMore> {
 	if (!_isLooseConfig<T.ZeroOrMore.LooseConfig | undefined>(input))
 		return ownNode(input, TSKindId.ZeroOrMore, 'ZeroOrMore') as unknown as ReturnType<typeof F.buildZeroOrMore>;
-	currentHandle()?.admit?.(TSKindId.ZeroOrMore, [input]);
+	currentHandle()?.admit?.(TSKindId.ZeroOrMore, [input], undefined, true);
 	return F.buildZeroOrMore({
 		lazy: resolveZeroOrMore_lazy(input?.lazy)
 	});
@@ -1310,7 +1334,7 @@ export function coerceToOneOrMore(input?: undefined): ReturnType<typeof F.buildO
 export function coerceToOneOrMore(input?: T.OneOrMore.Loose): ReturnType<typeof F.buildOneOrMore> {
 	if (!_isLooseConfig<T.OneOrMore.LooseConfig | undefined>(input))
 		return ownNode(input, TSKindId.OneOrMore, 'OneOrMore') as unknown as ReturnType<typeof F.buildOneOrMore>;
-	currentHandle()?.admit?.(TSKindId.OneOrMore, [input]);
+	currentHandle()?.admit?.(TSKindId.OneOrMore, [input], undefined, true);
 	return F.buildOneOrMore({
 		lazy: resolveOneOrMore_lazy(input?.lazy)
 	});
@@ -1329,7 +1353,7 @@ export function coerceToOptional(input?: undefined): ReturnType<typeof F.buildOp
 export function coerceToOptional(input?: T.Optional.Loose): ReturnType<typeof F.buildOptional> {
 	if (!_isLooseConfig<T.Optional.LooseConfig | undefined>(input))
 		return ownNode(input, TSKindId.Optional, 'Optional') as unknown as ReturnType<typeof F.buildOptional>;
-	currentHandle()?.admit?.(TSKindId.Optional, [input]);
+	currentHandle()?.admit?.(TSKindId.Optional, [input], undefined, true);
 	return F.buildOptional({
 		lazy: resolveOptional_lazy(input?.lazy)
 	});
@@ -1356,7 +1380,7 @@ export function coerceToCountQuantifier(input: T.CountQuantifier.Loose): ReturnT
 		return ownNode(input, TSKindId.CountQuantifier, 'CountQuantifier') as unknown as ReturnType<
 			typeof F.buildCountQuantifier
 		>;
-	currentHandle()?.admit?.(TSKindId.CountQuantifier, [input]);
+	currentHandle()?.admit?.(TSKindId.CountQuantifier, [input], undefined, true);
 	return F.buildCountQuantifier({
 		content: resolveCountQuantifier_content(input.content),
 		lazy: resolveCountQuantifier_lazy(input.lazy)
@@ -1537,7 +1561,7 @@ export function coerceToUnicodePropertyValueExpression(
 			TSKindId.UnicodePropertyValueExpression,
 			'UnicodePropertyValueExpression'
 		) as unknown as ReturnType<typeof F.buildUnicodePropertyValueExpression>;
-	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [input]);
+	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [input], undefined, true);
 	return F.buildUnicodePropertyValueExpression({
 		unicodePropertyValueExpressionGroup: resolveUnicodePropertyValueExpression_unicodePropertyValueExpressionGroup(
 			input.unicodePropertyValueExpressionGroup
@@ -1702,7 +1726,7 @@ export function coerceToTermGroup<const I extends T.TermGroup.Loose>(
 export function coerceToTermGroup(input: T.TermGroup.Loose): ReturnType<typeof F.buildTermGroup> {
 	if (!_isLooseConfig<T.TermGroup.LooseConfig>(input))
 		return ownNode(input, TSKindId.TermGroup, 'TermGroup') as unknown as ReturnType<typeof F.buildTermGroup>;
-	currentHandle()?.admit?.(TSKindId.TermGroup, [input]);
+	currentHandle()?.admit?.(TSKindId.TermGroup, [input], undefined, true);
 	return F.buildTermGroup({
 		content: resolveTermGroup_content(input.content),
 		quantifier: resolveTermGroup_quantifier(input.quantifier)
@@ -1764,7 +1788,7 @@ export function coerceToCountQuantifierArm(
 		return ownNode(input, TSKindId.CountQuantifierArm, 'CountQuantifierArm') as unknown as ReturnType<
 			typeof F.buildCountQuantifierArm
 		>;
-	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [input]);
+	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [input], undefined, true);
 	return F.buildCountQuantifierArm({
 		decimalDigits: resolveCountQuantifierArm_decimalDigits(input.decimalDigits),
 		countQuantifierGroup: resolveCountQuantifierArm_countQuantifierGroup(input.countQuantifierGroup)
@@ -1794,7 +1818,7 @@ export function coerceToCharacterClassEscapeArm(
 		return ownNode(input, TSKindId.CharacterClassEscapeArm, 'CharacterClassEscapeArm') as unknown as ReturnType<
 			typeof F.buildCharacterClassEscapeArm
 		>;
-	currentHandle()?.admit?.(TSKindId.CharacterClassEscapeArm, [input]);
+	currentHandle()?.admit?.(TSKindId.CharacterClassEscapeArm, [input], undefined, true);
 	return F.buildCharacterClassEscapeArm({
 		characterClassEscapeText2: resolveCharacterClassEscapeArm_characterClassEscapeText2(
 			input.characterClassEscapeText2
@@ -1872,7 +1896,7 @@ export function coerceToInlineFlagsGroupEnable(
 		return ownNode(input, TSKindId.InlineFlagsGroupEnable, 'InlineFlagsGroupEnable') as unknown as ReturnType<
 			typeof F.buildInlineFlagsGroupEnable
 		>;
-	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [input]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [input], undefined, true);
 	return F.buildInlineFlagsGroupEnable({
 		enabled: resolveInlineFlagsGroupEnable_enabled(input.enabled),
 		pattern: resolveInlineFlagsGroupEnable_pattern(input.pattern)
@@ -1913,7 +1937,7 @@ export function coerceToInlineFlagsGroupToggle(
 		return ownNode(input, TSKindId.InlineFlagsGroupToggle, 'InlineFlagsGroupToggle') as unknown as ReturnType<
 			typeof F.buildInlineFlagsGroupToggle
 		>;
-	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupToggle, [input]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupToggle, [input], undefined, true);
 	return F.buildInlineFlagsGroupToggle({
 		enabled: resolveInlineFlagsGroupToggle_enabled(input.enabled),
 		disabled: resolveInlineFlagsGroupToggle_disabled(input.disabled),
@@ -1949,7 +1973,7 @@ export function coerceToInlineFlagsGroupDisable(
 		return ownNode(input, TSKindId.InlineFlagsGroupDisable, 'InlineFlagsGroupDisable') as unknown as ReturnType<
 			typeof F.buildInlineFlagsGroupDisable
 		>;
-	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [input]);
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [input], undefined, true);
 	return F.buildInlineFlagsGroupDisable({
 		disabled: resolveInlineFlagsGroupDisable_disabled(input.disabled),
 		pattern: resolveInlineFlagsGroupDisable_pattern(input.pattern)

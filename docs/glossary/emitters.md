@@ -894,7 +894,7 @@ The structure row a kind's own builder and coercer are held to: a separated list
 
 ### `packages/codegen/src/emitters/factories.ts::admitStatement`
 
-The generated line that hands a call's input to the current engine handle: `currentHandle()?.admit?.(<the kind's id>, <args>);`, which evaluates no argument when the engine has no `admit`, or nothing when the kind's row has neither `config` nor `lists`. The raw builder emits it first, over `[config]` for a config-first kind and over its rest arguments (`children`, or `args` after a leading options argument) for a spread kind; a separated list's builder over `elements`. The loose coercer of the same kind emits it over `[input]` or its rest `input`. A single-slot kind that unwraps its config (`direct` and `forwarded` shapes) emits it too, guarded by `isWrapperConfig`, so the row's `config` (its slot keys) bounds a config written under a parent's slot before the slot is read; its raw builder takes a value, not a config, and emits none. Each of these functions knows its own kind and exactly what it reads, which a proxy over the builder table does not: a form or variant builder returns the same kind but takes keys of its own, and would be refused against the kind's row. A variant builder builds through the kind's own raw builder, so what it passes on is checked there, against the kind's config. A refine form is the exception: it writes a node of the parent kind with its own narrowed config, so it emits its own call over `[config]`, with `declared` set to the slots it does not narrow, since the parent's row would refuse its valid keys (`emitRefineFormFactory`).
+The generated line that hands a call's input to the current engine handle: `currentHandle()?.admit?.(<the kind's id>, <args>);`, which evaluates no argument when the engine has no `admit`, or nothing when the kind's row has neither `config` nor `lists`. The raw builder emits it first, over `[config]` for a config-first kind and over its rest arguments (`children`, or `args` after a leading options argument) for a spread kind; a separated list's builder over `elements`. The loose coercer of the same kind emits it over `[input]` or its rest `input`, for the keys alone (`keysOnly`): its values are not placed yet, so a node that belongs one level down would be refused, and the strict builder it ends in checks the placed values anyway. A single-slot kind that unwraps its config (`direct` and `forwarded` shapes) emits it too, guarded by `isWrapperConfig`, so the row's `config` (its slot keys) bounds a config written under a parent's slot before the slot is read; its raw builder takes a value, not a config, and emits none. Each of these functions knows its own kind and exactly what it reads, which a proxy over the builder table does not: a form or variant builder returns the same kind but takes keys of its own, and would be refused against the kind's row. A variant builder builds through the kind's own raw builder, so what it passes on is checked there, against the kind's config. A refine form is the exception: it writes a node of the parent kind with its own narrowed config, so it emits its own call over `[config]`, with `declared` set to the slots it does not narrow, since the parent's row would refuse its valid keys (`emitRefineFormFactory`).
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
@@ -6735,13 +6735,9 @@ still requires a child factory surface (`classifyChildFactorySurface`), which
 a hoisted kind does not have today, so its `_wrapKindIds` entry is decided
 there, not by the hoisted flag here.
 
-### `packages/codegen/src/emitters/shared.ts::defaultArrayKind`
-
-The kind an array at the slot builds, where the slot's default (`from.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default. A default with no bare slot (rust's token trees, a quoted string) is left out: its coercer takes an array, and the types refuse it.
-
 ### `packages/codegen/src/emitters/shared.ts::soleWrappedKindOf`
 
-What a one-kind slot's value is built from: the slot that holds the kind whose builder takes the input (`constructorHolderOf` follows the wrappers above it), that kind's slots, and the first of them that repeats, if any. `undefined` where the slot repeats, holds several kinds, or holds one whose builder takes no children.
+What a one-kind slot's value is built from: the slot that holds the kind whose builder takes the input (`constructorHolderOf` follows the wrappers above it), that kind's slots, and its only slot where that repeats (`list`). A kind with a repeated slot beside others has no `list`, because its builder takes a config, not items. `undefined` where the slot repeats, holds several kinds, or holds one whose builder takes no children.
 
 ### `packages/codegen/src/emitters/shared.ts::bareNodeKindsAt`
 
@@ -6757,7 +6753,7 @@ Whether an empty array at the slot is the slot left out. It is where the slot is
 
 Where the kind has one, the array builds it, which says something else than no value at all. Java's `body: []` is `{ }` and a method without the key ends in `;`. C#'s `delegate () { }` converts only to a delegate without parameters, and `delegate { }` to any. A setter that takes an array reads an empty one the same way.
 
-A slot of one kind takes an array for that kind if the kind holds a list. Any other sole kind has no use for one, so an empty array there is no value.
+At a slot of several kinds the array builds the kind `from.ts::arrayKindAt` names. A slot of one kind takes an array for that kind if the kind holds a list. Any other sole kind has no use for one, so an empty array there is no value.
 
 ### `packages/codegen/src/emitters/shared.ts::standsEmpty`
 
@@ -12397,11 +12393,11 @@ The options a separated list's factory takes, each with the expression a list ow
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotTargets`
 
-The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the slot that holds it, the wrappers around it, and `emptied`: the wrappers down to the first that can do without what it holds, or `undefined` where each needs it. `clears` says that an empty array leaves the slot out: it is optional, and what it holds has no empty form (`shared.ts::standsEmpty`), the rule the coercers follow too. A chain whose items are already wrapped in a list further up is not a target.
+The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, whose wrapper chain leads to such a kind (`hoistedListKind`), or whose builder takes an array though its setter takes one value (`heldByArray`). Each is paired with that kind, the slot that holds it, the wrappers around it, and `emptied`: the wrappers down to the first that can do without what it holds, or `undefined` where each needs it. `clears` says that an empty array leaves the slot out: it is optional, and what it holds has no empty form (`shared.ts::standsEmpty`), the rule the coercers follow too. A slot of the last sort carries `arrays`: one array there is the list's items, and anything else is the slot's value. `arrays` names the slot and kind the items go to and the kinds between them and the list. A chain whose items are already wrapped in a list further up is of that sort too.
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotHints`
 
-The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, the slot that holds that kind (`holder`: the slot itself, or the last one on its wrapper chain above the list), and what an empty array does there (`empty`). `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the arguments `heldArgumentsType` gives for the kind in `holder`), so the slot's setter takes the kind's builder arguments, narrowed where the slot holds a copy that narrows the list.
+The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, the slot that holds that kind (`holder`: the slot itself, or the last one on its wrapper chain above the list), what an empty array does there (`empty`), and `arrays` where only an array is read as items, for which the types keep just the arguments that are one array (`ArrayArgs`). `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the arguments `heldArgumentsType` gives for the kind in `holder`), so the slot's setter takes the kind's builder arguments, narrowed where the slot holds a copy that narrows the list.
 
 ### `packages/codegen/src/emitters/factories.ts::ListSlotHintFacts`
 
@@ -13293,6 +13289,10 @@ The set of a node map's fold narrowings, as a slot-type derivation consults it (
 
 The fold positions among a slot's values: for each fold the values reference, the grammar kinds under it that the slot holds, when every reference to that fold is a kind that narrows it (`FoldNarrowing`); a fold referenced through any kind that does not narrow it is held whole and left out. A separated list's elements name their kinds without resolving them, so a fold an element names is found through the node map (`node-map.ts::nodeOfRef`), as `foldedKindOf` finds its member: rust's use list holds only use paths, and its builder and `$listSlots` hint say so. It is the one derivation of what a fold position holds: `foldPositionTypes` names the kinds for the type emitters, and the structure table checks the same kinds at run time.
 
+### `packages/codegen/src/emitters/types.ts::bareArrayType`
+
+The `BareArray` marker for the kind an array builds at the slot `holder`: the kind's type, and the key of its slot that takes the items. Where the slot holds the kind only in a form that takes fewer items (`from.ts::arrayFormAt`), the items are the form's own: a rust macro's matcher takes matcher tokens in an array and no transcriber's repetition, as it does in a built token tree. `prefix` is the namespace the types stand under where the text is written.
+
 ### `packages/codegen/src/emitters/types.ts::foldPositionTypes`
 
 `foldPositionsOf` as type text for a module whose type names take `prefix`: each fold's type name, prefixed, maps to the type text of each grammar kind under it the position holds (`foldMemberTypeText`), a `merge` member's internal alias or a folded copy's narrowing written inline. A slot type, a supertype union and the factories' value types replace the fold's name with these, so a position names the narrowing of the grammar kind it holds.
@@ -13849,7 +13849,7 @@ An object literal reference with the given members.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::withMembers`
 
-A callable reference with the given members attached; `owned` says whether it owns them.
+A callable reference with the given members attached. `owned` says that the callable is the entry's own function, which can carry the members itself; a shared one is wrapped first (`delegate`). `formNode`, for a choice with a default form, is the code that recognizes a node of the choice's other forms, and the wrapper is then `choiceBuilder`.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::builderKeyOf`
 
@@ -14405,7 +14405,7 @@ Type-checks a probe with tsrs and returns its diagnostics, through `tsrsDiagnost
 
 ### `packages/codegen/src/emitters/factories.ts::hoistedListKind`
 
-The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind, and those of them that can be built without the list (`emptied`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
+The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the kind an array builds at the chain's last slot (`from.ts::arrayKindAt`), when that builds from items, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind, and those of them that can be built without the list (`emptied`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when an array builds nothing at the last slot. The builder refuses an array there, so the setter takes a node: typescript's class heritage holds an `extends` clause or an `implements` list, and reading items as the list would lose the clause.
 
 ### `packages/codegen/src/emitters/factories.ts::chainItemsAt`
 
@@ -14615,7 +14615,7 @@ The cast a coercer puts on a node it built with the kind's own coercer before ha
 
 ### `packages/codegen/src/emitters/factories.ts::kindsHeldAs`
 
-The nodes whose arguments stand for a kind in one slot: the copies the slot holds, where it holds nothing but copies that narrow the kind (`foldPositionsOf`), and otherwise the kind itself.
+The nodes whose arguments stand for a kind in one slot: the copies the slot holds, itself or through a supertype, where it holds nothing but copies that narrow the kind (`foldHoldingsOf`), and otherwise the kind itself.
 
 The builder that runs is always the kind's own, so a copy stands in only where that builder takes items or forwards its arguments, and only where the copy's builder would have the same shape (`classifyFactoryShape`). A copy left with a single kind in its one slot would forward to that kind on its own; the kind's builder does not, so such a slot takes the kind's arguments. Those admit more than the slot holds, and the structure check refuses the rest at run time.
 

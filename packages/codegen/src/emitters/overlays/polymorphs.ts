@@ -18,7 +18,7 @@ import { kindDiscriminantExpr, kindDiscriminantType, kindIdRef } from '../kind-d
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { ValueExpression } from '../inputs/value-expression.ts';
 import { genericType, printTypeExpression, replaceTypeIdentifiers, typeIdentifier, typeofType, verbatimType } from '../type-expression.ts';
-import { referencedValueNames, callValue, dottedValue, memberValue, nameValue, objectValue, printValueExpression, valueOfKindType, verbatimValue } from '../value-expression.ts';
+import { referencedValueNames, arrowValue, callValue, dottedValue, memberValue, nameValue, nullishValue, objectValue, printValueExpression, valueOfKindType, verbatimValue } from '../value-expression.ts';
 import {
 	armConfigKeys,
 	claimantOf,
@@ -31,7 +31,7 @@ import {
 	type SubFactory
 } from '../../compiler/model/sub-factories.ts';
 import { localRef, LOOSE_PARAM, memberAt, moduleRef, refsOf, routesType, keyedRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
-import { bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm } from '../../compiler/model/ir-surface.ts';
+import { bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm, otherFormsOf } from '../../compiler/model/ir-surface.ts';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import { resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
 import { emittedArmPath, nestingArmOf, type CoerceEmitted, type ForwardedSeats, type PolymorphWireSet, type PolymorphWires } from '../../compiler/model/polymorphs.ts';
@@ -1354,7 +1354,11 @@ export function emitPolymorphsOverlay(
 			}
 			if (!isBlankVariantName(route.name)) members.push({ key: name, ref: (target as VariantRoute).value });
 		}
-		const entryRef = withMembers(fallback?.callable, false, members);
+		const [form, ...forms] = otherFormsOf(parent, nodeMap).map((other) =>
+			callValue(nameValue('nodeOfKind'), nameValue('input'), valueOfKindType(kindDiscriminantType(other.kind, nodeMap, wires.kindEntries)))
+		);
+		const formNode = form === undefined ? undefined : arrowValue([{ name: 'input', type: 'unknown' }], forms.reduce(nullishValue, form));
+		const entryRef = withMembers(fallback?.callable, false, members, formNode);
 		locals.set(parent.key, entryRef);
 		const entry = declOf(parent.key, entryRef);
 		chunks.push({ kind: parent.node.kind, name: parent.key, combinators: [], decls: [], entry, seated: { loose: [], strict: [] }, seatedRefs: { loose: [], strict: [] }, uses });

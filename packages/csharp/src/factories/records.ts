@@ -1612,9 +1612,25 @@ function withClassDeclaration(node: object, setter: string, args: readonly unkno
 				)
 			);
 		case 'declarationListBody':
-			return applySetter(args, (value: Admit<NonNullable<T.ClassDeclaration.Config>['declarationListBody']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildClassDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'declarationListBody',
+							kind: TSKindId.DeclarationListBodyWithBody as const,
+							items: 'body',
+							optional: false,
+							make: (...items: never[]) =>
+								buildDeclarationListBodyWithBody(
+									(buildDeclarationList as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.ClassDeclaration.Config>['declarationListBody']>) =>
+							buildClassDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					)
 				)
 			);
 	}
@@ -1899,9 +1915,25 @@ function withStructDeclaration(node: object, setter: string, args: readonly unkn
 				)
 			);
 		case 'declarationListBody':
-			return applySetter(args, (value: Admit<NonNullable<T.StructDeclaration.Config>['declarationListBody']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildStructDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'declarationListBody',
+							kind: TSKindId.DeclarationListBodyWithBody as const,
+							items: 'body',
+							optional: false,
+							make: (...items: never[]) =>
+								buildDeclarationListBodyWithBody(
+									(buildDeclarationList as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.StructDeclaration.Config>['declarationListBody']>) =>
+							buildStructDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					)
 				)
 			);
 	}
@@ -2577,9 +2609,25 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				)
 			);
 		case 'declarationListBody':
-			return applySetter(args, (value: Admit<NonNullable<T.InterfaceDeclaration.Config>['declarationListBody']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildInterfaceDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'declarationListBody',
+							kind: TSKindId.DeclarationListBodyWithBody as const,
+							items: 'body',
+							optional: false,
+							make: (...items: never[]) =>
+								buildDeclarationListBodyWithBody(
+									(buildDeclarationList as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.InterfaceDeclaration.Config>['declarationListBody']>) =>
+							buildInterfaceDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					)
 				)
 			);
 	}
@@ -3293,9 +3341,25 @@ function withRecordDeclaration(node: object, setter: string, args: readonly unkn
 				)
 			);
 		case 'declarationListBody':
-			return applySetter(args, (value: Admit<NonNullable<T.RecordDeclaration.Config>['declarationListBody']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildRecordDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'declarationListBody',
+							kind: TSKindId.DeclarationListBodyWithBody as const,
+							items: 'body',
+							optional: false,
+							make: (...items: never[]) =>
+								buildDeclarationListBodyWithBody(
+									(buildDeclarationList as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.RecordDeclaration.Config>['declarationListBody']>) =>
+							buildRecordDeclaration$set(node, 'declarationListBody', { declarationListBody: value })
+					)
 				)
 			);
 	}
@@ -8594,8 +8658,24 @@ function withVariableDeclarator(node: object, setter: string, args: readonly unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.TuplePattern | T.Identifier>) =>
-				rebuilt(node, handle, () => buildVariableDeclarator$set(node, 'content', { content: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.TuplePattern as const,
+							items: 'elements',
+							nests: true,
+							optional: false,
+							make: buildTuplePattern,
+							arrays: true
+						},
+						(value: Admit<T.TuplePattern | T.Identifier>) =>
+							buildVariableDeclarator$set(node, 'content', { content: value })
+					)
+				)
 			);
 		case 'bracketedArgumentList':
 			return hoistedWith(
@@ -9827,9 +9907,25 @@ function withFunctionPointerType(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'callingConvention':
-			return applySetter(args, (value?: Admit<T.CallingConvention>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildFunctionPointerType$set(node, 'callingConvention', { callingConvention: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'callingConvention',
+							kind: TSKindId.CallingConvention as const,
+							items: 'callingConventionArm',
+							optional: true,
+							make: (...items: never[]) =>
+								buildCallingConvention(
+									(buildCallingConventionArm as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true
+						},
+						(value?: Admit<T.CallingConvention>) =>
+							buildFunctionPointerType$set(node, 'callingConvention', { callingConvention: value })
+					)
 				)
 			);
 		case 'functionPointerParameters':
@@ -11505,8 +11601,23 @@ function withTryStatement(node: object, setter: string, args: readonly unknown[]
 				rebuilt(node, handle, () => buildTryStatement$set(node, 'catchClauses', { catchClauses: restItems(values) }))
 			);
 		case 'finallyClause':
-			return applySetter(args, (value?: Admit<T.FinallyClause>) =>
-				rebuilt(node, handle, () => buildTryStatement$set(node, 'finallyClause', { finallyClause: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'finallyClause',
+							kind: TSKindId.FinallyClause as const,
+							items: 'block',
+							optional: true,
+							empty: () => buildFinallyClause(),
+							make: buildFinallyClause,
+							arrays: true
+						},
+						(value?: Admit<T.FinallyClause>) => buildTryStatement$set(node, 'finallyClause', { finallyClause: value })
+					)
+				)
 			);
 	}
 	throw new Error(`try_statement has no $with.${setter}`);
@@ -13476,12 +13587,24 @@ function withParenthesizedPatternWithDesignation(node: object, setter: string, a
 				rebuilt(node, handle, () => buildParenthesizedPatternWithDesignation$set(node, 'pattern', { pattern: value }))
 			);
 		case 'variableDesignation':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<T.ParenthesizedPatternWithDesignation.Config>['variableDesignation']>) =>
-					rebuilt(node, handle, () =>
-						buildParenthesizedPatternWithDesignation$set(node, 'variableDesignation', { variableDesignation: value })
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'variableDesignation',
+							kind: TSKindId.ParenthesizedVariableDesignation as const,
+							items: 'variableDesignations',
+							nests: true,
+							optional: false,
+							make: buildParenthesizedVariableDesignation,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.ParenthesizedPatternWithDesignation.Config>['variableDesignation']>) =>
+							buildParenthesizedPatternWithDesignation$set(node, 'variableDesignation', { variableDesignation: value })
 					)
+				)
 			);
 	}
 	throw new Error(`parenthesized_pattern_with_designation has no $with.${setter}`);
@@ -13618,15 +13741,29 @@ function withVarPattern(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'variableDesignation':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						NonNullable<
-							(TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>
-						>
-					>
-				) => rebuilt(node, handle, () => buildVarPattern$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'variableDesignation',
+							kind: TSKindId.ParenthesizedVariableDesignation as const,
+							items: 'variableDesignations',
+							nests: true,
+							optional: false,
+							make: buildParenthesizedVariableDesignation,
+							arrays: true
+						},
+						(
+							value: Admit<
+								NonNullable<
+									(TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>
+								>
+							>
+						) => buildVarPattern$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`var_pattern has no $with.${setter}`);
@@ -14059,9 +14196,24 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 				)
 			);
 		case 'variableDesignation':
-			return applySetter(args, (value?: Admit<NonNullable<T.RecursivePattern.Config>['variableDesignation']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildRecursivePattern$set(node, 'variableDesignation', { variableDesignation: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'variableDesignation',
+							kind: TSKindId.ParenthesizedVariableDesignation as const,
+							items: 'variableDesignations',
+							nests: true,
+							optional: true,
+							empty: () => buildParenthesizedVariableDesignation(),
+							make: buildParenthesizedVariableDesignation,
+							arrays: true
+						},
+						(value?: Admit<NonNullable<T.RecursivePattern.Config>['variableDesignation']>) =>
+							buildRecursivePattern$set(node, 'variableDesignation', { variableDesignation: value })
+					)
 				)
 			);
 	}
@@ -14761,9 +14913,23 @@ function withDeclarationPattern(node: object, setter: string, args: readonly unk
 				rebuilt(node, handle, () => buildDeclarationPattern$set(node, 'type', { type: value }))
 			);
 		case 'variableDesignation':
-			return applySetter(args, (value: Admit<NonNullable<T.DeclarationPattern.Config>['variableDesignation']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildDeclarationPattern$set(node, 'variableDesignation', { variableDesignation: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'variableDesignation',
+							kind: TSKindId.ParenthesizedVariableDesignation as const,
+							items: 'variableDesignations',
+							nests: true,
+							optional: false,
+							make: buildParenthesizedVariableDesignation,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.DeclarationPattern.Config>['variableDesignation']>) =>
+							buildDeclarationPattern$set(node, 'variableDesignation', { variableDesignation: value })
+					)
 				)
 			);
 	}
@@ -14809,10 +14975,24 @@ function withVariableDesignation(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>>) =>
-					rebuilt(node, handle, () => buildVariableDesignation$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.ParenthesizedVariableDesignation as const,
+							items: 'variableDesignations',
+							nests: true,
+							optional: false,
+							make: buildParenthesizedVariableDesignation,
+							arrays: true
+						},
+						(value: Admit<NonNullable<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>>) =>
+							buildVariableDesignation$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`_variable_designation has no $with.${setter}`);
@@ -19231,8 +19411,23 @@ function withLambdaExpression(node: object, setter: string, args: readonly unkno
 				rebuilt(node, handle, () => buildLambdaExpression$set(node, 'type', { type: value }))
 			);
 		case 'parameters':
-			return applySetter(args, (value: Admit<T.ParameterList | T.Identifier>) =>
-				rebuilt(node, handle, () => buildLambdaExpression$set(node, 'parameters', { parameters: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'parameters',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: false,
+							make: buildParameterList,
+							arrays: true
+						},
+						(value: Admit<T.ParameterList | T.Identifier>) =>
+							buildLambdaExpression$set(node, 'parameters', { parameters: value })
+					)
+				)
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.LambdaExpression.Config>['body']>) =>
@@ -20383,8 +20578,22 @@ function withCollectionExpression(node: object, setter: string, args: readonly u
 				handle,
 				restItems(args),
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.CollectionElements>>) =>
-						rebuilt(node, handle, () => _buildCollectionExpression$patch(node, value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'collectionElements',
+									kind: TSKindId.CollectionElements as const,
+									items: 'items',
+									optional: true,
+									make: buildCollectionElements,
+									arrays: true
+								},
+								(value?: Admit<NonNullable<T.CollectionElements>>) => _buildCollectionExpression$patch(node, value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -29938,8 +30147,24 @@ function withForeachStatementInitializerArm(node: object, setter: string, args: 
 				rebuilt(node, handle, () => buildForeachStatementInitializerArm$set(node, 'type', { type: value }))
 			);
 		case 'left':
-			return applySetter(args, (value: Admit<T.Identifier | T.TuplePattern>) =>
-				rebuilt(node, handle, () => buildForeachStatementInitializerArm$set(node, 'left', { left: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'left',
+							kind: TSKindId.TuplePattern as const,
+							items: 'elements',
+							nests: true,
+							optional: false,
+							make: buildTuplePattern,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.TuplePattern>) =>
+							buildForeachStatementInitializerArm$set(node, 'left', { left: value })
+					)
+				)
 			);
 	}
 	throw new Error(`foreach_statement_initializer_arm has no $with.${setter}`);

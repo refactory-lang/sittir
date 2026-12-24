@@ -264,6 +264,10 @@ Marks a kind that reads as a list, a separated list or a list owner: the item ty
 
 Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. An empty array is among `Args` where it builds something. Where it leaves an optional slot out, `Cleared` is true instead, and the slot of the result reads as `undefined`. The whole node and, on an optional slot, no argument stay separate setter forms.
 
+### `packages/types/src/node-surface.ts::ArrayArgs`
+
+Of a builder's argument lists, those that are one array of items. A setter whose slot takes a single value reads only an array as items, so it offers these and not the spread form.
+
 ### `packages/types/src/node-surface.ts::FlatShapesOf`
 
 The flattened members of a seated node, one shape per seat, intersected; both the `Bound` and the `Parsed` alias of a seated kind add it to their surface. A required seat has one shape, present. An optional seat is the union of a present and an absent shape. Each flattened field is a property whose value is its reader: a function on the present shape and `undefined` on the absent one, so a plain property check narrows the whole shape, siblings included (`if (block.matchArms !== undefined) block.lastArm()`); `$has` (`FlatHas`) narrows it the same way, and also answers a flattened key that a node holds whatever its type.
@@ -3952,11 +3956,15 @@ The generated types carry the ids per slot (`__bareNodes__`), because the type s
 
 ### `packages/types/src/index.ts::BareArray`
 
-Says that a slot of several kinds takes the arrays of one of them, the kind the grammar names its default. The types can't find that kind by themselves: a default is a fact of the slot, and an interface names only the kinds the slot holds. So the generator writes it, in `__looseHints__` and in the slot type of a list's arguments. It is a marker with one phantom field, and `WidenBareArrays` replaces it, so no value ever has it.
+Says that a slot of several kinds takes the arrays of one of them, and names the slot of that kind the items go to. The types can't find that kind by themselves: which kind an array builds is a fact of the slot, and an interface names only the kinds the slot holds. So the generator writes it, in `__looseHints__` and in the slot type of a list's arguments. It is a marker with one phantom field, and `WidenBareArrays` replaces it, so no value ever has it.
 
 ### `packages/types/src/index.ts::WidenBareArrays`
 
-The arrays a slot takes for its default kind: what that kind's own bare slot takes, less everything that is no array. A list may hold lists of its own kind (java's `{ { 1 }, { 2 } }`), so the kind is entered again where the other bare forms stop at a kind they have been through. `MaxBareHops` ends it.
+The arrays a slot takes for the kind `BareArray` names: what that kind's own slot takes, less everything that is no array. A node or a tagged bag alone stays where its kind is one of `Nodes`, since it is then the array's one item. A list may hold lists of its own kind (java's `{ { 1 }, { 2 } }`), so the kind is entered again where the other bare forms stop at a kind they have been through. `MaxBareHops` ends it.
+
+### `packages/types/src/index.ts::ArrayOrItem`
+
+The arrays in `V`, and the nodes and tagged bags in it whose kind is one of `Nodes`. `Nodes` is `unknown` where the slot has no list of the node kinds it takes, and then only the arrays stay.
 
 ### `packages/types/src/index.ts::HeldBareLoose`
 

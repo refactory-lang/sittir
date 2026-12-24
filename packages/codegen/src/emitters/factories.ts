@@ -18,7 +18,7 @@ import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
-import { foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
+import { bareArrayType, foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
 import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
@@ -53,7 +53,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import type { BuilderSurface } from './overlays/module.ts';
-import { arrayTypeOf, bareNodesType, defaultArrayKind, holdsOwnKind, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
+import { arrayTypeOf, bareNodesType, holdsOwnKind, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import { parenthesizeUnion } from './type-expression.ts';
 import type { TypeParameter } from './inputs/types.ts';
@@ -66,12 +66,13 @@ import { omittableWithDefault } from './refine-emit.ts';
 import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
 import { listNests, membershipKindsOf } from './membership.ts';
 import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
-import { chainReadsAsList, chainWrapExpr, needsMoreWhenHeld, readThroughSlots, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
+import { heldSlotOf, chainReadsAsList, chainWrapExpr, needsMoreWhenHeld, readThroughSlots, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import { splicedEnvelopeOf } from '../compiler/model/spliced-envelopes.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { slotKindNames, expandAndDedupeContentTypes } from '../compiler/model/slot-kinds.ts';
 import { countLeastOf, valueStorageOf, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
-import { coOptionalBranchOf, coOptionalBranchOfNode, exclusiveArmsOf, factoryArgumentsOf, forwardedChildTarget, forwardedConstructorTarget, forwardedDirectKind, listSpreadTarget, restForwardTarget, type ExclusiveArms, type FieldCarryingNode } from '../compiler/model/factories.ts';
+import { arrayKindAt, defaultArrayKind } from '../compiler/model/from.ts';
+import { coOptionalBranchOf, coOptionalBranchOfNode, constructorHolderOf, exclusiveArmsOf, factoryArgumentsOf, forwardedChildTarget, forwardedConstructorTarget, forwardedDirectKind, listSpreadTarget, restForwardTarget, type ExclusiveArms, type FieldCarryingNode } from '../compiler/model/factories.ts';
 
 export type Backend = 'objects' | 'records';
 
@@ -1535,10 +1536,10 @@ function looseValueOf(elementType: string, nodes?: string): string {
 }
 
 function looseSlotOf(elementType: string, owner: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	const array = defaultArrayKind(slot, nodeMap, kindEntries);
+	const array = defaultArrayKind(slot, nodeMap);
 	const taken = bareNodesType(owner.kind, slot, nodeMap, kindEntries);
 	const nodes = taken === undefined ? undefined : isFoldedCopy(owner) ? printTypeExpression(taken) : `BareNodesAt<T.${owner.typeName}, ${asciiJson(slot.name)}>`;
-	return looseValueOf(array === undefined ? elementType : `${elementType} | BareArray<T.${array.typeName}>`, nodes);
+	return looseValueOf(array === undefined ? elementType : `${elementType} | ${printTypeExpression(bareArrayType(slot, array, nodeMap, kindEntries, foldNarrowingsOf(nodeMap, kindEntries), 'T.'))}`, nodes);
 }
 
 function looseNodeOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], own = `T.${node.typeName}.Loose`): string {
@@ -1944,8 +1945,8 @@ export type ArgumentRow = 'BuildArgs' | 'LooseArgs';
 function kindsHeldAs(slot: AssembledNonterminal, kind: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly AssembledNode[] {
 	const shape = classifyFactoryShape(kind, nodeMap);
 	const takesItems = shape === 'elements' || shape === 'spread' || shape === 'forwarded';
-	const held = takesItems ? foldPositionsOf(slot.values, foldNarrowingsOf(nodeMap, kindEntries), nodeMap).get(kind) : undefined;
-	return held !== undefined && held.every((each) => classifyFactoryShape(each, nodeMap) === shape) ? held : [kind];
+	const held = takesItems ? foldHoldingsOf(slot.values, foldNarrowingsOf(nodeMap, kindEntries), new Set(), nodeMap).get(kind) : undefined;
+	return held !== undefined && held !== 'whole' && held.every((each) => classifyFactoryShape(each, nodeMap) === shape) ? held : [kind];
 }
 
 export function heldArgumentsType(slot: AssembledNonterminal, kind: AssembledNode, row: ArgumentRow, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
@@ -2296,15 +2297,13 @@ export function admitStatement(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	args: string,
-	declared?: readonly string[],
-	wrapperConfig = false
+	loose?: 'config' | 'wrapper'
 ): string[] {
 	const row = structureRowOfKind(kind, nodeMap, kindEntries);
 	if (kindEntries === undefined || (row?.config === undefined && row?.lists === undefined)) return [];
 	const node = nodeMap.nodes.get(kind);
-	if (!wrapperConfig && node !== undefined && isWrapperShape(classifyFactoryShape(node, nodeMap))) return [];
-	const keys = wrapperConfig ? ', undefined, true' : declared === undefined ? '' : `, ${asciiJson(declared)}`;
-	return [`  currentHandle()?.admit?.(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${keys});`];
+	if (loose !== 'wrapper' && node !== undefined && isWrapperShape(classifyFactoryShape(node, nodeMap))) return [];
+	return [`  currentHandle()?.admit?.(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${loose === undefined ? '' : ', undefined, true'});`];
 }
 
 function finalRowsOf(slot: AssembledNonterminal, storageKey: string, label: string, nodeMap: NodeMap): NonNullable<StructureRow['final']> {
@@ -3232,6 +3231,13 @@ interface HeldList {
 	readonly wrappers: readonly AssembledNode[];
 	readonly emptied: readonly AssembledNode[] | undefined;
 	readonly forms?: readonly AssembledNode[];
+	readonly arrays?: ArrayBuild;
+}
+
+interface ArrayBuild {
+	readonly holder: AssembledNonterminal;
+	readonly kind: AssembledNode;
+	readonly through: readonly AssembledNode[];
 }
 
 interface ListSlotTarget extends HeldList {
@@ -3239,7 +3245,7 @@ interface ListSlotTarget extends HeldList {
 	readonly clears: boolean;
 }
 
-function listSlotTargets(node: AssembledNode, ctx: InnerSideCtx): readonly ListSlotTarget[] {
+function listSlotTargets(node: AssembledNode, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): readonly ListSlotTarget[] {
 	const { nodeMap } = ctx;
 	const nodeStorage = storageNodeOf(node);
 	const target = (slot: AssembledNonterminal, held: HeldList): ListSlotTarget => ({ slot, ...held, clears: !isRequired(slot) && !standsEmpty(held.wrappers[0] ?? held.kind, ctx, slot) });
@@ -3248,10 +3254,33 @@ function listSlotTargets(node: AssembledNode, ctx: InnerSideCtx): readonly ListS
 		if (isMultiple(slot)) return [];
 		const kinds = slotKindNames(slot);
 		const own = kinds.length === 1 ? nodeMap.nodes.get(kinds[0]!) : undefined;
-		if (own !== undefined && buildsFromItems(own, nodeMap) && !itemsWrapped(node, slot, nodeMap)) return [target(slot, { holder: slot, kind: own, wrappers: [], emptied: undefined })];
-		const hoisted = hoistedListKind(node, slot, nodeMap);
-		return hoisted === undefined ? [] : [target(slot, hoisted)];
+		if (own !== undefined && buildsFromItems(own, nodeMap) && takesItems(own, nodeMap, kindEntries)) {
+			const arrays = itemsWrapped(node, slot, nodeMap) ? { arrays: { holder: slot, kind: own, through: [] } } : {};
+			return [target(slot, { holder: slot, kind: own, wrappers: [], emptied: undefined, ...arrays })];
+		}
+		const held = hoistedListKind(node, slot, nodeMap) ?? heldByArray(node, slot, nodeMap, kindEntries);
+		return held === undefined ? [] : [target(slot, held)];
 	});
+}
+
+function heldByArray(node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): HeldList | undefined {
+	const chain = wrapperChainFor(nodeMap, node.kind, slot.name);
+	const holder = chain?.slots.at(-1) ?? slot;
+	const arrays = arrayBuildAt(holder, nodeMap, kindEntries);
+	return arrays === undefined ? undefined : { holder, kind: arrays.through[0] ?? arrays.kind, wrappers: chain?.storage.map((name) => nodeMap.nodes.get(name)!) ?? [], emptied: undefined, arrays };
+}
+
+function takesItems(kind: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {
+	const forwards = isAuthoredCompound(kind) && listSpreadTarget(kind, nodeMap, kindEntries) !== null;
+	return forwards || (buildsFromItems(kind, nodeMap) && listViewTarget(kind, nodeMap)?.owner === undefined);
+}
+
+function arrayBuildAt(holder: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ArrayBuild | undefined {
+	const kind = isMultiple(holder) ? undefined : arrayKindAt(holder, nodeMap);
+	if (kind === undefined) return undefined;
+	if (takesItems(kind, nodeMap, kindEntries)) return { holder, kind, through: [] };
+	const within = arrayBuildAt(heldSlotOf(holder, soleSlotFacts(kind, nodeMap)!.slot, nodeMap), nodeMap, kindEntries);
+	return within === undefined ? undefined : { ...within, through: [kind, ...within.through] };
 }
 
 function itemsWrapped(node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
@@ -3278,12 +3307,10 @@ export function hoistedListKind(
 	const last = wrappers[wrappers.length - 1]!;
 	if (buildsFromItems(last, nodeMap)) return { holder: chain.slots[wrappers.length - 2] ?? slot, kind: last, wrappers: wrappers.slice(0, -1), emptied: emptiedAbove(wrappers.length - 1) };
 	const held = chain.slots[chain.slots.length - 1]!;
-	if (isMultiple(held)) return undefined;
-	const heldKinds = slotKindNames(held).map((name) => nodeMap.nodes.get(name));
-	const builders = heldKinds.filter((candidate): candidate is AssembledNode => candidate !== undefined && buildsFromItems(candidate, nodeMap));
-	if (builders.length !== 1) return undefined;
-	const kind = builders[0]!;
-	return { holder: held, kind, wrappers, emptied: emptiedAbove(wrappers.length), forms: heldKinds.filter((candidate): candidate is AssembledNode => candidate !== undefined && candidate !== kind) };
+	const kind = isMultiple(held) ? undefined : arrayKindAt(held, nodeMap);
+	if (kind === undefined || !buildsFromItems(kind, nodeMap)) return undefined;
+	const forms = slotKindNames(held).map((name) => nodeMap.nodes.get(name)).filter((candidate): candidate is AssembledNode => candidate !== undefined && candidate !== kind);
+	return { holder: held, kind, wrappers, emptied: emptiedAbove(wrappers.length), forms };
 }
 
 export interface ListSlotHintFacts {
@@ -3291,12 +3318,13 @@ export interface ListSlotHintFacts {
 	readonly holder: AssembledNonterminal;
 	readonly kind: AssembledNode;
 	readonly empty: 'refused' | 'cleared' | 'kept' | 'emptied';
+	readonly arrays?: ArrayBuild;
 }
 
-export function listSlotHints(node: AssembledNode, ctx: InnerSideCtx): readonly ListSlotHintFacts[] {
-	return listSlotTargets(node, ctx).map(({ slot, holder, kind, emptied, clears }) => {
-		const fills = !isRequired(slot) || storageNodeOf(kind).argumentOptional(ctx.nodeMap);
-		return { slot: slot.propertyName, holder, kind, empty: needsMoreWhenHeld(kind, holder, ctx.nodeMap) ? 'refused' : clears ? 'cleared' : emptied !== undefined ? 'emptied' : fills ? 'kept' : 'refused' };
+export function listSlotHints(node: AssembledNode, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): readonly ListSlotHintFacts[] {
+	return listSlotTargets(node, ctx, kindEntries).map(({ slot, holder, kind, emptied, clears, arrays }) => {
+		const fills = !isRequired(slot) || storageNodeOf(arrays?.kind ?? kind).argumentOptional(ctx.nodeMap);
+		return { slot: slot.propertyName, holder, kind, ...(arrays === undefined ? {} : { arrays }), empty: needsMoreWhenHeld(kind, holder, ctx.nodeMap) ? 'refused' : clears ? 'cleared' : emptied !== undefined ? 'emptied' : fills ? 'kept' : 'refused' };
 	});
 }
 
@@ -3316,8 +3344,13 @@ function formsSpecOf({ holder, forms = [] }: Pick<HeldList, 'holder' | 'forms'>,
 	return `${held.length === 0 ? '' : `, forms: [${exprs(held)}]`}${units.length === 0 ? '' : `, units: [${units.join(', ')}]`}`;
 }
 
+function arrayMakeText({ kind, through }: ArrayBuild, factoryScope: string): string {
+	const make = `${factoryScope}${kind.rawFactoryName}`;
+	return through.length === 0 ? make : `(...items: never[]) => ${through.reduceRight((held, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${held})`, `(${make} as unknown as (...items: never[]) => never)(...items)`)}`;
+}
+
 function itemsNameOf(kind: AssembledNode, nodeMap: NodeMap): string {
-	return (listViewTarget(kind, nodeMap)?.owner ?? itemsSlotOf(kind, nodeMap)!.slot).propertyName;
+	return (listViewTarget(kind, nodeMap)?.owner ?? itemsSlotOf(kind, nodeMap)?.slot ?? soleSlotFacts(kind, nodeMap)!.slot).propertyName;
 }
 
 function emptyListText({ slot, kind, wrappers, emptied, clears }: ListSlotTarget, nodeMap: NodeMap, factoryScope: string): string {
@@ -3334,9 +3367,9 @@ function listSlotSpecs(
 	factoryScope: string
 ): readonly { readonly slot: string; readonly spec: string; readonly wrap?: string }[] {
 	const { nodeMap } = ctx;
-	return listSlotTargets(node, ctx).map((target) => ({ ...target, empty: emptyListText(target, nodeMap, factoryScope) })).map(({ slot, kind, holder, wrappers, forms, empty }) => ({
+	return listSlotTargets(node, ctx, kindEntries).map((target) => ({ ...target, empty: emptyListText(target, nodeMap, factoryScope) })).map(({ slot, kind, holder, wrappers, forms, arrays, empty }) => ({
 		slot: slot.propertyName,
-		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, items: ${asciiJson(itemsNameOf(kind, nodeMap))},${listNests(kind.kind, forms?.map((form) => form.kind) ?? [], nodeMap) ? ' nests: true,' : ''} optional: ${!isRequired(slot)}${empty}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${formsSpecOf({ holder, forms }, nodeMap, kindEntries)}`,
+		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, items: ${asciiJson(itemsNameOf(kind, nodeMap))},${listNests(kind.kind, forms?.map((form) => form.kind) ?? [], nodeMap) ? ' nests: true,' : ''} optional: ${!isRequired(slot)}${empty}, make: ${arrays === undefined ? `${factoryScope}${kind.rawFactoryName}` : arrayMakeText(arrays, factoryScope)}${elementSpecOf(constructorHolderOf(arrays?.holder ?? holder, arrays?.kind ?? kind, nodeMap).kind, nodeMap, kindEntries, factoryScope)}${arrays !== undefined ? ', arrays: true' : formsSpecOf({ holder, forms }, nodeMap, kindEntries)}`,
 		...(wrappers.length === 0 ? {} : { wrap: wrappers.reduceRight((inner, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${inner})`, 'list') })
 	}));
 }

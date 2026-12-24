@@ -470,11 +470,24 @@ function wrapConstDeclaration$with(node: Held, setter: string, args: readonly un
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (v: NonNullable<T.ConstDeclaration['_content']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapConstDeclaration(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ConstDeclaration, 'content', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.ConstDeclarationArm as const,
+							items: 'constSpecs',
+							optional: false,
+							make: RAW.buildConstDeclarationArm,
+							arrays: true
+						},
+						(v: NonNullable<T.ConstDeclaration['_content']>) =>
+							wrapConstDeclaration(
+								{ ...$edited(data), _content: admitSlot(handle, TSKindId.ConstDeclaration, 'content', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -625,11 +638,24 @@ function wrapVarDeclaration$with(node: Held, setter: string, args: readonly unkn
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (v: NonNullable<T.VarDeclaration['_content']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapVarDeclaration(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.VarDeclaration, 'content', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.VarSpecList as const,
+							items: 'varSpecs',
+							optional: false,
+							make: RAW.buildVarSpecList,
+							arrays: true
+						},
+						(v: NonNullable<T.VarDeclaration['_content']>) =>
+							wrapVarDeclaration(
+								{ ...$edited(data), _content: admitSlot(handle, TSKindId.VarDeclaration, 'content', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -942,11 +968,25 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.FunctionDeclaration['_return_type']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionDeclaration(
-						{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.FunctionDeclaration, 'returnType', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'returnType',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => RAW.buildParameterList(),
+							make: RAW.buildParameterList,
+							arrays: true
+						},
+						(v: NonNullable<T.FunctionDeclaration['_return_type']>) =>
+							wrapFunctionDeclaration(
+								{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.FunctionDeclaration, 'returnType', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -1114,11 +1154,25 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_return_type']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapMethodDeclaration(
-						{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.MethodDeclaration, 'returnType', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'returnType',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => RAW.buildParameterList(),
+							make: RAW.buildParameterList,
+							arrays: true
+						},
+						(v: NonNullable<T.MethodDeclaration['_return_type']>) =>
+							wrapMethodDeclaration(
+								{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.MethodDeclaration, 'returnType', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -2942,11 +2996,25 @@ function wrapMethodElem$with(node: Held, setter: string, args: readonly unknown[
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.MethodElem['_return_type']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapMethodElem(
-						{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.MethodElem, 'returnType', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'returnType',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => RAW.buildParameterList(),
+							make: RAW.buildParameterList,
+							arrays: true
+						},
+						(v: NonNullable<T.MethodElem['_return_type']>) =>
+							wrapMethodElem(
+								{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.MethodElem, 'returnType', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -3132,9 +3200,26 @@ function wrapFunctionType$with(node: Held, setter: string, args: readonly unknow
 				TSKindId.ParameterList
 			);
 		case 'result':
-			return applySetter(args, (v: NonNullable<T.FunctionType['_result']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionType({ ...$edited(data), _result: admitSlot(handle, TSKindId.FunctionType, 'result', v) }, tree)
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'result',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => RAW.buildParameterList(),
+							make: RAW.buildParameterList,
+							arrays: true
+						},
+						(v: NonNullable<T.FunctionType['_result']>) =>
+							wrapFunctionType(
+								{ ...$edited(data), _result: admitSlot(handle, TSKindId.FunctionType, 'result', v) },
+								tree
+							)
+					)
 				)
 			);
 	}
@@ -6180,11 +6265,24 @@ function wrapLiteralElement$with(node: Held, setter: string, args: readonly unkn
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (v: NonNullable<T.LiteralElement['_content']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapLiteralElement(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.LiteralElement, 'content', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.LiteralValue as const,
+							items: 'elements',
+							optional: false,
+							make: RAW.buildLiteralValue,
+							arrays: true
+						},
+						(v: NonNullable<T.LiteralElement['_content']>) =>
+							wrapLiteralElement(
+								{ ...$edited(data), _content: admitSlot(handle, TSKindId.LiteralElement, 'content', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -6506,11 +6604,25 @@ function wrapFuncLiteral$with(node: Held, setter: string, args: readonly unknown
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.FuncLiteral['_return_type']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapFuncLiteral(
-						{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.FuncLiteral, 'returnType', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'returnType',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => RAW.buildParameterList(),
+							make: RAW.buildParameterList,
+							arrays: true
+						},
+						(v: NonNullable<T.FuncLiteral['_return_type']>) =>
+							wrapFuncLiteral(
+								{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.FuncLiteral, 'returnType', v) },
+								tree
+							)
 					)
 				)
 			);

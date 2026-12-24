@@ -3,6 +3,7 @@ import type {
 	ConfigOf,
 	WidenSlots,
 	LooseValue,
+	ArrayArgs,
 	BareArray,
 	BareNodesAt,
 	NodeNs,
@@ -3002,9 +3003,12 @@ export interface TemplateExpression {
 			  >
 			| PrimaryExpression;
 	};
+	readonly __looseHints__?: {
+		readonly template_argument: BareArray<StringLiteralLine, 'elements'>;
+	};
 	readonly __bareNodes__?: {
-		readonly template_processor: _N9;
-		readonly template_argument: never;
+		readonly template_processor: _N8;
+		readonly template_argument: _N9;
 	};
 	readonly __refusedWords__?: {
 		readonly templateProcessor: _W0;
@@ -3012,6 +3016,9 @@ export interface TemplateExpression {
 	readonly __slotHints__?: {
 		readonly templateProcessor: SlotHint<NonNullable<T.TemplateExpression.Config>['templateProcessor']>;
 		readonly templateArgument: SlotHint<T.StringLiteral>;
+		readonly $listSlots: {
+			readonly templateArgument: ListSlotHint<ArrayArgs<T.StringLiteralLine.BuildArgs> | [readonly []]>;
+		};
 	};
 	readonly templateProcessor: () => PrimaryExpression;
 	readonly templateArgument: () => StringLiteral;
@@ -3040,7 +3047,7 @@ export interface ArrayAccess {
 			| Expression;
 	};
 	readonly __bareNodes__?: {
-		readonly array: _N9;
+		readonly array: _N8;
 		readonly index: _N1;
 	};
 	readonly __refusedWords__?: {
@@ -4053,7 +4060,9 @@ export interface TryWithResourcesStatement {
 		readonly catchClauses: SlotHint<T.CatchClause[], true, true>;
 		readonly finallyClause: SlotHint<T.FinallyClause, true>;
 		readonly $listSlots: {
+			readonly resources: ListSlotHint<ArrayArgs<T.ResourceSpecification.BuildArgs>>;
 			readonly body: ListSlotHint<T.Block.BuildArgs | [readonly []]>;
+			readonly finallyClause: ListSlotHint<ArrayArgs<T.FinallyClause.BuildArgs> | [readonly []]>;
 		};
 	};
 	readonly resources: () => readonly (ResourceArm | Identifier | FieldAccess)[];
@@ -4088,6 +4097,9 @@ export interface ResourceSpecification {
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
 		>;
+		readonly $listSlots: {
+			readonly resources: ListSlotHint<ArrayArgs<T.Resources.BuildArgs>>;
+		};
 	};
 	readonly resources: () => readonly (ResourceArm | Identifier | FieldAccess)[];
 }
@@ -4365,7 +4377,7 @@ export interface Annotation {
 			| MarkerAnnotation
 			| Annotation
 			| ElementValuePair
-			| BareArray<ElementValueArrayInitializer>
+			| BareArray<ElementValueArrayInitializer, 'element_values'>
 		)[];
 	};
 	readonly __bareNodes__?: {
@@ -4424,7 +4436,7 @@ export interface AnnotationArgumentList {
 			| MarkerAnnotation
 			| Annotation
 			| ElementValuePair
-			| BareArray<ElementValueArrayInitializer>
+			| BareArray<ElementValueArrayInitializer, 'element_values'>
 		)[];
 	};
 	readonly __bareNodes__?: {
@@ -4469,7 +4481,7 @@ export interface ElementValuePair {
 			| Annotation;
 	};
 	readonly __looseHints__?: {
-		readonly value: BareArray<ElementValueArrayInitializer>;
+		readonly value: BareArray<ElementValueArrayInitializer, 'element_values'>;
 	};
 	readonly __bareNodes__?: {
 		readonly value: _N15;
@@ -4481,6 +4493,9 @@ export interface ElementValuePair {
 	readonly __slotHints__?: {
 		readonly parameter: SlotHint<T.Identifier>;
 		readonly value: SlotHint<NonNullable<T.ElementValuePair.Config>['value']>;
+		readonly $listSlots: {
+			readonly value: ListSlotHint<ArrayArgs<T.ElementValueArrayInitializer.BuildArgs> | [readonly []]>;
+		};
 	};
 	readonly parameter: () => Identifier;
 	readonly value: () => Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation;
@@ -4507,7 +4522,7 @@ export interface ElementValueArrayInitializer {
 					| ElementValueArrayInitializer
 					| MarkerAnnotation
 					| Annotation
-					| BareArray<ElementValueArrayInitializer>
+					| BareArray<ElementValueArrayInitializer, 'element_values'>
 			  >
 			| ElementValues;
 	};
@@ -6109,7 +6124,7 @@ export interface AnnotationTypeElementDeclaration {
 			| 'non-sealed'
 		>;
 		readonly dimensions?: readonly (MarkerAnnotation | Annotation)[];
-		readonly value?: BareArray<ElementValueArrayInitializer> | readonly [];
+		readonly value?: BareArray<ElementValueArrayInitializer, 'element_values'> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly modifiers: _N12;
@@ -6134,6 +6149,7 @@ export interface AnnotationTypeElementDeclaration {
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
 			readonly dimensions: ListSlotHint<T.Dimensions.BuildArgs, true>;
+			readonly value: ListSlotHint<ArrayArgs<T.ElementValueArrayInitializer.BuildArgs> | [readonly []]>;
 		};
 	};
 	readonly modifiers: () => Modifiers | undefined;
@@ -6429,7 +6445,7 @@ export interface VariableDeclarator {
 	};
 	readonly __looseHints__?: {
 		readonly dimensions?: readonly (MarkerAnnotation | Annotation)[];
-		readonly value?: BareArray<ArrayInitializer> | readonly [];
+		readonly value?: BareArray<ArrayInitializer, 'variable_initializers'> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly name: never;
@@ -6446,6 +6462,7 @@ export interface VariableDeclarator {
 		readonly value: SlotHint<NonNullable<T.VariableDeclarator.Config>['value'], true>;
 		readonly $listSlots: {
 			readonly dimensions: ListSlotHint<T.Dimensions.BuildArgs, true>;
+			readonly value: ListSlotHint<ArrayArgs<T.ArrayInitializer.BuildArgs> | [readonly []]>;
 		};
 	};
 	readonly name: () => Identifier | TSKindId.UnderscorePattern;
@@ -6467,7 +6484,7 @@ export interface ArrayInitializer {
 	};
 	readonly __looseHints__?: {
 		readonly variable_initializers?:
-			| NonEmptyArray<Expression | ArrayInitializer | BareArray<ArrayInitializer>>
+			| NonEmptyArray<Expression | ArrayInitializer | BareArray<ArrayInitializer, 'variable_initializers'>>
 			| VariableInitializers;
 	};
 	readonly __bareNodes__?: {
@@ -7333,7 +7350,9 @@ export interface ArrayCreationExpressionArm2 {
 	};
 	readonly __looseHints__?: {
 		readonly dimensions: readonly (MarkerAnnotation | Annotation)[];
-		readonly value: NonEmptyArray<Expression | ArrayInitializer | BareArray<ArrayInitializer>> | VariableInitializers;
+		readonly value:
+			| NonEmptyArray<Expression | ArrayInitializer | BareArray<ArrayInitializer, 'variable_initializers'>>
+			| VariableInitializers;
 	};
 	readonly __bareNodes__?: {
 		readonly dimensions: _N13;
@@ -7396,7 +7415,7 @@ export interface ElementValues {
 			| ElementValueArrayInitializer
 			| MarkerAnnotation
 			| Annotation
-			| BareArray<ElementValueArrayInitializer>
+			| BareArray<ElementValueArrayInitializer, 'element_values'>
 		>;
 	};
 	readonly __bareNodes__?: {
@@ -7514,7 +7533,7 @@ export interface ExplicitConstructorInvocationArm2 {
 		readonly type_arguments?: NonEmptyArray<Type | Wildcard>;
 	};
 	readonly __bareNodes__?: {
-		readonly object: _N9;
+		readonly object: _N8;
 		readonly type_arguments: _N5;
 	};
 	readonly __refusedWords__?: {
@@ -7553,7 +7572,7 @@ export interface VariableInitializers {
 		readonly _item: 'items';
 	};
 	readonly __looseHints__?: {
-		readonly item: NonEmptyArray<Expression | ArrayInitializer | BareArray<ArrayInitializer>>;
+		readonly item: NonEmptyArray<Expression | ArrayInitializer | BareArray<ArrayInitializer, 'variable_initializers'>>;
 	};
 	readonly __bareNodes__?: {
 		readonly item: _N20;
@@ -7637,7 +7656,7 @@ export interface ObjectCreationExpressionArm {
 		)[];
 	};
 	readonly __bareNodes__?: {
-		readonly primary_expression: _N9;
+		readonly primary_expression: _N8;
 		readonly type_arguments: _N5;
 		readonly annotations: _N4;
 		readonly type: never;
@@ -8412,26 +8431,18 @@ type _N0 =
 	| TSKindId.StringLiteralTextBlock
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix;
-type _N1 =
-	| TSKindId.UnqualifiedObjectCreationExpression
-	| TSKindId.ScopedIdentifier
-	| TSKindId.ObjectCreationExpressionArm;
+type _N1 = TSKindId.UnqualifiedObjectCreationExpression | TSKindId.ObjectCreationExpressionArm;
 type _N2 =
 	| TSKindId.AssignmentExpression
 	| TSKindId.BinaryExpression
 	| TSKindId.InstanceofExpression
 	| TSKindId.TernaryExpression
 	| TSKindId.UnqualifiedObjectCreationExpression
-	| TSKindId.ScopedIdentifier
 	| TSKindId.ObjectCreationExpressionArm;
 type _N3 = TSKindId.ReceiverParameter;
 type _N4 = TSKindId.Identifier | TSKindId.ScopedIdentifier;
 type _N5 = TSKindId.TypeArguments;
-type _N6 =
-	| TSKindId.UnqualifiedObjectCreationExpression
-	| TSKindId.ArgumentList
-	| TSKindId.ScopedIdentifier
-	| TSKindId.ObjectCreationExpressionArm;
+type _N6 = TSKindId.UnqualifiedObjectCreationExpression | TSKindId.ArgumentList | TSKindId.ObjectCreationExpressionArm;
 type _N7 = TSKindId.ClassBody;
 type _N8 =
 	| TSKindId.CastExpression
@@ -8447,6 +8458,28 @@ type _N8 =
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix;
 type _N9 =
+	| TSKindId.Identifier
+	| TSKindId.HexIntegerLiteral
+	| TSKindId.OctalIntegerLiteral
+	| TSKindId.BinaryIntegerLiteral
+	| TSKindId.CharacterLiteral
+	| TSKindId.StringFragment
+	| TSKindId.DecimalIntegerLiteralArm1
+	| TSKindId.DecimalIntegerLiteralArm2
+	| TSKindId.DecimalFloatingPointLiteralArm1
+	| TSKindId.DecimalFloatingPointLiteralArm2
+	| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+	| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+	| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+	| TSKindId.DecimalFloatingPointLiteralArm4Arm2
+	| TSKindId.HexFloatingPointLiteralArm1
+	| TSKindId.HexFloatingPointLiteralArm2
+	| TSKindId.EscapeSequenceArm1
+	| TSKindId.EscapeSequenceArm2
+	| TSKindId.EscapeSequenceArm3
+	| TSKindId.EscapeSequenceArm4
+	| TSKindId.EscapeSequenceArm5
+	| TSKindId.StringInterpolation
 	| TSKindId.CastExpression
 	| TSKindId.AssignmentExpression
 	| TSKindId.BinaryExpression
@@ -8454,10 +8487,19 @@ type _N9 =
 	| TSKindId.LambdaExpression
 	| TSKindId.TernaryExpression
 	| TSKindId.UnaryExpression
+	| TSKindId.ArrayCreationExpression
+	| TSKindId.ParenthesizedExpression
+	| TSKindId.ClassLiteral
+	| TSKindId.ObjectCreationExpression
 	| TSKindId.UnqualifiedObjectCreationExpression
+	| TSKindId.FieldAccess
+	| TSKindId.TemplateExpression
+	| TSKindId.ArrayAccess
+	| TSKindId.MethodInvocation
+	| TSKindId.MethodReference
 	| TSKindId.SwitchExpression
-	| TSKindId.ScopedIdentifier
 	| TSKindId.ObjectCreationExpressionArm
+	| TSKindId.QualifiedThis
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix;
 type _N10 =
@@ -8554,14 +8596,12 @@ type _N18 = TSKindId.AnnotationTypeBody;
 type _N19 = TSKindId.InterfaceBody;
 type _N20 =
 	| TSKindId.UnqualifiedObjectCreationExpression
-	| TSKindId.ScopedIdentifier
 	| TSKindId.VariableInitializers
 	| TSKindId.ObjectCreationExpressionArm;
 type _N21 =
 	| TSKindId.UnqualifiedObjectCreationExpression
 	| TSKindId.TypePattern
 	| TSKindId.RecordPattern
-	| TSKindId.ScopedIdentifier
 	| TSKindId.ObjectCreationExpressionArm;
 type _N22 =
 	| TSKindId.Identifier
@@ -8627,7 +8667,6 @@ type _N24 =
 	| TSKindId.UnaryExpression
 	| TSKindId.UnqualifiedObjectCreationExpression
 	| TSKindId.SwitchExpression
-	| TSKindId.ScopedIdentifier
 	| TSKindId.ObjectCreationExpressionArm
 	| TSKindId.UpdateExpressionPrefix;
 // Leaf node types
@@ -18253,7 +18292,7 @@ export namespace AnnotationArgumentList {
 				...children:
 					| LooseValue<
 							| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair)
-							| BareArray<T.ElementValueArrayInitializer>,
+							| BareArray<T.ElementValueArrayInitializer, 'element_values'>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
@@ -18265,7 +18304,7 @@ export namespace AnnotationArgumentList {
 				children: ListItems<
 					LooseValue<
 						| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair)
-						| BareArray<T.ElementValueArrayInitializer>,
+						| BareArray<T.ElementValueArrayInitializer, 'element_values'>,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap,
@@ -20781,7 +20820,7 @@ export namespace ElementValues {
 				...elements: NonEmptyArgs<
 					LooseValue<
 						| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation)
-						| BareArray<T.ElementValueArrayInitializer>,
+						| BareArray<T.ElementValueArrayInitializer, 'element_values'>,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap,
@@ -20794,7 +20833,7 @@ export namespace ElementValues {
 				...elements: NonEmptyArgs<
 					LooseValue<
 						| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation)
-						| BareArray<T.ElementValueArrayInitializer>,
+						| BareArray<T.ElementValueArrayInitializer, 'element_values'>,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap,
@@ -20807,7 +20846,7 @@ export namespace ElementValues {
 					NonEmptyArgs<
 						LooseValue<
 							| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation)
-							| BareArray<T.ElementValueArrayInitializer>,
+							| BareArray<T.ElementValueArrayInitializer, 'element_values'>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
@@ -20822,7 +20861,7 @@ export namespace ElementValues {
 					NonEmptyArgs<
 						LooseValue<
 							| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation)
-							| BareArray<T.ElementValueArrayInitializer>,
+							| BareArray<T.ElementValueArrayInitializer, 'element_values'>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
@@ -21005,7 +21044,7 @@ export namespace VariableInitializers {
 		| [
 				...elements: NonEmptyArgs<
 					LooseValue<
-						(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer>,
+						(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer, 'variable_initializers'>,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap,
@@ -21017,7 +21056,7 @@ export namespace VariableInitializers {
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
 					LooseValue<
-						(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer>,
+						(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer, 'variable_initializers'>,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap,
@@ -21029,7 +21068,7 @@ export namespace VariableInitializers {
 				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
-							(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer>,
+							(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer, 'variable_initializers'>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
@@ -21043,7 +21082,7 @@ export namespace VariableInitializers {
 				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
-							(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer>,
+							(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer, 'variable_initializers'>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,

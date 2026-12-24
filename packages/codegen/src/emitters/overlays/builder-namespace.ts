@@ -141,7 +141,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 		[
 			namespaceOf('F', '../raw.js', false),
 			namespaceOf('K', './routes.js', false),
-			namedOf(['delegate'], '@sittir/common/utils', false),
+			namedOf(['choiceBuilder', 'delegate', 'nodeOfKind'], '@sittir/common/utils', false),
 			sittirTypes,
 			namedOf(['TSKindId'], '../../types.js', false),
 			namespaceOf('T', '../../types.js'),

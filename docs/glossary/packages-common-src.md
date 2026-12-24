@@ -487,6 +487,10 @@ Whether a value is a node of one kind id, a coordinate of that kind included (`i
 
 The node a builder was given in place of its input, when it is of the builder's own kind; a node of any other kind throws, naming the builder and the kind. Without it the coercer handed the other node back as its own result, and nothing said so. Only the branch that returns a node asks, so a build from a config or a text pays nothing.
 
+### `packages/common/src/utils.ts::nodeOfKind`
+
+The value when it is a node of the kind, and `undefined` otherwise, so that a generated check for one of several kinds can be written as a chain of `??`.
+
 ### `packages/common/src/utils.ts::isWrapperConfig`
 
 Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. A list's coercer asks it of a sole argument, with the list's items key. An object that fails it is the child's config, and the child's own admission checks it.
@@ -700,7 +704,7 @@ The `Symbol.iterator` member of a list node: the iterator of the items it holds 
 
 A list slot's `$with` setter. With no arguments it clears an optional slot or builds the empty list. An empty array does the same, except at an optional slot whose list has an empty form (`empty`), where it builds that. One argument that is the list itself, a node of a kind the slot admits, a number that is the id of a stored kind the slot admits (`units`; such a kind has no node to hold, so its id is the value, while the id of a kind that needs a node is no complete value), or `undefined` is set as it is. Anything else is the list's items. The list the slot holds takes them through its own setter (`items` names it), so its comments, its delimiter and its unchanged items' wrappers stay; where the slot holds none, or another kind, the items build a list, each element built as `toElement` builds it.
 
-A list can hold one of its own kind: a block's only statement may be a block. Where the grammar admits that (`nests`, which the generator works out), one node of the list's kind is an item when the list the slot holds gives it (`nodeIdentity`) and the whole list otherwise.
+At a slot whose setter takes one value (`arrays`), only an array is the list's items, and any other argument is set as it is. A list can hold one of its own kind: a block's only statement may be a block. Where the grammar admits that (`nests`, which the generator works out), one node of the list's kind is an item when the list the slot holds gives it (`nodeIdentity`) and the whole list otherwise.
 
 ### `packages/common/src/utils.ts::elementsWith`
 
@@ -1756,6 +1760,10 @@ Admits a value against a spliced envelope, refusing with a message that names th
 ### `packages/common/src/runtime.ts::delegate`
 
 Wraps a shared builder that also carries members, so the result keeps the builder's type.
+
+### `packages/common/src/runtime.ts::choiceBuilder`
+
+The builder a choice goes by, over its default form's. On the loose side a builder gives back a node of its own kind, and a node of any of a choice's forms is the choice's own: python's `build.float` takes the node of a scientific float, though it builds a plain one. The default form's own builder (`build.floatPoint`) still refuses it, which is why the choice needs a function of its own. `formNode` is generated code that gives the node back when it is one of the other forms, so no list of kinds is kept for it. On the strict side it is `delegate`.
 
 ### `packages/common/src/runtime.ts::withEmptyForm`
 

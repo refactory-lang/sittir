@@ -324,8 +324,23 @@ function withNamespaceExport(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'moduleExportName':
-			return applySetter(args, (value: Admit<NonNullable<T.Identifier | T.String | TSKindId.DefaultKeyword>>) =>
-				rebuilt(node, handle, () => buildNamespaceExport$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'moduleExportName',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.Identifier | T.String | TSKindId.DefaultKeyword>>) =>
+							buildNamespaceExport$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`namespace_export has no $with.${setter}`);
@@ -563,12 +578,42 @@ function withExportSpecifier(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildExportSpecifier$set(node, 'typeOnly', { typeOnly: value }))
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.ExportSpecifier.Config>['name']>) =>
-				rebuilt(node, handle, () => buildExportSpecifier$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.ExportSpecifier.Config>['name']>) =>
+							buildExportSpecifier$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'alias':
-			return applySetter(args, (value?: Admit<NonNullable<T.ExportSpecifier.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildExportSpecifier$set(node, 'alias', { alias: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'alias',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: true,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value?: Admit<NonNullable<T.ExportSpecifier.Config>['alias']>) =>
+							buildExportSpecifier$set(node, 'alias', { alias: value })
+					)
+				)
 			);
 	}
 	throw new Error(`export_specifier has no $with.${setter}`);
@@ -750,8 +795,23 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildImportStatement$set(node, 'typeOnly', { typeOnly: value }))
 			);
 		case 'moduleSpecifier':
-			return applySetter(args, (value: Admit<T.ImportStatementClauseFrom | T.String>) =>
-				rebuilt(node, handle, () => buildImportStatement$set(node, 'moduleSpecifier', { moduleSpecifier: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'moduleSpecifier',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.ImportStatementClauseFrom | T.String>) =>
+							buildImportStatement$set(node, 'moduleSpecifier', { moduleSpecifier: value })
+					)
+				)
 			);
 		case 'attributes':
 			return applySetter(args, (value?: Admit<T.ImportAttribute>) =>
@@ -804,8 +864,23 @@ function withImportClause(node: object, setter: string, args: readonly unknown[]
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.NamespaceImport | T.NamedImports | T.ImportClauseDefaultImport>) =>
-				rebuilt(node, handle, () => buildImportClause$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.NamedImports as const,
+							items: 'importSpecifiers',
+							optional: false,
+							make: buildNamedImports,
+							arrays: true
+						},
+						(value: Admit<T.NamespaceImport | T.NamedImports | T.ImportClauseDefaultImport>) =>
+							buildImportClause$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`import_clause has no $with.${setter}`);
@@ -5054,33 +5129,16 @@ function withClass(node: object, setter: string, args: readonly unknown[]): unkn
 				'_heritage',
 				'content',
 				true,
-				{
-					kind: TSKindId.ImplementsClause as const,
-					items: 'types',
-					optional: true,
-					make: buildImplementsClause,
-					forms: [TSKindId.ClassHeritageExtendsClause]
-				},
+				undefined,
 				handle,
 				args,
 				(args) =>
-					args.length === 0
-						? applySetter(args, (value?: Admit<NonNullable<T.Class.Config>['heritage']>) =>
-								rebuilt(node, handle, () => buildClass$set(node, 'heritage', { heritage: value }))
-							)
-						: applySetter(args, (list: never) =>
-								rebuilt(node, handle, () =>
-									((value?: Admit<NonNullable<T.Class.Config>['heritage']>) =>
-										buildClass$set(node, 'heritage', { heritage: value }))(
-										(list === undefined ? undefined : buildClassHeritage(list)) as never
-									)
-								)
-							),
-				(value) =>
-					applySetter([value], (value?: Admit<NonNullable<T.Class.Config>['heritage']>) =>
+					applySetter(args, (value?: Admit<NonNullable<T.Class.Config>['heritage']>) =>
 						rebuilt(node, handle, () => buildClass$set(node, 'heritage', { heritage: value }))
 					),
 				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildClassHeritage(v), TSKindId.ClassHeritage)),
 				TSKindId.ClassHeritage
 			);
 		case 'body':
@@ -5495,33 +5553,16 @@ function withClassDeclaration(node: object, setter: string, args: readonly unkno
 				'_heritage',
 				'content',
 				true,
-				{
-					kind: TSKindId.ImplementsClause as const,
-					items: 'types',
-					optional: true,
-					make: buildImplementsClause,
-					forms: [TSKindId.ClassHeritageExtendsClause]
-				},
+				undefined,
 				handle,
 				args,
 				(args) =>
-					args.length === 0
-						? applySetter(args, (value?: Admit<NonNullable<T.ClassDeclaration.Config>['heritage']>) =>
-								rebuilt(node, handle, () => buildClassDeclaration$set(node, 'heritage', { heritage: value }))
-							)
-						: applySetter(args, (list: never) =>
-								rebuilt(node, handle, () =>
-									((value?: Admit<NonNullable<T.ClassDeclaration.Config>['heritage']>) =>
-										buildClassDeclaration$set(node, 'heritage', { heritage: value }))(
-										(list === undefined ? undefined : buildClassHeritage(list)) as never
-									)
-								)
-							),
-				(value) =>
-					applySetter([value], (value?: Admit<NonNullable<T.ClassDeclaration.Config>['heritage']>) =>
+					applySetter(args, (value?: Admit<NonNullable<T.ClassDeclaration.Config>['heritage']>) =>
 						rebuilt(node, handle, () => buildClassDeclaration$set(node, 'heritage', { heritage: value }))
 					),
 				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildClassHeritage(v), TSKindId.ClassHeritage)),
 				TSKindId.ClassHeritage
 			);
 		case 'body':
@@ -9365,8 +9406,23 @@ function withFormalParameters(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (value?: Admit<T.FormalParametersElements | T.FormalParametersElementsReceiver>) =>
-				rebuilt(node, handle, () => buildFormalParameters$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'elements',
+							kind: TSKindId.FormalParametersElements as const,
+							items: 'items',
+							optional: true,
+							make: buildFormalParametersElements,
+							arrays: true
+						},
+						(value?: Admit<T.FormalParametersElements | T.FormalParametersElementsReceiver>) =>
+							buildFormalParameters$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`formal_parameters has no $with.${setter}`);
@@ -9694,10 +9750,23 @@ function withPair(node: object, setter: string, args: readonly unknown[]): unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'key':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildPair$set(node, 'key', { key: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'key',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildPair$set(node, 'key', { key: value })
+					)
+				)
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.Pair.Config>['value']>) =>
@@ -9787,10 +9856,23 @@ function withPairPattern(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'key':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildPairPattern$set(node, 'key', { key: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'key',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildPairPattern$set(node, 'key', { key: value })
+					)
+				)
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<T.Pattern | T.AssignmentPattern>) =>
@@ -11411,33 +11493,16 @@ function withAbstractClassDeclaration(node: object, setter: string, args: readon
 				'_heritage',
 				'content',
 				true,
-				{
-					kind: TSKindId.ImplementsClause as const,
-					items: 'types',
-					optional: true,
-					make: buildImplementsClause,
-					forms: [TSKindId.ClassHeritageExtendsClause]
-				},
+				undefined,
 				handle,
 				args,
 				(args) =>
-					args.length === 0
-						? applySetter(args, (value?: Admit<NonNullable<T.AbstractClassDeclaration.Config>['heritage']>) =>
-								rebuilt(node, handle, () => buildAbstractClassDeclaration$set(node, 'heritage', { heritage: value }))
-							)
-						: applySetter(args, (list: never) =>
-								rebuilt(node, handle, () =>
-									((value?: Admit<NonNullable<T.AbstractClassDeclaration.Config>['heritage']>) =>
-										buildAbstractClassDeclaration$set(node, 'heritage', { heritage: value }))(
-										(list === undefined ? undefined : buildClassHeritage(list)) as never
-									)
-								)
-							),
-				(value) =>
-					applySetter([value], (value?: Admit<NonNullable<T.AbstractClassDeclaration.Config>['heritage']>) =>
+					applySetter(args, (value?: Admit<NonNullable<T.AbstractClassDeclaration.Config>['heritage']>) =>
 						rebuilt(node, handle, () => buildAbstractClassDeclaration$set(node, 'heritage', { heritage: value }))
 					),
 				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildClassHeritage(v), TSKindId.ClassHeritage)),
 				TSKindId.ClassHeritage
 			);
 		case 'body':
@@ -11546,8 +11611,23 @@ function withModule(node: object, setter: string, args: readonly unknown[]): unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.String | T.Identifier | T.QualifiedIdentifier>) =>
-				rebuilt(node, handle, () => buildModule$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.String | T.Identifier | T.QualifiedIdentifier>) =>
+							buildModule$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'body':
 			return applySetter(args, (...args: unknown[]) =>
@@ -11654,8 +11734,23 @@ function withInternalModule(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.String | T.Identifier | T.QualifiedIdentifier>) =>
-				rebuilt(node, handle, () => buildInternalModule$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.String | T.Identifier | T.QualifiedIdentifier>) =>
+							buildInternalModule$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'body':
 			return applySetter(args, (...args: unknown[]) =>
@@ -12427,10 +12522,23 @@ function withEnumAssignment(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildEnumAssignment$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildEnumAssignment$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.EnumAssignment.Config>['value']>) =>
@@ -14965,8 +15073,23 @@ function withTypeQuerySubscriptExpression(node: object, setter: string, args: re
 				)
 			);
 		case 'index':
-			return applySetter(args, (value: Admit<NonNullable<T.TypeQuerySubscriptExpression.Config>['index']>) =>
-				rebuilt(node, handle, () => buildTypeQuerySubscriptExpression$set(node, 'index', { index: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'index',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.TypeQuerySubscriptExpression.Config>['index']>) =>
+							buildTypeQuerySubscriptExpression$set(node, 'index', { index: value })
+					)
+				)
 			);
 	}
 	throw new Error(`type_query_subscript_expression has no $with.${setter}`);
@@ -15432,21 +15555,34 @@ function withLiteralType(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						NonNullable<
-							| T.LiteralTypeNegativeNumber
-							| T.Number
-							| T.String
-							| TSKindId.True
-							| TSKindId.False
-							| TSKindId.Null
-							| TSKindId.Undefined
-						>
-					>
-				) => rebuilt(node, handle, () => buildLiteralType$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(
+							value: Admit<
+								NonNullable<
+									| T.LiteralTypeNegativeNumber
+									| T.Number
+									| T.String
+									| TSKindId.True
+									| TSKindId.False
+									| TSKindId.Null
+									| TSKindId.Undefined
+								>
+							>
+						) => buildLiteralType$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`literal_type has no $with.${setter}`);
@@ -16246,10 +16382,23 @@ function withPropertySignature(node: object, setter: string, args: readonly unkn
 				rebuilt(node, handle, () => buildPropertySignature$set(node, 'readonly', { readonly: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildPropertySignature$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildPropertySignature$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'optional':
 			return applySetter(args, (value?: Admit<NonNullable<T.PropertySignature.Config>['optional']>) =>
@@ -18148,10 +18297,23 @@ function withEnumBodyElementName(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildEnumBodyElementName$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildEnumBodyElementName$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`enum_body_element_name has no $with.${setter}`);
@@ -18847,8 +19009,22 @@ function withImportClauseGroup(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.NamespaceImport | T.NamedImports>) =>
-				rebuilt(node, handle, () => buildImportClauseGroup$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.NamedImports as const,
+							items: 'importSpecifiers',
+							optional: false,
+							make: buildNamedImports,
+							arrays: true
+						},
+						(value: Admit<T.NamespaceImport | T.NamedImports>) => buildImportClauseGroup$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`import_clause_group has no $with.${setter}`);
@@ -19514,8 +19690,22 @@ function withImportType(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'source':
-			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildImportType$set(node, 'source', { source: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'source',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.String>) => buildImportType$set(node, 'source', { source: value })
+					)
+				)
 			);
 		case 'attributes':
 			return applySetter(args, (...args: unknown[]) =>
@@ -19529,7 +19719,11 @@ function withImportType(node: object, setter: string, args: readonly unknown[]):
 							items: 'elements',
 							optional: true,
 							empty: () => buildImportTypeAttributes(),
-							make: buildImportTypeAttributes
+							make: (...items: never[]) =>
+								buildImportTypeAttributes(
+									(buildImportAttributeElements as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true
 						},
 						(value?: Admit<T.ImportTypeAttributes>) => buildImportType$set(node, 'attributes', { attributes: value })
 					)
@@ -23034,8 +23228,22 @@ function withImportStatementClauseFrom(node: object, setter: string, args: reado
 				TSKindId.ImportClause
 			);
 		case 'source':
-			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildImportStatementClauseFrom$set(node, 'source', { source: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'source',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.String>) => buildImportStatementClauseFrom$set(node, 'source', { source: value })
+					)
+				)
 			);
 	}
 	throw new Error(`import_statement_clause_from has no $with.${setter}`);
@@ -23290,8 +23498,23 @@ function withImportSpecifierAs(node: object, setter: string, args: readonly unkn
 				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'typeOnly', { typeOnly: value }))
 			);
 		case 'export':
-			return applySetter(args, (value: Admit<NonNullable<T.ImportSpecifierAs.Config>['export']>) =>
-				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'export', { export: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'export',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.ImportSpecifierAs.Config>['export']>) =>
+							buildImportSpecifierAs$set(node, 'export', { export: value })
+					)
+				)
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -25537,8 +25760,22 @@ function withExportStatementDefaultFromStarFrom(node: object, setter: string, ar
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'source':
-			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultFromStarFrom$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'source',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.String>) => buildExportStatementDefaultFromStarFrom$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`export_statement_default_from_star_from has no $with.${setter}`);
@@ -25647,14 +25884,42 @@ function withExportStatementDefaultFromNsFrom(node: object, setter: string, args
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'namespaceExport':
-			return applySetter(args, (value: Admit<T.NamespaceExport>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildExportStatementDefaultFromNsFrom$set(node, 'namespaceExport', { namespaceExport: value })
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'namespaceExport',
+							kind: TSKindId.NamespaceExport as const,
+							items: 'moduleExportName',
+							optional: false,
+							make: (...items: never[]) =>
+								buildNamespaceExport((buildStringDouble as unknown as (...items: never[]) => never)(...items)),
+							arrays: true
+						},
+						(value: Admit<T.NamespaceExport>) =>
+							buildExportStatementDefaultFromNsFrom$set(node, 'namespaceExport', { namespaceExport: value })
+					)
 				)
 			);
 		case 'source':
-			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultFromNsFrom$set(node, 'source', { source: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'source',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.String>) => buildExportStatementDefaultFromNsFrom$set(node, 'source', { source: value })
+					)
+				)
 			);
 	}
 	throw new Error(`export_statement_default_from_ns_from has no $with.${setter}`);
@@ -25847,8 +26112,23 @@ function withExportStatementDefaultFromClauseFrom(node: object, setter: string, 
 				TSKindId.ExportClause
 			);
 		case 'source':
-			return applySetter(args, (value?: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultFromClauseFrom$set(node, 'source', { source: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'source',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: true,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value?: Admit<T.String>) =>
+							buildExportStatementDefaultFromClauseFrom$set(node, 'source', { source: value })
+					)
+				)
 			);
 	}
 	throw new Error(`export_statement_default_from_clause_from has no $with.${setter}`);
@@ -27876,10 +28156,23 @@ function withMethodDefinitionPlain(node: object, setter: string, args: readonly 
 				rebuilt(node, handle, () => buildMethodDefinitionPlain$set(node, 'generator', { generator: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildMethodDefinitionPlain$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildMethodDefinitionPlain$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'optional':
 			return applySetter(args, (value?: Admit<NonNullable<T.MethodDefinitionPlain.Config>['optional']>) =>
@@ -28203,10 +28496,23 @@ function withMethodDefinitionGetter(node: object, setter: string, args: readonly
 				rebuilt(node, handle, () => buildMethodDefinitionGetter$set(node, 'override', { override: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildMethodDefinitionGetter$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildMethodDefinitionGetter$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -28451,10 +28757,23 @@ function withMethodDefinitionSetter(node: object, setter: string, args: readonly
 				rebuilt(node, handle, () => buildMethodDefinitionSetter$set(node, 'override', { override: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildMethodDefinitionSetter$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildMethodDefinitionSetter$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'parameter':
 			return hoistedWith(
@@ -28878,10 +29197,23 @@ function withMethodSignaturePlain(node: object, setter: string, args: readonly u
 				rebuilt(node, handle, () => buildMethodSignaturePlain$set(node, 'generator', { generator: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildMethodSignaturePlain$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildMethodSignaturePlain$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'optional':
 			return applySetter(args, (value?: Admit<NonNullable<T.MethodSignaturePlain.Config>['optional']>) =>
@@ -29164,10 +29496,23 @@ function withMethodSignatureGetter(node: object, setter: string, args: readonly 
 				rebuilt(node, handle, () => buildMethodSignatureGetter$set(node, 'override', { override: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildMethodSignatureGetter$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildMethodSignatureGetter$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -29371,10 +29716,23 @@ function withMethodSignatureSetter(node: object, setter: string, args: readonly 
 				rebuilt(node, handle, () => buildMethodSignatureSetter$set(node, 'override', { override: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildMethodSignatureSetter$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildMethodSignatureSetter$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'parameter':
 			return hoistedWith(
@@ -29723,8 +30081,22 @@ function withImportAliasExternalModuleReference(node: object, setter: string, ar
 				rebuilt(node, handle, () => buildImportAliasExternalModuleReference$set(node, 'name', { name: value }))
 			);
 		case 'module':
-			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildImportAliasExternalModuleReference$set(node, 'module', { module: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'module',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.String>) => buildImportAliasExternalModuleReference$set(node, 'module', { module: value })
+					)
+				)
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
@@ -30043,10 +30415,23 @@ function withAbstractMethodSignaturePlain(node: object, setter: string, args: re
 				rebuilt(node, handle, () => buildAbstractMethodSignaturePlain$set(node, 'generator', { generator: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildAbstractMethodSignaturePlain$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignaturePlain$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'optional':
 			return applySetter(args, (value?: Admit<NonNullable<T.AbstractMethodSignaturePlain.Config>['optional']>) =>
@@ -30311,10 +30696,23 @@ function withAbstractMethodSignatureGetter(node: object, setter: string, args: r
 				rebuilt(node, handle, () => buildAbstractMethodSignatureGetter$set(node, 'override', { override: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildAbstractMethodSignatureGetter$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignatureGetter$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -30496,10 +30894,23 @@ function withAbstractMethodSignatureSetter(node: object, setter: string, args: r
 				rebuilt(node, handle, () => buildAbstractMethodSignatureSetter$set(node, 'override', { override: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildAbstractMethodSignatureSetter$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignatureSetter$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'parameter':
 			return hoistedWith(
@@ -30904,10 +31315,23 @@ function withPublicFieldDefinitionPlain(node: object, setter: string, args: read
 				rebuilt(node, handle, () => buildPublicFieldDefinitionPlain$set(node, 'readonly', { readonly: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildPublicFieldDefinitionPlain$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildPublicFieldDefinitionPlain$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'operator':
 			return applySetter(args, (value?: Admit<NonNullable<T.PublicFieldDefinitionPlain.Config>['operator']>) =>
@@ -31246,10 +31670,23 @@ function withPublicFieldDefinitionAccessor(node: object, setter: string, args: r
 				rebuilt(node, handle, () => buildPublicFieldDefinitionAccessor$set(node, 'override', { override: value }))
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildPublicFieldDefinitionAccessor$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildPublicFieldDefinitionAccessor$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'type':
 			return hoistedWith(
@@ -31514,10 +31951,23 @@ function withPublicFieldDefinitionAccessorDefinite(node: object, setter: string,
 					)
 			);
 		case 'name':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-					rebuilt(node, handle, () => buildPublicFieldDefinitionAccessorDefinite$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true
+						},
+						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildPublicFieldDefinitionAccessorDefinite$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'type':
 			return hoistedWith(

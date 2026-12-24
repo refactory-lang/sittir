@@ -2006,8 +2006,22 @@ function buildTemplateExpression$with(node: Held, setter: string, args: readonly
 				rebuilt(node, handle, () => buildTemplateExpression({ ...config, templateProcessor: value }))
 			);
 		case 'templateArgument':
-			return applySetter(args, (value: Admit<T.StringLiteral>) =>
-				rebuilt(node, handle, () => buildTemplateExpression({ ...config, templateArgument: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'templateArgument',
+							kind: TSKindId.StringLiteralLine as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringLiteralLine,
+							arrays: true
+						},
+						(value: Admit<T.StringLiteral>) => buildTemplateExpression({ ...config, templateArgument: value })
+					)
+				)
 			);
 	}
 	throw new Error(`template_expression has no $with.${setter}`);
@@ -4641,8 +4655,23 @@ function buildTryWithResourcesStatement$with(node: Held, setter: string, args: r
 				handle,
 				restItems(args),
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.TryWithResourcesStatement.Config>['resources']>) =>
-						rebuilt(node, handle, () => buildTryWithResourcesStatement({ ...config, resources: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'resources',
+									kind: TSKindId.ResourceSpecification as const,
+									items: 'resources',
+									optional: false,
+									make: buildResourceSpecification,
+									arrays: true
+								},
+								(value: Admit<NonNullable<T.TryWithResourcesStatement.Config>['resources']>) =>
+									buildTryWithResourcesStatement({ ...config, resources: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -4702,8 +4731,23 @@ function buildTryWithResourcesStatement$with(node: Held, setter: string, args: r
 				rebuilt(node, handle, () => buildTryWithResourcesStatement({ ...config, catchClauses: restItems(values) }))
 			);
 		case 'finallyClause':
-			return applySetter(args, (value?: Admit<T.FinallyClause>) =>
-				rebuilt(node, handle, () => buildTryWithResourcesStatement({ ...config, finallyClause: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'finallyClause',
+							kind: TSKindId.FinallyClause as const,
+							items: 'block',
+							optional: true,
+							empty: () => buildFinallyClause(),
+							make: buildFinallyClause,
+							arrays: true
+						},
+						(value?: Admit<T.FinallyClause>) => buildTryWithResourcesStatement({ ...config, finallyClause: value })
+					)
+				)
 			);
 	}
 	throw new Error(`try_with_resources_statement has no $with.${setter}`);
@@ -4859,8 +4903,22 @@ function buildResourceSpecification$with(node: Held, setter: string, args: reado
 				handle,
 				restItems(args),
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.Resources>>) =>
-						rebuilt(node, handle, () => _buildResourceSpecification(value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'resources',
+									kind: TSKindId.Resources as const,
+									items: 'items',
+									optional: false,
+									make: buildResources,
+									arrays: true
+								},
+								(value: Admit<NonNullable<T.Resources>>) => _buildResourceSpecification(value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -5698,8 +5756,24 @@ function buildElementValuePair$with(node: Held, setter: string, args: readonly u
 				rebuilt(node, handle, () => buildElementValuePair({ ...config, parameter: value }))
 			);
 		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.ElementValuePair.Config>['value']>) =>
-				rebuilt(node, handle, () => buildElementValuePair({ ...config, value: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'value',
+							kind: TSKindId.ElementValueArrayInitializer as const,
+							items: 'elementValues',
+							nests: true,
+							optional: false,
+							make: buildElementValueArrayInitializer,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.ElementValuePair.Config>['value']>) =>
+							buildElementValuePair({ ...config, value: value })
+					)
+				)
 			);
 	}
 	throw new Error(`element_value_pair has no $with.${setter}`);
@@ -9632,8 +9706,25 @@ function buildAnnotationTypeElementDeclaration$with(node: Held, setter: string, 
 				)
 			);
 		case 'value':
-			return applySetter(args, (value?: Admit<NonNullable<T.AnnotationTypeElementDeclaration.Config>['value']>) =>
-				rebuilt(node, handle, () => buildAnnotationTypeElementDeclaration({ ...config, value: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'value',
+							kind: TSKindId.ElementValueArrayInitializer as const,
+							items: 'elementValues',
+							nests: true,
+							optional: true,
+							empty: () => buildElementValueArrayInitializer(),
+							make: buildElementValueArrayInitializer,
+							arrays: true
+						},
+						(value?: Admit<NonNullable<T.AnnotationTypeElementDeclaration.Config>['value']>) =>
+							buildAnnotationTypeElementDeclaration({ ...config, value: value })
+					)
+				)
 			);
 	}
 	throw new Error(`annotation_type_element_declaration has no $with.${setter}`);
@@ -10360,8 +10451,25 @@ function buildVariableDeclarator$with(node: Held, setter: string, args: readonly
 				)
 			);
 		case 'value':
-			return applySetter(args, (value?: Admit<NonNullable<T.VariableDeclarator.Config>['value']>) =>
-				rebuilt(node, handle, () => buildVariableDeclarator({ ...config, value: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'value',
+							kind: TSKindId.ArrayInitializer as const,
+							items: 'variableInitializers',
+							nests: true,
+							optional: true,
+							empty: () => buildArrayInitializer(),
+							make: buildArrayInitializer,
+							arrays: true
+						},
+						(value?: Admit<NonNullable<T.VariableDeclarator.Config>['value']>) =>
+							buildVariableDeclarator({ ...config, value: value })
+					)
+				)
 			);
 	}
 	throw new Error(`variable_declarator has no $with.${setter}`);

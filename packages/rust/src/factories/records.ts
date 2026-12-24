@@ -408,12 +408,42 @@ function withMacroRule(node: object, setter: string, args: readonly unknown[]): 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'matcher':
-			return applySetter(args, (value: Admit<T.TokenTreePattern>) =>
-				rebuilt(node, handle, () => buildMacroRule$set(node, 'matcher', { matcher: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'matcher',
+							kind: TSKindId.ParenTokenTreeMacro as const,
+							items: 'tokens',
+							nests: true,
+							optional: false,
+							make: buildParenTokenTreeMacro,
+							arrays: true
+						},
+						(value: Admit<T.TokenTreePattern>) => buildMacroRule$set(node, 'matcher', { matcher: value })
+					)
+				)
 			);
 		case 'transcriber':
-			return applySetter(args, (value: Admit<T.TokenTree>) =>
-				rebuilt(node, handle, () => buildMacroRule$set(node, 'transcriber', { transcriber: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'transcriber',
+							kind: TSKindId.ParenTokenTreeMacro as const,
+							items: 'tokens',
+							nests: true,
+							optional: false,
+							make: buildParenTokenTreeMacro,
+							arrays: true
+						},
+						(value: Admit<T.TokenTree>) => buildMacroRule$set(node, 'transcriber', { transcriber: value })
+					)
+				)
 			);
 	}
 	throw new Error(`macro_rule has no $with.${setter}`);
@@ -2553,8 +2583,29 @@ function withEnumVariant(node: object, setter: string, args: readonly unknown[])
 				rebuilt(node, handle, () => buildEnumVariant$set(node, 'name', { name: value }))
 			);
 		case 'body':
-			return applySetter(args, (value?: Admit<T.FieldDeclarationList | T.OrderedFieldDeclarationList>) =>
-				rebuilt(node, handle, () => buildEnumVariant$set(node, 'body', { body: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'body',
+							kind: TSKindId.FieldDeclarationList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildFieldDeclarationList(),
+							make: buildFieldDeclarationList,
+							element: {
+								keys: ['attributeItems', 'fieldDeclaration'],
+								make: buildAttributedFieldDeclaration,
+								wrapper: { kind: TSKindId.AttributedFieldDeclaration, content: 'fieldDeclaration' }
+							},
+							arrays: true
+						},
+						(value?: Admit<T.FieldDeclarationList | T.OrderedFieldDeclarationList>) =>
+							buildEnumVariant$set(node, 'body', { body: value })
+					)
+				)
 			);
 		case 'value':
 			return applySetter(args, (value?: Admit<NonNullable<T.EnumVariant.Config>['value']>) =>
@@ -7463,8 +7514,24 @@ function withUseDeclaration(node: object, setter: string, args: readonly unknown
 				TSKindId.VisibilityModifier
 			);
 		case 'argument':
-			return applySetter(args, (value: Admit<NonNullable<T.UseDeclaration.Config>['argument']>) =>
-				rebuilt(node, handle, () => buildUseDeclaration$set(node, 'argument', { argument: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'argument',
+							kind: TSKindId.UseList as const,
+							items: 'useClauses',
+							nests: true,
+							optional: false,
+							make: buildUseList,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.UseDeclaration.Config>['argument']>) =>
+							buildUseDeclaration$set(node, 'argument', { argument: value })
+					)
+				)
 			);
 	}
 	throw new Error(`use_declaration has no $with.${setter}`);
@@ -8039,8 +8106,27 @@ function withParameters(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (value?: Admit<T.ParametersElements | T.ParametersElementsReceiver>) =>
-				rebuilt(node, handle, () => buildParameters$patch(node, value))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'elements',
+							kind: TSKindId.ParametersElements as const,
+							items: 'items',
+							optional: true,
+							make: buildParametersElements,
+							element: {
+								keys: ['attributeItem', 'content'],
+								make: buildAttributedParameter,
+								wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+							},
+							arrays: true
+						},
+						(value?: Admit<T.ParametersElements | T.ParametersElementsReceiver>) => buildParameters$patch(node, value)
+					)
+				)
 			);
 	}
 	throw new Error(`parameters has no $with.${setter}`);
@@ -10402,8 +10488,23 @@ function withMacroInvocation(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildMacroInvocation$set(node, 'callee', { callee: value }))
 			);
 		case 'arguments':
-			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
-				rebuilt(node, handle, () => buildMacroInvocation$set(node, 'arguments', { arguments: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'arguments',
+							kind: TSKindId.DelimTokenTreeParen as const,
+							items: 'tokens',
+							nests: true,
+							optional: false,
+							make: buildDelimTokenTreeParen,
+							arrays: true
+						},
+						(value: Admit<T.DelimTokenTree>) => buildMacroInvocation$set(node, 'arguments', { arguments: value })
+					)
+				)
 			);
 	}
 	throw new Error(`macro_invocation has no $with.${setter}`);
@@ -21379,12 +21480,27 @@ function withAttributeInput(node: object, setter: string, args: readonly unknown
 		case 'arguments': {
 			const inputs = builtInputs(node);
 			const config = inputs.config as T.AttributeInput.Config;
-			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					fillsSlot(value)
-						? buildAttributeInput$patch(node, { ...config, value: undefined, arguments: value })
-						: (refuseLostArm(node, handle, '_arguments', false),
-							buildAttributeInput$patch(node, { ...config, arguments: value }))
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'arguments',
+							kind: TSKindId.DelimTokenTreeParen as const,
+							items: 'tokens',
+							nests: true,
+							optional: true,
+							empty: () => buildDelimTokenTreeParen(),
+							make: buildDelimTokenTreeParen,
+							arrays: true
+						},
+						(value: Admit<T.DelimTokenTree>) =>
+							fillsSlot(value)
+								? buildAttributeInput$patch(node, { ...config, value: undefined, arguments: value })
+								: (refuseLostArm(node, handle, '_arguments', false),
+									buildAttributeInput$patch(node, { ...config, arguments: value }))
+					)
 				)
 			);
 		}
@@ -30619,8 +30735,23 @@ function withMacroType(node: object, setter: string, args: readonly unknown[]): 
 				rebuilt(node, handle, () => buildMacroType$set(node, 'callee', { callee: value }))
 			);
 		case 'arguments':
-			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
-				rebuilt(node, handle, () => buildMacroType$set(node, 'arguments', { arguments: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'arguments',
+							kind: TSKindId.DelimTokenTreeParen as const,
+							items: 'tokens',
+							nests: true,
+							optional: false,
+							make: buildDelimTokenTreeParen,
+							arrays: true
+						},
+						(value: Admit<T.DelimTokenTree>) => buildMacroType$set(node, 'arguments', { arguments: value })
+					)
+				)
 			);
 	}
 	throw new Error(`macro_type has no $with.${setter}`);
@@ -30834,8 +30965,23 @@ function withMacroPattern(node: object, setter: string, args: readonly unknown[]
 				rebuilt(node, handle, () => buildMacroPattern$set(node, 'callee', { callee: value }))
 			);
 		case 'arguments':
-			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
-				rebuilt(node, handle, () => buildMacroPattern$set(node, 'arguments', { arguments: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'arguments',
+							kind: TSKindId.DelimTokenTreeParen as const,
+							items: 'tokens',
+							nests: true,
+							optional: false,
+							make: buildDelimTokenTreeParen,
+							arrays: true
+						},
+						(value: Admit<T.DelimTokenTree>) => buildMacroPattern$set(node, 'arguments', { arguments: value })
+					)
+				)
 			);
 	}
 	throw new Error(`macro_pattern has no $with.${setter}`);

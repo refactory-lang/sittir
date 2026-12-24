@@ -2,6 +2,7 @@
 import type {
 	ConfigOf,
 	LooseValue,
+	ArrayArgs,
 	BareNodesAt,
 	NodeNs,
 	KeywordNs,
@@ -671,6 +672,9 @@ export interface MissingNode {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.String, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
+		readonly $listSlots: {
+			readonly name: ListSlotHint<ArrayArgs<T.String.BuildArgs>, true>;
+		};
 	};
 	readonly name: () => Identifier | String | undefined;
 	readonly elements: () => readonly ListElement[];
@@ -691,12 +695,15 @@ export interface AnonymousNode {
 		readonly name: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N4;
+		readonly name: _N5;
 		readonly elements: _N2;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.AnonymousNode.Config>['name']>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
+		readonly $listSlots: {
+			readonly name: ListSlotHint<ArrayArgs<T.String.BuildArgs> | [readonly []]>;
+		};
 	};
 	readonly name: () => String | TSKindId.Underscore;
 	readonly elements: () => readonly ListElement[];
@@ -822,8 +829,8 @@ export interface NamedNodeExpressionArm {
 		readonly _right: 'right';
 	};
 	readonly __bareNodes__?: {
-		readonly left: _N5;
-		readonly right: _N5;
+		readonly left: _N6;
+		readonly right: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>;
@@ -904,6 +911,9 @@ export interface NamedNodeSupertyped {
 		readonly name: SlotHint<T.ImmediateIdentifier | T.ImmediateString>;
 		readonly namedNodeGroup: SlotHint<T.NamedNodeGroup, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
+		readonly $listSlots: {
+			readonly name: ListSlotHint<ArrayArgs<T.ImmediateString.BuildArgs> | [readonly []]>;
+		};
 	};
 	readonly supertype: () => Identifier;
 	readonly name: () => ImmediateIdentifier | ImmediateString;
@@ -923,7 +933,7 @@ export interface NamedNodeGroupChildren {
 		readonly anchor?: BaseBooleanKeyword<'.'>;
 	};
 	readonly __bareNodes__?: {
-		readonly named_node_expressions: _N5;
+		readonly named_node_expressions: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly anchor: SlotHint<NonNullable<T.NamedNodeGroupChildren.Config>['anchor'], true>;
@@ -952,8 +962,8 @@ export interface NamedNodeGroupAnchoredLast {
 		readonly anchor?: BaseBooleanKeyword<'.'>;
 	};
 	readonly __bareNodes__?: {
-		readonly named_node_expressions: _N5;
-		readonly last: _N5;
+		readonly named_node_expressions: _N6;
+		readonly last: _N6;
 	};
 	readonly __slotHints__?: {
 		readonly anchor: SlotHint<NonNullable<T.NamedNodeGroupAnchoredLast.Config>['anchor'], true>;
@@ -984,8 +994,9 @@ type _N3 =
 	| TSKindId.GroupExpressionArm
 	| TSKindId.NamedNodePlain
 	| TSKindId.NamedNodeSupertyped;
-type _N4 = TSKindId.StringContent;
-type _N5 = TSKindId.Identifier | TSKindId.String;
+type _N4 = TSKindId.EscapeSequence | TSKindId.StringContentText | TSKindId.StringContent;
+type _N5 = TSKindId.StringContent;
+type _N6 = TSKindId.Identifier | TSKindId.String;
 // Leaf node types
 export type Quantifier = TSKindId.Star | TSKindId.Plus | TSKindId.Qmark;
 

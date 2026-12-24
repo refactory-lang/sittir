@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { Source } from '../src/source.ts';
+import { SOURCE } from '../src/source-stamp.ts';
 import { listSlotWith } from '../src/utils.ts';
 
 const LIST = 9;
@@ -34,6 +36,28 @@ describe('a list slot setter given one argument that is a kind the slot admits',
 
 	it('builds the list from any other number', () => {
 		expect(listSlotWith({}, [72], spec, set as never)).toEqual({ $type: LIST, items: [72] });
+	});
+
+	it('builds the list from an array alone where the slot takes only arrays as items', () => {
+		const { units: _units, forms: _forms, ...rest } = spec;
+		const arrays = { ...rest, arrays: true as const };
+		expect(listSlotWith({}, [[1, 2]], arrays, set as never)).toEqual({ $type: LIST, items: [1, 2] });
+		expect(listSlotWith({}, [72], arrays, set as never)).toBe(72);
+		expect(listSlotWith({}, ['text'], arrays, set as never)).toBe('text');
+		expect(listSlotWith({}, [], { ...arrays, optional: false }, set as never)).toBeUndefined();
+	});
+
+	it('keeps a lone node its own list gave as that list\'s item, where only an array means items', () => {
+		const { units: _units, forms: _forms, ...rest } = spec;
+		const list = (...items: unknown[]) => ({ $type: LIST, [SOURCE]: Source.Factory, items: () => items });
+		const inner = list();
+		const held = { ...list(inner), $with: { items: (...items: unknown[]) => ({ $type: LIST, items }) } };
+		const holder = { list: () => held };
+		const arrays = { ...rest, arrays: true as const, nests: true };
+		expect(listSlotWith(holder, [inner], arrays, set as never)).toEqual({ $type: LIST, items: [inner] });
+		const other = list();
+		expect(listSlotWith(holder, [other], arrays, set as never)).toBe(other);
+		expect(listSlotWith(holder, ['text'], arrays, set as never)).toBe('text');
 	});
 
 	it('builds the list from a number when the slot admits no other kind', () => {

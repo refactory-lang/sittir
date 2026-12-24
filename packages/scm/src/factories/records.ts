@@ -948,8 +948,22 @@ function withMissingNode(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value?: Admit<T.Identifier | T.String>) =>
-				rebuilt(node, handle, () => buildMissingNode$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.String as const,
+							items: 'stringContent',
+							optional: true,
+							make: buildString,
+							arrays: true
+						},
+						(value?: Admit<T.Identifier | T.String>) => buildMissingNode$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
@@ -1039,8 +1053,23 @@ function withAnonymousNode(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.AnonymousNode.Config>['name']>) =>
-				rebuilt(node, handle, () => buildAnonymousNode$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.String as const,
+							items: 'stringContent',
+							optional: false,
+							make: buildString,
+							arrays: true
+						},
+						(value: Admit<NonNullable<T.AnonymousNode.Config>['name']>) =>
+							buildAnonymousNode$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
@@ -1973,8 +2002,23 @@ function withNamedNodeSupertyped(node: object, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildNamedNodeSupertyped$set(node, 'supertype', { supertype: value }))
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.ImmediateIdentifier | T.ImmediateString>) =>
-				rebuilt(node, handle, () => buildNamedNodeSupertyped$set(node, 'name', { name: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.ImmediateString as const,
+							items: 'stringContent',
+							optional: false,
+							make: buildImmediateString,
+							arrays: true
+						},
+						(value: Admit<T.ImmediateIdentifier | T.ImmediateString>) =>
+							buildNamedNodeSupertyped$set(node, 'name', { name: value })
+					)
+				)
 			);
 		case 'namedNodeGroup':
 			return applySetter(args, (value?: Admit<T.NamedNodeGroup>) =>
