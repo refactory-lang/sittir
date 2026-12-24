@@ -7391,7 +7391,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_default_declaration (export_statement_default_declaration_default_kw (function_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (return_statement expression: (object properties: (object_properties item: (identifier) item: (identifier)))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)))) (comment_line) statements: (export_statement_default_declaration (export_statement_default_declaration_default_kw (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon)))) statements: (export_statement_default_declaration (function_signature name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(program statements: (export_statement_default_declaration (export_statement_default_declaration_default (function_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (return_statement expression: (object properties: (object_properties item: (identifier) item: (identifier)))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)))) (comment_line) statements: (export_statement_default_declaration (export_statement_default_declaration_default (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon)))) statements: (export_statement_default_declaration (function_signature name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "\nexport default function point(x: number, y: number) {\n    return { x, y };\n}\n\n// a comment\n\nexport default class A {}\n\nexport async function readFile(filename: string): Promise<Buffer>\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -7495,7 +7495,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default_kw (function_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (return_statement expression: (object properties: (object_properties item: (identifier) item: (identifier)))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default (function_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (return_statement expression: (object properties: (object_properties item: (identifier) item: (identifier)))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "export default function point(x: number, y: number) {\n    return { x, y };\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -7533,7 +7533,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default_kw (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "export default class A {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -7708,16 +7708,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "source": "\nexport default function point(x: number, y: number) {\n    return { x, y };\n}\n\n// a comment\n\nexport default class A {}\n\nexport async function readFile(filename: string): Promise<Buffer>\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration_default_kw (function_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (return_statement expression: (object properties: (object_properties item: (identifier) item: (identifier)))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(export_statement_default_declaration_default (function_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (return_statement expression: (object properties: (object_properties item: (identifier) item: (identifier)))) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "default function point(x: number, y: number) {\n    return { x, y };\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "sourceIn": "default function point(x: number, y: number) {\n    return { x, y };\n}",
     "wrappedOffset": 7,
     "wrappedText": "export default function point(x: number, y: number) {\n    return { x, y };\n}\n"
@@ -7742,16 +7742,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "source": "\nexport default function point(x: number, y: number) {\n    return { x, y };\n}\n\n// a comment\n\nexport default class A {}\n\nexport async function readFile(filename: string): Promise<Buffer>\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration_default_kw (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(export_statement_default_declaration_default (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "default class A {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "sourceIn": "default class A {}",
     "wrappedOffset": 7,
     "wrappedText": "export default class A {}\n"
@@ -9129,7 +9129,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_equals_export value: (identifier)) statements: (export_statement_equals_export value: (object)))",
+    "expectedReparseTree": "(program statements: (export_statement_assignment value: (identifier)) statements: (export_statement_assignment value: (object)))",
     "expectedSourceOut": "\nexport = Linter;\nexport = {};\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -9150,16 +9150,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_equals_export",
+    "pattern": "export_statement_assignment",
     "source": "\nexport = Linter;\nexport = {};\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_equals_export value: (identifier))",
+    "expectedReparseTree": "(export_statement_assignment value: (identifier))",
     "expectedSourceOut": "export = Linter;",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_equals_export",
+    "pattern": "export_statement_assignment",
     "sourceIn": "export = Linter;",
     "wrappedOffset": 0,
     "wrappedText": "export = Linter;"
@@ -9175,16 +9175,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_equals_export",
+    "pattern": "export_statement_assignment",
     "source": "\nexport = Linter;\nexport = {};\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_equals_export value: (object))",
+    "expectedReparseTree": "(export_statement_assignment value: (object))",
     "expectedSourceOut": "export = {};",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_equals_export",
+    "pattern": "export_statement_assignment",
     "sourceIn": "export = {};",
     "wrappedOffset": 0,
     "wrappedText": "export = {};"
@@ -32145,7 +32145,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_default_declaration (export_statement_default_declaration_default_kw (abstract_class_declaration name: (identifier) body: (class_body)))) statements: (export_statement_default_declaration (export_statement_default_declaration_default_kw (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon)))) statements: (export_statement_default_declaration (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon))) statements: (export_statement_default_declaration (export_statement_default_declaration_default_kw (interface_declaration name: (identifier) body: (interface_body)))) statements: (export_statement_default_declaration (interface_declaration name: (identifier) body: (interface_body))))",
+    "expectedReparseTree": "(program statements: (export_statement_default_declaration (export_statement_default_declaration_default (abstract_class_declaration name: (identifier) body: (class_body)))) statements: (export_statement_default_declaration (export_statement_default_declaration_default (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon)))) statements: (export_statement_default_declaration (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon))) statements: (export_statement_default_declaration (export_statement_default_declaration_default (interface_declaration name: (identifier) body: (interface_body)))) statements: (export_statement_default_declaration (interface_declaration name: (identifier) body: (interface_body))))",
     "expectedSourceOut": "\nexport default abstract class C {}\n\nexport default class C {}\n\nexport class C {}\n\nexport default interface I {}\n\nexport interface I {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -32182,7 +32182,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default_kw (abstract_class_declaration name: (identifier) body: (class_body))))",
+    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default (abstract_class_declaration name: (identifier) body: (class_body))))",
     "expectedSourceOut": "export default abstract class C {}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -32220,7 +32220,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default_kw (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "export default class C {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -32292,7 +32292,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default_kw (interface_declaration name: (identifier) body: (interface_body))))",
+    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default (interface_declaration name: (identifier) body: (interface_body))))",
     "expectedSourceOut": "export default interface I {}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -32354,16 +32354,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "source": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration_default_kw (abstract_class_declaration name: (identifier) body: (class_body)))",
+    "expectedReparseTree": "(export_statement_default_declaration_default (abstract_class_declaration name: (identifier) body: (class_body)))",
     "expectedSourceOut": "default abstract class C {}",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "sourceIn": "default abstract class C { }",
     "wrappedOffset": 7,
     "wrappedText": "export default abstract class C {}"
@@ -32388,16 +32388,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "source": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration_default_kw (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(export_statement_default_declaration_default (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "default class C {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "sourceIn": "default class C { }",
     "wrappedOffset": 7,
     "wrappedText": "export default class C {}\n"
@@ -32421,16 +32421,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "source": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration_default_kw (interface_declaration name: (identifier) body: (interface_body)))",
+    "expectedReparseTree": "(export_statement_default_declaration_default (interface_declaration name: (identifier) body: (interface_body)))",
     "expectedSourceOut": "default interface I {}",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "sourceIn": "default interface I { }",
     "wrappedOffset": 7,
     "wrappedText": "export default interface I {}"
@@ -54040,7 +54040,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_default_declaration (export_statement_default_declaration_default_kw (function_signature name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier)) terminator: (automatic_semicolon)))))",
+    "expectedReparseTree": "(program statements: (export_statement_default_declaration (export_statement_default_declaration_default (function_signature name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier)) terminator: (automatic_semicolon)))))",
     "expectedSourceOut": "\nexport default function foo(): bar\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -54084,7 +54084,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default_kw (function_signature name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier)) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(export_statement_default_declaration (export_statement_default_declaration_default (function_signature name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier)) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "export default function foo(): bar\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -54119,16 +54119,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "source": "\nexport default function foo(): bar\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration_default_kw (function_signature name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier)) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(export_statement_default_declaration_default (function_signature name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier)) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "default function foo(): bar\n",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_declaration_default_kw",
+    "pattern": "export_statement_default_declaration_default",
     "sourceIn": "default function foo(): bar",
     "wrappedOffset": 7,
     "wrappedText": "export default function foo(): bar\n"
@@ -65223,7 +65223,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier))))) terminator: (automatic_semicolon)) statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment)))) statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier))))) terminator: (automatic_semicolon)) statements: (export_statement_default_from (export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment)))) statements: (export_statement_default_from (export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "\nexport type { UserType }\nexport type { UserType } from \"./User.js\";\nexport type { A, B, C as D } from 'mymodule';\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65266,7 +65266,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "export type { UserType }\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65318,7 +65318,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment))))",
+    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment))))",
     "expectedSourceOut": "export type { UserType } from \"./User.js\";",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65390,7 +65390,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "export type { A, B, C as D } from 'mymodule';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65423,16 +65423,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_from_clause_from",
+    "pattern": "export_statement_default_from_named",
     "source": "\nexport type { UserType }\nexport type { UserType } from \"./User.js\";\nexport type { A, B, C as D } from 'mymodule';\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))))",
+    "expectedReparseTree": "(export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier)))))",
     "expectedSourceOut": "{ UserType }",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_from_clause_from",
+    "pattern": "export_statement_default_from_named",
     "sourceIn": "{ UserType }",
     "wrappedOffset": 12,
     "wrappedText": "export type { UserType }"
@@ -65470,16 +65470,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_from_clause_from",
+    "pattern": "export_statement_default_from_named",
     "source": "\nexport type { UserType }\nexport type { UserType } from \"./User.js\";\nexport type { A, B, C as D } from 'mymodule';\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment)))",
+    "expectedReparseTree": "(export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_double elements: (string_fragment)))",
     "expectedSourceOut": "{ UserType } from \"./User.js\"",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_from_clause_from",
+    "pattern": "export_statement_default_from_named",
     "sourceIn": "{ UserType } from \"./User.js\"",
     "wrappedOffset": 12,
     "wrappedText": "export type { UserType } from \"./User.js\""
@@ -65537,16 +65537,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_from_clause_from",
+    "pattern": "export_statement_default_from_named",
     "source": "\nexport type { UserType }\nexport type { UserType } from \"./User.js\";\nexport type { A, B, C as D } from 'mymodule';\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier)) item: (export_specifier name: (identifier) alias: (identifier)))) source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "{ A, B, C as D } from 'mymodule'",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_from_clause_from",
+    "pattern": "export_statement_default_from_named",
     "sourceIn": "{ A, B, C as D } from 'mymodule'",
     "wrappedOffset": 12,
     "wrappedText": "export type { A, B, C as D } from 'mymodule'"
@@ -99638,7 +99638,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (ambient_declaration (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (identifier))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))) statements: (ambient_declaration (variable_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type))))) statements: (ambient_declaration (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (string_double elements: (string_fragment))))) statements: (ambient_declaration (function_signature name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (predefined_type)))) statements: (ambient_declaration (internal_module name: (identifier) body: (statement_block statements: (function_signature name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (predefined_type))) statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)))) statements: (interface_declaration name: (identifier) body: (interface_body members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type)))))) statements: (interface_declaration name: (identifier) body: (interface_body members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type))) item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type))) item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type)))))) terminator: (automatic_semicolon)))) statements: (ambient_declaration (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (method_signature_plain name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))))) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (method_signature_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type))))) terminator: (automatic_semicolon))) statements: (ambient_declaration (module name: (qualified_identifier qualifier: (identifier) name: (identifier)) body: (statement_block statements: (export_statement_default_declaration (variable_declaration declarators: (variable_declarator_plain name: (identifier))))))) statements: (empty_statement) statements: (ambient_declaration (module name: (identifier) body: (statement_block statements: (break_statement) statements: (continue_statement) statements: (debugger_statement) statements: (do_statement body: (statement_block) condition: (parenthesized_expression_typed expression: (true))) statements: (for_in_statement target: (lhs_expression (identifier)) iterable: (null) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (empty_statement) condition: (empty_statement) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (for_initializer_let_const_kind declarators: (variable_declarator_plain name: (identifier) value: (number_decimal))) condition: (binary_expression_default left: (identifier) right: (number_decimal)) increment: (update_expression_postfix argument: (identifier)) body: (statement_block terminator: (automatic_semicolon))) statements: (if_statement condition: (parenthesized_expression_typed expression: (true)) consequence: (statement_block) alternative: (else_clause body: (statement_block terminator: (automatic_semicolon)))) statements: (expression_statement expression: (number_decimal)) statements: (return_statement) statements: (switch_statement value: (parenthesized_expression_typed expression: (identifier)) body: (switch_body cases: (switch_case labels: (number_decimal) statements: (break_statement)) cases: (switch_default labels: (default_case_label) statements: (break_statement)))) statements: (throw_statement expression: (string_double elements: (string_fragment))) statements: (try_statement body: (statement_block terminator: (automatic_semicolon)) handlers: (catch_clause (catch_clause_group parameter: (identifier)) body: (statement_block terminator: (automatic_semicolon))) finalizer: (finally_clause body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon)))))",
+    "expectedReparseTree": "(program statements: (ambient_declaration (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (identifier))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))) statements: (ambient_declaration (variable_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type))))) statements: (ambient_declaration (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (string_double elements: (string_fragment))))) statements: (ambient_declaration (function_signature name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (predefined_type)))) statements: (ambient_declaration (internal_module name: (identifier) body: (statement_block statements: (function_signature name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) return_type: (type_annotation type: (predefined_type))) statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)))) statements: (interface_declaration name: (identifier) body: (interface_body members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type)))))) statements: (interface_declaration name: (identifier) body: (interface_body members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type))) item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type))) item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type)))))) terminator: (automatic_semicolon)))) statements: (ambient_declaration (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (method_signature_plain name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))))) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (method_signature_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type))))) terminator: (automatic_semicolon))) statements: (ambient_declaration (module name: (qualified_identifier qualifier: (identifier) name: (identifier)) body: (statement_block statements: (export_statement_default_declaration (variable_declaration declarators: (variable_declarator_plain name: (identifier))))))) statements: (empty_statement) statements: (ambient_declaration (module name: (identifier) body: (statement_block statements: (break_statement) statements: (continue_statement) statements: (debugger_statement) statements: (do_statement body: (statement_block) condition: (parenthesized_expression_typed expression: (true))) statements: (for_in_statement target: (lhs_expression (identifier)) iterable: (null) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (empty_statement) condition: (empty_statement) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (for_initializer_block_scoped declarators: (variable_declarator_plain name: (identifier) value: (number_decimal))) condition: (binary_expression_default left: (identifier) right: (number_decimal)) increment: (update_expression_postfix argument: (identifier)) body: (statement_block terminator: (automatic_semicolon))) statements: (if_statement condition: (parenthesized_expression_typed expression: (true)) consequence: (statement_block) alternative: (else_clause body: (statement_block terminator: (automatic_semicolon)))) statements: (expression_statement expression: (number_decimal)) statements: (return_statement) statements: (switch_statement value: (parenthesized_expression_typed expression: (identifier)) body: (switch_body cases: (switch_case labels: (number_decimal) statements: (break_statement)) cases: (switch_default labels: (default_case_label) statements: (break_statement)))) statements: (throw_statement expression: (string_double elements: (string_fragment))) statements: (try_statement body: (statement_block terminator: (automatic_semicolon)) handlers: (catch_clause (catch_clause_group parameter: (identifier)) body: (statement_block terminator: (automatic_semicolon))) finalizer: (finally_clause body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon)))))",
     "expectedSourceOut": "\ndeclare class Error {\n  constructor: Function\n}\n\ndeclare var foo: number;\n\ndeclare const bar = \"baz\";\n\ndeclare function greet(greeting: string): void;\n\ndeclare namespace myLib {\n  function makeGreeting(s: string): string;\n  let numberOfGreetings: number;\n\n  interface LogOptions {\n    verbose?: boolean;\n  }\n  interface AlertOptions {\n    modal: boolean;\n    title?: string;\n    color?: string;\n  }\n}\n\ndeclare class Greeter {\n  constructor(greeting: string);\n\n  greeting: string;\n  showGreeting(): void;\n}\n\ndeclare module Foo.Bar {\n  export var foo;\n};\n\ndeclare module Foo {\n  break;\n  continue;\n  debugger;\n  do {} while (true);\n  for (x in null) {}\n  for (;;) {}\n  for (let i = 0; i < 3; i++) {}\n  if (true) {} else {}\n  1;\n  return;\n  switch (x) {\n    case 1:\n      break;\n    default:\n      break;\n  }\n  throw \"hello\";\n  try {}\n  catch (e) {}\n  finally {}\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -100466,7 +100466,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(ambient_declaration (module name: (identifier) body: (statement_block statements: (break_statement) statements: (continue_statement) statements: (debugger_statement) statements: (do_statement body: (statement_block) condition: (parenthesized_expression_typed expression: (true))) statements: (for_in_statement target: (lhs_expression (identifier)) iterable: (null) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (empty_statement) condition: (empty_statement) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (for_initializer_let_const_kind declarators: (variable_declarator_plain name: (identifier) value: (number_decimal))) condition: (binary_expression_default left: (identifier) right: (number_decimal)) increment: (update_expression_postfix argument: (identifier)) body: (statement_block terminator: (automatic_semicolon))) statements: (if_statement condition: (parenthesized_expression_typed expression: (true)) consequence: (statement_block) alternative: (else_clause body: (statement_block terminator: (automatic_semicolon)))) statements: (expression_statement expression: (number_decimal)) statements: (return_statement) statements: (switch_statement value: (parenthesized_expression_typed expression: (identifier)) body: (switch_body cases: (switch_case labels: (number_decimal) statements: (break_statement)) cases: (switch_default labels: (default_case_label) statements: (break_statement)))) statements: (throw_statement expression: (string_double elements: (string_fragment))) statements: (try_statement body: (statement_block terminator: (automatic_semicolon)) handlers: (catch_clause (catch_clause_group parameter: (identifier)) body: (statement_block terminator: (automatic_semicolon))) finalizer: (finally_clause body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(ambient_declaration (module name: (identifier) body: (statement_block statements: (break_statement) statements: (continue_statement) statements: (debugger_statement) statements: (do_statement body: (statement_block) condition: (parenthesized_expression_typed expression: (true))) statements: (for_in_statement target: (lhs_expression (identifier)) iterable: (null) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (empty_statement) condition: (empty_statement) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (for_initializer_block_scoped declarators: (variable_declarator_plain name: (identifier) value: (number_decimal))) condition: (binary_expression_default left: (identifier) right: (number_decimal)) increment: (update_expression_postfix argument: (identifier)) body: (statement_block terminator: (automatic_semicolon))) statements: (if_statement condition: (parenthesized_expression_typed expression: (true)) consequence: (statement_block) alternative: (else_clause body: (statement_block terminator: (automatic_semicolon)))) statements: (expression_statement expression: (number_decimal)) statements: (return_statement) statements: (switch_statement value: (parenthesized_expression_typed expression: (identifier)) body: (switch_body cases: (switch_case labels: (number_decimal) statements: (break_statement)) cases: (switch_default labels: (default_case_label) statements: (break_statement)))) statements: (throw_statement expression: (string_double elements: (string_fragment))) statements: (try_statement body: (statement_block terminator: (automatic_semicolon)) handlers: (catch_clause (catch_clause_group parameter: (identifier)) body: (statement_block terminator: (automatic_semicolon))) finalizer: (finally_clause body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "declare module Foo {\n  break;\n  continue;\n  debugger;\n  do {} while (true);\n  for (x in null) {}\n  for (;;) {}\n  for (let i = 0; i < 3; i++) {}\n  if (true) {} else {}\n  1;\n  return;\n  switch (x) {\n    case 1:\n      break;\n    default:\n      break;\n  }\n  throw \"hello\";\n  try {}\n  catch (e) {}\n  finally {}\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -102971,7 +102971,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statement_block statements: (break_statement) statements: (continue_statement) statements: (debugger_statement) statements: (do_statement body: (statement_block) condition: (parenthesized_expression_typed expression: (true))) statements: (for_in_statement target: (lhs_expression (identifier)) iterable: (null) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (empty_statement) condition: (empty_statement) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (for_initializer_let_const_kind declarators: (variable_declarator_plain name: (identifier) value: (number_decimal))) condition: (binary_expression_default left: (identifier) right: (number_decimal)) increment: (update_expression_postfix argument: (identifier)) body: (statement_block terminator: (automatic_semicolon))) statements: (if_statement condition: (parenthesized_expression_typed expression: (true)) consequence: (statement_block) alternative: (else_clause body: (statement_block terminator: (automatic_semicolon)))) statements: (expression_statement expression: (number_decimal)) statements: (return_statement) statements: (switch_statement value: (parenthesized_expression_typed expression: (identifier)) body: (switch_body cases: (switch_case labels: (number_decimal) statements: (break_statement)) cases: (switch_default labels: (default_case_label) statements: (break_statement)))) statements: (throw_statement expression: (string_double elements: (string_fragment))) statements: (try_statement body: (statement_block terminator: (automatic_semicolon)) handlers: (catch_clause (catch_clause_group parameter: (identifier)) body: (statement_block terminator: (automatic_semicolon))) finalizer: (finally_clause body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(statement_block statements: (break_statement) statements: (continue_statement) statements: (debugger_statement) statements: (do_statement body: (statement_block) condition: (parenthesized_expression_typed expression: (true))) statements: (for_in_statement target: (lhs_expression (identifier)) iterable: (null) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (empty_statement) condition: (empty_statement) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (for_initializer_block_scoped declarators: (variable_declarator_plain name: (identifier) value: (number_decimal))) condition: (binary_expression_default left: (identifier) right: (number_decimal)) increment: (update_expression_postfix argument: (identifier)) body: (statement_block terminator: (automatic_semicolon))) statements: (if_statement condition: (parenthesized_expression_typed expression: (true)) consequence: (statement_block) alternative: (else_clause body: (statement_block terminator: (automatic_semicolon)))) statements: (expression_statement expression: (number_decimal)) statements: (return_statement) statements: (switch_statement value: (parenthesized_expression_typed expression: (identifier)) body: (switch_body cases: (switch_case labels: (number_decimal) statements: (break_statement)) cases: (switch_default labels: (default_case_label) statements: (break_statement)))) statements: (throw_statement expression: (string_double elements: (string_fragment))) statements: (try_statement body: (statement_block terminator: (automatic_semicolon)) handlers: (catch_clause (catch_clause_group parameter: (identifier)) body: (statement_block terminator: (automatic_semicolon))) finalizer: (finally_clause body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "{\n  break;\n  continue;\n  debugger;\n  do {} while (true);\n  for (x in null) {}\n  for (;;) {}\n  for (let i = 0; i < 3; i++) {}\n  if (true) {} else {}\n  1;\n  return;\n  switch (x) {\n    case 1:\n      break;\n    default:\n      break;\n  }\n  throw \"hello\";\n  try {}\n  catch (e) {}\n  finally {}\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -104060,7 +104060,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module name: (identifier) body: (statement_block statements: (break_statement) statements: (continue_statement) statements: (debugger_statement) statements: (do_statement body: (statement_block) condition: (parenthesized_expression_typed expression: (true))) statements: (for_in_statement target: (lhs_expression (identifier)) iterable: (null) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (empty_statement) condition: (empty_statement) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (for_initializer_let_const_kind declarators: (variable_declarator_plain name: (identifier) value: (number_decimal))) condition: (binary_expression_default left: (identifier) right: (number_decimal)) increment: (update_expression_postfix argument: (identifier)) body: (statement_block terminator: (automatic_semicolon))) statements: (if_statement condition: (parenthesized_expression_typed expression: (true)) consequence: (statement_block) alternative: (else_clause body: (statement_block terminator: (automatic_semicolon)))) statements: (expression_statement expression: (number_decimal)) statements: (return_statement) statements: (switch_statement value: (parenthesized_expression_typed expression: (identifier)) body: (switch_body cases: (switch_case labels: (number_decimal) statements: (break_statement)) cases: (switch_default labels: (default_case_label) statements: (break_statement)))) statements: (throw_statement expression: (string_double elements: (string_fragment))) statements: (try_statement body: (statement_block terminator: (automatic_semicolon)) handlers: (catch_clause (catch_clause_group parameter: (identifier)) body: (statement_block terminator: (automatic_semicolon))) finalizer: (finally_clause body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(module name: (identifier) body: (statement_block statements: (break_statement) statements: (continue_statement) statements: (debugger_statement) statements: (do_statement body: (statement_block) condition: (parenthesized_expression_typed expression: (true))) statements: (for_in_statement target: (lhs_expression (identifier)) iterable: (null) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (empty_statement) condition: (empty_statement) body: (statement_block terminator: (automatic_semicolon))) statements: (for_statement initializer: (for_initializer_block_scoped declarators: (variable_declarator_plain name: (identifier) value: (number_decimal))) condition: (binary_expression_default left: (identifier) right: (number_decimal)) increment: (update_expression_postfix argument: (identifier)) body: (statement_block terminator: (automatic_semicolon))) statements: (if_statement condition: (parenthesized_expression_typed expression: (true)) consequence: (statement_block) alternative: (else_clause body: (statement_block terminator: (automatic_semicolon)))) statements: (expression_statement expression: (number_decimal)) statements: (return_statement) statements: (switch_statement value: (parenthesized_expression_typed expression: (identifier)) body: (switch_body cases: (switch_case labels: (number_decimal) statements: (break_statement)) cases: (switch_default labels: (default_case_label) statements: (break_statement)))) statements: (throw_statement expression: (string_double elements: (string_fragment))) statements: (try_statement body: (statement_block terminator: (automatic_semicolon)) handlers: (catch_clause (catch_clause_group parameter: (identifier)) body: (statement_block terminator: (automatic_semicolon))) finalizer: (finally_clause body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "module Foo {\n  break;\n  continue;\n  debugger;\n  do {} while (true);\n  for (x in null) {}\n  for (;;) {}\n  for (let i = 0; i < 3; i++) {}\n  if (true) {} else {}\n  1;\n  return;\n  switch (x) {\n    case 1:\n      break;\n    default:\n      break;\n  }\n  throw \"hello\";\n  try {}\n  catch (e) {}\n  finally {}\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -104461,7 +104461,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(for_statement initializer: (for_initializer_let_const_kind declarators: (variable_declarator_plain name: (identifier) value: (number_decimal))) condition: (binary_expression_default left: (identifier) right: (number_decimal)) increment: (update_expression_postfix argument: (identifier)) body: (statement_block terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(for_statement initializer: (for_initializer_block_scoped declarators: (variable_declarator_plain name: (identifier) value: (number_decimal))) condition: (binary_expression_default left: (identifier) right: (number_decimal)) increment: (update_expression_postfix argument: (identifier)) body: (statement_block terminator: (automatic_semicolon)))",
     "expectedSourceOut": "for (let i = 0; i < 3; i++) {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -104491,16 +104491,16 @@
       "_kind": 69
     },
     "kind": "render",
-    "pattern": "for_initializer_let_const_kind",
+    "pattern": "for_initializer_block_scoped",
     "source": "\ndeclare class Error {\n  constructor: Function\n}\n\ndeclare var foo: number;\n\ndeclare const bar = \"baz\";\n\ndeclare function greet(greeting: string): void;\n\ndeclare namespace myLib {\n    function makeGreeting(s: string): string;\n    let numberOfGreetings: number;\n\n    interface LogOptions {\n      verbose?: boolean;\n    }\n    interface AlertOptions {\n      modal: boolean;\n      title?: string;\n      color?: string;\n    }\n}\n\ndeclare class Greeter {\n  constructor(greeting: string);\n\n  greeting: string;\n  showGreeting(): void;\n}\n\ndeclare module Foo.Bar { export var foo; };\n\ndeclare module Foo {\n  break;\n  continue;\n  debugger;\n  do { } while (true);\n  for (x in null) { }\n  for (;;) { }\n  for (let i = 0; i < 3; i++) { }\n  if (true) { } else { }\n  1;\n  return;\n  switch (x) {\n      case 1:\n          break;\n      default:\n          break;\n  }\n  throw \"hello\";\n  try { }\n  catch (e) { }\n  finally { }\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(for_initializer_let_const_kind declarators: (variable_declarator_plain name: (identifier) value: (number_decimal)))",
+    "expectedReparseTree": "(for_initializer_block_scoped declarators: (variable_declarator_plain name: (identifier) value: (number_decimal)))",
     "expectedSourceOut": "let i = 0",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "for_initializer_let_const_kind",
+    "pattern": "for_initializer_block_scoped",
     "sourceIn": "let i = 0",
     "wrappedOffset": 5,
     "wrappedText": "for (let i = 0; i < 3; i++) { }"
@@ -105965,7 +105965,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_star_from source: (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_all source: (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "\nexport type * from './x.ts';\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -106000,7 +106000,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_star_from source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_all source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "export type * from './x.ts';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -106025,16 +106025,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_from_star_from",
+    "pattern": "export_statement_default_from_all",
     "source": "\nexport type * from './x.ts';\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from_star_from source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(export_statement_default_from_all source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "* from './x.ts'",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_from_star_from",
+    "pattern": "export_statement_default_from_all",
     "sourceIn": "* from './x.ts'",
     "wrappedOffset": 12,
     "wrappedText": "export type * from './x.ts';"
@@ -106105,7 +106105,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_ns_from (namespace_export (identifier)) source: (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_namespace (namespace_export (identifier)) source: (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "\nexport type * as ns from './y.ts';\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -106147,7 +106147,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_ns_from (namespace_export (identifier)) source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_namespace (namespace_export (identifier)) source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "export type * as ns from './y.ts';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -106179,16 +106179,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_from_ns_from",
+    "pattern": "export_statement_default_from_namespace",
     "source": "\nexport type * as ns from './y.ts';\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from_ns_from (namespace_export (identifier)) source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(export_statement_default_from_namespace (namespace_export (identifier)) source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "* as ns from './y.ts'",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_from_ns_from",
+    "pattern": "export_statement_default_from_namespace",
     "sourceIn": "* as ns from './y.ts'",
     "wrappedOffset": 12,
     "wrappedText": "export type * as ns from './y.ts';"
@@ -106294,7 +106294,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(program statements: (export_statement_default_from (export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "\nexport type { A } from './z.ts';\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -106346,7 +106346,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(export_statement_default_from (export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "export type { A } from './z.ts';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -106388,16 +106388,16 @@
       }
     },
     "kind": "render",
-    "pattern": "export_statement_default_from_clause_from",
+    "pattern": "export_statement_default_from_named",
     "source": "\nexport type { A } from './z.ts';\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_from_clause_from (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(export_statement_default_from_named (export_clause (export_specifiers item: (export_specifier name: (identifier)))) source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "{ A } from './z.ts'",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "export_statement_default_from_clause_from",
+    "pattern": "export_statement_default_from_named",
     "sourceIn": "{ A } from './z.ts'",
     "wrappedOffset": 12,
     "wrappedText": "export type { A } from './z.ts'"
@@ -108895,7 +108895,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(program statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "\nimport type { UserID, User } from \"./User.js\";\nimport { type UserID, type User } from \"./User.js\";\nimport type { jimiguitar as GuitarT } from \"./User.js\";\nimport type UserID, { addUser, removeUser } from './User.js';\n\nimport type from './User.js';\nimport type, { addUser } from './User.js';\nimport { type } from './User.js';\nimport { addUser as type } from './User.js';\nimport { type as addUser } from './User.js';\nimport { type, addUser } from './User.js';\nimport { addUser, type } from './User.js';\nimport type, { addUser, type User } from './User.js';\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -109080,7 +109080,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_double elements: (string_fragment))))",
+    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))) source: (string_double elements: (string_fragment))))",
     "expectedSourceOut": "import type { jimiguitar as GuitarT } from \"./User.js\";",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -109377,7 +109377,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "import { addUser as type } from './User.js';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -109436,7 +109436,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "import { type as addUser } from './User.js';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -109805,7 +109805,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_double elements: (string_fragment)))",
+    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))) source: (string_double elements: (string_fragment)))",
     "expectedSourceOut": "{ jimiguitar as GuitarT } from \"./User.js\"",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110077,7 +110077,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "{ addUser as type } from './User.js'",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110131,7 +110131,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "{ type as addUser } from './User.js'",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110449,7 +110449,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))))",
+    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier)))))",
     "expectedSourceOut": "{ jimiguitar as GuitarT }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110661,7 +110661,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))))",
+    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier)))))",
     "expectedSourceOut": "{ addUser as type }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110703,7 +110703,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))))",
+    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier)))))",
     "expectedSourceOut": "{ type as addUser }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110976,7 +110976,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))",
+    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))",
     "expectedSourceOut": "{ jimiguitar as GuitarT }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -111128,7 +111128,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))",
+    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))",
     "expectedSourceOut": "{ addUser as type }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -111167,7 +111167,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))",
+    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier))))",
     "expectedSourceOut": "{ type as addUser }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -111412,7 +111412,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))",
+    "expectedReparseTree": "(import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier)))",
     "expectedSourceOut": "jimiguitar as GuitarT",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -111552,7 +111552,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))",
+    "expectedReparseTree": "(import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier)))",
     "expectedSourceOut": "addUser as type",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -111588,7 +111588,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))",
+    "expectedReparseTree": "(import_specifiers item: (import_specifier_renamed export: (identifier) name: (identifier)))",
     "expectedSourceOut": "type as addUser",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -112178,16 +112178,16 @@
       "_type_only": false
     },
     "kind": "render",
-    "pattern": "import_specifier_as",
+    "pattern": "import_specifier_renamed",
     "source": "\nimport type {UserID, User} from \"./User.js\";\nimport {type UserID, type User} from \"./User.js\";\nimport type {jimiguitar as GuitarT} from \"./User.js\";\nimport type UserID, {addUser, removeUser} from './User.js';\n\nimport type from './User.js';\nimport type, {addUser} from './User.js';\nimport {type} from './User.js';\nimport {addUser as type} from './User.js';\nimport {type as addUser} from './User.js';\nimport {type, addUser} from './User.js';\nimport {addUser, type} from './User.js';\nimport type, {addUser, type User} from './User.js';\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifier_as export: (identifier) name: (identifier))",
+    "expectedReparseTree": "(import_specifier_renamed export: (identifier) name: (identifier))",
     "expectedSourceOut": "jimiguitar as GuitarT",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "import_specifier_as",
+    "pattern": "import_specifier_renamed",
     "sourceIn": "jimiguitar as GuitarT",
     "wrappedOffset": 8,
     "wrappedText": "import {jimiguitar as GuitarT} from 'foo.css';"
@@ -112208,16 +112208,16 @@
       "_type_only": false
     },
     "kind": "render",
-    "pattern": "import_specifier_as",
+    "pattern": "import_specifier_renamed",
     "source": "\nimport type {UserID, User} from \"./User.js\";\nimport {type UserID, type User} from \"./User.js\";\nimport type {jimiguitar as GuitarT} from \"./User.js\";\nimport type UserID, {addUser, removeUser} from './User.js';\n\nimport type from './User.js';\nimport type, {addUser} from './User.js';\nimport {type} from './User.js';\nimport {addUser as type} from './User.js';\nimport {type as addUser} from './User.js';\nimport {type, addUser} from './User.js';\nimport {addUser, type} from './User.js';\nimport type, {addUser, type User} from './User.js';\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifier_as export: (identifier) name: (identifier))",
+    "expectedReparseTree": "(import_specifier_renamed export: (identifier) name: (identifier))",
     "expectedSourceOut": "addUser as type",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "import_specifier_as",
+    "pattern": "import_specifier_renamed",
     "sourceIn": "addUser as type",
     "wrappedOffset": 8,
     "wrappedText": "import {addUser as type} from 'foo.css';"
@@ -112238,16 +112238,16 @@
       "_type_only": false
     },
     "kind": "render",
-    "pattern": "import_specifier_as",
+    "pattern": "import_specifier_renamed",
     "source": "\nimport type {UserID, User} from \"./User.js\";\nimport {type UserID, type User} from \"./User.js\";\nimport type {jimiguitar as GuitarT} from \"./User.js\";\nimport type UserID, {addUser, removeUser} from './User.js';\n\nimport type from './User.js';\nimport type, {addUser} from './User.js';\nimport {type} from './User.js';\nimport {addUser as type} from './User.js';\nimport {type as addUser} from './User.js';\nimport {type, addUser} from './User.js';\nimport {addUser, type} from './User.js';\nimport type, {addUser, type User} from './User.js';\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifier_as export: (identifier) name: (identifier))",
+    "expectedReparseTree": "(import_specifier_renamed export: (identifier) name: (identifier))",
     "expectedSourceOut": "type as addUser",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "import_specifier_as",
+    "pattern": "import_specifier_renamed",
     "sourceIn": "type as addUser",
     "wrappedOffset": 8,
     "wrappedText": "import {type as addUser} from 'foo.css';"

@@ -410,7 +410,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 	it('a render handle disposed twice releases what its callback built once', async () => {
 		const engine = await engineOf();
 		let kept: unknown;
-		const rendered = engine.render((build) => (kept = build.expressionStatement.withSemi(build.identifier('a'))));
+		const rendered = engine.render((build) => (kept = build.expressionStatement.terminated(build.identifier('a'))));
 		const parent = engine.build.sourceFile({ statements: [kept] } as never);
 		rendered[Symbol.dispose]();
 		{
@@ -446,7 +446,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 	it.each(['create', 'render'] as const)('a node a throwing %s callback placed into what it built goes with it', async (verb) => {
 		const engine = await engineOf();
 		const start = live(engine);
-		const outer = engine.build.expressionStatement.withSemi(engine.build.identifier('a'));
+		const outer = engine.build.expressionStatement.terminated(engine.build.identifier('a'));
 		expect(failing(verb, engine, (build) => build.sourceFile({ statements: [outer] } as never))).toThrow('callback failed');
 		expect(live(engine)).toBe(start);
 		if (nodeStorage === 'arena') expect(() => engine.render(outer).toString()).toThrow(/was released/);
@@ -456,7 +456,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 	it.each(['create', 'render'] as const)('a %s callback that throws after disposing a nested render keeps its own error and holds nothing', async (verb) => {
 		const engine = await engineOf();
 		const start = live(engine);
-		const outer = engine.build.expressionStatement.withSemi(engine.build.identifier('a'));
+		const outer = engine.build.expressionStatement.terminated(engine.build.identifier('a'));
 		const call = failing(verb, engine, (build) => {
 			engine.render((inner) => inner.sourceFile({ statements: [outer] } as never))[Symbol.dispose]();
 			build.sourceFile({});
@@ -468,10 +468,10 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 	it.each(['create', 'render'] as const)('a node a scope opened before a throwing %s kept is held once, by that scope', async (verb) => {
 		const engine = await engineOf();
 		const start = live(engine);
-		let outer: ReturnType<Engine<RustAPI>['build']['expressionStatement']['withSemi']>;
+		let outer: ReturnType<Engine<RustAPI>['build']['expressionStatement']['terminated']>;
 		{
 			using scope = engine.scope();
-			outer = engine.build.expressionStatement.withSemi(engine.build.identifier('a'));
+			outer = engine.build.expressionStatement.terminated(engine.build.identifier('a'));
 			const call = failing(verb, engine, (build) => {
 				build.sourceFile({ statements: [outer] } as never);
 				scope.keep(outer);

@@ -18,7 +18,7 @@ export function rebuildSpliceGenerated() {
 			path: rs.build.identifier("derive"),
 			arguments: rs.build.delimTokenTreeParen(rs.build.nonSpecialToken(rs.build.identifier("Debug")), rs.build.nonSpecialToken(rs.kinds.Comma), rs.build.nonSpecialToken(rs.build.identifier("Clone")), rs.build.nonSpecialToken(rs.kinds.Comma), rs.build.nonSpecialToken(rs.build.identifier("PartialEq")), rs.build.nonSpecialToken(rs.kinds.Comma), rs.build.nonSpecialToken(rs.build.identifier("Eq"))),
 		})).$trivia.leading(rs.build.lineComment.docOuter(rs.build.docComment(" Error returned from [`apply_edits`] when an edit is invalid.\n"))), rs.build.enumItem({
-			visibilityModifier: rs.build.visibilityModifier.pub(),
+			visibilityModifier: rs.build.visibilityModifier.public(),
 			name: rs.build.identifier("SpliceError"),
 			body: rs.build.enumVariantList(rs.build.enumVariant({
 				name: rs.build.identifier("InvalidRange"),
@@ -90,7 +90,7 @@ export function rebuildSpliceGenerated() {
 				body: rs.build.block({
 					statements: [rs.build.expressionStatement(rs.build.matchExpression({
 						subject: rs.kinds.Self,
-						body: rs.build.matchBlock(rs.build.matchArmBlockEnding({
+						body: rs.build.matchBlock(rs.build.matchArmBlock({
 							pattern: rs.build.structPattern({
 								type: rs.build.qualifiedIdentifier({
 									qualifier: rs.build.identifier("SpliceError"),
@@ -111,7 +111,7 @@ export function rebuildSpliceGenerated() {
 									}))),
 								}),
 							}),
-						}), rs.build.matchArmWithComma({
+						}), rs.build.matchArmExpression({
 							pattern: rs.build.structPattern({
 								type: rs.build.qualifiedIdentifier({
 									qualifier: rs.build.identifier("SpliceError"),
@@ -166,7 +166,7 @@ export function rebuildSpliceGenerated() {
 			type: rs.build.identifier("SpliceError"),
 			body: rs.build.extensionDeclarationBody(),
 		}), rs.build.functionItem({
-			visibilityModifier: rs.build.visibilityModifier.pub(),
+			visibilityModifier: rs.build.visibilityModifier.public(),
 			name: rs.build.identifier("apply_edits"),
 			parameters: rs.build.parameters(rs.build.parametersElements(rs.build.parameter({
 				name: rs.build.identifier("source"),
@@ -212,7 +212,7 @@ export function rebuildSpliceGenerated() {
 								}),
 							}),
 							consequence: rs.build.block({
-								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
+								statements: [rs.build.expressionStatement.terminated(rs.build.returnExpression(rs.build.callExpression({
 									function: rs.build.identifier("Err"),
 									arguments: rs.build.arguments(rs.build.structExpression({
 										type: rs.build.qualifiedIdentifier({
@@ -248,7 +248,7 @@ export function rebuildSpliceGenerated() {
 								right: rs.build.identifier("source_len"),
 							}),
 							consequence: rs.build.block({
-								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
+								statements: [rs.build.expressionStatement.terminated(rs.build.returnExpression(rs.build.callExpression({
 									function: rs.build.identifier("Err"),
 									arguments: rs.build.arguments(rs.build.structExpression({
 										type: rs.build.qualifiedIdentifier({
@@ -304,7 +304,7 @@ export function rebuildSpliceGenerated() {
 								}),
 							}),
 							consequence: rs.build.block({
-								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
+								statements: [rs.build.expressionStatement.terminated(rs.build.returnExpression(rs.build.callExpression({
 									function: rs.build.identifier("Err"),
 									arguments: rs.build.arguments(rs.build.structExpression({
 										type: rs.build.qualifiedIdentifier({
@@ -329,7 +329,7 @@ export function rebuildSpliceGenerated() {
 							}),
 						}))],
 					}),
-				})), rs.build.expressionStatement.withSemi(rs.build.callExpression({
+				})), rs.build.expressionStatement.terminated(rs.build.callExpression({
 					function: rs.build.fieldExpression({
 						object: rs.build.identifier("edits"),
 						property: rs.build.identifier("sort_by"),
@@ -405,7 +405,7 @@ export function rebuildSpliceGenerated() {
 								}),
 								type: rs.kinds.UsizeKeyword,
 							}),
-						}), rs.build.expressionStatement.withSemi(rs.build.callExpression({
+						}), rs.build.expressionStatement.terminated(rs.build.callExpression({
 							function: rs.build.fieldExpression({
 								object: rs.build.identifier("buf"),
 								property: rs.build.identifier("replace_range"),

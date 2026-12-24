@@ -672,25 +672,25 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		413, 417, 418, 422, 423, 424, 425, 426, 427, 428, 441, 442, 472, 473, 474, 486
 	]),
 	parenthesized_expression_sequence: new Set([270]),
-	export_statement_equals_export: new Set([
+	export_statement_assignment: new Set([
 		1, 112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 235, 236, 240, 243, 246, 248, 250, 255, 256,
 		257, 258, 260, 262, 265, 266, 268, 270, 272, 274, 277, 278, 279, 280, 281, 291, 297, 302, 303, 304, 305, 404, 405,
 		413, 417, 418, 422, 423, 424, 425, 426, 427, 428, 441, 442, 472, 473, 474, 486
 	]),
 	export_statement_namespace_export: new Set([1]),
 	arrow_function_parameter: new Set([1]),
-	export_statement_default_from_star_from: new Set([425, 426]),
-	export_statement_default_declaration_default_kw: new Set([
+	export_statement_default_from_all: new Set([425, 426]),
+	export_statement_default_declaration_default: new Set([
 		1, 112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 235, 236, 240, 243, 244, 246, 247, 248, 249,
 		250, 255, 256, 257, 258, 260, 262, 265, 266, 268, 270, 272, 274, 277, 278, 279, 280, 281, 291, 297, 300, 302, 303,
 		304, 305, 310, 316, 404, 405, 413, 417, 418, 422, 423, 424, 425, 426, 427, 428, 438, 441, 442, 472, 473, 474, 486
 	]),
-	export_statement_default_declaration_default_kw_value: new Set([
+	export_statement_default_declaration_default_value: new Set([
 		1, 112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 235, 236, 240, 243, 246, 248, 250, 255, 256,
 		257, 258, 260, 262, 265, 266, 268, 270, 272, 274, 277, 278, 279, 280, 281, 291, 297, 302, 303, 304, 305, 404, 405,
 		413, 417, 418, 422, 423, 424, 425, 426, 427, 428, 441, 442, 472, 473, 474, 486
 	]),
-	for_declaration_var_kind: new Set([
+	for_declaration_function_scoped: new Set([
 		1, 112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 235, 236, 237, 239, 240, 241, 243, 246, 248,
 		250, 255, 256, 257, 258, 260, 262, 265, 266, 268, 270, 272, 274, 277, 278, 279, 280, 281, 289, 291, 292, 297, 302,
 		303, 304, 305, 400, 404, 405, 413, 417, 418, 422, 423, 424, 425, 426, 427, 428, 441, 442, 472, 473, 474, 486, 487
@@ -922,7 +922,7 @@ function _takesAlone(holder: string, kind: string | undefined): boolean {
 					return true;
 			}
 			return false;
-		case 'export_statement_default_from_clause_from':
+		case 'export_statement_default_from_named':
 			switch (kind) {
 				case 'export_clause':
 					return true;
@@ -1123,7 +1123,7 @@ function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { extendsClause: v };
 		case 'import_clause_default_import':
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { identifier: v };
-		case 'export_statement_default_from_clause_from':
+		case 'export_statement_default_from_named':
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { exportClause: v };
 		case 'variable_declarator_plain':
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
@@ -1432,16 +1432,16 @@ const _wrapKindIds: {
 	ambient_declaration_global: TSKindId.AmbientDeclarationGlobal,
 	yield_expression_delegate: TSKindId.YieldExpressionDelegate,
 	parenthesized_expression_sequence: TSKindId.ParenthesizedExpressionSequence,
-	export_statement_equals_export: TSKindId.ExportStatementEqualsExport,
+	export_statement_assignment: TSKindId.ExportStatementAssignment,
 	export_statement_namespace_export: TSKindId.ExportStatementNamespaceExport,
 	string_double: TSKindId.StringDouble,
 	string_single: TSKindId.StringSingle,
 	arrow_function_parameter: TSKindId.ArrowFunctionParameter,
-	export_statement_default_from_star_from: TSKindId.ExportStatementDefaultFromStarFrom,
-	export_statement_default_declaration_default_kw: TSKindId.ExportStatementDefaultDeclarationDefaultKw,
-	export_statement_default_declaration_default_kw_value: TSKindId.ExportStatementDefaultDeclarationDefaultKwValue,
-	for_declaration_var_kind: TSKindId.ForDeclarationVarKind,
-	for_initializer_var_kind: TSKindId.ForInitializerVarKind,
+	export_statement_default_from_all: TSKindId.ExportStatementDefaultFromAll,
+	export_statement_default_declaration_default: TSKindId.ExportStatementDefaultDeclarationDefault,
+	export_statement_default_declaration_default_value: TSKindId.ExportStatementDefaultDeclarationDefaultValue,
+	for_declaration_function_scoped: TSKindId.ForDeclarationFunctionScoped,
+	for_initializer_function_scoped: TSKindId.ForInitializerFunctionScoped,
 	setter_parameters: TSKindId.SetterParameters,
 	object_properties: TSKindId.ObjectProperties,
 	object_pattern_properties: TSKindId.ObjectPatternProperties,
@@ -1457,7 +1457,7 @@ const _wrapItemKinds: {
 		'empty_statement',
 		'export_statement_default_from',
 		'export_statement_default_declaration',
-		'export_statement_equals_export',
+		'export_statement_assignment',
 		'export_statement_namespace_export',
 		'import_statement',
 		'debugger_statement',
@@ -1736,7 +1736,7 @@ const _wrapItemKinds: {
 	template_literal_type: ['_template_chars', 'escape_sequence', 'template_type'],
 	string_double: ['unescaped_double_string_fragment', 'escape_sequence'],
 	string_single: ['unescaped_single_string_fragment', 'escape_sequence'],
-	for_initializer_var_kind: ['variable_declarator_plain', 'variable_declarator_definite']
+	for_initializer_function_scoped: ['variable_declarator_plain', 'variable_declarator_definite']
 };
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'namespace_export',
@@ -1796,13 +1796,13 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'ambient_declaration_global',
 	'yield_expression_delegate',
 	'parenthesized_expression_sequence',
-	'export_statement_equals_export',
+	'export_statement_assignment',
 	'export_statement_namespace_export',
 	'arrow_function_parameter',
-	'export_statement_default_from_star_from',
-	'export_statement_default_declaration_default_kw',
-	'export_statement_default_declaration_default_kw_value',
-	'for_declaration_var_kind',
+	'export_statement_default_from_all',
+	'export_statement_default_declaration_default',
+	'export_statement_default_declaration_default_value',
+	'for_declaration_function_scoped',
 	'setter_parameters',
 	'formal_parameters_elements_receiver_group'
 ]);
@@ -1969,8 +1969,8 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return (coerceToYieldExpressionDelegate as (child: unknown) => unknown)(children[0]);
 		case 'parenthesized_expression_sequence':
 			return (coerceToParenthesizedExpressionSequence as (child: unknown) => unknown)(children[0]);
-		case 'export_statement_equals_export':
-			return (coerceToExportStatementEqualsExport as (child: unknown) => unknown)(children[0]);
+		case 'export_statement_assignment':
+			return (coerceToExportStatementAssignment as (child: unknown) => unknown)(children[0]);
 		case 'export_statement_namespace_export':
 			return (coerceToExportStatementNamespaceExport as (child: unknown) => unknown)(children[0]);
 		case 'string_double':
@@ -1979,16 +1979,16 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return (coerceToStringSingle as (...args: readonly unknown[]) => unknown)(...items);
 		case 'arrow_function_parameter':
 			return (coerceToArrowFunctionParameter as (child: unknown) => unknown)(children[0]);
-		case 'export_statement_default_from_star_from':
-			return (coerceToExportStatementDefaultFromStarFrom as (child: unknown) => unknown)(children[0]);
-		case 'export_statement_default_declaration_default_kw':
-			return (coerceToExportStatementDefaultDeclarationDefaultKw as (child: unknown) => unknown)(children[0]);
-		case 'export_statement_default_declaration_default_kw_value':
-			return (coerceToExportStatementDefaultDeclarationDefaultKwValue as (child: unknown) => unknown)(children[0]);
-		case 'for_declaration_var_kind':
-			return (coerceToForDeclarationVarKind as (child: unknown) => unknown)(children[0]);
-		case 'for_initializer_var_kind':
-			return (coerceToForInitializerVarKind as (...args: readonly unknown[]) => unknown)(...items);
+		case 'export_statement_default_from_all':
+			return (coerceToExportStatementDefaultFromAll as (child: unknown) => unknown)(children[0]);
+		case 'export_statement_default_declaration_default':
+			return (coerceToExportStatementDefaultDeclarationDefault as (child: unknown) => unknown)(children[0]);
+		case 'export_statement_default_declaration_default_value':
+			return (coerceToExportStatementDefaultDeclarationDefaultValue as (child: unknown) => unknown)(children[0]);
+		case 'for_declaration_function_scoped':
+			return (coerceToForDeclarationFunctionScoped as (child: unknown) => unknown)(children[0]);
+		case 'for_initializer_function_scoped':
+			return (coerceToForInitializerFunctionScoped as (...args: readonly unknown[]) => unknown)(...items);
 		case 'setter_parameters':
 			return (coerceToSetterParameters as (child: unknown) => unknown)(children[0]);
 		case 'object_properties':
@@ -2121,7 +2121,7 @@ const _super_parenthesized_expression: readonly string[] = [
 ];
 const _super_pattern: readonly string[] = ['_lhs_expression', 'rest_pattern'];
 const _super_destructuring_pattern: readonly string[] = ['object_pattern', 'array_pattern'];
-const _super_import_specifier: readonly string[] = ['import_specifier_name', 'import_specifier_as'];
+const _super_import_specifier: readonly string[] = ['import_specifier_name', 'import_specifier_renamed'];
 const _super_formal_parameter: readonly string[] = ['required_parameter', 'optional_parameter'];
 const _super_enum_body_element: readonly string[] = ['enum_body_element_name', 'enum_assignment'];
 const _super_method_definition_class_body_member_method: readonly string[] = [
@@ -2139,7 +2139,7 @@ const _K0: readonly string[] = ['empty_statement'];
 const _K1: readonly string[] = [
 	'export_statement_default_from',
 	'export_statement_default_declaration',
-	'export_statement_equals_export',
+	'export_statement_assignment',
 	'export_statement_namespace_export',
 	'import_statement',
 	'debugger_statement',
@@ -2278,9 +2278,9 @@ const _K10: readonly string[] = [
 	'empty_statement'
 ];
 const _K11: readonly string[] = [
-	'for_initializer_let_const_kind',
-	'for_initializer_var_kind',
-	'for_initializer_using_kind',
+	'for_initializer_block_scoped',
+	'for_initializer_function_scoped',
+	'for_initializer_disposable',
 	'as_expression',
 	'satisfies_expression',
 	'instantiation_expression',
@@ -2331,9 +2331,9 @@ const _K12: readonly string[] = [
 	'_lhs_expression',
 	'parenthesized_expression_typed',
 	'parenthesized_expression_sequence',
-	'for_declaration_var_kind',
-	'for_declaration_let_const_kind',
-	'for_declaration_using_kind'
+	'for_declaration_function_scoped',
+	'for_declaration_block_scoped',
+	'for_declaration_disposable'
 ];
 const _K13: readonly string[] = [
 	'debugger_statement',
@@ -2889,7 +2889,7 @@ const _K65: readonly string[] = ['trailingComma'];
 const _K66: readonly string[] = [
 	'export_statement_default_from',
 	'export_statement_default_declaration',
-	'export_statement_equals_export',
+	'export_statement_assignment',
 	'export_statement_namespace_export',
 	'property_signature',
 	'call_signature',
@@ -3008,9 +3008,9 @@ const _K74: readonly string[] = ['unescaped_double_string_fragment'];
 const _K75: readonly string[] = ['escape_sequence'];
 const _K76: readonly string[] = ['unescaped_single_string_fragment'];
 const _K77: readonly string[] = [
-	'export_statement_default_from_star_from',
-	'export_statement_default_from_ns_from',
-	'export_statement_default_from_clause_from'
+	'export_statement_default_from_all',
+	'export_statement_default_from_namespace',
+	'export_statement_default_from_named'
 ];
 const _K78: readonly string[] = [
 	'function_declaration',
@@ -3028,7 +3028,7 @@ const _K78: readonly string[] = [
 	'import_alias_entity_name',
 	'import_alias_external_module_reference',
 	'ambient_declaration',
-	'export_statement_default_declaration_default_kw'
+	'export_statement_default_declaration_default'
 ];
 const _K79: readonly string[] = [
 	'function_declaration',
@@ -3037,7 +3037,7 @@ const _K79: readonly string[] = [
 	'function_signature',
 	'abstract_class_declaration',
 	'interface_declaration',
-	'export_statement_default_declaration_default_kw_value'
+	'export_statement_default_declaration_default_value'
 ];
 const _K80: readonly string[] = ['automaticSemicolon'];
 const _K81: readonly string[] = ['_lhs_expression'];
@@ -9575,7 +9575,7 @@ export function coerceToImportSpecifiers(
 		options,
 		...(_listElements(_elems, undefined, (els) => _resolveMany<T.ImportSpecifier>(els, _K2, _super_import_specifier), [
 			'import_specifier_name',
-			'import_specifier_as'
+			'import_specifier_renamed'
 		]) as unknown as NonEmptyArray<Admit<T.ImportSpecifier>>)
 	);
 }
@@ -10340,7 +10340,7 @@ export function coerceToObjectTypeContent(
 			[
 				'export_statement_default_from',
 				'export_statement_default_declaration',
-				'export_statement_equals_export',
+				'export_statement_assignment',
 				'export_statement_namespace_export',
 				'property_signature',
 				'call_signature',
@@ -11704,15 +11704,15 @@ export function coerceToImportSpecifierName(
 	});
 }
 
-export function resolveImportSpecifierAs_typeOnly(
-	value: T.ImportSpecifierAs.LooseConfig['typeOnly']
-): Admit<T.ImportSpecifierAs['_type_only']> {
+export function resolveImportSpecifierRenamed_typeOnly(
+	value: T.ImportSpecifierRenamed.LooseConfig['typeOnly']
+): Admit<T.ImportSpecifierRenamed['_type_only']> {
 	return _resolveBooleanKeyword(value);
 }
 
-export function resolveImportSpecifierAs_export(
-	value: T.ImportSpecifierAs.LooseConfig['export']
-): Admit<T.ImportSpecifierAs['_export']> {
+export function resolveImportSpecifierRenamed_export(
+	value: T.ImportSpecifierRenamed.LooseConfig['export']
+): Admit<T.ImportSpecifierRenamed['_export']> {
 	return _keywordOr(value, [['default', TSKindId.DefaultKeyword] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.DefaultKeyword], () =>
@@ -11722,7 +11722,7 @@ export function resolveImportSpecifierAs_export(
 					_super_string,
 					'string_double',
 					_S0,
-					'ImportSpecifierAs.export'
+					'ImportSpecifierRenamed.export'
 				)
 			),
 			[['default', TSKindId.DefaultKeyword] as const]
@@ -11730,26 +11730,26 @@ export function resolveImportSpecifierAs_export(
 	);
 }
 
-export function resolveImportSpecifierAs_name(
-	value: T.ImportSpecifierAs.LooseConfig['name']
-): Admit<T.ImportSpecifierAs['_name']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S1, 'ImportSpecifierAs.name');
+export function resolveImportSpecifierRenamed_name(
+	value: T.ImportSpecifierRenamed.LooseConfig['name']
+): Admit<T.ImportSpecifierRenamed['_name']> {
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S1, 'ImportSpecifierRenamed.name');
 }
 
-export function coerceToImportSpecifierAs<const I extends T.ImportSpecifierAs.Loose>(
-	input: RefusingInput<I, T.ImportSpecifierAs.Loose>
-): ReturnType<typeof F.buildImportSpecifierAs>;
+export function coerceToImportSpecifierRenamed<const I extends T.ImportSpecifierRenamed.Loose>(
+	input: RefusingInput<I, T.ImportSpecifierRenamed.Loose>
+): ReturnType<typeof F.buildImportSpecifierRenamed>;
 
-export function coerceToImportSpecifierAs(
-	input: T.ImportSpecifierAs.Loose
-): ReturnType<typeof F.buildImportSpecifierAs> {
-	if (!_isLooseConfig<T.ImportSpecifierAs.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildImportSpecifierAs>;
-	currentHandle()?.admit?.(TSKindId.ImportSpecifierAs, [input]);
-	return F.buildImportSpecifierAs({
-		typeOnly: resolveImportSpecifierAs_typeOnly(input.typeOnly),
-		export: resolveImportSpecifierAs_export(input.export),
-		name: resolveImportSpecifierAs_name(input.name)
+export function coerceToImportSpecifierRenamed(
+	input: T.ImportSpecifierRenamed.Loose
+): ReturnType<typeof F.buildImportSpecifierRenamed> {
+	if (!_isLooseConfig<T.ImportSpecifierRenamed.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildImportSpecifierRenamed>;
+	currentHandle()?.admit?.(TSKindId.ImportSpecifierRenamed, [input]);
+	return F.buildImportSpecifierRenamed({
+		typeOnly: resolveImportSpecifierRenamed_typeOnly(input.typeOnly),
+		export: resolveImportSpecifierRenamed_export(input.export),
+		name: resolveImportSpecifierRenamed_name(input.name)
 	});
 }
 
@@ -11831,61 +11831,58 @@ export function coerceToParenthesizedExpressionSequence(
 	);
 }
 
-export function resolveExportStatementEqualsExport_value(
-	value: T.ExportStatementEqualsExport.LooseConfig['value']
-): Admit<T.ExportStatementEqualsExport['_value']> {
+export function resolveExportStatementAssignment_value(
+	value: T.ExportStatementAssignment.LooseConfig['value']
+): Admit<T.ExportStatementAssignment['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K7, _K17, undefined, _S2, 'ExportStatementEqualsExport.value')
+			_resolveOne<T.Expression>(value, _K7, _K17, undefined, _S2, 'ExportStatementAssignment.value')
 		),
 		[]
 	);
 }
 
-export function coerceToExportStatementEqualsExport<const I extends T.ExportStatementEqualsExport.Loose>(
-	input: I & RefuseUndeclared<I, T.ExportStatementEqualsExport.Loose>,
-	options?: T.ExportStatementEqualsExport.Options
-): ReturnType<typeof F.buildExportStatementEqualsExport>;
+export function coerceToExportStatementAssignment<const I extends T.ExportStatementAssignment.Loose>(
+	input: I & RefuseUndeclared<I, T.ExportStatementAssignment.Loose>,
+	options?: T.ExportStatementAssignment.Options
+): ReturnType<typeof F.buildExportStatementAssignment>;
 
-export function coerceToExportStatementEqualsExport(
-	input: T.ExportStatementEqualsExport.Loose,
-	options?: T.ExportStatementEqualsExport.Options
-): ReturnType<typeof F.buildExportStatementEqualsExport> {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'value', TSKindId.ExportStatementEqualsExport, _K5)) {
+export function coerceToExportStatementAssignment(
+	input: T.ExportStatementAssignment.Loose,
+	options?: T.ExportStatementAssignment.Options
+): ReturnType<typeof F.buildExportStatementAssignment> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'value', TSKindId.ExportStatementAssignment, _K5)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
 		if (_own0 !== undefined && _held0 !== undefined)
-			throw new TypeError('export_statement_equals_export: terminator given twice, in the options and in the config');
+			throw new TypeError('export_statement_assignment: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
 			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
-	if (isNodeOfKind(input, TSKindId.ExportStatementEqualsExport) && options !== undefined)
+	if (isNodeOfKind(input, TSKindId.ExportStatementAssignment) && options !== undefined)
 		throw new TypeError(
-			'ExportStatementEqualsExport: a built node carries its own options; pass them when the node is built'
+			'ExportStatementAssignment: a built node carries its own options; pass them when the node is built'
 		);
-	if (isNodeOfKind(input, TSKindId.ExportStatementEqualsExport))
-		return input as unknown as ReturnType<typeof F.buildExportStatementEqualsExport>;
-	if (
-		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'value', TSKindId.ExportStatementEqualsExport, _K5)
-	)
-		currentHandle()?.admit?.(TSKindId.ExportStatementEqualsExport, [input], undefined, true);
-	return F.buildExportStatementEqualsExport(
+	if (isNodeOfKind(input, TSKindId.ExportStatementAssignment))
+		return input as unknown as ReturnType<typeof F.buildExportStatementAssignment>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'value', TSKindId.ExportStatementAssignment, _K5))
+		currentHandle()?.admit?.(TSKindId.ExportStatementAssignment, [input], undefined, true);
+	return F.buildExportStatementAssignment(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
-				configFieldOr(input, 'value', () => input, TSKindId.ExportStatementEqualsExport, _K5),
+				configFieldOr(input, 'value', () => input, TSKindId.ExportStatementAssignment, _K5),
 				[],
 				() =>
 					_resolveOne<T.Expression>(
-						configFieldOr(input, 'value', () => input, TSKindId.ExportStatementEqualsExport, _K5),
+						configFieldOr(input, 'value', () => input, TSKindId.ExportStatementAssignment, _K5),
 						_K7,
 						_K17,
 						undefined,
 						_S2,
-						'ExportStatementEqualsExport.value'
+						'ExportStatementAssignment.value'
 					)
 			),
 			[]
@@ -12320,7 +12317,7 @@ export function resolveExportStatementDefaultFrom_content(
 	value: T.ExportStatementDefaultFrom.LooseConfig['content']
 ): Admit<T.ExportStatementDefaultFrom['_content']> {
 	return _resolveOne<
-		T.ExportStatementDefaultFromStarFrom | T.ExportStatementDefaultFromNsFrom | T.ExportStatementDefaultFromClauseFrom
+		T.ExportStatementDefaultFromAll | T.ExportStatementDefaultFromNamespace | T.ExportStatementDefaultFromNamed
 	>(value, _K2, _K77);
 }
 
@@ -12368,7 +12365,7 @@ export function resolveExportStatementDefaultDeclaration_attributes(
 export function resolveExportStatementDefaultDeclaration_content(
 	value: T.ExportStatementDefaultDeclaration.LooseConfig['content']
 ): Admit<T.ExportStatementDefaultDeclaration['_content']> {
-	return _resolveOne<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw>(
+	return _resolveOne<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefault>(
 		value,
 		_K2,
 		_K78
@@ -12391,29 +12388,26 @@ export function coerceToExportStatementDefaultDeclaration(
 	});
 }
 
-export function resolveExportStatementDefaultFromStarFrom_source(
-	value: T.ExportStatementDefaultFromStarFrom.LooseConfig['source']
-): Admit<T.ExportStatementDefaultFromStarFrom['_source']> {
+export function resolveExportStatementDefaultFromAll_source(
+	value: T.ExportStatementDefaultFromAll.LooseConfig['source']
+): Admit<T.ExportStatementDefaultFromAll['_source']> {
 	return _resolveOne<T.String>(value, _K2, _super_string, 'string_double');
 }
 
-export function coerceToExportStatementDefaultFromStarFrom<const I extends T.ExportStatementDefaultFromStarFrom.Loose>(
-	input: RefusingInput<I, T.ExportStatementDefaultFromStarFrom.Loose>
-): ReturnType<typeof F.buildExportStatementDefaultFromStarFrom>;
+export function coerceToExportStatementDefaultFromAll<const I extends T.ExportStatementDefaultFromAll.Loose>(
+	input: RefusingInput<I, T.ExportStatementDefaultFromAll.Loose>
+): ReturnType<typeof F.buildExportStatementDefaultFromAll>;
 
-export function coerceToExportStatementDefaultFromStarFrom(
-	input: T.ExportStatementDefaultFromStarFrom.Loose
-): ReturnType<typeof F.buildExportStatementDefaultFromStarFrom> {
-	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultFromStarFrom))
-		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultFromStarFrom>;
-	if (
-		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'source', TSKindId.ExportStatementDefaultFromStarFrom)
-	)
-		currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromStarFrom, [input], undefined, true);
-	return F.buildExportStatementDefaultFromStarFrom(
+export function coerceToExportStatementDefaultFromAll(
+	input: T.ExportStatementDefaultFromAll.Loose
+): ReturnType<typeof F.buildExportStatementDefaultFromAll> {
+	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultFromAll))
+		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultFromAll>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'source', TSKindId.ExportStatementDefaultFromAll))
+		currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromAll, [input], undefined, true);
+	return F.buildExportStatementDefaultFromAll(
 		_resolveOne<T.String>(
-			configFieldOr(input, 'source', () => input, TSKindId.ExportStatementDefaultFromStarFrom),
+			configFieldOr(input, 'source', () => input, TSKindId.ExportStatementDefaultFromAll),
 			_K2,
 			_super_string,
 			'string_double'
@@ -12421,37 +12415,39 @@ export function coerceToExportStatementDefaultFromStarFrom(
 	);
 }
 
-export function resolveExportStatementDefaultFromNsFrom_namespaceExport(
-	value: T.ExportStatementDefaultFromNsFrom.LooseConfig['namespaceExport']
-): Admit<T.ExportStatementDefaultFromNsFrom['_namespace_export']> {
+export function resolveExportStatementDefaultFromNamespace_namespaceExport(
+	value: T.ExportStatementDefaultFromNamespace.LooseConfig['namespaceExport']
+): Admit<T.ExportStatementDefaultFromNamespace['_namespace_export']> {
 	return _resolveOneBranch<T.NamespaceExport>(value, 'namespace_export');
 }
 
-export function resolveExportStatementDefaultFromNsFrom_source(
-	value: T.ExportStatementDefaultFromNsFrom.LooseConfig['source']
-): Admit<T.ExportStatementDefaultFromNsFrom['_source']> {
+export function resolveExportStatementDefaultFromNamespace_source(
+	value: T.ExportStatementDefaultFromNamespace.LooseConfig['source']
+): Admit<T.ExportStatementDefaultFromNamespace['_source']> {
 	return _resolveOne<T.String>(value, _K2, _super_string, 'string_double');
 }
 
-export function coerceToExportStatementDefaultFromNsFrom<const I extends T.ExportStatementDefaultFromNsFrom.Loose>(
-	input: RefusingInput<I, T.ExportStatementDefaultFromNsFrom.Loose>
-): ReturnType<typeof F.buildExportStatementDefaultFromNsFrom>;
+export function coerceToExportStatementDefaultFromNamespace<
+	const I extends T.ExportStatementDefaultFromNamespace.Loose
+>(
+	input: RefusingInput<I, T.ExportStatementDefaultFromNamespace.Loose>
+): ReturnType<typeof F.buildExportStatementDefaultFromNamespace>;
 
-export function coerceToExportStatementDefaultFromNsFrom(
-	input: T.ExportStatementDefaultFromNsFrom.Loose
-): ReturnType<typeof F.buildExportStatementDefaultFromNsFrom> {
-	if (!_isLooseConfig<T.ExportStatementDefaultFromNsFrom.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultFromNsFrom>;
-	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNsFrom, [input]);
-	return F.buildExportStatementDefaultFromNsFrom({
-		namespaceExport: resolveExportStatementDefaultFromNsFrom_namespaceExport(input.namespaceExport),
-		source: resolveExportStatementDefaultFromNsFrom_source(input.source)
+export function coerceToExportStatementDefaultFromNamespace(
+	input: T.ExportStatementDefaultFromNamespace.Loose
+): ReturnType<typeof F.buildExportStatementDefaultFromNamespace> {
+	if (!_isLooseConfig<T.ExportStatementDefaultFromNamespace.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultFromNamespace>;
+	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNamespace, [input]);
+	return F.buildExportStatementDefaultFromNamespace({
+		namespaceExport: resolveExportStatementDefaultFromNamespace_namespaceExport(input.namespaceExport),
+		source: resolveExportStatementDefaultFromNamespace_source(input.source)
 	});
 }
 
-export function resolveExportStatementDefaultFromClauseFrom_exportClause(
-	value: T.ExportStatementDefaultFromClauseFrom.LooseConfig['exportClause'] | undefined
-): T.ExportStatementDefaultFromClauseFrom.Config['exportClause'] {
+export function resolveExportStatementDefaultFromNamed_exportClause(
+	value: T.ExportStatementDefaultFromNamed.LooseConfig['exportClause'] | undefined
+): T.ExportStatementDefaultFromNamed.Config['exportClause'] {
 	return (Array.isArray(value) && value.length > 0
 		? F.buildExportClause(
 				coerceToExportSpecifiers(...(value as unknown as Parameters<typeof coerceToExportSpecifiers>))
@@ -12459,40 +12455,40 @@ export function resolveExportStatementDefaultFromClauseFrom_exportClause(
 		: _resolveOneBranch<T.ExportClause>(
 				value,
 				'export_clause'
-			)) as unknown as T.ExportStatementDefaultFromClauseFrom.Config['exportClause'];
+			)) as unknown as T.ExportStatementDefaultFromNamed.Config['exportClause'];
 }
 
-export function resolveExportStatementDefaultFromClauseFrom_source(
-	value: T.ExportStatementDefaultFromClauseFrom.LooseConfig['source']
-): Admit<T.ExportStatementDefaultFromClauseFrom['_source']> {
+export function resolveExportStatementDefaultFromNamed_source(
+	value: T.ExportStatementDefaultFromNamed.LooseConfig['source']
+): Admit<T.ExportStatementDefaultFromNamed['_source']> {
 	return _resolveOne<T.String>(value, _K2, _super_string, 'string_double');
 }
 
-export function coerceToExportStatementDefaultFromClauseFrom<
-	const I extends T.ExportStatementDefaultFromClauseFrom.Loose | undefined
+export function coerceToExportStatementDefaultFromNamed<
+	const I extends T.ExportStatementDefaultFromNamed.Loose | undefined
 >(
-	input: RefusingInput<I, T.ExportStatementDefaultFromClauseFrom.Loose>
-): ReturnType<typeof F.buildExportStatementDefaultFromClauseFrom>;
+	input: RefusingInput<I, T.ExportStatementDefaultFromNamed.Loose>
+): ReturnType<typeof F.buildExportStatementDefaultFromNamed>;
 
-export function coerceToExportStatementDefaultFromClauseFrom(
+export function coerceToExportStatementDefaultFromNamed(
 	input?: undefined
-): ReturnType<typeof F.buildExportStatementDefaultFromClauseFrom>;
+): ReturnType<typeof F.buildExportStatementDefaultFromNamed>;
 
-export function coerceToExportStatementDefaultFromClauseFrom(
-	input?: T.ExportStatementDefaultFromClauseFrom.Loose
-): ReturnType<typeof F.buildExportStatementDefaultFromClauseFrom> {
-	if (!_isLooseConfig<T.ExportStatementDefaultFromClauseFrom.LooseConfig | undefined>(input))
-		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultFromClauseFrom>;
-	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromClauseFrom, [input]);
-	return F.buildExportStatementDefaultFromClauseFrom({
-		exportClause: resolveExportStatementDefaultFromClauseFrom_exportClause(input?.exportClause),
-		source: resolveExportStatementDefaultFromClauseFrom_source(input?.source)
+export function coerceToExportStatementDefaultFromNamed(
+	input?: T.ExportStatementDefaultFromNamed.Loose
+): ReturnType<typeof F.buildExportStatementDefaultFromNamed> {
+	if (!_isLooseConfig<T.ExportStatementDefaultFromNamed.LooseConfig | undefined>(input))
+		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultFromNamed>;
+	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNamed, [input]);
+	return F.buildExportStatementDefaultFromNamed({
+		exportClause: resolveExportStatementDefaultFromNamed_exportClause(input?.exportClause),
+		source: resolveExportStatementDefaultFromNamed_source(input?.source)
 	});
 }
 
-export function resolveExportStatementDefaultDeclarationDefaultKw_content(
-	value: T.ExportStatementDefaultDeclarationDefaultKw.LooseConfig['content']
-): Admit<T.ExportStatementDefaultDeclarationDefaultKw['_content']> {
+export function resolveExportStatementDefaultDeclarationDefault_content(
+	value: T.ExportStatementDefaultDeclarationDefault.LooseConfig['content']
+): Admit<T.ExportStatementDefaultDeclarationDefault['_content']> {
 	return _resolveOne<
 		| Exclude<
 				T.Declaration,
@@ -12506,27 +12502,27 @@ export function resolveExportStatementDefaultDeclarationDefaultKw_content(
 				| T.UsingDeclaration
 				| T.VariableDeclaration
 		  >
-		| T.ExportStatementDefaultDeclarationDefaultKwValue
+		| T.ExportStatementDefaultDeclarationDefaultValue
 	>(value, _K2, _K79);
 }
 
-export function coerceToExportStatementDefaultDeclarationDefaultKw<
-	const I extends T.ExportStatementDefaultDeclarationDefaultKw.Loose
+export function coerceToExportStatementDefaultDeclarationDefault<
+	const I extends T.ExportStatementDefaultDeclarationDefault.Loose
 >(
-	input: RefusingInput<I, T.ExportStatementDefaultDeclarationDefaultKw.Loose>
-): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>;
+	input: RefusingInput<I, T.ExportStatementDefaultDeclarationDefault.Loose>
+): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefault>;
 
-export function coerceToExportStatementDefaultDeclarationDefaultKw(
-	input: T.ExportStatementDefaultDeclarationDefaultKw.Loose
-): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw> {
-	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultDeclarationDefaultKw))
-		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>;
+export function coerceToExportStatementDefaultDeclarationDefault(
+	input: T.ExportStatementDefaultDeclarationDefault.Loose
+): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefault> {
+	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultDeclarationDefault))
+		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultDeclarationDefault>;
 	if (
 		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'content', TSKindId.ExportStatementDefaultDeclarationDefaultKw)
+		isWrapperConfig(input, 'content', TSKindId.ExportStatementDefaultDeclarationDefault)
 	)
-		currentHandle()?.admit?.(TSKindId.ExportStatementDefaultDeclarationDefaultKw, [input], undefined, true);
-	return F.buildExportStatementDefaultDeclarationDefaultKw(
+		currentHandle()?.admit?.(TSKindId.ExportStatementDefaultDeclarationDefault, [input], undefined, true);
+	return F.buildExportStatementDefaultDeclarationDefault(
 		_resolveOne<
 			| Exclude<
 					T.Declaration,
@@ -12540,53 +12536,46 @@ export function coerceToExportStatementDefaultDeclarationDefaultKw(
 					| T.UsingDeclaration
 					| T.VariableDeclaration
 			  >
-			| T.ExportStatementDefaultDeclarationDefaultKwValue
+			| T.ExportStatementDefaultDeclarationDefaultValue
 		>(
-			configFieldOr(input, 'content', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultKw),
+			configFieldOr(input, 'content', () => input, TSKindId.ExportStatementDefaultDeclarationDefault),
 			_K2,
 			_K79
 		)
 	);
 }
 
-export function resolveExportStatementDefaultDeclarationDefaultKwValue_value(
-	value: T.ExportStatementDefaultDeclarationDefaultKwValue.LooseConfig['value']
-): Admit<T.ExportStatementDefaultDeclarationDefaultKwValue['_value']> {
+export function resolveExportStatementDefaultDeclarationDefaultValue_value(
+	value: T.ExportStatementDefaultDeclarationDefaultValue.LooseConfig['value']
+): Admit<T.ExportStatementDefaultDeclarationDefaultValue['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(
-				value,
-				_K7,
-				_K17,
-				undefined,
-				_S2,
-				'ExportStatementDefaultDeclarationDefaultKwValue.value'
-			)
+			_resolveOne<T.Expression>(value, _K7, _K17, undefined, _S2, 'ExportStatementDefaultDeclarationDefaultValue.value')
 		),
 		[]
 	);
 }
 
-export function coerceToExportStatementDefaultDeclarationDefaultKwValue<
-	const I extends T.ExportStatementDefaultDeclarationDefaultKwValue.Loose
+export function coerceToExportStatementDefaultDeclarationDefaultValue<
+	const I extends T.ExportStatementDefaultDeclarationDefaultValue.Loose
 >(
-	input: I & RefuseUndeclared<I, T.ExportStatementDefaultDeclarationDefaultKwValue.Loose>,
-	options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
-): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKwValue>;
+	input: I & RefuseUndeclared<I, T.ExportStatementDefaultDeclarationDefaultValue.Loose>,
+	options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
+): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultValue>;
 
-export function coerceToExportStatementDefaultDeclarationDefaultKwValue(
-	input: T.ExportStatementDefaultDeclarationDefaultKwValue.Loose,
-	options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
-): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKwValue> {
+export function coerceToExportStatementDefaultDeclarationDefaultValue(
+	input: T.ExportStatementDefaultDeclarationDefaultValue.Loose,
+	options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
+): ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultValue> {
 	if (
 		_isConfigBag(input) &&
-		isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, _K80)
+		isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultValue, _K80)
 	) {
 		const _own0 = (input as Record<string, unknown>)['automaticSemicolon'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['automaticSemicolon'];
 		if (_own0 !== undefined && _held0 !== undefined)
 			throw new TypeError(
-				'export_statement_default_declaration_default_kw_value: automaticSemicolon given twice, in the options and in the config'
+				'export_statement_default_declaration_default_value: automaticSemicolon given twice, in the options and in the config'
 			);
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
@@ -12594,30 +12583,30 @@ export function coerceToExportStatementDefaultDeclarationDefaultKwValue(
 			options = _merged as typeof options;
 		}
 	}
-	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue) && options !== undefined)
+	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultDeclarationDefaultValue) && options !== undefined)
 		throw new TypeError(
-			'ExportStatementDefaultDeclarationDefaultKwValue: a built node carries its own options; pass them when the node is built'
+			'ExportStatementDefaultDeclarationDefaultValue: a built node carries its own options; pass them when the node is built'
 		);
-	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue))
-		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKwValue>;
+	if (isNodeOfKind(input, TSKindId.ExportStatementDefaultDeclarationDefaultValue))
+		return input as unknown as ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultValue>;
 	if (
 		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, _K80)
+		isWrapperConfig(input, 'value', TSKindId.ExportStatementDefaultDeclarationDefaultValue, _K80)
 	)
-		currentHandle()?.admit?.(TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, [input], undefined, true);
-	return F.buildExportStatementDefaultDeclarationDefaultKwValue(
+		currentHandle()?.admit?.(TSKindId.ExportStatementDefaultDeclarationDefaultValue, [input], undefined, true);
+	return F.buildExportStatementDefaultDeclarationDefaultValue(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
-				configFieldOr(input, 'value', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, _K80),
+				configFieldOr(input, 'value', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultValue, _K80),
 				[],
 				() =>
 					_resolveOne<T.Expression>(
-						configFieldOr(input, 'value', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue, _K80),
+						configFieldOr(input, 'value', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultValue, _K80),
 						_K7,
 						_K17,
 						undefined,
 						_S2,
-						'ExportStatementDefaultDeclarationDefaultKwValue.value'
+						'ExportStatementDefaultDeclarationDefaultValue.value'
 					)
 			),
 			[]
@@ -12721,213 +12710,218 @@ export function coerceToMetaPropertyImportMeta(
 	return F.buildMetaPropertyImportMeta;
 }
 
-export function resolveForDeclarationVarKind_declarators(
-	value: T.ForDeclarationVarKind.LooseConfig['declarators']
-): T.ForDeclarationVarKind.Config['declarators'] {
+export function resolveForDeclarationFunctionScoped_declarators(
+	value: T.ForDeclarationFunctionScoped.LooseConfig['declarators']
+): T.ForDeclarationFunctionScoped.Config['declarators'] {
 	return _resolveOneBranch<T.ForBinding>(
 		value,
 		'for_binding'
-	) as unknown as T.ForDeclarationVarKind.Config['declarators'];
+	) as unknown as T.ForDeclarationFunctionScoped.Config['declarators'];
 }
 
-export function coerceToForDeclarationVarKind<const I extends T.ForDeclarationVarKind.Loose>(
-	input: RefusingInput<I, T.ForDeclarationVarKind.Loose>
-): ReturnType<typeof F.buildForDeclarationVarKind>;
+export function coerceToForDeclarationFunctionScoped<const I extends T.ForDeclarationFunctionScoped.Loose>(
+	input: RefusingInput<I, T.ForDeclarationFunctionScoped.Loose>
+): ReturnType<typeof F.buildForDeclarationFunctionScoped>;
 
-export function coerceToForDeclarationVarKind(
-	input: T.ForDeclarationVarKind.Loose
-): ReturnType<typeof F.buildForDeclarationVarKind> {
-	if (isNodeOfKind(input, TSKindId.ForDeclarationVarKind))
-		return input as unknown as ReturnType<typeof F.buildForDeclarationVarKind>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'declarators', TSKindId.ForDeclarationVarKind))
-		currentHandle()?.admit?.(TSKindId.ForDeclarationVarKind, [input], undefined, true);
-	return F.buildForDeclarationVarKind(
+export function coerceToForDeclarationFunctionScoped(
+	input: T.ForDeclarationFunctionScoped.Loose
+): ReturnType<typeof F.buildForDeclarationFunctionScoped> {
+	if (isNodeOfKind(input, TSKindId.ForDeclarationFunctionScoped))
+		return input as unknown as ReturnType<typeof F.buildForDeclarationFunctionScoped>;
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'declarators', TSKindId.ForDeclarationFunctionScoped)
+	)
+		currentHandle()?.admit?.(TSKindId.ForDeclarationFunctionScoped, [input], undefined, true);
+	return F.buildForDeclarationFunctionScoped(
 		_resolveOneBranch<T.ForBinding>(
-			configFieldOr(input, 'declarators', () => input, TSKindId.ForDeclarationVarKind),
+			configFieldOr(input, 'declarators', () => input, TSKindId.ForDeclarationFunctionScoped),
 			'for_binding'
 		)
 	);
 }
 
-export function resolveForDeclarationLetConstKind_kind(
-	value: T.ForDeclarationLetConstKind.LooseConfig['kind']
-): Admit<T.ForDeclarationLetConstKind['_kind']> {
+export function resolveForDeclarationBlockScoped_kind(
+	value: T.ForDeclarationBlockScoped.LooseConfig['kind']
+): Admit<T.ForDeclarationBlockScoped['_kind']> {
 	return coerceKindEnumStorage<TSKindId.LetKeyword | TSKindId.ConstKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'let' | 'const'>(value, _K2, _K2)),
 		[['let', TSKindId.LetKeyword] as const, ['const', TSKindId.ConstKeyword] as const]
 	);
 }
 
-export function resolveForDeclarationLetConstKind_declarators(
-	value: T.ForDeclarationLetConstKind.LooseConfig['declarators']
-): T.ForDeclarationLetConstKind.Config['declarators'] {
+export function resolveForDeclarationBlockScoped_declarators(
+	value: T.ForDeclarationBlockScoped.LooseConfig['declarators']
+): T.ForDeclarationBlockScoped.Config['declarators'] {
 	return _resolveOneBranch<T.ForBinding>(
 		value,
 		'for_binding'
-	) as unknown as T.ForDeclarationLetConstKind.Config['declarators'];
+	) as unknown as T.ForDeclarationBlockScoped.Config['declarators'];
 }
 
-export function coerceToForDeclarationLetConstKind<const I extends T.ForDeclarationLetConstKind.Loose>(
-	input: I & RefuseUndeclared<I, T.ForDeclarationLetConstKind.Loose>,
-	options?: T.ForDeclarationLetConstKind.Options
-): ReturnType<typeof F.buildForDeclarationLetConstKind>;
+export function coerceToForDeclarationBlockScoped<const I extends T.ForDeclarationBlockScoped.Loose>(
+	input: I & RefuseUndeclared<I, T.ForDeclarationBlockScoped.Loose>,
+	options?: T.ForDeclarationBlockScoped.Options
+): ReturnType<typeof F.buildForDeclarationBlockScoped>;
 
-export function coerceToForDeclarationLetConstKind(
-	input: T.ForDeclarationLetConstKind.Loose,
-	options?: T.ForDeclarationLetConstKind.Options
-): ReturnType<typeof F.buildForDeclarationLetConstKind> {
+export function coerceToForDeclarationBlockScoped(
+	input: T.ForDeclarationBlockScoped.Loose,
+	options?: T.ForDeclarationBlockScoped.Options
+): ReturnType<typeof F.buildForDeclarationBlockScoped> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
 		if (_own0 !== undefined && _held0 !== undefined)
-			throw new TypeError('for_declaration_let_const_kind: terminator given twice, in the options and in the config');
+			throw new TypeError('for_declaration_block_scoped: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
 			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
-	if (!_isLooseConfig<T.ForDeclarationLetConstKind.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildForDeclarationLetConstKind>;
-	currentHandle()?.admit?.(TSKindId.ForDeclarationLetConstKind, [input]);
-	return F.buildForDeclarationLetConstKind(
+	if (!_isLooseConfig<T.ForDeclarationBlockScoped.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildForDeclarationBlockScoped>;
+	currentHandle()?.admit?.(TSKindId.ForDeclarationBlockScoped, [input]);
+	return F.buildForDeclarationBlockScoped(
 		{
-			kind: resolveForDeclarationLetConstKind_kind(input.kind),
-			declarators: resolveForDeclarationLetConstKind_declarators(input.declarators)
+			kind: resolveForDeclarationBlockScoped_kind(input.kind),
+			declarators: resolveForDeclarationBlockScoped_declarators(input.declarators)
 		},
 		options
 	);
 }
 
-export function resolveForDeclarationUsingKind_async(
-	value: T.ForDeclarationUsingKind.LooseConfig['async']
-): Admit<T.ForDeclarationUsingKind['_async']> {
+export function resolveForDeclarationDisposable_async(
+	value: T.ForDeclarationDisposable.LooseConfig['async']
+): Admit<T.ForDeclarationDisposable['_async']> {
 	return _resolveBooleanKeyword(value);
 }
 
-export function resolveForDeclarationUsingKind_declarators(
-	value: T.ForDeclarationUsingKind.LooseConfig['declarators']
-): T.ForDeclarationUsingKind.Config['declarators'] {
+export function resolveForDeclarationDisposable_declarators(
+	value: T.ForDeclarationDisposable.LooseConfig['declarators']
+): T.ForDeclarationDisposable.Config['declarators'] {
 	return _resolveOneBranch<T.ForBinding>(
 		value,
 		'for_binding'
-	) as unknown as T.ForDeclarationUsingKind.Config['declarators'];
+	) as unknown as T.ForDeclarationDisposable.Config['declarators'];
 }
 
-export function coerceToForDeclarationUsingKind<const I extends T.ForDeclarationUsingKind.Loose>(
-	input: I & RefuseUndeclared<I, T.ForDeclarationUsingKind.Loose>,
-	options?: T.ForDeclarationUsingKind.Options
-): ReturnType<typeof F.buildForDeclarationUsingKind>;
+export function coerceToForDeclarationDisposable<const I extends T.ForDeclarationDisposable.Loose>(
+	input: I & RefuseUndeclared<I, T.ForDeclarationDisposable.Loose>,
+	options?: T.ForDeclarationDisposable.Options
+): ReturnType<typeof F.buildForDeclarationDisposable>;
 
-export function coerceToForDeclarationUsingKind(
-	input: T.ForDeclarationUsingKind.Loose,
-	options?: T.ForDeclarationUsingKind.Options
-): ReturnType<typeof F.buildForDeclarationUsingKind> {
+export function coerceToForDeclarationDisposable(
+	input: T.ForDeclarationDisposable.Loose,
+	options?: T.ForDeclarationDisposable.Options
+): ReturnType<typeof F.buildForDeclarationDisposable> {
 	if (_isConfigBag(input)) {
 		const _own0 = (input as Record<string, unknown>)['terminator'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['terminator'];
 		if (_own0 !== undefined && _held0 !== undefined)
-			throw new TypeError('for_declaration_using_kind: terminator given twice, in the options and in the config');
+			throw new TypeError('for_declaration_disposable: terminator given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
 			_merged['terminator'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
-	if (!_isLooseConfig<T.ForDeclarationUsingKind.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildForDeclarationUsingKind>;
-	currentHandle()?.admit?.(TSKindId.ForDeclarationUsingKind, [input]);
-	return F.buildForDeclarationUsingKind(
+	if (!_isLooseConfig<T.ForDeclarationDisposable.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildForDeclarationDisposable>;
+	currentHandle()?.admit?.(TSKindId.ForDeclarationDisposable, [input]);
+	return F.buildForDeclarationDisposable(
 		{
-			async: resolveForDeclarationUsingKind_async(input.async),
-			declarators: resolveForDeclarationUsingKind_declarators(input.declarators)
+			async: resolveForDeclarationDisposable_async(input.async),
+			declarators: resolveForDeclarationDisposable_declarators(input.declarators)
 		},
 		options
 	);
 }
 
-export function resolveForInitializerLetConstKind_kind(
-	value: T.ForInitializerLetConstKind.LooseConfig['kind']
-): Admit<T.ForInitializerLetConstKind['_kind']> {
+export function resolveForInitializerBlockScoped_kind(
+	value: T.ForInitializerBlockScoped.LooseConfig['kind']
+): Admit<T.ForInitializerBlockScoped['_kind']> {
 	return coerceKindEnumStorage<TSKindId.LetKeyword | TSKindId.ConstKeyword>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'let' | 'const'>(value, _K2, _K2)),
 		[['let', TSKindId.LetKeyword] as const, ['const', TSKindId.ConstKeyword] as const]
 	);
 }
 
-export function resolveForInitializerLetConstKind_declarators(
-	value: T.ForInitializerLetConstKind.LooseConfig['declarators']
-): Admit<T.ForInitializerLetConstKind['_declarators']> {
+export function resolveForInitializerBlockScoped_declarators(
+	value: T.ForInitializerBlockScoped.LooseConfig['declarators']
+): Admit<T.ForInitializerBlockScoped['_declarators']> {
 	return _resolveMany<T.VariableDeclarator>(value, _K2, _super_variable_declarator) as Admit<
-		T.ForInitializerLetConstKind['_declarators']
+		T.ForInitializerBlockScoped['_declarators']
 	>;
 }
 
-export function coerceToForInitializerLetConstKind<const I extends T.ForInitializerLetConstKind.Loose>(
-	input: RefusingInput<I, T.ForInitializerLetConstKind.Loose>
-): ReturnType<typeof F.buildForInitializerLetConstKind>;
+export function coerceToForInitializerBlockScoped<const I extends T.ForInitializerBlockScoped.Loose>(
+	input: RefusingInput<I, T.ForInitializerBlockScoped.Loose>
+): ReturnType<typeof F.buildForInitializerBlockScoped>;
 
-export function coerceToForInitializerLetConstKind(
-	input: T.ForInitializerLetConstKind.Loose
-): ReturnType<typeof F.buildForInitializerLetConstKind> {
-	if (!_isLooseConfig<T.ForInitializerLetConstKind.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildForInitializerLetConstKind>;
-	currentHandle()?.admit?.(TSKindId.ForInitializerLetConstKind, [input]);
-	return F.buildForInitializerLetConstKind({
-		kind: resolveForInitializerLetConstKind_kind(input.kind),
-		declarators: resolveForInitializerLetConstKind_declarators(input.declarators)
+export function coerceToForInitializerBlockScoped(
+	input: T.ForInitializerBlockScoped.Loose
+): ReturnType<typeof F.buildForInitializerBlockScoped> {
+	if (!_isLooseConfig<T.ForInitializerBlockScoped.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildForInitializerBlockScoped>;
+	currentHandle()?.admit?.(TSKindId.ForInitializerBlockScoped, [input]);
+	return F.buildForInitializerBlockScoped({
+		kind: resolveForInitializerBlockScoped_kind(input.kind),
+		declarators: resolveForInitializerBlockScoped_declarators(input.declarators)
 	});
 }
 
-export function coerceToForInitializerVarKind<const A extends T.ForInitializerVarKind.LooseArgs>(
-	...args: RefusingInput<A, T.ForInitializerVarKind.LooseArgs>
-): ReturnType<typeof F.buildForInitializerVarKind>;
+export function coerceToForInitializerFunctionScoped<const A extends T.ForInitializerFunctionScoped.LooseArgs>(
+	...args: RefusingInput<A, T.ForInitializerFunctionScoped.LooseArgs>
+): ReturnType<typeof F.buildForInitializerFunctionScoped>;
 
-export function coerceToForInitializerVarKind(
-	...input: T.ForInitializerVarKind.LooseArgs
-): ReturnType<typeof F.buildForInitializerVarKind> {
-	currentHandle()?.admit?.(TSKindId.ForInitializerVarKind, input);
-	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ForInitializerVarKind))
-		return input[0] as unknown as ReturnType<typeof F.buildForInitializerVarKind>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'declarators', TSKindId.ForInitializerVarKind))
+export function coerceToForInitializerFunctionScoped(
+	...input: T.ForInitializerFunctionScoped.LooseArgs
+): ReturnType<typeof F.buildForInitializerFunctionScoped> {
+	currentHandle()?.admit?.(TSKindId.ForInitializerFunctionScoped, input);
+	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ForInitializerFunctionScoped))
+		return input[0] as unknown as ReturnType<typeof F.buildForInitializerFunctionScoped>;
+	if (input.length === 1 && isWrapperConfig(input[0], 'declarators', TSKindId.ForInitializerFunctionScoped))
 		return (
-			coerceToForInitializerVarKind as (...args: readonly unknown[]) => ReturnType<typeof F.buildForInitializerVarKind>
+			coerceToForInitializerFunctionScoped as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildForInitializerFunctionScoped>
 		)(...configArguments(input[0], 'declarators'));
 	const _elems = restItems(input);
-	return F.buildForInitializerVarKind(
+	return F.buildForInitializerFunctionScoped(
 		...(_resolveMany<T.VariableDeclarator>(_elems, _K2, _super_variable_declarator) as unknown as Parameters<
-			typeof F.buildForInitializerVarKind
+			typeof F.buildForInitializerFunctionScoped
 		>)
 	);
 }
 
-export function resolveForInitializerUsingKind_async(
-	value: T.ForInitializerUsingKind.LooseConfig['async']
-): Admit<T.ForInitializerUsingKind['_async']> {
+export function resolveForInitializerDisposable_async(
+	value: T.ForInitializerDisposable.LooseConfig['async']
+): Admit<T.ForInitializerDisposable['_async']> {
 	return _resolveBooleanKeyword(value);
 }
 
-export function resolveForInitializerUsingKind_declarators(
-	value: T.ForInitializerUsingKind.LooseConfig['declarators']
-): Admit<T.ForInitializerUsingKind['_declarators']> {
+export function resolveForInitializerDisposable_declarators(
+	value: T.ForInitializerDisposable.LooseConfig['declarators']
+): Admit<T.ForInitializerDisposable['_declarators']> {
 	return _resolveMany<T.VariableDeclarator>(value, _K2, _super_variable_declarator) as Admit<
-		T.ForInitializerUsingKind['_declarators']
+		T.ForInitializerDisposable['_declarators']
 	>;
 }
 
-export function coerceToForInitializerUsingKind<const I extends T.ForInitializerUsingKind.Loose>(
-	input: RefusingInput<I, T.ForInitializerUsingKind.Loose>
-): ReturnType<typeof F.buildForInitializerUsingKind>;
+export function coerceToForInitializerDisposable<const I extends T.ForInitializerDisposable.Loose>(
+	input: RefusingInput<I, T.ForInitializerDisposable.Loose>
+): ReturnType<typeof F.buildForInitializerDisposable>;
 
-export function coerceToForInitializerUsingKind(
-	input: T.ForInitializerUsingKind.Loose
-): ReturnType<typeof F.buildForInitializerUsingKind> {
-	if (!_isLooseConfig<T.ForInitializerUsingKind.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildForInitializerUsingKind>;
-	currentHandle()?.admit?.(TSKindId.ForInitializerUsingKind, [input]);
-	return F.buildForInitializerUsingKind({
-		async: resolveForInitializerUsingKind_async(input.async),
-		declarators: resolveForInitializerUsingKind_declarators(input.declarators)
+export function coerceToForInitializerDisposable(
+	input: T.ForInitializerDisposable.Loose
+): ReturnType<typeof F.buildForInitializerDisposable> {
+	if (!_isLooseConfig<T.ForInitializerDisposable.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildForInitializerDisposable>;
+	currentHandle()?.admit?.(TSKindId.ForInitializerDisposable, [input]);
+	return F.buildForInitializerDisposable({
+		async: resolveForInitializerDisposable_async(input.async),
+		declarators: resolveForInitializerDisposable_declarators(input.declarators)
 	});
 }
 
@@ -14981,10 +14975,10 @@ export interface _FromMap {
 	readonly yield_expression_delegate: typeof coerceToYieldExpressionDelegate;
 	readonly optional_chain_marker: typeof coerceToOptionalChainMarker;
 	readonly import_specifier_name: typeof coerceToImportSpecifierName;
-	readonly import_specifier_as: typeof coerceToImportSpecifierAs;
+	readonly import_specifier_renamed: typeof coerceToImportSpecifierRenamed;
 	readonly parenthesized_expression_typed: typeof coerceToParenthesizedExpressionTyped;
 	readonly parenthesized_expression_sequence: typeof coerceToParenthesizedExpressionSequence;
-	readonly export_statement_equals_export: typeof coerceToExportStatementEqualsExport;
+	readonly export_statement_assignment: typeof coerceToExportStatementAssignment;
 	readonly export_statement_namespace_export: typeof coerceToExportStatementNamespaceExport;
 	readonly call_expression_call: typeof coerceToCallExpressionCall;
 	readonly call_expression_template_call: typeof coerceToCallExpressionTemplateCall;
@@ -14998,21 +14992,21 @@ export interface _FromMap {
 	readonly import_clause_default_import: typeof coerceToImportClauseDefaultImport;
 	readonly export_statement_default_from: typeof coerceToExportStatementDefaultFrom;
 	readonly export_statement_default_declaration: typeof coerceToExportStatementDefaultDeclaration;
-	readonly export_statement_default_from_star_from: typeof coerceToExportStatementDefaultFromStarFrom;
-	readonly export_statement_default_from_ns_from: typeof coerceToExportStatementDefaultFromNsFrom;
-	readonly export_statement_default_from_clause_from: typeof coerceToExportStatementDefaultFromClauseFrom;
-	readonly export_statement_default_declaration_default_kw: typeof coerceToExportStatementDefaultDeclarationDefaultKw;
-	readonly export_statement_default_declaration_default_kw_value: typeof coerceToExportStatementDefaultDeclarationDefaultKwValue;
+	readonly export_statement_default_from_all: typeof coerceToExportStatementDefaultFromAll;
+	readonly export_statement_default_from_namespace: typeof coerceToExportStatementDefaultFromNamespace;
+	readonly export_statement_default_from_named: typeof coerceToExportStatementDefaultFromNamed;
+	readonly export_statement_default_declaration_default: typeof coerceToExportStatementDefaultDeclarationDefault;
+	readonly export_statement_default_declaration_default_value: typeof coerceToExportStatementDefaultDeclarationDefaultValue;
 	readonly variable_declarator_plain: typeof coerceToVariableDeclaratorPlain;
 	readonly variable_declarator_definite: typeof coerceToVariableDeclaratorDefinite;
 	readonly meta_property_new_target: typeof coerceToMetaPropertyNewTarget;
 	readonly meta_property_import_meta: typeof coerceToMetaPropertyImportMeta;
-	readonly for_declaration_var_kind: typeof coerceToForDeclarationVarKind;
-	readonly for_declaration_let_const_kind: typeof coerceToForDeclarationLetConstKind;
-	readonly for_declaration_using_kind: typeof coerceToForDeclarationUsingKind;
-	readonly for_initializer_let_const_kind: typeof coerceToForInitializerLetConstKind;
-	readonly for_initializer_var_kind: typeof coerceToForInitializerVarKind;
-	readonly for_initializer_using_kind: typeof coerceToForInitializerUsingKind;
+	readonly for_declaration_function_scoped: typeof coerceToForDeclarationFunctionScoped;
+	readonly for_declaration_block_scoped: typeof coerceToForDeclarationBlockScoped;
+	readonly for_declaration_disposable: typeof coerceToForDeclarationDisposable;
+	readonly for_initializer_block_scoped: typeof coerceToForInitializerBlockScoped;
+	readonly for_initializer_function_scoped: typeof coerceToForInitializerFunctionScoped;
+	readonly for_initializer_disposable: typeof coerceToForInitializerDisposable;
 	readonly setter_parameters: typeof coerceToSetterParameters;
 	readonly setter_parameter: typeof coerceToSetterParameter;
 	readonly method_definition_plain: typeof coerceToMethodDefinitionPlain;
@@ -15252,10 +15246,10 @@ export const _fromMap: _FromMap = {
 	yield_expression_delegate: coerceToYieldExpressionDelegate,
 	optional_chain_marker: coerceToOptionalChainMarker,
 	import_specifier_name: coerceToImportSpecifierName,
-	import_specifier_as: coerceToImportSpecifierAs,
+	import_specifier_renamed: coerceToImportSpecifierRenamed,
 	parenthesized_expression_typed: coerceToParenthesizedExpressionTyped,
 	parenthesized_expression_sequence: coerceToParenthesizedExpressionSequence,
-	export_statement_equals_export: coerceToExportStatementEqualsExport,
+	export_statement_assignment: coerceToExportStatementAssignment,
 	export_statement_namespace_export: coerceToExportStatementNamespaceExport,
 	call_expression_call: coerceToCallExpressionCall,
 	call_expression_template_call: coerceToCallExpressionTemplateCall,
@@ -15269,21 +15263,21 @@ export const _fromMap: _FromMap = {
 	import_clause_default_import: coerceToImportClauseDefaultImport,
 	export_statement_default_from: coerceToExportStatementDefaultFrom,
 	export_statement_default_declaration: coerceToExportStatementDefaultDeclaration,
-	export_statement_default_from_star_from: coerceToExportStatementDefaultFromStarFrom,
-	export_statement_default_from_ns_from: coerceToExportStatementDefaultFromNsFrom,
-	export_statement_default_from_clause_from: coerceToExportStatementDefaultFromClauseFrom,
-	export_statement_default_declaration_default_kw: coerceToExportStatementDefaultDeclarationDefaultKw,
-	export_statement_default_declaration_default_kw_value: coerceToExportStatementDefaultDeclarationDefaultKwValue,
+	export_statement_default_from_all: coerceToExportStatementDefaultFromAll,
+	export_statement_default_from_namespace: coerceToExportStatementDefaultFromNamespace,
+	export_statement_default_from_named: coerceToExportStatementDefaultFromNamed,
+	export_statement_default_declaration_default: coerceToExportStatementDefaultDeclarationDefault,
+	export_statement_default_declaration_default_value: coerceToExportStatementDefaultDeclarationDefaultValue,
 	variable_declarator_plain: coerceToVariableDeclaratorPlain,
 	variable_declarator_definite: coerceToVariableDeclaratorDefinite,
 	meta_property_new_target: coerceToMetaPropertyNewTarget,
 	meta_property_import_meta: coerceToMetaPropertyImportMeta,
-	for_declaration_var_kind: coerceToForDeclarationVarKind,
-	for_declaration_let_const_kind: coerceToForDeclarationLetConstKind,
-	for_declaration_using_kind: coerceToForDeclarationUsingKind,
-	for_initializer_let_const_kind: coerceToForInitializerLetConstKind,
-	for_initializer_var_kind: coerceToForInitializerVarKind,
-	for_initializer_using_kind: coerceToForInitializerUsingKind,
+	for_declaration_function_scoped: coerceToForDeclarationFunctionScoped,
+	for_declaration_block_scoped: coerceToForDeclarationBlockScoped,
+	for_declaration_disposable: coerceToForDeclarationDisposable,
+	for_initializer_block_scoped: coerceToForInitializerBlockScoped,
+	for_initializer_function_scoped: coerceToForInitializerFunctionScoped,
+	for_initializer_disposable: coerceToForInitializerDisposable,
 	setter_parameters: coerceToSetterParameters,
 	setter_parameter: coerceToSetterParameter,
 	method_definition_plain: coerceToMethodDefinitionPlain,
@@ -15365,16 +15359,14 @@ const _fromOptionedRows: {
 	class_body_member_method: (rest, options) => coerceToClassBodyMemberMethod(rest as never, options as never),
 	class_body_member_method_sig: (rest, options) => coerceToClassBodyMemberMethodSig(rest as never, options as never),
 	class_body_member_declaration: (rest, options) => coerceToClassBodyMemberDeclaration(rest as never, options as never),
-	export_statement_equals_export: (rest, options) =>
-		coerceToExportStatementEqualsExport(rest as never, options as never),
+	export_statement_assignment: (rest, options) => coerceToExportStatementAssignment(rest as never, options as never),
 	export_statement_namespace_export: (rest, options) =>
 		coerceToExportStatementNamespaceExport(rest as never, options as never),
 	export_statement_default_from: (rest, options) => coerceToExportStatementDefaultFrom(rest as never, options as never),
-	export_statement_default_declaration_default_kw_value: (rest, options) =>
-		coerceToExportStatementDefaultDeclarationDefaultKwValue(rest as never, options as never),
-	for_declaration_let_const_kind: (rest, options) =>
-		coerceToForDeclarationLetConstKind(rest as never, options as never),
-	for_declaration_using_kind: (rest, options) => coerceToForDeclarationUsingKind(rest as never, options as never),
+	export_statement_default_declaration_default_value: (rest, options) =>
+		coerceToExportStatementDefaultDeclarationDefaultValue(rest as never, options as never),
+	for_declaration_block_scoped: (rest, options) => coerceToForDeclarationBlockScoped(rest as never, options as never),
+	for_declaration_disposable: (rest, options) => coerceToForDeclarationDisposable(rest as never, options as never),
 	setter_parameters: (rest, options) => coerceToSetterParameters(rest as never, options as never),
 	import_alias_entity_name: (rest, options) => coerceToImportAliasEntityName(rest as never, options as never),
 	import_alias_external_module_reference: (rest, options) =>
@@ -15564,10 +15556,10 @@ export const _slotKeys: {
 	import_statement_clause_from: ['importClause', 'source'],
 	yield_expression_delegate: ['expression'],
 	import_specifier_name: ['typeOnly', 'name'],
-	import_specifier_as: ['typeOnly', 'export', 'name'],
+	import_specifier_renamed: ['typeOnly', 'export', 'name'],
 	parenthesized_expression_typed: ['expression', 'type'],
 	parenthesized_expression_sequence: ['sequenceExpression'],
-	export_statement_equals_export: ['value', 'terminator'],
+	export_statement_assignment: ['value', 'terminator'],
 	export_statement_namespace_export: ['name', 'terminator'],
 	call_expression_call: ['callee', 'typeArguments', 'arguments'],
 	call_expression_template_call: ['callee', 'arguments'],
@@ -15581,19 +15573,19 @@ export const _slotKeys: {
 	import_clause_default_import: ['identifier', 'importClauseGroup'],
 	export_statement_default_from: ['typeOnly', 'content', 'terminator'],
 	export_statement_default_declaration: ['attributes', 'content'],
-	export_statement_default_from_star_from: ['source'],
-	export_statement_default_from_ns_from: ['namespaceExport', 'source'],
-	export_statement_default_from_clause_from: ['exportClause', 'source'],
-	export_statement_default_declaration_default_kw: ['content'],
-	export_statement_default_declaration_default_kw_value: ['value', 'automaticSemicolon'],
+	export_statement_default_from_all: ['source'],
+	export_statement_default_from_namespace: ['namespaceExport', 'source'],
+	export_statement_default_from_named: ['exportClause', 'source'],
+	export_statement_default_declaration_default: ['content'],
+	export_statement_default_declaration_default_value: ['value', 'automaticSemicolon'],
 	variable_declarator_plain: ['name', 'type', 'value'],
 	variable_declarator_definite: ['name', 'type'],
-	for_declaration_var_kind: ['declarators'],
-	for_declaration_let_const_kind: ['kind', 'declarators', 'terminator'],
-	for_declaration_using_kind: ['async', 'declarators', 'terminator'],
-	for_initializer_let_const_kind: ['kind', 'declarators'],
-	for_initializer_var_kind: ['declarators'],
-	for_initializer_using_kind: ['async', 'declarators'],
+	for_declaration_function_scoped: ['declarators'],
+	for_declaration_block_scoped: ['kind', 'declarators', 'terminator'],
+	for_declaration_disposable: ['async', 'declarators', 'terminator'],
+	for_initializer_block_scoped: ['kind', 'declarators'],
+	for_initializer_function_scoped: ['declarators'],
+	for_initializer_disposable: ['async', 'declarators'],
 	setter_parameters: ['parameter', 'trailingComma'],
 	setter_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'pattern', 'type'],
 	method_definition_plain: [

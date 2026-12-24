@@ -178,7 +178,7 @@ export function rebuildFormatLoose() {
 					value: "s",
 				})],
 			}), ts.build.forInStatement({
-				target: ts.build.forDeclarationLetConstKind({
+				target: ts.build.forDeclarationBlockScoped({
 					kind: ts.kinds.ConstKeyword,
 					declarators: "item",
 				}),
@@ -424,7 +424,7 @@ export function rebuildFormatLoose() {
 					value: ts.build.object(),
 				})],
 			}), ts.build.forInStatement({
-				target: ts.build.forDeclarationLetConstKind({
+				target: ts.build.forDeclarationBlockScoped({
 					kind: ts.kinds.ConstKeyword,
 					declarators: ts.build.arrayPattern("key", "sub"),
 				}),

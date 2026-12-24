@@ -55,12 +55,12 @@ export interface PortableIds {
 		| TSKindId.EnumBodyElementName
 		| TSKindId.EnumDeclaration
 		| TSKindId.ForBinding
-		| TSKindId.ForDeclarationLetConstKind
-		| TSKindId.ForDeclarationUsingKind
-		| TSKindId.ForDeclarationVarKind
-		| TSKindId.ForInitializerLetConstKind
-		| TSKindId.ForInitializerUsingKind
-		| TSKindId.ForInitializerVarKind
+		| TSKindId.ForDeclarationBlockScoped
+		| TSKindId.ForDeclarationDisposable
+		| TSKindId.ForDeclarationFunctionScoped
+		| TSKindId.ForInitializerBlockScoped
+		| TSKindId.ForInitializerDisposable
+		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.FunctionDeclaration
 		| TSKindId.FunctionExpression
 		| TSKindId.FunctionSignature
@@ -69,8 +69,8 @@ export interface PortableIds {
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.ImportClause
-		| TSKindId.ImportSpecifierAs
 		| TSKindId.ImportSpecifierName
+		| TSKindId.ImportSpecifierRenamed
 		| TSKindId.IndexSignature
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.InternalModule
@@ -108,13 +108,13 @@ export interface PortableIds {
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.ImportClause
-		| TSKindId.ImportSpecifierAs
 		| TSKindId.ImportSpecifierName
+		| TSKindId.ImportSpecifierRenamed
 		| TSKindId.NamespaceImport;
 	'declaration.import.alias': TSKindId.ImportAliasEntityName | TSKindId.ImportAliasExternalModuleReference;
 	'declaration.import.clause': TSKindId.ImportClause;
 	'declaration.import.namespace': TSKindId.NamespaceImport;
-	'declaration.import.specifier': TSKindId.ImportSpecifierAs | TSKindId.ImportSpecifierName;
+	'declaration.import.specifier': TSKindId.ImportSpecifierName | TSKindId.ImportSpecifierRenamed;
 	'declaration.member':
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -322,32 +322,32 @@ export interface PortableIds {
 	'declaration.type_parameter': TSKindId.TypeParameter;
 	'declaration.variable':
 		| TSKindId.ForBinding
-		| TSKindId.ForDeclarationLetConstKind
-		| TSKindId.ForDeclarationUsingKind
-		| TSKindId.ForDeclarationVarKind
-		| TSKindId.ForInitializerLetConstKind
-		| TSKindId.ForInitializerUsingKind
-		| TSKindId.ForInitializerVarKind
+		| TSKindId.ForDeclarationBlockScoped
+		| TSKindId.ForDeclarationDisposable
+		| TSKindId.ForDeclarationFunctionScoped
+		| TSKindId.ForInitializerBlockScoped
+		| TSKindId.ForInitializerDisposable
+		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.LexicalDeclaration
 		| TSKindId.UsingDeclaration
 		| TSKindId.VariableDeclaration
 		| TSKindId.VariableDeclaratorDefinite
 		| TSKindId.VariableDeclaratorPlain;
 	'declaration.variable.constant':
-		| TSKindId.ForDeclarationLetConstKind
-		| TSKindId.ForInitializerLetConstKind
+		| TSKindId.ForDeclarationBlockScoped
+		| TSKindId.ForInitializerBlockScoped
 		| TSKindId.LexicalDeclaration;
 	'declaration.variable.pattern': TSKindId.ForBinding | TSKindId.VariableDeclaratorPlain;
 	'declaration.variable.reassignable':
-		| TSKindId.ForDeclarationLetConstKind
-		| TSKindId.ForDeclarationVarKind
-		| TSKindId.ForInitializerLetConstKind
-		| TSKindId.ForInitializerVarKind
+		| TSKindId.ForDeclarationBlockScoped
+		| TSKindId.ForDeclarationFunctionScoped
+		| TSKindId.ForInitializerBlockScoped
+		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.LexicalDeclaration
 		| TSKindId.VariableDeclaration;
 	'declaration.variable.reassignable.function_scoped':
-		| TSKindId.ForDeclarationVarKind
-		| TSKindId.ForInitializerVarKind
+		| TSKindId.ForDeclarationFunctionScoped
+		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.VariableDeclaration;
 	element:
 		| 468
@@ -817,19 +817,19 @@ export interface PortableIds {
 		| TSKindId.EnumBodyElementName
 		| TSKindId.EnumDeclaration
 		| TSKindId.EscapeSequence
+		| TSKindId.ExportStatementAssignment
 		| TSKindId.ExportStatementDefaultDeclaration
 		| TSKindId.ExportStatementDefaultFrom
-		| TSKindId.ExportStatementEqualsExport
 		| TSKindId.ExportStatementNamespaceExport
 		| TSKindId.False
 		| TSKindId.ForBinding
-		| TSKindId.ForDeclarationLetConstKind
-		| TSKindId.ForDeclarationUsingKind
-		| TSKindId.ForDeclarationVarKind
+		| TSKindId.ForDeclarationBlockScoped
+		| TSKindId.ForDeclarationDisposable
+		| TSKindId.ForDeclarationFunctionScoped
 		| TSKindId.ForInStatement
-		| TSKindId.ForInitializerLetConstKind
-		| TSKindId.ForInitializerUsingKind
-		| TSKindId.ForInitializerVarKind
+		| TSKindId.ForInitializerBlockScoped
+		| TSKindId.ForInitializerDisposable
+		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.ForStatement
 		| TSKindId.FunctionDeclaration
 		| TSKindId.FunctionExpression
@@ -842,8 +842,8 @@ export interface PortableIds {
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.ImportClause
-		| TSKindId.ImportSpecifierAs
 		| TSKindId.ImportSpecifierName
+		| TSKindId.ImportSpecifierRenamed
 		| TSKindId.ImportStatement
 		| TSKindId.IndexSignature
 		| TSKindId.InstantiationExpression
@@ -949,12 +949,12 @@ export interface PortableIds {
 		| TSKindId.EnumBodyElementName
 		| TSKindId.EnumDeclaration
 		| TSKindId.ForBinding
-		| TSKindId.ForDeclarationLetConstKind
-		| TSKindId.ForDeclarationUsingKind
-		| TSKindId.ForDeclarationVarKind
-		| TSKindId.ForInitializerLetConstKind
-		| TSKindId.ForInitializerUsingKind
-		| TSKindId.ForInitializerVarKind
+		| TSKindId.ForDeclarationBlockScoped
+		| TSKindId.ForDeclarationDisposable
+		| TSKindId.ForDeclarationFunctionScoped
+		| TSKindId.ForInitializerBlockScoped
+		| TSKindId.ForInitializerDisposable
+		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.FunctionDeclaration
 		| TSKindId.FunctionExpression
 		| TSKindId.FunctionSignature
@@ -963,8 +963,8 @@ export interface PortableIds {
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.ImportClause
-		| TSKindId.ImportSpecifierAs
 		| TSKindId.ImportSpecifierName
+		| TSKindId.ImportSpecifierRenamed
 		| TSKindId.IndexSignature
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.InternalModule
@@ -993,9 +993,9 @@ export interface PortableIds {
 		| TSKindId.VariableDeclaratorPlain;
 	'statement.empty': TSKindId.EmptyStatement;
 	'statement.export':
+		| TSKindId.ExportStatementAssignment
 		| TSKindId.ExportStatementDefaultDeclaration
 		| TSKindId.ExportStatementDefaultFrom
-		| TSKindId.ExportStatementEqualsExport
 		| TSKindId.ExportStatementNamespaceExport;
 	'statement.export.all': TSKindId.ExportStatementDefaultFrom;
 	'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;
@@ -5128,12 +5128,12 @@ const table: PortableTable = {
 				TSKindId.EnumBodyElementName,
 				TSKindId.EnumDeclaration,
 				TSKindId.ForBinding,
-				TSKindId.ForDeclarationLetConstKind,
-				TSKindId.ForDeclarationUsingKind,
-				TSKindId.ForDeclarationVarKind,
-				TSKindId.ForInitializerLetConstKind,
-				TSKindId.ForInitializerUsingKind,
-				TSKindId.ForInitializerVarKind,
+				TSKindId.ForDeclarationBlockScoped,
+				TSKindId.ForDeclarationDisposable,
+				TSKindId.ForDeclarationFunctionScoped,
+				TSKindId.ForInitializerBlockScoped,
+				TSKindId.ForInitializerDisposable,
+				TSKindId.ForInitializerFunctionScoped,
 				TSKindId.FunctionDeclaration,
 				TSKindId.FunctionExpression,
 				TSKindId.FunctionSignature,
@@ -5142,8 +5142,8 @@ const table: PortableTable = {
 				TSKindId.ImportAliasEntityName,
 				TSKindId.ImportAliasExternalModuleReference,
 				TSKindId.ImportClause,
-				TSKindId.ImportSpecifierAs,
 				TSKindId.ImportSpecifierName,
+				TSKindId.ImportSpecifierRenamed,
 				TSKindId.IndexSignature,
 				TSKindId.InterfaceDeclaration,
 				TSKindId.InternalModule,
@@ -5190,8 +5190,8 @@ const table: PortableTable = {
 				TSKindId.ImportAliasEntityName,
 				TSKindId.ImportAliasExternalModuleReference,
 				TSKindId.ImportClause,
-				TSKindId.ImportSpecifierAs,
 				TSKindId.ImportSpecifierName,
+				TSKindId.ImportSpecifierRenamed,
 				TSKindId.NamespaceImport
 			],
 			exact: true
@@ -5202,7 +5202,10 @@ const table: PortableTable = {
 		},
 		'declaration.import.clause': { ids: [TSKindId.ImportClause], exact: true },
 		'declaration.import.namespace': { ids: [TSKindId.NamespaceImport], exact: true },
-		'declaration.import.specifier': { ids: [TSKindId.ImportSpecifierAs, TSKindId.ImportSpecifierName], exact: true },
+		'declaration.import.specifier': {
+			ids: [TSKindId.ImportSpecifierName, TSKindId.ImportSpecifierRenamed],
+			exact: true
+		},
 		'declaration.member': {
 			ids: [
 				TSKindId.AbstractMethodSignatureGetter,
@@ -5533,12 +5536,12 @@ const table: PortableTable = {
 		'declaration.variable': {
 			ids: [
 				TSKindId.ForBinding,
-				TSKindId.ForDeclarationLetConstKind,
-				TSKindId.ForDeclarationUsingKind,
-				TSKindId.ForDeclarationVarKind,
-				TSKindId.ForInitializerLetConstKind,
-				TSKindId.ForInitializerUsingKind,
-				TSKindId.ForInitializerVarKind,
+				TSKindId.ForDeclarationBlockScoped,
+				TSKindId.ForDeclarationDisposable,
+				TSKindId.ForDeclarationFunctionScoped,
+				TSKindId.ForInitializerBlockScoped,
+				TSKindId.ForInitializerDisposable,
+				TSKindId.ForInitializerFunctionScoped,
 				TSKindId.LexicalDeclaration,
 				TSKindId.UsingDeclaration,
 				TSKindId.VariableDeclaration,
@@ -5548,23 +5551,23 @@ const table: PortableTable = {
 			exact: true
 		},
 		'declaration.variable.constant': {
-			ids: [TSKindId.ForDeclarationLetConstKind, TSKindId.ForInitializerLetConstKind, TSKindId.LexicalDeclaration],
+			ids: [TSKindId.ForDeclarationBlockScoped, TSKindId.ForInitializerBlockScoped, TSKindId.LexicalDeclaration],
 			exact: false
 		},
 		'declaration.variable.pattern': { ids: [TSKindId.ForBinding, TSKindId.VariableDeclaratorPlain], exact: false },
 		'declaration.variable.reassignable': {
 			ids: [
-				TSKindId.ForDeclarationLetConstKind,
-				TSKindId.ForDeclarationVarKind,
-				TSKindId.ForInitializerLetConstKind,
-				TSKindId.ForInitializerVarKind,
+				TSKindId.ForDeclarationBlockScoped,
+				TSKindId.ForDeclarationFunctionScoped,
+				TSKindId.ForInitializerBlockScoped,
+				TSKindId.ForInitializerFunctionScoped,
 				TSKindId.LexicalDeclaration,
 				TSKindId.VariableDeclaration
 			],
 			exact: false
 		},
 		'declaration.variable.reassignable.function_scoped': {
-			ids: [TSKindId.ForDeclarationVarKind, TSKindId.ForInitializerVarKind, TSKindId.VariableDeclaration],
+			ids: [TSKindId.ForDeclarationFunctionScoped, TSKindId.ForInitializerFunctionScoped, TSKindId.VariableDeclaration],
 			exact: true
 		},
 		element: {
@@ -6132,19 +6135,19 @@ const table: PortableTable = {
 				TSKindId.EnumBodyElementName,
 				TSKindId.EnumDeclaration,
 				TSKindId.EscapeSequence,
+				TSKindId.ExportStatementAssignment,
 				TSKindId.ExportStatementDefaultDeclaration,
 				TSKindId.ExportStatementDefaultFrom,
-				TSKindId.ExportStatementEqualsExport,
 				TSKindId.ExportStatementNamespaceExport,
 				TSKindId.False,
 				TSKindId.ForBinding,
-				TSKindId.ForDeclarationLetConstKind,
-				TSKindId.ForDeclarationUsingKind,
-				TSKindId.ForDeclarationVarKind,
+				TSKindId.ForDeclarationBlockScoped,
+				TSKindId.ForDeclarationDisposable,
+				TSKindId.ForDeclarationFunctionScoped,
 				TSKindId.ForInStatement,
-				TSKindId.ForInitializerLetConstKind,
-				TSKindId.ForInitializerUsingKind,
-				TSKindId.ForInitializerVarKind,
+				TSKindId.ForInitializerBlockScoped,
+				TSKindId.ForInitializerDisposable,
+				TSKindId.ForInitializerFunctionScoped,
 				TSKindId.ForStatement,
 				TSKindId.FunctionDeclaration,
 				TSKindId.FunctionExpression,
@@ -6157,8 +6160,8 @@ const table: PortableTable = {
 				TSKindId.ImportAliasEntityName,
 				TSKindId.ImportAliasExternalModuleReference,
 				TSKindId.ImportClause,
-				TSKindId.ImportSpecifierAs,
 				TSKindId.ImportSpecifierName,
+				TSKindId.ImportSpecifierRenamed,
 				TSKindId.ImportStatement,
 				TSKindId.IndexSignature,
 				TSKindId.InstantiationExpression,
@@ -6269,12 +6272,12 @@ const table: PortableTable = {
 				TSKindId.EnumBodyElementName,
 				TSKindId.EnumDeclaration,
 				TSKindId.ForBinding,
-				TSKindId.ForDeclarationLetConstKind,
-				TSKindId.ForDeclarationUsingKind,
-				TSKindId.ForDeclarationVarKind,
-				TSKindId.ForInitializerLetConstKind,
-				TSKindId.ForInitializerUsingKind,
-				TSKindId.ForInitializerVarKind,
+				TSKindId.ForDeclarationBlockScoped,
+				TSKindId.ForDeclarationDisposable,
+				TSKindId.ForDeclarationFunctionScoped,
+				TSKindId.ForInitializerBlockScoped,
+				TSKindId.ForInitializerDisposable,
+				TSKindId.ForInitializerFunctionScoped,
 				TSKindId.FunctionDeclaration,
 				TSKindId.FunctionExpression,
 				TSKindId.FunctionSignature,
@@ -6283,8 +6286,8 @@ const table: PortableTable = {
 				TSKindId.ImportAliasEntityName,
 				TSKindId.ImportAliasExternalModuleReference,
 				TSKindId.ImportClause,
-				TSKindId.ImportSpecifierAs,
 				TSKindId.ImportSpecifierName,
+				TSKindId.ImportSpecifierRenamed,
 				TSKindId.IndexSignature,
 				TSKindId.InterfaceDeclaration,
 				TSKindId.InternalModule,
@@ -6318,9 +6321,9 @@ const table: PortableTable = {
 		'statement.empty': { ids: [TSKindId.EmptyStatement], exact: true },
 		'statement.export': {
 			ids: [
+				TSKindId.ExportStatementAssignment,
 				TSKindId.ExportStatementDefaultDeclaration,
 				TSKindId.ExportStatementDefaultFrom,
-				TSKindId.ExportStatementEqualsExport,
 				TSKindId.ExportStatementNamespaceExport
 			],
 			exact: true
@@ -7099,6 +7102,7 @@ const table: PortableTable = {
 		[TSKindId.EscapeSequence]: [{ path: 'literal.string.escape', within: [], test: [] }],
 		[TSKindId.ExportClause]: [{ path: 'clause.export', within: [], test: [] }],
 		[TSKindId.ExportSpecifier]: [{ path: 'clause.export.specifier', within: [], test: [] }],
+		[TSKindId.ExportStatementAssignment]: [{ path: 'statement.export', within: [], test: [] }],
 		[TSKindId.ExportStatementDefaultDeclaration]: [
 			{
 				path: 'statement.export.default',
@@ -7117,7 +7121,6 @@ const table: PortableTable = {
 			},
 			{ path: 'statement.export', within: [], test: [] }
 		],
-		[TSKindId.ExportStatementEqualsExport]: [{ path: 'statement.export', within: [], test: [] }],
 		[TSKindId.ExportStatementNamespaceExport]: [{ path: 'statement.export', within: [], test: [] }],
 		[TSKindId.ExtendsClause]: [{ path: 'clause.extends', within: [], test: [] }],
 		[TSKindId.ExtendsTypeClause]: [{ path: 'clause.extends.type', within: [], test: [] }],
@@ -7131,7 +7134,7 @@ const table: PortableTable = {
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
 		],
-		[TSKindId.ForDeclarationLetConstKind]: [
+		[TSKindId.ForDeclarationBlockScoped]: [
 			{
 				path: 'declaration.variable.constant',
 				within: [],
@@ -7146,8 +7149,8 @@ const table: PortableTable = {
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
 		],
-		[TSKindId.ForDeclarationUsingKind]: [{ path: 'declaration.variable', within: [], test: [] }],
-		[TSKindId.ForDeclarationVarKind]: [
+		[TSKindId.ForDeclarationDisposable]: [{ path: 'declaration.variable', within: [], test: [] }],
+		[TSKindId.ForDeclarationFunctionScoped]: [
 			{ path: 'declaration.variable.reassignable.function_scoped', within: [], test: [] }
 		],
 		[TSKindId.ForInStatement]: [
@@ -7164,7 +7167,7 @@ const table: PortableTable = {
 			},
 			{ path: 'statement.loop.for_each', within: [], test: [] }
 		],
-		[TSKindId.ForInitializerLetConstKind]: [
+		[TSKindId.ForInitializerBlockScoped]: [
 			{
 				path: 'declaration.variable.constant',
 				within: [],
@@ -7179,8 +7182,8 @@ const table: PortableTable = {
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
 		],
-		[TSKindId.ForInitializerUsingKind]: [{ path: 'declaration.variable', within: [], test: [] }],
-		[TSKindId.ForInitializerVarKind]: [
+		[TSKindId.ForInitializerDisposable]: [{ path: 'declaration.variable', within: [], test: [] }],
+		[TSKindId.ForInitializerFunctionScoped]: [
 			{ path: 'declaration.variable.reassignable.function_scoped', within: [], test: [] }
 		],
 		[TSKindId.ForStatement]: [{ path: 'statement.loop.counted', within: [], test: [] }],
@@ -7212,8 +7215,8 @@ const table: PortableTable = {
 			}
 		],
 		[TSKindId.ImportClause]: [{ path: 'declaration.import.clause', within: [], test: [] }],
-		[TSKindId.ImportSpecifierAs]: [{ path: 'declaration.import.specifier', within: [], test: [] }],
 		[TSKindId.ImportSpecifierName]: [{ path: 'declaration.import.specifier', within: [], test: [] }],
+		[TSKindId.ImportSpecifierRenamed]: [{ path: 'declaration.import.specifier', within: [], test: [] }],
 		[TSKindId.ImportStatement]: [{ path: 'statement.import', within: [], test: [] }],
 		[TSKindId.ImportType]: [{ path: 'type.expression.call.import', within: [], test: [] }],
 		[TSKindId.ImportTypeAttributes]: [{ path: 'clause.import.attributes', within: [], test: [] }],
@@ -8421,12 +8424,12 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 	[TSKindId.EnumDeclaration]: { const: { op: 'present', slots: { '318': 0 } } },
 	[TSKindId.ExportSpecifier]: { typeOnly: { op: 'present', slots: { '192': 0 } } },
 	[TSKindId.ExportStatementDefaultFrom]: { typeOnly: { op: 'present', slots: { '432': 0 } } },
-	[TSKindId.ForDeclarationUsingKind]: {
+	[TSKindId.ForDeclarationDisposable]: {
 		async: { op: 'present', slots: { '445': 0 } },
 		disposable: { op: 'and', of: [] }
 	},
 	[TSKindId.ForInStatement]: { async: { op: 'present', slots: { '214': 0 } } },
-	[TSKindId.ForInitializerUsingKind]: {
+	[TSKindId.ForInitializerDisposable]: {
 		async: { op: 'present', slots: { '448': 0 } },
 		disposable: { op: 'and', of: [] }
 	},
@@ -8439,8 +8442,8 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		generator: { op: 'and', of: [] }
 	},
 	[TSKindId.ImportAliasExternalModuleReference]: { typeOnly: { op: 'present', slots: { '479': 0 } } },
-	[TSKindId.ImportSpecifierAs]: { typeOnly: { op: 'present', slots: { '416': 0 } } },
 	[TSKindId.ImportSpecifierName]: { typeOnly: { op: 'present', slots: { '415': 0 } } },
+	[TSKindId.ImportSpecifierRenamed]: { typeOnly: { op: 'present', slots: { '416': 0 } } },
 	[TSKindId.ImportStatement]: { typeOnly: { op: 'present', slots: { '196': 0 } } },
 	[TSKindId.IndexSignature]: { readonly: { op: 'present', slots: { '364': 0 } } },
 	[TSKindId.MemberExpression]: {
@@ -9316,13 +9319,13 @@ declare module '../types.js' {
 	interface ExportStatementDefaultFrom {
 		readonly __modifiers__?: 'typeOnly';
 	}
-	interface ForDeclarationUsingKind {
+	interface ForDeclarationDisposable {
 		readonly __modifiers__?: 'async' | 'disposable';
 	}
 	interface ForInStatement {
 		readonly __modifiers__?: 'async';
 	}
-	interface ForInitializerUsingKind {
+	interface ForInitializerDisposable {
 		readonly __modifiers__?: 'async' | 'disposable';
 	}
 	interface FunctionDeclaration {
@@ -9343,10 +9346,10 @@ declare module '../types.js' {
 	interface ImportAliasExternalModuleReference {
 		readonly __modifiers__?: 'typeOnly';
 	}
-	interface ImportSpecifierAs {
+	interface ImportSpecifierName {
 		readonly __modifiers__?: 'typeOnly';
 	}
-	interface ImportSpecifierName {
+	interface ImportSpecifierRenamed {
 		readonly __modifiers__?: 'typeOnly';
 	}
 	interface ImportStatement {
@@ -9797,7 +9800,7 @@ declare module '../types.js' {
 			readonly expression: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
 		};
 	}
-	interface ExportStatementEqualsExport {
+	interface ExportStatementAssignment {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface CallExpressionCall {
@@ -9822,22 +9825,22 @@ declare module '../types.js' {
 	interface ExportStatementDefaultDeclaration {
 		readonly __slotModifiers__?: { readonly content: 'abstract' | 'async' | 'const' | 'generator' | 'typeOnly' };
 	}
-	interface ExportStatementDefaultDeclarationDefaultKw {
+	interface ExportStatementDefaultDeclarationDefault {
 		readonly __slotModifiers__?: { readonly content: 'abstract' | 'async' | 'generator' };
 	}
-	interface ExportStatementDefaultDeclarationDefaultKwValue {
+	interface ExportStatementDefaultDeclarationDefaultValue {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface VariableDeclaratorPlain {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
-	interface ForInitializerLetConstKind {
+	interface ForInitializerBlockScoped {
 		readonly __slotModifiers__?: { readonly declarators: 'definite' };
 	}
-	interface ForInitializerVarKind {
+	interface ForInitializerFunctionScoped {
 		readonly __slotModifiers__?: { readonly declarators: 'definite' };
 	}
-	interface ForInitializerUsingKind {
+	interface ForInitializerDisposable {
 		readonly __slotModifiers__?: { readonly declarators: 'definite' };
 	}
 	interface SetterParameters {

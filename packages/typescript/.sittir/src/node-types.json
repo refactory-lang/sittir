@@ -330,15 +330,15 @@
     "named": true,
     "subtypes": [
       {
-        "type": "for_initializer_let_const_kind",
+        "type": "for_initializer_block_scoped",
         "named": true
       },
       {
-        "type": "for_initializer_using_kind",
+        "type": "for_initializer_disposable",
         "named": true
       },
       {
-        "type": "for_initializer_var_kind",
+        "type": "for_initializer_function_scoped",
         "named": true
       }
     ]
@@ -746,11 +746,11 @@
     "named": true,
     "subtypes": [
       {
-        "type": "export_statement_default",
+        "type": "export_statement_assignment",
         "named": true
       },
       {
-        "type": "export_statement_equals_export",
+        "type": "export_statement_default",
         "named": true
       },
       {
@@ -844,15 +844,15 @@
     "named": true,
     "subtypes": [
       {
-        "type": "for_declaration_let_const_kind",
+        "type": "for_declaration_block_scoped",
         "named": true
       },
       {
-        "type": "for_declaration_using_kind",
+        "type": "for_declaration_disposable",
         "named": true
       },
       {
-        "type": "for_declaration_var_kind",
+        "type": "for_declaration_function_scoped",
         "named": true
       }
     ]
@@ -876,11 +876,11 @@
     "named": true,
     "subtypes": [
       {
-        "type": "import_specifier_as",
+        "type": "import_specifier_name",
         "named": true
       },
       {
-        "type": "import_specifier_name",
+        "type": "import_specifier_renamed",
         "named": true
       }
     ]
@@ -3622,6 +3622,36 @@
     }
   },
   {
+    "type": "export_statement_assignment",
+    "named": true,
+    "fields": {
+      "terminator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "automatic_semicolon",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "export_statement_default_declaration",
     "named": true,
     "fields": {
@@ -3645,14 +3675,14 @@
           "named": true
         },
         {
-          "type": "export_statement_default_declaration_default_kw",
+          "type": "export_statement_default_declaration_default",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "export_statement_default_declaration_default_kw",
+    "type": "export_statement_default_declaration_default",
     "named": true,
     "fields": {},
     "children": {
@@ -3664,14 +3694,14 @@
           "named": true
         },
         {
-          "type": "export_statement_default_declaration_default_kw_value",
+          "type": "export_statement_default_declaration_default_value",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "export_statement_default_declaration_default_kw_value",
+    "type": "export_statement_default_declaration_default_value",
     "named": true,
     "fields": {
       "value": {
@@ -3730,22 +3760,38 @@
       "required": true,
       "types": [
         {
-          "type": "export_statement_default_from_clause_from",
+          "type": "export_statement_default_from_all",
           "named": true
         },
         {
-          "type": "export_statement_default_from_ns_from",
+          "type": "export_statement_default_from_named",
           "named": true
         },
         {
-          "type": "export_statement_default_from_star_from",
+          "type": "export_statement_default_from_namespace",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "export_statement_default_from_clause_from",
+    "type": "export_statement_default_from_all",
+    "named": true,
+    "fields": {
+      "source": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "export_statement_default_from_named",
     "named": true,
     "fields": {
       "source": {
@@ -3771,7 +3817,7 @@
     }
   },
   {
-    "type": "export_statement_default_from_ns_from",
+    "type": "export_statement_default_from_namespace",
     "named": true,
     "fields": {
       "source": {
@@ -3794,52 +3840,6 @@
           "named": true
         }
       ]
-    }
-  },
-  {
-    "type": "export_statement_default_from_star_from",
-    "named": true,
-    "fields": {
-      "source": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "string",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "export_statement_equals_export",
-    "named": true,
-    "fields": {
-      "terminator": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": ";",
-            "named": false
-          },
-          {
-            "type": "automatic_semicolon",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      }
     }
   },
   {
@@ -4018,7 +4018,7 @@
     }
   },
   {
-    "type": "for_declaration_let_const_kind",
+    "type": "for_declaration_block_scoped",
     "named": true,
     "fields": {
       "declarators": {
@@ -4058,7 +4058,7 @@
     }
   },
   {
-    "type": "for_declaration_using_kind",
+    "type": "for_declaration_disposable",
     "named": true,
     "fields": {
       "async": {
@@ -4104,7 +4104,7 @@
     }
   },
   {
-    "type": "for_declaration_var_kind",
+    "type": "for_declaration_function_scoped",
     "named": true,
     "fields": {
       "declarators": {
@@ -4202,7 +4202,7 @@
     }
   },
   {
-    "type": "for_initializer_let_const_kind",
+    "type": "for_initializer_block_scoped",
     "named": true,
     "fields": {
       "declarators": {
@@ -4232,7 +4232,7 @@
     }
   },
   {
-    "type": "for_initializer_using_kind",
+    "type": "for_initializer_disposable",
     "named": true,
     "fields": {
       "async": {
@@ -4268,7 +4268,7 @@
     }
   },
   {
-    "type": "for_initializer_var_kind",
+    "type": "for_initializer_function_scoped",
     "named": true,
     "fields": {
       "declarators": {
@@ -5176,27 +5176,9 @@
     }
   },
   {
-    "type": "import_specifier_as",
+    "type": "import_specifier_name",
     "named": true,
     "fields": {
-      "export": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "default",
-            "named": false
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          }
-        ]
-      },
       "name": {
         "multiple": false,
         "required": true,
@@ -5220,9 +5202,27 @@
     }
   },
   {
-    "type": "import_specifier_name",
+    "type": "import_specifier_renamed",
     "named": true,
     "fields": {
+      "export": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "default",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,

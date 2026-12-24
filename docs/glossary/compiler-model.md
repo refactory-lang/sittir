@@ -2630,7 +2630,7 @@ A compound that is not a list: `AssembledBranch`, `AssembledEnvelope` or
 `AssembledPolymorph`, hoisted or not. Hoisting seats a kind on its parent; it
 does not make the kind unnameable to the from() coercer, whose keyword and
 string routes build through the raw factory — `ir.visibilityModifier('pub')`
-routes by the text `pub` into the hoisted `_visibility_modifier_pub` arm, and
+routes by the text `pub` into the hoisted `_visibility_modifier_public` arm, and
 would otherwise fall through to the in-path arm and render `pub(in pub)`.
 emitters/shared.ts re-exports it for the emitters.
 
@@ -4078,7 +4078,7 @@ The kinds of the layout tokens in the node map, as a set.
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::terminatorOnlyKinds`
 
-The list item kinds that spell nothing but their list's terminator: a fixed-text leaf (`isFixedTextLeaf`) that is an item of some list slot, whose text is a fixed token another item of the same slot ends with as its own (`ownEndTextsOf`). A list slot is a compound's slot with a repeated value (`isRepeatedMultiplicity`: `array` or `nonEmptyArray`) that carries no separator: in a separated list the separator delimits the items, so an item's own last token is never the list's terminator (rust's `..` beside a range pattern, java's `this` beside `qualified_this`, in comma lists). Its items are that value's kinds with each supertype expanded to its subtypes (`itemKindsOf`). rust has `empty_statement` (its `source_file`, `block` and declaration lists, where `const_item` and `expression_statement_with_semi` end with `;`); typescript has `empty_statement` (statement lists and switch bodies, where statements end with `semi`) and `empty_member` (class bodies); csharp has `empty_statement` (blocks, switch sections and its preprocessor top-level lists); java has `semi` (program, block, constructor and switch statement lists); python, go, scm and regex have none. Memoised per node map.
+The list item kinds that spell nothing but their list's terminator: a fixed-text leaf (`isFixedTextLeaf`) that is an item of some list slot, whose text is a fixed token another item of the same slot ends with as its own (`ownEndTextsOf`). A list slot is a compound's slot with a repeated value (`isRepeatedMultiplicity`: `array` or `nonEmptyArray`) that carries no separator: in a separated list the separator delimits the items, so an item's own last token is never the list's terminator (rust's `..` beside a range pattern, java's `this` beside `qualified_this`, in comma lists). Its items are that value's kinds with each supertype expanded to its subtypes (`itemKindsOf`). rust has `empty_statement` (its `source_file`, `block` and declaration lists, where `const_item` and `expression_statement_terminated` end with `;`); typescript has `empty_statement` (statement lists and switch bodies, where statements end with `semi`) and `empty_member` (class bodies); csharp has `empty_statement` (blocks, switch sections and its preprocessor top-level lists); java has `semi` (program, block, constructor and switch statement lists); python, go, scm and regex have none. Memoised per node map.
 
 The emitter stamps the kinds as `KIND_TERMINATOR_ONLY` (`kindFlagsOf`). At render time no line break goes before such a kind, whatever the options' arm for the list's gaps (`RenderSink::stay_on_line`). The writer keeps the gap's kinds that do not break the line and writes it tight when none remains. It keeps the break where a line end is held, so a `;` after a line comment still starts the next line; at a line start or a block body's start; and at a list's flank, so a block's first item is unaffected.
 
@@ -6264,7 +6264,7 @@ One encoding per slot, derived from `enumArmsOf`. Presence slots come first (`ke
 // shared node's `resolvedKind`/`resolvedKindId` — the latter is
 // derived once from the rule's own catalog-text/name lookup and
 // has no way to know this occurrence is an alias (e.g. rust's
-// `_pointer_type_const`, aliased to visible `pointer_type_const`
+// `_pointer_type_immutable`, aliased to visible `pointer_type_immutable`
 // at link time — its correct wire id lives on `value.parseKind`/
 // `value.parseKindId`, stamped per-occurrence, not on the
 // canonical AssembledKeyword instance shared across all sites).
@@ -6277,7 +6277,7 @@ One encoding per slot, derived from `enumArmsOf`. Presence slots come first (`ke
  * The wire identity a keyword/token REFERENCE surfaces under in a real
  * parse. An ALIASED occurrence surfaces as its alias target — the
  * per-occurrence `parseKind`/`parseKindId` stamps (e.g. rust's
- * `_pointer_type_const` aliased to visible `pointer_type_const`). An
+ * `_pointer_type_immutable` aliased to visible `pointer_type_immutable`). An
  * UNALIASED reference to a HIDDEN keyword/token rule surfaces as the rule's
  * CONTENT — hidden rules are inlined, so the parse yields the anon token,
  * whose identity is the node's literal-chain stamp (`resolvedKind`/
@@ -6857,8 +6857,8 @@ child's own sub-factory entry the arm forwards to (`nestedArmsOf`), itself
 nested when the arm reaches more than one hop down.
 `leaf` is the deepest kind the entry ultimately builds (undefined when
 `child` is the leaf); outer levels name their nested entries from it, so
-`visibility_modifier` calls the in-path form `inPath` even though the arm's
-direct child is the pub hop.
+`visibility_modifier` calls the in-path form `path` even though the arm's
+direct child is the `public` form.
 `variantOf` is the owner the labelled slot value names (a direct arm only), the stamp `hostRoutesOf` reads to tell a form of the host from an arm a container only carries.
 
 ### `packages/codegen/src/compiler/model/sub-factories.ts::SubFactory`
@@ -7009,7 +7009,7 @@ The name a flattened group field takes on the parent when its own name collides 
 The shape-2 seats: each non-multiple slot of the parent whose value set is
 exactly one hoisted, config-shaped kind — excluding a labelled value
 (`value.variant !== undefined`), since a labelled value already mounts as
-an arm elsewhere (`ir.exceptClause.exception.as`, `…exception.list`);
+an arm elsewhere (`ir.exceptClause.exception.named`, `…exception.list`);
 splicing it too would flatten its one key onto the parent and leave the
 arm with no spelling to reach it by. Such an (unlabelled) group is not an
 arm — there is nothing to choose between — and has no name a caller would
@@ -7282,7 +7282,7 @@ The arm routes of every keyed parent (`byKind`), with the facts they were settle
 
 The single derivation of which sub-factories and alias forms route under a parent — the route part of the polymorph wires, so the overlay's wires (`collectPolymorphWires`) and the model's builder paths read one fact.
 
-`keyByKind` gives each parent its key: its bundle export name; for a hoisted compound with no bundle key, its `factoryName` (`_visibilityModifierPub`) — a private key, never exported, that exists so a parent's arm routed two hops down through the hoisted form (`visibilityModifier.inPath`) has a child to reference; and for each flattened variant parent, its const's key, so an arm whose child is a variant-bearing supertype resolves to that const.
+`keyByKind` gives each parent its key: its bundle export name; for a hoisted compound with no bundle key, its `factoryName` (`_visibilityModifierPublic`) — a private key, never exported, that exists so a parent's arm routed two hops down through the hoisted form (`visibilityModifier.inPath`) has a child to reference; and for each flattened variant parent, its const's key, so an arm whose child is a variant-bearing supertype resolves to that const.
 
 A parent's children are visited first (DFS post-order). A value arm and a direct node arm always route. A nested arm (path through its child) routes when the child has a key and the child's own settled arms carry the referenced step: the child's context-sensitive derivation under this parent can name entries the child's own top-level set resolved away. A child with no arms of its own falls back to its variants (`variantArmsOf`) when it is a variant-bearing supertype; any other child is a context mismatch. Alias wires (`variantAliasWires`) are settled against the routed subs.
 
@@ -7609,7 +7609,7 @@ The alternatives a kind's text can begin with (`LeadAlternative`): each literal,
  * the kinds whose factory stamps `$type: '_X'` at construction — emission
  * paths (factories, templates, types) must include them even though they're
  * hidden. A flattened variant parent is a supertype whose variant children
- * are aliased (`_assignment_eq` as `assignment_eq`), so they are reached
+ * are aliased (`_assignment_untyped` as `assignment_untyped`), so they are reached
  * through that alias, not through a slot.
  */
 ```
@@ -8232,7 +8232,7 @@ The wires also carry the node map, the flattened variant parents by kind, and `r
 Where a nested arm sits: under the direct arm reaching the same child, at
 the keys the child spells for the entry it forwards to. A variant minted
 inside another variant's rule is spelled inside it,
-`ir.visibilityModifier.pub.scope.inPath`, never a flat `inPath` that reads
+`ir.visibilityModifier.public.scope.path`, never a flat `path` that reads
 as its sibling. When the child's entry is itself nested, the keys are the
 child's emitted path to it (`emittedArmPath`), so the parent's namespace
 mirrors the child's at every depth; otherwise the key is the child's own

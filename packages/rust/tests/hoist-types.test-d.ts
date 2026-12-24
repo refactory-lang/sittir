@@ -23,7 +23,7 @@ export function polymorphWrapperReadsAsItsForm(): void {
 }
 
 export function externModifierReadsItsAbi(): void {
-	expectTrue<Equals<ReturnType<T.ForeignModItemBody['externModifier']>, T.StringLiteral | undefined>>();
+	expectTrue<Equals<ReturnType<T.ForeignModItem['externModifier']>, T.StringLiteral | undefined>>();
 }
 
 export function wrapperWithAReceiverFormKeepsTheForm(): void {

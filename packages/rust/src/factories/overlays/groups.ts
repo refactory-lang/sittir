@@ -13,7 +13,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly attribute: Builders['buildAttributeItem'];
 		readonly innerAttribute: Builders['buildInnerAttributeItem'];
 		readonly mod: Overlay.Routes<Builders>['modItem'];
-		readonly foreignMod: Overlay.Routes<Builders>['foreignModItem'];
+		readonly foreignMod: Builders['buildForeignModItem'];
 		readonly struct: Overlay.Routes<Builders>['structItem'];
 		readonly union: Builders['buildUnionItem'];
 		readonly enum: Builders['buildEnumItem'];

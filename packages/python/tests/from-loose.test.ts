@@ -40,26 +40,26 @@ describe('loose from() — string input for leaf-typed fields (T052d-i)', () => 
 describe('loose from() — kind-tagged object dispatch (T052d-ii)', () => {
 	it('object with `$type` field routes through _resolveByKind', () => {
 		// The value expression resolves a kind-tagged input through the common resolver.
-		const result = py.build.assignment.eq({
+		const result = py.build.assignment.untyped({
 			name: 'x',
 			// @ts-expect-error tagged text exercises the runtime loose-input boundary
 			value: { $type: py.kinds.IntegerDecimalPlain, text: '42' }
 		});
-		expect(result.$type).toBe(py.kinds.AssignmentEq);
+		expect(result.$type).toBe(py.kinds.AssignmentUntyped);
 		expect(result.value()).toMatchObject({ $type: py.kinds.IntegerDecimalPlain });
 		expect(String(py.render(result.value()))).toBe('42');
 	});
 
 	it('a leaf tag builds that leaf from its text', () => {
 		// @ts-expect-error tagged text exercises the runtime loose-input boundary
-		const result = py.build.assignment.eq({ name: 'x', value: { $type: py.kinds.Identifier, text: 'y' } });
+		const result = py.build.assignment.untyped({ name: 'x', value: { $type: py.kinds.Identifier, text: 'y' } });
 		expect(result.value()).toMatchObject({ $type: py.kinds.Identifier });
 		expect(String(py.render(result.value()))).toBe('y');
 	});
 
 	it('a leaf tag without its text throws naming the shape', () => {
 		// @ts-expect-error an identifier tag needs text, not a value field
-		expect(() => py.build.assignment.eq({ name: 'x', value: { $type: py.kinds.Identifier, value: 'y' } })).toThrow(
+		expect(() => py.build.assignment.untyped({ name: 'x', value: { $type: py.kinds.Identifier, value: 'y' } })).toThrow(
 			/the identifier tag takes its text: \{ \$type: <kind id>, text: "…" \}/
 		);
 	});
@@ -96,11 +96,11 @@ describe('loose from() — supertype subtype (T052d-iii)', () => {
 describe('loose from() — UntypedNode passthrough still works', () => {
 	it('pre-built UntypedNode is placed as given: its kind and its text', () => {
 		const untypedNode = py.build.integer('42');
-		const result = py.build.assignment.eq({
+		const result = py.build.assignment.untyped({
 			name: 'x',
 			value: untypedNode
 		});
-		expect(result.$type).toBe(py.kinds.AssignmentEq);
+		expect(result.$type).toBe(py.kinds.AssignmentUntyped);
 		const value = result.value() as unknown as { readonly $type: number; $text(): string };
 		expect([value.$type, value.$text()]).toEqual([untypedNode.$type, untypedNode.$text()]);
 	});

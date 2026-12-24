@@ -16,8 +16,8 @@ describe.each(['arena', 'object'] as const)('a hoisted slot under runtime verifi
 		using rs = await createEngine(rust, { nodeStorage });
 		const fn = rs.parse('pub(crate) fn f() {}\n').statements()[0] as unknown as { visibilityModifier(): never };
 		const modifier = fn.visibilityModifier();
-		const guards = rs.is.visibilityModifier as unknown as { pub: { scope: { (v: never): boolean; crate(v: never): boolean } } };
-		expect(guards.pub.scope(modifier)).toBe(true);
-		expect(guards.pub.scope.crate(modifier)).toBe(true);
+		const guards = rs.is.visibilityModifier as unknown as { public: { scope: { (v: never): boolean; crate(v: never): boolean } } };
+		expect(guards.public.scope(modifier)).toBe(true);
+		expect(guards.public.scope.crate(modifier)).toBe(true);
 	});
 });

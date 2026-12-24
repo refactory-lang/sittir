@@ -3700,7 +3700,7 @@ The stored value of a caller's input to a slot with a blank arm: `null` is the b
  *   probe-kind`), rust `self_parameter.self` and `extern_crate_declaration.
  *   crate` are ALSO `'kindEnum'` (each resolves to its own single keyword
  *   kind, `self`/`crate`) yet wrap sends raw TEXT (`"self"`/`"crate"`) —
- *   while `visibility_modifier_pub._pub` and `binary_expression.operator`
+ *   while `visibility_modifier_public._pub` and `binary_expression.operator`
  *   are ALSO `'kindEnum'` and wrap sends the numeric kind_id. The
  *   discriminator is whether the resolved kind is VISIBLE in our model
  *   (`hidden === false` — has its own factory, e.g. `self`/`crate`: a user
@@ -5973,7 +5973,7 @@ The compiled render bodies by kind. `rendersText` reads them to decide whether a
 
 A key of the form `<kind>.<arm path>` skips one sub-factory test instead of
 the kind: the arm path is the arm's spelled ir path under the kind
-(`export_statement_default_declaration.defaultKw.value`), the same spelling
+(`export_statement_default_declaration.default.value`), the same spelling
 the test calls.
 
 ### `packages/codegen/src/emitters/test.ts::childBareCallArgs`
@@ -6536,7 +6536,7 @@ A supertype guard tests every kind the supertype reaches, through nested superty
 
 Each guard sits at one key, the node's stamped type key, which is the key `ir` uses; `claimGuardKey` throws when two guards, or a guard and an `is` method, would share one. A read-side kind (not hidden, not a supertype, with a kind id of its own) has exactly one self-test, a guard that tests it as itself: at its builder path when the route there builds the kind, else flat at its type key. A kind with no builder path, a one-step path, or a path through a seat (`seatedFormKinds`) is guarded flat, and a kind whose nested path builds its own node (a flattened parent's variant) is guarded only there. A flat self-test is a plain kind test with no form members, since `ir` has no flat route for them.
 
-A kind with forms (`formRoutesOf`, read only for a kind with a builder path) carries a guard per form on its own guard, one per `ir.<kind>.<form>` route. A form guard narrows to its route's return type and is true exactly on what the route builds. A route that builds the form's own node (an alias wire) gives the form kind's guard. A route that seats the form in one of the host's arms builds the host, so its guard (`_at`) tests the host kind, then the form's guard on what the host's seat accessor returns, read through the arm's property name (`FormRoute.seat`). A chain lifts the same way at each step: `is.visibilityModifier.pub.scope.inPath` is true on a `visibility_modifier` whose seat holds a `pub` form whose seat holds a scope in the `in` form, and false on the sibling forms. What a seated route reaches inside its child is the route's own nested forms (`FormRoute.forms`, from the host's entries that `ir` emits), so a recursive form nests once, as on `ir`, and an alias wire, which builds its child and not the host, is never lifted under a seat (`is.term.group` exists; `is.pattern.term` is a plain `term` test). Such a guard takes a node, since a bare id fails the host test, and it is typed as a node-only narrowing to the host kind, the kind of what the route builds. An arm that stores an anonymous token is an enum value of its host and has no guard (`armIsForm`).
+A kind with forms (`formRoutesOf`, read only for a kind with a builder path) carries a guard per form on its own guard, one per `ir.<kind>.<form>` route. A form guard narrows to its route's return type and is true exactly on what the route builds. A route that builds the form's own node (an alias wire) gives the form kind's guard. A route that seats the form in one of the host's arms builds the host, so its guard (`_at`) tests the host kind, then the form's guard on what the host's seat accessor returns, read through the arm's property name (`FormRoute.seat`). A chain lifts the same way at each step: `is.visibilityModifier.public.scope.path` is true on a `visibility_modifier` whose seat holds a `pub` form whose seat holds a scope in the `in` form, and false on the sibling forms. What a seated route reaches inside its child is the route's own nested forms (`FormRoute.forms`, from the host's entries that `ir` emits), so a recursive form nests once, as on `ir`, and an alias wire, which builds its child and not the host, is never lifted under a seat (`is.term.group` exists; `is.pattern.term` is a plain `term` test). Such a guard takes a node, since a bare id fails the host test, and it is typed as a node-only narrowing to the host kind, the kind of what the route builds. An arm that stores an anonymous token is an enum value of its host and has no guard (`armIsForm`).
 
 Each kind test and each host's form guard is built once, as a const (`_kind_<Type>_guard`, `_form_<Type>_guard`), and every route that reaches the kind references it. A seated route's nested tree is written inline in its host's guard, since it is the route's own. `_vg` attaches the form members to a fresh kind test, so the plain test stays usable as a host in `_at`. The consts are emitted kind tests first, then form guards, then supertype guards, then the table; `_vg` and `_at` are emitted only when a guard uses them.
 
@@ -9858,7 +9858,7 @@ The node resolvers (`_resolveOne`, `_resolveMany`, `_resolveOneLeaf`, `_resolveO
 // routes): text → branch kind for exact-arm construction, plus the
 // single-target branches whose coercer can consume a bare string.
 // Both derive from the model's stringConstructibleTexts stamp. HIDDEN
-// arms (`_visibility_modifier_pub`) have no from() route of their own,
+// arms (`_visibility_modifier_public`) have no from() route of their own,
 // so a parallel build table maps each constructible kind to its STRICT
 // factory — an empty build IS the keyword (all slots optional).
 ```
@@ -10192,7 +10192,7 @@ The sorted kind ids of the unit kinds (keyword or punctuation model type, with a
 
 The sorted, distinct kind ids of the wrappers a list seats around each of its elements: every seated compound that is a value of a list kind's multiple slot (rust's `_attributed_field_declaration`, `_argument` and their siblings). The list's iterator hands out the element, and a rebuild constructs the wrapper afresh around it, so the surface exposes the element in the wrapper's place. Emitted as `SurfaceKinds::wrappers` in each grammar's `kind_ids.rs` (`emitKindIdRust`). Parse and the placement then pass the wrapper's edge sides to its edge members, as they pass a list's to its edge items (`SurfaceKinds::exposes_in_place`), so a member keeps its comments and its blank-line fact through a rebuild.
 
-A display form also seats on its parent (`StructItemBrace` is the struct itself), but it is no list's element, so it is not among these. These are a subset of `rebuildWrapperKindIds`.
+A display form also seats on its parent (`StructItemNamed` is the struct itself), but it is no list's element, so it is not among these. These are a subset of `rebuildWrapperKindIds`.
 
 ### `packages/codegen/src/emitters/wrap.ts::textWrapLines`
 
@@ -10780,7 +10780,7 @@ Emits a concrete native node struct and its typed render/prepare implementations
 // Emit the inner field directly on the parent struct.
 // Use the HELPER node's kind/typeName so per-slot enum references
 // resolve to the helper's already-generated per-slot enum types
-// (e.g. FunctionTypeTraitFormTraitNodeSlot, not a new
+// (e.g. FunctionTypeTraitTraitNodeSlot, not a new
 // FunctionTypeTraitNodeSlot that would be undefined).
 // forceOptional=true: the outer helper is Option<HelperNode>,
 // so the hoisted direct field must always be Option<T> regardless

@@ -65,7 +65,7 @@ declare const notANode: {
 	readonly trailingExpression: typeof untyped;
 };
 // @ts-expect-error a polymorph form builder opens a config whose `$render` is no render function
-rs.build.expressionStatement.withSemi(notANode);
+rs.build.expressionStatement.terminated(notANode);
 // @ts-expect-error a function carrying config fields is a config, so the untyped node in it refuses the call
 rs.build.block(Object.assign(() => {}, { trailingExpression: untyped }));
 // @ts-expect-error a list carrying config fields is no list, so the untyped node in it refuses the call
@@ -89,13 +89,13 @@ rs.build.block(recursiveUntyped);
 // @ts-expect-error a recursive declared input nests past the depth the check reads, so it is refused by name
 rs.build.block(recursive);
 // @ts-expect-error a polymorph form builder refuses an untyped node
-rs.build.expressionStatement.withSemi(untyped);
+rs.build.expressionStatement.terminated(untyped);
 // @ts-expect-error a strict polymorph form builder refuses an untyped node
-rsStrict.build.expressionStatement.withSemi(untyped);
+rsStrict.build.expressionStatement.terminated(untyped);
 // @ts-expect-error a polymorph form builder's config refuses an untyped node
 rs.build.attribute.input({ path: untyped });
 
-export const builtFormValue = rs.build.expressionStatement.withSemi(rs.build.identifier('a'));
+export const builtFormValue = rs.build.expressionStatement.terminated(rs.build.identifier('a'));
 export const builtFormConfig = rs.build.attribute.input({ path: 'x', value: 'y' });
 export const builtFromLoose = rs.build.block(looseBlock);
 export const builtDeep = rs.build.block({ trailingExpression: { $type: rs.kinds.Block, trailingExpression: { $type: rs.kinds.Block, trailingExpression: { $type: rs.kinds.Block, trailingExpression: rs.build.identifier('a') } } } });

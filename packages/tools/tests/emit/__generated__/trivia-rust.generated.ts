@@ -17,7 +17,7 @@ export function rebuildTriviaRustGenerated() {
 			name: rs.build.identifier("h"),
 			parameters: rs.build.parameters(),
 			body: rs.build.block({
-				statements: [rs.build.expressionStatement.withSemi(rs.build.callExpression({
+				statements: [rs.build.expressionStatement.terminated(rs.build.callExpression({
 					function: rs.build.identifier("f"),
 					arguments: rs.build.arguments().$trivia.inner(rs.build.blockComment(rs.build.blockCommentRegular(" a "))),
 				}))],

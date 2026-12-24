@@ -32,7 +32,7 @@ describe('the TypeScript export default declaration, a union slot', () => {
 			name: 'declaration',
 			route: 'slot',
 			slot: 'content',
-			except: ['export_statement_default_declaration_default_kw'],
+			except: ['export_statement_default_declaration_default'],
 			path: [{ owner: 'export_statement_default_declaration', slot: 'content' }]
 		});
 	});
@@ -40,12 +40,12 @@ describe('the TypeScript export default declaration, a union slot', () => {
 	it('routes the nested declaration through the default keyword', () => {
 		expect(slots().find((m) => m.name === 'declaration' && m.route === 'nested')).toMatchObject({
 			route: 'nested',
-			via: [{ kind: 'export_statement_default_declaration_default_kw' }],
-			parent: 'export_statement_default_declaration_default_kw',
+			via: [{ kind: 'export_statement_default_declaration_default' }],
+			parent: 'export_statement_default_declaration_default',
 			slot: 'content',
 			path: [
 				{ owner: 'export_statement_default_declaration', slot: 'content' },
-				{ owner: 'export_statement_default_declaration_default_kw', slot: 'content' }
+				{ owner: 'export_statement_default_declaration_default', slot: 'content' }
 			]
 		});
 	});

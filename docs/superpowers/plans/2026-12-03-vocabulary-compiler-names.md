@@ -780,11 +780,12 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
 
     parenthesized_expression: reauthored('accepts-invalid-syntax', FLOW_CAST_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
     ```
-    `decorator_parenthesized_expression` is this same rule today, so a decorator holds `parenthesized_expression` instead and the second rule goes (read, not built).
-  - **Parse.** One corpus entry holds the form, upstream's "Type annotations in parenthesized expressions" (`types.txt`). It parses with an error, and `local.txt` gains it with the cast respelled `(document as any)`. If the baseline check refuses the drop, stop. No other corpus tree should change (not measured). A parameter keeps its type: `(x: any) => x;` still parses.
+    `decorator_parenthesized_expression` is this same rule today, so a decorator holds `parenthesized_expression` instead and the second rule goes. In a trial generation (2026-12-24) 18 decorator texts read as before, and the parser keeps its 8,579 states and has one symbol fewer.
+  - **Parse.** One corpus entry holds the form, upstream's "Type annotations in parenthesized expressions" (`types.txt`). It parses with an error, and `local.txt` gains it with the cast respelled `(document as any)`. If the baseline check refuses the drop, stop. No other tree changes: over 4,111 files (this repository's own and the corpus) the trial's 29,813 parenthesized nodes keep their spans, and only that entry is newly refused. A parameter keeps its type: `(x: any) => x;` still parses.
   - **API rows** (approved, 2026-12-23): `parenthesizedExpression` has one slot, `expression`, which takes an expression or a sequence; `parenthesizedExpression.typed`, `.sequence` and the `type` slot go. A slot that holds only this kind takes what stands between the parentheses, so `ifStatement({ condition: call, … })` builds `if (f())`. That `decoratorParenthesizedExpression` goes as well is a row of its own for the user.
   - **Tests, red first:** `packages/typescript/tests/acceptance.test.ts` rejects `(x: any);\n`, and accepts `(x as any);`, `(a, b);`, `(x: any) => x;` and `a ? (b) : c;`.
-  - **Placement:** in the PR of § F, its own commit. Parser size and states are measured against the commit before it.
+  - **The loose coercer.** `parenthesized_expression` takes every expression, so `assignmentExpression({ left: a.b, … })` has two takers, and on `master` a node with two takers stays as it is and throws at render. engine-api's rule sends it to the kind that writes nothing of its own, `lhs_expression`, so V12 lands after that PR. No slot that lists other kinds starts to add parentheses.
+  - **Placement:** its own commit, on `master` after engine-api's PR. The parser goes from 8,610 states to 8,579.
 
 ### E: a comma with no meaning to name
 
@@ -1094,7 +1095,7 @@ On the rest, the user asked for "a cohesive standard for imports and exports" fi
 
 ### F: builder forms named after a token (the user, 2026-12-23)
 
-A form is named for what it means, never for the token that tells it from its siblings. The user approved the names ("Yes, all 16"). They are one small PR of sittir-design's, after issue 1550's, and V12 rides in it. Nothing is built. Each row is an API row.
+A form is named for what it means, never for the token that tells it from its siblings. The user approved the names ("Yes, all 16"). They are one small PR of sittir-design's, after issue 1550's: built on `refactor/form-names` (2026-12-24). V12 is a commit of its own, after engine-api's PR for a kind that writes nothing of its own. Each row is an API row.
 
 | # | language, source | today → after | the word comes from |
 |---|---|---|---|
@@ -1108,7 +1109,7 @@ A form is named for what it means, never for the token that tells it from its si
 | F8 | rust `pub`, `pub(crate)`, `pub(in a)` | `visibilityModifier.pub`, `.pub.scope`, `.pub.scope.inPath` → `.public`, `.public.scope`, `.public.scope.path` | our `public` |
 | F9 | ts `import { a as b }` | `importSpecifierAs` → `importSpecifierRenamed` | what it does; tsc keeps the old name in `propertyName` |
 | F10 | ts `export = x` | `exportStatementEqualsExport` → `exportStatementAssignment` | tsc `ExportAssignment` |
-| F11 | ts `export default x` | `exportStatementDefaultDeclaration.defaultKw` → `.default` | our `statement.export.default` |
+| F11 | ts `export default x` | `exportStatementDefaultDeclaration.defaultKw` → `.default`, and `.defaultKw.value` inside it → `.default.value` | our `statement.export.default` |
 | F12 | ts `export * from "m"`, `export * as n from "m"`, `export { a } from "m"` | `exportStatementDefaultFrom.starFrom`, `.nsFrom`, `.clauseFrom` → `.all`, `.namespace`, `.named` | our `statement.export.all`; tsc `NamespaceExport`, `NamedExports` |
 | F13 | ts `for (var …)`, `for (let …)`, `for (using …)` | `forDeclaration`'s and `forInitializer`'s `VarKind`, `LetConstKind`, `UsingKind` → `FunctionScoped`, `BlockScoped`, `Disposable` | our `function_scoped` and `disposable`; tsc `BlockScoped` |
 | F14 | py `x = 1`, `x: int = 1`, `x: int` | `assignmentEq`, `assignmentTyped`, `assignmentType` → `assignmentUntyped`, `assignmentTyped`, `assignmentUninitialized` | what tells each from the other two; CPython has no separate words for the last two, both `AnnAssign` |

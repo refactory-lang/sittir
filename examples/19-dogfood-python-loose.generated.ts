@@ -26,13 +26,13 @@ export function rebuildPython4spaceLoose() {
 				type: "str",
 			})],
 			returnType: py.kinds.None,
-			body: py.build.suiteBlock(py.build.simpleStatements(py.build.assignmentEq({
+			body: py.build.suiteBlock(py.build.simpleStatements(py.build.assignmentUntyped({
 				name: py.build.attribute({
 					object: "self",
 					property: "user_id",
 				}),
 				value: "user_id",
-			})), py.build.simpleStatements(py.build.assignmentEq({
+			})), py.build.simpleStatements(py.build.assignmentUntyped({
 				name: py.build.attribute({
 					object: "self",
 					property: "name",

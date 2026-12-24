@@ -20,8 +20,8 @@ const CASES: Readonly<Record<keyof typeof KINDS, readonly Case[]>> = {
 	rust: [
 		{ kind: 'use_wildcard', names: ['useWildcardGroup'], present: 'use a::*;', absent: 'use *;' },
 		{ kind: 'last_match_arm', names: ['match', 'pattern'], present: 'fn f() { match x { _ => 1 } }' },
-		{ kind: 'match_arm_with_comma', names: ['match', 'pattern'], present: 'fn f() { match x { _ => 1, _ => 2 } }' },
-		{ kind: 'match_arm_block_ending', names: ['match', 'pattern'], present: 'fn f() { match x { _ => {} _ => 2 } }' },
+		{ kind: 'match_arm_expression', names: ['match', 'pattern'], present: 'fn f() { match x { _ => 1, _ => 2 } }' },
+		{ kind: 'match_arm_block', names: ['match', 'pattern'], present: 'fn f() { match x { _ => {} _ => 2 } }' },
 		{ kind: 'raw_string_literal', names: ['rawStringLiteralStart', 'rawStringLiteralEnd', 'prefix'], present: 'const S: &str = r#"x"#;' },
 		{ kind: 'parameters_elements_receiver', names: ['receiver'], present: 'fn f(&self) {}' }
 	],
@@ -49,8 +49,8 @@ interface KeyCase {
 const KEY_CASES: Readonly<Record<keyof typeof KINDS, readonly KeyCase[]>> = {
 	rust: [
 		{ kind: 'last_match_arm', name: 'condition', set: 'fn f() { match x { _ if c => 1 } }', unset: 'fn f() { match x { _ => 1 } }' },
-		{ kind: 'match_arm_with_comma', name: 'condition', set: 'fn f() { match x { _ if c => 1, _ => 2 } }', unset: 'fn f() { match x { _ => 1, _ => 2 } }' },
-		{ kind: 'match_arm_block_ending', name: 'condition', set: 'fn f() { match x { _ if c => {} _ => 2 } }', unset: 'fn f() { match x { _ => {} _ => 2 } }' },
+		{ kind: 'match_arm_expression', name: 'condition', set: 'fn f() { match x { _ if c => 1, _ => 2 } }', unset: 'fn f() { match x { _ => 1, _ => 2 } }' },
+		{ kind: 'match_arm_block', name: 'condition', set: 'fn f() { match x { _ if c => {} _ => 2 } }', unset: 'fn f() { match x { _ => {} _ => 2 } }' },
 		{ kind: 'parameters_elements_receiver', name: 'attributeItem', set: 'fn f(#[a] self) {}', unset: 'fn f(self) {}' }
 	],
 	typescript: [{ kind: 'catch_clause', name: 'type', seat: 'catchClauseGroup', set: 'try {} catch (e: unknown) {}', unset: 'try {} catch (e) {}' }],

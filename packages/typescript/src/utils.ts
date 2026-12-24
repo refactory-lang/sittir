@@ -3417,21 +3417,21 @@ export const structure: StructureTable = Object.freeze({
 		config: ['typeOnly', 'name']
 	},
 	416: {
-		kind: 'import_specifier_as',
+		kind: 'import_specifier_renamed',
 		required: [
 			['_export', 'export'],
 			['_name', 'name']
 		],
 		single: [
-			['_type_only', 'ImportSpecifierAs.typeOnly'],
-			['_export', 'ImportSpecifierAs.export'],
-			['_name', 'ImportSpecifierAs.name']
+			['_type_only', 'ImportSpecifierRenamed.typeOnly'],
+			['_export', 'ImportSpecifierRenamed.export'],
+			['_name', 'ImportSpecifierRenamed.name']
 		],
 		nodeOnly: [
-			['_export', 'ImportSpecifierAs.export', 'buildIdentifier(\u2026)', [1, 271]],
-			['_name', 'ImportSpecifierAs.name', 'buildIdentifier(\u2026)', [1]]
+			['_export', 'ImportSpecifierRenamed.export', 'buildIdentifier(\u2026)', [1, 271]],
+			['_name', 'ImportSpecifierRenamed.name', 'buildIdentifier(\u2026)', [1]]
 		],
-		booleans: [['_type_only', 'ImportSpecifierAs.typeOnly']],
+		booleans: [['_type_only', 'ImportSpecifierRenamed.typeOnly']],
 		config: ['typeOnly', 'export', 'name']
 	},
 	417: {
@@ -3471,14 +3471,14 @@ export const structure: StructureTable = Object.freeze({
 		config: ['sequenceExpression']
 	},
 	420: {
-		kind: 'export_statement_equals_export',
+		kind: 'export_statement_assignment',
 		required: [['_value', 'value']],
 		single: [
-			['_value', 'ExportStatementEqualsExport.value'],
-			['_terminator', 'ExportStatementEqualsExport.terminator']
+			['_value', 'ExportStatementAssignment.value'],
+			['_terminator', 'ExportStatementAssignment.terminator']
 		],
-		nodeOnly: [['_value', 'ExportStatementEqualsExport.value', 'a built Expression', [233]]],
-		kindIds: [['_terminator', 'ExportStatementEqualsExport.terminator', [47, 171]]],
+		nodeOnly: [['_value', 'ExportStatementAssignment.value', 'a built Expression', [233]]],
+		kindIds: [['_terminator', 'ExportStatementAssignment.terminator', [47, 171]]],
 		config: ['value', 'terminator'],
 		options: ['terminator']
 	},
@@ -3645,7 +3645,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_content',
 				'ExportStatementDefaultFrom.content',
-				'a built ExportStatementDefaultFromStarFrom / ExportStatementDefaultFromNsFrom / ExportStatementDefaultFromClauseFrom',
+				'a built ExportStatementDefaultFromAll / ExportStatementDefaultFromNamespace / ExportStatementDefaultFromNamed',
 				[434, 435, 436]
 			]
 		],
@@ -3663,7 +3663,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_content',
 				'ExportStatementDefaultDeclaration.content',
-				'a built Exclude<Declaration, UsingDeclaration> / ExportStatementDefaultDeclarationDefaultKw',
+				'a built Exclude<Declaration, UsingDeclaration> / ExportStatementDefaultDeclarationDefault',
 				[437, 461]
 			]
 		],
@@ -3674,74 +3674,67 @@ export const structure: StructureTable = Object.freeze({
 		lists: [['attributes', false, 'key']]
 	},
 	434: {
-		kind: 'export_statement_default_from_star_from',
+		kind: 'export_statement_default_from_all',
 		required: [['_source', 'source']],
-		single: [['_source', 'ExportStatementDefaultFromStarFrom.source']],
-		nodeOnly: [['_source', 'ExportStatementDefaultFromStarFrom.source', 'a built String', [271]]],
+		single: [['_source', 'ExportStatementDefaultFromAll.source']],
+		nodeOnly: [['_source', 'ExportStatementDefaultFromAll.source', 'a built String', [271]]],
 		config: ['source']
 	},
 	435: {
-		kind: 'export_statement_default_from_ns_from',
+		kind: 'export_statement_default_from_namespace',
 		required: [
 			['_namespace_export', 'namespaceExport'],
 			['_source', 'source']
 		],
 		single: [
-			['_namespace_export', 'ExportStatementDefaultFromNsFrom.namespaceExport'],
-			['_source', 'ExportStatementDefaultFromNsFrom.source']
+			['_namespace_export', 'ExportStatementDefaultFromNamespace.namespaceExport'],
+			['_source', 'ExportStatementDefaultFromNamespace.source']
 		],
 		nodeOnly: [
-			['_namespace_export', 'ExportStatementDefaultFromNsFrom.namespaceExport', 'a built NamespaceExport', [190]],
-			['_source', 'ExportStatementDefaultFromNsFrom.source', 'a built String', [271]]
+			['_namespace_export', 'ExportStatementDefaultFromNamespace.namespaceExport', 'a built NamespaceExport', [190]],
+			['_source', 'ExportStatementDefaultFromNamespace.source', 'a built String', [271]]
 		],
 		config: ['namespaceExport', 'source']
 	},
 	436: {
-		kind: 'export_statement_default_from_clause_from',
+		kind: 'export_statement_default_from_named',
 		required: [['_export_clause', 'exportClause']],
 		single: [
-			['_export_clause', 'ExportStatementDefaultFromClauseFrom.exportClause'],
-			['_source', 'ExportStatementDefaultFromClauseFrom.source']
+			['_export_clause', 'ExportStatementDefaultFromNamed.exportClause'],
+			['_source', 'ExportStatementDefaultFromNamed.source']
 		],
 		nodeOnly: [
-			['_export_clause', 'ExportStatementDefaultFromClauseFrom.exportClause', 'a built ExportClause', [191]],
-			['_source', 'ExportStatementDefaultFromClauseFrom.source', 'a built String', [271]]
+			['_export_clause', 'ExportStatementDefaultFromNamed.exportClause', 'a built ExportClause', [191]],
+			['_source', 'ExportStatementDefaultFromNamed.source', 'a built String', [271]]
 		],
 		hoisted: [
-			[
-				'exportClause',
-				'ExportStatementDefaultFromClauseFrom.exportClause',
-				'a built ExportClause',
-				[1, 191, 192, 271, 371]
-			]
+			['exportClause', 'ExportStatementDefaultFromNamed.exportClause', 'a built ExportClause', [1, 191, 192, 271, 371]]
 		],
 		config: ['exportClause', 'source']
 	},
 	437: {
-		kind: 'export_statement_default_declaration_default_kw',
+		kind: 'export_statement_default_declaration_default',
 		required: [['_content', 'content']],
-		single: [['_content', 'ExportStatementDefaultDeclarationDefaultKw.content']],
+		single: [['_content', 'ExportStatementDefaultDeclarationDefault.content']],
 		nodeOnly: [
 			[
 				'_content',
-				'ExportStatementDefaultDeclarationDefaultKw.content',
-				'a built Exclude<Declaration, AmbientDeclaration | EnumDeclaration | ImportAlias | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration | VariableDeclaration> / ExportStatementDefaultDeclarationDefaultKwValue',
+				'ExportStatementDefaultDeclarationDefault.content',
+				'a built Exclude<Declaration, AmbientDeclaration | EnumDeclaration | ImportAlias | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration | VariableDeclaration> / ExportStatementDefaultDeclarationDefaultValue',
 				[438, 463]
 			]
 		],
 		config: ['content']
 	},
 	438: {
-		kind: 'export_statement_default_declaration_default_kw_value',
+		kind: 'export_statement_default_declaration_default_value',
 		required: [['_value', 'value']],
 		single: [
-			['_value', 'ExportStatementDefaultDeclarationDefaultKwValue.value'],
-			['_automatic_semicolon', 'ExportStatementDefaultDeclarationDefaultKwValue.automaticSemicolon']
+			['_value', 'ExportStatementDefaultDeclarationDefaultValue.value'],
+			['_automatic_semicolon', 'ExportStatementDefaultDeclarationDefaultValue.automaticSemicolon']
 		],
-		nodeOnly: [['_value', 'ExportStatementDefaultDeclarationDefaultKwValue.value', 'a built Expression', [233]]],
-		kindIds: [
-			['_automatic_semicolon', 'ExportStatementDefaultDeclarationDefaultKwValue.automaticSemicolon', [47, 171]]
-		],
+		nodeOnly: [['_value', 'ExportStatementDefaultDeclarationDefaultValue.value', 'a built Expression', [233]]],
+		kindIds: [['_automatic_semicolon', 'ExportStatementDefaultDeclarationDefaultValue.automaticSemicolon', [47, 171]]],
 		config: ['value', 'automaticSemicolon'],
 		options: ['automaticSemicolon']
 	},
@@ -3779,70 +3772,70 @@ export const structure: StructureTable = Object.freeze({
 		config: ['name', 'type']
 	},
 	443: {
-		kind: 'for_declaration_var_kind',
+		kind: 'for_declaration_function_scoped',
 		required: [['_declarators', 'declarators']],
-		single: [['_declarators', 'ForDeclarationVarKind.declarators']],
-		nodeOnly: [['_declarators', 'ForDeclarationVarKind.declarators', 'a built ForBinding', [400]]],
-		hoisted: [['declarators', 'ForDeclarationVarKind.declarators', 'a built ForBinding', [1, 237, 241, 400]]],
+		single: [['_declarators', 'ForDeclarationFunctionScoped.declarators']],
+		nodeOnly: [['_declarators', 'ForDeclarationFunctionScoped.declarators', 'a built ForBinding', [400]]],
+		hoisted: [['declarators', 'ForDeclarationFunctionScoped.declarators', 'a built ForBinding', [1, 237, 241, 400]]],
 		config: ['declarators']
 	},
 	444: {
-		kind: 'for_declaration_let_const_kind',
+		kind: 'for_declaration_block_scoped',
 		required: [
 			['_kind', 'kind'],
 			['_declarators', 'declarators']
 		],
 		single: [
-			['_kind', 'ForDeclarationLetConstKind.kind'],
-			['_declarators', 'ForDeclarationLetConstKind.declarators'],
-			['_terminator', 'ForDeclarationLetConstKind.terminator']
+			['_kind', 'ForDeclarationBlockScoped.kind'],
+			['_declarators', 'ForDeclarationBlockScoped.declarators'],
+			['_terminator', 'ForDeclarationBlockScoped.terminator']
 		],
-		nodeOnly: [['_declarators', 'ForDeclarationLetConstKind.declarators', 'a built ForBinding', [400]]],
+		nodeOnly: [['_declarators', 'ForDeclarationBlockScoped.declarators', 'a built ForBinding', [400]]],
 		kindIds: [
-			['_kind', 'ForDeclarationLetConstKind.kind', [12, 69]],
-			['_terminator', 'ForDeclarationLetConstKind.terminator', [0, 171]]
+			['_kind', 'ForDeclarationBlockScoped.kind', [12, 69]],
+			['_terminator', 'ForDeclarationBlockScoped.terminator', [0, 171]]
 		],
-		hoisted: [['declarators', 'ForDeclarationLetConstKind.declarators', 'a built ForBinding', [1, 237, 241, 400]]],
+		hoisted: [['declarators', 'ForDeclarationBlockScoped.declarators', 'a built ForBinding', [1, 237, 241, 400]]],
 		config: ['kind', 'declarators', 'terminator'],
 		options: ['terminator']
 	},
 	445: {
-		kind: 'for_declaration_using_kind',
+		kind: 'for_declaration_disposable',
 		required: [['_declarators', 'declarators']],
 		single: [
-			['_async', 'ForDeclarationUsingKind.async'],
-			['_declarators', 'ForDeclarationUsingKind.declarators'],
-			['_terminator', 'ForDeclarationUsingKind.terminator']
+			['_async', 'ForDeclarationDisposable.async'],
+			['_declarators', 'ForDeclarationDisposable.declarators'],
+			['_terminator', 'ForDeclarationDisposable.terminator']
 		],
-		nodeOnly: [['_declarators', 'ForDeclarationUsingKind.declarators', 'a built ForBinding', [400]]],
-		booleans: [['_async', 'ForDeclarationUsingKind.async']],
-		kindIds: [['_terminator', 'ForDeclarationUsingKind.terminator', [0, 171]]],
-		hoisted: [['declarators', 'ForDeclarationUsingKind.declarators', 'a built ForBinding', [1, 237, 241, 400]]],
+		nodeOnly: [['_declarators', 'ForDeclarationDisposable.declarators', 'a built ForBinding', [400]]],
+		booleans: [['_async', 'ForDeclarationDisposable.async']],
+		kindIds: [['_terminator', 'ForDeclarationDisposable.terminator', [0, 171]]],
+		hoisted: [['declarators', 'ForDeclarationDisposable.declarators', 'a built ForBinding', [1, 237, 241, 400]]],
 		config: ['async', 'declarators', 'terminator'],
 		options: ['terminator']
 	},
 	446: {
-		kind: 'for_initializer_let_const_kind',
+		kind: 'for_initializer_block_scoped',
 		required: [['_kind', 'kind']],
-		single: [['_kind', 'ForInitializerLetConstKind.kind']],
-		nonEmpty: [['_declarators', 'for_initializer_let_const_kind.declarators']],
-		nodeOnly: [['_declarators', 'ForInitializerLetConstKind.declarators', 'a built VariableDeclarator', [208]]],
-		kindIds: [['_kind', 'ForInitializerLetConstKind.kind', [12, 69]]],
+		single: [['_kind', 'ForInitializerBlockScoped.kind']],
+		nonEmpty: [['_declarators', 'for_initializer_block_scoped.declarators']],
+		nodeOnly: [['_declarators', 'ForInitializerBlockScoped.declarators', 'a built VariableDeclarator', [208]]],
+		kindIds: [['_kind', 'ForInitializerBlockScoped.kind', [12, 69]]],
 		config: ['kind', 'declarators'],
 		lists: [['declarators', false, 'key']]
 	},
 	447: {
-		kind: 'for_initializer_var_kind',
-		nonEmpty: [['_declarators', 'for_initializer_var_kind.children']],
-		nodeOnly: [['_declarators', 'ForInitializerVarKind.declarators', 'a built VariableDeclarator', [208]]],
+		kind: 'for_initializer_function_scoped',
+		nonEmpty: [['_declarators', 'for_initializer_function_scoped.children']],
+		nodeOnly: [['_declarators', 'ForInitializerFunctionScoped.declarators', 'a built VariableDeclarator', [208]]],
 		lists: [['declarators', false, 0]]
 	},
 	448: {
-		kind: 'for_initializer_using_kind',
-		single: [['_async', 'ForInitializerUsingKind.async']],
-		nonEmpty: [['_declarators', 'for_initializer_using_kind.declarators']],
-		nodeOnly: [['_declarators', 'ForInitializerUsingKind.declarators', 'a built VariableDeclarator', [208]]],
-		booleans: [['_async', 'ForInitializerUsingKind.async']],
+		kind: 'for_initializer_disposable',
+		single: [['_async', 'ForInitializerDisposable.async']],
+		nonEmpty: [['_declarators', 'for_initializer_disposable.declarators']],
+		nodeOnly: [['_declarators', 'ForInitializerDisposable.declarators', 'a built VariableDeclarator', [208]]],
+		booleans: [['_async', 'ForInitializerDisposable.async']],
 		config: ['async', 'declarators'],
 		lists: [['declarators', false, 'key']]
 	},
