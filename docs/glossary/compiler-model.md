@@ -7966,9 +7966,9 @@ A list's admitted kinds are its content slot's kinds plus, when that slot holds 
 
 A slot's resolver kinds: its kind names expanded through supertypes (`expandAndDedupeContentTypes`) and split into leaf, branch and token kinds (`classifyKindsForResolver`). `resolveFieldCall` emits the `_resolveOne` call from it, and the overlap tool reads a slot's text candidates from it.
 
-### `packages/codegen/src/compiler/model/from.ts::transparentEnvelopeTextLeaves`
+### `packages/codegen/src/compiler/model/from.ts::transparentEnvelopeKinds`
 
-The text leaf kinds a bare string reaches through an envelope that adds no text of its own: an alias envelope, or a surface-hidden envelope (hidden storage the parser shows under an alias, such as typescript `_lhs_expression`), with a coercer and one slot, whose leaves are that slot's `slotResolverKinds` leaf kinds. Any other node reaches none: an envelope with fixed text (`array`, `await_expression`) would wrap a bare string in text the author never wrote. The coercer's `_ENVELOPE_TEXT_LEAVES` table and the node model's `textLeavesThrough` both read it.
+The direct leaf and branch kinds of an envelope that adds no text of its own. An alias envelope or a surface-hidden envelope qualifies when it has a coercer and a single slot. The slot's leaf kinds govern bare text. Together with the branch kinds they identify nodes that the envelope can hold directly. In TypeScript, both `_lhs_expression` and `rest_pattern` can take an object pattern, but only the first preserves its spelling.
 
 ### `packages/codegen/src/compiler/model/shared.ts::transparentContentKindNames`
 
@@ -7976,7 +7976,7 @@ The kinds a list admits at its content slot: the slot's own kinds and, when ther
 
 ### `packages/codegen/src/compiler/model/node-map.ts::RecordFacts`
 
-The record's facts the surface pass writes on a node, apart from its surface. `bareAccepts`: the kind names the kind's `from` takes bare, undefined when its `from` takes no bare input (an empty set is a kind that takes one and names none). `textLeavesThrough`: the leaf kinds a text reaches through a transparent envelope, empty for every other kind. `interiorPart`: the name of a compound's one interior part when it has exactly one and that part is not a flag.
+The record's facts the surface pass writes on a node, apart from its surface. `bareAccepts`: the kind names the kind's `from` takes bare, undefined when its `from` takes no bare input (an empty set is a kind that takes one and names none). `textLeavesThrough`: the leaf kinds a text reaches through a transparent envelope, empty for every other kind. `envelopeContentKinds` lists the leaf and branch kinds the envelope holds directly. `interiorPart`: the name of a compound's one interior part when it has exactly one and that part is not a flag.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampRecordFacts`
 
@@ -8019,6 +8019,10 @@ Whether the `ir` plan exports the kind. Throws before the surface pass.
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::bareAccepts`
 
 The kind names the kind's `from` takes bare, or undefined (`RecordFacts`). Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::envelopeContentKinds`
+
+The leaf and branch kinds this transparent envelope holds directly. The transitive `bareAccepts` set can also include inputs requiring additional wrappers.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::textLeavesThrough`
 

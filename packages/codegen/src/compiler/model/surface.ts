@@ -13,7 +13,7 @@ import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from './line-endings.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
-import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
+import { bareAcceptClosure, transparentEnvelopeKinds } from './from.ts';
 import { stampBareRoutes } from './bare-text.ts';
 import { collectKindEntries, findKindEntry } from './kind-discriminant.ts';
 import type {
@@ -138,9 +138,11 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 	stampValueSeats(nodeMap.nodes.values(), seatAt);
 	for (const [kind, node] of nodeMap.nodes) {
 		const parts = isAuthoredCompound(node) ? (interiorOf(node)?.slots ?? []) : [];
+		const envelope = transparentEnvelopeKinds(node, nodeMap);
 		node.stampRecordFacts({
 			bareAccepts: bareAccepts.get(kind),
-			textLeavesThrough: transparentEnvelopeTextLeaves(node, nodeMap),
+			textLeavesThrough: envelope?.leafKinds ?? [],
+			envelopeContentKinds: envelope === undefined ? [] : [...envelope.leafKinds, ...envelope.branchKinds],
 			interiorPart: parts.length === 1 && parts[0]!.flag !== true ? parts[0]!.name : undefined,
 			factoryShape: factory.factoryShapes[kind],
 			forwardsTo: factory.forwardsTo[kind],

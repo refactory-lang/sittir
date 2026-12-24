@@ -1564,7 +1564,7 @@ function emitScalarFallthrough(lines: string[]): void {
 	lines.push('  }');
 }
 
-function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
+function emitResolveOneHelper(lines: string[], resolvesScalars: boolean, hasEnvelopes: boolean): void {
 	lines.push('function _resolveOne<T>(');
 	lines.push('  v: _LooseFieldInput,');
 	lines.push('  leafKinds: readonly string[],');
@@ -1591,6 +1591,12 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('    const arms = branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);');
 	lines.push('    const arm = arms.length <= 1 ? arms[0] : arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b);');
 	lines.push('    if (arm !== undefined && _isFromKind(arm)) return _resolveByKind(arm, v) as Admit<T>;');
+	if (hasEnvelopes) {
+		lines.push('    if (arms.length > 1 && kindName !== undefined && isNodeValue(v)) {');
+		lines.push('      const direct = arms.filter((b) => _ENVELOPE_CONTENT[b]?.includes(kindName) === true);');
+		lines.push('      if (direct.length === 1 && _isFromKind(direct[0]!)) return _resolveByKind(direct[0]!, v) as Admit<T>;');
+		lines.push('    }');
+	}
 	lines.push('    if (isNodeValue(v)) return v as Admit<T>;');
 	lines.push('    if (arms.length > 1) {');
 	lines.push(
@@ -1789,6 +1795,7 @@ function emitResolverHelpers(
 	lines: string[],
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
+	kindTables: InternedKindTables,
 	marks: TableMarks
 ): void {
 	const { entries: registryEntries, textChecks } = buildLeafRegistryEntries(nodeMap, kindEntries);
@@ -1942,7 +1949,20 @@ function emitResolverHelpers(
 	lines.push(marks.mark(bareRoutingTables(nodeMap, kindEntries)));
 	lines.push('');
 
-	emitResolveOneHelper(lines, scalar.resolves);
+	const envelopes = new Map<string, readonly string[]>();
+	for (const arms of [...kindTables.kinds, ...kindTables.named.values()]) {
+		if (arms.length < 2) continue;
+		for (const kind of arms) {
+			const content = nodeMap.nodes.get(kind)?.envelopeContentKinds;
+			if (!content?.length || envelopes.has(kind)) continue;
+			if (arms.some((other) => other !== kind && content.some((k) => nodeMap.nodes.get(other)?.bareAccepts?.has(k)))) envelopes.set(kind, content);
+		}
+	}
+	if (envelopes.size > 0) {
+		const content = objectValue([...envelopes].map(([kind, kinds]) => ({ key: kind, value: stringList(kinds) })), false);
+		lines.push(marks.mark([constantTable('_ENVELOPE_CONTENT', recordType('string', KIND_LIST_TYPE), content)]));
+	}
+	emitResolveOneHelper(lines, scalar.resolves, envelopes.size > 0);
 
 	lines.push('function _resolveMany<T>(');
 	lines.push('  v: _LooseFieldInput,');
@@ -2149,7 +2169,7 @@ export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 	finalize(): TypesEmitInput {
 		const lines = [...this.#preambleLines];
 		const tables = new TableMarks();
-		emitResolverHelpers(lines, this.#ctx.nodeMap, this.#kindEntries, tables);
+		emitResolverHelpers(lines, this.#ctx.nodeMap, this.#kindEntries, this.#kindTables, tables);
 		lines.push('');
 		const tail: string[] = [];
 		for (const block of this.#output) {

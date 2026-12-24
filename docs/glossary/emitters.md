@@ -1953,17 +1953,9 @@ strings, numbers and built nodes pass through unchanged.
 
 ### `packages/codegen/src/emitters/from.ts::emitResolveOneHelper`
 
-A value names its own kind when it is a node or a coordinate (`isNodeValue`, the one test every coercer asks before reading a value as a config, a tag or a scalar): a coordinate is a node of its `$type` that the read left unread, so a parsed node's shallow child reaches `from()` as one, and `_resolveOne` admits it by that `$type` and returns it as stored, never hydrated (`from()` holds no tree to read it with). A coordinate whose kind the slot does not list goes through the same arm search as a node, and is returned as it is when no single arm takes it.
+A node or coordinate names its own kind through `$type`. A slot that admits the kind directly keeps it. Otherwise the coercer tries the sole accepting arm or the matching keyword arm. When several arms accept the node, a single transparent envelope that directly holds its kind wins. The generated `_ENVELOPE_CONTENT` table includes only envelopes that compete with another arm. All other ambiguous nodes pass through, and coordinates stay unread.
 
 A bare string that none of the slot's kinds builds is refused. Once every route has failed (the text kinds by rank, a sole leaf, a keyword branch, a tag, a string-capable or declared default arm), `_resolveOne` throws, naming the slot's text kinds, or every kind it admits where it has none. A string is returned as it is only where the slot admits no kind, as an affixed kind's own content does.
-
-The order of the three kind-route branches is load-bearing. A value that
-already carries a `$type` is a finished node, so it short-circuits and is
-returned as-is BEFORE the several-arms error: only a value with no identity of
-its own can sensibly be routed into an arm, and a typed node that happens to
-fit two arms is not ambiguous, it is done. Single-arm wrapping still runs
-first, so a bare `identifier` node passed where an arm is expected is still
-lifted into that arm.
 
 ```text
 /**
@@ -8427,7 +8419,7 @@ Collects the polymorph wires once (`collectPolymorphWires`, silent) and hands ea
 
 Each kind's factory-map slots go to `serializeNode`, and a kind with factory slots but no factory shape throws: readers rebuild factory slots only for kinds with a `factoryShape` (`factorySlotMetaOf`).
 
-`textLeavesThrough` publishes `transparentEnvelopeTextLeaves` per envelope, so the loose source emitter predicts which bare strings the coercer routes through an envelope.
+`textLeavesThrough` publishes `transparentEnvelopeKinds` per envelope, so the loose source emitter predicts which bare strings the coercer routes through an envelope.
 
 `root` is the grammar's root kind (`NodeMap.root`, the first rule), so tools reparse a rendered root without naming it per grammar.
 
@@ -9814,7 +9806,7 @@ The scalar branch of `_resolveOne` and `_resolveOneLeaf`: a boolean, number or b
 
 In `_resolveOne`, a value that is neither a config object nor kinded data hoists into a branch arm only when that arm is the slot's sole branch kind or its declared default arm; a string additionally needs the arm to be string-capable. A bare string never picks an arm by elimination among several — which kind it names is not decided by its text — so a string no leaf accepts throws when any arm could take it.
 
-`_resolveBareText` tests the slot's text leaves in lexical-rank order, counting an envelope arm's leaves (`_ENVELOPE_TEXT_LEAVES`, from `transparentEnvelopeTextLeaves`) as the slot's own. A text reached through an envelope is passed as text to the envelope's coercer, which runs its own keyword extraction and rank, so `left: 'result'` builds the same `_lhs_expression` envelope the strict surface spells and `left: 'async'` builds the envelope around the keyword arm.
+`_resolveBareText` tests the slot's text leaves in lexical-rank order, counting an envelope arm's leaves (`_ENVELOPE_TEXT_LEAVES`, from `transparentEnvelopeKinds`) as the slot's own. A text reached through an envelope is passed as text to the envelope's coercer, which runs its own keyword extraction and rank, so `left: 'result'` builds the same `_lhs_expression` envelope the strict surface spells and `left: 'async'` builds the envelope around the keyword arm.
 
 `_resolveByKind` builds a kind-tagged value by its shape. A tag naming a kind built from text (`builtFromText`) with a string `text` takes the registry's checked text path (`_buildGuardedText`); a kind with slots takes any other object as its config (`{ $type, content: 'n' }`); a slotless kind (`_SLOTLESS_TEXT_KINDS`, the `fixed` and `stored` forms) has no config, so a tag without its text is refused naming the shape. The node reviver builds through it, so JSON writes such kinds by their slots.
 

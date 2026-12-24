@@ -722,6 +722,17 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	124: ['predefined_type'],
 	125: ['predefined_type']
 };
+const _ENVELOPE_CONTENT: Record<string, readonly string[] | undefined> = {
+	_lhs_expression: [
+		'undefined',
+		'identifier',
+		'member_expression',
+		'subscript_expression',
+		'object_pattern',
+		'array_pattern',
+		'non_null_expression'
+	]
+};
 function _resolveOne<T>(
 	v: _LooseFieldInput,
 	leafKinds: readonly string[],
@@ -745,6 +756,10 @@ function _resolveOne<T>(
 		const arms = branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
 		const arm = arms.length <= 1 ? arms[0] : arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b);
 		if (arm !== undefined && _isFromKind(arm)) return _resolveByKind(arm, v) as Admit<T>;
+		if (arms.length > 1 && kindName !== undefined && isNodeValue(v)) {
+			const direct = arms.filter((b) => _ENVELOPE_CONTENT[b]?.includes(kindName) === true);
+			if (direct.length === 1 && _isFromKind(direct[0]!)) return _resolveByKind(direct[0]!, v) as Admit<T>;
+		}
 		if (isNodeValue(v)) return v as Admit<T>;
 		if (arms.length > 1) {
 			throw new Error(

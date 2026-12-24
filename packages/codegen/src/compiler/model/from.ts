@@ -8,11 +8,11 @@ import { AssembledList, AssembledEnvelope, AssembledEnum, isNodeRef, storageKind
 import type { NodeOrTerminal } from './node-map.ts';
 import { expandAndDedupeContentTypes, slotKindNames } from './slot-kinds.ts';
 
-export function transparentEnvelopeTextLeaves(node: AssembledNode, nodeMap: NodeMap): readonly string[] {
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AssembledEnvelope) || !(node.modelType === 'supertypeEnvelope' || (storageNodeOf(node).modelType === 'envelope' && node.surfaceHidden))) return [];
-	if (node.fromFunctionName === undefined || nodeStorage.slots.length !== 1) return [];
-	return slotResolverKinds(nodeStorage.slots[0]!, nodeMap).leafKinds;
+export function transparentEnvelopeKinds(node: AssembledNode, nodeMap: NodeMap): ReturnType<typeof slotResolverKinds> | undefined {
+	const storage = storageNodeOf(node);
+	if (!(storage instanceof AssembledEnvelope) || !(node.modelType === 'supertypeEnvelope' || (storage.modelType === 'envelope' && node.surfaceHidden))) return undefined;
+	if (node.fromFunctionName === undefined || storage.slots.length !== 1) return undefined;
+	return slotResolverKinds(storage.slots[0]!, nodeMap);
 }
 
 export function slotResolverKinds(field: { values: readonly NodeOrTerminal[] }, nodeMap: NodeMap): ReturnType<typeof classifyKindsForResolver> {
