@@ -910,3 +910,21 @@ import type z = require("m");
     (identifier)
     (string_double
       (string_fragment))))
+
+================================================================================
+Non-null assertion of an update in parentheses
+================================================================================
+
+const repository = (foo++)!
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (non_null_expression
+        (parenthesized_expression_typed
+          (update_expression_postfix
+            (identifier)))))
+    (automatic_semicolon)))
