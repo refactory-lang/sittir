@@ -101,6 +101,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const seatsNamed = (holder: PortableBuildArm, name: string): readonly PortableSeat[] => [...builtSlotsOf(holder).filter((route) => route.name === name), ...[owning.get(holder.kind)?.get(name) ?? []].flat()].flatMap((route) => route.seats);
 	const armsByKind = new Map<number, (readonly [string, PortableBuildArm])[]>();
 	for (const [path, row] of Object.entries(table.paths)) for (const arm of row.arms) (armsByKind.get(arm.kind) ?? armsByKind.set(arm.kind, []).get(arm.kind)!).push([path, arm]);
+	const mountedIn = new Map<number, { readonly path: string; readonly arm: PortableBuildArm }[]>();
+	for (const [path, row] of Object.entries(table.paths))
+		for (const arm of row.arms)
+			if (arm.mounted !== undefined && arm.mounted.call !== 'child' && arm.mounted.outer === undefined) (mountedIn.get(arm.mounted.holder) ?? mountedIn.set(arm.mounted.holder, []).get(arm.mounted.holder)!).push({ path, arm });
 	const placedBy = (seats: readonly PortableSeat[]): readonly (readonly PortableBuildArm[])[] => {
 		const placed = new Map<string, Set<PortableBuildArm>>();
 		for (const seat of seats) for (const kind of seat.kinds) for (const [path, arm] of armsByKind.get(kind) ?? []) if (seatsFor(arm, [seat]).length > 0) (placed.get(path) ?? placed.set(path, new Set()).get(path)!).add(arm);
@@ -1505,7 +1509,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	}
 
 	const mergingOf = (holder: PortableBuildArm): Merging | undefined => {
-		const mounted = Object.entries(table.paths).flatMap(([path, row]) => row.arms.flatMap((arm) => (arm.mounted !== undefined && arm.mounted.call !== 'child' && arm.mounted.outer === undefined && arm.mounted.holder === holder.kind ? [{ path, arm }] : [])));
+		const mounted = mountedIn.get(holder.kind) ?? [];
 		const [only] = mounted;
 		if (only === undefined || mounted.length > 1) return undefined;
 		const { key } = only.arm.mounted!;
