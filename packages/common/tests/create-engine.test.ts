@@ -17,7 +17,7 @@ type NamespaceLoader = () => Promise<object>;
 function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoader; readonly strict?: NamespaceLoader } = {}) {
 	let loads = 0;
 	const created: (FakeRenderOptions | undefined)[] = [];
-	const natives: { readonly disposed: boolean; dispose: () => void }[] = [];
+	const natives: { readonly disposed: boolean; readonly released: readonly { readonly text?: string }[]; dispose: () => void }[] = [];
 	const loose = {
 		leaf: (text: string) => ({ $type: 1, text }),
 		number: { bigint: (v: bigint) => ({ $type: 2, text: String(v) }) }
@@ -38,7 +38,10 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 		createNative: (opts?: { options?: FakeRenderOptions }) => {
 			created.push(opts?.options);
 			let disposed = false;
+			const released: { readonly text?: string }[] = [];
 			const native = {
+				released,
+				release: (node: { readonly text?: string }) => void released.push(node),
 				render: (n: { text?: string }, call?: FakeRenderOptions) =>
 					createRenderHandle(
 						() => `${call?.indent ?? opts?.options?.indent ?? ''}${n.text ?? ''}`,
@@ -246,7 +249,7 @@ describe('createEngine', () => {
 	it("makes a portable engine of the language's generated modules, the shared kinds and the language's portable guards, and nothing it does not implement", async () => {
 		const { f, rows, engine } = await portableLanguage();
 		expect(Object.keys(engine).sort()).toEqual(
-			['build', 'dispose', 'is', 'isNode', 'kinds', 'language', 'options', 'parse', 'portable', 'project', 'render', 'renderModuleHash', 'rootKinds', 'trivia'].sort()
+			['build', 'dispose', 'is', 'isNode', 'kinds', 'language', 'options', 'parse', 'portable', 'project', 'release', 'render', 'renderModuleHash', 'rootKinds', 'scope', 'trivia'].sort()
 		);
 		expect(Object.isFrozen(engine)).toBe(true);
 		expect(engine.portable).toBe(rows);
@@ -266,6 +269,16 @@ describe('createEngine', () => {
 		const kept = engine.build.expression({ text: 'kept' });
 		expect(engine.project(kept, (held: unknown, why: unknown) => seen.push([held, why]))).toBe(kept);
 		expect(seen).toEqual([[kept, carry]]);
+	});
+
+	it('releases the root of a parse once it is projected, and leaves the release of a build to its caller', async () => {
+		const { f, engine } = await portableLanguage();
+		engine.parse('a');
+		expect(f.natives[0]!.released).toMatchObject([{ text: 'a' }]);
+		const node = engine.build.expression({ text: 'b' });
+		expect(f.natives[0]!.released).toHaveLength(1);
+		engine.release(node);
+		expect(f.natives[0]!.released[1]).toBe(node);
 	});
 
 	it('closes its native engine when disposed', async () => {
