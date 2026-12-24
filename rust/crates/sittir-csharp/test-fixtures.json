@@ -79973,7 +79973,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (discard) expression: (string_literal elements: (string_literal_content)))))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal)))))))))))",
+    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (discard) expression: (string_literal elements: (string_literal_content)))))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal)))))))))))",
     "expectedSourceOut": "\nvoid b()\n{\n  var r = operation switch { 1 => \"one\", 2 => \"two\", _ => \"more\" };\n\n  var t = obj.Parent.Parent switch { A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null, };\n}\n",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -80258,7 +80258,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (discard) expression: (string_literal elements: (string_literal_content)))))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal))))))))))",
+    "expectedReparseTree": "(global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (discard) expression: (string_literal elements: (string_literal_content)))))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal))))))))))",
     "expectedSourceOut": "void b()\n{\n  var r = operation switch { 1 => \"one\", 2 => \"two\", _ => \"more\" };\n\n  var t = obj.Parent.Parent switch { A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null, };\n}",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -80540,7 +80540,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (discard) expression: (string_literal elements: (string_literal_content)))))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal)))))))))",
+    "expectedReparseTree": "(local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (discard) expression: (string_literal elements: (string_literal_content)))))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal)))))))))",
     "expectedSourceOut": "void b()\n{\n  var r = operation switch { 1 => \"one\", 2 => \"two\", _ => \"more\" };\n\n  var t = obj.Parent.Parent switch { A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null, };\n}",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -80807,7 +80807,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (discard) expression: (string_literal elements: (string_literal_content)))))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal))))))))",
+    "expectedReparseTree": "(block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (integer_literal_arm1)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (discard) expression: (string_literal elements: (string_literal_content)))))))) statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal))))))))",
     "expectedSourceOut": "{\n  var r = operation switch { 1 => \"one\", 2 => \"two\", _ => \"more\" };\n\n  var t = obj.Parent.Parent switch { A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null, };\n}",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -81080,7 +81080,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal)))))))",
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal)))))))",
     "expectedSourceOut": "var t = obj.Parent.Parent switch { A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null, };",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -81341,7 +81341,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal))))))",
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal))))))",
     "expectedSourceOut": "var t = obj.Parent.Parent switch { A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null, }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -81590,7 +81590,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal)))))",
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal)))))",
     "expectedSourceOut": "t = obj.Parent.Parent switch { A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null, }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -81825,7 +81825,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal))))",
+    "expectedReparseTree": "(switch_expression expression: (member_access_expression expression: (member_access_expression expression: (identifier) name: (identifier)) name: (identifier)) (switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal))))",
     "expectedSourceOut": "obj.Parent.Parent switch { A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null, }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -82030,7 +82030,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal)))",
+    "expectedReparseTree": "(switch_expression_arms item: (switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier))) item: (switch_expression_arm pattern: (discard) expression: (null_literal)))",
     "expectedSourceOut": "A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type, _ => null,",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -82254,7 +82254,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier)))",
+    "expectedReparseTree": "(switch_expression_arm pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))) expression: (member_access_expression expression: (identifier) name: (identifier)))",
     "expectedSourceOut": "A(S.G) { Parent : A { Parent : B baseProperty } } => baseProperty.Type",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -82673,7 +82673,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier))))))))))",
+    "expectedReparseTree": "(recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier))))))))))",
     "expectedSourceOut": "A(S.G) { Parent : A { Parent : B baseProperty } }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -82728,7 +82728,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier))))))",
+    "expectedReparseTree": "(recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier))))))",
     "expectedSourceOut": "A { Parent : B baseProperty }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -82870,7 +82870,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))",
+    "expectedReparseTree": "(subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))",
     "expectedSourceOut": "Parent : A { Parent : B baseProperty }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -82909,7 +82909,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))",
+    "expectedReparseTree": "(subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))",
     "expectedSourceOut": "Parent : B baseProperty",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -82983,7 +82983,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))))))",
+    "expectedReparseTree": "(property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))))))",
     "expectedSourceOut": "{ Parent : A { Parent : B baseProperty } }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -83031,7 +83031,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier)))))",
+    "expectedReparseTree": "(property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier)))))",
     "expectedSourceOut": "{ Parent : B baseProperty }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -83102,7 +83102,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier))))))))",
+    "expectedReparseTree": "(subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier))))))))",
     "expectedSourceOut": "Parent : A { Parent : B baseProperty }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -83147,7 +83147,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) name: (identifier))))",
+    "expectedReparseTree": "(subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (declaration_pattern type: (identifier) (identifier))))",
     "expectedSourceOut": "Parent : B baseProperty",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -83226,7 +83226,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(declaration_pattern type: (identifier) name: (identifier))",
+    "expectedReparseTree": "(declaration_pattern type: (identifier) (identifier))",
     "expectedSourceOut": "B baseProperty",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -85202,7 +85202,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (arrow_expression_clause expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content)))))))))",
+    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (arrow_expression_clause expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content)))))))))",
     "expectedSourceOut": "\nstring b(Object operation) => operation switch { Declaration d => \"declaration\", Simple => \"simple (constant)\", { } => \"nothing\", var z => \"var\", null => \"constant\", int => \"type\" };\n",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -85381,7 +85381,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (arrow_expression_clause expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content))))))))",
+    "expectedReparseTree": "(global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (arrow_expression_clause expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content))))))))",
     "expectedSourceOut": "string b(Object operation) => operation switch { Declaration d => \"declaration\", Simple => \"simple (constant)\", { } => \"nothing\", var z => \"var\", null => \"constant\", int => \"type\" };",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -85557,7 +85557,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (arrow_expression_clause expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content)))))))",
+    "expectedReparseTree": "(local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (arrow_expression_clause expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content)))))))",
     "expectedSourceOut": "string b(Object operation) => operation switch { Declaration d => \"declaration\", Simple => \"simple (constant)\", { } => \"nothing\", var z => \"var\", null => \"constant\", int => \"type\" };",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -85703,7 +85703,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(arrow_expression_clause expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content))))))",
+    "expectedReparseTree": "(arrow_expression_clause expression: (switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content))))))",
     "expectedSourceOut": "=> operation switch { Declaration d => \"declaration\", Simple => \"simple (constant)\", { } => \"nothing\", var z => \"var\", null => \"constant\", int => \"type\" }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -85846,7 +85846,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content)))))",
+    "expectedReparseTree": "(switch_expression expression: (identifier) (switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content)))))",
     "expectedSourceOut": "operation switch { Declaration d => \"declaration\", Simple => \"simple (constant)\", { } => \"nothing\", var z => \"var\", null => \"constant\", int => \"type\" }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -85982,7 +85982,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) name: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content))))",
+    "expectedReparseTree": "(switch_expression_arms item: (switch_expression_arm pattern: (declaration_pattern type: (identifier) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (recursive_pattern property_pattern_clause: (property_pattern_clause)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (declaration_pattern type: (implicit_type) (identifier)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (constant_pattern expression: (null_literal)) expression: (string_literal elements: (string_literal_content))) item: (switch_expression_arm pattern: (type_pattern type: (predefined_type)) expression: (string_literal elements: (string_literal_content))))",
     "expectedSourceOut": "Declaration d => \"declaration\", Simple => \"simple (constant)\", { } => \"nothing\", var z => \"var\", null => \"constant\", int => \"type\"",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -86023,7 +86023,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_expression_arm pattern: (declaration_pattern type: (identifier) name: (identifier)) expression: (string_literal elements: (string_literal_content)))",
+    "expectedReparseTree": "(switch_expression_arm pattern: (declaration_pattern type: (identifier) (identifier)) expression: (string_literal elements: (string_literal_content)))",
     "expectedSourceOut": "Declaration d => \"declaration\"",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -86134,7 +86134,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_expression_arm pattern: (declaration_pattern type: (implicit_type) name: (identifier)) expression: (string_literal elements: (string_literal_content)))",
+    "expectedReparseTree": "(switch_expression_arm pattern: (declaration_pattern type: (implicit_type) (identifier)) expression: (string_literal elements: (string_literal_content)))",
     "expectedSourceOut": "var z => \"var\"",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -86231,7 +86231,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(declaration_pattern type: (identifier) name: (identifier))",
+    "expectedReparseTree": "(declaration_pattern type: (identifier) (identifier))",
     "expectedSourceOut": "Declaration d",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -86257,7 +86257,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(declaration_pattern type: (implicit_type) name: (identifier))",
+    "expectedReparseTree": "(declaration_pattern type: (implicit_type) (identifier))",
     "expectedSourceOut": "var z",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -96208,7 +96208,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) name: (identifier))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (constant_pattern expression: (string_literal elements: (string_literal_content)))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (integer_literal_arm1) pattern: (constant_pattern expression: (member_access_expression expression: (predefined_type) name: (identifier)))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (constant_pattern expression: (invocation_expression function: (identifier) arguments: (argument_list argument: (argument (identifier)))))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (constant_pattern expression: (cast_expression type: (predefined_type) value: (identifier)))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))) consequence: (identifier) alternative: (null_literal)))))))",
+    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) (identifier))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (constant_pattern expression: (string_literal elements: (string_literal_content)))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (integer_literal_arm1) pattern: (constant_pattern expression: (member_access_expression expression: (predefined_type) name: (identifier)))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (constant_pattern expression: (invocation_expression function: (identifier) arguments: (argument_list argument: (argument (identifier)))))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (constant_pattern expression: (cast_expression type: (predefined_type) value: (identifier)))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))) consequence: (identifier) alternative: (null_literal)))))))",
     "expectedSourceOut": "\nvar b = s is string s2;\nvar c = s is \"test\";\nvar a = 1 is int.MaxValue;\nvar d = a is nameof(a);\nvar e = a is (int)b;\nvar f = b is A { E : C(S.C) bb } ? bb : null;\n",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -96263,7 +96263,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) name: (identifier)))))))",
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) (identifier)))))))",
     "expectedSourceOut": "var b = s is string s2;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -96623,7 +96623,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))) consequence: (identifier) alternative: (null_literal))))))",
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))) consequence: (identifier) alternative: (null_literal))))))",
     "expectedSourceOut": "var f = b is A { E : C(S.C) bb } ? bb : null;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -96675,7 +96675,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) name: (identifier))))))",
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) (identifier))))))",
     "expectedSourceOut": "var b = s is string s2;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -97020,7 +97020,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))) consequence: (identifier) alternative: (null_literal)))))",
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))) consequence: (identifier) alternative: (null_literal)))))",
     "expectedSourceOut": "var f = b is A { E : C(S.C) bb } ? bb : null;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -97066,7 +97066,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) name: (identifier)))))",
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) (identifier)))))",
     "expectedSourceOut": "var b = s is string s2",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -97381,7 +97381,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))) consequence: (identifier) alternative: (null_literal))))",
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))) consequence: (identifier) alternative: (null_literal))))",
     "expectedSourceOut": "var f = b is A { E : C(S.C) bb } ? bb : null",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -97421,7 +97421,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) name: (identifier))))",
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) (identifier))))",
     "expectedSourceOut": "b = s is string s2",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -97706,7 +97706,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))) consequence: (identifier) alternative: (null_literal)))",
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))) consequence: (identifier) alternative: (null_literal)))",
     "expectedSourceOut": "f = b is A { E : C(S.C) bb } ? bb : null",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -97739,7 +97739,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) name: (identifier)))",
+    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (predefined_type) (identifier)))",
     "expectedSourceOut": "s is string s2",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -97981,7 +97981,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))))))",
+    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))))))",
     "expectedSourceOut": "b is A { E : C(S.C) bb }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -98007,7 +98007,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(declaration_pattern type: (predefined_type) name: (identifier))",
+    "expectedReparseTree": "(declaration_pattern type: (predefined_type) (identifier))",
     "expectedSourceOut": "string s2",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -98464,7 +98464,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))) consequence: (identifier) alternative: (null_literal))",
+    "expectedReparseTree": "(conditional_expression condition: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))) consequence: (identifier) alternative: (null_literal))",
     "expectedSourceOut": "b is A { E : C(S.C) bb } ? bb : null",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -98542,7 +98542,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))",
+    "expectedReparseTree": "(recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))",
     "expectedSourceOut": "A { E : C(S.C) bb }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -98594,7 +98594,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))",
+    "expectedReparseTree": "(recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))",
     "expectedSourceOut": "C(S.C) bb",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -98665,7 +98665,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))))",
+    "expectedReparseTree": "(property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))))",
     "expectedSourceOut": "{ E : C(S.C) bb }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -98733,7 +98733,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))",
+    "expectedReparseTree": "(subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))",
     "expectedSourceOut": "E : C(S.C) bb",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -98795,7 +98795,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))",
+    "expectedReparseTree": "(subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))",
     "expectedSourceOut": "E : C(S.C) bb",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -101108,7 +101108,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (negated_pattern pattern: (constant_pattern expression: (null_literal)))))))) top_level_items: (global_statement (if_statement condition: (is_pattern_expression expression: (identifier) pattern: (negated_pattern pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))))))) consequence: (block))))",
+    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (negated_pattern pattern: (constant_pattern expression: (null_literal)))))))) top_level_items: (global_statement (if_statement condition: (is_pattern_expression expression: (identifier) pattern: (negated_pattern pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))))))) consequence: (block))))",
     "expectedSourceOut": "\nvar x = name is not null;\nif (a is not B { E : C(S.E) x })\n{}\n",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -101260,7 +101260,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (if_statement condition: (is_pattern_expression expression: (identifier) pattern: (negated_pattern pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))))))) consequence: (block)))",
+    "expectedReparseTree": "(global_statement (if_statement condition: (is_pattern_expression expression: (identifier) pattern: (negated_pattern pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))))))) consequence: (block)))",
     "expectedSourceOut": "if (a is not B { E : C(S.E) x })\n{}",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -101515,7 +101515,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (negated_pattern pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))))",
+    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (negated_pattern pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))))",
     "expectedSourceOut": "a is not B { E : C(S.E) x }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -101621,7 +101621,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(negated_pattern pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))))))",
+    "expectedReparseTree": "(negated_pattern pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))))))",
     "expectedSourceOut": "not B { E : C(S.E) x }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -101771,7 +101771,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(if_statement condition: (is_pattern_expression expression: (identifier) pattern: (negated_pattern pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))))))) consequence: (block))",
+    "expectedReparseTree": "(if_statement condition: (is_pattern_expression expression: (identifier) pattern: (negated_pattern pattern: (recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))))))) consequence: (block))",
     "expectedSourceOut": "if (a is not B { E : C(S.E) x })\n{}",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -101849,7 +101849,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))",
+    "expectedReparseTree": "(recursive_pattern type: (identifier) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))",
     "expectedSourceOut": "B { E : C(S.E) x }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -101901,7 +101901,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))",
+    "expectedReparseTree": "(recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))",
     "expectedSourceOut": "C(S.E) x",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -101972,7 +101972,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))))",
+    "expectedReparseTree": "(property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))))",
     "expectedSourceOut": "{ E : C(S.E) x }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -102040,7 +102040,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))",
+    "expectedReparseTree": "(subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))",
     "expectedSourceOut": "E : C(S.E) x",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -102102,7 +102102,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))",
+    "expectedReparseTree": "(subpattern (subpattern_arm identifier: (identifier)) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))",
     "expectedSourceOut": "E : C(S.E) x",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -102320,7 +102320,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))))))))",
+    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) (identifier)))))))))",
     "expectedSourceOut": "\nvar x = name is (var a);\n",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -102378,7 +102378,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))))))))",
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) (identifier))))))))",
     "expectedSourceOut": "var x = name is (var a);",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -102433,7 +102433,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))))))",
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) (identifier)))))))",
     "expectedSourceOut": "var x = name is (var a);",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -102482,7 +102482,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))))))",
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) (identifier))))))",
     "expectedSourceOut": "var x = name is (var a)",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -102525,7 +102525,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))))",
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) (identifier)))))",
     "expectedSourceOut": "x = name is (var a)",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -102561,7 +102561,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))))",
+    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) (identifier))))",
     "expectedSourceOut": "name is (var a)",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -102590,7 +102590,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))",
+    "expectedReparseTree": "(parenthesized_pattern pattern: (declaration_pattern type: (implicit_type) (identifier)))",
     "expectedSourceOut": "(var a)",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -102616,7 +102616,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(declaration_pattern type: (implicit_type) name: (identifier))",
+    "expectedReparseTree": "(declaration_pattern type: (implicit_type) (identifier))",
     "expectedSourceOut": "var a",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106089,7 +106089,7 @@
     "wrappedText": "ConstantValue.Value();\n"
   },
   {
-    "expectedOutput": "\nvar a = p is var();\nvar c = p is (var x, var y) { x : 0 };\n",
+    "expectedOutput": "\nvar a = p is var(x, y);\nvar c = p is (var x, var y) { x : 0 };\n",
     "grammar": "csharp",
     "input": {
       "$errors": [],
@@ -106123,7 +106123,16 @@
                       "_type": 331,
                       "_variable_designation": {
                         "$type": 398,
-                        "_variable_designation": []
+                        "_variable_designation": [
+                          {
+                            "$text": "x",
+                            "$type": 1
+                          },
+                          {
+                            "$text": "y",
+                            "$type": 1
+                          }
+                        ]
                       }
                     }
                   }
@@ -106225,14 +106234,78 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (implicit_type) positional_pattern_clause: (positional_pattern_clause))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1))))))))))))",
-    "expectedSourceOut": "\nvar a = p is var();\nvar c = p is (var x, var y) { x : 0 };\n",
+    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier)))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1))))))))))))",
+    "expectedSourceOut": "\nvar a = p is var(x, y);\nvar c = p is (var x, var y) { x : 0 };\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x: 0 };\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nvar a = p is var();\nvar c = p is (var x, var y) { x : 0 };\n"
+    "wrappedText": "\nvar a = p is var(x, y);\nvar c = p is (var x, var y) { x : 0 };\n"
+  },
+  {
+    "expectedOutput": "var a = p is var(x, y);",
+    "grammar": "csharp",
+    "input": {
+      "$type": 255,
+      "_statement": {
+        "$type": 378,
+        "_await": false,
+        "_modifier": [],
+        "_using": false,
+        "_variable_declaration": {
+          "$type": 319,
+          "_type": 331,
+          "_variable_declarator": [
+            {
+              "$type": 321,
+              "_content": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_expression": {
+                "$type": 426,
+                "_expression": {
+                  "$text": "p",
+                  "$type": 1
+                },
+                "_pattern": {
+                  "$type": 396,
+                  "_type": 331,
+                  "_variable_designation": {
+                    "$type": 398,
+                    "_variable_designation": [
+                      {
+                        "$text": "x",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "y",
+                        "$type": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "global_statement",
+    "source": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x: 0 };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier))))))))",
+    "expectedSourceOut": "var a = p is var(x, y);",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "global_statement",
+    "sourceIn": "var a = p is var (x, y);",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = p is var(x, y);\n"
   },
   {
     "expectedOutput": "var c = p is (var x, var y) { x : 0 };",
@@ -106328,7 +106401,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1)))))))))))",
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1)))))))))))",
     "expectedSourceOut": "var c = p is (var x, var y) { x : 0 };",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106336,6 +106409,67 @@
     "sourceIn": "var c = p is (var x, var y) { x: 0 };",
     "wrappedOffset": 0,
     "wrappedText": "var c = p is (var x, var y) { x : 0 };\n"
+  },
+  {
+    "expectedOutput": "var a = p is var(x, y);",
+    "grammar": "csharp",
+    "input": {
+      "$type": 378,
+      "_await": false,
+      "_modifier": [],
+      "_using": false,
+      "_variable_declaration": {
+        "$type": 319,
+        "_type": 331,
+        "_variable_declarator": [
+          {
+            "$type": 321,
+            "_content": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_expression": {
+              "$type": 426,
+              "_expression": {
+                "$text": "p",
+                "$type": 1
+              },
+              "_pattern": {
+                "$type": 396,
+                "_type": 331,
+                "_variable_designation": {
+                  "$type": 398,
+                  "_variable_designation": [
+                    {
+                      "$text": "x",
+                      "$type": 1
+                    },
+                    {
+                      "$text": "y",
+                      "$type": 1
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "local_declaration_statement",
+    "source": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x: 0 };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier)))))))",
+    "expectedSourceOut": "var a = p is var(x, y);",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "local_declaration_statement",
+    "sourceIn": "var a = p is var (x, y);",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = p is var(x, y);\n"
   },
   {
     "expectedOutput": "var c = p is (var x, var y) { x : 0 };",
@@ -106428,7 +106562,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1))))))))))",
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1))))))))))",
     "expectedSourceOut": "var c = p is (var x, var y) { x : 0 };",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106436,6 +106570,61 @@
     "sourceIn": "var c = p is (var x, var y) { x: 0 };",
     "wrappedOffset": 0,
     "wrappedText": "var c = p is (var x, var y) { x : 0 };\n"
+  },
+  {
+    "expectedOutput": "var a = p is var(x, y)",
+    "grammar": "csharp",
+    "input": {
+      "$type": 319,
+      "_type": 331,
+      "_variable_declarator": [
+        {
+          "$type": 321,
+          "_content": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_expression": {
+            "$type": 426,
+            "_expression": {
+              "$text": "p",
+              "$type": 1
+            },
+            "_pattern": {
+              "$type": 396,
+              "_type": 331,
+              "_variable_designation": {
+                "$type": 398,
+                "_variable_designation": [
+                  {
+                    "$text": "x",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "y",
+                    "$type": 1
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "variable_declaration",
+    "source": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x: 0 };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier))))))",
+    "expectedSourceOut": "var a = p is var(x, y)",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declaration",
+    "sourceIn": "var a = p is var (x, y)",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = p is var(x, y);\n"
   },
   {
     "expectedOutput": "var c = p is (var x, var y) { x : 0 }",
@@ -106522,7 +106711,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1)))))))))",
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1)))))))))",
     "expectedSourceOut": "var c = p is (var x, var y) { x : 0 }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106530,6 +106719,55 @@
     "sourceIn": "var c = p is (var x, var y) { x: 0 }",
     "wrappedOffset": 0,
     "wrappedText": "var c = p is (var x, var y) { x : 0 };\n"
+  },
+  {
+    "expectedOutput": "a = p is var(x, y)",
+    "grammar": "csharp",
+    "input": {
+      "$type": 321,
+      "_content": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_expression": {
+        "$type": 426,
+        "_expression": {
+          "$text": "p",
+          "$type": 1
+        },
+        "_pattern": {
+          "$type": 396,
+          "_type": 331,
+          "_variable_designation": {
+            "$type": 398,
+            "_variable_designation": [
+              {
+                "$text": "x",
+                "$type": 1
+              },
+              {
+                "$text": "y",
+                "$type": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator",
+    "source": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x: 0 };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier)))))",
+    "expectedSourceOut": "a = p is var(x, y)",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declarator",
+    "sourceIn": "a = p is var (x, y)",
+    "wrappedOffset": 4,
+    "wrappedText": "int a = p is var(x, y);\n"
   },
   {
     "expectedOutput": "c = p is (var x, var y) { x : 0 }",
@@ -106610,7 +106848,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1))))))))",
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1))))))))",
     "expectedSourceOut": "c = p is (var x, var y) { x : 0 }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106618,6 +106856,48 @@
     "sourceIn": "c = p is (var x, var y) { x: 0 }",
     "wrappedOffset": 4,
     "wrappedText": "int c = p is (var x, var y) { x : 0 };\n"
+  },
+  {
+    "expectedOutput": "p is var(x, y)",
+    "grammar": "csharp",
+    "input": {
+      "$type": 426,
+      "_expression": {
+        "$text": "p",
+        "$type": 1
+      },
+      "_pattern": {
+        "$type": 396,
+        "_type": 331,
+        "_variable_designation": {
+          "$type": 398,
+          "_variable_designation": [
+            {
+              "$text": "x",
+              "$type": 1
+            },
+            {
+              "$text": "y",
+              "$type": 1
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "is_pattern_expression",
+    "source": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x: 0 };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier))))",
+    "expectedSourceOut": "p is var(x, y)",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "is_pattern_expression",
+    "sourceIn": "p is var (x, y)",
+    "wrappedOffset": 4,
+    "wrappedText": "if (p is var(x, y)) {}\n"
   },
   {
     "expectedOutput": "p is (var x, var y) { x : 0 }",
@@ -106691,7 +106971,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1)))))))",
+    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1)))))))",
     "expectedSourceOut": "p is (var x, var y) { x : 0 }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106699,6 +106979,41 @@
     "sourceIn": "p is (var x, var y) { x: 0 }",
     "wrappedOffset": 4,
     "wrappedText": "if (p is (var x, var y) { x : 0 }) {}\n"
+  },
+  {
+    "expectedOutput": "var(x, y)",
+    "grammar": "csharp",
+    "input": {
+      "$type": 396,
+      "_type": 331,
+      "_variable_designation": {
+        "$type": 398,
+        "_variable_designation": [
+          {
+            "$text": "x",
+            "$type": 1
+          },
+          {
+            "$text": "y",
+            "$type": 1
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "declaration_pattern",
+    "source": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x: 0 };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier)))",
+    "expectedSourceOut": "var(x, y)",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "declaration_pattern",
+    "sourceIn": "var (x, y)",
+    "wrappedOffset": 9,
+    "wrappedText": "if (s is var(x, y)) {}\n"
   },
   {
     "expectedOutput": "var x",
@@ -106717,7 +107032,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(declaration_pattern type: (implicit_type) name: (identifier))",
+    "expectedReparseTree": "(declaration_pattern type: (implicit_type) (identifier))",
     "expectedSourceOut": "var x",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106743,7 +107058,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(declaration_pattern type: (implicit_type) name: (identifier))",
+    "expectedReparseTree": "(declaration_pattern type: (implicit_type) (identifier))",
     "expectedSourceOut": "var y",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106751,6 +107066,37 @@
     "sourceIn": "var y",
     "wrappedOffset": 9,
     "wrappedText": "if (s is var y) {}\n"
+  },
+  {
+    "expectedOutput": "(x, y)",
+    "grammar": "csharp",
+    "input": {
+      "$type": 398,
+      "_variable_designation": [
+        {
+          "$text": "x",
+          "$type": 1
+        },
+        {
+          "$text": "y",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "parenthesized_variable_designation",
+    "source": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x: 0 };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier))",
+    "expectedSourceOut": "(x, y)",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "parenthesized_variable_designation",
+    "sourceIn": "(x, y)",
+    "wrappedOffset": 13,
+    "wrappedText": "if (s is var (x, y)) {}\n"
   },
   {
     "expectedOutput": "(var x, var y) { x : 0 }",
@@ -106817,7 +107163,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1))))))",
+    "expectedReparseTree": "(recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1))))))",
     "expectedSourceOut": "(var x, var y) { x : 0 }",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106862,7 +107208,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier))))",
+    "expectedReparseTree": "(positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier))))",
     "expectedSourceOut": "(var x, var y)",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106891,7 +107237,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))",
+    "expectedReparseTree": "(subpattern pattern: (declaration_pattern type: (implicit_type) (identifier)))",
     "expectedSourceOut": "var x",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -106920,7 +107266,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(subpattern pattern: (declaration_pattern type: (implicit_type) name: (identifier)))",
+    "expectedReparseTree": "(subpattern pattern: (declaration_pattern type: (implicit_type) (identifier)))",
     "expectedSourceOut": "var y",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -107327,7 +107673,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) name: (identifier))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) name: (identifier))))))))",
+    "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) (identifier))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) (identifier))))))))",
     "expectedSourceOut": "\nvar x = expr is R(E.A) v0;\nvar y = expr is R(E.A or E.B) v1;\nvar z = expr is (E.A or E.B) v2;\n",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -107408,7 +107754,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))))))",
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))))))",
     "expectedSourceOut": "var x = expr is R(E.A) v0;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -107507,7 +107853,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) name: (identifier)))))))",
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) (identifier)))))))",
     "expectedSourceOut": "var y = expr is R(E.A or E.B) v1;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -107594,7 +107940,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) name: (identifier)))))))",
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) (identifier)))))))",
     "expectedSourceOut": "var z = expr is (E.A or E.B) v2;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -107672,7 +108018,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))))",
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))))",
     "expectedSourceOut": "var x = expr is R(E.A) v0;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -107768,7 +108114,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) name: (identifier))))))",
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) (identifier))))))",
     "expectedSourceOut": "var y = expr is R(E.A or E.B) v1;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -107852,7 +108198,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) name: (identifier))))))",
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) (identifier))))))",
     "expectedSourceOut": "var z = expr is (E.A or E.B) v2;",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -107924,7 +108270,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))))",
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))))",
     "expectedSourceOut": "var x = expr is R(E.A) v0",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -108014,7 +108360,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) name: (identifier)))))",
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) (identifier)))))",
     "expectedSourceOut": "var y = expr is R(E.A or E.B) v1",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -108092,7 +108438,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) name: (identifier)))))",
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) (identifier)))))",
     "expectedSourceOut": "var z = expr is (E.A or E.B) v2",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -108158,7 +108504,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))))",
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))))",
     "expectedSourceOut": "x = expr is R(E.A) v0",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -108242,7 +108588,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) name: (identifier))))",
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) (identifier))))",
     "expectedSourceOut": "y = expr is R(E.A or E.B) v1",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -108314,7 +108660,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) name: (identifier))))",
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) (identifier))))",
     "expectedSourceOut": "z = expr is (E.A or E.B) v2",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -108373,7 +108719,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier)))",
+    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier)))",
     "expectedSourceOut": "expr is R(E.A) v0",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -108450,7 +108796,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) name: (identifier)))",
+    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) (identifier)))",
     "expectedSourceOut": "expr is R(E.A or E.B) v1",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -108515,7 +108861,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) name: (identifier)))",
+    "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) (identifier)))",
     "expectedSourceOut": "expr is (E.A or E.B) v2",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -108567,7 +108913,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) name: (identifier))",
+    "expectedReparseTree": "(recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))))) (identifier))",
     "expectedSourceOut": "R(E.A) v0",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -108637,7 +108983,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) name: (identifier))",
+    "expectedReparseTree": "(recursive_pattern type: (identifier) positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))))) (identifier))",
     "expectedSourceOut": "R(E.A or E.B) v1",
     "grammar": "csharp",
     "kind": "roundtrip",
@@ -109302,7 +109648,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) name: (identifier))",
+    "expectedReparseTree": "(parenthesized_pattern_with_designation pattern: (or_pattern left: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier))) right: (constant_pattern expression: (member_access_expression expression: (identifier) name: (identifier)))) (identifier))",
     "expectedSourceOut": "(E.A or E.B) v2",
     "grammar": "csharp",
     "kind": "roundtrip",

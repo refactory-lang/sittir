@@ -28443,7 +28443,7 @@ pub struct ParenthesizedPatternWithDesignationNode {
     #[slot(field = field::PATTERN, word = 2)]
     pub pattern: ::sittir_core::SlotValue<Box<PatternNode>>,
     #[wire(key = "_variable_designation")]
-    #[slot(field = field::NAME, untagged, word = 3)]
+    #[slot(word = 3)]
     pub variable_designation: ::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>,
 }
 
@@ -28719,7 +28719,7 @@ pub struct VarPatternNode {
     #[height]
     height: u16,
     #[wire(key = "_variable_designation")]
-    #[slot(field = field::NAME, untagged, word = 2)]
+    #[slot(word = 2)]
     pub variable_designation: ::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>,
 }
 
@@ -28956,7 +28956,7 @@ pub struct RecursivePatternNode {
     #[slot(field = field::PROPERTY_PATTERN_CLAUSE, word = 4)]
     pub property_pattern_clause: Option<::sittir_core::SlotValue<PropertyPatternClauseNode>>,
     #[wire(key = "_variable_designation")]
-    #[slot(field = field::NAME, untagged, word = 5)]
+    #[slot(word = 5)]
     pub variable_designation: Option<::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>>,
 }
 
@@ -29585,7 +29585,7 @@ pub struct DeclarationPatternNode {
     #[slot(field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<DeclarationPatternTypeNodeSlot>,
     #[wire(key = "_variable_designation")]
-    #[slot(field = field::NAME, untagged, word = 3)]
+    #[slot(word = 3)]
     pub variable_designation: ::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>,
 }
 
@@ -29661,7 +29661,7 @@ pub struct VariableDesignationNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(field = field::NAME, untagged, word = 2)]
+    #[slot(word = 2)]
     pub content: ::sittir_core::SlotValue<ParenthesizedPatternWithDesignationVariableDesignationNodeSlot>,
 }
 

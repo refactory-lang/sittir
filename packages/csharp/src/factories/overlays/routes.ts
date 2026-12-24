@@ -499,9 +499,24 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildDeclarationPattern']>
 	) => ReturnType<Builders['buildDeclarationPattern']>;
+	readonly declarationPattern$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'> & {
+			variableDesignation: ArgsOf<Builders['buildIdentifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'> & {
+					variableDesignation: ArgsOf<Builders['buildIdentifier']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildDeclarationPattern']>
+	) => ReturnType<Builders['buildDeclarationPattern']>;
 	readonly declarationPattern: Builders['buildDeclarationPattern'] & {
 		readonly discard: Overlay.Routes<Builders>['declarationPattern$discard'];
 		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['declarationPattern$parenthesizedVariableDesignation'];
+		readonly identifier: Overlay.Routes<Builders>['declarationPattern$identifier'];
 	};
 	readonly recursivePattern$discard: <
 		const V extends OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'>
@@ -523,9 +538,24 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['recursivePattern$seated']>
 	) => ReturnType<Builders['recursivePattern$seated']>;
+	readonly recursivePattern$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
+			variableDesignation: ArgsOf<Builders['buildIdentifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
+					variableDesignation: ArgsOf<Builders['buildIdentifier']>;
+				}
+			>,
+		options?: OptionsArg<Builders['recursivePattern$seated']>
+	) => ReturnType<Builders['recursivePattern$seated']>;
 	readonly recursivePattern: Builders['recursivePattern$seated'] & {
 		readonly discard: Overlay.Routes<Builders>['recursivePattern$discard'];
 		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['recursivePattern$parenthesizedVariableDesignation'];
+		readonly identifier: Overlay.Routes<Builders>['recursivePattern$identifier'];
 	};
 	readonly varPattern$discard: (
 		options?: OptionsArg<Builders['buildVarPattern']>
@@ -534,9 +564,11 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildParenthesizedVariableDesignation']>,
 		ReturnType<typeof F.buildVarPattern>
 	>;
+	readonly varPattern$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildVarPattern>>;
 	readonly varPattern: Builders['buildVarPattern'] & {
 		readonly discard: Overlay.Routes<Builders>['varPattern$discard'];
 		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['varPattern$parenthesizedVariableDesignation'];
+		readonly identifier: Overlay.Routes<Builders>['varPattern$identifier'];
 	};
 	readonly parenthesizedPatternWithDesignation$discard: <
 		const V extends FormValue<
@@ -568,9 +600,24 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildParenthesizedPatternWithDesignation']>
 	) => ReturnType<Builders['buildParenthesizedPatternWithDesignation']>;
+	readonly parenthesizedPatternWithDesignation$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildParenthesizedPatternWithDesignation']>[0], 'variableDesignation'> & {
+			variableDesignation: ArgsOf<Builders['buildIdentifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildParenthesizedPatternWithDesignation']>[0], 'variableDesignation'> & {
+					variableDesignation: ArgsOf<Builders['buildIdentifier']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildParenthesizedPatternWithDesignation']>
+	) => ReturnType<Builders['buildParenthesizedPatternWithDesignation']>;
 	readonly parenthesizedPatternWithDesignation: Builders['buildParenthesizedPatternWithDesignation'] & {
 		readonly discard: Overlay.Routes<Builders>['parenthesizedPatternWithDesignation$discard'];
 		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['parenthesizedPatternWithDesignation$parenthesizedVariableDesignation'];
+		readonly identifier: Overlay.Routes<Builders>['parenthesizedPatternWithDesignation$identifier'];
 	};
 	readonly listPattern: Builders['listPattern$seated'];
 	readonly switchSectionCase$constant: <
@@ -769,6 +816,20 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildSwitchSectionCase']>
 	) => ReturnType<Builders['buildSwitchSectionCase']>;
+	readonly switchSectionCase$declaration$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+			pattern: ArgsOf<Overlay.Routes<Builders>['declarationPattern$identifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+					pattern: ArgsOf<Overlay.Routes<Builders>['declarationPattern$identifier']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildSwitchSectionCase']>
+	) => ReturnType<Builders['buildSwitchSectionCase']>;
 	readonly switchSectionCase$recursive$discard: <
 		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
 			pattern: ArgsOf<Overlay.Routes<Builders>['recursivePattern$discard']>;
@@ -797,6 +858,20 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildSwitchSectionCase']>
 	) => ReturnType<Builders['buildSwitchSectionCase']>;
+	readonly switchSectionCase$recursive$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+			pattern: ArgsOf<Overlay.Routes<Builders>['recursivePattern$identifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+					pattern: ArgsOf<Overlay.Routes<Builders>['recursivePattern$identifier']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildSwitchSectionCase']>
+	) => ReturnType<Builders['buildSwitchSectionCase']>;
 	readonly switchSectionCase$var$discard: <
 		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
 			pattern: ArgsOf<Overlay.Routes<Builders>['varPattern$discard']>;
@@ -821,6 +896,20 @@ export interface Routes<Builders extends AnyBuilders> {
 				V,
 				OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
 					pattern: ArgsOf<Overlay.Routes<Builders>['varPattern$parenthesizedVariableDesignation']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildSwitchSectionCase']>
+	) => ReturnType<Builders['buildSwitchSectionCase']>;
+	readonly switchSectionCase$var$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+			pattern: ArgsOf<Overlay.Routes<Builders>['varPattern$identifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+					pattern: ArgsOf<Overlay.Routes<Builders>['varPattern$identifier']>;
 				}
 			>,
 		options?: OptionsArg<Builders['buildSwitchSectionCase']>
@@ -855,25 +944,43 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildSwitchSectionCase']>
 	) => ReturnType<Builders['buildSwitchSectionCase']>;
+	readonly switchSectionCase$parenthesizedWithDesignation$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+			pattern: ArgsOf<Overlay.Routes<Builders>['parenthesizedPatternWithDesignation$identifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+					pattern: ArgsOf<Overlay.Routes<Builders>['parenthesizedPatternWithDesignation$identifier']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildSwitchSectionCase']>
+	) => ReturnType<Builders['buildSwitchSectionCase']>;
 	readonly switchSectionCase: {
 		readonly constant: Overlay.Routes<Builders>['switchSectionCase$constant'];
 		readonly declaration: Overlay.Routes<Builders>['switchSectionCase$declaration'] & {
 			readonly discard: Overlay.Routes<Builders>['switchSectionCase$declaration$discard'];
 			readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$declaration$parenthesizedVariableDesignation'];
+			readonly identifier: Overlay.Routes<Builders>['switchSectionCase$declaration$identifier'];
 		};
 		readonly discard: Overlay.Routes<Builders>['switchSectionCase$discard'];
 		readonly recursive: Overlay.Routes<Builders>['switchSectionCase$recursive'] & {
 			readonly discard: Overlay.Routes<Builders>['switchSectionCase$recursive$discard'];
 			readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$recursive$parenthesizedVariableDesignation'];
+			readonly identifier: Overlay.Routes<Builders>['switchSectionCase$recursive$identifier'];
 		};
 		readonly var: Overlay.Routes<Builders>['switchSectionCase$var'] & {
 			readonly discard: Overlay.Routes<Builders>['switchSectionCase$var$discard'];
 			readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation'];
+			readonly identifier: Overlay.Routes<Builders>['switchSectionCase$var$identifier'];
 		};
 		readonly negated: Overlay.Routes<Builders>['switchSectionCase$negated'];
 		readonly parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation'] & {
 			readonly discard: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$discard'];
 			readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+			readonly identifier: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier'];
 		};
 		readonly parenthesized: Overlay.Routes<Builders>['switchSectionCase$parenthesized'];
 		readonly relational: Overlay.Routes<Builders>['switchSectionCase$relational'];
@@ -918,6 +1025,7 @@ export interface Routes<Builders extends AnyBuilders> {
 				Overlay.Routes<Builders>['switchSectionCase$declaration'] & {
 					readonly discard: Overlay.Routes<Builders>['switchSectionCase$declaration$discard'];
 					readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$declaration$parenthesizedVariableDesignation'];
+					readonly identifier: Overlay.Routes<Builders>['switchSectionCase$declaration$identifier'];
 				}
 			>;
 		}
@@ -930,6 +1038,7 @@ export interface Routes<Builders extends AnyBuilders> {
 						Overlay.Routes<Builders>['switchSectionCase$declaration'] & {
 							readonly discard: Overlay.Routes<Builders>['switchSectionCase$declaration$discard'];
 							readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$declaration$parenthesizedVariableDesignation'];
+							readonly identifier: Overlay.Routes<Builders>['switchSectionCase$declaration$identifier'];
 						}
 					>;
 				}
@@ -956,6 +1065,7 @@ export interface Routes<Builders extends AnyBuilders> {
 				Overlay.Routes<Builders>['switchSectionCase$recursive'] & {
 					readonly discard: Overlay.Routes<Builders>['switchSectionCase$recursive$discard'];
 					readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$recursive$parenthesizedVariableDesignation'];
+					readonly identifier: Overlay.Routes<Builders>['switchSectionCase$recursive$identifier'];
 				}
 			>;
 		}
@@ -968,6 +1078,7 @@ export interface Routes<Builders extends AnyBuilders> {
 						Overlay.Routes<Builders>['switchSectionCase$recursive'] & {
 							readonly discard: Overlay.Routes<Builders>['switchSectionCase$recursive$discard'];
 							readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$recursive$parenthesizedVariableDesignation'];
+							readonly identifier: Overlay.Routes<Builders>['switchSectionCase$recursive$identifier'];
 						}
 					>;
 				}
@@ -980,6 +1091,7 @@ export interface Routes<Builders extends AnyBuilders> {
 				Overlay.Routes<Builders>['switchSectionCase$var'] & {
 					readonly discard: Overlay.Routes<Builders>['switchSectionCase$var$discard'];
 					readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation'];
+					readonly identifier: Overlay.Routes<Builders>['switchSectionCase$var$identifier'];
 				}
 			>;
 		}
@@ -992,6 +1104,7 @@ export interface Routes<Builders extends AnyBuilders> {
 						Overlay.Routes<Builders>['switchSectionCase$var'] & {
 							readonly discard: Overlay.Routes<Builders>['switchSectionCase$var$discard'];
 							readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation'];
+							readonly identifier: Overlay.Routes<Builders>['switchSectionCase$var$identifier'];
 						}
 					>;
 				}
@@ -1018,6 +1131,7 @@ export interface Routes<Builders extends AnyBuilders> {
 				Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation'] & {
 					readonly discard: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$discard'];
 					readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+					readonly identifier: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier'];
 				}
 			>;
 		}
@@ -1030,6 +1144,7 @@ export interface Routes<Builders extends AnyBuilders> {
 						Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation'] & {
 							readonly discard: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$discard'];
 							readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+							readonly identifier: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier'];
 						}
 					>;
 				}
@@ -1152,6 +1267,20 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildSwitchSection']>
 	) => ReturnType<Builders['buildSwitchSection']>;
+	readonly switchSection$case$declaration$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
+			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$declaration$identifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
+					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$declaration$identifier']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildSwitchSection']>
+	) => ReturnType<Builders['buildSwitchSection']>;
 	readonly switchSection$case$recursive$discard: <
 		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
 			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$recursive$discard']>;
@@ -1184,6 +1313,20 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildSwitchSection']>
 	) => ReturnType<Builders['buildSwitchSection']>;
+	readonly switchSection$case$recursive$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
+			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$recursive$identifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
+					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$recursive$identifier']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildSwitchSection']>
+	) => ReturnType<Builders['buildSwitchSection']>;
 	readonly switchSection$case$var$discard: <
 		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
 			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$var$discard']>;
@@ -1208,6 +1351,20 @@ export interface Routes<Builders extends AnyBuilders> {
 				V,
 				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
 					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildSwitchSection']>
+	) => ReturnType<Builders['buildSwitchSection']>;
+	readonly switchSection$case$var$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
+			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$var$identifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
+					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$var$identifier']>;
 				}
 			>,
 		options?: OptionsArg<Builders['buildSwitchSection']>
@@ -1244,26 +1401,46 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildSwitchSection']>
 	) => ReturnType<Builders['buildSwitchSection']>;
+	readonly switchSection$case$parenthesizedWithDesignation$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
+			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
+					switchSectionCase: ArgsOf<
+						Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier']
+					>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildSwitchSection']>
+	) => ReturnType<Builders['buildSwitchSection']>;
 	readonly switchSection: Builders['buildSwitchSection'] & {
 		readonly case: Overlay.Routes<Builders>['switchSection$case'] & {
 			readonly constant: Overlay.Routes<Builders>['switchSection$case$constant'];
 			readonly declaration: Overlay.Routes<Builders>['switchSection$case$declaration'] & {
 				readonly discard: Overlay.Routes<Builders>['switchSection$case$declaration$discard'];
 				readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$declaration$parenthesizedVariableDesignation'];
+				readonly identifier: Overlay.Routes<Builders>['switchSection$case$declaration$identifier'];
 			};
 			readonly discard: Overlay.Routes<Builders>['switchSection$case$discard'];
 			readonly recursive: Overlay.Routes<Builders>['switchSection$case$recursive'] & {
 				readonly discard: Overlay.Routes<Builders>['switchSection$case$recursive$discard'];
 				readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$recursive$parenthesizedVariableDesignation'];
+				readonly identifier: Overlay.Routes<Builders>['switchSection$case$recursive$identifier'];
 			};
 			readonly var: Overlay.Routes<Builders>['switchSection$case$var'] & {
 				readonly discard: Overlay.Routes<Builders>['switchSection$case$var$discard'];
 				readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$var$parenthesizedVariableDesignation'];
+				readonly identifier: Overlay.Routes<Builders>['switchSection$case$var$identifier'];
 			};
 			readonly negated: Overlay.Routes<Builders>['switchSection$case$negated'];
 			readonly parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation'] & {
 				readonly discard: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$discard'];
 				readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
+				readonly identifier: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$identifier'];
 			};
 			readonly parenthesized: Overlay.Routes<Builders>['switchSection$case$parenthesized'];
 			readonly relational: Overlay.Routes<Builders>['switchSection$case$relational'];
@@ -1297,9 +1474,14 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildParenthesizedVariableDesignation']>,
 		ReturnType<typeof F.buildVariableDesignation>
 	>;
+	readonly variableDesignation$identifier: Seat<
+		ArgsOf<Builders['buildIdentifier']>,
+		ReturnType<typeof F.buildVariableDesignation>
+	>;
 	readonly variableDesignation: Builders['buildVariableDesignation'] & {
 		readonly discard: Overlay.Routes<Builders>['variableDesignation$discard'];
 		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['variableDesignation$parenthesizedVariableDesignation'];
+		readonly identifier: Overlay.Routes<Builders>['variableDesignation$identifier'];
 	};
 	readonly postfixUnaryExpression$base: <
 		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'expression'>, 'operator'>
@@ -3062,6 +3244,19 @@ export const declarationPattern$parenthesizedVariableDesignation =
 		);
 	};
 
+export const declarationPattern$identifier =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { variableDesignation: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
+	};
+
 export const recursivePattern$branch =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
 	(...args: readonly unknown[]): R =>
@@ -3088,12 +3283,30 @@ export const recursivePattern$parenthesizedVariableDesignation =
 		);
 	};
 
+export const recursivePattern$identifier =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { variableDesignation: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
+	};
+
 export const varPattern$discard =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
 export const varPattern$parenthesizedVariableDesignation =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const varPattern$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -3114,6 +3327,19 @@ export const parenthesizedPatternWithDesignation$discard =
 		);
 
 export const parenthesizedPatternWithDesignation$parenthesizedVariableDesignation =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { variableDesignation: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
+	};
+
+export const parenthesizedPatternWithDesignation$identifier =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
 		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
@@ -3329,6 +3555,13 @@ export const switchSectionCase$declaration$parenthesizedVariableDesignation =
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
+export const switchSectionCase$declaration$identifier =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { pattern: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
+	};
+
 export const switchSectionCase$recursive$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -3337,6 +3570,13 @@ export const switchSectionCase$recursive$discard =
 	};
 
 export const switchSectionCase$recursive$parenthesizedVariableDesignation =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { pattern: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
+	};
+
+export const switchSectionCase$recursive$identifier =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
@@ -3357,6 +3597,13 @@ export const switchSectionCase$var$parenthesizedVariableDesignation =
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
+export const switchSectionCase$var$identifier =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { pattern: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
+	};
+
 export const switchSectionCase$parenthesizedWithDesignation$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -3365,6 +3612,13 @@ export const switchSectionCase$parenthesizedWithDesignation$discard =
 	};
 
 export const switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { pattern: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
+	};
+
+export const switchSectionCase$parenthesizedWithDesignation$identifier =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
@@ -3550,6 +3804,16 @@ export const switchSection$case$declaration$parenthesizedVariableDesignation =
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
 	};
 
+export const switchSection$case$declaration$identifier =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { switchSectionCase: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
+	};
+
 export const switchSection$case$recursive$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -3561,6 +3825,16 @@ export const switchSection$case$recursive$discard =
 	};
 
 export const switchSection$case$recursive$parenthesizedVariableDesignation =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { switchSectionCase: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
+	};
+
+export const switchSection$case$recursive$identifier =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
 		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
@@ -3590,6 +3864,16 @@ export const switchSection$case$var$parenthesizedVariableDesignation =
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
 	};
 
+export const switchSection$case$var$identifier =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { switchSectionCase: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
+	};
+
 export const switchSection$case$parenthesizedWithDesignation$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -3601,6 +3885,16 @@ export const switchSection$case$parenthesizedWithDesignation$discard =
 	};
 
 export const switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { switchSectionCase: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
+	};
+
+export const switchSection$case$parenthesizedWithDesignation$identifier =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
 		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
@@ -3636,6 +3930,11 @@ export const variableDesignation$discard =
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
 export const variableDesignation$parenthesizedVariableDesignation =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const variableDesignation$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));

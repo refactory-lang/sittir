@@ -337,7 +337,7 @@ export default grammar(enrich(base), wire({
 		labeled_statement: { 0: identifierOrContextualKeyword },
 		_local_function_declaration: { '3/0': identifierOrContextualKeyword },
 		subpattern: { '0/0/1/0': identifierOrContextualKeyword },
-		_variable_designation: { '2/0': identifierOrContextualKeyword },
+		_variable_designation: { 2: ($) => $._identifier },
 		from_clause: { '2/0': identifierOrContextualKeyword },
 		_query_body: { '1/0/0/1': identifierOrContextualKeyword },
 		join_into_clause: { 1: identifierOrContextualKeyword },

@@ -2160,6 +2160,15 @@ export interface IsGuards {
 		): v is T & {
 			readonly $type: TSKindId.VariableDesignation | TSKindId.ParenthesizedVariableDesignation;
 		};
+		identifier<
+			T extends {
+				readonly $type: number;
+			}
+		>(
+			v: T
+		): v is T & {
+			readonly $type: TSKindId.VariableDesignation | TSKindId.Identifier;
+		};
 	};
 	parenthesizedVariableDesignation<
 		T extends
@@ -7019,7 +7028,8 @@ export function guardsWith(test: KindTest): IsGuards {
 			'content',
 			_kind_ParenthesizedVariableDesignation_guard,
 			true
-		)
+		),
+		identifier: _at(_kind_VariableDesignation_guard, 'content', _kind_Identifier_guard, true)
 	});
 	const _form_ConditionalAccessExpression_guard = _vg(_g(TSKindId.ConditionalAccessExpression), {
 		memberBindingExpression: _at(
