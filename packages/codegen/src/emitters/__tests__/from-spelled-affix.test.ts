@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
-import { configFieldOr, isWrapperConfig, spelledForm } from '@sittir/common/utils';
+import { configFieldOr, isNodeValue, isWrapperConfig, ownNode, SOURCE, spelledForm } from '@sittir/common/utils';
+import { Source } from '@sittir/common';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
@@ -75,14 +76,16 @@ describe('a coercer whose kind spells a delimiter in its text', () => {
 
 type Built = { readonly content: unknown; readonly options: unknown };
 
-const PASSED = { passed: true };
+const PASSED = { $type: 1, [SOURCE]: Source.Factory };
+const FOREIGN = { $type: 2, [SOURCE]: Source.Factory };
 
 function runLong(emitted: string): (input: unknown, options?: unknown) => Built | typeof PASSED {
 	const source = stripTypes(coercerOf(emitted, 'coerceToLong').replace(/^export /gm, ''));
 	const F = { buildLong: (content: unknown, options: unknown): Built => ({ content, options }) };
-	return new Function('F', 'isNodeValue', 'spelledForm', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'TSKindId', '_resolveOne', '_K0', '_isConfigBag', '_K1', '_K2', '_K3', '_K4', `${source}\nreturn coerceToLong;`)(
+	return new Function('F', 'isNodeValue', 'ownNode', 'spelledForm', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'TSKindId', '_resolveOne', '_K0', '_isConfigBag', '_K1', '_K2', '_K3', '_K4', `${source}\nreturn coerceToLong;`)(
 		F,
-		(value: unknown) => value === PASSED,
+		isNodeValue,
+		ownNode,
 		spelledForm,
 		configFieldOr,
 		isWrapperConfig,
@@ -90,7 +93,7 @@ function runLong(emitted: string): (input: unknown, options?: unknown) => Built 
 		{ Long: 1 },
 		(value: unknown) => value,
 		0,
-		(value: unknown) => typeof value === 'object' && value !== null && !Array.isArray(value) && value !== PASSED,
+		(value: unknown) => typeof value === 'object' && value !== null && !Array.isArray(value) && !isNodeValue(value),
 		['suffix'],
 		['suffix'],
 		['suffix'],
@@ -116,6 +119,11 @@ describe('a coercer that reads a spelled closing delimiter', () => {
 	it('returns a passed node as it is, whatever spelling the options give', async () => {
 		const coerce = runLong(await emittedFor(upstream, config));
 		expect(coerce(PASSED, { suffix: 'L' })).toBe(PASSED);
+	});
+
+	it('refuses a node of another kind', async () => {
+		const coerce = runLong(await emittedFor(upstream, config));
+		expect(() => coerce(FOREIGN)).toThrow('Long: takes its own input or a node of its own kind, not a node of kind 2');
 	});
 
 	it('builds absent optional content from a text that is only the spelling', async () => {

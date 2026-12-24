@@ -10,7 +10,7 @@ import type {
 	RefuseUndeclared,
 	Seat
 } from '@sittir/types';
-import { formArgument, formConfig, isFormConfig, isGroupConfig } from '@sittir/common/utils';
+import { formArgument, formConfig, isFormConfig, isGroupConfig, isNodeValue } from '@sittir/common/utils';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
 import type * as StrictBuilders from '../strict.js';
@@ -872,7 +872,7 @@ export const sourceFile$importDeclaration$importSpecList =
 export const constSpec$flatten$constSpecGroup =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;

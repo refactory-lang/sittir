@@ -2665,10 +2665,14 @@ function fieldCarryingFactoryText(
 		const targetTakesNoArgs =
 			targetSurfaceParams !== undefined && targetNode !== undefined && storageNodeOf(targetNode).argumentOptional(nodeMap);
 		const omittedInputArgs = targetNode !== undefined && classifyFactoryShape(targetNode, nodeMap) === 'spread' ? '...args.slice(1)' : '...args';
-			const splicedEnvelope = surface.singleField === undefined ? undefined : splicedEnvelopeOf(surface.singleField, nodeMap);
-		const prebuiltTest = [forwardTarget, ...(splicedEnvelope === undefined ? [] : [splicedEnvelope.kind])]
-			.map((kind) => `(args[0] as { $type?: unknown }).$type === (${factoryTypeDiscriminant(kind, nodeMap, kindEntries)})`)
-			.join(' || ');
+		const splicedEnvelope = surface.singleField === undefined ? undefined : splicedEnvelopeOf(surface.singleField, nodeMap);
+		const targetShape = targetNode === undefined ? null : classifyFactoryShape(targetNode, nodeMap);
+		const targetTakesNodes = targetShape === 'spread' || targetShape === 'elements' || targetShape === 'forwarded' || targetShape === 'direct';
+		const givenType = '(args[0] as { $type?: unknown }).$type';
+		const prebuiltKinds = [forwardTarget, ...(splicedEnvelope === undefined ? [] : [splicedEnvelope.kind])];
+		const prebuiltTest = targetTakesNodes
+			? prebuiltKinds.map((kind) => `${givenType} === (${factoryTypeDiscriminant(kind, nodeMap, kindEntries)})`).join(' || ')
+			: `typeof ${givenType} === 'number'`;
 		const prebuiltCheck = `(${prebuiltTest})`;
 		const wrapper = [
 			...[...emptyOverloads(ctx, node.kind), ...forwarded.overloads.flatMap((declared) => declaredOverload(declared, `ReturnType<typeof _${fn}>`))].map(overloadText),

@@ -738,7 +738,7 @@ function flattenShape(
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
-			`		if (config === undefined) return ${CALL_PO('config')};`,
+			`		if (config === undefined || isNodeValue(config)) return ${CALL_PO('config')};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
 			`		let seated = false;`,
@@ -764,6 +764,7 @@ function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, d
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
+			`		if (isNodeValue(config)) return ${CALL_PO('config')};`,
 			`		const keys: Record<string, string> = ${asciiJson(keyOf)};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,

@@ -54,7 +54,7 @@ function reached(byName: ReadonlyMap<string, WiringChunk>, roots: readonly strin
 	return kept;
 }
 
-const COMBINATOR_UTILS = ['formArgument', 'formConfig', 'isFormConfig', 'isGroupConfig', 'restItems'];
+const COMBINATOR_UTILS = ['formArgument', 'formConfig', 'isFormConfig', 'isGroupConfig', 'isNodeValue', 'restItems'];
 
 function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<BuilderNamespaceFiles, 'modules'> {
 	const { nodeMap, wires, chunks } = config;

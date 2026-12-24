@@ -191,6 +191,7 @@ const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 		'listStorage',
 		'memberStorage',
 		'numberRefusal',
+		'ownNode',
 		'restItems',
 		'withOptions'
 	])
@@ -380,11 +381,11 @@ export namespace from {
 		output: CoercerBlock[],
 		node: AssembledNode,
 		ctx: InnerSideCtx,
-		_kindEntries: readonly KindEnumEntry[]
+		kindEntries: readonly KindEnumEntry[]
 	): void {
 		if (!node.rawFactoryName || !node.fromFunctionName) return;
 		const form = leafFromForm(node);
-		if (form === 'string') output.push(emitStringLikeFrom(node, numericLeafShape(node.kind, node), ctx));
+		if (form === 'string') output.push(emitStringLikeFrom(node, numericLeafShape(node.kind, node), ctx, kindEntries));
 		else if (form === 'keyword') output.push(emitKeywordFrom(node));
 	}
 
@@ -435,15 +436,20 @@ function factoryReturnTypeExpr(factory: string): string {
 	return printTypeExpression(factoryReturnType(factory));
 }
 
+function ownNodeExpr(node: { readonly kind: string; readonly typeName: string }, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string {
+	return hasCatalogEntry(kindEntries, node.kind) ? `ownNode(input, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)}, ${asciiJson(node.typeName)})` : 'input';
+}
+
 function emitBranchUntypedNodePassthrough(
 	lines: string[],
 	inputOptional: boolean,
 	returnType: string,
 	typeName: string,
+	own: string,
 	bare: false | 'text' | NumberShape = false
 ): void {
 	const configType = `T.${typeName}.LooseConfig${bare ? ' | string' : ''}${typeof bare === 'object' ? ` | ${numberInputType(bare)}` : ''}${inputOptional ? ' | undefined' : ''}`;
-	lines.push(`  if (!_isLooseConfig<${configType}>(input)) return input as unknown as ${returnType};`);
+	lines.push(`  if (!_isLooseConfig<${configType}>(input)) return ${own} as unknown as ${returnType};`);
 }
 
 function refuseSiblingLeadExpr(interior: string, siblings: readonly TriviaSibling[]): string {
@@ -724,7 +730,9 @@ function emitBranchFrom(
 	if (slots.length > 0) {
 		if (canDirectFactoryCall) {
 			const interiorSole = interiorSlotGuards(node.kind, node).some((guard) => guard.slot === soleField.name);
-			const isNodeTest = interiorSole ? 'isNodeValue(input)' : `isNodeOfKind(input, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`;
+			const { leafKinds, branchKinds } = slotResolverKinds(soleField, nodeMap);
+			const holdsNoNode = interiorSole || (branchKinds.length === 0 && leafKinds.length > 0 && leafKinds.every((kind) => isBuilderTextLeaf(nodeMap.nodes.get(kind)!)));
+			const isNodeTest = holdsNoNode ? 'isNodeValue(input)' : `isNodeOfKind(input, ${kindDiscriminantCheck(node.kind, kindEntries, nodeMap)})`;
 			if (!holdsOwnKind(node, nodeMap)) {
 				const builtTest = `${inputOptional ? 'input !== undefined && ' : ''}${isNodeTest}`;
 				if (optionsParams.length > 0 && !(spellingType !== undefined && interiorSole)) {
@@ -733,7 +741,7 @@ function emitBranchFrom(
 						`  if (${builtTest} && ${givenOptions}) throw new TypeError('${typeName}: a built node carries its own options; pass them when the node is built');`
 					);
 				}
-				body.push(`  if (${builtTest}) return input as unknown as ${typeText(spelledType ?? widest)};`);
+				body.push(`  if (${builtTest}) return ${holdsNoNode ? ownNodeExpr(node, kindEntries, nodeMap) : 'input'} as unknown as ${typeText(spelledType ?? widest)};`);
 			}
 		} else {
 			const bareKind =
@@ -742,7 +750,7 @@ function emitBranchFrom(
 					: bareContent === undefined
 						? false
 						: (numericSlotShape(bareContent) ?? 'text');
-			emitBranchUntypedNodePassthrough(body, inputOptional, returnType, typeName, bareKind);
+			emitBranchUntypedNodePassthrough(body, inputOptional, returnType, typeName, ownNodeExpr(node, kindEntries, nodeMap), bareKind);
 			body.push(...admitStatement(node.kind, nodeMap, kindEntries, '[input]'));
 		}
 		if (bareInterior !== undefined) {
@@ -835,7 +843,7 @@ function emitBranchFrom(
 			}
 		}
 	} else {
-		emitBranchUntypedNodePassthrough(body, inputOptional, returnType, typeName);
+		emitBranchUntypedNodePassthrough(body, inputOptional, returnType, typeName, ownNodeExpr(node, kindEntries, nodeMap));
 		body.push(
 			classifyFactoryShape(node, nodeMap) === 'nullary'
 				? `  return ${factory}();`
@@ -1148,7 +1156,7 @@ export function keywordLeafArity(node: AssembledNode): number | undefined {
 	return leafFromForm(node) === 'keyword' ? 1 : undefined;
 }
 
-function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, ctx: InnerSideCtx): FunctionItem {
+function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): FunctionItem {
 	const { nodeMap } = ctx;
 	const factory = `F.${node.rawFactoryName!}`;
 	const returnType = factoryReturnTypeExpr(factory);
@@ -1157,7 +1165,7 @@ function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, 
 		params: [{ label: 'input', type: input }],
 		returnType: factoryReturnType(factory),
 		body: [
-			`  if (typeof input !== 'string'${shape === undefined ? '' : ` && !${numberInputTest(shape, 'input')}`}) return input as unknown as ${returnType};`,
+			`  if (typeof input !== 'string'${shape === undefined ? '' : ` && !${numberInputTest(shape, 'input')}`}) return ${ownNodeExpr(node, kindEntries, nodeMap)} as unknown as ${returnType};`,
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
 		]
 	}));

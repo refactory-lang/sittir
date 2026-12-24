@@ -10,7 +10,7 @@ import type {
 	Seat,
 	ShadowedTextsAt
 } from '@sittir/types';
-import { formConfig, isFormConfig, isGroupConfig } from '@sittir/common/utils';
+import { formConfig, isFormConfig, isGroupConfig, isNodeValue } from '@sittir/common/utils';
 import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -783,6 +783,7 @@ export const expressionStatement$constBlock =
 export const rawStringLiteral$flatten$rawStringLiteralStart =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const keys: Record<string, string> = { prefix: 'prefix' };
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
@@ -796,6 +797,7 @@ export const rawStringLiteral$flatten$rawStringLiteralStart =
 export const rawStringLiteral$flatten$rawStringLiteralEnd =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const keys: Record<string, string> = {};
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
@@ -1231,7 +1233,7 @@ export const arguments_$items = <PF extends (...args: never[]) => unknown, CF ex
 export const lastMatchArm$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;
@@ -1348,7 +1350,7 @@ export const rangeExpressionBounded$legacy =
 export const matchArmWithComma$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;
@@ -1364,7 +1366,7 @@ export const matchArmWithComma$flatten$match =
 export const matchArmBlockEnding$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;
@@ -1499,7 +1501,7 @@ export const parametersElementsReceiverGroup$items = <
 export const parametersElementsReceiver$flatten$receiver =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;

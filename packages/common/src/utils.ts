@@ -871,6 +871,11 @@ export function isNodeOfKind(v: unknown, kind: number): boolean {
 	return (v as { readonly $type?: unknown } | null | undefined)?.$type === kind && isNodeValue(v);
 }
 
+export function ownNode(v: unknown, kind: number, builder: string): unknown {
+	if (!isNodeValue(v) || isNodeOfKind(v, kind)) return v;
+	throw new TypeError(`${builder}: takes its own input or a node of its own kind, not a node of kind ${v.$type}`);
+}
+
 /** `node` with each defined option set through its `$with` setter; throws when the node has no setter for one. */
 export function withOptions<N>(node: N, options: object): N {
 	let out: unknown = node;
