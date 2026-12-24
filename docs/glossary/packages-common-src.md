@@ -1279,7 +1279,7 @@ Bound as `ArenaRecords.entryText`. The addon copies the requested UTF-8 byte spa
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readSource`
 
-Opens a regular file, validates UTF-8 and returns an opaque handle. Both native parsers accept it in place of a string. The first parse consumes it unless an interceptor can still ask for the original source.
+Opens the regular file at a path, or copies the bytes it is given, validates UTF-8 and returns an opaque handle. The copy is what makes bytes in shared memory safe to parse, and costs far less than the parse. Both native parsers accept the handle in place of a string. The first parse consumes it unless an interceptor can still ask for the original source.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::sourceText`
 

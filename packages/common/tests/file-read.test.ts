@@ -154,6 +154,77 @@ describe.each(['object', 'arena'] as const)('engine.read (%s)', (nodeStorage) =>
 		}
 	});
 
+	it.each<[string, (bytes: Buffer) => Uint8Array]>([
+		['a Buffer', (bytes) => bytes],
+		[
+			'a view inside a larger buffer',
+			(bytes) => Buffer.concat([Buffer.from('fn {'), bytes, Buffer.from('}')]).subarray(4, 4 + bytes.length)
+		],
+		[
+			'shared memory',
+			(bytes) => {
+				const shared = new Uint8Array(new SharedArrayBuffer(bytes.length));
+				shared.set(bytes);
+				return shared;
+			}
+		]
+	])('parses %s as the text its bytes spell, and keeps none of it', async (_name, of) => {
+		using engine = await createEngine(rust, { nodeStorage });
+		const bytes = of(Buffer.from('\uFEFF' + text));
+		const root = engine.parse(bytes);
+		bytes.fill(0);
+		expect(root.$errors).toEqual(engine.parse('\uFEFF' + text).$errors);
+		expect(engine.render(root).toString()).toBe(engine.render(engine.parse('\uFEFF' + text)).toString());
+		const fn = root.statements()[0]!;
+		if (!engine.is.functionItem(fn)) throw new Error('expected a function item');
+		expect(engine.render(fn.name()).toString()).toBe('café');
+	});
+
+	it('parses no bytes as the empty text', async () => {
+		using engine = await createEngine(rust, { nodeStorage });
+		const root = engine.parse(new Uint8Array());
+		expect(root.$errors).toEqual([]);
+		expect(engine.render(root).toString()).toBe(engine.render(engine.parse('')).toString());
+	});
+
+	it('gives a hook the text of parsed bytes, only when it asks', async () => {
+		using whole = vi.spyOn(addon().SittirEngine.prototype, 'sourceText');
+		const seen: string[] = [];
+		let ask = false;
+		using engine = await createEngine(rust, {
+			nodeStorage,
+			intercept: [
+				{
+					parse({ source }, next) {
+						const root = next();
+						if (ask) seen.push(source());
+						return root;
+					}
+				}
+			]
+		});
+		engine.parse(Buffer.from(text));
+		expect(whole).not.toHaveBeenCalled();
+		ask = true;
+		engine.parse(Buffer.from(text));
+		expect(seen).toEqual([text]);
+	});
+
+	it('refuses bytes that are not UTF-8 before a hook sees them, and bytes that do not parse when asked to throw', async () => {
+		const hook = vi.fn((_call: unknown, next: () => never) => next());
+		using engine = await createEngine(rust, { nodeStorage, intercept: [{ parse: hook }] });
+		expect(() => engine.parse(Uint8Array.of(65, 0xff))).toThrow('the source is not valid UTF-8 (byte 1)');
+		expect(hook).not.toHaveBeenCalled();
+		const trees = addon().liveTreeCount();
+		expect(() => engine.parse(Buffer.from('fn {'), { errors: 'throw' })).toThrow(ParseErrors);
+		expect(addon().liveTreeCount()).toBe(trees);
+	});
+
+	it('refuses to parse a value that is neither text nor bytes', async () => {
+		using engine = await createEngine(rust, { nodeStorage });
+		for (const value of [undefined, 1, {}, new Uint16Array(2)]) expect(() => engine.parse(value as never)).toThrow();
+	});
+
 	it('refuses a read after disposal', async () => {
 		const engine = await createEngine(rust, { nodeStorage });
 		engine.dispose();
