@@ -1386,6 +1386,14 @@ The enclosing holders the seat sits within, by number, or null.
 
 Whether the seat takes many values.
 
+### `packages/types/src/portable-build.ts::PortableSlotText`
+
+One test on the text a slot holds, or on the text of its first item (`first`): equal to `text`, or matching `pattern`.
+
+### `packages/types/src/portable-build.ts::PortableReadTexts`
+
+The slot texts that decide whether a node an arm builds reads as the arm's path. The bindings tell some paths of one kind apart only by a text: a Python assignment is `declaration.constant` when its name is in capitals and `declaration.variable` when it is not, and a method whose first parameter is `self` is no `declaration.function`. No type states that, so the generated build tests the texts and refuses, as the run-time build does by reading the built node back. `own` holds the patterns of the arm's own claim; a text it compares whole picks the arm or is a preset, so it is not repeated here. `others` holds, for each claim that would be read before the arm's, the tests that must not all hold.
+
 ### `packages/types/src/portable-build.ts::PortableSlotRoute`
 
 One member step: its name, its slot steps, whether it is repeated, its seats and what it requires.
@@ -1784,7 +1792,7 @@ The kind ids of the form a step enters, where its grammar slot holds other kinds
 
 ### `packages/types/src/portable-build.ts::PortableSlotStep::empty`
 
-The builder of the form of a step's grammar slot that holds nothing (it reads no slot, and the model's `writesText` says it writes no text), beside the form the step enters. It is stamped only where the step has `kinds` and exactly one such form exists. A list routed through the step that is empty, or absent where absence reads as empty, builds that form at the step and nothing past it; an optional step before it, or the step itself being optional, leaves the list out instead, and a route whose empty list builds its empty container keeps doing so. The interpreter and the generated build both take it: python's `def f():`, `if x:` and every other holder of `_suite` build `suite_empty` for no statements, and `suite_block` only around at least one. A form that writes a keyword or a terminator, such as typescript's `debugger;`, holds something, so `statement_block` steps carry no `empty`.
+The builder of the form of a step's grammar slot that holds nothing (every read entry of its kind is stamped `empty`), beside the form the step enters. It is stamped only where the step has `kinds` and exactly one such form exists. A list routed through the step that is empty, or absent where absence reads as empty, builds that form at the step and nothing past it; an optional step before it, or the step itself being optional, leaves the list out instead, and a route whose empty list builds its empty container keeps doing so. The interpreter and the generated build both take it: python's `def f():`, `if x:` and every other holder of `_suite` build `suite_empty` for no statements, and `suite_block` only around at least one. A form that writes a keyword or a terminator, such as typescript's `debugger;`, holds something, so `statement_block` steps carry no `empty`.
 
 ### `packages/types/src/portable-build.ts::PortableBuildArm::carriesNode`
 

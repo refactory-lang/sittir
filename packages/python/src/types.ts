@@ -21484,7 +21484,7 @@ export namespace MapSpreadPattern {
 
 export namespace AsPatternTarget {
 	export type Config = ConfigFor<TSKindId.AsPatternTarget>;
-	export type Types = SupertypeSurface<Expression, BoundByKindId>;
+	export type Types = Admit<Expression>;
 	export interface Bound extends BoundOf<T.AsPatternTarget, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.AsPatternTarget['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;

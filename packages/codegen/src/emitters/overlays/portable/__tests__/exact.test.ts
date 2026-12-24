@@ -123,6 +123,13 @@ describe('exactSlotsOf, python', () => {
 		expect(set.kinds).toContain('declaration.variable');
 	});
 
+	it("holds in a slot the paths a kind reads as only inside the container the slot reaches it through: a class's decorated methods", () => {
+		const members = setIn(python, 'declaration.type.class', 'members').kinds;
+		expect(members).toEqual(expect.arrayContaining(['declaration.member.accessor.getter', 'declaration.member.accessor.setter', 'declaration.member.method.class', 'declaration.member.method.static']));
+		const statements = setIn(python, 'declaration.function', 'statements').kinds;
+		expect(statements.filter((path) => path.startsWith('declaration.member.'))).toEqual([]);
+	});
+
 	it("narrows a slot to the kind its claim's pattern pins: a constant's name is an identifier", () => {
 		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
 	});

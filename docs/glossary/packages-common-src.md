@@ -1799,7 +1799,7 @@ The input a build reads once the flags that spell a slot's text are applied, in 
 
 ### `packages/common/src/portable/build.ts::noFormBuildsError`
 
-The refusal of a structure that no form of a path builds, in the one wording both builds raise: `portable build: no <language> form of <path> builds this structure (<what it states>)`, then `; it needs <slots>`. What it states is its `$value`, its slot keys (`no slots` when it states neither) and its `$modifiers`. A text, which a generated build's text path takes at its root, states it as the value. The needed slots come from the presence tests passed in: for each test whose absent slots the structure leaves out, the required slots it leaves out too, so rust's construction pattern given neither list needs `fields, or arguments`. The interpreter passes the presence tests of the arms whose other tests the structure passes. The generated root raise passes every arm's, each arm with other tests only when they hold. Both leave out the slots that read empty when absent (`readsEmptyWhenAbsent`).
+The refusal of a structure that no form of a path builds, in the one wording both builds raise: `portable build: no <language> form of <path> builds this structure (<what it states>)`, then `; it needs <slots>`. What it states is its `$value`, its slot keys (`no slots` when it states neither) and its `$modifiers`. A text, which a generated build's text path takes at its root, states it as the value. The needed slots come from the presence tests passed in: for each test whose absent slots the structure leaves out, the required slots it leaves out too, so rust's construction pattern given neither list needs `fields, or arguments`. The interpreter passes the presence tests of the arms whose other tests the structure passes. The generated root raise passes every arm's, each arm with other tests only when they hold. Both leave out the slots that read empty when absent (`readsEmptyWhenAbsent`). A generated arm that builds one of several forms raises it with no presence tests, where no one form holds every slot stated.
 
 ### `packages/common/src/portable/classify.ts::RowsReader::modifierHolds`
 
@@ -1888,6 +1888,10 @@ Whether a structure states a member as an arm's `spelled` test spells it: the wo
 ### `packages/common/src/portable/facts.ts::textIsOneOf`
 
 Whether the text a slot's value states is one of `texts`. The value is a string, a structure stating `$value`, or a built node stating `$text`, so a name given in any of the three forms picks the same arm. Both builds and both reads call it.
+
+### `packages/common/src/portable/facts.ts::textMatches`
+
+Whether the text a slot's value states matches a pattern; for a list, whether one item's does, as a `#match?` over a repeated capture holds. A generated build calls it where a claim on the slot's text decides the path the built node reads as.
 
 ### `packages/common/src/portable/facts.ts::TextPick`
 

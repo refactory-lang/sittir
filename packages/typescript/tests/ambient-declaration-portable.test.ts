@@ -14,10 +14,7 @@ const DECLARATIONS = [
 	['declare let x: number;', 'declare let x: number;'],
 	['declare type A = B;', 'declare type A = B;'],
 	['declare enum E { A }', 'declare enum E {\n  A,\n}'],
-	['declare namespace N {}', 'declare namespace N {}']
-] as const;
-
-const NOT_GENERATED = [
+	['declare namespace N {}', 'declare namespace N {}'],
 	['declare function f(): void;', 'declare function f(): void;'],
 	['declare class C {}', 'declare class C {}']
 ] as const;
@@ -47,7 +44,7 @@ describe.each(['object', 'arena'] as const)('an ambient declaration built from i
 		expect(render(build({ $path: 'statement.block', statements: [structure] }))).toBe(['{', ...lines, '}'].join('\n'));
 	};
 
-	it.each([...DECLARATIONS, ...NOT_GENERATED])('the interpreter builds %j, alone and in a block', (source, text) => buildsAloneAndInABlock(interpreted, source, text));
+	it.each(DECLARATIONS)('the interpreter builds %j, alone and in a block', (source, text) => buildsAloneAndInABlock(interpreted, source, text));
 
 	it.each(DECLARATIONS)('the generated build builds %j, alone and in a block', (source, text) => buildsAloneAndInABlock(generated, source, text));
 
@@ -56,6 +53,4 @@ describe.each(['object', 'arena'] as const)('an ambient declaration built from i
 		for (const build of [interpreted, generated])
 			for (const structure of [global, { $path: 'statement.block', statements: [global] }]) expect(() => build(structure)).toThrow(/declaration\.module\.global needs ambient in its \$modifiers/);
 	});
-
-	it.fails.each(NOT_GENERATED)('the generated build should build %j, whose own path it leaves out', (source, text) => buildsAloneAndInABlock(generated, source, text));
 });

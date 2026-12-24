@@ -46,9 +46,10 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))("a slot with a seat inside a fo
 		expect(text).toContain('return declaration_ambient$8_body(input.body);');
 	}, 150_000);
 
-	it('leaves the path out where two routes fill the slot, naming the mounted container', () => {
+	it('builds each of two forms through its own holder, picked by where the value sits', () => {
 		const { text, diagnostics } = emitted({ slots: [bodyOf(plain), bodyOf(mounted)], owners: [[0], [1]] });
-		expect(diagnostics.map(({ code, message }) => [code, message])).toContainEqual(['portable-emit-unfit-slot', expect.stringContaining('a mounted container at body')]);
-		expect(text).not.toContain('declaration_ambient$8_body');
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain("sitsIn(input.body, ['declaration.variable'], [10]))))) return b.ambient(declaration_ambient$8_body(input.body));");
+		expect(text).toContain("sitsIn(input.body, ['statement.block'], [6]))))) return b.ambient.form(declaration_ambient$8_body$1(input.body));");
 	}, 150_000);
 });

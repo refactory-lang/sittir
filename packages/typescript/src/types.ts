@@ -30613,13 +30613,13 @@ export namespace FormalParametersElementsReceiver {
 			| (OmitEach<
 					NonNullable<Partial<ConfigOf<T.FormalParametersElementsReceiver>>>,
 					'formalParametersElementsReceiverGroup'
-			  > & { formalParametersElementsReceiverGroup: T.FormalParametersElementsReceiverGroup.BuildArgs })
+			  > & { formalParametersElementsReceiverGroup: T.FormalParametersElementsReceiverGroup.BuildArgs | undefined })
 	];
 	export type LooseArgs = [
 		config?:
 			| T.FormalParametersElementsReceiver.Loose
 			| (OmitEach<NonNullable<T.FormalParametersElementsReceiver.Loose>, 'formalParametersElementsReceiverGroup'> & {
-					formalParametersElementsReceiverGroup: T.FormalParametersElementsReceiverGroup.LooseArgs;
+					formalParametersElementsReceiverGroup: T.FormalParametersElementsReceiverGroup.LooseArgs | undefined;
 			  })
 	];
 	export type Kind = TSKindId.FormalParametersElementsReceiver;

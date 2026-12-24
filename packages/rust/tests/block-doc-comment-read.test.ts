@@ -28,14 +28,16 @@ describe('a block doc comment read', () => {
 });
 
 describe("a block doc comment's text", async () => {
-	const { portableRuntime } = await import('@sittir/common/engine');
+	const { portableRuntime, scopeBuilders } = await import('@sittir/common/engine');
 	const { build: table } = await import('../src/portable/table.ts');
-	const generated = ((await import('../src/portable/build.ts')) as { readonly portableBuild: Record<string, unknown> }).portableBuild;
+	const { portableBuild } = (await import('../src/portable/build.ts')) as { readonly portableBuild: object };
+	const generatedAt = (path: string, build: object = portableBuild) =>
+		path.split('.').reduce<unknown>((at, key) => (at as Record<string, unknown>)[key], build) as (structure: object) => unknown;
 	const engines = { object: await createEngine(rust, { api: 'strict', nodeStorage: 'object' }), arena: await createEngine(rust, { api: 'strict', nodeStorage: 'arena' }) };
 
 	it.each(['comment.block.doc', 'comment.block.doc.inner'])('%s requires its $value: the read gives the text, an empty string where the comment holds none', (path) => {
 		expect(table.paths[path]!.arms.flatMap((arm) => arm.when.flatMap((test) => ('absent' in test ? test.required : [])))).toContain('$value');
-		expect(path.split('.').reduce<unknown>((at, key) => (at as Record<string, unknown> | undefined)?.[key], generated)).toBeUndefined();
+		expect(() => generatedAt(path)({ $path: path })).toThrow('text must be a string');
 	});
 
 	describe.each(Object.entries(engines))('in %s storage', (_, engine) => {
@@ -47,6 +49,7 @@ describe("a block doc comment's text", async () => {
 			const read = runtime.read(comment as never);
 			expect(read).toEqual({ $path: 'comment.block.doc.inner', $value: '' });
 			expect(String(engine.render(runtime.build(read as never) as never))).toBe('/*!*/');
+			expect(String(engine.render(generatedAt('comment.block.doc.inner', scopeBuilders(engine, portableBuild))(read as object) as never))).toBe('/*!*/');
 		});
 
 		it.each(['comment.block.doc', 'comment.block.doc.inner'])('refuses %s with no $value, naming it', async (path) => {

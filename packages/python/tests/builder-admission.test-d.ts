@@ -54,3 +54,7 @@ export function storageShapeRefused(storage: T.SuiteBlock): void {
 	// @ts-expect-error a storage-shaped literal is not a node
 	fn.$with.body({ $type: py.kinds.SuiteBlock });
 }
+
+export function anAliasSlotTakesWhatTheAliasBuilderTakes(content: T.AsPatternTarget.BuildArgs[0]): string {
+	return pyStrict.build.asPattern({ expression: py.build.identifier('a'), alias: content }).$render();
+}
