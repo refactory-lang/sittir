@@ -12,10 +12,10 @@
 
 | Phase and governing design | Implementation order | Demonstration required for acceptance |
 | --- | --- | --- |
-| 1 · [Vocabulary](../specs/2026-09-13-bindings-and-vocabulary-design.md#declarations-and-reference-bearing-slots), [project resolver](../specs/2026-12-10-portable-resolver-design.md) and [public calls](../specs/2026-12-22-project-phase1-calls.md) | [First plan, Tasks 1–4](2026-12-22-project-context.md#phase-1--project-and-lexical-resolution) | Batch two sources with `project.parse([a, b])`. Query both live roots and compare defined `$reference` fields with `===`. Start `findDeclarations` and `findReferences` from a declaration and a usage. Filter by actual subtree. Settle a forward spelling, distinguish shadowing and keep existing targets. No rendering or disk access. |
+| 1 · [Vocabulary](../specs/2026-09-13-bindings-and-vocabulary-design.md#declarations-and-reference-bearing-slots), [project resolver](../specs/2026-12-10-portable-resolver-design.md) and [public calls](../specs/2026-12-22-project-phase1-calls.md) | [First plan, Tasks 1–4](2026-12-22-project-context.md#phase-1--project-and-lexical-resolution) | Batch two sources with `project.parse([a, b])`. Query both live roots and compare defined `$reference` fields with `===`. Select nodes via `project.$query()` and `project.$query(K)`. Start `isDeclarationFor` and `isReferenceTo` at declarations and references. Distinguish inclusive subtree from direct scope. Settle a forward spelling, distinguish shadowing and keep existing targets. No rendering or disk access. |
 | 2 · [Construction, output and save](../specs/2026-12-22-project-context-design.md) | [First plan, Tasks 5–10](2026-12-22-project-context.md#phase-2--symbolic-construction-printing-and-save) | Build with `extends: model` before admission. Compare with `extends: model.$reference` and a named expression that fits as syntax. Preserve targets on copied syntax. Keep the first address on a legal merge. Verify node-valued aliases and a registered TypeScript symbol in both roles. Print together and apart, refuse capture, recover the same bytes and roll back a failed second write. |
-| 3 · [Existing projects](../specs/2026-12-22-project-context-design.md#phases) and [module relationships](../specs/2026-12-10-portable-resolver-design.md#module-adapters) | [Source integration, Tasks 1–9](2026-12-22-project-modules.md) | Open real sources, resolve through an alias and re-export, edit a provider, invalidate an unchanged consumer, save and reproduce the intended bindings in a fresh project. |
-| 4 · [Portable transforms](../specs/2026-12-10-portable-transforms-design.md) | [Transform runner and codemods, Tasks 1–10](2026-12-22-portable-transforms.md) | Rename, inline and extract on supported forms. Reject capture and unsafe cases. Prove comment and byte preservation, then replay editor edits after all temporary owners have closed. |
+| 3 · [Existing projects](../specs/2026-12-22-project-context-design.md#phases) and [module relationships](../specs/2026-12-10-portable-resolver-design.md#module-adapters) | [Source integration, Tasks 1–9](2026-12-22-project-modules.md) | Batch edits through iteration and transactions over the original in-memory input. Open real sources, resolve through an alias and re-export, edit a provider, invalidate an unchanged consumer, save and reproduce the intended bindings in a fresh project. |
+| 4 · [Portable transforms](../specs/2026-12-10-portable-transforms-design.md) | [Node edits and codemods, Tasks 1–10](2026-12-22-portable-transforms.md) | Rename, inline and extract on supported forms. Reject capture and unsafe cases. Prove comment and byte preservation, then replay editor edits after all temporary owners have closed. |
 
 The [TextRef design](../specs/2026-12-16-textref-rendered-text-design.md) and [existing implementation plan](2026-12-18-textref-rendered-text.md) remain authoritative for storage and editing. Keep their pull request order. The work below specifies the evidence project consumers need at each boundary.
 
@@ -27,24 +27,28 @@ Start with the vocabulary census, labeled fixtures and TextRef lifetime probes i
 flowchart TD
   facts["Vocabulary facts"] --> lexical["In-memory resolution"]
   slots["TextRef slot decoder"] --> lexical
+  lexical --> select["Project queries"]
+  predicates["Native query plans"] --> select
   lexical --> build["Symbolic construction"]
   lexical --> modules["Sources and module links"]
   constructors["Shared data constructors"] --> build
   build --> print["Checked print and save"]
   print --> pin["Pinned emitter"]
-  print --> edits["Existing-source edits"]
+  select --> edits["Batched node edits"]
   modules --> edits
   ownership["TextRef owner and writer"] --> edits
-  edits --> runner["Transform transactions"]
+  edits --> batch["Project transactions"]
   print --> match["Match and compare"]
-  match --> runner
-  runner --> tools["Rename, inline and extract"]
+  match --> batch
+  batch --> tools["Rename, inline and extract"]
 ```
 
 | Work that can start | What must be ready before it lands |
 | --- | --- |
 | Inventory declaration and usage sites, probes over `Contract<F>`, test fixtures | Use the [vocabulary names plan](2026-12-03-vocabulary-compiler-names.md) for actual paths. Verify the selected forms against generated bindings. Preserve the later macro `callee` ruling. |
 | Collect and bind concrete input | The shared slot decoder must supply every required node and scalar route. A grammar missing a required route gets a diagnostic. Keep unsupported forms out of the passing count. |
+| Expose semantic selection | Combine the register with the [shared query provider](2026-12-22-native-queries.md#project-predicates-and-batched-iteration). Ship a feature predicate only with its grammar implementation. No project dependency for ordinary structural queries. |
+| Edit selected occurrences | Integrate [routed edits](2026-12-18-textref-rendered-text.md#occurrence-edits-and-publication) with query `forEach`. Phase 3 adds the project candidate and explicit transaction. Exercise in-memory inputs before requiring disk fixtures. |
 | Construct symbolic programs | Use the data constructors shared with the draft builders. A project construction can survive ordinary calls. A callback draft expires on exit. Project values never enter the ordinary renderer. Portable paths such as `project.build.expression.call`, and any comparison with `engine.project(node)`, also need the [portable engine](2026-11-13-portable-generated-builders.md#task-6-the-portable-engine-and-the-removals), which isn't started. |
 | Check generated outputs | Require both import and export facts and builders for the split example. The first vocabulary changes supply imports. The [Go and Java conformance work](2026-12-03-go-java-conformance.md) sits between the two vocabulary changes. The second supplies the remaining export forms. Test a single combined file earlier if possible. |
 | Read directories and exercise individual adapters | Engine reads and batch admission unlock discovery. Start with synthetic module graphs. Verify a language’s reverse paths against the Phase 2 printer before claiming that language’s output support. |
@@ -57,7 +61,8 @@ Start with TypeScript, Python and Rust as each becomes supported. Add Go and Jav
 
 - **Identity.** The project interns one opaque address per symbol. Preserve it on rename. Keep established references fixed through shadowing. A retired target cannot be replaced by its spelling. A legal merge follows the [address rules](../specs/2026-12-22-project-context-design.md#identity-and-placement). Compare defined addresses on current nodes with `===`. Test `Set` and `Map` with both current and saved keys. Across prints and reopens compare by explicit declaration correspondence through aliases.
 - **Typing.** `RefTo<K>` is the opaque address type. The [name field](../specs/2026-12-22-project-phase1-calls.md#what-an-answer-holds) is plain data. An unsettled spelling exposes `undefined` and gets a diagnostic. `Slot<G, P, M, Syntax, Target = never>` keeps syntax and target alternatives independent. A fitting node goes in as syntax with its [references preserved](../specs/2026-12-22-project-context-design.md#copying-project-syntax). Otherwise a compatible project node can supply an address. Pass the address explicitly to force a reference. Only the project projection adds these alternatives, and only for nonempty target sets.
-- **Reference search.** `find` lists declaration nodes. `findReferences(node, { in? })` returns `Usage` records for the selected role, including a shared export once. Check a TypeScript constant and type sharing one address. A bare address cannot supply the role. [`findDeclarations(node)`](../specs/2026-12-22-project-phase1-calls.md#finding-declarations-from-a-node) takes the same starting nodes. Include the starting declaration. Check overloads, merged interfaces and a target without a local declaration.
+- **Selection.** [Phase 1](../specs/2026-12-22-project-phase1-calls.md#finding-declarations-from-a-node) gives the acceptance cases. Check `isDeclaration` by spelling and direct scope, `isDeclarationFor` and `isReferenceTo` by role, `isFreeIn` and `isUnresolved` by occurrence. Test overloads, merged interfaces, the shared TypeScript export, a built-in without a local declaration and rejection of a bare address. Project hits carry their own fields.
+- **Publication.** Read the original tree and facts throughout a synchronous query `forEach` or explicit `project.transaction`. Nesting joins the outer scope. Publish once on success. Test two roots, a late exception and stale operands. Keep publication, preview and save separate.
 - **Ownership.** Admit copied, project-owned input while a donor is live. Each concrete placement owns its structure and descriptors. Immutable bytes may be shared. A private edit, materialization and verification each close their temporary owners on every exit.
 - **Visibility.** Phase 1 takes no paths or host configuration. Language rules decide lexical and import visibility. Report missing host evidence as `missing-context`. Add configured environments and remote import target following with the module adapters. Printing cannot grant access to hidden locals or silently redirect a reference.
 
@@ -68,7 +73,7 @@ Start with TypeScript, Python and Rust as each becomes supported. Add Go and Jav
 | Forward spelling followed by a declaration | A fresh name view has the address. The old snapshot stays unresolved and `before.$equals(current)` holds. A declaration in an unrelated module changes neither |
 | Copy a function beneath a shadowing declaration | Its parameter reads follow the copy. Its free references keep their targets. New spellings bind at the destination. Refuse unprintable capture |
 | New shadow at a retained usage | Its original target remains. Require a legal spelling for that target or a capture refusal |
-| Later transform pass fails | Restore the state before this transform transaction, including earlier unrelated staging |
+| Later operation in one transaction fails | Restore the state before this transform transaction, including earlier unrelated staging |
 | `outputs` cannot express a surviving target | Reject that preview only. Different `outputs` can still be tried |
 | Interceptor skips or a later write fails | Abort the save, reverse this attempt’s writes, preserve unsaved changes and report any unrecovered paths |
 | Removed target replaced at the same name and route | Its old address is refused. A retained usage reports `retired-target`. Only a fresh occurrence can bind to the new declaration |
@@ -81,7 +86,9 @@ These tasks run alongside the numbered phase tasks. Each has a single owner in t
 
 Start this work with the first plan’s census. Phase 3 extends these fixtures to modules and Phase 4 reuses them for edits. The first cases can come before the census if they identify each site by its label and byte interval alone. Add the slot route, list index, role and namespace once the census has settled them, because slot names are still changing.
 
-- [x] Extend `packages/tools/tests/__fixtures__/project/` from the three initial cases. Retain their labels, UTF-8 intervals and negative controls. Check node-valued `at` sites, namespaces, shared addresses with different namespace roles, overlapping declarations and writes, and names the language supplies. Compare stable labels, never addresses across runs. Take the stored reasons from the [calls](../specs/2026-12-22-project-phase1-calls.md#the-reasons), with a case for each but `retired-target`, which needs an edit, and `unclassified`, which is never the right answer. Keep expectations independent of generated tables and server output.
+- [x] Extend `packages/tools/tests/__fixtures__/project/` from the three initial cases. Retain their labels, UTF-8 intervals and negative controls. Check the labeled sites, namespaces, shared addresses with different namespace roles, overlapping declarations and writes, and names the language supplies. Compare stable labels, never addresses across runs. Take the stored reasons from the [calls](../specs/2026-12-22-project-phase1-calls.md#the-reasons), with a case for each but `retired-target`, which needs an edit, and `unclassified`, which is never the right answer. Keep expectations independent of generated tables and server output.
+
+- [ ] Adapt the fixture comparator to read the returned node directly and its `$unresolved` diagnostic. Keep existing site labels and internal access evidence as independent expectations. Compare optional access tests only when the grammar advertises the feature. Preserve the lexical oracle even when no access classifier exists.
 - [ ] Add scope, internal slot route and physical list index as the census settles them, a contribution placed with `in`, and an edit that retires a target. Check one result per matching occurrence, in contribution and tree order.
 - [x] In `packages/tools/src/__tests__/project-oracle.test.ts` start with Rust shadowing, a Python closure and a TypeScript overload. Deliberately add a wrong declaration with the same spelling, remove one inverse reference and turn an unclassified site into a success. Run `pnpm exec vitest run packages/tools/src/__tests__/project-oracle.test.ts`. Require each mismatch to name the fixture and site.
 - [x] Implement the comparison and position normalization in `packages/tools/src/scripts/project-oracle.ts`. Include a non-ASCII identifier, CRLF and a partial overload response. Compare complete site sets. Count scope exclusions, unresolved reasons, missing server answers, partial answers and disagreements separately. Re-run the negative controls, restore the correct expectations and require a clean result before committing.
@@ -110,7 +117,7 @@ Use the [four-PR sequence](2026-12-18-textref-rendered-text.md#pull-requests) an
 The first plan covers the native resolver and JavaScript bridge. Expose the public Rust client after the [Rust API prerequisites](2026-12-10-rust-api.md) supply public views on the integrated TextRef owner. This does not make Rust transforms part of Phase 4.
 
 - [ ] In `rust/crates/sittir-parity-tests/tests/public_project.rs` write a consumer that opens a one-language project without napi. Compare scopes, declaration nodes, address equality, usage roles, subtree selection, free names and diagnostics with the JavaScript fixtures. Run `cargo test -p sittir-parity-tests --no-default-features --features arena --test public_project` and record the missing public capability.
-- [ ] Propose the equivalents of admission, typed opaque references and node-based reference search in `rust/crates/sittir-core/src/api/project.rs` and export through `api/mod.rs`. Keep hypothetical lookup private. Verify a closed or foreign project, a retired target, a replaced site and a donor released after admission. Test configured links as Phase 3 lands.
+- [ ] Propose the equivalents of admission, typed opaque references and query predicates over admitted occurrences in `rust/crates/sittir-core/src/api/project.rs` and export through `api/mod.rs`. Keep hypothetical lookup private. Verify a closed or foreign project, a retired target, a replaced site and a donor released after admission. Test configured links as Phase 3 lands.
 - [ ] Rerun the consumer and `cargo test --workspace`. Confirm that a default client compiles without the addon feature. Compare fixture labels across the surfaces and commit the public API, documentation and parity tests together.
 
 ### Pinned emitter
@@ -126,7 +133,7 @@ The printer must be available in a completed earlier revision before the emitter
 
 | Decision | Witness and proposed disposition | Blocks |
 | --- | --- | --- |
-| Public surface and result shapes | Review declaration selection, registration lists, the draft callback and refusal details on one-root and two-module examples. Preserve `engine.project(node)` for projection. | Public API commits for each phase |
+| Public surface and result shapes | Review generated predicate types, feature availability, registration lists, edit conflict diagnostics and refusal details on one-root and two-module examples. Preserve `engine.project(node)` for projection. | Public API commits for each phase |
 | Output and configuration defaults | Prove the reverse mapping for each supported form. Require explicit `outputs` or configuration when the project cannot choose safely. Decide how repeated disk admission works. | The affected adapter and disk overload |
 | Removing files after a failed save | A rollback removes the files the attempt created ([rule](../specs/2026-12-22-project-context-design.md)). A single failed create [removes nothing by path](2026-11-10-native-file-io-and-format-batch.md), because another process may have replaced the file. Decide which holds for a batch, or how it proves that a file is still its own. | The batch save |
 | Running language servers on the corpora | A server needs a project's configuration and dependencies. The corpus plan [installs and checks out nothing](2026-12-09-corpus-reference-per-grammar.md) that it fetches. Decide whether the oracle job may, and which server versions to pin. | The corpus comparison only. The labeled cases need no server. |

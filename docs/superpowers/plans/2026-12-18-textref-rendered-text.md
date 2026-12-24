@@ -1,8 +1,8 @@
 # TextRef rendering and exclusive ownership implementation plan
 
-**Goal** — Give each structural allocation and each TextRef descriptor one owner. Count references only to backing entries. Let callers choose whether to return an independent result or update the current tree. Reuse compatible text and release displaced records before a successful update returns.
+**Goal** — Give each structural allocation and each TextRef descriptor one owner. Count references only to backing entries. Let callers choose whether to return an independent result or update the current tree. Reuse compatible text and release displaced records before a successful publication returns.
 
-**Architecture** — Both operations use the same sparse JS draft, validation and bound builders. After a successful callback, `$with` publishes an independent copy of the selected receiver with its changes. `$update` applies the staged changes to the current owner in one commit. Each placement owns its structure, side bindings and cache. A live input read is optional. The native writer reuses safe spans, publishes complete output synchronously and finishes skipped text relocation and whole-root teardown in bounded turns on the owning thread.
+**Architecture** — Both operations use the same sparse JS draft, validation and bound builders. After a successful callback, `$with` publishes an independent copy of the selected receiver with its changes. `$update` applies changes to the current owner in one commit at the outer boundary. Each placement owns its structure, side bindings and cache. A live input read is optional. The native writer reuses safe spans, publishes complete output synchronously and finishes skipped text relocation and whole-root teardown in bounded turns on the owning thread.
 
 **Stack** — TypeScript, generated grammar packages, Rust, Node-API, Vitest and Cargo. Use the toolchains pinned by the checkout. The baseline requires Node ≥24.12.0 and pins pnpm 10.32.1.
 
@@ -20,7 +20,8 @@ Choose the operation at entry. Both callbacks receive `(draft, build)`. Ignore s
 | --- | --- | --- |
 | `$with(callback)` | Publish a new owner containing the entire final receiver. Return its root. The original owner and views remain usable. | Return the identical receiver, even for a borrowed child. |
 | `$with.slot(value)` and standalone `$trivia.with(...)` | Use the same independent publication as `$with(callback)`. | Follow the direct operation’s validation rules. |
-| `$update(callback)` | [Update the existing owner](../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner). Return `void`. All aliases of the root see the commit. Reacquire child views. | Return `void` and preserve the current views and read. |
+| `$update(callback)` | [Update the existing owner](../specs/2026-12-16-textref-rendered-text-design.md#updating-an-existing-owner). Return `void`. All aliases of the root see the outer commit. Reacquire child views. | Return `void` and preserve the current views and read. |
+| `$replaceWith`, `$remove`, `$insertBefore`, `$insertAfter` | Edit the saved incoming edge with the same writer. Return `void`. | Insertion of zero items on a valid edge preserves the input. |
 
 Retire the proposed public `$edit` namespace. Use [ordinary draft arrays](#5-stage-edits-by-occurrence) inside either callback and assign `undefined` to clear an optional slot. Draft list and trivia changes follow the enclosing operation. No `$update.slot` variant.
 
@@ -31,6 +32,15 @@ Exercise the following invariants in steps 5–10 and 15.
 - Replace one fixed-width item in a live 6,400-item fixture through each operation. For `$update` require the same run, 6,399 unchanged sibling addresses and immediate release of the removed subtree. Resize the run separately. Transfer each surviving edge once. For `$with` require disjoint structure, one complete final run and an intact input. Verify equal edited values and rendered bytes.
 - Distinguish a draft assignment from an owner commit. Replacing a draft binding immediately drops the draft’s old use. Only `$update` replaces a live receiver slot. Publish changes to any moving input with the result. Stage all fallible work before the first live write. Record the cost of the first edit with unfinished text relocation separately from a clean edit.
 - Before reusing an address, verify that no outstanding cursor or replacement target can follow it, including a table projected by an unchanged sibling. Force reuse and check all prior views and input lookups. Preserve unaffected bytes and independently materialized positions.
+
+## Occurrence edits and publication
+
+**Follow-up to the switch, 2026-12-23.** Use the [occurrence rules](../specs/2026-12-16-textref-rendered-text-design.md#edits-at-an-occurrence) for the new operations. Standalone behavior and the existing switch checkpoints stay in force. Reuse steps 3, 5 and 7. Deliver the editor integration with the [query terminal work](2026-12-22-native-queries.md#project-predicates-and-batched-iteration), then exercise the same boundary in the [project candidate](2026-12-22-project-modules.md#task-7--stage-private-updates-and-preserve-established-targets).
+
+- [ ] In the node surface, generated accessors and editor tests, start with indistinguishable siblings behind a wrapper. Replace the second via navigation, a list iterator and a filtered query on separate inputs. Assert identical routes, exact bytes, comments and no parent fields. Check root, standalone root-list item, expired and missing routes. The list's own draft must still work.
+- [ ] Add incoming-edge writes to the existing owner writer. Implement optional clearing, replacement with a different admitted kind and insertion on both sides. Reject required removal, incompatible replacement, insertions on singletons and a final list below minimum. Test adjacent removals, repeated before/after inserts, mixed parents, unchanged siblings and nested retained, moved, copied or dropped children.
+- [ ] Stage against one token through an outer iteration. Keep ordinary reads on the original tree. Assert immediate draft and builder expiry after each callback, even on failure. Count zero commits before outer exit, one per changed owner afterwards and none for no writes, conflict, throw or thenable. Check reentrant writes, disposal, stale inputs and a failure on the last page. Verify no live edit on an aborted project candidate.
+- [ ] In both storages run the draft, capability and query suites. Force address reuse after success and verify old children and suspended queries expire. Inject failure before the swap, check original views and allocation counts, and rerun the 6,400-item point edit and resize to exclude a full copy or rebuild per match.
 
 ## Start here
 
