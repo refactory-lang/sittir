@@ -6,7 +6,9 @@ import type { Rule } from '@sittir/model/rule';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { stampAutomaticVariants } from '../../dsl/automatic-variants.ts';
 import { predictedSymbolSourceOf } from '../../dsl/symbol-table.ts';
-import { emitTests } from '../test.ts';
+import { nodeTestsEmitInput } from '../test.ts';
+import { printValueExpression } from '../value-expression.ts';
+import type { NodeTestCase } from '../inputs/tests.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
@@ -79,50 +81,50 @@ function commentNodeMap(): NodeMapWithIdTables {
 	});
 }
 
-describe('emitTests sub-factories', () => {
-	it('emits a sub-factories describe block with one test per sub-factory', () => {
-		const { nodeMap, generatedIdTables } = commentNodeMap();
-		const text = emitTests({ grammar: 'synth', nodeMap, generatedIdTables });
+const built = (each: NodeTestCase): string => {
+	const [first] = each.statements;
+	return first?.kind === 'boundValue' ? printValueExpression(first.value) : '';
+};
 
-		expect(text).toContain("describe('comment sub-factories'");
-		expect(text).toContain('ir.comment.doc(');
-		expect(text).toContain('ir.comment.plain(');
-		expect(text).toContain("it('doc builds the parent'");
-		expect(text).toContain('expect(node.$render!().length).toBeGreaterThan(0);');
+const assertsText = (cases: readonly NodeTestCase[]): boolean => cases.some((each) => each.statements.some((statement) => statement.kind === 'expectation' && statement.matcher.kind === 'toBeGreaterThanZero'));
+
+const casesOf = (config: Parameters<typeof nodeTestsEmitInput>[0], title: string): readonly NodeTestCase[] => nodeTestsEmitInput(config).blocks.find((block) => block.title === title)?.cases ?? [];
+
+describe('node test sub-factories', () => {
+	it('states one case per sub-factory in a sub-factories block', () => {
+		const { nodeMap, generatedIdTables } = commentNodeMap();
+		const cases = casesOf({ grammar: 'synth', nodeMap, generatedIdTables }, 'comment sub-factories');
+
+		expect(cases.map((each) => each.title)).toEqual(['doc builds the parent', 'plain builds the parent']);
+		expect(built(cases[0]!)).toContain('ir.comment.doc(');
+		expect(built(cases[1]!)).toContain('ir.comment.plain(');
+		expect(assertsText(cases)).toBe(true);
 	});
 
-	it('pins a known-failing sub-factory case with it.skip and a reason comment', () => {
+	it('states the reason on a known-failing sub-factory case', () => {
 		const { nodeMap, generatedIdTables } = commentNodeMap();
-		const text = emitTests({
-			grammar: 'synth',
-			nodeMap,
-			generatedIdTables,
-			expectTestFailures: { 'comment.doc': 'render omits doc marker' }
-		});
+		const cases = casesOf({ grammar: 'synth', nodeMap, generatedIdTables, expectTestFailures: { 'comment.doc': 'render omits doc marker' } }, 'comment sub-factories');
 
-		expect(text).toContain('// known-failing: render omits doc marker');
-		expect(text).toContain("it.skip('doc builds the parent'");
+		expect(cases.map((each) => each.knownFailure)).toEqual(['render omits doc marker', undefined]);
 	});
 
 	it('asserts a non-empty render only for a kind whose render writes text', () => {
 		const { nodeMap, generatedIdTables } = commentNodeMap();
-		const sections = (bodies: Parameters<typeof emitTests>[0]['renderBodies']) =>
-			emitTests({ grammar: 'synth', nodeMap, generatedIdTables, renderBodies: bodies }).split("describe('").filter((section) => section.startsWith('comment'));
+		const sections = (renderBodies: Parameters<typeof nodeTestsEmitInput>[0]['renderBodies']) =>
+			nodeTestsEmitInput({ grammar: 'synth', nodeMap, generatedIdTables, renderBodies }).blocks.filter((block) => block.title.startsWith('comment'));
 		const layoutOnly = new Map([['comment', [...tokenSeam('\n'), ...slot('content')]], ['comment_doc', tokenSeam('\n')], ['comment_plain', tokenSeam('\n')]]);
-		for (const section of sections(layoutOnly)) expect(section).not.toContain('toBeGreaterThan(0)');
+		for (const section of sections(layoutOnly)) expect(assertsText(section.cases)).toBe(false);
 		const written = new Map([['comment', [...text('//'), ...slot('content')]]]);
-		expect(sections(written).join('')).toContain('expect(node.$render!().length).toBeGreaterThan(0);');
+		expect(assertsText(sections(written).flatMap((section) => section.cases))).toBe(true);
 	});
 });
 
-describe('emitTests sub-factories under a choice of arms', () => {
+describe('node test sub-factories under a choice of arms', () => {
 	it("fills the slot the parent's arm needs beside the sub-factory's slot", async () => {
 		const { nodeMap, generatedIdTables } = assemblePredicted(await evaluatePackage(grammarPackage('csharp')));
-		const section = emitTests({ grammar: 'csharp', nodeMap, generatedIdTables })
-			.split("describe('")
-			.find((text) => text.startsWith('recursive_pattern sub-factories'));
-		const cases = section?.split("it('").slice(1) ?? [];
-		expect(cases.map((text) => text.slice(0, text.indexOf("'")))).toEqual(['discard builds the parent', 'parenthesizedVariableDesignation builds the parent']);
-		for (const text of cases) expect(text).toMatch(/\b(positionalPatternClause|propertyPatternClause):/);
+		const cases = casesOf({ grammar: 'csharp', nodeMap, generatedIdTables }, 'recursive_pattern sub-factories');
+
+		expect(cases.map((each) => each.title)).toEqual(['discard builds the parent', 'parenthesizedVariableDesignation builds the parent']);
+		for (const each of cases) expect(built(each)).toMatch(/\b(positionalPatternClause|propertyPatternClause):/);
 	}, FULL_PIPELINE_TIMEOUT);
 });

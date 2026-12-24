@@ -1,4 +1,3 @@
-import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { NodeTestBlock, NodeTestCase, NodeTestMatcher, NodeTestStatement, NodeTestsEmitInput } from './inputs/tests.ts';
 import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import {
@@ -13,7 +12,6 @@ import {
 	nullishValue,
 	numberValue,
 	objectValue,
-	printValueExpression,
 	spreadValue,
 	stringValue,
 	valueOfKindType
@@ -238,75 +236,6 @@ export function nodeTestsEmitInput(config: EmitTestsConfig): NodeTestsEmitInput 
 	}
 
 	return { blocks, untested: [...new Set(unbuilt)] };
-}
-
-export function emitTests(config: EmitTestsConfig): string {
-	return nodeTestsText(nodeTestsEmitInput(config));
-}
-
-function matcherText(matcher: NodeTestMatcher): string {
-	switch (matcher.kind) {
-		case 'toBe':
-			return `.toBe(${printValueExpression(matcher.value)})`;
-		case 'toBeDefined':
-			return '.toBeDefined()';
-		case 'toBeGreaterThanZero':
-			return '.toBeGreaterThan(0)';
-		case 'toContain':
-			return `.toContain(${asciiJson(matcher.text)})`;
-		case 'notToThrow':
-			return '.not.toThrow()';
-	}
-}
-
-function statementText(statement: NodeTestStatement): string {
-	switch (statement.kind) {
-		case 'boundValue':
-			return `    const ${statement.name} = ${printValueExpression(statement.value)};`;
-		case 'expectation':
-			return `    expect(${printValueExpression(statement.actual)})${matcherText(statement.matcher)};`;
-		case 'builtNodeCheck':
-			return `    expectBuiltNode(${statement.node});`;
-	}
-}
-
-const titleText = (title: string): string => printValueExpression(stringValue(title));
-
-function blockLines(block: NodeTestBlock): string[] {
-	const cases = block.cases.flatMap((each) => [
-		...(each.knownFailure === undefined ? [] : [`  // known-failing: ${each.knownFailure}`]),
-		`  it${each.knownFailure === undefined ? '' : '.skip'}(${titleText(each.title)}, () => {`,
-		...each.statements.map(statementText),
-		'  });'
-	]);
-	const head = block.knownFailure === undefined ? [`describe(${titleText(block.title)}, () => {`] : [`// known-failing: ${block.knownFailure}`, `describe.skip(${titleText(block.title)}, () => {`];
-	return [...head, ...cases, '});', ''];
-}
-
-function nodeTestsText(input: NodeTestsEmitInput): string {
-	return [
-		GENERATED_HEADER,
-		"import { describe, it, expect } from 'vitest';",
-		"import { createEngine } from '@sittir/common';",
-		"import { sharedEngine } from '@sittir/common/testing';",
-		"import { isNode, Source, sourceOf } from '@sittir/common/utils';",
-		"import language from '../src/index.ts';",
-		'',
-		"const engines = { record: await sharedEngine(() => createEngine(language)), object: await sharedEngine(() => createEngine(language, { nodeStorage: 'object' })) };",
-		'const TSKindId = engines.record.kinds;',
-		'',
-		'function expectBuiltNode(node: object): void {',
-		'  expect(sourceOf(node)).toBe(Source.Factory);',
-		"  expect('$source' in node).toBe(false);",
-		'  expect(isNode(node)).toBe(true);',
-		'  expect(isNode(Object.fromEntries(Object.entries(node)))).toBe(false);',
-		'}',
-		'',
-		...(input.untested.length === 0 ? [] : ['// Untested: no builder call builds the child each needs', ...input.untested.map((entry) => `//   ${entry}`), '']),
-		"describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => {",
-		...input.blocks.flatMap(blockLines),
-		'});'
-	].join('\n');
 }
 
 function branchBlocks(

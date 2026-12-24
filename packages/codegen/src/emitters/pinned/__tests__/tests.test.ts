@@ -27,6 +27,7 @@ const input: NodeTestsEmitInput = {
 						{ kind: 'boundValue', name: 'node', value: call(member(name('ir'), 'word'), { kind: 'assertedValue', expression: { kind: 'stringValue', value: 'test' }, type: 'never' }) },
 						{ kind: 'expectation', actual: member(name('node'), '$type'), matcher: { kind: 'toBe', value: member(name('TSKindId'), 'Word') } },
 						{ kind: 'builtNodeCheck', node: 'node' },
+						{ kind: 'boundValue', name: 'seated', value: call(member({ kind: 'assertedValue', expression: name('node'), type: 'any' }, 'content')) },
 						{ kind: 'expectation', actual: { kind: 'arrowValue', parameters: [], body: call({ kind: 'nonNullValue', expression: member(name('node'), '$render') }) }, matcher: { kind: 'notToThrow' } }
 					]
 				},
@@ -78,6 +79,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.word('test' as never);
 			expect(node.$type).toBe(TSKindId.Word);
 			expectBuiltNode(node);
+			const seated = (node as any).content();
 			expect(() => node.$render!()).not.toThrow();
 		});
 		// known-failing: reads nothing

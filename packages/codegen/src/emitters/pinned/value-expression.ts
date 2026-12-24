@@ -8,13 +8,14 @@ export interface VerbatimValues {
 export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValues): Expression {
 	const { id, dot, call, str, num, key } = codeKit(t);
 	const again = (inner: ValueExpression): Expression => valueNodeOf(t, inner, verbatim);
+	const receiver = (inner: ValueExpression) => (inner.kind === 'assertedValue' || inner.kind === 'nullishValue' ? t.parenthesizedExpression.sequence(again(inner)) : again(inner));
 	switch (value.kind) {
 		case 'nameValue':
 			return id(value.name);
 		case 'memberValue':
 			return value.optional === true
-				? t.memberExpression({ object: again(value.object) as never, operator: '?.', property: value.property })
-				: dot(again(value.object) as Parameters<typeof dot>[0], value.property);
+				? t.memberExpression({ object: receiver(value.object) as never, operator: '?.', property: value.property })
+				: dot(receiver(value.object) as Parameters<typeof dot>[0], value.property);
 		case 'callValue':
 			return value.optional === true
 				? t.callExpression.member({ function: again(value.callee) as never, arguments: t.arguments(...(value.arguments.map(again) as never[])) })

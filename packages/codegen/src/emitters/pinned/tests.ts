@@ -1,6 +1,6 @@
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
 import type { NodeTestBlock, NodeTestCase, NodeTestMatcher, NodeTestStatement, NodeTestsEmitInput } from '../inputs/tests.ts';
-import { arrowValue, assertedValue, callValue, dottedValue, memberValue, nameValue, objectValue, stringValue } from '../value-expression.ts';
+import { arrowValue, callValue, dottedValue, memberValue, nameValue, objectValue, stringValue } from '../value-expression.ts';
 import type { ValueExpression } from '../inputs/value-expression.ts';
 import { codeKit, pinnedGapsOf, type B, type Expression } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
@@ -57,8 +57,11 @@ export function emitNodeTests(builders: B, input: NodeTestsEmitInput, pin: strin
 		knownFailure === undefined ? node : node.$trivia.leading(note(`known-failing: ${knownFailure}`));
 	const testCase = (each: NodeTestCase) =>
 		reasoned(titled(skippable('it', each.knownFailure), each.title, thunk(each.statements.map(stated))), each.knownFailure);
-	const described = (block: NodeTestBlock) =>
-		reasoned(titled(skippable('describe', block.knownFailure), block.title, thunk(block.cases.map(testCase))), block.knownFailure);
+	const described = (block: NodeTestBlock, index: number) => {
+		const node = titled(skippable('describe', block.knownFailure), block.title, thunk(block.cases.map(testCase)));
+		const leading = [...(index === 0 ? [] : ['\n\n']), ...(block.knownFailure === undefined ? [] : [note(`known-failing: ${block.knownFailure}`)])];
+		return leading.length === 0 ? node : node.$trivia.leading(...leading);
+	};
 
 	const awaited = (expression: ValueExpression) => t.awaitExpression(value(expression) as never);
 	const engine = (options?: ValueExpression) =>
@@ -90,7 +93,7 @@ export function emitNodeTests(builders: B, input: NodeTestsEmitInput, pin: strin
 
 	const construction = t.arrowFunction.callSignature({
 		parameters: t.formalParameters(
-			t.formalParametersElements(t.requiredParameter({ name: '_' }), t.requiredParameter({ name: t.objectPattern(t.pairPattern({ key: 'build', value: 'ir' })) }))
+			t.formalParametersElements(t.requiredParameter({ name: '_' }), t.requiredParameter({ name: t.lhsExpression(t.objectPattern(t.pairPattern({ key: 'build', value: 'ir' }))) }))
 		),
 		body: t.statementBlock(...input.blocks.map(described))
 	});
@@ -110,7 +113,7 @@ export function emitNodeTests(builders: B, input: NodeTestsEmitInput, pin: strin
 			engines.$trivia.leading('\n\n'),
 			constant('TSKindId', value(memberValue(memberValue(source('engines'), 'record'), 'kinds'))),
 			expectBuiltNode.$trivia.leading('\n\n'),
-			input.untested.length === 0 ? suite.$trivia.leading('\n\n') : suite.$trivia.leading('\n\n', note(UNTESTED), ...input.untested.map((entry) => note(`  ${entry}`)))
+			input.untested.length === 0 ? suite.$trivia.leading('\n\n') : suite.$trivia.leading('\n\n', note(UNTESTED), ...input.untested.map((entry) => note(`  ${entry}`)), '\n\n')
 		]
 	});
 	return { root, diagnostics: [] };

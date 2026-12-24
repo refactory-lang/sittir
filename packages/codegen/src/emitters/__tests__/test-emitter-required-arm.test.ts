@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { assemblePredicted, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
 import { slot } from '@sittir/model/render-body';
-import { emitTests } from '../test.ts';
+import { nodeTestsEmitInput } from '../test.ts';
+import { printValueExpression } from '../value-expression.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });
 const str = (value: string) => ({ type: 'STRING', value });
@@ -23,11 +24,10 @@ const assembled = (host: unknown) =>
 
 const builtChild = (host: unknown): string => {
 	const { nodeMap, generatedIdTables } = assembled(host);
-	const line = emitTests({ grammar: 'synth', nodeMap, generatedIdTables })
-		.split('\n')
-		.find((candidate) => candidate.includes('ir.outer('));
-	expect(line).toBeDefined();
-	return line!;
+	const block = nodeTestsEmitInput({ grammar: 'synth', nodeMap, generatedIdTables }).blocks.find((each) => each.title === 'outer');
+	const first = block?.cases[0]?.statements[0];
+	expect(first?.kind).toBe('boundValue');
+	return first?.kind === 'boundValue' ? printValueExpression(first.value) : '';
 };
 
 describe('the generated test of a kind holding a child with a required choice', () => {
@@ -61,9 +61,8 @@ describe('the generated test of a kind holding a child with a required choice', 
 	it('asserts a non-empty render for a kind whose required arm writes text', () => {
 		const { nodeMap, generatedIdTables } = assembled(choice(seq(field('first'), field('second')), field('other')));
 		const renderBodies = new Map([['host', [...slot('first'), ...slot('second'), ...slot('other')]]]);
-		const section = emitTests({ grammar: 'synth', nodeMap, generatedIdTables, renderBodies })
-			.split("describe('")
-			.find((candidate) => candidate.startsWith('host'));
-		expect(section).toContain('expect(rendered.length).toBeGreaterThan(0);');
+		const block = nodeTestsEmitInput({ grammar: 'synth', nodeMap, generatedIdTables, renderBodies }).blocks.find((each) => each.title === 'host');
+		const render = block?.cases.find((each) => each.title === 'render produces non-empty string');
+		expect(render?.statements.map((statement) => (statement.kind === 'expectation' ? statement.matcher.kind : statement.kind))).toContain('toBeGreaterThanZero');
 	});
 });

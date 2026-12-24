@@ -9297,55 +9297,6 @@ The structure table the emitter recorded while emitting builders: each emitted c
  */
 ```
 
-### `packages/codegen/src/emitters/test.ts::emitTests`
-
-An alias kind gets no test of its own: it is not on `ir`, and every parent test that seats one exercises its builder.
-
-Every node a test builds passes through the file's `expectBuiltNode`: `sourceOf` gives `Factory`, it has no `$source` member, `isNode` takes it, and its string-key twin (`Object.fromEntries(Object.entries(node))`), the same keys without the stamp, is no node. That pins the node fact for every built kind of the grammar.
-
-#### body
-
-```text
-// Use catalog kinds (parser-symbol universe) as the basis for kindEntries.
-// TSGrammar-only kinds (no parser symbol) are excluded from the catalog
-// and therefore have no factory to test.
-```
-
-#### body
-
-```text
-// Branch/container/polymorph tests
-```
-
-#### body
-
-```text
-// TSGrammar-only kinds (no parser symbol — tree-sitter inlined) can
-// never appear at runtime; no factory was emitted for them, so no test.
-```
-
-```text
-// synthesised group or skipped kind
-```
-
-#### body
-
-```text
-// Skip kinds whose irKey isn't a valid JS identifier — those are
-// anonymous tokens that surface as leaves but can't be accessed
-// via `ir.<key>(...)` syntax. The external externals-inheritance
-// pass surfaces new such kinds for grammars that declare them.
-```
-
-#### body
-
-```text
-// Known-failing kind (`expectTestFailures:` in grammar.sittir.ts): emit the
-// tests into a scratch buffer, then splice them in as `describe.skip`
-// with the declared reason. Skipping at the describe level (rather than
-// per-`it`) keeps the override surface to one kind→reason entry.
-```
-
 ### `packages/codegen/src/emitters/test.ts::rendersText`
 
 True when a kind's render writes non-whitespace text for the arguments the dummy machinery samples. A layout member (`layoutSymbolsOf`) writes none: its text is whitespace, and at a node's edge the engine writes it as a gap. A kind is read through its layout node, its slots and its body (`templates.ts::renderBodyOf`) alike, so a kind under a fold answers as the fold. Any other kind with no body is a leaf and writes its text; a body that `writesText` writes it directly; a supertype writes text when every subtype does; any other kind writes text when some slot of `minimalSlots` referenced in its body holds only values that write text. A cycle reads as `false`.
@@ -14935,6 +14886,53 @@ A value followed by `!`.
 
 Decides every block of a grammar's node tests from the node map: which kinds are tested, the arguments each builder is given and what is asserted. The values it states are data, so the text of the file is left to whatever writes it.
 
+An alias kind gets no test of its own: it is not on `ir`, and every parent test that seats one exercises its builder.
+
+Every node a test builds passes through the file's `expectBuiltNode`: `sourceOf` gives `Factory`, it has no `$source` member, `isNode` takes it, and its string-key twin (`Object.fromEntries(Object.entries(node))`), the same keys without the stamp, is no node. That pins the node fact for every built kind of the grammar.
+
+#### body
+
+```text
+// Use catalog kinds (parser-symbol universe) as the basis for kindEntries.
+// TSGrammar-only kinds (no parser symbol) are excluded from the catalog
+// and therefore have no factory to test.
+```
+
+#### body
+
+```text
+// Branch/container/polymorph tests
+```
+
+#### body
+
+```text
+// TSGrammar-only kinds (no parser symbol — tree-sitter inlined) can
+// never appear at runtime; no factory was emitted for them, so no test.
+```
+
+```text
+// synthesised group or skipped kind
+```
+
+#### body
+
+```text
+// Skip kinds whose irKey isn't a valid JS identifier — those are
+// anonymous tokens that surface as leaves but can't be accessed
+// via `ir.<key>(...)` syntax. The external externals-inheritance
+// pass surfaces new such kinds for grammars that declare them.
+```
+
+#### body
+
+```text
+// Known-failing kind (`expectTestFailures:` in grammar.sittir.ts): emit the
+// tests into a scratch buffer, then splice them in as `describe.skip`
+// with the declared reason. Skipping at the describe level (rather than
+// per-`it`) keeps the override surface to one kind→reason entry.
+```
+
 ### `packages/codegen/src/emitters/factories.ts::valueStorageValue`
 
 The value a slot stores for a fixed text: the kind id where the slot stores ids, else the text.
@@ -14942,3 +14940,7 @@ The value a slot stores for a fixed text: the kind id where the slot stores ids,
 ### `packages/codegen/src/emitters/factories.ts::kindEnumTextValue`
 
 The value a kind-enum slot takes for a bare text with no value in hand: the generated tests read a slot's first text without walking its values, so the text is matched against the catalog's literal entries and is kept as a string where none spells it. It is the one place a text match is the lookup; every value-bearing site goes through `valueKindIdExpr`.
+
+### `packages/codegen/src/emitters/pinned/tests.ts::emitNodeTests`
+
+Builds `tests/nodes.test.ts` from its emit input: the imports, the two engines and `expectBuiltNode`, which every grammar spells the same way, then one `describe` per block inside a `describe.each` over the engines. The `build` parameter is destructured through an explicit `lhsExpression`, because the parameter builder does not choose that layer for a bare object pattern.
