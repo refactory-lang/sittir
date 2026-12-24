@@ -1297,8 +1297,22 @@ const _K22: readonly string[] = ['type_case', 'default_case'];
 const _K23: readonly string[] = ['communication_case', 'default_case'];
 const _K24: readonly string[] = ['send_statement', 'receive_statement'];
 const _K25: readonly string[] = ['call_expression_arm1', 'call_expression_arm2'];
-const _K26: readonly string[] = ['trailingComma'];
-const _K27: readonly string[] = [
+const _K26: readonly string[] = [
+	'generic_type',
+	'qualified_type',
+	'struct_type',
+	'interface_type',
+	'array_type',
+	'slice_type',
+	'map_type',
+	'channel_type_bidirectional',
+	'channel_type_send_only',
+	'function_type',
+	'negated_type',
+	'parenthesized_type'
+];
+const _K27: readonly string[] = ['trailingComma'];
+const _K28: readonly string[] = [
 	'map_type',
 	'slice_type',
 	'array_type',
@@ -1307,7 +1321,7 @@ const _K27: readonly string[] = [
 	'generic_type',
 	'qualified_type'
 ];
-const _K28: readonly string[] = [
+const _K29: readonly string[] = [
 	'unary_expression',
 	'binary_expression',
 	'selector_expression',
@@ -1346,11 +1360,11 @@ const _K28: readonly string[] = [
 	'parenthesized_expression',
 	'literal_value'
 ];
-const _K29: readonly string[] = ['interpreted_string_literal_content'];
-const _K30: readonly string[] = ['parameter_declaration', 'variadic_parameter_declaration'];
-const _K31: readonly string[] = ['type_spec', 'type_alias'];
-const _K32: readonly string[] = ['method_elem', 'type_elem'];
-const _K33: readonly string[] = [
+const _K30: readonly string[] = ['interpreted_string_literal_content'];
+const _K31: readonly string[] = ['parameter_declaration', 'variadic_parameter_declaration'];
+const _K32: readonly string[] = ['type_spec', 'type_alias'];
+const _K33: readonly string[] = ['method_elem', 'type_elem'];
+const _K34: readonly string[] = [
 	'unary_expression',
 	'binary_expression',
 	'selector_expression',
@@ -1389,8 +1403,8 @@ const _K33: readonly string[] = [
 	'parenthesized_expression',
 	'variadic_argument'
 ];
-const _K34: readonly string[] = ['literal_element', 'keyed_element'];
-const _K35: readonly string[] = ['pointer_type', 'qualified_type', 'generic_type'];
+const _K35: readonly string[] = ['literal_element', 'keyed_element'];
+const _K36: readonly string[] = ['pointer_type', 'qualified_type', 'generic_type'];
 const _S0: ReadonlyMap<string, string> = new Map([
 	['break', 'is a reserved word'],
 	['default', 'is a reserved word'],
@@ -3972,7 +3986,21 @@ export function coerceToTypeAssertionExpression(
 export function resolveTypeConversionExpression_type(
 	value: T.TypeConversionExpression.LooseConfig['type']
 ): Admit<T.TypeConversionExpression['_type']> {
-	return _resolveOne<T.Type>(value, _K9, _K11, undefined, _S0, 'TypeConversionExpression.type');
+	return _resolveOne<
+		| T.Identifier
+		| T.GenericType
+		| T.QualifiedType
+		| T.StructType
+		| T.InterfaceType
+		| T.ArrayType
+		| T.SliceType
+		| T.MapType
+		| T.ChannelTypeBidirectional
+		| T.ChannelTypeSendOnly
+		| T.FunctionType
+		| T.NegatedType
+		| T.ParenthesizedType
+	>(value, _K9, _K26, undefined, _S0, 'TypeConversionExpression.type');
 }
 
 export function resolveTypeConversionExpression_operand(
@@ -4060,7 +4088,7 @@ export function resolveCompositeLiteral_type(
 		| T.Identifier
 		| T.GenericType
 		| T.QualifiedType
-	>(value, _K9, _K27, undefined, _S0, 'CompositeLiteral.type');
+	>(value, _K9, _K28, undefined, _S0, 'CompositeLiteral.type');
 }
 
 export function resolveCompositeLiteral_body(
@@ -4137,7 +4165,7 @@ export function resolveLiteralElement_content(
 ): Admit<T.LiteralElement['_content']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.LiteralValue>(value, _K13, _K28, 'literal_value', _S0, 'LiteralElement.content')
+			_resolveOne<T.Expression | T.LiteralValue>(value, _K13, _K29, 'literal_value', _S0, 'LiteralElement.content')
 		),
 		[]
 	);
@@ -4160,7 +4188,7 @@ export function coerceToLiteralElement(input: T.LiteralElement.Loose): ReturnTyp
 					_resolveOne<T.Expression | T.LiteralValue>(
 						configFieldOr(input, 'content', () => input, TSKindId.LiteralElement),
 						_K13,
-						_K28,
+						_K29,
 						'literal_value',
 						_S0,
 						'LiteralElement.content'
@@ -4466,7 +4494,7 @@ export function coerceToInterpretedStringLiteral(
 	return F.buildInterpretedStringLiteral(
 		...(_resolveMany<T.InterpretedStringLiteralContent | T.EscapeSequence>(
 			_elems,
-			_K29,
+			_K30,
 			_super_escape_sequence
 		) as unknown as Parameters<typeof F.buildInterpretedStringLiteral>)
 	);
@@ -5507,7 +5535,7 @@ export function coerceToParameterListElements(
 		...(_listElements(
 			_elems,
 			undefined,
-			(els) => _resolveMany<T.ParameterDeclaration | T.VariadicParameterDeclaration>(els, _K0, _K30),
+			(els) => _resolveMany<T.ParameterDeclaration | T.VariadicParameterDeclaration>(els, _K0, _K31),
 			['parameter_declaration', 'variadic_parameter_declaration']
 		) as unknown as NonEmptyArray<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>)
 	);
@@ -5536,7 +5564,7 @@ export function coerceToTypeDeclarationElements(
 	const _elems = restItems(_rest);
 	return (F.buildTypeDeclarationElements as (...args: unknown[]) => ReturnType<typeof F.buildTypeDeclarationElements>)(
 		options,
-		...(_listElements(_elems, undefined, (els) => _resolveMany<T.TypeSpec | T.TypeAlias>(els, _K0, _K31), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.TypeSpec | T.TypeAlias>(els, _K0, _K32), [
 			'type_spec',
 			'type_alias'
 		]) as unknown as NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>)
@@ -5620,7 +5648,7 @@ export function coerceToInterfaceElems(...input: T.InterfaceElems.LooseArgs): Re
 	const _elems = restItems(_rest);
 	return (F.buildInterfaceElems as (...args: unknown[]) => ReturnType<typeof F.buildInterfaceElems>)(
 		options,
-		...(_listElements(_elems, undefined, (els) => _resolveMany<T.MethodElem | T.TypeElem>(els, _K0, _K32), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.MethodElem | T.TypeElem>(els, _K0, _K33), [
 			'method_elem',
 			'type_elem'
 		]) as unknown as NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>)
@@ -5800,7 +5828,7 @@ export function coerceToArgumentListElements(
 						_resolveMany<T.Expression | T.VariadicArgument>(
 							_v,
 							_K13,
-							_K33,
+							_K34,
 							undefined,
 							_S0,
 							'ArgumentListElements.items'
@@ -5926,7 +5954,7 @@ export function coerceToLiteralValueElements(
 	const _elems = restItems(_rest);
 	return (F.buildLiteralValueElements as (...args: unknown[]) => ReturnType<typeof F.buildLiteralValueElements>)(
 		options,
-		...(_listElements(_elems, undefined, (els) => _resolveMany<T.LiteralElement | T.KeyedElement>(els, _K0, _K34), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.LiteralElement | T.KeyedElement>(els, _K0, _K35), [
 			'literal_element',
 			'keyed_element'
 		]) as unknown as NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>)
@@ -6172,7 +6200,7 @@ export function resolveFieldDeclarationArm_type(
 		| T.Identifier
 		| T.QualifiedType
 		| T.GenericType
-	>(value, _K9, _K35, undefined, _S0, 'FieldDeclarationArm.type');
+	>(value, _K9, _K36, undefined, _S0, 'FieldDeclarationArm.type');
 }
 
 export function coerceToFieldDeclarationArm<const I extends T.FieldDeclarationArm.Loose>(
@@ -6195,7 +6223,7 @@ export function coerceToFieldDeclarationArm(
 		>(
 			configFieldOr(input, 'type', () => input, TSKindId.FieldDeclarationArm),
 			_K9,
-			_K35,
+			_K36,
 			undefined,
 			_S0,
 			'FieldDeclarationArm.type'

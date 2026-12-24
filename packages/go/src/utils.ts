@@ -1613,8 +1613,8 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_type',
 				'TypeConversionExpression.type',
-				'a built Type',
-				[1, 155, 157, 159, 160, 162, 163, 164, 167, 170, 172, 225, 264, 265, 266]
+				'buildIdentifier(\u2026)',
+				[1, 155, 157, 160, 162, 163, 164, 167, 170, 172, 225, 264, 265]
 			],
 			['_operand', 'TypeConversionExpression.operand', 'a built Expression', [206]]
 		],

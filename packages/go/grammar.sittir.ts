@@ -2,10 +2,15 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { FieldRule, GrammarRule, SeqRule } from '@sittir/model/grammar-json';
-import { copy, enrich, field, preference, reauthored, replace, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { copy, edit, enrich, field, prec, preference, reauthored, replace, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const GENERIC_TYPE_MISREAD = [
 	{ text: 'type C interface { ~pkg.List[int] }\n', form: ['~', { symbol: 'generic_type' }], kind: 'negated_type', read: 'generic_type' }
+] as const;
+
+const CONVERSION_MISREAD = [
+	{ text: 'package p\nvar q = *(*[]byte)(b)\n', form: ['*', { symbol: '_type' }, '(', { symbol: '_expression' }, ')'], kind: 'unary_expression', nodeText: '*(*[]byte)(b)' },
+	{ text: 'package p\nvar q = <-chan int(c)\n', form: ['<-', 'chan', { symbol: '_type' }, '(', { symbol: '_expression' }, ')'], kind: 'unary_expression', nodeText: '<-chan int(c)' }
 ] as const;
 
 export default grammar(enrich(base), wire({
@@ -49,6 +54,25 @@ export default grammar(enrich(base), wire({
 	rules: {
 		generic_type: reauthored('misreads-valid-syntax', GENERIC_TYPE_MISREAD, ($, original) =>
 			replace(original, '0', field('type', choice($._type_identifier, $.qualified_type)))
+		),
+		type_conversion_expression: reauthored('misreads-valid-syntax', CONVERSION_MISREAD, ($, original) =>
+			edit(original, {
+				'type:': choice(
+					prec.dynamic(-1, $._type_identifier),
+					$.generic_type,
+					$.qualified_type,
+					$.struct_type,
+					$.interface_type,
+					$.array_type,
+					$.slice_type,
+					$.map_type,
+					$.channel_type_bidirectional,
+					$.channel_type_send_only,
+					$.function_type,
+					$.negated_type,
+					$.parenthesized_type
+				)
+			})
 		)
 	},
 	edits: {

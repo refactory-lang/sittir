@@ -7833,8 +7833,25 @@ function withTypeConversionExpression(node: object, setter: string, args: readon
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type>) =>
-				rebuilt(node, handle, () => buildTypeConversionExpression$set(node, 'type', { type: value }))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						| T.Identifier
+						| T.GenericType
+						| T.QualifiedType
+						| T.StructType
+						| T.InterfaceType
+						| T.ArrayType
+						| T.SliceType
+						| T.MapType
+						| T.ChannelTypeBidirectional
+						| T.ChannelTypeSendOnly
+						| T.FunctionType
+						| T.NegatedType
+						| T.ParenthesizedType
+					>
+				) => rebuilt(node, handle, () => buildTypeConversionExpression$set(node, 'type', { type: value }))
 			);
 		case 'operand':
 			return applySetter(args, (value: Admit<NonNullable<T.TypeConversionExpression.Config>['operand']>) =>

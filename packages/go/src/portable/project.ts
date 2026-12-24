@@ -2111,6 +2111,15 @@ const read_items_241 = (node: any): any => {
 			return undefined;
 	}
 };
+const read_value_266 = (node: any): any => {
+	if (!isNode(node)) return undefined;
+	switch (node.$type) {
+		case 266:
+			return node.value();
+		default:
+			return undefined;
+	}
+};
 const read_content_220 = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
@@ -3440,6 +3449,275 @@ const open10 = (item: any): any => {
 const open11 = (item: any): any => {
 	if (!isNode(item)) return item;
 	switch (item.$type) {
+		case 149:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 150:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 151:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 153:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 159:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 164:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 166:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 167:
+			return opened(item, item.interfaceTypeGroup(), false);
+		case 179:
+			return opened(
+				item,
+				item.value(),
+				false,
+				read_value,
+				read_type,
+				read_interfaceTypeGroup_167,
+				read_type_164,
+				read_value_,
+				read_value_266
+			);
+		case 198:
+			return opened(
+				item,
+				item.value(),
+				false,
+				read_value,
+				read_type,
+				read_interfaceTypeGroup_167,
+				read_type_164,
+				read_value_,
+				read_value_266
+			);
+		case 199:
+			return opened(
+				item,
+				storedRead(item, nativeSlots[199]!.value!, 'value', '_value'),
+				false,
+				read_value,
+				read_type,
+				read_interfaceTypeGroup_167,
+				read_type_164,
+				read_value_,
+				read_value_266
+			);
+		case 201:
+			return opened(
+				item,
+				item.value(),
+				false,
+				read_value,
+				read_type,
+				read_interfaceTypeGroup_167,
+				read_type_164,
+				read_value_,
+				read_value_266
+			);
+		case 215:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 216:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 217:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 218:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 221:
+			return opened(
+				item,
+				storedRead(item, nativeSlots[221]!.value!, 'value', '_value'),
+				false,
+				read_value,
+				read_type,
+				read_interfaceTypeGroup_167,
+				read_type_164,
+				read_value_,
+				read_value_266
+			);
+		case 253:
+			return opened(
+				item,
+				storedRead(item, nativeSlots[253]!.value!, 'value', '_value'),
+				false,
+				read_value,
+				read_type,
+				read_interfaceTypeGroup_167,
+				read_type_164,
+				read_value_,
+				read_value_266
+			);
+		case 254:
+			return opened(
+				item,
+				storedRead(item, nativeSlots[254]!.value!, 'value', '_value'),
+				false,
+				read_value,
+				read_type,
+				read_interfaceTypeGroup_167,
+				read_type_164,
+				read_value_,
+				read_value_266
+			);
+		case 258:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 263:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		case 264:
+			return opened(
+				item,
+				item.value(),
+				false,
+				read_value,
+				read_type,
+				read_interfaceTypeGroup_167,
+				read_type_164,
+				read_value_,
+				read_value_266
+			);
+		case 265:
+			return opened(
+				item,
+				item.value(),
+				false,
+				read_value,
+				read_type,
+				read_interfaceTypeGroup_167,
+				read_type_164,
+				read_value_,
+				read_value_266
+			);
+		case 266:
+			return opened(
+				item,
+				item.value(),
+				false,
+				read_value,
+				read_type,
+				read_interfaceTypeGroup_167,
+				read_type_164,
+				read_value_,
+				read_value_266
+			);
+		case 268:
+			return opened(
+				item,
+				item.type(),
+				false,
+				read_value,
+				read_interfaceTypeGroup_167,
+				read_value_,
+				read_value_264_265_266
+			);
+		default:
+			return item;
+	}
+};
+const open12 = (item: any): any => {
+	if (!isNode(item)) return item;
+	switch (item.$type) {
 		case 132:
 			return opened(item, item.elements(), true, read_items, read_content_220, read_items_249);
 		case 148:
@@ -3512,7 +3790,7 @@ const open11 = (item: any): any => {
 			return item;
 	}
 };
-const open12 = (item: any): any => {
+const open13 = (item: any): any => {
 	if (!isNode(item)) return item;
 	switch (item.$type) {
 		case 149:
@@ -3934,7 +4212,7 @@ const open12 = (item: any): any => {
 			return item;
 	}
 };
-const open13 = (item: any): any => {
+const open14 = (item: any): any => {
 	if (!isNode(item)) return item;
 	switch (item.$type) {
 		case 133:
@@ -3945,7 +4223,7 @@ const open13 = (item: any): any => {
 			return item;
 	}
 };
-const open14 = (item: any): any => {
+const open15 = (item: any): any => {
 	if (!isNode(item)) return item;
 	switch (item.$type) {
 		case 178:
@@ -3962,7 +4240,7 @@ const open14 = (item: any): any => {
 			return item;
 	}
 };
-const open15 = (item: any): any => {
+const open16 = (item: any): any => {
 	if (!isNode(item)) return item;
 	switch (item.$type) {
 		case 137:
@@ -3971,7 +4249,7 @@ const open15 = (item: any): any => {
 			return item;
 	}
 };
-const open16 = (item: any): any => {
+const open17 = (item: any): any => {
 	if (!isNode(item)) return item;
 	switch (item.$type) {
 		case 76:
@@ -4086,7 +4364,7 @@ const open16 = (item: any): any => {
 			return item;
 	}
 };
-const open17 = (item: any): any => {
+const open18 = (item: any): any => {
 	if (!isNode(item)) return item;
 	switch (item.$type) {
 		case 165:
@@ -4262,18 +4540,18 @@ const seat57 = (item: any) => mapped(open10(item), (held: any) => leafText(held,
 const seat58 = (item: any) => item;
 const seat59 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat60 = (item: any) => mapped(open0(item), (held: any) => leafText(held, [1]));
-const seat61 = (item: any) => mapped(open0(item), (held: any) => leafText(held, [1]));
+const seat61 = (item: any) => mapped(open11(item), (held: any) => leafText(held, [1]));
 const seat62 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat63 = (item: any) => mapped(item, (held: any) => spelledToken(held, 10, ','));
 const seat64 = (item: any) => item;
-const seat65 = (item: any) => mapped(open11(item), (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
+const seat65 = (item: any) => mapped(open12(item), (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat66 = (item: any) => item;
 const seat67 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat68 = (item: any) => open5(item);
 const seat69 = (item: any) => mapped(open6(item), (held: any) => leafText(held, [1]));
 const seat70 = (item: any) => item;
 const seat71 = (item: any) => mapped(open0(item), (held: any) => leafText(held, [1]));
-const seat72 = (item: any) => mapped(open12(item), (held: any) => leafText(held, [1]));
+const seat72 = (item: any) => mapped(open13(item), (held: any) => leafText(held, [1]));
 const seat73 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat74 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat75 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
@@ -4303,7 +4581,7 @@ const seat83 = (item: any) =>
 const seat84 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat85 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat86 = (item: any) => item;
-const seat87 = (item: any) => mapped(open13(item), (held: any) => leafText(held, [1]));
+const seat87 = (item: any) => mapped(open14(item), (held: any) => leafText(held, [1]));
 const seat88 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat89 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat90 = (item: any) => item;
@@ -4322,14 +4600,14 @@ const seat97 = (item: any) => mapped(item, (held: any) => leafText(held, [74]));
 const seat98 = (item: any) => mapped(open1(item), (held: any) => leafText(held, [1]));
 const seat99 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat100 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat101 = (item: any) => mapped(open14(item), (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
+const seat101 = (item: any) => mapped(open15(item), (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat102 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat103 = (item: any) => item;
 const seat104 = (item: any) => item;
-const seat105 = (item: any) => open15(item);
+const seat105 = (item: any) => open16(item);
 const seat106 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat107 = (item: any) =>
-	mapped(open16(item), (held: any) =>
+	mapped(open17(item), (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 176, ';'), 187, 'fallthrough'), 73, 'iota'), [1])
 	);
 const seat108 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
@@ -4337,10 +4615,10 @@ const seat109 = (item: any) => item;
 const seat110 = (item: any) => item;
 const seat111 = (item: any) => item;
 const seat112 = (item: any) => mapped(open2(item), (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
-const seat113 = (item: any) => mapped(open14(item), (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
+const seat113 = (item: any) => mapped(open15(item), (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat114 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat115 = (item: any) => item;
-const seat116 = (item: any) => mapped(open14(item), (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
+const seat116 = (item: any) => mapped(open15(item), (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat117 = (item: any) => mapped(open2(item), (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat118 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat119 = (item: any) => item;
@@ -4348,7 +4626,7 @@ const seat120 = (item: any) => mapped(open0(item), (held: any) => leafText(held,
 const seat121 = (item: any) => mapped(open0(item), (held: any) => leafText(held, [1]));
 const seat122 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 73, 'iota'), [1]));
 const seat123 = (item: any) => mapped(open0(item), (held: any) => leafText(held, [1]));
-const seat124 = (item: any) => open17(item);
+const seat124 = (item: any) => open18(item);
 const seat125 = (item: any) => open5(item);
 const seat126 = (item: any) => mapped(open6(item), (held: any) => leafText(held, [1]));
 const seat127 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));

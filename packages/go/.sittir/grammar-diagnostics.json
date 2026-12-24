@@ -40,7 +40,44 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "go",
-    "message": "conflict between _simple_type, _expression on '(' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between _expression, type_conversion_expression on '(' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_expression",
+          "type_conversion_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_expression"
+        ],
+        [
+          "type_conversion_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "identifier"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "_expression",
+          "type_conversion_expression",
+          "type_conversion_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between _simple_type, _expression on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -61,9 +98,10 @@
       ],
       "conflict": {
         "symbolSequence": [
+          "'('",
           "identifier"
         ],
-        "lookahead": "'('",
+        "lookahead": "')'",
         "interpretations": [
           "_simple_type",
           "_expression"
@@ -365,6 +403,51 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "go",
+    "message": "conflict between type_parameter_declaration, _expression, type_conversion_expression on '(' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "type_parameter_declaration",
+          "_expression",
+          "type_conversion_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "type_parameter_declaration"
+        ],
+        [
+          "_expression"
+        ],
+        [
+          "type_conversion_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'type'",
+          "identifier",
+          "'['",
+          "identifier"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "type_parameter_declaration",
+          "_expression",
+          "type_conversion_expression",
+          "type_conversion_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
     "message": "conflict between type_parameter_declaration, _expression on '*' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -394,50 +477,6 @@
         "lookahead": "'*'",
         "interpretations": [
           "type_parameter_declaration",
-          "_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "go",
-    "message": "conflict between type_parameter_declaration, _simple_type, _expression on '(' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "type_parameter_declaration",
-          "_simple_type",
-          "_expression"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "type_parameter_declaration"
-        ],
-        [
-          "_simple_type"
-        ],
-        [
-          "_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'type'",
-          "identifier",
-          "'['",
-          "identifier"
-        ],
-        "lookahead": "'('",
-        "interpretations": [
-          "type_parameter_declaration",
-          "_simple_type",
           "_expression"
         ]
       }
@@ -490,6 +529,43 @@
           "_expression"
         ]
       }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "go",
+    "message": "upstream declares the conflict type_parameter_declaration, _simple_type, _expression, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "type_parameter_declaration",
+        "_simple_type",
+        "_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "go",
+    "ownerKind": "type_conversion_expression",
+    "message": "the authored 'type_conversion_expression' changes its dynamic precedence from [-1] upstream to [-1, -1]",
+    "canProceed": true,
+    "details": {
+      "rule": "type_conversion_expression",
+      "upstream": [
+        -1
+      ],
+      "landed": [
+        -1,
+        -1
+      ],
+      "landedIn": [
+        "type_conversion_expression"
+      ]
     }
   },
   {
