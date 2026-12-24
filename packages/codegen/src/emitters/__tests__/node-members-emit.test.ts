@@ -70,7 +70,7 @@ describe('a record handle', () => {
 });
 
 describe('objectViewLines', () => {
-	const linesOf = (part: Partial<ObjectView>): string[] => objectViewLines({ members: 'objectPair', type: 'TSKindId.Pair as const', accessors: [], setters: [], plan: { viewPlan: undefined, slots: [], elements: [], groups: [] }, list: undefined, trivia: undefined, shapes: false, root: false, ...part });
+	const linesOf = (part: Partial<ObjectView>): string[] => objectViewLines({ members: 'objectPair', type: 'TSKindId.Pair as const', accessors: [], setters: [], plan: { viewPlan: undefined, slots: [], elements: [], groups: [] }, list: undefined, trivia: undefined, shapes: false, root: false, verbatim: false, ...part });
 	const textOf = (part: Partial<ObjectView>): string => linesOf(part).join('\n');
 
 	it('adds the inner side only where the kind has one, and never a named gap', () => {
@@ -94,6 +94,11 @@ describe('objectViewLines', () => {
 	it('gives a root $save and the errors of its data, and a node of another kind neither', () => {
 		expect(linesOf({ root: true })).toEqual(expect.arrayContaining(['    $save: handleSave,', '    $errors: (data as { readonly $errors?: unknown }).$errors,']));
 		expect(textOf({})).not.toMatch(/\$save|\$errors/);
+	});
+
+	it('gives a token that can read verbatim the text its data holds, and no other kind one', () => {
+		expect(linesOf({ verbatim: true })).toContain('    $verbatim: data.$verbatim,');
+		expect(textOf({})).not.toContain('$verbatim');
 	});
 
 	it('gives a node the members of a parsed one only when its data names a position', () => {

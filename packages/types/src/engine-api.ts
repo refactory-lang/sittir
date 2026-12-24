@@ -460,9 +460,9 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	/**
 	 * The builders of this engine's mode, each returning a node this engine built. A builder reads its input while it
 	 * builds, so an accessor on that input (a getter, or a proxy's trap) runs inside the build. An accessor may build
-	 * further input, but one that releases or keeps a node or writes a side is unsupported: in arena storage a build's
-	 * refusal can't account for it. Opening a scope, or calling `render` or `create` with a build callback, from inside a
-	 * build throws, and in arena storage so does closing a scope.
+	 * further input, which stays built when the build it runs in throws. One that releases or keeps a node or writes a
+	 * side is unsupported: in arena storage a build's refusal can't account for it. Opening a scope, or calling `render`
+	 * or `create` with a build callback, from inside a build throws, and in arena storage so does closing a scope.
 	 */
 	readonly build: BuildSurface<API, M>;
 	readonly is: API['is'];

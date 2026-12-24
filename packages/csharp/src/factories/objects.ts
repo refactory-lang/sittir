@@ -13140,6 +13140,7 @@ function objectVerbatimStringLiteral$view(
 	const node = {
 		$type: TSKindId.VerbatimStringLiteral as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectVerbatimStringLiteral$content,
 		content3: objectVerbatimStringLiteral$content3,
@@ -15532,6 +15533,7 @@ function objectShebangDirective$view(
 	const node = {
 		$type: TSKindId.ShebangDirective as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectShebangDirective$content,
 		$render: objectRender,
@@ -15678,6 +15680,7 @@ function objectRealLiteralArm1$view(
 	const node = {
 		$type: TSKindId.RealLiteralArm1 as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		integer: objectRealLiteralArm1$integer,
 		fraction: objectRealLiteralArm1$fraction,
@@ -15784,6 +15787,7 @@ function objectRealLiteralArm2$view(
 	const node = {
 		$type: TSKindId.RealLiteralArm2 as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		fraction: objectRealLiteralArm2$fraction,
 		marker: objectRealLiteralArm2$marker,
@@ -15885,6 +15889,7 @@ function objectRealLiteralArm3$view(
 	const node = {
 		$type: TSKindId.RealLiteralArm3 as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		integer: objectRealLiteralArm3$integer,
 		marker: objectRealLiteralArm3$marker,
@@ -15964,6 +15969,7 @@ function objectRealLiteralArm4$view(
 	const node = {
 		$type: TSKindId.RealLiteralArm4 as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		integer: objectRealLiteralArm4$integer,
 		content: objectRealLiteralArm4$content,
@@ -16039,6 +16045,7 @@ function objectCommentArm1$view(data: NodeData, handle: EngineHandle | undefined
 	const node = {
 		$type: TSKindId.CommentArm1 as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectCommentArm1$content,
 		$render: objectRender,
@@ -16085,6 +16092,7 @@ function objectCommentArm2$view(data: NodeData, handle: EngineHandle | undefined
 	const node = {
 		$type: TSKindId.CommentArm2 as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectCommentArm2$content,
 		$render: objectRender,

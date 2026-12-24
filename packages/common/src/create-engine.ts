@@ -124,7 +124,7 @@ type Builder = (...args: never[]) => unknown;
 type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], path: string) => unknown;
 
 function engineCall(handle: EngineHandle): BuilderCall {
-	return (builder, self, args) => inEngine(handle, () => storageOf(handle).scope((): unknown => handle.settle(Reflect.apply(builder, self, args))));
+	return (builder, self, args) => inEngine(handle, () => storageOf(handle).call((): unknown => handle.settle(Reflect.apply(builder, self, args))));
 }
 
 function draftCall(session: DraftSession): BuilderCall {

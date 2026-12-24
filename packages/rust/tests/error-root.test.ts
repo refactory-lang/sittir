@@ -15,6 +15,12 @@ describe('an ERROR root', () => {
 			expect(typeof (root as { $snapshot?: unknown }).$snapshot).toBe('function');
 		});
 
+		it(`${nodeStorage}: lists the region of its source that did not parse`, async () => {
+			using rs = await createEngine(rust, { nodeStorage });
+			const source = '{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}';
+			expect(rs.parse(source).$errors).toEqual([{ kind: 'error', span: { start: 0, end: source.length } }]);
+		});
+
 		it(`${nodeStorage}: renders as its source, untouched and as a snapshot`, async () => {
 			using rs = await createEngine(rust, { nodeStorage });
 			for (const source of ['{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}']) {

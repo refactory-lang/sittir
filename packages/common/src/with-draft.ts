@@ -848,10 +848,6 @@ export class DraftEdit implements PartEdit {
 		return base.form === 'slots' ? this.#rows(kind).flatMap(([slot, , , key]) => (cells.has(slot) ? [] : [base.slots[key]])) : [];
 	}
 
-	#isCopied(item: DraftItem): boolean {
-		return this.#copies || this.#repeated.has(item);
-	}
-
 	#made(value: unknown): unknown {
 		return value instanceof DraftItem ? this.#node(value) : value;
 	}
@@ -861,11 +857,12 @@ export class DraftEdit implements PartEdit {
 		this.#making.add(edited);
 		try {
 			const item = this.#whole(edited);
+			const copied = this.#copies || this.#repeated.has(edited) || givenOf(item.base) !== undefined;
 			const changes = new Map<string, unknown>();
 			const given = this.#readParts(item);
 			for (const [slot, held] of item.cells) {
 				if (!item.written.has(slot) && !this.#changed(held)) continue;
-				const made = held instanceof DraftList ? this.#itemsMade(item, slot, held) : this.#made(held);
+				const made = held instanceof DraftList ? this.#itemsMade(item, slot, held, copied) : this.#made(held);
 				if (made === EMPTIED ? this.#requires(item.kind, slot) : Array.isArray(made) && made.length === 0 && this.#requiresItems(item.kind, slot)) {
 					if (item.hopped) return EMPTIED;
 					throw new TypeError(`${this.#label(item.kind, slot)} requires at least one item`);
@@ -873,7 +870,7 @@ export class DraftEdit implements PartEdit {
 				changes.set(slot, made === EMPTIED ? undefined : made);
 			}
 			if (changes.size > 0) this.#settleTrailing(item, changes);
-			const made = this.#written(item, changes, this.#isCopied(edited));
+			const made = this.#written(item, changes, copied);
 			this.#placeLeafSides(item, made);
 			this.#placeUnitSides(item, made, [...given, ...changes.keys()]);
 			return made;
@@ -903,18 +900,18 @@ export class DraftEdit implements PartEdit {
 		});
 	}
 
-	#itemsMade(item: DraftItem, slot: string, list: DraftList): unknown[] {
+	#itemsMade(item: DraftItem, slot: string, list: DraftList, copied: boolean): unknown[] {
 		return Array.from(list.places(), (place, at) => {
 			if (place === undefined) throw new TypeError(`${this.#label(item.kind, slot)} has no item at ${at}`);
-			const made = place.value === UNREAD ? this.#unread(item, slot, place.original!) : this.#made(place.value);
+			const made = place.value === UNREAD ? this.#unread(item, slot, place.original!, copied) : this.#made(place.value);
 			if (made === EMPTIED) throw new TypeError(`${this.#label(item.kind, slot)}: the item at ${at} requires at least one item`);
 			return made;
 		});
 	}
 
-	#unread(item: DraftItem, slot: string, at: number): unknown {
+	#unread(item: DraftItem, slot: string, at: number, copied: boolean): unknown {
 		const { base } = item;
-		return base.form === 'node' ? base.stored.keptItem(this.#row(item.kind, slot), at, base.given !== undefined || this.#isCopied(item)) : this.#settled(this.#storedItem(item, slot, at), givenOf(base));
+		return base.form === 'node' ? base.stored.keptItem(this.#row(item.kind, slot), at, copied) : this.#settled(this.#storedItem(item, slot, at), givenOf(base));
 	}
 
 	#written(item: DraftItem, changes: ReadonlyMap<string, unknown>, copied: boolean): unknown {

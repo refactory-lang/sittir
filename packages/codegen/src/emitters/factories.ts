@@ -66,7 +66,7 @@ import { childBuildersIn, DataConstructors, type DataParam } from './data-constr
 import { DraftKindTable } from './draft-kinds.ts';
 import { defaultFormOf, formDefinedProperties, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
 import { omittableWithDefault } from './refine-emit.ts';
-import { BuiltViewTable, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines, SETTER_IMPORTS } from './record-construction.ts';
+import { BuiltViewTable, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines, recordVerbatimPlaceOf, SETTER_IMPORTS } from './record-construction.ts';
 import { listNests, membershipKindsOf } from './membership.ts';
 import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
 import { chainReadsAsList, chainWrapExpr, readThroughSlots, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
@@ -2817,7 +2817,8 @@ function fieldCarryingFactoryText(
 				list: plan.viewPlan === undefined || owner === undefined ? undefined : ownerViewParts(plan.viewPlan, owner, members),
 				trivia: triviaPositionsOf(typeKind, ctx),
 				shapes: hasShapes(node, nodeMap, kindEntries),
-				root: node.grammarRoot === true
+				root: node.grammarRoot === true,
+				verbatim: recordVerbatimPlaceOf(node, nodeMap) !== undefined
 			})
 		);
 		lines.push(...objectTailLines({ type: typeExpr, members, fields: slotsToEmit.map((f) => objectField(node, f, admittedSlot(f), nodeMap)), given: owner === undefined ? [] : [owner.storage], check, result: builtName }));
@@ -3919,7 +3920,8 @@ function emitSeparatedListFactory(
 					list: listSelfViewParts(viewPlan, contentStorageKey, contentAccessorName, members),
 					trivia: triviaPositionsOf(node.kind, ctx),
 					shapes: false,
-					root: node.grammarRoot === true
+					root: node.grammarRoot === true,
+					verbatim: recordVerbatimPlaceOf(node, nodeMap) !== undefined
 				})
 			);
 			lines.push(

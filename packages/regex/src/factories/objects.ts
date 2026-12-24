@@ -1341,6 +1341,7 @@ function objectIdentityEscape$view(data: NodeData, handle: EngineHandle | undefi
 	const node = {
 		$type: TSKindId.IdentityEscape as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectIdentityEscape$content,
 		$render: objectRender,

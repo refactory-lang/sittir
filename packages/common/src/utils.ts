@@ -187,12 +187,17 @@ export function interiorLeafView(data: NodeData, handle: EngineHandle | undefine
 export function errorView(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = leafView(data, handle, route);
 	if (coordinateOf(data) !== undefined) showPosition(node);
+	if (data.$errors !== undefined) Object.assign(node, { $errors: data.$errors });
 	return node;
 }
 
-export function rebuilt<R>(source: object, handle: EngineHandle | undefined, build: () => R): R {
+function editing<R>(node: object, handle: EngineHandle | undefined, make: () => R): R {
 	const storage = handle?.arena ?? handle?.objects;
-	return storage === undefined ? rebuiltNode(source, handle, build) : storage.editing(source, () => rebuiltNode(source, handle, build));
+	return storage === undefined ? make() : storage.editing(node, make);
+}
+
+export function rebuilt<R>(source: object, handle: EngineHandle | undefined, build: () => R): R {
+	return editing(source, handle, () => rebuiltNode(source, handle, build));
 }
 
 function rebuiltNode<R>(source: object, handle: EngineHandle | undefined, build: () => R): R {
@@ -993,7 +998,7 @@ export function hoistedWith(
 	nests = false
 ): unknown {
 	try {
-		return hoistedWithUnchecked(node, accessor, storage, slot, optional, list, handle, args, apply, place, wrap, kind, inner, nests);
+		return editing(node, handle, () => hoistedWithUnchecked(node, accessor, storage, slot, optional, list, handle, args, apply, place, wrap, kind, inner, nests));
 	} catch (error) {
 		throw new TypeError(`$with.${accessor} takes the items of the slot, its list node or a wrapper on its chain; this value was refused: ${(error as Error).message}`, { cause: error });
 	}

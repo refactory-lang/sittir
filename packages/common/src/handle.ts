@@ -267,7 +267,7 @@ const KEPT_MEMBERS: ReadonlySet<string> = new Set([...HANDLE_FIELDS, '$with', '$
 
 export function takeMembers(root: object, made: object): void {
 	const [to, from] = [root as Record<PropertyKey, unknown>, made as Record<PropertyKey, unknown>];
-	for (const key of Object.keys(to)) if (!(key in from)) delete to[key];
+	for (const key of Object.keys(to)) if (!(key in from) && !KEPT_MEMBERS.has(key)) delete to[key];
 	for (const key of Object.keys(from)) if (!KEPT_MEMBERS.has(key)) to[key] = from[key];
 }
 

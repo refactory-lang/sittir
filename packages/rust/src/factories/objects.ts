@@ -9651,6 +9651,7 @@ function objectShebang$view(data: NodeData, handle: EngineHandle | undefined, ro
 	const node = {
 		$type: TSKindId.Shebang as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectShebang$content,
 		$render: objectRender,
@@ -9703,6 +9704,7 @@ function objectMetavariable$view(data: NodeData, handle: EngineHandle | undefine
 	const node = {
 		$type: TSKindId.Metavariable as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		name: objectMetavariable$name,
 		$render: objectRender,
@@ -12569,6 +12571,7 @@ function objectIntegerLiteralDecimal$view(
 	const node = {
 		$type: TSKindId.IntegerLiteralDecimal as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectIntegerLiteralDecimal$content,
 		suffix: objectIntegerLiteralDecimal$suffix,
@@ -12638,6 +12641,7 @@ function objectIntegerLiteralHex$view(
 	const node = {
 		$type: TSKindId.IntegerLiteralHex as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectIntegerLiteralHex$content,
 		suffix: objectIntegerLiteralHex$suffix,
@@ -12707,6 +12711,7 @@ function objectIntegerLiteralBinary$view(
 	const node = {
 		$type: TSKindId.IntegerLiteralBinary as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectIntegerLiteralBinary$content,
 		suffix: objectIntegerLiteralBinary$suffix,
@@ -12776,6 +12781,7 @@ function objectIntegerLiteralOctal$view(
 	const node = {
 		$type: TSKindId.IntegerLiteralOctal as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectIntegerLiteralOctal$content,
 		suffix: objectIntegerLiteralOctal$suffix,
@@ -12833,6 +12839,7 @@ function objectCharLiteralPlain$view(
 	const node = {
 		$type: TSKindId.CharLiteralPlain as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		byte: objectCharLiteralPlain$byte,
 		content: objectCharLiteralPlain$content,
@@ -12898,6 +12905,7 @@ function objectCharLiteralEscapedSimple$view(
 	const node = {
 		$type: TSKindId.CharLiteralEscapedSimple as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		byte: objectCharLiteralEscapedSimple$byte,
 		content: objectCharLiteralEscapedSimple$content,
@@ -12959,6 +12967,7 @@ function objectCharLiteralEscapedUnicodeFixed$view(
 	const node = {
 		$type: TSKindId.CharLiteralEscapedUnicodeFixed as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		byte: objectCharLiteralEscapedUnicodeFixed$byte,
 		content: objectCharLiteralEscapedUnicodeFixed$content,
@@ -13020,6 +13029,7 @@ function objectCharLiteralEscapedUnicodeBraced$view(
 	const node = {
 		$type: TSKindId.CharLiteralEscapedUnicodeBraced as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		byte: objectCharLiteralEscapedUnicodeBraced$byte,
 		content: objectCharLiteralEscapedUnicodeBraced$content,
@@ -13077,6 +13087,7 @@ function objectCharLiteralEscapedHex$view(
 	const node = {
 		$type: TSKindId.CharLiteralEscapedHex as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		byte: objectCharLiteralEscapedHex$byte,
 		content: objectCharLiteralEscapedHex$content,
@@ -13128,6 +13139,7 @@ function objectEscapeSequenceSimple$view(
 	const node = {
 		$type: TSKindId.EscapeSequenceSimple as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectEscapeSequenceSimple$content,
 		$render: objectRender,
@@ -13181,6 +13193,7 @@ function objectEscapeSequenceUnicodeFixed$view(
 	const node = {
 		$type: TSKindId.EscapeSequenceUnicodeFixed as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectEscapeSequenceUnicodeFixed$content,
 		$render: objectRender,
@@ -13237,6 +13250,7 @@ function objectEscapeSequenceUnicodeBraced$view(
 	const node = {
 		$type: TSKindId.EscapeSequenceUnicodeBraced as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectEscapeSequenceUnicodeBraced$content,
 		$render: objectRender,
@@ -13287,6 +13301,7 @@ function objectEscapeSequenceHex$view(
 	const node = {
 		$type: TSKindId.EscapeSequenceHex as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectEscapeSequenceHex$content,
 		$render: objectRender,
@@ -17721,6 +17736,7 @@ function objectRawStringLiteralStart$view(
 	const node = {
 		$type: TSKindId.RawStringLiteralStart as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		prefix: objectRawStringLiteralStart$prefix,
 		hashes: objectRawStringLiteralStart$hashes,
@@ -17774,6 +17790,7 @@ function objectRawStringLiteralEnd$view(
 	const node = {
 		$type: TSKindId.RawStringLiteralEnd as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		hashes: objectRawStringLiteralEnd$hashes,
 		$render: objectRender,

@@ -99,6 +99,7 @@ type Writable<T> = { -readonly [K in keyof T]: T[K] };
 type HeldEntries = Map<unknown, unknown>;
 type Stays = (readonly [link: ObjectLink, item: number])[];
 
+const GIVEN_BY_READ = [TREE, '$verbatim', '$errors'] as const;
 const NOT_HELD = -1;
 const MOVED_HERE = -2;
 const SIDES_AFTER_SLOTS = 2 ** 20;
@@ -188,7 +189,15 @@ export class ObjectStorage {
 		this.#handle = handle;
 	}
 
-	scope<T>(build: () => T): T {
+	call<T>(build: () => T): T {
+		return this.#run(build, true);
+	}
+
+	scope<T>(build: () => T, standing?: ObjectRoot): T {
+		return this.#run(build, this.#scopes === 0, standing);
+	}
+
+	#run<T>(build: () => T, publishes: boolean, standing?: ObjectRoot): T {
 		const moved = this.#movedCount;
 		const claims = this.#claims.length;
 		const overwritten = this.#overwritten.size;
@@ -198,20 +207,22 @@ export class ObjectStorage {
 			const built = build();
 			const start = this.#movedCount > moved ? unplacedStartOf(built) : undefined;
 			if (start !== undefined) this.keep(start, (built as unknown as Held)[INPUT]);
-			if (this.#scopes === 1) this.#settle(built);
+			if (publishes) this.#publish(built, claims, moved, overwritten);
 			return built;
 		} catch (error) {
 			this.#claims.length = claims;
-			this.#abandon(moved, overwritten);
+			this.#abandon(moved, overwritten, standing);
 			throw error;
 		} finally {
-			if (--this.#scopes === 0 && this.#overwritten.size > 0) this.#overwritten.clear();
+			this.#scopes--;
 		}
 	}
 
-	#settle(built: unknown): void {
-		if (this.#claims.length > 0) this.#settleClaims(built);
-		this.#settleMoved(0);
+	#publish(built: unknown, claims: number, moved: number, overwritten: number): void {
+		this.#settleClaims(built, claims);
+		this.#settleMoved(moved);
+		if (this.#overwritten.size > overwritten) for (const data of [...this.#overwritten.keys()].slice(overwritten)) this.#overwritten.delete(data);
+		if (this.#scopes > 1) this.time++;
 	}
 
 	#settleMoved(from: number): void {
@@ -226,7 +237,7 @@ export class ObjectStorage {
 		this.#movedCount = from;
 	}
 
-	#abandon(moved: number, overwritten: number): void {
+	#abandon(moved: number, overwritten: number, standing: ObjectRoot | undefined): void {
 		for (const [data, layout] of [...this.#overwritten].slice(overwritten)) {
 			this.#overwritten.delete(data);
 			data.$_layout = layout;
@@ -235,7 +246,8 @@ export class ObjectStorage {
 		while (this.#movedCount > moved) {
 			const start = this.#moved[--this.#movedCount]!;
 			this.#moved[this.#movedCount] = undefined;
-			heldRootOf(start.link!).owner = ABANDONED;
+			const holder = heldRootOf(start.link!);
+			if (holder !== standing) holder.owner = ABANDONED;
 			start.link = null;
 			start.key = '';
 			start.item = -1;
@@ -332,7 +344,6 @@ export class ObjectStorage {
 		const start = node.$link;
 		if (start == null) return data;
 		if (start.link === null) {
-			if (isBeingUpdated(start)) throw new Error(PLACED_WHILE_UPDATED);
 			if (!isBuilt(data)) return copiedData(data);
 			if (own && holder !== null && this.#movable(start.root)) {
 				this.#move(start.root, holder, key, item);
@@ -340,12 +351,14 @@ export class ObjectStorage {
 			}
 		} else refuseExpiredLink(start);
 		const copy = this.copyOf(data);
-		if (holder !== null && this.#placedHere(start)) this.#claims.push({ node, place: linked(holder, key, item), data: copy as NodeData, made: undefined, from: undefined });
+		if (own && holder !== null && this.#placedHere(start)) this.#claims.push({ node, place: linked(holder, key, item), data: copy as NodeData, made: undefined, from: undefined });
 		return copy;
 	}
 
 	#movable(start: ObjectRoot): boolean {
-		return start !== this.#receiver && start.born >= this.#openedAt;
+		if (start === this.#receiver || start === this.#updated) return false;
+		if (isBeingUpdated(start)) throw new Error(PLACED_WHILE_UPDATED);
+		return start.born >= this.#openedAt;
 	}
 
 	#move(start: ObjectRoot, holder: ObjectLink, key: string, item: number): void {
@@ -402,10 +415,10 @@ export class ObjectStorage {
 	editing<T>(source: object, build: () => T): T {
 		if (this.#receiver !== undefined || this.#updated !== undefined) return this.scope(build);
 		const link = isObjectNode(source) ? source.$link : undefined;
-		if (link == null) return this.scope(build);
+		if (link == null) return this.call(build);
 		this.#receiver = heldRootOf(link);
 		try {
-			return this.scope(build);
+			return this.call(build);
 		} finally {
 			this.#receiver = undefined;
 		}
@@ -444,7 +457,7 @@ export class ObjectStorage {
 		const from = source[INPUT];
 		const link = source.$link ?? null;
 		const survives = link !== null && !this.#repeated && this.#updated !== undefined && heldRootOf(link) === this.#updated;
-		const rewrites = !survives && link !== null && source === this.#rewritten;
+		const rewrites = !survives && link !== null && source === this.#rewritten && source[HANDLE] === this.#handle;
 		const moves = rewrites && link.link === null && isBuilt(from) && this.#movable(link.root);
 		const keeps = survives || moves;
 		const handle = this.#handle!;
@@ -454,18 +467,18 @@ export class ObjectStorage {
 		const layout = overwritten ? (this.#overwritten.get(from) ?? {}) : storedLayoutOf(source);
 		made.$type = kind;
 		made.$_layout = undefined;
-		if (made[TREE] !== undefined) made[TREE] = undefined;
+		if (!isBuilt(from)) for (const key of GIVEN_BY_READ) if (made[key] !== undefined) made[key] = undefined;
 		made[SOURCE] = Source.Factory;
 		if (overwritten) standForNothing(made);
 		else carryPlace(source, made);
 		if (!keeps) for (const key in from) if (isStorageKey(key) && !changes.some((change) => change.key === key)) made[key] = this.#ownCopy(from[key]);
 		for (const { key, value } of changes) {
 			const held = from[key];
-			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps ? held : this.#ownCopy(held);
+			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps && !isObjectNode(value) ? held : this.#ownCopy(held);
 			else {
 				const placed = placeSlot(handle, kind, key, start, key, value);
 				made[key] = placed;
-				if (isObject(placed) && !Array.isArray(placed)) this.#takeOver(held, placed as NodeData, survives);
+				if (isObject(placed) && !Array.isArray(placed)) this.#takeOver(held, placed as NodeData);
 			}
 		}
 		if (options !== undefined) for (const [at, key] of (['_delimiter', '_separator'] as const).entries()) if (options[at] !== undefined || key in made) made[key] = options[at];
@@ -503,13 +516,15 @@ export class ObjectStorage {
 		return [...units.filter((unit) => !isChanged(unit)), ...realignedUnits(units.filter(isChanged), from, Object.fromEntries(given))];
 	}
 
-	#takeOver(held: unknown, fresh: NodeData, survives: boolean): void {
+	#takeOver(held: unknown, fresh: NodeData): void {
 		if (!isObject(held) || (held as Partial<NodeData>).$type !== fresh.$type || !isBuilt(fresh)) return;
 		if (!standsForReplaced(this.#handle!.current.trivia, fresh.$type) || placeOf(fresh) !== undefined) return;
 		const { trivia, units, slots } = storedLayoutOf(held);
+		const parsed = isParsed(held);
+		if (!parsed && trivia == null && !units?.length && !slots?.length) return;
 		const own = fresh.$_layout;
 		const layout: NodeDataLayout = { ...own };
-		const entries = survives ? (entry: unknown): unknown => entry : (entry: unknown): unknown => this.#ownCopy(entry);
+		const entries = (entry: unknown): unknown => this.#ownCopy(entry);
 		if (trivia != null) layout.trivia = { ...mapSideEntries(trivia as TriviaSides<unknown>, entries), ...(own?.trivia as object | undefined) };
 		if (units !== undefined && units.length > 0) {
 			const moved = realignedUnits(units as readonly UnitSidesWire[], hydrateStored(held) as object, fresh);
@@ -518,7 +533,7 @@ export class ObjectStorage {
 		if (slots !== undefined && slots.length > 0) layout.slots ??= slots;
 		if (!this.#overwritten.has(fresh)) this.#overwritten.set(fresh, own);
 		if (Object.keys(layout).length > 0) fresh.$_layout = layout;
-		if (!isParsed(held)) return;
+		if (!parsed) return;
 		carryParsed(held, fresh);
 		carryPlace(held, fresh);
 	}
@@ -567,10 +582,13 @@ export class ObjectStorage {
 		refuseExpiredLink(holder);
 		const moved = this.#movedCount;
 		const stays: Stays = [];
-		this.scope(() => {
-			write(holder, stays);
-			return node;
-		});
+		this.scope(
+			() => {
+				write(holder, stays);
+				return node;
+			},
+			holder === null ? undefined : heldRootOf(holder)
+		);
 		for (const [link, item] of stays) (link as Writable<ObjectLink>).item = item;
 		if (this.#scopes > 0 && holder !== null && heldRootOf(holder).born !== this.time) this.#settleMoved(moved);
 	}
@@ -605,7 +623,7 @@ export class ObjectStorage {
 		const view = made as Writable<Held>;
 		const from = view[INPUT];
 		const next = view.$link as ObjectRoot;
-		if (this.#claims.length > 0) this.#settleClaims(made);
+		this.#settleClaims(made, 0);
 		if (from !== data) {
 			for (const key of Object.keys(data)) if (!(key in from)) data[key] = undefined;
 			standForNothing(data);
@@ -652,28 +670,31 @@ export class ObjectStorage {
 		return cell === undefined ? data : (cell.holder[cell.key] as NodeData);
 	}
 
-	#settleClaims(built: unknown): void {
+	#settleClaims(built: unknown, from: number): void {
+		if (this.#claims.length === from) return;
+		const claims = this.#claims.splice(from);
 		const result = isObject(built) && isObjectNode(built) ? (built as Held) : undefined;
 		const top = result?.$link == null ? undefined : pathOf(result.$link).top;
 		const topData = (start: ObjectRoot): NodeData | undefined => (result !== undefined && start === result.$link ? result[INPUT] : heldDataOf(start));
-		this.#unshare();
+		this.#unshare(claims);
+		const succeeding: Claim[] = [];
 		let exchanged = false;
-		for (const claim of this.#firstClaims(top, topData)) {
+		for (const claim of this.#firstClaims(claims, top, topData)) {
 			const { node, place, made } = claim;
 			const own = node.$link!;
 			const unplaced = own.link === null && this.#movable(own.root);
 			if (!unplaced && !this.#precedes(place, own, top, topData)) continue;
 			if (made === undefined && this.#exchange(claim, topData)) exchanged = true;
-			else this.#succeed(claim);
+			else succeeding.push(claim);
 		}
-		this.#claims.length = 0;
+		for (const claim of succeeding) this.#succeed(claim);
 		if (exchanged && result !== undefined) this.#refresh(result);
 	}
 
-	#unshare(): void {
+	#unshare(claims: readonly Claim[]): void {
 		const versions = new Map<NodeData, number>();
-		for (const { from } of this.#claims) if (from !== undefined) versions.set(from, (versions.get(from) ?? 0) + 1);
-		for (const { node, data, made, from } of this.#claims) {
+		for (const { from } of claims) if (from !== undefined) versions.set(from, (versions.get(from) ?? 0) + 1);
+		for (const { node, data, made, from } of claims) {
 			if (from === undefined || (versions.get(from) === 1 && node.$link!.link === null)) continue;
 			for (const key in data) if (isStorageKey(key) && data[key] === from[key]) data[key] = this.#ownCopy(data[key]);
 			const shared = new Set<unknown>();
@@ -683,9 +704,9 @@ export class ObjectStorage {
 		}
 	}
 
-	#firstClaims(top: ObjectRoot | undefined, topData: (start: ObjectRoot) => NodeData | undefined): Iterable<Claim> {
+	#firstClaims(claims: readonly Claim[], top: ObjectRoot | undefined, topData: (start: ObjectRoot) => NodeData | undefined): Iterable<Claim> {
 		const first = new Map<object, Claim>();
-		for (const claim of this.#claims) {
+		for (const claim of claims) {
 			const root = ownStartOf(claim.node);
 			const known = first.get(root);
 			if (known === undefined || this.#precedes(claim.place, known.place, top, topData)) first.set(root, claim);

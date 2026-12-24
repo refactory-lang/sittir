@@ -23,6 +23,10 @@ describe('$snapshot()', () => {
 		expect(engine.render(root).toString()).toBe(source);
 		expect(engine.render(root.$snapshot()).toString()).toBe(source);
 	});
+	it.each(['object', 'arena'] as const)('takes a tree with a comment inside a token a slot stores as its kind, in %s storage', async (nodeStorage) => {
+		using own = await createEngine(language, { nodeStorage });
+		expect(own.render(own.parse('let x = (/* c */);\n').$snapshot()).toString()).toMatch(/^let x = \(.*\);\n$/);
+	});
 	it('keeps an edit, and the edited node its geometry', () => {
 		const root = engine.parse('fn f() {\n    let x = 1; // keep\n}\n', WHOLE);
 		const fn = root.statements()[0]!;

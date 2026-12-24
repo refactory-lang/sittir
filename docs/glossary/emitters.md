@@ -14563,7 +14563,7 @@ The name of the function every `$with.<name>` of a grammar is. All kinds with a 
 
 ### `packages/codegen/src/emitters/node-members.ts::ObjectView`
 
-What a kind's object view is written from: the name its functions start with (`objectMembersOf`), its `$type`, its accessors, its setters' names, its group seats, the parts that make it a list (`ListViewParts`), its trivia positions, whether it has arms to ask for (`$has`), and whether it is the grammar's root.
+What a kind's object view is written from: the name its functions start with (`objectMembersOf`), its `$type`, its accessors, its setters' names, its group seats, the parts that make it a list (`ListViewParts`), its trivia positions, whether it has arms to ask for (`$has`), whether it is the grammar's root, and whether it is a token that can read verbatim (`recordVerbatimPlaceOf`), whose view shows that text (`$verbatim`).
 
 ### `packages/codegen/src/emitters/node-members.ts::objectViewLines`
 

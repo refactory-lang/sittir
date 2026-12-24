@@ -132,6 +132,7 @@ function objectEscapeSequence$view(data: NodeData, handle: EngineHandle | undefi
 	const node = {
 		$type: TSKindId.EscapeSequence as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectEscapeSequence$content,
 		$render: objectRender,
@@ -518,6 +519,7 @@ function objectComment$view(data: NodeData, handle: EngineHandle | undefined, ro
 	const node = {
 		$type: TSKindId.Comment as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectComment$content,
 		$render: objectRender,

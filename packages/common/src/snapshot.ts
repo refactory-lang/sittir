@@ -87,11 +87,11 @@ function snapshotStep({ value, measure }: SnapshotTask, walk: SnapshotWalk): unk
 	if (at === undefined || tree === undefined) return copyStep(value, walk, undefined);
 	const row = coordinateIndex(at, tree.arena?.format.nodeId);
 	const measured = measure ?? measureOf(tree, row, value);
-	const layout = measured.rows.get(row);
-	if (layout === undefined) throw new Error(`snapshot: the measure of a parsed subtree holds no layout for its row ${row}`);
 	const node = !isCoordinate(value) ? value : tree.arena === undefined ? readNode(tree, value) : hydrateOn(tree, value);
 	if (!isRecord(node)) return node;
 	if (isCoordinate(node)) throw new Error(`snapshot: no live engine reads the coordinate of row ${row}`);
+	const layout = measured.rows.get(row);
+	if (layout === undefined) throw new Error(`snapshot: the measure of a parsed subtree holds no layout for its row ${row}`);
 	return copyStep(node, walk, { measure: measured, layout: detachedLayout(layout, measured) });
 }
 

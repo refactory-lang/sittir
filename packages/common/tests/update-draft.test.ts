@@ -297,14 +297,24 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		expect(text(root).trim()).toBe('fn f(z: A) {}');
 	});
 
-	it('leaves the root what its parse reported, and none of what reads its text', () => {
+	it.each<[way: string, change: (root: any) => void]>([
+		['through what it holds', (root) => update(root.statements()[0], renamed('z'))],
+		['through what it holds, and is read again', (root) => (update(root.statements()[0], renamed('z')), root.statements())],
+		['itself', (root) => update(root, (draft) => void (draft.statements[0].name = 'z'))]
+	])('leaves the root what its parse reported, and none of what reads its text, where it is changed %s', (_, change) => {
 		const root = parse('fn f() {}\n@@\nfn h() {}\n');
 		const errors = root.$errors;
 		expect(errors).toHaveLength(1);
-		update(root.statements()[0], renamed('z'));
+		change(root);
 		expect(root.$errors).toEqual(errors);
 		expect(() => root.$query()).toThrow('this node holds no parsed tree');
 		expect(() => root.$snapshot()).toThrow('this node holds no parsed tree');
+	});
+
+	it('makes a node with none of what the parse reported', () => {
+		const root = parse('fn f() {}\n@@\nfn h() {}\n');
+		expect([root.$with.statements(root.statements()[0]), edited(root, (draft) => draft.statements.pop())].map((made) => made.$errors)).toEqual([undefined, undefined]);
+		expect(root.$errors).toHaveLength(1);
 	});
 
 	const operations: Readonly<Record<string, (root: any) => unknown>> = {

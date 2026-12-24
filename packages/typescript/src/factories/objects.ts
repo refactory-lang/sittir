@@ -242,6 +242,7 @@ function objectHashBangLine$view(data: NodeData, handle: EngineHandle | undefine
 	const node = {
 		$type: TSKindId.HashBangLine as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectHashBangLine$content,
 		$render: objectRender,
@@ -4691,6 +4692,7 @@ function objectEscapeSequence$view(data: NodeData, handle: EngineHandle | undefi
 	const node = {
 		$type: TSKindId.EscapeSequence as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectEscapeSequence$content,
 		$render: objectRender,
@@ -4921,6 +4923,7 @@ function objectPrivatePropertyIdentifier$view(
 	const node = {
 		$type: TSKindId.PrivatePropertyIdentifier as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectPrivatePropertyIdentifier$content,
 		$render: objectRender,
@@ -11877,6 +11880,7 @@ function objectCommentLine$view(data: NodeData, handle: EngineHandle | undefined
 	const node = {
 		$type: TSKindId.CommentLine as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectCommentLine$content,
 		$render: objectRender,
@@ -11923,6 +11927,7 @@ function objectCommentBlock$view(data: NodeData, handle: EngineHandle | undefine
 	const node = {
 		$type: TSKindId.CommentBlock as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectCommentBlock$content,
 		$render: objectRender,
@@ -12027,6 +12032,7 @@ function objectNumberHex$view(data: NodeData, handle: EngineHandle | undefined, 
 	const node = {
 		$type: TSKindId.NumberHex as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		radixPrefix: objectNumberHex$radixPrefix,
 		content: objectNumberHex$content,
@@ -12127,6 +12133,7 @@ function objectNumberFloatPoint$view(
 	const node = {
 		$type: TSKindId.NumberFloatPoint as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		integer: objectNumberFloatPoint$integer,
 		fraction: objectNumberFloatPoint$fraction,
@@ -12231,6 +12238,7 @@ function objectNumberFloatLeadingPoint$view(
 	const node = {
 		$type: TSKindId.NumberFloatLeadingPoint as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		fraction: objectNumberFloatLeadingPoint$fraction,
 		marker: objectNumberFloatLeadingPoint$marker,
@@ -12330,6 +12338,7 @@ function objectNumberFloatScientific$view(
 	const node = {
 		$type: TSKindId.NumberFloatScientific as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		integer: objectNumberFloatScientific$integer,
 		marker: objectNumberFloatScientific$marker,
@@ -12395,6 +12404,7 @@ function objectNumberLegacyOctal$view(
 	const node = {
 		$type: TSKindId.NumberLegacyOctal as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectNumberLegacyOctal$content,
 		$render: objectRender,
@@ -12459,6 +12469,7 @@ function objectNumberBinary$view(data: NodeData, handle: EngineHandle | undefine
 	const node = {
 		$type: TSKindId.NumberBinary as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		radixPrefix: objectNumberBinary$radixPrefix,
 		content: objectNumberBinary$content,
@@ -12515,6 +12526,7 @@ function objectNumberOctal$view(data: NodeData, handle: EngineHandle | undefined
 	const node = {
 		$type: TSKindId.NumberOctal as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		radixPrefix: objectNumberOctal$radixPrefix,
 		content: objectNumberOctal$content,
@@ -12569,6 +12581,7 @@ function objectNumberBigintHex$view(
 	const node = {
 		$type: TSKindId.NumberBigintHex as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectNumberBigintHex$content,
 		$render: objectRender,
@@ -12625,6 +12638,7 @@ function objectNumberBigintBinary$view(
 	const node = {
 		$type: TSKindId.NumberBigintBinary as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectNumberBigintBinary$content,
 		$render: objectRender,
@@ -12681,6 +12695,7 @@ function objectNumberBigintOctal$view(
 	const node = {
 		$type: TSKindId.NumberBigintOctal as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectNumberBigintOctal$content,
 		$render: objectRender,
@@ -12737,6 +12752,7 @@ function objectNumberBigintDecimal$view(
 	const node = {
 		$type: TSKindId.NumberBigintDecimal as const,
 		$link: route,
+		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
 		content: objectNumberBigintDecimal$content,
 		$render: objectRender,

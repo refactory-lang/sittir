@@ -157,6 +157,7 @@ export interface ObjectView {
 	readonly trivia: TriviaPositions | undefined;
 	readonly shapes: boolean;
 	readonly root: boolean;
+	readonly verbatim: boolean;
 }
 
 const VIEW_PARAMETERS = ['data: NodeData', 'handle: EngineHandle | undefined', 'route: ObjectLink | null'];
@@ -164,7 +165,7 @@ const VIEW_ARGUMENTS = ['data', 'handle', 'route'];
 
 const givenParameters = (given: readonly string[]): string[] => given.map((name) => `${name}?: unknown`);
 
-export function objectViewLines({ members, type, accessors, setters, plan, list, trivia, shapes, root }: ObjectView): string[] {
+export function objectViewLines({ members, type, accessors, setters, plan, list, trivia, shapes, root, verbatim }: ObjectView): string[] {
 	return [
 		...accessorMemberLines(members, accessors, list?.owns),
 		...groupSeatMemberLines(plan, members),
@@ -174,6 +175,7 @@ export function objectViewLines({ members, type, accessors, setters, plan, list,
 		'  const node = {',
 		`    $type: ${type},`,
 		'    $link: route,',
+		...(verbatim ? ['    $verbatim: data.$verbatim,'] : []),
 		'    $with: undefined as unknown as object,',
 		...accessors.map(({ name }) => `    ${name}: ${members}$${name},`),
 		...(list?.members ?? []),

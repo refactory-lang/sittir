@@ -708,6 +708,275 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 		});
 	});
 
+	const id = (name: string): any => build.identifier(name);
+	const sum = (left: unknown, right: unknown): any => build.binaryExpression({ left, operator: '+', right });
+	const wrapped = (expression: unknown): any => build.parenthesizedExpression({ expression });
+	const note = (text: string): any => build.blockComment(build.blockCommentRegular(text));
+	const noted = (node: any, text: string): void => void node.$trivia.leading(note(text));
+	const apart = (nodes: readonly any[]): void => expect(nodes.map((node) => nodes.map((other) => node.$equals(other)))).toEqual(nodes.map((_, at) => nodes.map((_other, to) => at === to)));
+
+	describe('beside an entry that is refused', () => {
+		const outOfDate = (): any => {
+			const other = call('y');
+			noted(other, 'old');
+			const [old] = other.$trivia.leading();
+			update(other, (draft, builders) => void (draft.function = builders.identifier('k')));
+			return old;
+		};
+
+		it.each<[tree: string, make: () => readonly [root: any, node: any]]>([
+			['a node built alone', () => Array(2).fill(call('f')) as [any, any]],
+			['a node in a tree', () => {
+				const root = wrapped(call('f'));
+				return [root, root.expression()];
+			}],
+			['a node of a parsed file with an edit in it', () => {
+				const root = file('fn a() {}\nfn b() {}\n');
+				update(root, (draft) => void (draft.statements[1].name = 'c'));
+				return [root, root.statements()[1]];
+			}]
+		])('leaves %s as it was, and is still the root it was', (_tree, make) => {
+			const [root, node] = make();
+			const [before, fresh] = [flat(root), note('n')];
+			expect(() => node.$trivia.leading(fresh, outOfDate())).toThrow(EXPIRED);
+			expect([flat(root), node.$trivia.leading()]).toEqual([before, []]);
+			node.$trivia.leading(fresh);
+			expect([flat(root) === before, isAt(fresh, node.$trivia.leading()[0])]).toEqual([false, [true, true]]);
+			update(node, () => {});
+		});
+	});
+
+	describe('beside a part of the tree a draft edits', () => {
+		it('is a node of its own where the draft was given that part again and changed it there', () => {
+			const p = sum(id('l'), sum(id('m'), id('n')));
+			update(p, (draft, builders) => {
+				draft.left = p.right();
+				draft.left.left = builders.identifier('Z');
+			});
+			expect(flat(p)).toBe('Z + n + m + n');
+			apart([p.left().right(), p.right().right()]);
+			noted(p.right().right(), '1');
+			expect(flat(p)).toBe('Z + n + m + /*1*/ n');
+		});
+
+		it('is a node of its own where that part goes back to its slot and what it held goes elsewhere', () => {
+			const p = sum(id('l'), wrapped(call('r')));
+			const right = p.right();
+			update(p, (draft) => {
+				draft.left = draft.right.expression;
+				draft.right = right;
+			});
+			expect(flat(p)).toBe('r() + (r())');
+			apart([p.left(), p.right().expression()]);
+			noted(p.left(), '1');
+			expect(flat(p)).toBe('/*1*/ r() + (r())');
+		});
+
+		it.each<[use: string, edit: (draft: any, builders: any, p: any) => void, text: string]>([
+			['as it is', (draft, _, p) => void (draft.left = p), 'l + r + r'],
+			['and changed there', (draft, builders, p) => {
+				draft.left = p;
+				draft.left.left = builders.identifier('p');
+			}, 'p + r + r'],
+			['changed there and put at a second place', (draft, builders, p) => {
+				draft.left = p;
+				draft.left.left = builders.identifier('p');
+				draft.right = draft.left;
+			}, 'p + r + p + r']
+		])('goes under itself, %s', (_, edit, text) => {
+			const p = sum(id('l'), id('r'));
+			update(p, (draft, builders) => edit(draft, builders, p));
+			expect(flat(p)).toBe(text);
+			update(p, (draft, builders) => void (draft.right = builders.identifier('z')));
+			expect(flat(p)).toBe(text.replace(/(p \+ r|r)$/, 'z'));
+		});
+
+		it.each(editors)('is refused by %s while its own update runs, changed there or not', (_editor, edit) => {
+			for (const change of [false, true]) {
+				const p = sum(id('l'), id('r'));
+				const other = wrapped(id('y'));
+				expect(() =>
+					update(p, (draft, builders) => {
+						draft.right = builders.identifier('R');
+						edit(other, (inner, own) => {
+							inner.expression = p;
+							if (change) inner.expression.left = own.identifier('p');
+						});
+					})
+				).toThrow(/a callback is editing this tree/);
+				expect([p, other].map(flat)).toEqual(['l + r', '(y)']);
+			}
+		});
+
+		it('is copied where a setter of it is given the node itself while its update runs', () => {
+			const p = sum(id('l'), id('r'));
+			let made: any;
+			update(p, (draft, builders) => {
+				draft.right = builders.identifier('R');
+				made = p.$with.left(p);
+			});
+			expect([p, made].map(flat)).toEqual(['l + R', 'l + r + r']);
+		});
+
+		it('keeps what was read from it where the node it replaces had no comment', () => {
+			const p = build.callExpression({ function: call('in'), arguments: build.arguments() });
+			const inner = p.function();
+			const made = sum(id('x'), wrapped(call('y')));
+			update(made, (draft) => {
+				draft.right.expression = p;
+				draft.left = p;
+			});
+			update(inner, (draft, builders) => void (draft.function = builders.identifier('N')));
+			expect(flat(made)).toBe('N()() + (in()())');
+		});
+
+		it('has a comment of its own where it takes over that of a list it replaces, which goes on inside it', () => {
+			const made = wrapped(list(call('f')));
+			noted(made.expression(), 'note');
+			update(made, (draft, builders) => void (draft.expression = builders.arrayExpression.list([draft.expression])));
+			const comments = [made.expression(), made.expression().elements()[0]].map((node) => node.$trivia.leading()[0]);
+			expect(comments.map(String)).toEqual(['/*note*/', '/*note*/']);
+			apart(comments);
+		});
+	});
+
+	describe('given to a setter of a slot that shows what its wrapper holds', () => {
+		it('is copied where it holds the node the setter edits', () => {
+			const fn = call('f');
+			const holder = wrapped(fn);
+			const made = fn.$with.arguments(holder);
+			expect([made, holder].map(flat)).toEqual(['f((f()))', '(f())']);
+			update(holder, (draft, builders) => void (draft.expression = builders.identifier('g')));
+			expect([made, holder].map(flat)).toEqual(['f((f()))', '(g)']);
+		});
+
+		it('stands alone as before where the setter refuses another value', () => {
+			const other = call('y');
+			const old = wrapped(other).expression();
+			update(other, (draft, builders) => void (draft.function = builders.identifier('k')));
+			const p = call('q');
+			expect(() => call('f').$with.arguments(p, old)).toThrow(EXPIRED);
+			update(p, (draft, builders) => void (draft.function = builders.identifier('z')));
+			const made = call('g').$with.arguments(p);
+			expect([flat(p), flat(made), isAt(p, argument(made))]).toEqual(['z()', 'g(z())', [true, true]]);
+		});
+	});
+
+	describe('given to two places, one of them in another node', () => {
+		const holds = (holder: any, held: any, other: any): void => {
+			expect([isAt(holder.expression(), held), isAt(holder.expression(), other)]).toEqual([[true, true], [false, false]]);
+			update(holder.expression(), (draft, builders) => void (draft.function = builders.identifier('E')));
+		};
+
+		it('stays in the node a build inside the build made of it, as in one made before', () => {
+			const s = call('s');
+			let p: any;
+			const made = build.binaryExpression({
+				left: s,
+				operator: '+',
+				get right() {
+					p = wrapped(s);
+					p.expression();
+					return p;
+				}
+			});
+			expect([flat(made), isAt(s, made.right().expression()), isAt(s, made.left())]).toEqual(['s() + (s())', [true, true], [false, false]]);
+			holds(p, made.right().expression(), made.left());
+			expect(flat(made)).toBe('s() + (E())');
+		});
+
+		it('is settled in the node a build inside the build made before that build returns', () => {
+			const s = call('s');
+			let p: any;
+			const made = build.binaryExpression({
+				left: id('a'),
+				operator: '+',
+				get right() {
+					p = build.callExpression({ arguments: [s], function: s });
+					expect([isAt(s, p.function()), isAt(s, argument(p))]).toEqual([[true, true], [false, false]]);
+					return p;
+				}
+			});
+			expect([flat(made), isAt(p.function(), made.right().function()), isAt(argument(p), argument(made.right()))]).toEqual(['a + s()(s())', [true, true], [true, true]]);
+			update(argument(p), (draft, builders) => void (draft.function = builders.identifier('E')));
+			expect(flat(made)).toBe('a + s()(E())');
+		});
+
+		it.each<[made: string, make: (p: any) => any, text: string]>([
+			['a builder made', (p) => wrapped(p), '(p())'],
+			['a draft changed and took it into', (p) => edited(wrapped(id('a')), (draft, builders) => {
+				draft.expression = p;
+				draft.expression.function = builders.identifier('z');
+			}), '(z())'],
+			['a setter made', (p) => wrapped(id('a')).$with.expression(p), '(p())']
+		])('stays in the node %s inside a build that then fails, and both can be used', (_made, make, text) => {
+			using _scope = engine.scope();
+			const p = call('p');
+			let holder: any;
+			const failing = {
+				operator: '+',
+				get left() {
+					holder = make(p);
+					return holder;
+				},
+				get right(): never {
+					throw new Error('stop');
+				}
+			};
+			expect(() => build.binaryExpression(failing)).toThrow('stop');
+			expect([flat(holder), isAt(p, holder.expression())]).toEqual([text, [true, true]]);
+			const again = sum(holder, id('b'));
+			expect(isAt(holder, again.left())).toEqual([true, true]);
+			update(p, (draft, builders) => void (draft.function = builders.identifier('E')));
+			expect(flat(again)).toBe('(E()) + b');
+		});
+
+		inArena('is released with the node a build inside a failed build made, when the scope around them closes', () => {
+			let holder: any;
+			{
+				using _scope = engine.scope();
+				expect(() =>
+					build.binaryExpression({
+						operator: '+',
+						left: id('a'),
+						get right(): never {
+							holder = wrapped(call('p'));
+							throw new Error('stop');
+						}
+					})
+				).toThrow('stop');
+				expect(flat(holder)).toBe('(p())');
+			}
+			expect(() => String(holder)).toThrow(/was released/);
+		});
+
+		it('is at its place in every handle of a list that a draft puts it in', () => {
+			const s = call('s');
+			const items = list(id('a'));
+			const made = call('f');
+			update(made, (draft) => {
+				draft.arguments = [items];
+				draft.arguments[0].expression.elements.push(s);
+				draft.function = s;
+			});
+			expect(flat(made)).toBe('s()([a, s()])');
+			expect([isAt(s, made.function()), isAt(items.elements()[1], argument(made).elements()[1]), isAt(items.elements()[1], s)]).toEqual([[true, true], [true, true], [false, false]]);
+			update(items.elements()[1], (draft, builders) => void (draft.function = builders.identifier('E')));
+			expect(flat(made)).toBe('s()([a, E()])');
+		});
+
+		it('is at its place in what a list shows of its items', () => {
+			const s = call('s');
+			const made = build.arguments(s, { expression: s });
+			const shown = [made[0], made[1]];
+			expect([flat(made), ...shown.map((item, at) => isAt(item, made.elements()[at].expression()))]).toEqual(['(s(), s())', [true, true], [true, true]]);
+			apart(shown);
+			const fn = build.callExpression({ function: id('f'), arguments: made });
+			update(shown[1], (draft, builders) => void (draft.function = builders.identifier('E')));
+			expect(flat(fn)).toBe('f(s(), E())');
+		});
+	});
+
 	it('is the comment on the first side it is placed on', () => {
 		const comment = blockComment();
 		const [f, g] = [functionOf('f'), functionOf('g')];
@@ -717,6 +986,44 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 		expect([isAt(comment, onF), isAt(comment, onG)]).toEqual([[true, true], [false, false]]);
 	});
 
+});
+
+describe('a built node of another engine, in object storage', () => {
+	const engines: any[] = [];
+	const another = async (): Promise<any> => {
+		const engine = await rust.createEngine({ nodeStorage: 'object' });
+		engines.push(engine);
+		return engine;
+	};
+	afterAll(() => engines.forEach((engine) => engine.dispose()));
+	const parameter = ({ build }: any, name: string): any => build.parameter({ name, type: build.identifier('T') });
+	const functionOf = ({ build }: any, name: string, ...parameters: unknown[]): any => build.functionItem({ name, parameters, body: build.block() });
+
+	it.each<[given: string, give: (engine: any, node: any) => any, text: string]>([
+		['a builder', (engine, node) => functionOf(engine, 'g', node), 'fn g(x: T) {}'],
+		['a draft', (engine, node) => edited(functionOf(engine, 'g', parameter(engine, 'q')), (draft) => void (draft.parameters = [node])), 'fn g(x: T) {}'],
+		['a draft that changes it', (engine, node) => edited(functionOf(engine, 'g', parameter(engine, 'q')), (draft) => {
+			draft.parameters = [node];
+			draft.parameters[0].name = 'w';
+		}), 'fn g(w: T) {}']
+	])('is copied by %s, and stays with its own engine', async (_, give, text) => {
+		const [engine, other] = [await another(), await another()];
+		const p = parameter(other, 'x');
+		const made = give(engine, p);
+		update(p, renamed('z'));
+		expect([p, made, functionOf(other, 'f', p)].map(flat)).toEqual(['z: T', text, 'fn f(z: T) {}']);
+	});
+
+	it('is copied from inside its tree however many builds each engine has made', async () => {
+		for (let ahead = 0; ahead < 8; ahead++) {
+			const [engine, other] = [await another(), await another()];
+			const fn = functionOf(other, 'f', parameter(other, 'x'));
+			for (let n = 0; n < ahead; n++) engine.build.identifier('n');
+			const made = functionOf(engine, 'g', fn.parameters()[0]);
+			update(fn.parameters()[0], renamed('z'));
+			expect([fn, made].map(flat)).toEqual(['fn f(z: T) {}', 'fn g(x: T) {}']);
+		}
+	});
 });
 
 // Both storages still share a parsed node with each place it is put in. The cases that show it are expected to

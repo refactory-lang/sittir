@@ -58,7 +58,7 @@ How a scoped builder namespace makes one call: the builder it reached, the `this
 
 ### `packages/common/src/create-engine.ts::engineCall`
 
-The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, inside a `scope` of the engine's storage, so a builder that throws leaves the nodes it was given as they were.
+The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, as one `call` of the engine's storage, so a builder that throws leaves the nodes it was given as they were.
 
 ### `packages/common/src/create-engine.ts::draftCall`
 
@@ -1357,7 +1357,7 @@ Given a word, the handle's cache starts holding `child` as the slot at that word
 
 A new record of the same kind holding what a record of this arena holds, whether a read or a builder wrote it: each cell its kind's builders write, held once more (`placesOf`), its list's settings and its slots' stored layout, the flanks of a document of comments alone (`BuiltSide`), and the name of the parsed node it stands for. A copied comment lies in no source, so without the flanks such a document would lose its blank start and gain a final line break. A `$with` setter or a draft then changes some of its cells and `view` gives it the comments, copied. What only a read's record has, its run, its place in the read and the text of a token kept as it was spelled (`$verbatim`), is not copied. It refuses a node of another engine and a record of another kind.
 
-`view` then gives the copy its own of each built child and list it still holds, all in one native call (`ArenaRecords::copy`), so the two records share nothing a builder made. A child a read left stays held once more by both. With `holds`, the built children stay shared as well: for a copy that is read once and thrown away. So they do, until the outermost scope ends, in a copy whose source may end with the edit: a node of the tree an `$update` is changing (`updating`), and a root a draft puts a changed copy in the place of (`rewriting`). The source is released by then, or it stands somewhere, and a child that two records still hold is copied.
+`view` then gives the copy its own of each built child and list it still holds, all in one native call (`ArenaRecords::copy`), so the two records share nothing a builder made. A child a read left stays held once more by both. With `holds`, the built children stay shared as well: for a copy that is read once and thrown away. So they do, until the call ends, in a copy whose source may end with the edit: a node of the tree an `$update` is changing (`updating`), and a root a draft puts a changed copy in the place of (`rewriting`). The source is released by then, or it stands somewhere, and a child that two records still hold is copied.
 
 ### `packages/common/src/built-arena.ts::Arena::memberAt`
 
@@ -1367,7 +1367,7 @@ What the slot whose cell is at `word` of a record of `kind` reads a text as: the
 
 Gives a list or a wrapper put in the place of one of its kind (`standsForReplaced`) what stood beside that one, which the cell `replaced` names: each side it holds none of, the rows beside the units both hold, the last separator, and its name as the parsed node there. What it takes over is copied, as `view` copies it. A side it holds, an empty one too, stays its own.
 
-It is written on the record at `word` itself, which the edit has just placed there and nothing else holds. A record the tree of an `$update` holds as well is copied first. What the record had before is kept until the outermost scope ends. A build that throws puts it back, and another use of the same node in that build is copied from it, so the comments taken over here stay at this place. A record a read left is given nothing.
+It is written on the record at `word` itself, which the edit has just placed there and nothing else holds. A record the tree of an `$update` holds as well is copied first. What the record had before is kept until the call ends. A build that throws puts it back, and another use of the same node in that build is copied from it, so the comments taken over here stay at this place. A record a read left is given nothing.
 
 ### `packages/common/src/built-arena.ts::Arena::setListOptions`
 
@@ -1598,16 +1598,16 @@ The address the cell at `word` and `item` of the drafted `record` gets for `node
 - A node of the tree an `$update` is changing is held once more too, until the update has released the old tree (`updating`).
 - Anything else is copied with everything below it: a node that stands somewhere already, a root a commit scope keeps or one made outside the open scope, and the node a `$with` starts from.
 
-The root of a tree whose `$update` callback is still running is refused, since the update would put another record in its place.
+A root that would move is refused while the callback of its `$update` still runs, since the update would put another record in its place. One that is copied anyway is not: the node a `$with` starts from, and the root an `$update` puts under itself.
 
-One call can place a root several times. The first place is the root's: the first in the order of the slots of the node the call returns, a node's comments after what its slots hold, and not the first written. While the call runs, the root's record goes where the root is first used as it was given, and each other use gets a copy of the root as it was given. When the outermost scope ends, the record and the copy at the first place are exchanged. So the handle, and every view read from the root before, stand at the first place.
+One call can place a root several times. The first place is the root's: the first in the order of the slots of the node the call returns, a node's comments after what its slots hold, and not the first written. While the call runs, the root's record goes where the root is first used as it was given, and each other use gets a copy of the root as it was given. When the call ends, the record and the copy at the first place are exchanged. So the handle, and every view read from the root before, stand at the first place. The items the finished node shows are read again then, since it took them before the exchange.
 
 Two things leave the records where they are. Then only the handle goes to the first place, and what was read from the root before is out of date:
 
 - A draft changed the root at its first place, so the record there is another one (`rewriting`).
 - At the first place, or where the record stands, the root took over the comments of the node it replaced (`takeOver`), so the two records differ.
 
-A build that throws has moved nothing: each root it took stands alone again. When the outermost scope ends without an error the moves are final, and the draft whose callback is running learns of them (`noteChange`).
+A build that throws has moved nothing: each root it took stands alone again. When the call ends without an error the moves are final, and the draft whose callback is running learns of them (`noteChange`).
 
 ### `packages/common/src/built-arena.ts::Arena::holdsRootWithoutView`
 
@@ -2435,6 +2435,8 @@ A wrapper can hold one of its own kind: java's `if ((x))` has parentheses in par
 
 A list the wrapper holds in a slot that takes other kinds as well (`list.forms`) is set through that list, because the wrapper's own setter takes only a whole value there.
 
+The wrapper or list it builds around the values is a part of the edit of `node` (`Arena::editing`). So a value that holds `node` itself is copied into it, and an edit that is refused has taken none of the values.
+
 ### `packages/common/src/utils.ts::listElementsHop`
 
 The hop that ends a hoisted read at a list view: the list's stored elements, raw, so items keep the wrappers they were built with. `owner` is the accessor of the node that holds the list when the list is not the node itself; `reader` names the list's field.
@@ -2489,7 +2491,7 @@ The view of a leaf: one function for every leaf kind, since they differ in kind 
 
 ### `packages/common/src/utils.ts::errorView`
 
-The view of an `ERROR` node: a leaf's, with the members of a parsed node (`showPosition`), since a parse wholly in error returns one as its root.
+The view of an `ERROR` node: a leaf's, with the members of a parsed node (`showPosition`) and the regions its parse reports (`$errors`), since a parse wholly in error returns one as its root.
 
 ### `packages/common/src/stored-slot.ts::objectSlot`
 
@@ -3174,7 +3176,7 @@ What names the root `view` is a handle of, for a note about it (`noteChange`): t
 
 Notes that the root `start` names (`ownStartOf`) was placed or updated, with the number of the change, if a draft's callback is running. An open draft may have been given the root before, and refuses it then (`isChangedSince`). Outside a callback there is no such draft and nothing is noted.
 
-It is called where a change is final: when the outermost build has ended, and by the commit of an update. A build or an edit that throws leaves the root as it was and notes nothing.
+It is called where a change is final: when a build has ended (`ObjectStorage::call`), and by the commit of an update. A build or an edit that throws leaves the root as it was and notes nothing.
 
 ### `packages/common/src/handle.ts::changeCount`
 
@@ -3586,13 +3588,17 @@ Runs `build`, which makes and publishes what an `$update` puts in the place of t
 
 What `build` makes belongs to the commit scope the tree was made in. So a root of a scope opened since moves into the tree and outlives its scope there.
 
+### `packages/common/src/built-arena.ts::Arena::call`
+
+See `ObjectStorage::call`. The records a finished inner call made stay with the roots that hold them when the outer call throws, and the open commit scope still releases them when it closes.
+
 ### `packages/common/src/built-arena.ts::Arena::editing`
 
-Runs `build`, in which a `$with` makes a changed copy of `receiver`, as one scope. A `$with` leaves its receiver as it was, so the root the receiver belongs to does not move into the result: placed there, it is copied.
+Runs `build`, in which a `$with` makes a changed copy of `receiver`, as one call (`call`). A `$with` leaves its receiver as it was, so the root the receiver belongs to does not move into the result: placed there, it is copied.
 
 ### `packages/common/src/built-arena.ts::Arena::rewriting`
 
-Runs `build`, in which a draft puts a changed copy of `node` in the place it was given. If `node` is a root that could move there (`place`), the copy holds the root's children with it until the outermost scope ends. If the root was used nowhere as it was given, its handle then goes to the first changed copy, which keeps the children, and the root is released. So a node placed in a draft and changed there is, afterwards, the changed one. If the root does stand somewhere, the copy gets children of its own. No other copy made while `build` runs is treated so.
+Runs `build`, in which a draft puts a changed copy of `node` in the place it was given. If `node` is a root that could move there (`place`), the copy holds the root's children with it until the call ends. If the root was used nowhere as it was given, its handle then goes to the first changed copy, which keeps the children, and the root is released. So a node placed in a draft and changed there is, afterwards, the changed one. If the root does stand somewhere, the copy gets children of its own. No other copy made while `build` runs is treated so.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::copy`
 
@@ -3630,11 +3636,17 @@ A node is data (`NodeData`) and the views that show it. A view names its place b
 
 For the engine behind `handle`, or with none for nodes no engine made (`objectsOf`).
 
+### `packages/common/src/object-storage.ts::ObjectStorage::call`
+
+Runs one builder, setter or edit that a caller called. What it places is final when it returns. A call that throws has placed nothing: each root it took stands alone again, and the views of a holder it made are refused.
+
+When it returns, the uses of a root that was given more than once are settled (`#settleClaims`): the root stands at the first place in the order of the finished node, as `Arena::place` describes, and the other places have copies.
+
+A call can run inside another, where a getter of a builder's input builds more of that input. It is as final as one made on the line before: a root it placed stays where it put it, whatever the outer call does with that root, and also when the outer call throws. So nothing the getter's code read from the result goes out of date when the outer call ends.
+
 ### `packages/common/src/object-storage.ts::ObjectStorage::scope`
 
-Runs one builder, setter or edit. What it places is final once the outermost call has returned. A call that throws has placed nothing: each root it took stands alone again, and the views of a holder it made are refused.
-
-When the outermost call ends, the uses of a root that was given more than once are settled (`#settleClaims`): the root stands at the first place in the order of the finished node, as `Arena::place` describes, and the other places have copies.
+Runs a part of a call (`call`), or a call of its own when none is running. What a part places can still be taken back, and is settled with the call. `standing` is the root a side is written below, which was there before: a write that is refused leaves it as it was, where a holder the call made is refused from then on.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::refuseUpdateInBuild`
 
@@ -3664,9 +3676,9 @@ What a holder's slot or side gets for `node`, a view.
 
 - A root a builder or an edit of this engine made moves there at its first placement: its own data is stored, and its handle, with every view read from it before, becomes a view of that place (`ObjectRoot`).
 - A parsed root is stored as a copy of its data, whose children are coordinates, and a parsed child as it was read.
-- Any other built node is copied with everything built below it (`copyOf`): a node that stands somewhere already, a root of another engine, one made outside the open commit scope, and the node a `$with` starts from.
+- Any other built node is copied with everything built below it (`copyOf`): a node that stands somewhere already, a root of another engine, one made outside the open commit scope, the node a `$with` starts from, and the root an `$update` puts under itself.
 
-The root of a tree whose `$update` callback is running is refused, and so is a view read before an edit changed its tree.
+A root that would move is refused while the callback of its `$update` runs. A view read before an edit changed its tree is always refused.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::copyOf`
 
