@@ -53,11 +53,11 @@ export type Unmapped<K extends string = string> = K extends keyof UnmappedKinds
 
 export type NamespaceOf<P> = P extends `${infer Namespace}.${string}` ? Namespace : P;
 
-type Override<G extends GrammarMap, P extends string, M extends string, D> = [P] extends [keyof G['overrides']]
+type OverrideAt<G extends GrammarMap, P extends string, M extends string> = [P] extends [keyof G['overrides']]
 	? [M] extends [keyof G['overrides'][P]]
-		? G['overrides'][P][M]
-		: D
-	: D;
+		? [G['overrides'][P][M]]
+		: []
+	: [];
 
 type NodeOf<I, Bound, Parsed> = I extends keyof Bound ? Bound[I] | (I extends keyof Parsed ? Parsed[I] : never) : never;
 
@@ -81,14 +81,10 @@ export type TextInput<G extends GrammarMap, P> = P extends keyof G['inputs'] ? E
 
 export type Valued<G extends GrammarMap, D> = D extends { readonly $path: infer P; readonly $value: string } ? TextInput<G, P> : never;
 
-export type Slot<G extends GrammarMap, P extends string, M extends string, D> = Override<
-	G,
-	P,
-	M,
-	NamedModifiers<G, D> | NodeArm<G, P, M, D> | Valued<G, D>
->;
+export type Slot<G extends GrammarMap, P extends string, M extends string, D> =
+	OverrideAt<G, P, M> extends [infer O] ? O : NamedModifiers<G, D> | NodeArm<G, P, M, D> | Valued<G, D>;
 
-export type Text<G extends GrammarMap, P extends string> = Override<G, P, '$text', string>;
+export type Text<G extends GrammarMap, P extends string> = OverrideAt<G, P, '$text'> extends [infer O] ? O : string;
 
 export interface Form<R extends PropertyKey = never, A extends PropertyKey = never, M extends object = {}, N extends PropertyKey = never, T extends PropertyKey = never> {
 	readonly required: R;
