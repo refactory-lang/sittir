@@ -423,6 +423,38 @@ const typeQueryObject = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 		alias($._type_query_member_expression, $.type_query_member_expression)
 	);
 
+const operand = { symbol: 'expression' } as const;
+const typeArguments = { symbol: 'type_arguments' } as const;
+
+const ASSERTION_MISREADS = {
+	as: [
+		{ text: 'x = a ?? b as T;\n', form: [operand, 'as', { symbol: 'type' }], kind: 'as_expression', nodeText: 'b as T' },
+		{ text: 'async () => { x = await a as T; };\n', form: [operand, 'as', { symbol: 'type' }], kind: 'await_expression', nodeText: 'await a' }
+	],
+	satisfies: [{ text: 'x = a ?? b satisfies T;\n', form: [operand, 'satisfies', { symbol: 'type' }], kind: 'satisfies_expression', nodeText: 'b satisfies T' }]
+} as const;
+
+const NON_NULL_MISREAD = [{ text: 'x = a - b!;\n', form: [operand, '!'], kind: 'non_null_expression', nodeText: 'b!' }] as const;
+const GENERIC_CALL_MISREAD = [{ text: 'x = !f<T>();\n', form: [operand, typeArguments, { symbol: 'arguments' }], kind: 'unary_expression', nodeText: '!f<T>()' }] as const;
+const INSTANTIATION_MISREAD = [{ text: 'x = !f<T>;\n', form: [operand, typeArguments], kind: 'instantiation_expression', nodeText: 'f<T>' }] as const;
+const QUALIFIED_ASSERTION_MISREAD = [{ text: 'x = a as T.A.B;\n', form: [operand, '.', { symbol: 'property_identifier' }], kind: 'as_expression', nodeText: 'a as T.A.B' }] as const;
+const INDEXED_ASSERTION_MISREAD = [{ text: 'x = a as const[0];\n', form: [operand, '[', operand, ']'], kind: 'as_expression', nodeText: 'a as const[0]' }] as const;
+const ARROW_CONSTRUCTED = [
+	{ text: 'x = new () => a;\n', form: ['new', { symbol: 'arrow_function' }], kind: 'new_expression', production: 'ECMAScript NewExpression: `new` NewExpression, and an arrow function is an AssignmentExpression' }
+] as const;
+const NEW_OF_NEW_MISREAD = [{ text: 'x = new new A()()();\n', form: ['new', { symbol: 'primary_expression' }], kind: 'new_expression', nodeText: 'new new A()()' }] as const;
+const NEW_COMPARED = [{ text: 'x = new A < c && d;\n', form: [{ symbol: 'new_expression' }, '<', operand], kind: 'binary_expression' }] as const;
+const AWAIT_CALL_MISREAD = [{ text: 'await (f)(x);\n', form: ['await', operand], kind: 'await_expression', nodeText: 'await (f)(x)' }] as const;
+const ASSERTED_UPDATE_MISREAD = [{ text: 'x = <T>a++;\n', form: ['<', { symbol: 'type' }, '>', operand], kind: 'type_assertion', nodeText: '<T>a++' }] as const;
+const LABEL_MISREAD = [{ text: 'x = () => { k: 1 };\n', form: [{ symbol: 'identifier' }, ':', { symbol: 'statement' }], kind: 'labeled_statement', nodeText: 'k: 1' }] as const;
+
+const isOther = (name: string) => (member: GrammarRule) => !(member.type === 'SYMBOL' && member.name === name);
+const leftHandSide = ($: Readonly<Record<string, SymbolRule<string>>>, ...more: readonly SymbolRule<string>[]) => choice($.primary_expression, $.new_expression, ...more);
+
+const levelName = (entry: PrecedenceEntry | string): string | undefined => (typeof entry === 'string' ? entry : entry.type === 'STRING' ? entry.value : undefined);
+const withOrderedAssertions = (level: readonly (PrecedenceEntry | string)[]): (PrecedenceEntry | string)[] =>
+	level.flatMap((entry) => (typeof entry !== 'string' && rankedRule(entry) === 'await_expression' ? [] : [levelName(entry) === 'binary' ? 'binary_relation' : entry]));
+
 const rankedRule = (entry: PrecedenceEntry): string | undefined => (entry.type === 'SYMBOL' ? entry.name : undefined);
 
 const IMPORT_CHAIN_RULES: ReadonlySet<string> = new Set([
@@ -520,6 +552,7 @@ export default grammar(enrich(base), wire({
 		variable_declarator_definite: { '"!"/before': preference('tight') },
 		optional_tuple_parameter: { '"?"/before': preference('tight') },
 		optional_type: { '"?"/before': preference('tight') },
+		non_null_expression: { '"!"/before': preference('tight') },
 
 		_: {
 			...sharedPunctuation,
@@ -972,7 +1005,9 @@ export default grammar(enrich(base), wire({
 				level.some((entry) => rankedRule(entry) === 'union_type')
 					? [...level.flatMap((entry) => typeLevels($, entry)), ...typeLayers($)]
 					: level.flatMap((entry) => (rankedRule(entry) === 'type' ? typeLayers($) : [entry]))
-			),
+			)
+			.map(withOrderedAssertions),
+		['member', 'template_call', 'type_arguments', 'new_callee', 'instantiation'],
 		[$.union_type_prefix, $.union_type_list],
 		[$.intersection_type_prefix, $.intersection_type_list],
 		[$.for_initializer_let_const_kind, $.primary_expression]
@@ -1027,8 +1062,15 @@ export default grammar(enrich(base), wire({
 		template_literal_type: reauthored('rejects-valid-syntax', TEMPLATE_LITERAL_TYPE_ESCAPE_WITNESSES, ($) =>
 			seq('`', field('elements', repeat(choice(alias($._template_chars, $.string_fragment), $.escape_sequence, $.template_type))), '`')
 		),
-		primary_expression: reauthored('rejects-valid-syntax', USING_IDENTIFIER_WITNESSES, ($, original) =>
-			choice(choice(...original.members[0].members, alias('using', $.identifier)), ...original.members.slice(1))
+		primary_expression: reauthored(
+			[
+				['rejects-valid-syntax', USING_IDENTIFIER_WITNESSES],
+				['accepts-invalid-syntax', ARROW_CONSTRUCTED]
+			],
+			($, original) => {
+				const [first, ...rest] = original.members;
+				return choice(choice(...first.members.filter(isOther('arrow_function')), alias('using', $.identifier)), ...rest);
+			}
 		),
 		_lhs_expression: reauthored('rejects-valid-syntax', USING_IDENTIFIER_WITNESSES, ($, original) =>
 			choice(choice(...original.members[0].members, alias('using', $.identifier)), ...original.members.slice(1))
@@ -1061,7 +1103,50 @@ export default grammar(enrich(base), wire({
 		while_statement: reauthored('accepts-invalid-syntax', WHILE_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
 		do_statement: reauthored('accepts-invalid-syntax', DO_BODY_WITNESSES, ($, original) => edit(original, { '1/body:': $._single_statement })),
 		with_statement: reauthored('accepts-invalid-syntax', WITH_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
-		labeled_statement: reauthored('accepts-invalid-syntax', LABELLED_WITNESSES, ($, original) => edit(original, { '2/body:': $._statement_without_declaration })),
+		labeled_statement: reauthored(
+			[
+				['accepts-invalid-syntax', LABELLED_WITNESSES],
+				['misreads-valid-syntax', LABEL_MISREAD]
+			],
+			($, original) => prec.dynamic(1, edit(original.content, { '2/body:': $._statement_without_declaration }))
+		),
+		as_expression: reauthored('misreads-valid-syntax', ASSERTION_MISREADS.as, (_$, original) => prec.left('binary_relation', original.content)),
+		satisfies_expression: reauthored('misreads-valid-syntax', ASSERTION_MISREADS.satisfies, (_$, original) => prec.left('binary_relation', original.content)),
+		await_expression: reauthored('misreads-valid-syntax', AWAIT_CALL_MISREAD, (_$, original) => prec.dynamic(1, original)),
+		non_null_expression: reauthored('misreads-valid-syntax', NON_NULL_MISREAD, ($, original) =>
+			prec.left('member', edit(original.content, { 'expression:': leftHandSide($, $.instantiation_expression) }))
+		),
+		instantiation_expression: reauthored('misreads-valid-syntax', INSTANTIATION_MISREAD, ($, original) =>
+			prec('instantiation', prec.dynamic(-1, edit(original.content, { 'expression:': leftHandSide($) })))
+		),
+		call_expression: reauthored('misreads-valid-syntax', GENERIC_CALL_MISREAD, ($, original) =>
+			choice(
+				prec(
+					'call',
+					seq(
+						prec('instantiation', seq(field('function', leftHandSide($, $.import)), field('type_arguments', optional(prec.dynamic(1, $.type_arguments))))),
+						field('arguments', $.arguments)
+					)
+				),
+				...original.members.slice(1)
+			)
+		),
+		new_expression: reauthored(
+			[
+				['misreads-valid-syntax', NEW_OF_NEW_MISREAD],
+				['rejects-valid-syntax', NEW_COMPARED]
+			],
+			($) =>
+				prec.right(
+					'new_callee',
+					seq(
+						'new',
+						prec('type_arguments', seq(field('constructor', leftHandSide($)), field('type_arguments', optional(prec.dynamic(2, $.type_arguments))))),
+						field('arguments', optional(prec('new', $.arguments)))
+					)
+				)
+		),
+		subscript_expression: reauthored('misreads-valid-syntax', INDEXED_ASSERTION_MISREAD, ($, original) => edit(original, { 'object:': leftHandSide($) })),
 		_single_statement: vocabulary(($) => singleStatement($, '_single_statement')),
 		_if_consequence: vocabulary(($) => singleStatement($, '_if_consequence', match('empty_statement'))),
 		_single_statement_declaration: vocabulary(() =>
@@ -1079,7 +1164,7 @@ export default grammar(enrich(base), wire({
 			);
 		}),
 		expression: reauthored('accepts-invalid-syntax', NAMESPACE_EXPRESSION_WITNESSES, ($, original) =>
-			choice(...original.members.filter((member: GrammarRule) => !(member.type === 'SYMBOL' && member.name === 'internal_module')))
+			choice(...original.members.filter(isOther('internal_module')), $.arrow_function)
 		),
 		import_statement: reauthored('accepts-invalid-syntax', [...FLOW_TYPEOF_IMPORT_WITNESSES, ...IMPORT_REQUIRE_ATTRIBUTES_WITNESSES], ($, original) =>
 			edit(original, { '1/0': 'type', 'module_specifier:': narrow.except(match('import_require_clause')) })
@@ -1262,15 +1347,20 @@ export default grammar(enrich(base), wire({
 			})
 		),
 		member_expression: reauthored(
-			'rejects-valid-syntax',
 			[
-				{
-					text: 'a?.for;',
-					form: [{ symbol: 'expression' }, { symbol: 'optional_chain' }, 'for'],
-					kind: 'member_expression'
-				}
+				[
+					'rejects-valid-syntax',
+					[
+						{
+							text: 'a?.for;',
+							form: [{ symbol: 'expression' }, { symbol: 'optional_chain' }, 'for'],
+							kind: 'member_expression'
+						}
+					]
+				],
+				['misreads-valid-syntax', QUALIFIED_ASSERTION_MISREAD]
 			],
-			($, original) => edit(original, { 'property:': choice($.private_property_identifier, $._identifier_name) })
+			($, original) => edit(original, { 'object:': leftHandSide($, $.import), 'property:': choice($.private_property_identifier, $._identifier_name) })
 		),
 
 		decorator: reauthored('misreads-valid-syntax', DECORATOR_NAME_WITNESSES, ($) =>
@@ -1292,7 +1382,13 @@ export default grammar(enrich(base), wire({
 			($, original) => edit(original, { 1: optional(field('properties', $.object_pattern_properties)) })
 		),
 		object_assignment_pattern: reauthored('accepts-invalid-syntax', OBJECT_ASSIGNMENT_PATTERN_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
-		type_assertion: reauthored('accepts-invalid-syntax', TYPE_ASSERTION_WITNESSES, ($, original) => replace(original, '0', seq('<', field('type', $.type), '>'))),
+		type_assertion: reauthored(
+			[
+				['accepts-invalid-syntax', TYPE_ASSERTION_WITNESSES],
+				['misreads-valid-syntax', ASSERTED_UPDATE_MISREAD]
+			],
+			($, original) => prec.left('unary_void', replace(original.content, '0', seq('<', field('type', $.type), '>')))
+		),
 
 		export_statement: reauthored(
 			[

@@ -162,7 +162,6 @@ export {
 	buildExplicitConstructorInvocationArm1,
 	buildExplicitConstructorInvocationArm2,
 	buildVariableInitializers,
-	buildCastExpressionArm,
 	buildObjectCreationExpressionArm,
 	buildMethodInvocationArm,
 	buildWildcardBoundsArm,
@@ -191,11 +190,6 @@ export {
 	buildIndent,
 	buildDedent
 } from './raw.js';
-export const castExpression$seated: Seat<
-	T.CastExpression.BuildArgs,
-	ReturnType<typeof F.buildCastExpression>
-> = K.castExpression$branch(F.buildCastExpression);
-
 export const enumBody$seated: EmptyForm<
 	T.EmptyEnumBody,
 	Seat<T.EnumBody.BuildArgs, ReturnType<typeof F.buildEnumBody>>

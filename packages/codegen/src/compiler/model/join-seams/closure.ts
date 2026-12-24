@@ -1,4 +1,5 @@
 import type { GrammarRule } from '@sittir/model/grammar-json';
+import { SortedMap, SortedRows, SortedSet } from './sorted.ts';
 import {
 	ENTRY,
 	type Entries,
@@ -120,12 +121,12 @@ class StepTable {
 
 interface PrevSteps {
 	readonly table: StepTable;
-	readonly slots: Map<number, number>;
+	readonly slots: SortedMap;
 }
 
 interface LexSteps {
 	readonly table: StepTable;
-	readonly slots: Map<number, Map<number, number>>;
+	readonly slots: SortedRows;
 }
 
 class StepLead implements Lead {
@@ -200,7 +201,7 @@ export class SeamClosure {
 	private readonly lexBits: Int32Array[] = [];
 	private readonly localPrev = new Map<number, Set<number>>();
 	private readonly entryPrev = new Map<number, Set<number>>();
-	private readonly prevSets = new Map<number, ReadonlySet<number>>();
+	private readonly prevSets = new Map<number, SortedSet>();
 	private readonly entryBits = new Map<number, Int32Array>();
 	private readonly refsInto = new Map<number, { readonly scope: number; readonly base: number }[]>();
 	private readonly throughsInto = new Map<
@@ -246,13 +247,14 @@ export class SeamClosure {
 		return hasBit(this.endLex(scope), state);
 	}
 
-	endPrev(scope: number): ReadonlySet<number> {
+	endPrev(scope: number): SortedSet {
 		const known = this.prevSets.get(scope);
 		if (known !== undefined) return known;
 		const pairs = new Set(this.entryPrev.get(scope));
 		this.reachedPrev([scope], pairs);
-		this.prevSets.set(scope, pairs);
-		return pairs;
+		const sorted = new SortedSet(pairs);
+		this.prevSets.set(scope, sorted);
+		return sorted;
 	}
 
 	private reachedPrev(scopes: Iterable<number>, pairs: Set<number>): void {
@@ -407,7 +409,7 @@ export class SeamClosure {
 	lexLead(scope: number, state: number): Lead | undefined {
 		this.lexSteps ??= this.solveLexCosts();
 		const { table, slots } = this.lexSteps;
-		const slot = slots.get(scope)?.get(state);
+		const slot = slots.get(scope, state);
 		return slot === undefined ? undefined : new StepLead(table, slot);
 	}
 
@@ -441,7 +443,7 @@ export class SeamClosure {
 			for (const edge of this.refsInto.get(scope) ?? [])
 				offer(edge.scope, state, cost + witnesses.cost(edge.base), slot, edge.base);
 		}
-		return { table, slots };
+		return { table, slots: new SortedRows(slots) };
 	}
 
 	prevLead(scope: number, pair: number): Lead | undefined {
@@ -502,7 +504,7 @@ export class SeamClosure {
 				if (base !== undefined) offer(edge.scope, cost + witnesses.cost(base), slot, base);
 			}
 		}
-		return { table, slots };
+		return { table, slots: new SortedMap(slots) };
 	}
 
 	private prevBySymbol(scope: number): Map<number, [number, number][]> {

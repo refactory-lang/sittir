@@ -124,7 +124,7 @@ describe('node test sub-factories under a choice of arms', () => {
 		const { nodeMap, generatedIdTables } = assemblePredicted(await evaluatePackage(grammarPackage('csharp')));
 		const cases = casesOf({ grammar: 'csharp', nodeMap, generatedIdTables }, 'recursive_pattern sub-factories');
 
-		expect(cases.map((each) => each.title)).toEqual(['discard builds the parent', 'parenthesizedVariableDesignation builds the parent']);
+		expect(cases.map((each) => each.title)).toEqual(['discard builds the parent', 'parenthesizedVariableDesignation builds the parent', 'identifier builds the parent']);
 		for (const each of cases) expect(built(each)).toMatch(/\b(positionalPatternClause|propertyPatternClause):/);
 	}, FULL_PIPELINE_TIMEOUT);
 });

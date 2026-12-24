@@ -190,7 +190,7 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, ta
 export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exactReadsOf(input)): ExactSlots {
 	const { routes, input: grammarInput, nodeMap, kindEntries, table, presetCarried, totalIntegerReads, freeTextClosedBy, modifiers: flags } = input;
 	const { model, vocabulary } = grammarInput;
-	const { own, readPaths, entriesFor, readPathsOf, literalTextsOf, slotLevelOf, readsIn, readsHeld, viewClassOf } = reads;
+	const { own, readPaths, entriesFor, readPathsOf, placedPathsOf, literalTextsOf, slotLevelOf, readsIn, readsHeld, viewClassOf } = reads;
 	const nodeOf = (kind: string): ModelNode | undefined => modelNode(model, kind);
 	const idOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const token = (kind: string): boolean => nodeOf(kind)?.modelType === 'enum' || literalTextsOf(kind) !== undefined;
@@ -350,7 +350,8 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 			for (const kind of kinds) {
 				const name = narrowedNameOf(kind);
 				if (name === undefined) continue;
-				for (const child of readsIn([kind], owner).paths) {
+				const claims = entriesFor(kind) ?? [];
+				for (const child of unwrapped.has(kind) ? [...readPathsOf(claims), ...placedPathsOf(claims, owner)] : readsIn([kind], owner).paths) {
 					const held = at.get(child);
 					at.set(child, name === null || held === null ? null : new Set([...(held ?? []), name]));
 				}

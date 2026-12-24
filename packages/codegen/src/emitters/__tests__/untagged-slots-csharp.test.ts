@@ -43,11 +43,11 @@ describe("C#'s reader", () => {
 	);
 
 	it(
-		"routes recursive_pattern's variable_designation by its field for an identifier and by its kind for a discard or a parenthesized designation",
+		"routes variable_declarator's content by its field for a name and by its kind for a tuple pattern",
 		async () => {
 			const { nodeMap } = await csharpEmit();
-			const slot = storageNodeOf(nodeMap.nodes.get('recursive_pattern')!).slots.find((s) => s.storageName === 'variable_designation')!;
-			expect(queryRoutesOf(slot, nodeMap)).toEqual({ fields: ['name'], kinds: ['discard', 'parenthesized_variable_designation'] });
+			const slot = storageNodeOf(nodeMap.nodes.get('variable_declarator')!).slots.find((s) => s.storageName === 'content')!;
+			expect(queryRoutesOf(slot, nodeMap)).toEqual({ fields: ['name'], kinds: ['tuple_pattern'] });
 		},
 		FULL_PIPELINE_TIMEOUT
 	);
@@ -57,7 +57,7 @@ describe("C#'s reader", () => {
 		async () => {
 			const { halts, nodeRs } = await csharpEmit();
 			expect(halts).toEqual([]);
-			const struct = nodeRs.slice(nodeRs.indexOf('pub struct RecursivePatternNode {'));
+			const struct = nodeRs.slice(nodeRs.indexOf('pub struct VariableDeclaratorNode {'));
 			expect(struct.slice(0, struct.indexOf('\n}'))).toContain('#[slot(field = field::NAME, untagged,');
 		},
 		FULL_PIPELINE_TIMEOUT

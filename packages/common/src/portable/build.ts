@@ -950,6 +950,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 					const reach = descend(frame, candidate.steps.slice(0, -1), false);
 					return reach === undefined ? [] : [{ candidate, reached: reach.reached }];
 				});
+				if (open.length === 0 && addsNothing([name, all])) continue;
 				if (open.length === 0) throw new Error(`portable build: ${structure.$path}: ${name} has no route beside the other slots`);
 				const offered = open.map(({ candidate }) => candidate);
 				const divided = offered.length > 1 ? offered.find((route) => route.split !== undefined && structure[route.split] !== undefined) : undefined;

@@ -845,6 +845,40 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).expression()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
+		it('delegate.arrowFunction builds the parent', () => {
+			const node = ir.yieldExpression.delegate.arrowFunction({
+				content: {
+					$type: TSKindId.ArrowFunctionParameter,
+					parameter: { $type: TSKindId.Identifier, text: 'test' } as never
+				} as never,
+				body: TSKindId.Undefined as never
+			});
+			expect(node.$type).toBe(TSKindId.YieldExpression);
+			expect((node as any).expression()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('delegate.arrowFunction.parameter builds the parent', () => {
+			const node = ir.yieldExpression.delegate.arrowFunction.parameter({
+				body: TSKindId.Undefined as never,
+				content: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.YieldExpression);
+			expect((node as any).expression()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('delegate.arrowFunction.callSignature builds the parent', () => {
+			const node = ir.yieldExpression.delegate.arrowFunction.callSignature({
+				body: TSKindId.Undefined as never,
+				parameters: ir.formalParametersElements({
+					$type: TSKindId.RequiredParameter,
+					attributes: [],
+					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+				} as never) as never
+			});
+			expect(node.$type).toBe(TSKindId.YieldExpression);
+			expect((node as any).expression()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
 	});
 
 	describe('object', () => {
