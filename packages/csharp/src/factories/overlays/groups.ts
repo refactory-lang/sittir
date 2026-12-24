@@ -48,7 +48,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly reftype: Builders['buildReftypeExpression'];
 		readonly refvalue: Builders['buildRefvalueExpression'];
 		readonly stackalloc: Builders['buildStackallocExpression'];
-		readonly range: Builders['buildRangeExpression'];
+		readonly range: Overlay.Routes<Builders>['rangeExpression'];
 		readonly arrayCreation: Builders['buildArrayCreationExpression'];
 		readonly anonymousMethod: Builders['buildAnonymousMethodExpression'];
 		readonly anonymousObjectCreation: Overlay.Routes<Builders>['anonymousObjectCreationExpression'];
@@ -65,7 +65,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly identifier: typeof F.buildIdentifier;
 		readonly genericName: Builders['buildGenericName'];
 		readonly elementAccess: Overlay.Routes<Builders>['elementAccessExpression'];
-		readonly pointerIndirection: Builders['buildPointerIndirectionExpression'];
+		readonly pointerIndirection: Overlay.Routes<Builders>['pointerIndirectionExpression'];
 		readonly parenthesized: Builders['buildParenthesizedLvalueExpression'];
 	};
 	readonly literal: {

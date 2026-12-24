@@ -8,7 +8,7 @@ import type { ChoiceRule, GrammarRule, StringRule, TokenRule } from '@sittir/mod
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import type { WitnessFormItem } from '../codegen/src/dsl/primitives/rule-cause.ts';
-import { alias, edit, enrich, field, prec, preference, reauthored, refine, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, copy, edit, enrich, field, prec, preference, reauthored, refine, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const flag = (word: string) => optional(field(word, word));
 const staticAsync = () => choice(seq(flag('static'), flag('async')), seq(flag('async'), flag('static')));
@@ -31,12 +31,13 @@ const RESERVED_KEYWORD_WITNESSES = [
 	{ text: 'class C { void F() { int class = 1; } }\n', form: ['class'], kind: 'identifier', production: IDENTIFIER_PRODUCTION }
 ] as const;
 
-const RANK = { unary: 17, range: 16, relational: 10, patternNot: 9, assignment: 2 } as const;
+const RANK = { unary: 17, range: 16, relational: 10, patternNot: 9, assignment: 2, bareRange: -1 } as const;
 const DECISIVE = 20;
 const expressionSymbol = { symbol: 'expression' } as const;
 const CONDITIONAL_ACCESS_MISREAD = [
 	{ text: 'x = a == b?.c;\n', form: [expressionSymbol, '?', { symbol: 'member_binding_expression' }], kind: 'conditional_access_expression', nodeText: 'b?.c' },
-	{ text: 'x = !a?.b;\n', form: [expressionSymbol, '?', { symbol: 'member_binding_expression' }], kind: 'conditional_access_expression', nodeText: 'a?.b' }
+	{ text: 'x = !a?.b;\n', form: [expressionSymbol, '?', { symbol: 'member_binding_expression' }], kind: 'conditional_access_expression', nodeText: 'a?.b' },
+	{ text: 'x = new T[]?[n];\n', form: [{ symbol: 'type' }, '?'], kind: 'nullable_type', nodeText: 'T[]?' }
 ] as const;
 const primaryOperand = (kind: string, rest: readonly WitnessFormItem[], text: string) =>
 	[{ text, form: [{ symbol: 'switch_expression' }, ...rest], kind, production: `C# ${kind}: its operand is a primary_expression, and a switch expression is none` }] as const;
@@ -50,9 +51,14 @@ const GENERIC_NAME_MISREAD = [
 	{ text: 'x = i < n >> 1;\n', form: [expressionSymbol, '>>', expressionSymbol], kind: 'binary_expression', nodeText: 'n >> 1' },
 	{ text: 'x = i < n >= m;\n', form: [expressionSymbol, '<', expressionSymbol], kind: 'binary_expression', nodeText: 'i < n' }
 ] as const;
-const RANGE_ORDER_MISREAD = [{ text: 'x = a..b..c;\n', form: [expressionSymbol, '..', expressionSymbol], kind: 'range_expression', nodeText: 'a..b' }] as const;
+const RANGE_MISREADS = [
+	{ text: 'x = a..b..c;\n', form: [expressionSymbol, '..', expressionSymbol], kind: 'range_expression', nodeText: 'a..b' },
+	{ text: 'x = [.. a ?? b];\n', form: ['..', expressionSymbol], kind: 'spread_element', nodeText: '.. a ?? b' },
+	{ text: 'x = [.. c ? a : b];\n', form: ['..', expressionSymbol], kind: 'spread_element', nodeText: '.. c ? a : b' }
+] as const;
+const SLICED_CONSTANT_MISREAD = [{ text: 'y = x is [.. a + b];\n', form: ['..', { symbol: 'pattern' }], kind: 'binary_expression', nodeText: 'a + b' }] as const;
 const DEREFERENCE_OPERAND = [
-	{ text: 'x = *(int*)p;\n', form: ['*', { symbol: 'cast_expression' }], kind: 'prefix_unary_expression' },
+	{ text: 'x = *(int*)p;\n', form: ['*', { symbol: 'cast_expression' }], kind: 'cast_expression' },
 	{ text: 'x = *-a;\n', form: ['*', { symbol: 'prefix_unary_expression' }], kind: 'prefix_unary_expression' }
 ] as const;
 const ASSIGNMENT_TARGET = [
@@ -60,9 +66,9 @@ const ASSIGNMENT_TARGET = [
 	{ text: 'a?.b = c;\n', form: [expressionSymbol, '=', expressionSymbol], kind: 'assignment_expression' }
 ] as const;
 const LIST_PATTERN_WITNESSES = [
-	{ text: 'y = x is [.., 1];\n', form: ['[', '..', ',', { symbol: 'pattern' }, ']'], kind: 'list_pattern' },
-	{ text: 'y = x is [1, .. var z];\n', form: ['[', { symbol: 'pattern' }, ',', '..', { symbol: 'pattern' }, ']'], kind: 'list_pattern' },
-	{ text: 'y = x switch { [1] when z => 1 };\n', form: ['[', { symbol: 'pattern' }, ']'], kind: 'list_pattern' }
+	{ text: 'y = x is [.. var z];\n', form: ['[', '..', { symbol: 'pattern' }, ']'], kind: 'list_pattern' },
+	{ text: 'y = x is [.. A or B];\n', form: ['..', { symbol: 'pattern' }], kind: 'or_pattern', nodeText: 'A or B' },
+	{ text: 'y = x switch { [1] when z => 1 };\n', form: [{ symbol: 'list_pattern' }, { symbol: 'when_clause' }, '=>', expressionSymbol], kind: 'switch_expression_arm' }
 ] as const;
 const CONSTANT_PATTERN_MISREAD = [
 	{ text: 'y = x is Foo && z;\n', form: [expressionSymbol, 'is', { symbol: 'pattern' }], kind: 'is_pattern_expression', nodeText: 'x is Foo' },
@@ -71,6 +77,8 @@ const CONSTANT_PATTERN_MISREAD = [
 const RELATIONAL_PATTERN_MISREAD = [{ text: 'y = x is > 5 && z;\n', form: [expressionSymbol, 'is', { symbol: 'pattern' }], kind: 'is_pattern_expression', nodeText: 'x is > 5' }] as const;
 const IS_TYPE_MISREAD = [{ text: 'y = x is A switch { 1 => 2 };\n', form: [expressionSymbol, 'switch', { symbol: '_switch_expression_body' }], kind: 'switch_expression', nodeText: 'A switch { 1 => 2 }' }] as const;
 const TYPE_PATTERN_MISREAD = [{ text: 'y = x is not A switch { 1 => 2 };\n', form: [expressionSymbol, 'switch', { symbol: '_switch_expression_body' }], kind: 'switch_expression', nodeText: 'A switch { 1 => 2 }' }] as const;
+const DECLARATION_PATTERN_MISREAD = [{ text: 'y = x is A.B<C> z;\n', form: [{ symbol: 'type' }, { symbol: '_variable_designation' }], kind: 'declaration_pattern', nodeText: 'A.B<C> z' }] as const;
+const RECURSIVE_PATTERN_MISREAD = [{ text: 'y = x is A.B(1, 2);\n', form: [{ symbol: 'type' }, { symbol: 'positional_pattern_clause' }], kind: 'recursive_pattern', nodeText: 'A.B(1, 2)' }] as const;
 const PATTERN_NOT_MISREAD = [{ text: 'y = x is not null and Foo;\n', form: ['not', { symbol: 'pattern' }], kind: 'negated_pattern', nodeText: 'not null' }] as const;
 const ARGUMENT_MISREAD = [
 	{ text: 'f(a * b);\n', form: [expressionSymbol, '*', expressionSymbol], kind: 'binary_expression', nodeText: 'a * b' },
@@ -130,7 +138,7 @@ export default grammar(enrich(base), wire({
 			'3/0/0': field('integer')
 		},
 		argument: { '0/0/0/0': identifierOrContextualKeyword },
-		object_creation_expression: { 'arguments:': ($) => optional(prec.dynamic(DECISIVE, $.argument_list)), 'initializer:': ($) => optional(prec.dynamic(DECISIVE, $.initializer_expression)) },
+		object_creation_expression: { 'arguments:': ($) => optional(prec.dynamic(DECISIVE, $.argument_list)) },
 		character_literal: { 2: token.immediate("'") },
 		preproc_nullable: { 1: field('setting'), 2: field('target') },
 		preproc_line: { '1/3/1': field('start_line'), '1/3/3': field('start_character'), '1/3/7': field('end_line'), '1/3/9': field('end_character'), '1/3/11/0': field('character_offset') },
@@ -147,34 +155,13 @@ export default grammar(enrich(base), wire({
 		_join_body: { 1: field('left'), 3: field('right') },
 		_anonymous_object_member_declarator: [{ '0/0': identifierOrContextualKeyword }, { '0/0': field('name'), '0/2': field('value') }],
 		_parenthesized_pattern_with_designation: { 1: field('pattern') },
-		parenthesized_pattern: { '.': (_$, original) => prec.dynamic(1, original as AuthoringRule) },
-		list_pattern_elements: { '.': (_$, original) => prec.right(RANK.unary + 1, original as AuthoringRule), 'item:': ($) => choice($.pattern, $.slice_pattern, '..') },
+		list_pattern_elements: { 'item:': ($) => choice($.pattern, $.slice_pattern, '..') },
 		using_directive: [
 			{ 1: () => seq('using', flag('static'), flag('unsafe')), '2/0': ($) => seq(field('name', $._identifier), '=', $.type), '2/1': ($) => $._name },
 			{ '2/0': variant('alias') }
 		],
 		_lambda_expression_init: { '.': ($) => seq(field('attribute_lists', repeat($._attribute_list)), staticAsync(), optional(field('type', $.type)), field('parameters', $._lambda_parameters)) },
-		recursive_pattern: {
-			'.': ($) => {
-				const positional = () => field('positional_pattern_clause', $.positional_pattern_clause);
-				const property = () => field('property_pattern_clause', $.property_pattern_clause);
-				const designation = () => $._variable_designation;
-				return choice(
-					seq(field('type', prec.dynamic(1, $._name)), positional(), optional(property()), designation()),
-					seq(field('type', prec.dynamic(-1, $._name)), positional(), optional(property())),
-					seq(field('positional_pattern_clause', prec.dynamic(1, $.positional_pattern_clause)), designation()),
-					positional(),
-					seq(field('type', $.type), positional(), optional(property()), designation()),
-					seq(field('type', $.type), positional(), optional(property())),
-					seq(field('type', $.type), property(), designation()),
-					seq(field('type', $.type), property()),
-					seq(positional(), property(), designation()),
-					seq(positional(), property()),
-					seq(property(), designation()),
-					property()
-				);
-			}
-		},
+		positional_pattern_clause: { '.': ($) => prec(1, seq('(', optional(seq($.subpattern, repeat(seq(',', prec.dynamic(3, $.subpattern))))), ')')) },
 		order_by_clause: { '.': ($) => seq('orderby', field('orderings', seq($.ordering, repeat(seq(',', $.ordering))))) },
 		anonymous_method_expression: { '.': ($) => seq(staticAsync(), 'delegate', optional(field('parameters', $.parameter_list)), field('block', $.block)) },
 		parameter: {
@@ -184,7 +171,7 @@ export default grammar(enrich(base), wire({
 				return seq(choice(seq(flag('this'), optional(field('scoped', prec.dynamic(1, 'scoped'))), mode()), seq(mode(), flag('this'))), optional(field('type', $.type)));
 			}
 		},
-		switch_section: { '0/0/1/1/0': ($) => prec.dynamic(1, $.pattern) },
+		switch_section: { '0/0/1': (_$, original) => (original as ChoiceRule).members[1]! },
 		extern_alias_directive: { '2/0': identifierOrContextualKeyword },
 		attribute_argument: { '0/0/0/0': identifierOrContextualKeyword },
 		_class_declaration_initializer: { '3/0': identifierOrContextualKeyword },
@@ -205,7 +192,6 @@ export default grammar(enrich(base), wire({
 		_parameter_array: { '3/0': identifierOrContextualKeyword },
 		tuple_pattern: { '1/0/0/0': ($) => $._identifier },
 		variable_declarator: { '0/0/0': identifierOrContextualKeyword, '0/1': (_$, original) => prec.dynamic(-2, original as AuthoringRule) },
-		implicit_type: { '.': () => prec.dynamic(3, 'var') },
 		using_variable_declarator: { '0/0': identifierOrContextualKeyword },
 		qualified_identifier: { 0: identifierOrContextualKeyword, '1/0/1': identifierOrContextualKeyword },
 		alias_qualified_name: { '0/0': identifierOrContextualKeyword },
@@ -251,7 +237,7 @@ export default grammar(enrich(base), wire({
 				$.object_creation_expression,
 				$.implicit_object_creation_expression,
 				$.anonymous_object_creation_expression,
-				$.array_creation_expression,
+				prec.dynamic(-1, $.array_creation_expression),
 				$.implicit_array_creation_expression,
 				$.stackalloc_expression,
 				$.implicit_stackalloc_expression,
@@ -266,11 +252,20 @@ export default grammar(enrich(base), wire({
 				$.refvalue_expression
 			)
 		),
+		_unary_operand: vocabulary(($) =>
+			choice($._primary_expression, $.prefix_unary_expression, $.cast_expression, $.await_expression, alias($._pointer_indirection_expression, $.pointer_indirection_expression))
+		),
 		conditional_access_expression: reauthored('misreads-valid-syntax', CONDITIONAL_ACCESS_MISREAD, ($, original) =>
 			edit(original.content, { 'condition:': $._primary_expression })
 		),
 		invocation_expression: reauthored('accepts-invalid-syntax', INVOCATION_OPERAND, ($, original) =>
-			edit(original.content, { 'function:': choice($._primary_expression, prec.dynamic(DECISIVE, choice($.generic_name, $.member_access_expression, $.conditional_access_expression))) })
+			edit(original.content, {
+				'function:': choice(
+					$._primary_expression,
+					prec.dynamic(DECISIVE, choice($.generic_name, $.member_access_expression, $.conditional_access_expression)),
+					prec.dynamic(2 * DECISIVE, alias('nameof', $.identifier))
+				)
+			})
 		),
 		element_access_expression: reauthored('accepts-invalid-syntax', ELEMENT_ACCESS_OPERAND, ($, original) =>
 			edit(original.content, { 'expression:': choice($._primary_expression, prec.dynamic(DECISIVE, $.generic_name)) })
@@ -281,7 +276,7 @@ export default grammar(enrich(base), wire({
 				['misreads-valid-syntax', MEMBER_SHIFT_MISREAD]
 			],
 			($, original) =>
-				edit(original.content, { 'expression:': choice($._primary_expression, $.predefined_type, $._name), 'name:': $._simple_name_expression })
+				edit(original.content, { 'expression:': choice($._primary_expression, $.predefined_type, $.alias_qualified_name), 'name:': $._simple_name_expression })
 		),
 		member_binding_expression: reauthored('misreads-valid-syntax', BINDING_SHIFT_MISREAD, ($, original) =>
 			edit(original, { 'name:': $._simple_name_expression })
@@ -298,17 +293,44 @@ export default grammar(enrich(base), wire({
 				alias($._parenthesized_lvalue_expression, $.parenthesized_lvalue_expression)
 			)
 		),
-		range_expression: reauthored('misreads-valid-syntax', RANGE_ORDER_MISREAD, ($, original) => {
-			const [start, dots, end] = original.content.members;
-			return prec(RANK.range, seq(start, prec.right(RANK.unary, seq(dots, end))));
+		range_expression: reauthored('misreads-valid-syntax', RANGE_MISREADS, ($, original) => {
+			const [start, dots, end] = edit(original.content, { 'expression2:': $._unary_operand }).members;
+			return prec(RANK.range, seq(start, prec.right(RANK.bareRange, seq(dots, optional(prec.left(RANK.range, end.members[0]))))));
 		}),
-		_pointer_indirection_expression: reauthored('rejects-valid-syntax', DEREFERENCE_OPERAND, ($) => prec.right(RANK.unary, seq('*', $.expression))),
+		spread_element: reauthored('misreads-valid-syntax', SLICED_CONSTANT_MISREAD, (_$, original) => prec.dynamic(original.value, original.content.content)),
+		_pointer_indirection_expression: reauthored('rejects-valid-syntax', DEREFERENCE_OPERAND, ($) => prec.right(RANK.unary, seq('*', $._unary_operand))),
 		assignment_expression: reauthored('rejects-valid-syntax', ASSIGNMENT_TARGET, ($, original) =>
 			prec.right(RANK.assignment, edit(original, { 'left:': choice($.expression, prec.dynamic(-DECISIVE, $.binary_expression), alias($.bracketed_argument_list, $.element_binding_expression)) }))
 		),
 		list_pattern: reauthored('rejects-valid-syntax', LIST_PATTERN_WITNESSES, (_$, original) => original.content),
-		slice_pattern: vocabulary(($) => seq('..', field('pattern', $.pattern))),
+		slice_pattern: vocabulary(($) => prec.dynamic(1, seq('..', field('pattern', $.pattern)))),
 		constant_pattern: reauthored('misreads-valid-syntax', CONSTANT_PATTERN_MISREAD, ($) => prec.left(RANK.relational, field('expression', $.expression))),
+		recursive_pattern: reauthored('misreads-valid-syntax', RECURSIVE_PATTERN_MISREAD, ($) => {
+			const name = () => field('type', prec.dynamic(DECISIVE + 1, $._name));
+			const type = () => field('type', $._pattern_type);
+			const positional = () => field('positional_pattern_clause', $.positional_pattern_clause);
+			const positionalFirst = () => field('positional_pattern_clause', prec.dynamic(DECISIVE + 1, $.positional_pattern_clause));
+			const property = () => field('property_pattern_clause', $.property_pattern_clause);
+			const designation = () => $._variable_designation;
+			return choice(
+				seq(name(), positional(), optional(property()), designation()),
+				seq(name(), positional(), optional(property())),
+				seq(positionalFirst(), designation()),
+				positional(),
+				seq(type(), positional(), optional(property()), designation()),
+				seq(type(), positional(), optional(property())),
+				seq(type(), property(), designation()),
+				seq(type(), property()),
+				seq(positionalFirst(), property(), designation()),
+				seq(positionalFirst(), property()),
+				seq(property(), designation()),
+				property()
+			);
+		}),
+		declaration_pattern: reauthored('misreads-valid-syntax', DECLARATION_PATTERN_MISREAD, ($, original) =>
+			edit(original, { 'type:': $._pattern_type })
+		),
+		_pattern_type: vocabulary(($) => choice(prec.dynamic(DECISIVE + 1, choice($.implicit_type, $.array_type, $._name, $.predefined_type, $.tuple_type)), $.nullable_type)),
 		relational_pattern: reauthored('misreads-valid-syntax', RELATIONAL_PATTERN_MISREAD, (_$, original) => prec.left(RANK.relational, original)),
 		is_expression: reauthored('misreads-valid-syntax', IS_TYPE_MISREAD, (_$, original) => prec(RANK.relational, prec.dynamic(-1, original.content))),
 		type_pattern: reauthored('misreads-valid-syntax', TYPE_PATTERN_MISREAD, (_$, original) => prec.dynamic(-1, original.content)),
@@ -319,25 +341,24 @@ export default grammar(enrich(base), wire({
 		}),
 		declaration_expression: reauthored('misreads-valid-syntax', TUPLE_ITEM_MISREAD, (_$, original) => prec.dynamic(DECISIVE, original.content)),
 		pointer_type: reauthored('misreads-valid-syntax', TUPLE_ITEM_MISREAD, (_$, original) => prec.dynamic(-2, original)),
-		tuple_element: reauthored('misreads-valid-syntax', TUPLE_TYPE_MISREAD, (_$, original) => prec.dynamic(2, original)),
-		tuple_expression: reauthored('misreads-valid-syntax', TUPLE_ITEM_MISREAD, ($, original) =>
-			edit(original, { 'argument:': choice($.argument, prec.dynamic(1 - DECISIVE, $.declaration_expression)) })
-		),
-		binary_expression: reauthored('misreads-valid-syntax', PATTERN_OPERAND_MISREAD, ($, original) =>
-			choice(
-				...original.members.map((arm: ChoiceRule['members'][number]) => {
-					if (arm.type !== 'PREC_LEFT' || Number(arm.value) < RANK.relational) return arm;
-					return edit(arm, { 'left:': choice($.expression, prec.dynamic(-DECISIVE, choice($.is_expression, $.is_pattern_expression))) });
-				})
-			)
-		),
+		tuple_element: reauthored('misreads-valid-syntax', TUPLE_TYPE_MISREAD, ($, original) => edit(original, { 'name:': optional(prec.dynamic(2, $._identifier)) })),
+		_tuple_declaration: vocabulary(($) => edit(copy('argument', { name: '_tuple_declaration' }), { 0: optional($._argument_optional1), 2: choice($.expression, $.declaration_expression) })),
+		tuple_expression: reauthored('misreads-valid-syntax', TUPLE_ITEM_MISREAD, ($) => {
+			const item = field('argument', choice($.argument, prec.dynamic(1 - DECISIVE, alias($._tuple_declaration, $.argument))));
+			return seq('(', item, repeat1(seq(',', item)), ')');
+		}),
+		prefix_unary_expression: reauthored('misreads-valid-syntax', PATTERN_OPERAND_MISREAD, (_$, original) => {
+			const [operators, operand] = original.content.members;
+			const weighed = operators.members.map((operator: StringRule) => (['&', '^'].includes(operator.value) ? prec.dynamic(-DECISIVE, operator) : operator));
+			return prec(original.value, seq(choice(...weighed), operand));
+		}),
 		cast_expression: reauthored('misreads-valid-syntax', CAST_MISREAD, ($, original) =>
 			edit(original, {
 				'value:': choice($.expression, prec.dynamic(-2, choice($.prefix_unary_expression, alias($._pointer_indirection_expression, $.pointer_indirection_expression), $.range_expression)))
 			})
 		),
 		collection_expression: reauthored('misreads-valid-syntax', COLLECTION_MISREAD, (_$, original) => prec.dynamic(-2, original)),
-		_identifier: vocabulary(($) => choice($.identifier, ...CONTEXTUAL_KEYWORDS.map((keyword) => alias(keyword, $.identifier)))),
+		_identifier: vocabulary(($) => choice($.identifier, ...[...CONTEXTUAL_KEYWORDS, 'nameof'].map((keyword) => (keyword === 'var' ? prec.dynamic(-DECISIVE - 2, alias(keyword, $.identifier)) : alias(keyword, $.identifier))))),
 		identifier: reauthored('alias-shape', () => identifierToken),
 		ref_readonly: vocabulary(() => seq('ref', 'readonly')),
 		ordering: vocabulary(($) =>

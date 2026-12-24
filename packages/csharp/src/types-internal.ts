@@ -20,6 +20,7 @@ import type {
 	AssignmentExpression,
 	PostfixUnaryExpression,
 	PrefixUnaryExpression,
+	PointerIndirectionExpression,
 	FromClause,
 	JoinClause,
 	LetClause,
@@ -28,6 +29,7 @@ import type {
 	GroupClause,
 	SelectClause,
 	ConditionalAccessExpression,
+	CastExpression,
 	CheckedExpression,
 	InvocationExpression,
 	AwaitExpression,
@@ -54,16 +56,24 @@ import type {
 	StackallocExpression,
 	TupleExpression,
 	CharacterLiteral,
+	VerbatimStringLiteral,
 	PreprocIfInTopLevel,
 	PreprocIfInAttributeList,
 	PreprocParenthesizedExpression,
 	UnaryExpression,
 	PreprocBinaryExpression,
+	RealLiteralArm1,
+	RealLiteralArm2,
+	RealLiteralArm3,
+	RealLiteralArm4,
 	AnonymousObjectMemberDeclaratorArm,
 	ImplicitType,
 	PredefinedType,
 	BooleanLiteral,
 	Identifier,
+	IntegerLiteralArm1,
+	IntegerLiteralArm2,
+	IntegerLiteralArm3,
 	StringContent,
 	ThisKeyword,
 	BaseKeyword,
@@ -72,6 +82,8 @@ import type {
 	Literal,
 	IntegerLiteral,
 	EscapeSequence,
+	BoundByKindId,
+	LeafScalarMap,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
@@ -195,6 +207,53 @@ export type PrimaryExpression =
 	| ReftypeExpression
 	| RefvalueExpression;
 
+export type UnaryOperand =
+	| BaseKeyword
+	| ThisKeyword
+	| Identifier
+	| GenericName
+	| Literal
+	| InterpolatedStringExpression
+	| ParenthesizedExpression
+	| ParenthesizedLvalueExpression
+	| TupleExpression
+	| MemberAccessExpression
+	| ConditionalAccessExpression
+	| InvocationExpression
+	| ElementAccessExpression
+	| PostfixUnaryExpression
+	| ObjectCreationExpression
+	| ImplicitObjectCreationExpression
+	| AnonymousObjectCreationExpression
+	| ArrayCreationExpression
+	| ImplicitArrayCreationExpression
+	| StackallocExpression
+	| ImplicitStackallocExpression
+	| CollectionExpression
+	| AnonymousMethodExpression
+	| CheckedExpression
+	| DefaultExpression
+	| SizeofExpression
+	| TypeofExpression
+	| MakerefExpression
+	| ReftypeExpression
+	| RefvalueExpression
+	| PrefixUnaryExpression
+	| CastExpression
+	| AwaitExpression
+	| PointerIndirectionExpression;
+
+export type PatternType =
+	| ImplicitType
+	| ArrayType
+	| AliasQualifiedName
+	| QualifiedName
+	| Identifier
+	| GenericName
+	| PredefinedType
+	| TupleType
+	| NullableType;
+
 export namespace TopLevelItem {
 	export type Kind = '_top_level_item';
 }
@@ -269,6 +328,44 @@ export namespace SimpleNameExpression {
 
 export namespace PrimaryExpression {
 	export type Kind = '_primary_expression';
+}
+
+export namespace UnaryOperand {
+	export type Kind = '_unary_operand';
+}
+
+export namespace PatternType {
+	export type Kind = '_pattern_type';
+}
+
+export interface FoldFacts {
+	readonly nodes: BoundByKindId;
+	readonly scalars: LeafScalarMap;
+	readonly slots: {
+		readonly [TSKindId.Argument]: {
+			readonly name: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+			readonly content: {
+				readonly texts: {
+					readonly null: TSKindId.NullLiteral;
+					readonly true: TSKindId.TrueKeyword;
+					readonly false: TSKindId.FalseKeyword;
+				};
+				readonly leaf:
+					| IntegerLiteralArm1
+					| IntegerLiteralArm2
+					| IntegerLiteralArm3
+					| Identifier
+					| RealLiteralArm1
+					| RealLiteralArm2
+					| RealLiteralArm3
+					| RealLiteralArm4
+					| VerbatimStringLiteral;
+			};
+		};
+	};
 }
 
 export interface SubBuilderRowKind {

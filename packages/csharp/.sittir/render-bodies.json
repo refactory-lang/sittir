@@ -897,6 +897,18 @@
 			"name": "left"
 		},
 		{
+			"kind": "seam",
+			"field": "operator_before"
+		},
+		{
+			"kind": "slot",
+			"name": "operator"
+		},
+		{
+			"kind": "seam",
+			"field": "operator_after"
+		},
+		{
 			"kind": "slot",
 			"name": "right",
 			"join": {
@@ -5715,7 +5727,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "expression",
+			"name": "unary_operand",
 			"join": {
 				"previous": false,
 				"next": true
@@ -8607,7 +8619,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "content",
+			"name": "switch_section_arm1",
 			"join": {
 				"previous": false,
 				"next": true

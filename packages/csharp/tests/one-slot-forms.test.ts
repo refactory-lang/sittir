@@ -91,7 +91,7 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 	});
 
 	it('takes the value through a parent that seats the form', () => {
-		expect(text(build.constantPattern.prefixUnaryExpression.dash('1'))).toBe('- 1');
+		expect(text(build.constantPattern(build.prefixUnaryExpression.dash('1')))).toBe('- 1');
 		expect(text(build.globalStatement.checked.checked(kinds.BreakStatement))).toBe('checked { break; }');
 	});
 

@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "f73934130e0fa8af102a9ac95afede07bb548df34baa7d227802037aba149658",
-		"wasm": "25082f5e5bdd5319d538620c8436f89892ccc251da7c8f3f67634ee26986af87"
+		"source": "519d9918636dd55a574129c832bb5fb7ca084595c70ef386b19963030c49e3c2",
+		"wasm": "cdaf0203d46a598a88788088e8de9f318d1b6938ad73d3e16eb33225aa1636e8"
 	},
-	"inputs": "ee730091d728a19b942bbcba11428ce1b7fa07bb00423f14b6a531d2b1589a88",
+	"inputs": "8f904d6c6c3060ab5e02f00cf6e45d3c545f6ff3aea093a1e697addc9f28d34f",
 	"seams": [
 		{"seam":"__for_statement_conditions_optional1:members.0","next":"proven"},
 		{"seam":"__for_statement_conditions_optional1:members.1/content/members.1","next":"proven"},
@@ -34,12 +34,11 @@
 		{"seam":"_parameter_optional1:members.1","next":"proven"},
 		{"seam":"_parenthesized_pattern_with_designation:members.1","next":"proven"},
 		{"seam":"_pointer_indirection_expression:members.1","next":"proven"},
-		{"seam":"_positional_pattern_clause_optional1:members.0","next":"proven"},
-		{"seam":"_positional_pattern_clause_optional1:members.1/content/members.1","next":"unproven"},
-		{"seam":"_positional_pattern_clause_optional1:root","next":"proven"},
 		{"seam":"_property_declaration_optional1:members.1","next":"proven"},
 		{"seam":"_switch_expression_body:members.1","next":"proven"},
 		{"seam":"_switch_expression_body:members.1/members.0","next":"proven"},
+		{"seam":"_tuple_declaration:members.2","next":"proven"},
+		{"seam":"_tuple_declaration:members.2/members.0","next":"proven"},
 		{"seam":"and_pattern:members.2","next":"proven"},
 		{"seam":"anonymous_object_creation_expression:members.2","next":"proven"},
 		{"seam":"anonymous_object_creation_expression:members.2/members.0","next":"proven"},
@@ -156,6 +155,7 @@
 		{"seam":"positional_pattern_clause:members.1","next":"proven"},
 		{"seam":"positional_pattern_clause:members.1/members.0","next":"proven"},
 		{"seam":"positional_pattern_clause:members.1/members.0/members.0","next":"proven"},
+		{"seam":"positional_pattern_clause:members.1/members.0/members.1/content/members.1","next":"unproven"},
 		{"seam":"postfix_unary_expression:members.1","next":"proven"},
 		{"seam":"postfix_unary_expression:members.1/members.2","next":"proven"},
 		{"seam":"prefix_unary_expression:members.1","previous":"proven","next":"proven"},
@@ -197,17 +197,16 @@
 		{"seam":"switch_section:members.2","next":"proven"},
 		{"seam":"switch_section:members.2/content","next":"proven"},
 		{"seam":"switch_section_arm2:members.1","next":"proven"},
-		{"seam":"switch_section_arm2:members.1/members.0","next":"proven"},
-		{"seam":"switch_section_arm2:members.1/members.1","next":"proven"},
 		{"seam":"switch_statement_parenthesized:members.1/members.1","next":"proven"},
 		{"seam":"throw_expression:members.1","next":"proven"},
 		{"seam":"throw_statement:members.1","next":"proven"},
 		{"seam":"throw_statement:members.1/members.0","next":"proven"},
 		{"seam":"tuple_expression:members.1","next":"proven"},
 		{"seam":"tuple_expression:members.1/members.0","next":"proven"},
-		{"seam":"tuple_expression:members.1/members.0/members.0","next":"proven"},
-		{"seam":"tuple_expression:members.1/members.1/content/members.1","next":"proven"},
-		{"seam":"tuple_expression:members.1/members.1/content/members.1/members.0","next":"proven"},
+		{"seam":"tuple_expression:members.1/members.1","next":"proven"},
+		{"seam":"tuple_expression:members.2/content/members.1","next":"proven"},
+		{"seam":"tuple_expression:members.2/content/members.1/members.0","next":"proven"},
+		{"seam":"tuple_expression:members.2/content/members.1/members.1","next":"proven"},
 		{"seam":"using_statement:members.3","next":"proven"},
 		{"seam":"using_statement:members.3/members.1","next":"proven"},
 		{"seam":"using_statement:members.5","next":"proven"},
@@ -236,6 +235,7 @@
 		"_interface_declaration_initializer",
 		"_join_body",
 		"_join_header",
+		"_pattern_type",
 		"_pointer_base_type",
 		"_primary_expression",
 		"_query_body",
@@ -245,6 +245,8 @@
 		"_scoped_base_type",
 		"_select_or_group_clause",
 		"_struct_declaration_initializer",
+		"_tuple_declaration",
+		"_unary_operand",
 		"amp",
 		"and_pattern",
 		"anonymous_object_member_declarator_arm",
@@ -343,7 +345,7 @@
 		"with_initializers"
 	],
 	"blocked": [
-		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2506,2548,2570,2571,2575,2631,2661,2671,2673,2842,2847,2866,2867,2899,2903,2917,2956,3013,3129,3132,3134,4152,4393,4395,4404,4615,4890,4920,4934],"reasons":["the tight text does not parse as built"]}
+		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2416,2458,2475,2477,2481,2538,2539,2553,2596,2727,2728,2743,2750,2759,2776,2786,2856,2889,2934,3025,3039,3052,3083,4062,4261,4277,4278,4279,4286,4291,4554,4760,4785,4805,4844],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"character_literal:members.1/members.0","previous":"'","next":"0","witness":"corpus","reason":"the space lexes into the next token"},

@@ -3,6 +3,7 @@ import type * as F from '../raw.js';
 import type {
 	ArgsOf,
 	ConfigObject,
+	FoldBuilt,
 	FormArgs,
 	FormItems,
 	FormValue,
@@ -13,6 +14,7 @@ import type {
 	ShadowedTextsAt
 } from '@sittir/types';
 import { formArgument, formConfig, isFormConfig, isGroupConfig, restItems } from '@sittir/common/utils';
+import { TSKindId } from '../../types.js';
 import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -402,7 +404,11 @@ export interface Routes<Builders extends AnyBuilders> {
 				}
 			>,
 		options?: OptionsArg<Builders['buildArgument']>
-	) => ReturnType<Builders['buildArgument']>;
+	) => FoldBuilt<
+		{ readonly content: ReturnType<Builders['buildDeclarationExpression']>; readonly name: {} | undefined },
+		TSKindId.Argument,
+		T.FoldFacts
+	>;
 	readonly argument: Builders['buildArgument'] & {
 		readonly declarationExpression: Overlay.Routes<Builders>['argument$declarationExpression'];
 	};
@@ -1787,6 +1793,16 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly amp: Overlay.Routes<Builders>['prefixUnaryExpression$amp'];
 		readonly caret: Overlay.Routes<Builders>['prefixUnaryExpression$caret'];
 	};
+	readonly pointerIndirectionExpression$base: (
+		options?: OptionsArg<Builders['buildPointerIndirectionExpression']>
+	) => ReturnType<Builders['buildPointerIndirectionExpression']>;
+	readonly pointerIndirectionExpression$this: (
+		options?: OptionsArg<Builders['buildPointerIndirectionExpression']>
+	) => ReturnType<Builders['buildPointerIndirectionExpression']>;
+	readonly pointerIndirectionExpression: Builders['buildPointerIndirectionExpression'] & {
+		readonly base: Overlay.Routes<Builders>['pointerIndirectionExpression$base'];
+		readonly this: Overlay.Routes<Builders>['pointerIndirectionExpression$this'];
+	};
 	readonly queryExpression: Builders['queryExpression$seated'];
 	readonly conditionalAccessExpression$base: <
 		const V extends FormValue<OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'condition'>, 'content'>
@@ -2115,6 +2131,28 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly spreadElement: Overlay.Routes<Builders>['collectionElement$spreadElement'];
 	};
 	readonly withExpression: Builders['withExpression$seated'];
+	readonly rangeExpression$base: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'expression2'>, 'expression1'>
+	>(
+		...value: [value?: V, options?: OptionsArg<Builders['buildRangeExpression']>] &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'expression2'>, 'expression1'>
+			>
+	) => ReturnType<Builders['buildRangeExpression']>;
+	readonly rangeExpression$this: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'expression2'>, 'expression1'>
+	>(
+		...value: [value?: V, options?: OptionsArg<Builders['buildRangeExpression']>] &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'expression2'>, 'expression1'>
+			>
+	) => ReturnType<Builders['buildRangeExpression']>;
+	readonly rangeExpression: Builders['buildRangeExpression'] & {
+		readonly base: Overlay.Routes<Builders>['rangeExpression$base'];
+		readonly this: Overlay.Routes<Builders>['rangeExpression$this'];
+	};
 	readonly characterLiteral$content: Seat<
 		ArgsOf<Builders['buildCharacterLiteralContent']>,
 		ReturnType<typeof F.buildCharacterLiteral>
@@ -3146,13 +3184,13 @@ export const constructorInitializer$this =
 		);
 
 export const argument$declarationExpression =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): R => {
 		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+		return _s<R>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const variableDeclarator$tuplePattern =
@@ -4223,6 +4261,16 @@ export const prefixUnaryExpression$caret =
 			options
 		);
 
+export const pointerIndirectionExpression$base =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
+export const pointerIndirectionExpression$this =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const queryExpression$queryBodyGroups = <
 	PF extends (config: never) => unknown,
 	CF extends (...args: never[]) => unknown
@@ -4533,6 +4581,36 @@ export const withExpression$withInitializers = <
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), withInitializers: _c(child)(...seat) }, options);
 	};
 };
+
+export const rangeExpression$base =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'expression1', kind, pins)
+				? { ...formConfig(value, kind, pins), expression2: pins.expression2 }
+				: { expression1: value, expression2: pins.expression2 },
+			options
+		);
+
+export const rangeExpression$this =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'expression1', kind, pins)
+				? { ...formConfig(value, kind, pins), expression2: pins.expression2 }
+				: { expression1: value, expression2: pins.expression2 },
+			options
+		);
 
 export const characterLiteral$content =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

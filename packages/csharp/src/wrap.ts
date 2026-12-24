@@ -8748,6 +8748,7 @@ export function wrapBinaryExpression(data: T.BinaryExpression, tree: TreeHandle)
 		$type: TSKindId.BinaryExpression as const,
 		$with: undefined as unknown as object,
 		left: O.objectBinaryExpression$left,
+		operator: O.objectBinaryExpression$operator,
 		right: O.objectBinaryExpression$right,
 		$render: objectRender,
 		toString: handleToString,
@@ -8767,6 +8768,7 @@ export function wrapBinaryExpression(data: T.BinaryExpression, tree: TreeHandle)
 	};
 	node.$with = {
 		left: O.objectBinaryExpression$with$left,
+		operator: O.objectBinaryExpression$with$operator,
 		right: O.objectBinaryExpression$with$right,
 		[RECEIVER]: node
 	};
@@ -8783,6 +8785,15 @@ function wrapBinaryExpression$with(node: Held, setter: string, args: readonly un
 				rebuilt(node, handle, () =>
 					wrapBinaryExpression(
 						{ ...$edited(data), _left: admitSlot(handle, TSKindId.BinaryExpression, 'left', v) },
+						tree
+					)
+				)
+			);
+		case 'operator':
+			return applySetter(args, (v: NonNullable<T.BinaryExpression['_operator']>) =>
+				rebuilt(node, handle, () =>
+					wrapBinaryExpression(
+						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.BinaryExpression, 'operator', v) },
 						tree
 					)
 				)
@@ -8933,7 +8944,7 @@ export function wrapPointerIndirectionExpression(
 		...data,
 		$type: TSKindId.PointerIndirectionExpression as const,
 		$with: undefined as unknown as object,
-		expression: O.objectPointerIndirectionExpression$expression,
+		unaryOperand: O.objectPointerIndirectionExpression$unaryOperand,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -8950,7 +8961,7 @@ export function wrapPointerIndirectionExpression(
 		[WITH]: wrapPointerIndirectionExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: O.objectPointerIndirectionExpression$with$expression, [RECEIVER]: node };
+	node.$with = { unaryOperand: O.objectPointerIndirectionExpression$with$unaryOperand, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PointerIndirectionExpression.Parsed;
 }
@@ -8959,13 +8970,13 @@ function wrapPointerIndirectionExpression$with(node: Held, setter: string, args:
 	const data = node[INPUT] as T.PointerIndirectionExpression;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'expression':
-			return applySetter(args, (v: NonNullable<T.PointerIndirectionExpression['_expression']>) =>
+		case 'unaryOperand':
+			return applySetter(args, (v: NonNullable<T.PointerIndirectionExpression['_unary_operand']>) =>
 				rebuilt(node, handle, () =>
 					wrapPointerIndirectionExpression(
 						{
 							...$edited(data),
-							_expression: admitSlot(handle, TSKindId.PointerIndirectionExpression, 'expression', v)
+							_unary_operand: admitSlot(handle, TSKindId.PointerIndirectionExpression, 'unaryOperand', v)
 						},
 						tree
 					)
@@ -16225,7 +16236,7 @@ export function wrapSwitchSectionArm2(data: T.SwitchSectionArm2, tree: TreeHandl
 		...data,
 		$type: TSKindId.SwitchSectionArm2 as const,
 		$with: undefined as unknown as object,
-		content: O.objectSwitchSectionArm2$content,
+		switchSectionArm1: O.objectSwitchSectionArm2$switchSectionArm1,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16242,7 +16253,7 @@ export function wrapSwitchSectionArm2(data: T.SwitchSectionArm2, tree: TreeHandl
 		[WITH]: wrapSwitchSectionArm2$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectSwitchSectionArm2$with$content, [RECEIVER]: node };
+	node.$with = { switchSectionArm1: O.objectSwitchSectionArm2$with$switchSectionArm1, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchSectionArm2.Parsed;
 }
@@ -16251,11 +16262,14 @@ function wrapSwitchSectionArm2$with(node: Held, setter: string, args: readonly u
 	const data = node[INPUT] as T.SwitchSectionArm2;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.SwitchSectionArm2['_content']>) =>
+		case 'switchSectionArm1':
+			return applySetter(args, (v: NonNullable<T.SwitchSectionArm2['_switch_section_arm1']>) =>
 				rebuilt(node, handle, () =>
 					wrapSwitchSectionArm2(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.SwitchSectionArm2, 'content', v) },
+						{
+							...$edited(data),
+							_switch_section_arm1: admitSlot(handle, TSKindId.SwitchSectionArm2, 'switchSectionArm1', v)
+						},
 						tree
 					)
 				)
@@ -22998,7 +23012,35 @@ function viewListPattern(data: RecordPosition, tree: TreeHandle): T.ListPattern.
 }
 
 function viewRecursivePattern$type(this: RecordHandle) {
-	return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName | T.Type | undefined>(this, 2);
+	return viewSlot<
+		| T.AliasQualifiedName
+		| T.QualifiedName
+		| T.Identifier
+		| T.GenericName
+		| TSKindId.ImplicitType
+		| T.ArrayType
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.TupleType
+		| T.NullableType
+		| undefined
+	>(this, 2);
 }
 function viewRecursivePattern$positionalPatternClause(this: RecordHandle) {
 	return viewSlot<T.PositionalPatternClause | undefined>(this, 3);
@@ -23303,7 +23345,34 @@ function viewOrPattern(data: RecordPosition, tree: TreeHandle): T.OrPattern.Pars
 }
 
 function viewDeclarationPattern$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
+	return viewSlot<
+		| TSKindId.ImplicitType
+		| T.ArrayType
+		| T.AliasQualifiedName
+		| T.QualifiedName
+		| T.Identifier
+		| T.GenericName
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.TupleType
+		| T.NullableType
+	>(this, 2);
 }
 function viewDeclarationPattern$variableDesignation(this: RecordHandle) {
 	return viewSlot<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(this, 3);
@@ -23430,10 +23499,13 @@ function viewAssignmentExpression(data: RecordPosition, tree: TreeHandle): T.Ass
 }
 
 function viewBinaryExpression$left(this: RecordHandle) {
-	return viewSlot<T.Expression | T.IsExpression | T.IsPatternExpression>(this, 2);
+	return viewSlot<T.Expression>(this, 2);
+}
+function viewBinaryExpression$operator(this: RecordHandle) {
+	return childSlot(this, 3);
 }
 function viewBinaryExpression$right(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3);
+	return viewSlot<T.Expression>(this, 4);
 }
 function viewBinaryExpression(data: RecordPosition, tree: TreeHandle): T.BinaryExpression.Parsed {
 	const node = {
@@ -23444,6 +23516,7 @@ function viewBinaryExpression(data: RecordPosition, tree: TreeHandle): T.BinaryE
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		left: viewBinaryExpression$left,
+		operator: viewBinaryExpression$operator,
 		right: viewBinaryExpression$right,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -23456,7 +23529,7 @@ function viewBinaryExpression(data: RecordPosition, tree: TreeHandle): T.BinaryE
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
+	node.$with = { left: $with$left, operator: $with$operator, right: $with$right, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.BinaryExpression.Parsed;
 }
@@ -23556,8 +23629,43 @@ function viewPrefixUnaryExpression(data: RecordPosition, tree: TreeHandle): T.Pr
 	return node as unknown as T.PrefixUnaryExpression.Parsed;
 }
 
-function viewPointerIndirectionExpression$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
+function viewPointerIndirectionExpression$unaryOperand(this: RecordHandle) {
+	return viewSlot<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+		| T.PrefixUnaryExpression
+		| T.CastExpression
+		| T.AwaitExpression
+		| T.PointerIndirectionExpression
+	>(this, 2);
 }
 function viewPointerIndirectionExpression(
 	data: RecordPosition,
@@ -23570,7 +23678,7 @@ function viewPointerIndirectionExpression(
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		expression: viewPointerIndirectionExpression$expression,
+		unaryOperand: viewPointerIndirectionExpression$unaryOperand,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -23582,7 +23690,7 @@ function viewPointerIndirectionExpression(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: $with$expression, [RECEIVER]: node };
+	node.$with = { unaryOperand: $with$unaryOperand, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.PointerIndirectionExpression.Parsed;
 }
@@ -24684,7 +24792,6 @@ function viewMemberAccessExpression$expression(this: RecordHandle) {
 		| TSKindId.NuintKeyword
 		| TSKindId.VoidKeyword
 		| T.AliasQualifiedName
-		| T.QualifiedName
 	>(this, 2);
 }
 function viewMemberAccessExpression$operator(this: RecordHandle) {
@@ -25759,7 +25866,43 @@ function viewRangeExpression$expression1(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 2);
 }
 function viewRangeExpression$expression2(this: RecordHandle) {
-	return viewSlot<T.Expression | undefined>(this, 3);
+	return viewSlot<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+		| T.PrefixUnaryExpression
+		| T.CastExpression
+		| T.AwaitExpression
+		| T.PointerIndirectionExpression
+		| undefined
+	>(this, 3);
 }
 function viewRangeExpression(data: RecordPosition, tree: TreeHandle): T.RangeExpression.Parsed {
 	const node = {
@@ -25788,7 +25931,7 @@ function viewRangeExpression(data: RecordPosition, tree: TreeHandle): T.RangeExp
 }
 
 function viewTupleExpression$arguments(this: RecordHandle) {
-	return viewSlots<T.Argument | T.DeclarationExpression>(this, 2, true);
+	return viewSlots<T.Argument>(this, 2, true);
 }
 function viewTupleExpression(data: RecordPosition, tree: TreeHandle): T.TupleExpression.Parsed {
 	const node = {
@@ -27658,8 +27801,8 @@ function viewSwitchSectionArm1(data: RecordPosition, tree: TreeHandle): T.Switch
 	return node as unknown as T.SwitchSectionArm1.Parsed;
 }
 
-function viewSwitchSectionArm2$content(this: RecordHandle) {
-	return viewSlot<T.Expression | T.SwitchSectionArm1>(this, 2);
+function viewSwitchSectionArm2$switchSectionArm1(this: RecordHandle) {
+	return viewSlot<T.SwitchSectionArm1>(this, 2);
 }
 function viewSwitchSectionArm2(data: RecordPosition, tree: TreeHandle): T.SwitchSectionArm2.Parsed {
 	const node = {
@@ -27669,7 +27812,7 @@ function viewSwitchSectionArm2(data: RecordPosition, tree: TreeHandle): T.Switch
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		content: viewSwitchSectionArm2$content,
+		switchSectionArm1: viewSwitchSectionArm2$switchSectionArm1,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -27681,7 +27824,7 @@ function viewSwitchSectionArm2(data: RecordPosition, tree: TreeHandle): T.Switch
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$with = { switchSectionArm1: $with$switchSectionArm1, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchSectionArm2.Parsed;
 }
@@ -28674,7 +28817,7 @@ function viewSwitchStatementTuple$value(this: RecordHandle) {
 		viewSlot<T.TupleExpression>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Argument | T.DeclarationExpression>(this, 2, true);
+				return viewSlots<T.Argument>(this, 2, true);
 			}
 		],
 		true
@@ -29472,6 +29615,9 @@ function $with$subscript(this: Received<RecordPosition>, ...args: unknown[]): un
 function $with$switchExpressionArms(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.switchExpressionArms'), _wrap, 'switchExpressionArms', args);
 }
+function $with$switchSectionArm1(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.switchSectionArm1'), _wrap, 'switchSectionArm1', args);
+}
 function $with$switchSectionArm2(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.switchSectionArm2'), _wrap, 'switchSectionArm2', args);
 }
@@ -29512,6 +29658,9 @@ function $with$typeParameters(this: Received<RecordPosition>, ...args: unknown[]
 }
 function $with$types(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.types'), _wrap, 'types', args);
+}
+function $with$unaryOperand(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.unaryOperand'), _wrap, 'unaryOperand', args);
 }
 function $with$unsafe(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.unsafe'), _wrap, 'unsafe', args);
@@ -29662,6 +29811,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ArgumentList]: (d, t) => wrapArgumentList(d as unknown as T.ArgumentList, t),
 	[TSKindId.TuplePattern]: (d, t) => wrapTuplePattern(d as unknown as T.TuplePattern, t),
 	[TSKindId.Argument]: (d, t) => wrapArgument(d as unknown as T.Argument, t),
+	[563]: (d, t) => wrapArgument(d as unknown as T.Argument, t),
 	[TSKindId.Block]: (d, t) => wrapBlock(d as unknown as T.Block, t),
 	[TSKindId.ArrowExpressionClause]: (d, t) => wrapArrowExpressionClause(d as unknown as T.ArrowExpressionClause, t),
 	[TSKindId.VariableDeclaration]: (d, t) => wrapVariableDeclaration(d as unknown as T.VariableDeclaration, t),
@@ -29984,6 +30134,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ArgumentList]: viewArgumentList,
 	[TSKindId.TuplePattern]: viewTuplePattern,
 	[TSKindId.Argument]: viewArgument,
+	[563]: viewArgument,
 	[TSKindId.Block]: viewBlock,
 	[TSKindId.ArrowExpressionClause]: viewArrowExpressionClause,
 	[TSKindId.VariableDeclaration]: viewVariableDeclaration,

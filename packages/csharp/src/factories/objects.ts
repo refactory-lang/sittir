@@ -16,6 +16,7 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	FoldBuilt,
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
@@ -5675,9 +5676,11 @@ export function objectTuplePattern$with$elements(this: WithMembers, ...args: unk
 }
 
 export function buildArgument<
-	NameSlot extends T.Argument.Config['name'],
-	ContentSlot extends T.Argument.Config['content']
->(config: RefusingConfig<T.Argument.Config, { name: NameSlot; content: ContentSlot }, T.Argument>): T.Argument.Bound;
+	NameSlot extends T.Argument.Config['name'] = undefined,
+	ContentSlot extends T.Argument.Config['content'] = T.Argument.Config['content']
+>(
+	config: RefusingConfig<T.Argument.Config, { name: NameSlot; content: ContentSlot }, T.Argument>
+): FoldBuilt<{ readonly name: NameSlot; readonly content: ContentSlot }, TSKindId.Argument, T.FoldFacts>;
 export function buildArgument(config: T.Argument.Config): T.Argument.Bound {
 	currentHandle()?.admit?.(TSKindId.Argument, [config]);
 	const _name = config.name;
@@ -11139,16 +11142,20 @@ export function buildBinaryExpression<
 export function buildBinaryExpression(config: T.BinaryExpression.Config): T.BinaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.BinaryExpression, [config]);
 	const _left = kindIdStorage<NonNullable<T.BinaryExpression['_left']>>(config.left);
+	const _operator = kindIdStorage<NonNullable<T.BinaryExpression['_operator']>>(config.operator);
 	const _right = kindIdStorage<NonNullable<T.BinaryExpression['_right']>>(config.right);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'binary_expression', { left: _left, right: _right });
+	if (handle !== undefined)
+		admitChildren(handle, 'binary_expression', { left: _left, operator: _operator, right: _right });
 	const node = {
 		$type: TSKindId.BinaryExpression as const,
 		_left,
+		_operator,
 		_right,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		left: objectBinaryExpression$left,
+		operator: objectBinaryExpression$operator,
 		right: objectBinaryExpression$right,
 		$render: objectRender,
 		toString: handleToString,
@@ -11162,7 +11169,12 @@ export function buildBinaryExpression(config: T.BinaryExpression.Config): T.Bina
 		[WITH]: buildBinaryExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { left: objectBinaryExpression$with$left, right: objectBinaryExpression$with$right, [RECEIVER]: node };
+	node.$with = {
+		left: objectBinaryExpression$with$left,
+		operator: objectBinaryExpression$with$operator,
+		right: objectBinaryExpression$with$right,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.BinaryExpression.Bound;
 }
@@ -11175,6 +11187,10 @@ function buildBinaryExpression$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (value: Admit<NonNullable<T.BinaryExpression.Config>['left']>) =>
 				rebuilt(node, handle, () => buildBinaryExpression({ ...config, left: value }))
 			);
+		case 'operator':
+			return applySetter(args, (value: Admit<NonNullable<T.BinaryExpression.Config>['operator']>) =>
+				rebuilt(node, handle, () => buildBinaryExpression({ ...config, operator: value }))
+			);
 		case 'right':
 			return applySetter(args, (value: Admit<NonNullable<T.BinaryExpression.Config>['right']>) =>
 				rebuilt(node, handle, () => buildBinaryExpression({ ...config, right: value }))
@@ -11185,11 +11201,17 @@ function buildBinaryExpression$with(node: Held, setter: string, args: readonly u
 export function objectBinaryExpression$left(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_left');
 }
+export function objectBinaryExpression$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._operator;
+}
 export function objectBinaryExpression$right(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_right');
 }
 export function objectBinaryExpression$with$left(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'left', args);
+}
+export function objectBinaryExpression$with$operator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'operator', args);
 }
 export function objectBinaryExpression$with$right(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'right', args);
@@ -11329,19 +11351,93 @@ export function objectPrefixUnaryExpression$with$expression(this: WithMembers, .
 	return callSetter(this, 'expression', args);
 }
 
-export function buildPointerIndirectionExpression<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerIndirectionExpression, 'expression'>>
+export function buildPointerIndirectionExpression<
+	V extends Admit<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+		| T.PrefixUnaryExpression
+		| T.CastExpression
+		| T.AwaitExpression
+		| T.PointerIndirectionExpression
+	>
+>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerIndirectionExpression, 'unaryOperand'>>
 ): T.PointerIndirectionExpression.Bound;
-export function buildPointerIndirectionExpression(value: Admit<T.Expression>): T.PointerIndirectionExpression.Bound {
-	const _expression = kindIdStorage<NonNullable<T.PointerIndirectionExpression['_expression']>>(value);
+export function buildPointerIndirectionExpression(
+	value: Admit<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+		| T.PrefixUnaryExpression
+		| T.CastExpression
+		| T.AwaitExpression
+		| T.PointerIndirectionExpression
+	>
+): T.PointerIndirectionExpression.Bound {
+	const _unary_operand = kindIdStorage<NonNullable<T.PointerIndirectionExpression['_unary_operand']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'pointer_indirection_expression', { expression: _expression });
+	if (handle !== undefined) admitChildren(handle, 'pointer_indirection_expression', { unaryOperand: _unary_operand });
 	const node = {
 		$type: TSKindId.PointerIndirectionExpression as const,
-		_expression,
+		_unary_operand,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		expression: objectPointerIndirectionExpression$expression,
+		unaryOperand: objectPointerIndirectionExpression$unaryOperand,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11353,7 +11449,7 @@ export function buildPointerIndirectionExpression(value: Admit<T.Expression>): T
 		[WITH]: buildPointerIndirectionExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: objectPointerIndirectionExpression$with$expression, [RECEIVER]: node };
+	node.$with = { unaryOperand: objectPointerIndirectionExpression$with$unaryOperand, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PointerIndirectionExpression.Bound;
 }
@@ -11361,18 +11457,60 @@ export function buildPointerIndirectionExpression(value: Admit<T.Expression>): T
 function buildPointerIndirectionExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'expression':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildPointerIndirectionExpression(value))
+		case 'unaryOperand':
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							| TSKindId.BaseKeyword
+							| TSKindId.ThisKeyword
+							| T.Identifier
+							| T.GenericName
+							| T.Literal
+							| T.InterpolatedStringExpression
+							| T.ParenthesizedExpression
+							| T.ParenthesizedLvalueExpression
+							| T.TupleExpression
+							| T.MemberAccessExpression
+							| T.ConditionalAccessExpression
+							| T.InvocationExpression
+							| T.ElementAccessExpression
+							| T.PostfixUnaryExpression
+							| T.ObjectCreationExpression
+							| T.ImplicitObjectCreationExpression
+							| T.AnonymousObjectCreationExpression
+							| T.ArrayCreationExpression
+							| T.ImplicitArrayCreationExpression
+							| T.StackallocExpression
+							| T.ImplicitStackallocExpression
+							| T.CollectionExpression
+							| T.AnonymousMethodExpression
+							| T.CheckedExpression
+							| T.DefaultExpression
+							| T.SizeofExpression
+							| T.TypeofExpression
+							| T.MakerefExpression
+							| T.ReftypeExpression
+							| T.RefvalueExpression
+							| T.PrefixUnaryExpression
+							| T.CastExpression
+							| T.AwaitExpression
+							| T.PointerIndirectionExpression
+						>
+					>
+				) => rebuilt(node, handle, () => buildPointerIndirectionExpression(value))
 			);
 	}
 	throw new Error(`pointer_indirection_expression has no $with.${setter}`);
 }
-export function objectPointerIndirectionExpression$expression(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_expression');
+export function objectPointerIndirectionExpression$unaryOperand(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_unary_operand');
 }
-export function objectPointerIndirectionExpression$with$expression(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'expression', args);
+export function objectPointerIndirectionExpression$with$unaryOperand(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'unaryOperand', args);
 }
 
 export function buildQueryExpression<
@@ -16259,16 +16397,16 @@ export function objectRangeExpression$with$expression2(this: WithMembers, ...arg
 	return callSetter(this, 'expression2', args);
 }
 
-export function buildTupleExpression<A extends TwoOrMoreArgs<Admit<T.Argument | T.DeclarationExpression>>>(
+export function buildTupleExpression<A extends TwoOrMoreArgs<Admit<T.Argument>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.TupleExpression.Bound;
-export function buildTupleExpression<V extends ListItems<TwoOrMoreArgs<Admit<T.Argument | T.DeclarationExpression>>>>(
+export function buildTupleExpression<V extends ListItems<TwoOrMoreArgs<Admit<T.Argument>>>>(
 	children: V & RefuseUndeclared<V>
 ): T.TupleExpression.Bound;
 export function buildTupleExpression(...args: unknown[]): T.TupleExpression.Bound {
-	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Argument | T.DeclarationExpression>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Argument>>;
 	currentHandle()?.admit?.(TSKindId.TupleExpression, children);
-	const _argument = rejectBareText(children, 'TupleExpression.arguments', 'a built Argument / DeclarationExpression');
+	const _argument = rejectBareText(children, 'TupleExpression.arguments', 'a built Argument');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression', { arguments: _argument });
 	const node = {
@@ -16297,7 +16435,7 @@ function buildTupleExpression$with(node: Held, setter: string, args: readonly un
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'arguments':
-			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Argument | T.DeclarationExpression>>) =>
+			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Argument>>) =>
 				rebuilt(node, handle, () => buildTupleExpression(...restItems(vs)))
 			);
 	}
@@ -20988,19 +21126,19 @@ export function objectSwitchSectionArm1$with$whenClause(this: WithMembers, ...ar
 	return callSetter(this, 'whenClause', args);
 }
 
-export function buildSwitchSectionArm2<V extends Admit<T.Expression | T.SwitchSectionArm1>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SwitchSectionArm2, 'content'>>
+export function buildSwitchSectionArm2<V extends Admit<T.SwitchSectionArm1>>(
+	value: V & RefuseUndeclared<V>
 ): T.SwitchSectionArm2.Bound;
-export function buildSwitchSectionArm2(value: Admit<T.Expression | T.SwitchSectionArm1>): T.SwitchSectionArm2.Bound {
-	const _content = kindIdStorage<NonNullable<T.SwitchSectionArm2['_content']>>(value);
+export function buildSwitchSectionArm2(value: Admit<T.SwitchSectionArm1>): T.SwitchSectionArm2.Bound {
+	const _switch_section_arm1 = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'switch_section_arm2', { content: _content });
+	if (handle !== undefined) admitChildren(handle, 'switch_section_arm2', { switchSectionArm1: _switch_section_arm1 });
 	const node = {
 		$type: TSKindId.SwitchSectionArm2 as const,
-		_content,
+		_switch_section_arm1,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		content: objectSwitchSectionArm2$content,
+		switchSectionArm1: objectSwitchSectionArm2$switchSectionArm1,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -21012,7 +21150,7 @@ export function buildSwitchSectionArm2(value: Admit<T.Expression | T.SwitchSecti
 		[WITH]: buildSwitchSectionArm2$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: objectSwitchSectionArm2$with$content, [RECEIVER]: node };
+	node.$with = { switchSectionArm1: objectSwitchSectionArm2$with$switchSectionArm1, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchSectionArm2.Bound;
 }
@@ -21020,18 +21158,18 @@ export function buildSwitchSectionArm2(value: Admit<T.Expression | T.SwitchSecti
 function buildSwitchSectionArm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.SwitchSectionArm1>>) =>
+		case 'switchSectionArm1':
+			return applySetter(args, (value: Admit<T.SwitchSectionArm1>) =>
 				rebuilt(node, handle, () => buildSwitchSectionArm2(value))
 			);
 	}
 	throw new Error(`switch_section_arm2 has no $with.${setter}`);
 }
-export function objectSwitchSectionArm2$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
+export function objectSwitchSectionArm2$switchSectionArm1(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_switch_section_arm1');
 }
-export function objectSwitchSectionArm2$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
+export function objectSwitchSectionArm2$with$switchSectionArm1(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'switchSectionArm1', args);
 }
 
 export function buildListPatternElements<A extends NonEmptyArgs<Admit<T.Pattern | T.SlicePattern | TSKindId.DotDot>>>(

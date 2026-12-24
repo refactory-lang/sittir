@@ -118,7 +118,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly binaryExpression: Builders['buildBinaryExpression'];
 	readonly postfixUnaryExpression: Overlay.Routes<Builders>['postfixUnaryExpression'];
 	readonly prefixUnaryExpression: Overlay.Routes<Builders>['prefixUnaryExpression'];
-	readonly pointerIndirectionExpression: Builders['buildPointerIndirectionExpression'];
+	readonly pointerIndirectionExpression: Overlay.Routes<Builders>['pointerIndirectionExpression'];
 	readonly queryExpression: Overlay.Routes<Builders>['queryExpression'];
 	readonly fromClause: Builders['buildFromClause'];
 	readonly joinClause: Builders['buildJoinClause'];
@@ -173,7 +173,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly reftypeExpression: Builders['buildReftypeExpression'];
 	readonly refvalueExpression: Builders['buildRefvalueExpression'];
 	readonly stackallocExpression: Builders['buildStackallocExpression'];
-	readonly rangeExpression: Builders['buildRangeExpression'];
+	readonly rangeExpression: Overlay.Routes<Builders>['rangeExpression'];
 	readonly tupleExpression: Builders['buildTupleExpression'];
 	readonly characterLiteral: Overlay.Routes<Builders>['characterLiteral'];
 	readonly stringLiteral: Builders['buildStringLiteral'];
@@ -1239,6 +1239,16 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			caret: prefixUnaryExpression$caret
 		} as const)
 	);
+	const pointerIndirectionExpression$base: Overlay.Routes<Builders>['pointerIndirectionExpression$base'] =
+		K.pointerIndirectionExpression$base($at('buildPointerIndirectionExpression'), TSKindId.BaseKeyword);
+	const pointerIndirectionExpression$this: Overlay.Routes<Builders>['pointerIndirectionExpression$this'] =
+		K.pointerIndirectionExpression$this($at('buildPointerIndirectionExpression'), TSKindId.ThisKeyword);
+	const pointerIndirectionExpression: Overlay.Routes<Builders>['pointerIndirectionExpression'] = Object.freeze(
+		Object.assign(delegate($at('buildPointerIndirectionExpression')), {
+			base: pointerIndirectionExpression$base,
+			this: pointerIndirectionExpression$this
+		} as const)
+	);
 	const queryExpression: Overlay.Routes<Builders>['queryExpression'] = $at('queryExpression$seated');
 	const conditionalAccessExpression$base: Overlay.Routes<Builders>['conditionalAccessExpression$base'] =
 		K.conditionalAccessExpression$base(
@@ -1456,6 +1466,24 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const withExpression: Overlay.Routes<Builders>['withExpression'] = $at('withExpression$seated');
+	const rangeExpression$base: Overlay.Routes<Builders>['rangeExpression$base'] = K.rangeExpression$base(
+		$at('buildRangeExpression'),
+		TSKindId.RangeExpression,
+		{ expression2: TSKindId.BaseKeyword },
+		$loose
+	);
+	const rangeExpression$this: Overlay.Routes<Builders>['rangeExpression$this'] = K.rangeExpression$this(
+		$at('buildRangeExpression'),
+		TSKindId.RangeExpression,
+		{ expression2: TSKindId.ThisKeyword },
+		$loose
+	);
+	const rangeExpression: Overlay.Routes<Builders>['rangeExpression'] = Object.freeze(
+		Object.assign(delegate($at('buildRangeExpression')), {
+			base: rangeExpression$base,
+			this: rangeExpression$this
+		} as const)
+	);
 	const characterLiteral$content: Overlay.Routes<Builders>['characterLiteral$content'] = K.characterLiteral$content(
 		F.buildCharacterLiteral,
 		$at('buildCharacterLiteralContent')
@@ -2014,7 +2042,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		binaryExpression: $at('buildBinaryExpression'),
 		postfixUnaryExpression: postfixUnaryExpression,
 		prefixUnaryExpression: prefixUnaryExpression,
-		pointerIndirectionExpression: $at('buildPointerIndirectionExpression'),
+		pointerIndirectionExpression: pointerIndirectionExpression,
 		queryExpression: queryExpression,
 		fromClause: $at('buildFromClause'),
 		joinClause: $at('buildJoinClause'),
@@ -2069,7 +2097,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		reftypeExpression: $at('buildReftypeExpression'),
 		refvalueExpression: $at('buildRefvalueExpression'),
 		stackallocExpression: $at('buildStackallocExpression'),
-		rangeExpression: $at('buildRangeExpression'),
+		rangeExpression: rangeExpression,
 		tupleExpression: $at('buildTupleExpression'),
 		characterLiteral: characterLiteral,
 		stringLiteral: $at('buildStringLiteral'),
@@ -2224,7 +2252,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			reftype: $at('buildReftypeExpression'),
 			refvalue: $at('buildRefvalueExpression'),
 			stackalloc: $at('buildStackallocExpression'),
-			range: $at('buildRangeExpression'),
+			range: rangeExpression,
 			arrayCreation: $at('buildArrayCreationExpression'),
 			anonymousMethod: $at('buildAnonymousMethodExpression'),
 			anonymousObjectCreation: anonymousObjectCreationExpression,
@@ -2241,7 +2269,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			identifier: F.buildIdentifier,
 			genericName: $at('buildGenericName'),
 			elementAccess: elementAccessExpression,
-			pointerIndirection: $at('buildPointerIndirectionExpression'),
+			pointerIndirection: pointerIndirectionExpression,
 			parenthesized: $at('buildParenthesizedLvalueExpression')
 		} as const),
 		literal: Object.freeze({

@@ -96,7 +96,8 @@
           "_expression_statement_expression"
         ],
         [
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -107,6 +108,44 @@
         "interpretations": [
           "_expression_statement_expression",
           "_primary_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _expression_statement_expression, _unary_operand on ']' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_expression_statement_expression",
+          "_unary_operand"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_expression_statement_expression"
+        ],
+        [
+          "_unary_operand"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'['",
+          "'..'",
+          "prefix_unary_expression"
+        ],
+        "lookahead": "']'",
+        "interpretations": [
+          "_expression_statement_expression",
+          "_unary_operand"
         ]
       }
     }
@@ -131,7 +170,8 @@
         [
           "_identifier",
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ],
         [
           "type_parameter_constraint_notnull",
@@ -174,7 +214,8 @@
         [
           "_identifier",
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ],
         [
           "type_parameter_constraint_unmanaged",
@@ -193,6 +234,42 @@
         "interpretations": [
           "_identifier",
           "type_parameter_constraint_unmanaged"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _name, member_access_expression on '.' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_name",
+          "member_access_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_name"
+        ],
+        [
+          "member_access_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "alias_qualified_name"
+        ],
+        "lookahead": "'.'",
+        "interpretations": [
+          "_name",
+          "member_access_expression"
         ]
       }
     }
@@ -264,7 +341,8 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -305,7 +383,8 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -385,7 +464,8 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -427,7 +507,8 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -508,7 +589,8 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -547,7 +629,8 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -560,6 +643,44 @@
         "interpretations": [
           "anonymous_object_member_declarator_arm",
           "_simple_name_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between argument, _tuple_declaration on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "argument",
+          "_tuple_declaration"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "argument"
+        ],
+        [
+          "_tuple_declaration",
+          "argument"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'('",
+          "expression"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "argument",
+          "_tuple_declaration"
         ]
       }
     }
@@ -606,7 +727,51 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between argument, subpattern_arm, _simple_name_expression on ':' resolved by AddConflict (default)",
+    "message": "conflict between argument, ref_expression, _tuple_declaration on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "argument",
+          "ref_expression",
+          "_tuple_declaration"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "argument"
+        ],
+        [
+          "ref_expression"
+        ],
+        [
+          "_tuple_declaration",
+          "argument"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'('",
+          "'ref'",
+          "expression"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "argument",
+          "ref_expression",
+          "_tuple_declaration"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between argument, subpattern_arm, _simple_name_expression, _tuple_declaration on ':' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -614,7 +779,8 @@
         "symbols": [
           "argument",
           "subpattern_arm",
-          "_simple_name_expression"
+          "_simple_name_expression",
+          "_tuple_declaration"
         ]
       },
       "step": "default",
@@ -628,7 +794,12 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
+        ],
+        [
+          "_tuple_declaration",
+          "argument"
         ]
       ],
       "conflict": {
@@ -649,7 +820,15 @@
           "argument",
           "argument",
           "subpattern_arm",
-          "_simple_name_expression"
+          "_simple_name_expression",
+          "_tuple_declaration",
+          "_tuple_declaration",
+          "_tuple_declaration",
+          "_tuple_declaration",
+          "_tuple_declaration",
+          "_tuple_declaration",
+          "_tuple_declaration",
+          "_tuple_declaration"
         ]
       }
     }
@@ -659,7 +838,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between attribute, type, recursive_pattern on '(' resolved by AddConflict (default)",
+    "message": "conflict between attribute, type, recursive_pattern, _pattern_type on '(' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -667,7 +846,8 @@
         "symbols": [
           "attribute",
           "type",
-          "recursive_pattern"
+          "recursive_pattern",
+          "_pattern_type"
         ]
       },
       "step": "default",
@@ -680,6 +860,9 @@
         ],
         [
           "recursive_pattern"
+        ],
+        [
+          "_pattern_type"
         ]
       ],
       "conflict": {
@@ -696,7 +879,8 @@
           "recursive_pattern",
           "recursive_pattern",
           "recursive_pattern",
-          "recursive_pattern"
+          "recursive_pattern",
+          "_pattern_type"
         ]
       }
     }
@@ -770,6 +954,83 @@
           "base_list",
           "base_list",
           "base_list"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between conditional_access_expression, _unary_operand on '?' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "conditional_access_expression",
+          "_unary_operand"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "conditional_access_expression"
+        ],
+        [
+          "_unary_operand"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'*'",
+          "_primary_expression"
+        ],
+        "lookahead": "'?'",
+        "interpretations": [
+          "conditional_access_expression",
+          "conditional_access_expression",
+          "_unary_operand"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between element_access_expression, _simple_name_expression on '[' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "element_access_expression",
+          "_simple_name_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "element_access_expression"
+        ],
+        [
+          "_simple_name_expression",
+          "_primary_expression",
+          "_unary_operand"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'*'",
+          "generic_name"
+        ],
+        "lookahead": "'['",
+        "interpretations": [
+          "element_access_expression",
+          "_simple_name_expression"
         ]
       }
     }
@@ -955,7 +1216,8 @@
         [
           "_identifier",
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -993,7 +1255,8 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1031,7 +1294,8 @@
         [
           "_identifier",
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1073,7 +1337,8 @@
         [
           "_identifier",
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1086,6 +1351,45 @@
         "interpretations": [
           "implicit_type",
           "var_pattern",
+          "_identifier"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between invocation_expression, _identifier on '(' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "invocation_expression",
+          "_identifier"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "invocation_expression"
+        ],
+        [
+          "_identifier",
+          "_simple_name_expression",
+          "_primary_expression",
+          "_unary_operand"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'nameof'"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "invocation_expression",
           "_identifier"
         ]
       }
@@ -1112,7 +1416,8 @@
           "invocation_expression"
         ],
         [
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1123,6 +1428,45 @@
         "interpretations": [
           "invocation_expression",
           "_primary_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between invocation_expression, _simple_name_expression on '(' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "invocation_expression",
+          "_simple_name_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "invocation_expression"
+        ],
+        [
+          "_simple_name_expression",
+          "_primary_expression",
+          "_unary_operand"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'*'",
+          "generic_name"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "invocation_expression",
+          "_simple_name_expression"
         ]
       }
     }
@@ -1224,7 +1568,8 @@
           "lvalue_expression"
         ],
         [
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1235,6 +1580,44 @@
         "interpretations": [
           "lvalue_expression",
           "_primary_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between lvalue_expression, _unary_operand on ']' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "lvalue_expression",
+          "_unary_operand"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "lvalue_expression"
+        ],
+        [
+          "_unary_operand"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'['",
+          "'..'",
+          "_pointer_indirection_expression"
+        ],
+        "lookahead": "']'",
+        "interpretations": [
+          "lvalue_expression",
+          "_unary_operand"
         ]
       }
     }
@@ -1262,7 +1645,8 @@
         [
           "_identifier",
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1298,7 +1682,8 @@
           "non_lvalue_expression"
         ],
         [
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1309,6 +1694,44 @@
         "interpretations": [
           "non_lvalue_expression",
           "_primary_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between non_lvalue_expression, _unary_operand on ']' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "non_lvalue_expression",
+          "_unary_operand"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "non_lvalue_expression"
+        ],
+        [
+          "_unary_operand"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'['",
+          "'..'",
+          "cast_expression"
+        ],
+        "lookahead": "']'",
+        "interpretations": [
+          "non_lvalue_expression",
+          "_unary_operand"
         ]
       }
     }
@@ -1336,7 +1759,8 @@
         [
           "_identifier",
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1374,7 +1798,8 @@
           "parameter"
         ],
         [
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1417,7 +1842,8 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1494,7 +1920,8 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1654,7 +2081,8 @@
         [
           "_identifier",
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1761,6 +2189,41 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
+    "message": "conflict between recursive_pattern on 'when' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "recursive_pattern"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "recursive_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "expression",
+          "'switch'",
+          "'{'",
+          "positional_pattern_clause"
+        ],
+        "lookahead": "'when'",
+        "interpretations": [
+          "recursive_pattern",
+          "recursive_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
     "message": "conflict between ref_type, ref_readonly on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -1817,7 +2280,8 @@
         [
           "_identifier",
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -1855,7 +2319,8 @@
         ],
         [
           "_simple_name_expression",
-          "_primary_expression"
+          "_primary_expression",
+          "_unary_operand"
         ]
       ],
       "conflict": {
@@ -2026,6 +2491,44 @@
         "interpretations": [
           "type",
           "_array_base_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between type, _pattern_type on 'alias' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "type",
+          "_pattern_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "type"
+        ],
+        [
+          "_pattern_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "expression",
+          "'is'",
+          "_name"
+        ],
+        "lookahead": "'alias'",
+        "interpretations": [
+          "type",
+          "_pattern_type"
         ]
       }
     }
@@ -2226,14 +2729,15 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between type, recursive_pattern on '(' resolved by AddConflict (default)",
+    "message": "conflict between type, recursive_pattern, _pattern_type on '(' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "type",
-          "recursive_pattern"
+          "recursive_pattern",
+          "_pattern_type"
         ]
       },
       "step": "default",
@@ -2243,6 +2747,9 @@
         ],
         [
           "recursive_pattern"
+        ],
+        [
+          "_pattern_type"
         ]
       ],
       "conflict": {
@@ -2257,7 +2764,8 @@
           "recursive_pattern",
           "recursive_pattern",
           "recursive_pattern",
-          "recursive_pattern"
+          "recursive_pattern",
+          "_pattern_type"
         ]
       }
     }
@@ -2688,16 +3196,58 @@
     "code": "conflict-dynamic-precedence-authored",
     "severity": "info",
     "grammar": "c_sharp",
-    "ownerKind": "_primary_expression",
-    "message": "the authored '_primary_expression' changes its dynamic precedence from [] upstream to [-1]",
+    "ownerKind": "_pattern_type",
+    "message": "the authored '_pattern_type' changes its dynamic precedence from [] upstream to [21]",
     "canProceed": true,
     "details": {
-      "rule": "_primary_expression",
+      "rule": "_pattern_type",
       "upstream": [],
       "landed": [
+        21
+      ],
+      "landedIn": [
+        "_pattern_type"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "ownerKind": "_tuple_declaration",
+    "message": "the authored '_tuple_declaration' changes its dynamic precedence from [] upstream to [60]",
+    "canProceed": true,
+    "details": {
+      "rule": "_tuple_declaration",
+      "upstream": [],
+      "landed": [
+        60
+      ],
+      "landedIn": [
+        "_tuple_declaration"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "ownerKind": "_unary_operand",
+    "message": "the authored '_unary_operand' changes its dynamic precedence from [] upstream to [-22, -1, -1]",
+    "canProceed": true,
+    "details": {
+      "rule": "_unary_operand",
+      "upstream": [],
+      "landed": [
+        -22,
+        -1,
         -1
       ],
       "landedIn": [
+        "_identifier",
+        "_primary_expression",
         "_simple_name_expression"
       ]
     }
@@ -2738,36 +3288,6 @@
       ],
       "landedIn": [
         "assignment_expression"
-      ]
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-dynamic-precedence-authored",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "ownerKind": "binary_expression",
-    "message": "the authored 'binary_expression' changes its dynamic precedence from [] upstream to [-20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20]",
-    "canProceed": true,
-    "details": {
-      "rule": "binary_expression",
-      "upstream": [],
-      "landed": [
-        -20,
-        -20,
-        -20,
-        -20,
-        -20,
-        -20,
-        -20,
-        -20,
-        -20,
-        -20,
-        -20,
-        -20
-      ],
-      "landedIn": [
-        "binary_expression"
       ]
     }
   },
@@ -2858,13 +3378,14 @@
     "severity": "info",
     "grammar": "c_sharp",
     "ownerKind": "invocation_expression",
-    "message": "the authored 'invocation_expression' changes its dynamic precedence from [] upstream to [20]",
+    "message": "the authored 'invocation_expression' changes its dynamic precedence from [] upstream to [20, 40]",
     "canProceed": true,
     "details": {
       "rule": "invocation_expression",
       "upstream": [],
       "landed": [
-        20
+        20,
+        40
       ],
       "landedIn": [
         "invocation_expression"
@@ -2906,6 +3427,72 @@
       ],
       "landedIn": [
         "pointer_type"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "ownerKind": "prefix_unary_expression",
+    "message": "the authored 'prefix_unary_expression' changes its dynamic precedence from [] upstream to [-20, -20]",
+    "canProceed": true,
+    "details": {
+      "rule": "prefix_unary_expression",
+      "upstream": [],
+      "landed": [
+        -20,
+        -20
+      ],
+      "landedIn": [
+        "prefix_unary_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "ownerKind": "recursive_pattern",
+    "message": "the authored 'recursive_pattern' changes its dynamic precedence from [-1, 1, 1] upstream to [21, 21, 21, 21, 21]",
+    "canProceed": true,
+    "details": {
+      "rule": "recursive_pattern",
+      "upstream": [
+        -1,
+        1,
+        1
+      ],
+      "landed": [
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "landedIn": [
+        "recursive_pattern"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "ownerKind": "slice_pattern",
+    "message": "the authored 'slice_pattern' changes its dynamic precedence from [] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "slice_pattern",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "slice_pattern"
       ]
     }
   },
