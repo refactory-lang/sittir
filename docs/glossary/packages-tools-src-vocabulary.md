@@ -25,6 +25,7 @@ The planner. It works in five parts.
 - a parent that is not a kind;
 - a parent that is not a level above the kind (a prefix of its path);
 - a value the kind is refined by that is not a kind, such as a level's `Any`, which would leave the value's members off the kind;
+- a value the kind is refined by that another feature adds, unless the kind's own feature extends that one. A language could compose the kind's feature alone, and the kind would then be refined by a value the language has no node for, which leaves it impossible to write;
 - a path segment that the path before it declares as a flag (`flagSegments`);
 - two unrelated features that declare one flag, at the kind and at a kind beneath it (`flagOwners`);
 - a base kind under a kind a feature adds.

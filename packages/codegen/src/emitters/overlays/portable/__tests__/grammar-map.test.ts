@@ -145,6 +145,12 @@ describe('emitGrammarMap, python', () => {
 		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier">']);
 	});
 
+	it('names the arm a folded copy reads by after the kind it is folded into, never by the hidden rule it copies', () => {
+		expect(typeAt(map, 'identifier.qualified', '$arms')).toMatch(/readonly "dotted_name\$\d+": V\.Form</);
+		expect(map).toMatch(/V\.Read<PythonMap, "identifier\.qualified", [^>]*"dotted_name\$\d+"/);
+		expect(map).not.toContain('_dotted_name_key_value_pattern');
+	});
+
 	it('states no forms where one of the path\'s builds tests nothing a type states', () => {
 		expect(entryOf(map, 'statement.block') ?? '').not.toContain('$forms');
 	});

@@ -60,6 +60,11 @@ export function mapSlots(mapInput: PortableMapInput, exact: ExactSlots): ExactSl
 	);
 }
 
+function armNameOf(nodeMap: NodeMap, kind: string): string {
+	const node = nodeMap.nodes.get(kind);
+	return node !== undefined && isFoldedCopy(node) ? `${node.foldedInto!.kind}$${node.kindId}` : kind;
+}
+
 export interface MapArms {
 	readonly armsOf: (set: ExactSet) => readonly string[];
 	readonly pathArms: (path: string, readers?: readonly string[]) => readonly string[];
@@ -105,7 +110,7 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 	const viewed = new Set(reads.viewed);
 	const texts = new Set(reads.textPaths);
 	const armsHeld = (path: string, readers: readonly string[]): string =>
-		readers.length > 0 && readers.length < (exact.get(path)?.size ?? 0) && readers.every((kind) => stated.get(path)?.has(kind) === true) ? `, ${readers.map(q).join(' | ')}` : '';
+		readers.length > 0 && readers.length < (exact.get(path)?.size ?? 0) && readers.every((kind) => stated.get(path)?.has(kind) === true) ? `, ${readers.map((kind) => q(armNameOf(nodeMap, kind))).join(' | ')}` : '';
 	const pathArms = (path: string, readers: readonly string[] = []): readonly string[] => [
 		...(viewed.has(path) ? [`V.Read<${map}, ${q(path)}${armsHeld(path, readers)}>`] : []),
 		...(texts.has(path) ? [`V.Text<${map}, ${q(path)}>`] : [])
@@ -468,7 +473,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 	for (const [path, at] of forms)
 		(entries.get(path) ?? entries.set(path, []).get(path)!).push(`\t\t\treadonly $forms: ${at.length === 0 ? 'never' : at.join(' | ')};`);
 	for (const [path, kinds] of armForms)
-		(entries.get(path) ?? entries.set(path, []).get(path)!).push(`\t\t\treadonly $arms: { ${[...kinds].map(([kind, at]) => `readonly ${q(kind)}: ${at.join(' | ')};`).join(' ')} };`);
+		(entries.get(path) ?? entries.set(path, []).get(path)!).push(`\t\t\treadonly $arms: { ${[...kinds].map(([kind, at]) => `readonly ${q(armNameOf(nodeMap, kind))}: ${at.join(' | ')};`).join(' ')} };`);
 	for (const [path, fields] of [...entries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
 		lines.push(`\t\treadonly ${q(path)}: {`, ...fields, '\t\t};');
 	const unmapped = [...slots.values()].flatMap((sets) =>

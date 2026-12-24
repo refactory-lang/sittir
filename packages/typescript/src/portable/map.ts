@@ -1000,10 +1000,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'clause.import.attributes': {
-			readonly elements: V.Read<TypeScriptMap, 'element.pair', '_pair_import_attribute_elements'>;
+			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$468'>;
 		};
 		readonly 'clause.import.attributes.legacy': {
-			readonly elements: V.Read<TypeScriptMap, 'element.pair', '_pair_import_attribute_elements'>;
+			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$468'>;
 		};
 		readonly 'comment.block': {
 			readonly $forms: V.Form<'$value'>;
@@ -1336,7 +1336,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified', '_import_alias_nested_identifier'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$471'>;
 			readonly $forms: V.Form<'name' | 'path', 'module'> | V.Form<'module' | 'name', 'path'>;
 			readonly $arms: {
 				readonly import_alias_entity_name: V.Form<'name' | 'path', 'module'>;
@@ -21478,7 +21478,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
-				readonly _pair_import_attribute_elements: V.Form<
+				readonly pair$468: V.Form<
 					'value',
 					never,
 					{
@@ -34592,24 +34592,24 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Unmapped<'typescript:type_query_subscript_expression'>;
 			readonly $forms: V.Form<'name' | 'qualifier'>;
 			readonly $arms: {
-				readonly _import_alias_nested_identifier: V.Form<
+				readonly qualified_identifier$471: V.Form<
 					'name',
 					never,
 					{
 						readonly qualifier:
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'identifier.qualified', '_import_alias_nested_identifier'>;
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$471'>;
 					}
 				>;
-				readonly _import_type_nested_identifier: V.Form<
+				readonly qualified_identifier$470: V.Form<
 					'name',
 					never,
 					{
 						readonly qualifier:
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'identifier.qualified', '_import_type_nested_identifier'>;
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$470'>;
 					}
 				>;
 				readonly nested_identifier: V.Form<
@@ -38068,7 +38068,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly qualifier:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified', '_import_type_nested_identifier'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$470'>;
 			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>

@@ -362,6 +362,32 @@ export namespace Expression {
 		expect(await issues({ ...CLEAN, 'declaration.ts': refined })).toEqual(['declaration.public is refined by Declaration.Function.Any, which is not a kind']);
 	});
 
+	it('refuses a kind refined by a value another feature adds, unless its own feature extends that one', async () => {
+		const levels = feature('levels', 'export interface Levels {\n\treadonly levels: true;\n}', {
+			'declaration.ts': `export namespace Declaration {
+	export interface Level<G extends GrammarMap, K extends Under<'declaration.level'> = 'declaration.level'> extends SubKindOf<V.Declaration<G>> {
+		readonly $path: K;
+	}
+}
+`
+		});
+		const exported = (marker: string): Record<string, string> =>
+			feature('exported', marker, {
+				'declaration.ts': `export namespace Declaration {
+	export namespace Function {
+		export interface Exported<G extends GrammarMap, K extends Under<'declaration.function.exported'> = 'declaration.function.exported'> extends RefinedBy<V.Declaration.Function<G>, V.Declaration.Level<G>> {
+			readonly $path: K;
+		}
+	}
+}
+`
+			});
+		expect(await issues({ ...CLEAN, ...levels, ...exported('export interface Exported {\n\treadonly exported: true;\n}') })).toEqual([
+			'declaration.function.exported is refined by declaration.level, which Levels adds, and Exported does not extend it'
+		]);
+		expect(await issues({ ...CLEAN, ...levels, ...exported('export interface Exported extends Levels {\n\treadonly exported: true;\n}') })).toEqual([]);
+	});
+
 	it('reports a path segment that is also a modifier of the path before it', async () => {
 		const statics = feature('methods/statics', 'export interface Statics extends Methods {\n\treadonly statics: true;\n}', {
 			'declaration.ts': `export namespace Declaration {

@@ -359,7 +359,7 @@ Each path's forms, one `V.Form` per build arm, from the arm's pick tests: the me
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapForms::arms`
 
-The forms of each arm of a path, by the kind it is read from. The map writes them at the path as `$arms`.
+The forms of each arm of a path, by the kind it is read from. The map writes them at the path as `$arms`. A folded copy has no name of its own, so its arm is named after the kind it is folded into and its kind id (`pair$468`), as its type is (`emitters/types.ts::foldNarrowingNameOf`).
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapArmsOf`
 

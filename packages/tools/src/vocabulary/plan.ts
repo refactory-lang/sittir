@@ -105,6 +105,11 @@ export function plan(source: VocabularySource): Plan {
 			notes.push(`${kind.feature.name} adds ${kind.path} under ${parent.path}, which ${parent.feature.name} adds, and does not extend it`);
 		}
 	}
+	for (const kind of kinds.values()) {
+		const value = kind.refines === undefined ? undefined : kinds.get(kind.refines);
+		if (value?.feature !== undefined && !extending(kind.feature, value.feature, features))
+			issues.push(`${kind.path} is refined by ${value.path}, which ${value.feature.name} adds, and ${owner(kind.feature)} does not extend it`);
+	}
 	for (const feature of features.values()) {
 		for (const stub of feature.stubs) {
 			if (isKind(stub) || stub.target !== undefined || stub.shared === true) continue;

@@ -15604,7 +15604,7 @@ export interface PythonMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
-				readonly _dotted_name_key_value_pattern: V.Form<
+				readonly dotted_name$319: V.Form<
 					'name',
 					never,
 					{ readonly qualifier: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'> }
@@ -15862,7 +15862,7 @@ export interface PythonMap extends V.GrammarMap {
 		};
 		readonly 'pattern.element.pair': {
 			readonly key:
-				| V.Read<PythonMap, 'identifier.qualified', '_dotted_name_key_value_pattern'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name$319'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
