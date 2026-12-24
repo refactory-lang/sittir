@@ -1924,7 +1924,7 @@ export interface FunctionDeclaration {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameterDeclaration> | TypeParameterDeclarations;
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly return_type?: BareArray<ParameterList>;
+		readonly return_type?: BareArray<ParameterList> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly parameters: never;
@@ -1981,7 +1981,7 @@ export interface MethodDeclaration {
 	readonly __looseHints__?: {
 		readonly receiver: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly return_type?: BareArray<ParameterList>;
+		readonly return_type?: BareArray<ParameterList> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly receiver: never;
@@ -2602,7 +2602,7 @@ export interface MethodElem {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly return_type?: BareArray<ParameterList>;
+		readonly return_type?: BareArray<ParameterList> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly parameters: never;
@@ -2683,7 +2683,7 @@ export interface FunctionType {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly result?: BareArray<ParameterList>;
+		readonly result?: BareArray<ParameterList> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly parameters: never;
@@ -4001,7 +4001,7 @@ export interface FuncLiteral {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly return_type?: BareArray<ParameterList>;
+		readonly return_type?: BareArray<ParameterList> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly parameters: never;

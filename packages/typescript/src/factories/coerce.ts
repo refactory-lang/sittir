@@ -13951,7 +13951,12 @@ export function resolveFormalParametersElementsReceiver_receiver(
 export function resolveFormalParametersElementsReceiver_formalParametersElementsReceiverGroup(
 	value: T.FormalParametersElementsReceiver.LooseConfig['formalParametersElementsReceiverGroup']
 ): Admit<T.FormalParametersElementsReceiver['_formal_parameters_elements_receiver_group']> {
-	return _resolveOneBranch<T.FormalParametersElementsReceiverGroup>(value, 'formal_parameters_elements_receiver_group');
+	return _resolveOneBranch<T.FormalParametersElementsReceiverGroup>(
+		value,
+		'formal_parameters_elements_receiver_group',
+		undefined,
+		true
+	);
 }
 
 export function coerceToFormalParametersElementsReceiver<

@@ -21,4 +21,8 @@ describe.each(engines)('a method body given as an array ($nodeStorage storage)',
 		expect(text(bodiless.$with.body([]))).toBe('voidm(){}');
 		expect(text(bodiless.$with.body([]).$with.body())).toBe('voidm();');
 	});
+
+	it('leaves out what an empty array would change: the brackets of an array type', () => {
+		expect(text(build.variableDeclarator({ name: 'x', dimensions: [] }))).toBe('x');
+	});
 });

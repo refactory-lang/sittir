@@ -6247,7 +6247,7 @@ export function resolveInterpolation_conversion(
 export function resolveInterpolation_formatSpec(
 	value: T.Interpolation.LooseConfig['formatSpec']
 ): Admit<T.Interpolation['_format_spec']> {
-	return _resolveOneBranch<T.FormatSpecifier>(value, 'format_specifier');
+	return _resolveOneBranch<T.FormatSpecifier>(value, 'format_specifier', undefined, true);
 }
 
 export function coerceToInterpolation<const I extends T.Interpolation.Loose>(
@@ -10442,7 +10442,7 @@ export function resolveFormatExpression_conversion(
 export function resolveFormatExpression_formatSpec(
 	value: T.FormatExpression.LooseConfig['formatSpec']
 ): Admit<T.FormatExpression['_format_spec']> {
-	return _resolveOneBranch<T.FormatSpecifier>(value, 'format_specifier');
+	return _resolveOneBranch<T.FormatSpecifier>(value, 'format_specifier', undefined, true);
 }
 
 export function coerceToFormatExpression<const I extends T.FormatExpression.Loose>(

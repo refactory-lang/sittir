@@ -2142,7 +2142,7 @@ An array for a direct kind without a list inside goes to a slot that takes one t
 of one item too. The types refuse it as well.
 
 `_filled` stands around the value of a slot where an empty array is the slot left out (`shared.ts::emptyArrayIsAbsent`):
-the default list there needs an item, so building it from none would throw.
+the default list there has no empty form (`shared.ts::standsEmpty`).
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::collectCatalogKinds`
 
@@ -6797,15 +6797,15 @@ The kinds of `bareNodeKindsAt` as a type: a union of their ids, `never` when the
 
 ### `packages/codegen/src/emitters/shared.ts::emptyArrayIsAbsent`
 
-Whether an empty array at the slot is the slot left out. It is where the slot is optional, holds one thing, and the list the array would build can't stand empty (`standsEmpty`): rust's `parameters([])` is `()`, as `parameters()` is.
+Whether an empty array at the slot is the slot left out. It is where the slot is optional, holds one thing, and the kind the array would build has no empty form (`standsEmpty`): rust's `whereClause: []` writes no `where`, java's `dimensions: []` no `[]` after the name.
 
-Where the list, or the wrapper that holds it, can stand empty, the array builds it with nothing in it, which says something else than no value at all. Java's `body: []` is `{ }` and a method without the key ends in `;`. C#'s `delegate () { }` converts only to a delegate without parameters, and `delegate { }` to any. Setters read an empty array the same way.
+Where the kind has one, the array builds it, which says something else than no value at all. Java's `body: []` is `{ }` and a method without the key ends in `;`. C#'s `delegate () { }` converts only to a delegate without parameters, and `delegate { }` to any. A setter that takes an array reads an empty one the same way.
 
 A slot of one kind takes an array for that kind if the kind holds a list. Any other sole kind has no use for one, so an empty array there is no value.
 
 ### `packages/codegen/src/emitters/shared.ts::standsEmpty`
 
-Whether a node of the kind can be built with nothing in it: a list without a minimum, or a kind whose every slot can be empty (`canBeEmpty`) or holds the one kind that stands empty itself, as typescript's `finally` holds a block. A type parameter list can't, because it needs its list and that list needs an item. `within` holds the kinds being asked about, so a kind that holds its own kind ends the walk.
+Whether a node of the kind can stand with nothing in it: the kind has an empty form (`emptyForms`), or everything it needs is one kind that does, as typescript's `finally` needs a block. A kind can lack an empty form and still be buildable from nothing: rust's `where` and `extern` keep only their word then, which is not an empty list to a reader. `within` holds the kinds being asked about, so a kind that holds its own kind ends the walk.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyTemplateEmission`
 

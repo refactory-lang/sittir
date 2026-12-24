@@ -6078,7 +6078,7 @@ export interface AnnotationTypeElementDeclaration {
 			| 'non-sealed'
 		>;
 		readonly dimensions?: readonly (MarkerAnnotation | Annotation)[];
-		readonly value?: BareArray<ElementValueArrayInitializer>;
+		readonly value?: BareArray<ElementValueArrayInitializer> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly modifiers: _N11;
@@ -6398,7 +6398,7 @@ export interface VariableDeclarator {
 	};
 	readonly __looseHints__?: {
 		readonly dimensions?: readonly (MarkerAnnotation | Annotation)[];
-		readonly value?: BareArray<ArrayInitializer>;
+		readonly value?: BareArray<ArrayInitializer> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly name: never;

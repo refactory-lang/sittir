@@ -568,7 +568,7 @@ function emitBranchFrom(
 	const { inputType, inputOptional } = buildBranchSignatureParts(node, factory, opt);
 	const resolverSlots = slots;
 	for (const f of resolverSlots) {
-		const body = resolveFieldCall('value', f, isMultiple(f), nodeMap, intern, true, undefined, kindEntries, typeName);
+		const body = resolveFieldCall('value', f, isMultiple(f), ctx, intern, true, undefined, kindEntries, typeName);
 		const configType = (name: 'LooseConfig' | 'Config'): TypeExpression => lookupType(qualifiedIdentifier(`T.${typeName}`, name), literalType(f.propertyName));
 		// `input` being optional (argumentOptional) only ever leaves ONE
 		// required field forwarding to an empty-constructible target — the
@@ -605,7 +605,7 @@ function emitBranchFrom(
 	const fieldValue = (f: AssembledNonterminal, valueExpr: string): string =>
 		resolverFor.has(f.propertyName)
 			? `${fieldResolverName(typeName, f)}(${valueExpr})`
-			: resolveFieldCall(valueExpr, f, isMultiple(f), nodeMap, intern, true, undefined, kindEntries, typeName);
+			: resolveFieldCall(valueExpr, f, isMultiple(f), ctx, intern, true, undefined, kindEntries, typeName);
 	const fullForm = canDirectFactoryCall ? nodeStorage.fullForm : undefined;
 	const spelled = fullForm === undefined ? [] : spelledOptionSlots(node, fullForm);
 	const siblings = fullForm === undefined ? [] : siblingLeads(nodeMap, node);
@@ -802,7 +802,7 @@ function emitBranchFrom(
 						: `_resolveByKind(${asciiJson(forwardedTarget.kind)}, _child as _LooseFieldInput, options[0])`;
 			const resolved =
 				forwardedTarget === undefined
-					? resolveFieldCall(numeric ? '_value' : inputExpr, soleField, isMultiple(soleField), nodeMap, intern, true, undefined, kindEntries, typeName)
+					? resolveFieldCall(numeric ? '_value' : inputExpr, soleField, isMultiple(soleField), ctx, intern, true, undefined, kindEntries, typeName)
 					: isRequired(soleField)
 						? forwardedChild
 						: `(_child === undefined ? undefined : ${forwardedChild})`;
@@ -971,7 +971,7 @@ function emitRepeatedChildrenFrom(
 		ctx,
 		slot.propertyName,
 		slot,
-		(varExpr) => call(resolvable ? resolveFieldCall(varExpr, slot, true, nodeMap, intern, false, elementType, kindEntries, nodeMap.nodes.get(kind)!.typeName) : varExpr),
+		(varExpr) => call(resolvable ? resolveFieldCall(varExpr, slot, true, ctx, intern, false, elementType, kindEntries, nodeMap.nodes.get(kind)!.typeName) : varExpr),
 		leadingOptions
 	);
 }
@@ -1005,7 +1005,7 @@ function emitSingularChildrenFrom(
 				]),
 		`  return ${factory}(${
 			resolvesLooseInput(slot, nodeMap)
-				? resolveFieldCall('input', slot, false, nodeMap, intern, false, elementType, kindEntries, nodeMap.nodes.get(kind)!.typeName)
+				? resolveFieldCall('input', slot, false, ctx, intern, false, elementType, kindEntries, nodeMap.nodes.get(kind)!.typeName)
 				: `input as Parameters<typeof ${factory}>[0]`
 		});`
 	], { slot, kindEntries });
@@ -1102,7 +1102,7 @@ function emitSeparatedListFrom(
 	const tagKinds = [...new Set([...(wrapperKind === undefined ? [] : [wrapperKind]), ...elementKinds.leafKinds, ...elementKinds.branchKinds])];
 	const resolvable = resolvesLooseInput(elementSlot, nodeMap);
 	const resolvedElements = (varExpr: string): string =>
-		resolvable ? resolveFieldCall(varExpr, elementSlot, true, nodeMap, intern, false, elemType, kindEntries, node.typeName) : varExpr;
+		resolvable ? resolveFieldCall(varExpr, elementSlot, true, ctx, intern, false, elemType, kindEntries, node.typeName) : varExpr;
 
 	const elementsType = nodeStorage.nonEmpty ? `NonEmptyArray<Admit<${elemType}>>` : `Admit<${elemType}>[]`;
 	const spreadElements = (varExpr: string): string => `...(${varExpr} as unknown as ${elementsType})`;
@@ -1251,13 +1251,14 @@ function resolveFieldCall(
 	prop: string,
 	field: { values: readonly NodeOrTerminal[] },
 	fieldMultiple: boolean,
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	intern: KindInterner,
 	applyKeywordPresence: boolean,
 	elementTypeOverride: string | undefined,
 	kindEntries: readonly KindEnumEntry[],
 	owner: string
 ): string {
+	const { nodeMap } = ctx;
 	if (applyKeywordPresence) {
 		const kwCall = keywordPresenceResolverCall(prop, field, nodeMap);
 		if (kwCall !== undefined) return kwCall;
@@ -1269,14 +1270,14 @@ function resolveFieldCall(
 			? keywordArmTextMapExpr(field as AssembledNonterminal, nodeMap, kindEntries)
 			: '[]';
 	if (keywords === '[]')
-		return storedFieldCall(prop, field, storageInfo, fieldMultiple, nodeMap, intern, elementTypeOverride, kindEntries, owner);
+		return storedFieldCall(prop, field, storageInfo, fieldMultiple, ctx, intern, elementTypeOverride, kindEntries, owner);
 	if (!fieldMultiple) {
 		const resolved = storedFieldCall(
 			prop,
 			field,
 			storageInfo,
 			false,
-			nodeMap,
+			ctx,
 			intern,
 			elementTypeOverride,
 			kindEntries,
@@ -1284,7 +1285,7 @@ function resolveFieldCall(
 		);
 		return `_keywordOr(${prop}, ${keywords}, () => ${resolved})`;
 	}
-	const element = storedFieldCall('_e', field, storageInfo, false, nodeMap, intern, elementTypeOverride, kindEntries, owner);
+	const element = storedFieldCall('_e', field, storageInfo, false, ctx, intern, elementTypeOverride, kindEntries, owner);
 	return `listStorage(${prop} == null ? [] : Array.isArray(${prop}) ? ${prop} : [${prop}], (_e: _LooseFieldInput) => _keywordOf(_e, ${keywords}) ?? ${element})`;
 }
 
@@ -1300,12 +1301,13 @@ function storedFieldCall(
 	field: { values: readonly NodeOrTerminal[] },
 	storageInfo: FieldStorageInfo | undefined,
 	fieldMultiple: boolean,
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	intern: KindInterner,
 	elementTypeOverride: string | undefined,
 	kindEntries: readonly KindEnumEntry[],
 	owner: string
 ): string {
+	const { nodeMap } = ctx;
 	const { leafKinds, branchKinds, tokenKinds } = slotResolverKinds(field, nodeMap);
 	const slot = 'name' in field ? (field as AssembledNonterminal) : undefined;
 	const refused = slot === undefined ? undefined : wordSiteOf(slot, nodeMap, kindEntries);
@@ -1318,7 +1320,7 @@ function storedFieldCall(
 	const elementType =
 		elementTypeOverride ?? ('name' in field ? fieldElementType(field as AssembledNonterminal, nodeMap, kindEntries) : undefined);
 
-	const emptyIsAbsent = slot !== undefined && emptyArrayIsAbsent(slot, nodeMap, kindEntries);
+	const emptyIsAbsent = slot !== undefined && emptyArrayIsAbsent(slot, ctx, kindEntries);
 	const callFor = (value: string): string =>
 		buildSingleKindFastPath(
 			value,

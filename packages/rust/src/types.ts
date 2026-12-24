@@ -3916,7 +3916,7 @@ export interface EnumVariant {
 	};
 	readonly __looseHints__?: {
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
-		readonly body?: BareArray<FieldDeclarationList>;
+		readonly body?: BareArray<FieldDeclarationList> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly visibility_modifier: _N4;

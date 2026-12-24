@@ -4166,7 +4166,7 @@ export function resolveCatchFormalParameter_name(
 export function resolveCatchFormalParameter_dimensions(
 	value: T.CatchFormalParameter.LooseConfig['dimensions']
 ): Admit<T.CatchFormalParameter['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
 }
 
 export function coerceToCatchFormalParameter<const I extends T.CatchFormalParameter.Loose>(
@@ -4517,7 +4517,7 @@ export function resolveEnhancedForStatement_name(
 export function resolveEnhancedForStatement_dimensions(
 	value: T.EnhancedForStatement.LooseConfig['dimensions']
 ): Admit<T.EnhancedForStatement['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
 }
 
 export function resolveEnhancedForStatement_value(
@@ -5143,7 +5143,7 @@ export function resolveEnumBody_enumConstants(
 export function resolveEnumBody_enumBodyDeclarations(
 	value: T.EnumBody.LooseConfig['enumBodyDeclarations']
 ): Admit<T.EnumBody['_enum_body_declarations']> {
-	return _resolveOneBranch<T.EnumBodyDeclarations>(value, 'enum_body_declarations');
+	return _resolveOneBranch<T.EnumBodyDeclarations>(value, 'enum_body_declarations', undefined, true);
 }
 
 export function coerceToEnumBody(): T.EmptyEnumBody;
@@ -6083,7 +6083,7 @@ export function resolveAnnotationTypeElementDeclaration_name(
 export function resolveAnnotationTypeElementDeclaration_dimensions(
 	value: T.AnnotationTypeElementDeclaration.LooseConfig['dimensions']
 ): Admit<T.AnnotationTypeElementDeclaration['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
 }
 
 export function resolveAnnotationTypeElementDeclaration_value(
@@ -6336,7 +6336,7 @@ export function resolveVariableDeclarator_name(
 export function resolveVariableDeclarator_dimensions(
 	value: T.VariableDeclarator.LooseConfig['dimensions']
 ): Admit<T.VariableDeclarator['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
 }
 
 export function resolveVariableDeclarator_value(
@@ -6589,7 +6589,7 @@ export function resolveFormalParameter_name(
 export function resolveFormalParameter_dimensions(
 	value: T.FormalParameter.LooseConfig['dimensions']
 ): Admit<T.FormalParameter['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
 }
 
 export function coerceToFormalParameter<const I extends T.FormalParameter.Loose>(
@@ -6819,7 +6819,7 @@ export function resolveMethodDeclaration_parameters(
 export function resolveMethodDeclaration_dimensions(
 	value: T.MethodDeclaration.LooseConfig['dimensions']
 ): Admit<T.MethodDeclaration['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
 }
 
 export function resolveMethodDeclaration_throws(
@@ -8181,7 +8181,7 @@ export function resolveResourceArm_name(value: T.ResourceArm.LooseConfig['name']
 export function resolveResourceArm_dimensions(
 	value: T.ResourceArm.LooseConfig['dimensions']
 ): Admit<T.ResourceArm['_dimensions']> {
-	return _resolveOneBranch<T.Dimensions>(value, 'dimensions');
+	return _resolveOneBranch<T.Dimensions>(value, 'dimensions', undefined, true);
 }
 
 export function resolveResourceArm_value(value: T.ResourceArm.LooseConfig['value']): Admit<T.ResourceArm['_value']> {

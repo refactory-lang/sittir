@@ -822,24 +822,24 @@ export function bareNodesType(owner: string, slot: AssembledNonterminal, nodeMap
 	return ids.length === 0 ? predefinedType('never') : unionType(ids.map(kindIdType));
 }
 
-export function emptyArrayIsAbsent(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {
+export function emptyArrayIsAbsent(slot: AssembledNonterminal, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): boolean {
+	const { nodeMap } = ctx;
 	if (isRequired(slot) || isMultiple(slot)) return false;
 	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
 	if (leafKinds.length > 0 || branchKinds.length !== 1) {
 		const list = defaultArrayKind(slot, nodeMap, kindEntries);
-		return list !== undefined && !standsEmpty(list, nodeMap);
+		return list !== undefined && !standsEmpty(list, ctx);
 	}
 	const only = nodeMap.nodes.get(branchKinds[0]!)!;
-	return !(isWrapChildrenKind(branchKinds[0]!, only, nodeMap, kindEntries) && holdsList(only, nodeMap) && standsEmpty(only, nodeMap));
+	return !(isWrapChildrenKind(branchKinds[0]!, only, nodeMap, kindEntries) && holdsList(only, nodeMap) && standsEmpty(only, ctx));
 }
 
-export function standsEmpty(kind: AssembledNode, nodeMap: NodeMap, within: ReadonlySet<AssembledNode> = new Set()): boolean {
-	const storage = storageNodeOf(kind);
-	if (storage instanceof AssembledList) return storage.minimum === 0;
-	if (!isSlotBearingCompound(storage) || within.has(kind)) return false;
-	return storage.slots.every((slot) => {
-		const only = canBeEmpty(slot) ? undefined : soleKindOf(slot, nodeMap);
-		return canBeEmpty(slot) || (only !== undefined && standsEmpty(only, nodeMap, new Set([...within, kind])));
+function standsEmpty(kind: AssembledNode, ctx: InnerSideCtx, within: ReadonlySet<AssembledNode> = new Set()): boolean {
+	if (emptyForms(ctx).has(kind.kind)) return true;
+	const needed = within.has(kind) ? [] : storageNodeOf(kind).slots.filter((slot) => !canBeEmpty(slot));
+	return needed.length > 0 && needed.every((slot) => {
+		const only = soleKindOf(slot, ctx.nodeMap);
+		return only !== undefined && standsEmpty(only, ctx, new Set([...within, kind]));
 	});
 }
 
