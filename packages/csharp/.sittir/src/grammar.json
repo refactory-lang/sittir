@@ -1701,77 +1701,56 @@
           "value": ":"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "element",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "type"
-                  },
-                  {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "argument_list"
-                      },
-                      {
-                        "type": "BLANK"
-                      }
-                    ]
-                  }
-                ]
+          "type": "FIELD",
+          "name": "type",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "type"
               },
-              "annotations": {
-                "fieldSource": "enriched"
+              {
+                "type": "SYMBOL",
+                "name": "primary_constructor_base_type"
               }
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": ","
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "element",
-                    "content": {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "type"
-                        },
-                        {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "argument_list"
-                            },
-                            {
-                              "type": "BLANK"
-                            }
-                          ]
-                        }
-                      ]
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "FIELD",
+                "name": "type",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "type"
                     },
-                    "annotations": {
-                      "fieldSource": "enriched"
+                    {
+                      "type": "SYMBOL",
+                      "name": "primary_constructor_base_type"
                     }
-                  }
-                ]
+                  ]
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               }
-            }
-          ]
+            ]
+          }
         }
       ]
     },
@@ -17545,9 +17524,6 @@
       "type"
     ],
     [
-      "base_list"
-    ],
-    [
       "constant_pattern",
       "_expression_statement_expression"
     ],
@@ -17625,6 +17601,10 @@
     [
       "parameter",
       "tuple_element"
+    ],
+    [
+      "primary_constructor_base_type",
+      "type"
     ],
     [
       "qualified_name",
