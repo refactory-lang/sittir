@@ -1370,13 +1370,13 @@ The position a view of a read record starts from: its coordinate names it by its
 
 ### `packages/common/src/built-arena.ts::Arena`
 
-The records one engine holds, those its builders write and those a parse writes, in chunks of words and of UTF-8 bytes that native memory owns and lends to JavaScript as views (`arenaWords`, `arenaBytes`, and `readWords` for a parse's chunks). Its native counterpart is `ArenaChunks`, with the engine's arena state; the Rust `Arena` is another thing, an owned arena native tests write. Each chunk is freed by native once the counts its records hold reach zero: `release`, `drop` and `dropCell` drop a record's count, and the native side reports each chunk it frees back, which the arena then forgets. `chunks()` gives each chunk cut to what is written, for one synchronous call. The arena only appends: a record is written once, by its builder, and never changes, so a `$with` writes a new record that names the unchanged children by their addresses.
+The records one engine holds, those its builders write and those a parse writes, in chunks of words and of UTF-8 bytes that native memory owns and lends to JavaScript as views (`arenaWords`, `arenaBytes`, and `readWords` for a parse's chunks). Its native counterpart is `ArenaChunks`, with the engine's arena state; the Rust `Arena` is another thing, an owned arena native tests write. Each chunk is freed by native once the counts its records hold reach zero: `release`, `drop` and `dropCell` drop a record's count, and the native side reports each chunk it frees back, which the arena then forgets. `chunks()` gives each chunk cut to what is written, for one synchronous call. The arena only appends, so an edit writes a new record. What a builder placed has one holder: a root's first place takes the record itself, each later place a copy (`Arena::place`), and the record a `$with` writes gets its own copy of each built child it keeps (`Arena::copy`). A child a parse wrote is counted once more by each record that names it.
 
 Allocation follows the native arena's chunk policy. The first shared chunk is small and each later one doubles, up to the words a packed address can name within a chunk (`2 ** chunkShift`); an allocation larger than that gets a chunk of its own, and the arena refuses once it holds as many chunks as an address can name. Word 0 of the first chunk is never allocated, so address 0 means no record, as it does natively.
 
 Text is interned: equal strings share one reference, and the string a builder was given is kept beside its bytes, so reading a built leaf's text back returns that string without decoding. Empty text takes no bytes; its reference is offset 0 with length 0, it is never entered in the by-offset table, and reading any length-0 reference returns `''`, so it cannot collide with the first string written at byte 0.
 
-The arena also owns the nodes that view its records. A compound record's node is a view from the language's view table, the same accessors a parsed record's view has, over the handle `tree`, whose `arena` is this arena and whose trivia table is the engine's store of built records' sides, by address (`ArenaRecords`); the handle is bound to the engine, so a view made outside a builder call still finds its engine. Each node is held weakly by its record's address: a read of a child cell returns the node its builder returned while anything holds it, else a fresh view of the record. A parent's row holds the inputs of its rebuilds, which hold its children's nodes, so a reachable parent keeps its children's nodes.
+The arena also owns the nodes that view its records. A compound record's node is a view from the language's view table, the same accessors a parsed record's view has, over the handle `tree`, whose `arena` is this arena and whose trivia table reads and writes the sides the arena keeps in its chunks (`Arena::readSide`, `Arena::writeSide`); the handle is bound to the engine, so a view made outside a builder call still finds its engine. The first read of a child cell makes the child's view, and the holder's handle keeps it (`childSlot`), so a holder answers the same node each time.
 
 
 Closes the commits opened above a build's mark, then the mark itself, keeping every record of the mark when keepAll is set.
@@ -1397,7 +1397,7 @@ Given a word, the handle's cache starts holding `child` as the slot at that word
 
 A new record of the same kind holding what a record of this arena holds, whether a read or a builder wrote it: each cell its kind's builders write, held once more (`placesOf`), its list's settings and its slots' stored layout, the flanks of a document of comments alone (`BuiltSide`), and the name of the parsed node it stands for. A copied comment lies in no source, so without the flanks such a document would lose its blank start and gain a final line break. A `$with` setter or a draft then changes some of its cells and `view` gives it the comments, copied. What only a read's record has, its run, its place in the read and the text of a token kept as it was spelled (`$verbatim`), is not copied. It refuses a node of another engine and a record of another kind.
 
-`view` then gives the copy its own of each built child and list it still holds, so the two records share nothing a builder made. A child a read left stays held once more by both. With `holds`, the built children stay shared as well: for a copy that is read once and thrown away. So they do, until the outermost scope ends, in a copy whose source may end with the edit: a node of the tree an `$update` is changing (`updating`), and a root a draft puts a changed copy in the place of (`rewriting`). The source is released by then, or it stands somewhere, and a child that two records still hold is copied.
+`view` then gives the copy its own of each built child and list it still holds, all in one native call (`ArenaRecords::copy`), so the two records share nothing a builder made. A child a read left stays held once more by both. With `holds`, the built children stay shared as well: for a copy that is read once and thrown away. So they do, until the outermost scope ends, in a copy whose source may end with the edit: a node of the tree an `$update` is changing (`updating`), and a root a draft puts a changed copy in the place of (`rewriting`). The source is released by then, or it stands somewhere, and a child that two records still hold is copied.
 
 ### `packages/common/src/built-arena.ts::Arena::memberAt`
 
@@ -1557,6 +1557,10 @@ Whether each node addressed satisfies a `where` plan, all of them nodes of the o
 
 Bound as `TreeHandle.nodeLayout` of a tree in object storage, which gives each entry it answers the tree it is read through (`readOwnEntries`, `readOwnUnits`). Native only puts together what `triviaSide`, `unitSides` and `slotLayouts` answer, through one set of lookups, so the four can't differ.
 
+### `packages/common/src/engine.ts::NativeEngineLike::arenaCopy`
+
+Bound as `ArenaRecords.copy`. Where to write, what to copy and the copies all travel in one typed array, so the arena can keep that array and pass it again. The addon borrows it for the call: an array it took by value would cost a reference to it, several times the rest of a small call.
+
 ### `packages/common/src/built-arena.ts::Arena::node`
 
 The view of the record at `at` that a child cell names, minted on each call: a read's record's through its parsed position, a built record's with its chunk's words view, as every built view is minted, so the views a slot read returns are the one record-view shape `Arena::liveAt` tests. It carries the route it was reached by (the holder's link, the cell word and the item its caller passes), none for a caller with no holder. It is not the handle the record's builder returned; the two are `$equals`, though their routes differ.
@@ -1571,7 +1575,7 @@ Sets presence bits in a fresh record's flag word, so a builder's literal offset 
 
 ### `packages/common/src/built-arena.ts::ArenaRecords`
 
-What a built arena is made with, from the engine that owns it: the cell format its records are written in, and the trivia table its records' sides live in, keyed by record address. The arena puts the table on its tree handle (`Arena.tree`), so a built record's sides are read and written where a parsed node's are (`tableAt`), and the native render of a built record finds them in the same store (`arenaRender`). The writable view of a builder's string chunk is no member of it: the engine grants it beside them (`grantBuilderBytes`), and only the arena made with them reads the grant.
+What an arena is made with, from the engine that owns it: the cell format its records are written in, the chunks it writes in, the counts, copies and releases that native makes, the reads of a parse's chunks and texts, and a parsed record's layout as its tree handle answers it (`snapshotLayouts`, `slotLayouts`, `slotSeparator`, `isEmpty`). A record's sides are not among them: the arena keeps them in its chunks. The writable view of a builder's string chunk is no member of it: the engine grants it beside them (`grantBuilderBytes`), and only the arena made with them reads the grant.
 
 ### `packages/common/src/built-arena.ts::Arena::attempt`
 
@@ -1847,7 +1851,7 @@ Opens a words chunk of `length` words for the arena's builders (`NativeEngineLik
 
 ### `packages/common/src/built-arena.ts::Chunks::alloc`
 
-Claims `size` units for one entry. A shared entry goes in the open chunk while it has the room. Otherwise it goes in a new one, double the last from the first chunk's size (`CellFormat.firstChunkWords` for words) up to the chunk limit, and never smaller than `size`. With `own`, or past the limit, the entry gets a chunk sized exactly to it, at its start, and the open chunk stays open. A chunk is freed only when nothing in it is live, so an entry that is superseded whole while its neighbours live on (a long run) is given a chunk of its own, which it frees alone.
+Claims `size` units for one entry. A shared entry goes in the open chunk while it has the room. Otherwise it goes in a new one, double the last from the first chunk's size (`CellFormat.firstChunkWords` for words) up to the chunk limit, and never smaller than `size`. With `own`, or past the limit, the entry gets a chunk sized exactly to it, at its start, and the open chunk stays open. A chunk is freed only when nothing in it is live, so an entry that is superseded whole while its neighbours live on (a long run) is given a chunk of its own, which it frees alone. `room` picks the chunk the same way without claiming anything in it, for a native copy (`ArenaRecords::copy`), which writes as many entries as fit and tells `wrote` where it stopped.
 
 ### `packages/common/src/built-arena.ts::Arena::run`
 
@@ -3574,6 +3578,10 @@ Runs `build`, in which a `$with` makes a changed copy of `receiver`, as one scop
 ### `packages/common/src/built-arena.ts::Arena::rewriting`
 
 Runs `build`, in which a draft puts a changed copy of `node` in the place it was given. If `node` is a root that could move there (`place`), the copy holds the root's children with it until the outermost scope ends. If the root was used nowhere as it was given, its handle then goes to the first changed copy, which keeps the children, and the root is released. So a node placed in a draft and changed there is, afterwards, the changed one. If the root does stand somewhere, the copy gets children of its own. No other copy made while `build` runs is treated so.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::copy`
+
+Copies built records and runs with everything a builder placed under them, in the chunk the arena's builders append to (`NativeEngineLike.arenaCopy`). A copy that needs more room than the chunk has stops there and says how much; the arena then opens the next chunk and calls again. So only the arena opens chunks, and each copied run of `longRunWords` or more gets a chunk of its own as a built one does. When a call refuses, the arena drops the copies it had placed. The arena passes one array it keeps for all but the largest batches, because a new small typed array costs more than the crossing. A comment's record that is copied into another node's side is not copied here: its texts end in the string pool, which the arena writes.
 
 ### `packages/common/src/runtime.ts::wordAt`
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { cellFormatOf } from '@sittir/common/engine';
+import { updateDraft } from '../../common/src/with-draft.ts';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
 
@@ -29,6 +30,18 @@ describe.each(['arena', 'object'] as const)('a list longer than an arena chunk, 
 		expect([read[0], read[items - 1]].map((statement) => rs.render(statement!).toString())).toEqual(['x0;', `x${items - 1};`]);
 		const longer = root.$with.statements(...read, rs.build.expressionStatement.withSemi(rs.build.identifier('tail')));
 		expect(rs.render(longer).toString()).toBe(`${textOf(items)}tail;\n`);
+	});
+
+	it.each([LONG_RUN_WORDS, CHUNK_WORDS - 1, CHUNK_WORDS, 3 * CHUNK_WORDS + 1])('built of %i items is whole in the copy an edit of its holder makes, which a later update of the original leaves alone', async (items) => {
+		const { build, render } = await engine;
+		const call = (name: string) => build.expressionStatement.withSemi(build.callExpression({ function: build.identifier(name), arguments: build.arguments(build.identifier('x')) }));
+		const fn = build.functionItem({ name: 'f', parameters: [], body: build.block({ statements: Array.from({ length: items }, (_, at) => call(`g${at}`)) }) });
+		const copy = fn.$with.name(build.identifier('h'));
+		const text = `fn h() {\n${Array.from({ length: items }, (_, at) => `    g${at}(x);\n`).join('')}}`;
+		expect(render(copy).toString()).toBe(text);
+		updateDraft(fn, (draft: any) => void draft.body.statements.splice(1, items - 2));
+		expect(render(fn).toString()).toBe(`fn f() {\n    g0(x);\n    g${items - 1}(x);\n}`);
+		expect(render(copy).toString()).toBe(text);
 	});
 
 	it.each([CHUNK_WORDS - 1, CHUNK_WORDS, 3 * CHUNK_WORDS + 1])('parsed of %i items, renders, reads back every item, and is built over and edited', async (items) => {

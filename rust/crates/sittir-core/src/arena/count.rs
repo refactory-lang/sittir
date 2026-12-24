@@ -185,8 +185,8 @@ impl CountTable {
         }
         let at = META_HEAD + block * 8 + if word % 64 >= 32 { 4 } else { 0 };
         write_u32(bytes, at, read_u32(bytes, at) | 1 << (word % 32));
+        bytes[counts + ordinal as usize] = count;
         self.ranked = self.ranked.max(block + 1);
-        *self.count(word)? = count;
         Ok(())
     }
 

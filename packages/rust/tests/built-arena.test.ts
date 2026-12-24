@@ -1,22 +1,24 @@
 import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
 import { Arena, builtCell, cellFormatOf, chunkOf, decodeCell, unitCell, wordOf } from '@sittir/common/engine';
 import {
+	Delimiter,
 	builtRecordOf,
 	childSlot,
 	handleDispose,
 	leafLiteral,
 	positionWords,
 	storeCell,
-	storeList,
-	storeListOptions
+	storeList
 } from '@sittir/common/utils';
-import { grantBuilderBytes, patchCell, type ArenaChunk } from '../../common/src/built-arena.ts';
+import { grantBuilderBytes, patchCell, type ArenaChunk, type BuiltDraft } from '../../common/src/built-arena.ts';
 import type { RecordHandle } from '../../common/src/handle.ts';
-import { packSite, siteOf } from '../../common/src/built-ref.ts';
+import { arenaRefOf, packSite, siteOf } from '../../common/src/built-ref.ts';
 import { PLAIN_KINDS } from '../../common/src/node-data.ts';
 import { decodeBuiltSide, sideUnderRows } from '../../common/src/record-cell.ts';
 import { decodeTextRef } from '../../common/src/text-ref.ts';
 import { getActiveBackend } from '../src/backend.ts';
+import rust from '../src/index.ts';
 
 const backend = getActiveBackend();
 const format = backend.name === 'native' ? cellFormatOf(backend.native) : undefined;
@@ -106,6 +108,7 @@ const arenaOf = (
 			kinds: PLAIN_KINDS,
 			...chunks,
 			bump: () => undefined,
+			copy: () => 0,
 			release: () => [],
 			cross: () => undefined,
 			crossKeepingFailure: () => undefined,
@@ -185,6 +188,7 @@ describe('a built arena', () => {
 				...chunksOf(),
 				words,
 				bump: () => undefined,
+				copy: () => 0,
 				release: () => [],
 				cross: () => undefined,
 				crossKeepingFailure: () => undefined,
@@ -223,6 +227,7 @@ describe('a built arena', () => {
 				...chunksOf(),
 				words,
 				bump: () => undefined,
+				copy: () => 0,
 				release: (at: number) => (released.push(at), []),
 				cross: () => undefined,
 				crossKeepingFailure: () => undefined,
@@ -368,6 +373,7 @@ describe('a built arena', () => {
 				kinds: PLAIN_KINDS,
 				...chunksOf(),
 				bump: () => undefined,
+				copy: () => 0,
 				release: () => [],
 				cross: () => {
 					throw stored;
@@ -461,27 +467,60 @@ describe('a built arena', () => {
 		expect(() => arena.record(8)).toThrow(/no width/);
 	});
 
-	it('copies a built record with its cells, its list settings and the comments at its leaves, which a later write to it leaves alone', () => {
-		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 13 }, places: { 9: [[11, true, '_items'], ['side', true, true]] } });
-		const record = arena.record(9);
-		storeList(arena, record, 11, [leafLiteral(4, 'a')]);
-		storeListOptions(arena, record, 3, 6);
-		const node = arena.view(record);
+	it('copies a built record with its cells, its list settings and the comments at its leaves, which a later write to it leaves alone', async () => {
+		using engine = await createEngine(rust, { nodeStorage: 'arena' });
+		const { build } = engine;
+		const node = build.tupleExpressionElements({ delimiter: Delimiter.Trailing }, build.identifier('a'), build.identifier('b'));
+		const { arena } = arenaRefOf(node)!;
 		const at = builtRecordOf(node, arena)!;
-		arena.writeLeafSide(at, 11, 0, 'leading', [3]);
-		const copy = arena.view(arena.copy(node, 9));
+		arena.writeLeafSide(at, 2, 0, 'leading', [3]);
+		const copy = arena.view(arena.copy(node, node.$type));
 		const copiedAt = builtRecordOf(copy, arena)!;
 		expect(copiedAt).not.toBe(at);
-		const [kind, side, ...cells] = placed(arena, copy, 13);
-		const [run, of] = [cells, placed(arena, node, 13).slice(2)].map((held) => held[9]! >>> 2);
-		expect([kind, ...cells.slice(0, 9), cells[10], run === of]).toEqual([9, ...Array<number>(10).fill(0), false]);
-		const [copiedRun, ownRun] = [run!, of!].map((list) => Array.from(arena.words(list, 2).subarray(wordOf(list, format!), wordOf(list, format!) + 2)));
-		expect([copiedRun![0], copiedRun]).toEqual([1, ownRun]);
+		const [[kind, side, run], [, ownSide, ownRun]] = [placed(arena, copy, 3), placed(arena, node, 3)] as [number[], number[]];
+		expect([kind, run === ownRun]).toEqual([node.$type, false]);
+		const [copiedRun, builtRun] = [run!, ownRun!].map((cell) => cell >>> 2).map((list) => Array.from(arena.words(list, 3).subarray(wordOf(list, format!), wordOf(list, format!) + 3)));
+		expect([copiedRun![0], copiedRun]).toEqual([2, builtRun]);
 		const under = sideUnderRows(arena, side!);
-		expect(under).not.toBe(side);
-		expect(decodeBuiltSide(arena.words(under, 1), wordOf(under, format!), format!)).toEqual({ sides: undefined, delimiter: 3, separator: 6, slots: undefined });
-		arena.writeLeafSide(at, 11, 0, 'leading', [5]);
-		expect([at, copiedAt].map((holder) => arena.leafSide(holder, 11, 0, 'leading', null))).toEqual([[5], [3]]);
+		expect([under === side, under === sideUnderRows(arena, ownSide!)]).toEqual([false, false]);
+		expect(decodeBuiltSide(arena.words(under, 1), wordOf(under, format!), format!)).toEqual({ sides: undefined, delimiter: Delimiter.Trailing, separator: undefined, slots: undefined });
+		arena.writeLeafSide(at, 2, 0, 'leading', [5]);
+		expect([at, copiedAt].map((holder) => arena.leafSide(holder, 2, 0, 'leading', null))).toEqual([[5], [3]]);
+	});
+
+	it('gives back the copies a refused copy had placed', () => {
+		const released: number[] = [];
+		let placed: BuiltDraft | undefined;
+		const arena: Arena = new Arena(
+			granted({
+				format: format!,
+				owner: {},
+				kinds: PLAIN_KINDS,
+				...chunksOf(),
+				bump: () => undefined,
+				copy: (batch) => {
+					batch.set([builtCell(placed!.at), format!.held.record, 0], 4);
+					throw new Error('a refused copy');
+				},
+				release: (at: number) => void released.push(at),
+				cross: () => undefined,
+				crossKeepingFailure: () => undefined,
+				onFreed: () => undefined,
+				...NO_READS
+			}),
+			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
+			engineHandle(),
+			{ ...NO_VIEWS, words: { 9: 4 }, places: { 9: [[2, false, '_first'], [3, false, '_second']] } }
+		);
+		const record = arena.record(9);
+		storeCell(arena, record, 2, arena.view(arena.draft(7, 2)));
+		storeCell(arena, record, 3, arena.view(arena.draft(7, 2)));
+		const node = arena.view(record);
+		const children = Array.from(arena.words(record.at, 4).subarray(record.base + 2, record.base + 4), (cell) => cell >>> 2);
+		placed = arena.draft(7, 2);
+		expect(() => arena.view(arena.copy(node, 9))).toThrow('a refused copy');
+		expect(released).toEqual([placed.at]);
+		for (const at of children) expect(() => arena.refuseReleased(at)).not.toThrow();
 	});
 
 	it.each([

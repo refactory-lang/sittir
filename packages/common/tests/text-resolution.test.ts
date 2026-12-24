@@ -50,6 +50,7 @@ const arenaOf = (): Arena =>
 				words: never,
 				textRefs: never,
 				bump: () => undefined,
+				copy: never,
 				release: () => [],
 				cross: () => undefined,
 				crossKeepingFailure: () => undefined,
