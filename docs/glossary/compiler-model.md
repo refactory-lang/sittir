@@ -7464,10 +7464,6 @@ The required, multiple and non-empty facts of a hoisted slot: required when the 
 
 Whether a hoisted slot reads as a list: the slot is multiple, its last wrapper slot admits a list kind, or any hop is a list or holds one.
 
-### `packages/codegen/src/compiler/model/wrapper-chain.ts::endsAChain`
-
-Whether `slot` is the last slot of some chain: a slot the hoisted surface reads its content from, so its own accessors keep the stored shape.
-
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::isListHop`
 
 Whether hop `hop` of a chain is a list or holds one: its wrapper is a list node or the wrapper's slot is multiple. The one per-hop list fact: `chainWrapExpr` spreads items at such a hop, `hoistedCardinality` makes the hoisted slot multiple, and `chainReadsAsList` reads the slot as a list.
@@ -8451,21 +8447,31 @@ The keyword an alias envelope displays, as its content reference and text: the a
 
 Whether a kind can take a bare string by itself — an enum, a visible fixed-text leaf or a pattern leaf with a raw factory, hidden or not. `forwardsBareString` reads it to decide whether a single-kind chain ends at a leaf.
 
+### `packages/codegen/src/compiler/model/bare-text.ts::heldGroupDefaults`
+
+The storage kind `defaultOf` names in each supertype a slot holds, in the slot's order; a supertype that names none adds
+nothing.
+
 ### `packages/codegen/src/compiler/model/bare-text.ts::defaultArmKindOf`
 
-The storage kind of the slot value an author marked `arm.default`, or
-`undefined`. The fact rides the value bag next to `variant`/`variantOf`
-(`armOf`); this is its only reader. Two flagged arms on one slot is an
-authoring error and throws here rather than emitting an arbitrary winner.
+The kind a slot takes for a value that names none: an array, or a number or boolean no literal kind claims. The first
+of these that names exactly one kind:
 
-With no default of its own, a slot takes the default of a supertype it holds, when exactly one such supertype
-declares one.
+1. the arm the slot's own option prefers;
+2. the arm preferred by a supertype the slot holds (`optionDefaultSubtype`);
+3. the slot value an author marked `arm.default`. The fact rides the value bag next to `variant`/`variantOf`
+   (`armOf`). Two flagged arms on one slot is an authoring error and throws here rather than emitting an arbitrary
+   winner;
+4. the arm flagged the default in a supertype the slot holds (`defaultVariantSubtype`), when no held supertype prefers
+   one. A choice the compiler inlines leaves its flagged arm on the slot itself and is found by the third step, so a
+   declared default holds either way: python's `while` body takes the block of its `_suite`.
 
-A slot that ends a wrapper chain (`wrapper-chain.ts::endsAChain`) beside other kinds takes the one list kind it
-lists (`isListKind`), so a bare array there builds that list: a list's own slot (java's `variable_initializers`,
-rust's `use_clauses`) as well as a compound's. Where its resolver reaches a second one, listed beside it or by a
-supertype the slot holds, neither is taken, and an array is refused until an arm is declared the default. A list kind
-only a supertype lists is never taken.
+Preferences and flagged arms are not pooled. A slot that holds typescript's `string` and `number` has the preferred
+quotes of the one and the flagged arm of the other, and keeps the string.
+
+A list beside other kinds is never taken for being the only list there. An array is refused until an arm is declared
+the default, in the grammar or by the verb that made the arms: a `lead` declares the plain list, so rust's
+`parameters` takes the elements without a receiver.
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::isAffixedLeaf`
 

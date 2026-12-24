@@ -76,9 +76,10 @@ describe('refine() declares a default form', () => {
 });
 
 describe('a declared default reaches every emitted surface', () => {
-	it('types the loose config with the pinned fields omittable together and builds the default only when none is given', () => {
+	it('marks the pinned fields as omittable together in the loose config, and builds the default only when none is given', () => {
 		const { typesSrc, fromSrc } = emit(bracesRaw(FORMS, 'curly'));
-		expect(typesSrc).toMatch(/export type LooseConfig = \(OmitEach<[^;]*"opening" \| "closing"> & \{ readonly opening\?: never; readonly closing\?: never \}\) \| [^;]*;/);
+		expect(typesSrc).toMatch(/export interface Braces \{[^}]*\}?[\s\S]*?readonly __defaultForm__\?: "opening" \| "closing";/);
+		expect(typesSrc).toMatch(/export type LooseConfig = LooseConfigFor<TSKindId\.Braces>;/);
 		expect(fromSrc).toMatch(/const _config = \{[\s\S]*?\};\s+return input\.opening === undefined && input\.closing === undefined\s+\? F\.buildBraces\(_config[^)]*\)\s+: F\.buildBraces\(\{ \.\.\._config, opening: [^}]*closing: [^}]*\}/);
 	});
 });

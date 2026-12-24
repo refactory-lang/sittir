@@ -1665,7 +1665,7 @@ function wrapMethodInvocation$with(node: Held, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2120,7 +2120,7 @@ function wrapSwitchExpression$with(node: Held, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2539,7 +2539,7 @@ function wrapRecordPattern$with(node: Held, setter: string, args: readonly unkno
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3249,7 +3249,7 @@ function wrapSynchronizedStatement$with(node: Held, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3400,7 +3400,7 @@ function wrapCatchClause$with(node: Held, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3514,7 +3514,7 @@ function wrapCatchFormalParameter$with(node: Held, setter: string, args: readonl
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3672,7 +3672,7 @@ function wrapFinallyClause$with(node: Held, setter: string, args: readonly unkno
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3768,7 +3768,7 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (v: NonNullable<T.TryWithResourcesStatement['_resources']>) =>
 						rebuilt(node, handle, () =>
@@ -3800,7 +3800,7 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3958,7 +3958,7 @@ function wrapResourceSpecification$with(node: Held, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (v: NonNullable<T.ResourceSpecification['_resources']>) =>
 						rebuilt(node, handle, () =>
@@ -4500,7 +4500,7 @@ function wrapAnnotation$with(node: Held, setter: string, args: readonly unknown[
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4738,7 +4738,7 @@ function wrapElementValueArrayInitializer$with(node: Held, setter: string, args:
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4861,7 +4861,7 @@ function wrapModuleDeclaration$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5488,7 +5488,7 @@ function wrapEnumDeclaration$with(node: Held, setter: string, args: readonly unk
 				true,
 				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.EnumDeclaration['_interfaces']>) =>
@@ -5581,7 +5581,7 @@ function wrapEnumBody$with(node: Held, setter: string, args: readonly unknown[])
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5899,7 +5899,7 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5966,7 +5966,7 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 				true,
 				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.ClassDeclaration['_implements']>) =>
@@ -6007,7 +6007,7 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 				true,
 				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.ClassDeclaration['_permits']>) =>
@@ -6243,7 +6243,7 @@ function wrapTypeParameter$with(node: Held, setter: string, args: readonly unkno
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6408,7 +6408,7 @@ function wrapSuperInterfaces$with(node: Held, setter: string, args: readonly unk
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6530,7 +6530,7 @@ function wrapPermits$with(node: Held, setter: string, args: readonly unknown[]):
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6658,7 +6658,7 @@ function wrapStaticInitializer$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6779,7 +6779,7 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6840,7 +6840,7 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7019,7 +7019,7 @@ function wrapExplicitConstructorInvocation$with(node: Held, setter: string, args
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7290,7 +7290,7 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7342,7 +7342,7 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 				true,
 				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.RecordDeclaration['_implements']>) =>
@@ -7763,7 +7763,7 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7806,7 +7806,7 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 				true,
 				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_extends_interfaces']>) =>
@@ -7856,7 +7856,7 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 				true,
 				{ kind: TSKindId.TypeList as const, items: 'types', optional: true, make: RAW.buildTypeList },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_permits']>) =>
@@ -7969,7 +7969,7 @@ function wrapExtendsInterfaces$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8303,7 +8303,7 @@ function wrapArrayInitializer$with(node: Held, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8533,7 +8533,7 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9129,7 +9129,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9232,7 +9232,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9383,7 +9383,7 @@ function wrapCompactConstructorDeclaration$with(node: Held, setter: string, args
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10203,7 +10203,7 @@ function wrapArrayCreationExpressionArm2$with(node: Held, setter: string, args: 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10328,7 +10328,7 @@ function wrapResources$with(node: Held, setter: string, args: readonly unknown[]
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...v: NonEmptyArray<NonNullable<T.Resources['_item']>[number]>) =>
 						rebuilt(node, handle, () =>
@@ -11066,7 +11066,7 @@ function wrapObjectCreationExpressionArm$with(node: Held, setter: string, args: 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11986,7 +11986,7 @@ function wrapTryStatementCatches$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -12089,7 +12089,7 @@ function wrapTryStatementFinally$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -12144,7 +12144,7 @@ function wrapTryStatementFinally$with(node: Held, setter: string, args: readonly
 				false,
 				{ kind: TSKindId.Block as const, items: 'statements', nests: true, optional: false, make: RAW.buildBlock },
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					args.length === 0
 						? applySetter(args, (v: NonNullable<T.TryStatementFinally['_finally_clause']>) =>

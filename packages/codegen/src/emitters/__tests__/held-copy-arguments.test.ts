@@ -71,15 +71,15 @@ describe('where a slot holds a copy that narrows its list', () => {
 	});
 
 	it.each([
-		['one item', ONE_ITEM, '[...children: [LooseValue<{', '[children: ListItems<[LooseValue<'],
-		['fewer kinds', FEWER_KINDS, '[...children: NonEmptyArgs<LooseValue<{', '[children: ListItems<NonEmptyArgs<LooseValue<']
+		['one item', ONE_ITEM, '[...children: [LooseValue<(T.Word | T.Num)', '[children: ListItems<[LooseValue<'],
+		['fewer kinds', FEWER_KINDS, '[...children: NonEmptyArgs<LooseValue<T.Word', '[children: ListItems<NonEmptyArgs<LooseValue<']
 	])('a loose builder takes loosely the items the copy holds, and the copy itself: %s', async (label, copy, spread, array) => {
 		for (const content of [`field('list', ${copy})`, throughDyn(copy)]) {
 			const { looseArgs, loose } = await holding(content);
 			expect(looseArgs).toContain(` | ${spread}`);
 			expect(looseArgs).toContain(` | ${array}`);
 			expect(looseArgs).not.toMatch(/T\.(Items|Dyn|ItemsRef|DynRef)\./);
-			expect(looseArgs).toContain('LooseValue<{ readonly $type: TSKindId.Items; readonly items: () => ');
+			expect(looseArgs).toContain(' | [LooseValue<{ readonly $type: TSKindId.Items; readonly items: () => ');
 			if (label === 'fewer kinds') expect(looseArgs).not.toContain('T.Num');
 			expect(loose).not.toMatch(/T\.(Items|Dyn)\.LooseArgs/);
 			expect(loose).toContain(looseArgs.slice(looseArgs.lastIndexOf('| [children: ')));

@@ -661,6 +661,7 @@ export default grammar(enrich(base), wire({
 
 		shebang: { '.': regex(/#!(?<content>[\r\f\t\v ]*(?:[^\[\n].*)?)\n/) },
 
+		_use_clause: { '(use_list)': arm.default },
 		// See docs/rust-grammar-sittir-glossary.md::use_wildcard
 		use_wildcard: {
 			'0/0/0': field('path')
