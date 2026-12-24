@@ -13062,6 +13062,400 @@ impl ::sittir_core::render::Render for StringLiteralTextBlockElementsNodeSlotRec
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = UpdateExpressionPostfixExpressionNodeSlotRecord)]
+pub enum UpdateExpressionPostfixExpressionNodeSlot {
+    #[kind(kind::DECIMAL_INTEGER_LITERAL_ARM1)]
+    DecimalIntegerLiteralArm1(DecimalIntegerLiteralArm1Node),
+    #[kind(kind::DECIMAL_INTEGER_LITERAL_ARM2)]
+    DecimalIntegerLiteralArm2(DecimalIntegerLiteralArm2Node),
+    #[kind(kind::HEX_INTEGER_LITERAL)]
+    HexIntegerLiteral(HexIntegerLiteralNode),
+    #[kind(kind::OCTAL_INTEGER_LITERAL)]
+    OctalIntegerLiteral(OctalIntegerLiteralNode),
+    #[kind(kind::BINARY_INTEGER_LITERAL)]
+    BinaryIntegerLiteral(BinaryIntegerLiteralNode),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM1)]
+    DecimalFloatingPointLiteralArm1(DecimalFloatingPointLiteralArm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM2)]
+    DecimalFloatingPointLiteralArm2(DecimalFloatingPointLiteralArm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM1)]
+    DecimalFloatingPointLiteralArm3Arm1(DecimalFloatingPointLiteralArm3Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM3_ARM2)]
+    DecimalFloatingPointLiteralArm3Arm2(DecimalFloatingPointLiteralArm3Arm2Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM1)]
+    DecimalFloatingPointLiteralArm4Arm1(DecimalFloatingPointLiteralArm4Arm1Node),
+    #[kind(kind::DECIMAL_FLOATING_POINT_LITERAL_ARM4_ARM2)]
+    DecimalFloatingPointLiteralArm4Arm2(DecimalFloatingPointLiteralArm4Arm2Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM1)]
+    HexFloatingPointLiteralArm1(HexFloatingPointLiteralArm1Node),
+    #[kind(kind::HEX_FLOATING_POINT_LITERAL_ARM2)]
+    HexFloatingPointLiteralArm2(HexFloatingPointLiteralArm2Node),
+    #[kind(kind::CHARACTER_LITERAL)]
+    CharacterLiteral(CharacterLiteralNode),
+    #[kind(kind::STRING_LITERAL_LINE)]
+    StringLiteralLine(StringLiteralLineNode),
+    #[kind(kind::STRING_LITERAL_TEXT_BLOCK)]
+    StringLiteralTextBlock(StringLiteralTextBlockNode),
+    #[kind(kind::CLASS_LITERAL)]
+    ClassLiteral(ClassLiteralNode),
+    #[kind(kind::QUALIFIED_THIS)]
+    QualifiedThis(QualifiedThisNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(kind::PARENTHESIZED_EXPRESSION)]
+    ParenthesizedExpression(ParenthesizedExpressionNode),
+    #[kind(kind::OBJECT_CREATION_EXPRESSION)]
+    ObjectCreationExpression(ObjectCreationExpressionNode),
+    #[kind(kind::FIELD_ACCESS)]
+    FieldAccess(FieldAccessNode),
+    #[kind(kind::ARRAY_ACCESS)]
+    ArrayAccess(ArrayAccessNode),
+    #[kind(kind::METHOD_INVOCATION)]
+    MethodInvocation(MethodInvocationNode),
+    #[kind(kind::METHOD_REFERENCE)]
+    MethodReference(MethodReferenceNode),
+    #[kind(kind::ARRAY_CREATION_EXPRESSION)]
+    ArrayCreationExpression(Box<ArrayCreationExpressionNode>),
+    #[kind(kind::TEMPLATE_EXPRESSION)]
+    TemplateExpression(TemplateExpressionNode),
+    #[kind(kind::UPDATE_EXPRESSION_POSTFIX)]
+    UpdateExpressionPostfix(UpdateExpressionPostfixNode),
+    #[kind(kind::TRUE)]
+    #[node(edged)]
+    True(::sittir_core::options::Edges),
+    #[kind(kind::FALSE)]
+    #[node(edged)]
+    False(::sittir_core::options::Edges),
+    #[kind(kind::NULL_LITERAL)]
+    #[node(edged)]
+    NullLiteral(::sittir_core::options::Edges),
+    #[kind(kind::THIS)]
+    #[node(edged)]
+    This(::sittir_core::options::Edges),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::sittir_core::prepare::Prepare for UpdateExpressionPostfixExpressionNodeSlot {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalIntegerLiteralArm1(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalIntegerLiteralArm2(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::HexIntegerLiteral(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::OctalIntegerLiteral(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::BinaryIntegerLiteral(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::HexFloatingPointLiteralArm1(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::HexFloatingPointLiteralArm2(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::CharacterLiteral(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::StringLiteralLine(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::StringLiteralTextBlock(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::ClassLiteral(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::QualifiedThis(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::Identifier(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::ObjectCreationExpression(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::FieldAccess(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::ArrayAccess(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::MethodInvocation(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::MethodReference(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::ArrayCreationExpression(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::TemplateExpression(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::UpdateExpressionPostfix(t) => t.prepare(ctx),
+            UpdateExpressionPostfixExpressionNodeSlot::True(_) => Ok(()),
+            UpdateExpressionPostfixExpressionNodeSlot::False(_) => Ok(()),
+            UpdateExpressionPostfixExpressionNodeSlot::NullLiteral(_) => Ok(()),
+            UpdateExpressionPostfixExpressionNodeSlot::This(_) => Ok(()),
+            UpdateExpressionPostfixExpressionNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalIntegerLiteralArm1(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalIntegerLiteralArm2(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::HexIntegerLiteral(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::OctalIntegerLiteral(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::BinaryIntegerLiteral(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::HexFloatingPointLiteralArm1(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::HexFloatingPointLiteralArm2(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::CharacterLiteral(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::StringLiteralLine(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::StringLiteralTextBlock(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::ClassLiteral(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::QualifiedThis(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::Identifier(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::ObjectCreationExpression(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::FieldAccess(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::ArrayAccess(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::MethodInvocation(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::MethodReference(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::ArrayCreationExpression(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::TemplateExpression(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::UpdateExpressionPostfix(t) => t.gap_edges(),
+            UpdateExpressionPostfixExpressionNodeSlot::True(edges) => Some(edges),
+            UpdateExpressionPostfixExpressionNodeSlot::False(edges) => Some(edges),
+            UpdateExpressionPostfixExpressionNodeSlot::NullLiteral(edges) => Some(edges),
+            UpdateExpressionPostfixExpressionNodeSlot::This(edges) => Some(edges),
+            UpdateExpressionPostfixExpressionNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalIntegerLiteralArm1(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalIntegerLiteralArm2(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::HexIntegerLiteral(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::OctalIntegerLiteral(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::BinaryIntegerLiteral(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::HexFloatingPointLiteralArm1(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::HexFloatingPointLiteralArm2(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::CharacterLiteral(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::StringLiteralLine(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::StringLiteralTextBlock(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::ClassLiteral(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::QualifiedThis(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::Identifier(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::ObjectCreationExpression(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::FieldAccess(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::ArrayAccess(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::MethodInvocation(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::MethodReference(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::ArrayCreationExpression(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::TemplateExpression(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::UpdateExpressionPostfix(t) => t.snapshot_edge(),
+            UpdateExpressionPostfixExpressionNodeSlot::True(_) => None,
+            UpdateExpressionPostfixExpressionNodeSlot::False(_) => None,
+            UpdateExpressionPostfixExpressionNodeSlot::NullLiteral(_) => None,
+            UpdateExpressionPostfixExpressionNodeSlot::This(_) => None,
+            UpdateExpressionPostfixExpressionNodeSlot::Verbatim(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalIntegerLiteralArm1(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalIntegerLiteralArm2(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::HexIntegerLiteral(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::OctalIntegerLiteral(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::BinaryIntegerLiteral(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm3Arm1(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm3Arm2(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm4Arm1(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm4Arm2(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::HexFloatingPointLiteralArm1(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::HexFloatingPointLiteralArm2(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::CharacterLiteral(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::StringLiteralLine(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::StringLiteralTextBlock(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::ClassLiteral(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::QualifiedThis(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::Identifier(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::ObjectCreationExpression(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::FieldAccess(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::ArrayAccess(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::MethodInvocation(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::MethodReference(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::ArrayCreationExpression(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::TemplateExpression(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::UpdateExpressionPostfix(t) => t.source_coordinate(),
+            UpdateExpressionPostfixExpressionNodeSlot::True(_) => None,
+            UpdateExpressionPostfixExpressionNodeSlot::False(_) => None,
+            UpdateExpressionPostfixExpressionNodeSlot::NullLiteral(_) => None,
+            UpdateExpressionPostfixExpressionNodeSlot::This(_) => None,
+            UpdateExpressionPostfixExpressionNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for UpdateExpressionPostfixExpressionNodeSlot {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::DecimalIntegerLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalIntegerLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
+            Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
+            Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteral(inner) => inner.kind_in(kinds),
+            Self::StringLiteralLine(inner) => inner.kind_in(kinds),
+            Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
+            Self::ClassLiteral(inner) => inner.kind_in(kinds),
+            Self::QualifiedThis(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::ObjectCreationExpression(inner) => inner.kind_in(kinds),
+            Self::FieldAccess(inner) => inner.kind_in(kinds),
+            Self::ArrayAccess(inner) => inner.kind_in(kinds),
+            Self::MethodInvocation(inner) => inner.kind_in(kinds),
+            Self::MethodReference(inner) => inner.kind_in(kinds),
+            Self::ArrayCreationExpression(inner) => inner.kind_in(kinds),
+            Self::TemplateExpression(inner) => inner.kind_in(kinds),
+            Self::UpdateExpressionPostfix(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::sittir_core::types::KindId(5)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
+            Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
+            Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for UpdateExpressionPostfixExpressionNodeSlot {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalIntegerLiteralArm1(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalIntegerLiteralArm2(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::HexIntegerLiteral(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::OctalIntegerLiteral(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::BinaryIntegerLiteral(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::HexFloatingPointLiteralArm2(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::CharacterLiteral(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::StringLiteralLine(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::StringLiteralTextBlock(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::ClassLiteral(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::QualifiedThis(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::Identifier(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::ObjectCreationExpression(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::FieldAccess(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::ArrayAccess(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::MethodInvocation(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::MethodReference(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::ArrayCreationExpression(inner) => inner.as_ref().render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::TemplateExpression(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::UpdateExpressionPostfix(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(5), edges, w, render_true),
+            UpdateExpressionPostfixExpressionNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(6), edges, w, render_false),
+            UpdateExpressionPostfixExpressionNodeSlot::NullLiteral(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(16), edges, w, render_null_literal),
+            UpdateExpressionPostfixExpressionNodeSlot::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(115), edges, w, render_this),
+            UpdateExpressionPostfixExpressionNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for UpdateExpressionPostfixExpressionNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::DecimalIntegerLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalIntegerLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::HexIntegerLiteral(inner) => inner.kind_in(kinds),
+            Self::OctalIntegerLiteral(inner) => inner.kind_in(kinds),
+            Self::BinaryIntegerLiteral(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.kind_in(kinds),
+            Self::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm1(inner) => inner.kind_in(kinds),
+            Self::HexFloatingPointLiteralArm2(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteral(inner) => inner.kind_in(kinds),
+            Self::StringLiteralLine(inner) => inner.kind_in(kinds),
+            Self::StringLiteralTextBlock(inner) => inner.kind_in(kinds),
+            Self::ClassLiteral(inner) => inner.kind_in(kinds),
+            Self::QualifiedThis(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::ObjectCreationExpression(inner) => inner.kind_in(kinds),
+            Self::FieldAccess(inner) => inner.kind_in(kinds),
+            Self::ArrayAccess(inner) => inner.kind_in(kinds),
+            Self::MethodInvocation(inner) => inner.kind_in(kinds),
+            Self::MethodReference(inner) => inner.kind_in(kinds),
+            Self::ArrayCreationExpression(inner) => inner.kind_in(kinds),
+            Self::TemplateExpression(inner) => inner.kind_in(kinds),
+            Self::UpdateExpressionPostfix(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::sittir_core::types::KindId(5)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
+            Self::NullLiteral(_) => [::sittir_core::types::KindId(16)].iter().any(|k| kinds.contains(k)),
+            Self::This(_) => [::sittir_core::types::KindId(115)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(2), ::sittir_core::types::KindId(120), ::sittir_core::types::KindId(121), ::sittir_core::types::KindId(126), ::sittir_core::types::KindId(127), ::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for UpdateExpressionPostfixExpressionNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            UpdateExpressionPostfixExpressionNodeSlotRecord::DecimalIntegerLiteralArm1(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::DecimalIntegerLiteralArm2(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::HexIntegerLiteral(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::OctalIntegerLiteral(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::BinaryIntegerLiteral(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::DecimalFloatingPointLiteralArm1(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::DecimalFloatingPointLiteralArm2(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm1(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::DecimalFloatingPointLiteralArm3Arm2(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm1(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::DecimalFloatingPointLiteralArm4Arm2(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::HexFloatingPointLiteralArm1(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::HexFloatingPointLiteralArm2(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::CharacterLiteral(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::StringLiteralLine(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::StringLiteralTextBlock(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::ClassLiteral(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::QualifiedThis(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::Identifier(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::ObjectCreationExpression(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::FieldAccess(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::ArrayAccess(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::MethodInvocation(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::MethodReference(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::ArrayCreationExpression(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::TemplateExpression(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::UpdateExpressionPostfix(inner) => inner.render(w),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(5), edges, w, render_true),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(6), edges, w, render_false),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::NullLiteral(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(16), edges, w, render_null_literal),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(115), edges, w, render_this),
+            UpdateExpressionPostfixExpressionNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum UpdateExpressionPostfixOperatorNodeSlot {
     #[kind(kind::PLUS_PLUS)]
@@ -27013,7 +27407,7 @@ pub struct UpdateExpressionPostfixNode {
     height: u16,
     #[wire(key = "_expression")]
     #[slot(field = field::EXPRESSION, word = 2)]
-    pub expression: ::sittir_core::SlotValue<Box<PrimaryExpressionNode>>,
+    pub expression: ::sittir_core::SlotValue<Box<UpdateExpressionPostfixExpressionNodeSlot>>,
     #[wire(key = "_operator")]
     #[slot(field = field::OPERATOR, word = 3)]
     pub operator: ::sittir_core::SlotValue<UpdateExpressionPostfixOperatorNodeSlot>,
@@ -32687,6 +33081,31 @@ impl ::sittir_core::prepare::SeatTarget for FormalParametersListElementNodeSlot 
     }
 }
 
+impl ::sittir_core::prepare::SeatTarget for UpdateExpressionPostfixExpressionNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        match self {
+            Self::True(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(5)).map(|site| (edges, site)),
+            Self::False(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(6)).map(|site| (edges, site)),
+            Self::StringLiteralLine(t) => t.seat_target(table, ctx),
+            Self::StringLiteralTextBlock(t) => t.seat_target(table, ctx),
+            Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(16)).map(|site| (edges, site)),
+            Self::ClassLiteral(t) => t.seat_target(table, ctx),
+            Self::This(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(115)).map(|site| (edges, site)),
+            Self::QualifiedThis(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
+            Self::ObjectCreationExpression(t) => t.seat_target(table, ctx),
+            Self::FieldAccess(t) => t.seat_target(table, ctx),
+            Self::ArrayAccess(t) => t.seat_target(table, ctx),
+            Self::MethodInvocation(t) => t.seat_target(table, ctx),
+            Self::MethodReference(t) => t.seat_target(table, ctx),
+            Self::ArrayCreationExpression(t) => t.seat_target(table, ctx),
+            Self::TemplateExpression(t) => t.seat_target(table, ctx),
+            Self::UpdateExpressionPostfix(t) => t.seat_target(table, ctx),
+            Self::DecimalIntegerLiteralArm1 { .. } | Self::DecimalIntegerLiteralArm2 { .. } | Self::HexIntegerLiteral { .. } | Self::OctalIntegerLiteral { .. } | Self::BinaryIntegerLiteral { .. } | Self::DecimalFloatingPointLiteralArm1 { .. } | Self::DecimalFloatingPointLiteralArm2 { .. } | Self::DecimalFloatingPointLiteralArm3Arm1 { .. } | Self::DecimalFloatingPointLiteralArm3Arm2 { .. } | Self::DecimalFloatingPointLiteralArm4Arm1 { .. } | Self::DecimalFloatingPointLiteralArm4Arm2 { .. } | Self::HexFloatingPointLiteralArm1 { .. } | Self::HexFloatingPointLiteralArm2 { .. } | Self::CharacterLiteral { .. } | Self::Identifier { .. } | Self::Verbatim { .. } => None,
+        }
+    }
+}
+
 impl ::sittir_core::prepare::SeatTarget for AnyNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
@@ -38185,7 +38604,7 @@ const _: () = assert!(::core::mem::size_of::<WildcardBoundsNode>() <= 256, "Wild
 const _: () = assert!(::core::mem::size_of::<WildcardNode>() <= 256, "WildcardNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldStatementNode>() <= 256, "YieldStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, DecimalFloatingPointLiteralArm3Node, DecimalFloatingPointLiteralArm4Node, ProgramToplevelStatementsNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceMethodNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationPathNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, DecimalFloatingPointLiteralArm3Node, DecimalFloatingPointLiteralArm4Node, ProgramToplevelStatementsNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceMethodNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationPathNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixExpressionNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -38888,6 +39307,8 @@ const _: () = assert!(::core::mem::size_of::<UnderscorePatternNode>() == 0, "Und
 const _: () = assert!(::core::mem::size_of::<UnqualifiedObjectCreationExpressionNode>() == 304, "UnqualifiedObjectCreationExpressionNode is not the 304 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<UpdateExpressionNode>() == 104, "UpdateExpressionNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<UpdateExpressionPostfixExpressionNodeSlot>() == 152, "UpdateExpressionPostfixExpressionNodeSlot is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<UpdateExpressionPostfixNode>() == 96, "UpdateExpressionPostfixNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

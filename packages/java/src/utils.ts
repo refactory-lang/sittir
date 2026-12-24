@@ -2700,7 +2700,14 @@ export const structure: StructureTable = Object.freeze({
 			['_expression', 'UpdateExpressionPostfix.expression'],
 			['_operator', 'UpdateExpressionPostfix.operator']
 		],
-		nodeOnly: [['_expression', 'UpdateExpressionPostfix.expression', 'a built PrimaryExpression', [182]]],
+		nodeOnly: [
+			[
+				'_expression',
+				'UpdateExpressionPostfix.expression',
+				'a built PrimaryExpression / UpdateExpressionPostfix',
+				[182, 333]
+			]
+		],
 		kindIds: [['_operator', 'UpdateExpressionPostfix.operator', [149, 150]]],
 		config: ['expression', 'operator']
 	},

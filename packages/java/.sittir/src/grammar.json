@@ -10596,8 +10596,17 @@
                 "type": "FIELD",
                 "name": "expression",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "primary_expression"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "primary_expression"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "update_expression_postfix"
+                    }
+                  ]
                 },
                 "annotations": {
                   "fieldSource": "enriched"
@@ -10631,8 +10640,17 @@
                 "type": "FIELD",
                 "name": "expression",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "primary_expression"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "primary_expression"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "update_expression_postfix"
+                    }
+                  ]
                 },
                 "annotations": {
                   "fieldSource": "enriched"

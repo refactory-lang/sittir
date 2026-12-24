@@ -37,6 +37,7 @@ const DESIGNATION = 'a type in parentheses with a name after it is a pattern tha
 const NEW_ARGUMENTS = 'the type arguments and the parentheses belong to the `new`';
 const NEW_NAME = '`new` is a name here, and the sign after it joins two operands';
 const TYPE_ARGUMENTS_END = 'the token after the `>` can start an expression, so both signs are comparisons';
+const DECREMENT_AFTER_TYPE = 'no `--` follows a pattern, as in javac, so the parser takes it as two minus signs';
 const RUST_RANGE = "rustc reads the end of the range here; upstream's precedence of `..` cuts it off";
 
 const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
@@ -115,6 +116,7 @@ const RUNS: Readonly<Record<string, readonly Listed[]>> = {
 		['a .. ! .. b', 'range_expression · postfix_unary_expression · range_expression', 2, POSTFIX_AFTER_DOTS],
 		['a .. ! [ T ]', 'range_expression · postfix_unary_expression · element_access_expression', 1, POSTFIX_AFTER_DOTS]
 	],
+	java: [['a instanceof T ( ) -- - b', 'instanceof_expression · update_expression_postfix · binary_expression', 1, DECREMENT_AFTER_TYPE]],
 	rust: [['a as T :: super ! ( )', 'type_cast_expression · scoped_identifier · macro_invocation', 1, TYPE]],
 	typescript: [
 		['a < T > ! [ T ]', 'instantiation_expression · non_null_expression · subscript_expression', 1, TYPE_ARGUMENTS_END],

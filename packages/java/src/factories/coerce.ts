@@ -1903,6 +1903,29 @@ const _K53: readonly string[] = [
 ];
 const _K54: readonly string[] = ['multiline_string_fragment'];
 const _K55: readonly string[] = ['multiline_string_literal_arm1', 'string_interpolation'];
+const _K56: readonly string[] = [
+	'octal_integer_literal',
+	'binary_integer_literal',
+	'decimal_floating_point_literal_arm1',
+	'decimal_floating_point_literal_arm2',
+	'decimal_floating_point_literal_arm3_arm1',
+	'decimal_floating_point_literal_arm3_arm2',
+	'hex_floating_point_literal_arm2',
+	'character_literal',
+	'string_literal_line',
+	'string_literal_text_block',
+	'class_literal',
+	'qualified_this',
+	'parenthesized_expression',
+	'object_creation_expression',
+	'field_access',
+	'array_access',
+	'method_invocation',
+	'method_reference',
+	'array_creation_expression',
+	'template_expression',
+	'update_expression_postfix'
+];
 const _S0: ReadonlyMap<string, string> = new Map([
 	['abstract', 'is a reserved word'],
 	['assert', 'is a reserved word'],
@@ -8484,7 +8507,14 @@ export function resolveUpdateExpressionPostfix_expression(
 ): Admit<T.UpdateExpressionPostfix['_expression']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.PrimaryExpression>(value, _K2, _K20, undefined, _S0, 'UpdateExpressionPostfix.expression')
+			_resolveOne<T.PrimaryExpression | T.UpdateExpressionPostfix>(
+				value,
+				_K2,
+				_K56,
+				undefined,
+				_S0,
+				'UpdateExpressionPostfix.expression'
+			)
 		),
 		[]
 	);

@@ -4999,6 +4999,10 @@
           {
             "type": "primary_expression",
             "named": true
+          },
+          {
+            "type": "update_expression_postfix",
+            "named": true
           }
         ]
       },

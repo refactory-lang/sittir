@@ -18375,7 +18375,7 @@ function viewTryStatementFinally(data: RecordPosition, tree: TreeHandle): T.TryS
 }
 
 function viewUpdateExpressionPostfix$expression(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression>(this, 2);
+	return viewSlot<T.PrimaryExpression | T.UpdateExpressionPostfix>(this, 2);
 }
 function viewUpdateExpressionPostfix$operator(this: RecordHandle) {
 	return childSlot(this, 3);

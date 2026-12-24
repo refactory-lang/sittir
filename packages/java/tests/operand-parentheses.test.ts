@@ -25,7 +25,8 @@ const LOOSER = [
 	'a * b'
 ];
 const FITS = ['a', '1', '(a)', 'a.b', 'a[b]', 'f(a)', 'new T(a)'];
-const FITS_A_CAST = [...FITS, 'a++', '!a', '~a', '(U) a', 'switch (a) { default -> b; }', 'v -> b'];
+const FITS_A_POSTFIX = [...FITS, 'a++'];
+const FITS_A_CAST = [...FITS_A_POSTFIX, '!a', '~a', '(U) a', 'switch (a) { default -> b; }', 'v -> b'];
 
 describe.each(Object.entries(engines))('an operand reads back as it was built, in %s storage', (_, engine) => {
 	const reads = (text: string, kind: number): readonly Read[] => {
@@ -53,7 +54,7 @@ describe.each(Object.entries(engines))('an operand reads back as it was built, i
 			text: (value: string) => `(A & B) ${value}`
 		},
 		postfix: {
-			fits: FITS,
+			fits: FITS_A_POSTFIX,
 			kind: engine.kinds.UpdateExpressionPostfix,
 			slot: 'expression',
 			build: (expression: unknown) =>

@@ -375,7 +375,7 @@ export default grammar(enrich(base), wire({
 			($, original) =>
 				choice(
 					...original.content.members.map((arm: GrammarRule, index: number) =>
-						index < 2 ? prec.left(original.value + 1, edit(arm, { 'expression:': $.primary_expression })) : prec.left(original.value, arm)
+						index < 2 ? prec.left(original.value + 1, edit(arm, { 'expression:': choice($.primary_expression, $.update_expression_postfix) })) : prec.left(original.value, arm)
 					)
 				)
 		),

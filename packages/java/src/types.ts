@@ -7692,7 +7692,7 @@ export interface TryStatementFinally {
 
 export interface UpdateExpressionPostfix {
 	readonly $type: TSKindId.UpdateExpressionPostfix;
-	readonly _expression: PrimaryExpression;
+	readonly _expression: PrimaryExpression | UpdateExpressionPostfix;
 	readonly _operator: TSKindId.PlusPlus | TSKindId.DashDash;
 	readonly __slotNames__?: {
 		readonly _expression: 'expression';
@@ -7704,7 +7704,8 @@ export interface UpdateExpressionPostfix {
 					'true' | 'false' | 'null' | 'this',
 					TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This
 			  >
-			| PrimaryExpression;
+			| PrimaryExpression
+			| UpdateExpressionPostfix;
 		readonly operator: KindEnum<'++' | '--', TSKindId.PlusPlus | TSKindId.DashDash>;
 	};
 	readonly __refusedWords__?: {
@@ -7714,7 +7715,7 @@ export interface UpdateExpressionPostfix {
 		readonly expression: SlotHint<NonNullable<T.UpdateExpressionPostfix.Config>['expression']>;
 		readonly operator: SlotHint<NonNullable<T.UpdateExpressionPostfix.Config>['operator']>;
 	};
-	readonly expression: () => PrimaryExpression;
+	readonly expression: () => PrimaryExpression | UpdateExpressionPostfix;
 	readonly operator: () => TSKindId.PlusPlus | TSKindId.DashDash;
 }
 
