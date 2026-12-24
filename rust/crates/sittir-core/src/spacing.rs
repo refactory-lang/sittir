@@ -2200,7 +2200,8 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn indent(&mut self) {
-        self.depth.levels(self.sources).open();
+        let written = self.last.is_some() || self.deferring.is_some();
+        self.depth.levels(self.sources).open(written);
     }
 
     fn dedent(&mut self, seam: LayoutKinds) {
@@ -2963,6 +2964,52 @@ mod sink_tests {
         assert_eq!(after_an_escape(Some(K::SPACE)), "{\n  \"\\\n b\n}");
         assert_eq!(after_an_escape(Some(K::NEWLINE)), "{\n  \"\\\n  b\n}");
         assert_eq!(after_an_escape(Some(K::BLANKLINE)), "{\n  \"\\\n\n  b\n}");
+    }
+
+    #[test]
+    fn a_level_opened_before_any_text_indents_nothing() {
+        use crate::layout_kinds::LayoutKinds as K;
+        let list = |w: &mut SpacingWriter<'_>| {
+            w.indent();
+            w.merge_seam(K::NEWLINE);
+            w.text("a").unwrap();
+            w.seam(K::NEWLINE);
+            w.text("{").unwrap();
+            w.indent();
+            w.seam(K::NEWLINE);
+            w.text("b").unwrap();
+            w.dedent(K::NEWLINE);
+            w.text("}").unwrap();
+            w.dedent(K::NEWLINE);
+        };
+        assert_eq!(run(list), "a\n{\n  b\n}", "alone, with no break after it");
+        assert_eq!(
+            run(|w| {
+                list(w);
+                w.text("z").unwrap();
+            }),
+            "a\n{\n  b\n}\nz",
+            "the text after it starts a line"
+        );
+        assert_eq!(
+            run(|w| {
+                w.text("[").unwrap();
+                list(w);
+                w.text("]").unwrap();
+            }),
+            "[\n  a\n  {\n    b\n  }\n]",
+            "after text it counts"
+        );
+        assert_eq!(
+            run(|w| {
+                w.indent();
+                list(w);
+                w.dedent(K::NEWLINE);
+                w.text("z").unwrap();
+            }),
+            "a\n{\n  b\n}\nz",
+            "two that open at the same place"
+        );
     }
 
     #[test]

@@ -17267,7 +17267,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.GenericType]: (d, t) => wrapGenericType(d as unknown as T.GenericType, t),
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.PointerType]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
-	[268]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
+	[269]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
 	[TSKindId.ArrayType]: (d, t) => wrapArrayType(d as unknown as T.ArrayType, t),
 	[TSKindId.ImplicitLengthArrayType]: (d, t) =>
 		wrapImplicitLengthArrayType(d as unknown as T.ImplicitLengthArrayType, t),
@@ -17447,7 +17447,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.GenericType]: viewGenericType,
 	[TSKindId.TypeArguments]: viewTypeArguments,
 	[TSKindId.PointerType]: viewPointerType,
-	[268]: viewPointerType,
+	[269]: viewPointerType,
 	[TSKindId.ArrayType]: viewArrayType,
 	[TSKindId.ImplicitLengthArrayType]: viewImplicitLengthArrayType,
 	[TSKindId.SliceType]: viewSliceType,

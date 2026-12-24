@@ -7981,15 +7981,15 @@
 			"text": "return"
 		},
 		{
-			"kind": "seam",
-			"field": "return_keyword_after"
-		},
-		{
 			"kind": "if",
 			"arms": [
 				{
 					"test": "expression",
 					"body": [
+						{
+							"kind": "seam",
+							"field": "return_keyword_after"
+						},
 						{
 							"kind": "slot",
 							"name": "expression",
@@ -8000,7 +8000,8 @@
 						}
 					]
 				}
-			]
+			],
+			"padded": true
 		},
 		{
 			"kind": "seam",
@@ -9572,15 +9573,15 @@
 							"text": "="
 						},
 						{
-							"kind": "seam",
-							"field": "eq_after"
-						},
-						{
 							"kind": "if",
 							"arms": [
 								{
 									"test": "expression",
 									"body": [
+										{
+											"kind": "seam",
+											"field": "eq_after"
+										},
 										{
 											"kind": "slot",
 											"name": "expression",
@@ -9591,7 +9592,8 @@
 										}
 									]
 								}
-							]
+							],
+							"padded": true
 						}
 					]
 				}

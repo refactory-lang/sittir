@@ -1,4 +1,5 @@
-import type { Rule } from '@sittir/model/rule';
+import type { AnyRule, Rule } from '@sittir/model/rule';
+import { CHOICE, OPTIONAL, REPEAT, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { ExternalRole } from '../../types/ir.ts';
 import { isSymbolLike } from '../../types/runtime-shapes.ts';
 
@@ -21,6 +22,30 @@ export function role(symbol: Rule, roleName: ExternalRole['role']): Rule {
 		currentRoles.set(symbol.name, { role: roleName });
 	}
 	return symbol;
+}
+
+export function sentinelNamesOf(roles: ReadonlyMap<string, ExternalRole> | undefined): ReadonlySet<string> {
+	return new Set([...(roles ?? [])].filter(([, { role }]) => role === 'sentinel').map(([name]) => name));
+}
+
+export function needsSentinel(rule: AnyRule, sentinels: ReadonlySet<string>): boolean {
+	if (sentinels.size === 0) return false;
+	const needs = (node: AnyRule): boolean => {
+		switch (node.type) {
+			case SYMBOL:
+				return sentinels.has(node.name);
+			case SEQ:
+				return node.members.some(needs);
+			case CHOICE:
+				return node.members.length > 0 && node.members.every(needs);
+			case OPTIONAL:
+			case REPEAT:
+				return false;
+			default:
+				return 'content' in node && typeof node.content === 'object' && needs(node.content as AnyRule);
+		}
+	};
+	return needs(rule);
 }
 
 export function withRoleScope<T>(fn: () => T): {
