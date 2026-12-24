@@ -8,14 +8,15 @@ import { FactoryEmitter, type EmitFactoriesConfig } from '../../emitters/factori
 export interface FactoryModules {
 	readonly objects: string;
 	readonly records: string;
+	readonly setters: string;
 	readonly data: string;
 	readonly drafts: string;
 }
 
-/** The object builders' module followed by the data module they take their slots from. */
+/** The object builders' module followed by the setters of the nodes they build and the data module both take their slots from. */
 export function emitFactories(config: EmitFactoriesConfig): string {
-	const { objects, data } = emitFactoryModules(config);
-	return `${objects}\n${data}`;
+	const { objects, setters, data } = emitFactoryModules(config);
+	return `${objects}\n${setters}\n${data}`;
 }
 
 export function emitFactoryModules(config: EmitFactoriesConfig): FactoryModules {
@@ -23,5 +24,5 @@ export function emitFactoryModules(config: EmitFactoriesConfig): FactoryModules 
 	for (const [kind, node] of config.nodeMap.nodes) {
 		factoryEmitter.dispatchNode(kind, node);
 	}
-	return { objects: factoryEmitter.finalize(), records: factoryEmitter.finalizeRecords(), data: factoryEmitter.finalizeData(), drafts: factoryEmitter.finalizeDrafts() };
+	return { objects: factoryEmitter.finalize(), records: factoryEmitter.finalizeRecords(), setters: factoryEmitter.finalizeSetters(), data: factoryEmitter.finalizeData(), drafts: factoryEmitter.finalizeDrafts() };
 }

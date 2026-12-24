@@ -24,9 +24,9 @@ import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseR
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { cacheOf, freedRecord, linkUnder, parsedLeaf, parsedPosition } from './record-view.ts';
 import { spelledMember } from './spelled.ts';
-import { HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_READ_ROUTES, NO_STEP, noteChange, OTHER_READ, OWN_LINK, ownStartOf, refuseExpiredLink, RELEASE_COUNT, resolveRoot, takeMembers, type LeafHandle, type LeafMaker, type LeafSite, type Link, type NoReadRoute, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TreeOwner } from './handle.ts';
+import { CALLBACK_IN_BUILD, HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_READ_ROUTES, NO_STEP, noteChange, OTHER_READ, OWN_LINK, ownStartOf, PLACED_WHILE_UPDATED, refuseExpiredLink, RELEASE_COUNT, resolveRoot, SCOPE_IN_BUILD, takeMembers, UPDATE_IN_BUILD, type LeafHandle, type LeafMaker, type LeafSite, type Link, type NoReadRoute, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TreeOwner } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
-import { forEachTriviaList, mapTriviaEntries, standsForReplaced, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
+import { forEachTriviaList, keepsSource, mapTriviaEntries, standsForReplaced, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { Source } from './source.ts';
 import { sourceOf } from './source-stamp.ts';
 
@@ -350,7 +350,6 @@ const UNSCOPED = unreadIn(0);
 const OUTSIDE_ARENA: SideRoute = Object.freeze({ link: Object.freeze(startOf(UNREAD, 0, 0, OTHER_READ)), step: NO_STEP });
 const UNROUTED_VIEW = 'this view of a read was reached by no route from its root, so it names no read';
 const DISPOSED_ENGINE = 'engine disposed; write it through a live engine';
-const PLACED_WHILE_UPDATED = '$update: a callback is editing this tree: place its root once the callback has ended';
 const NO_VIEW = "a side of an arena's node is read through a view of the node, and no view was given";
 
 function noLongerHolds(holder: number, node: string): string {
@@ -422,8 +421,6 @@ const NO_WORDS: readonly number[] = [];
 const NO_RECORDS = "a side names an arena's record, and its engine keeps no arena";
 const OTHER_ENGINE_RECORD = "cannot write another engine's record into a side: a side holds only its holder's engine's records";
 
-export type BuiltWith = (node: object, name: string, args: readonly unknown[]) => unknown;
-
 export type BuiltPlaceRow =
 	| readonly [word: number]
 	| readonly [word: number, bit: number, storageKey: string]
@@ -447,11 +444,9 @@ export function isFlagPlace(place: BuiltPlaceRow): place is FlagPlace {
 }
 
 export interface BuiltViews {
-	readonly withs: Readonly<Record<number, BuiltWith>>;
 	readonly words: Readonly<Record<number, number>>;
 	readonly places: Readonly<Record<number, readonly BuiltPlaceRow[]>>;
 	readonly leaves: Readonly<Record<number, LeafMaker>>;
-	readonly noFullForm?: readonly number[];
 }
 
 interface RecordSides {
@@ -489,7 +484,6 @@ export class Arena {
 	readonly #rootsWithoutView = new WeakMap<object, number>();
 	readonly #handle: TreeEngineHandle;
 	readonly #views: BuiltViews;
-	readonly #noFullForm: ReadonlySet<number>;
 	readonly #words: Chunks<WritableWords>;
 	readonly #bytes: Chunks<Uint8Array>;
 	readonly #refs: Chunks<WritableWords>;
@@ -565,7 +559,6 @@ export class Arena {
 		this.#wrap = wrap;
 		this.#handle = handle;
 		this.#views = views;
-		this.#noFullForm = new Set(views.noFullForm);
 		this.#unitSpan = unitSpan;
 		this.token = mintTreeToken(0);
 		this.tree = {
@@ -774,11 +767,11 @@ export class Arena {
 	}
 
 	refuseUpdateInBuild(): void {
-		if (this.#scopes > 0) throw new Error('$update called while a build is running: update the tree before or after the build');
+		if (this.#scopes > 0) throw new Error(UPDATE_IN_BUILD);
 	}
 
 	attempt<T>(build: () => T): T {
-		if (this.#scopes > 0) throw new Error('a build callback (render or create) called while a build is running: call it before or after the build');
+		if (this.#scopes > 0) throw new Error(CALLBACK_IN_BUILD);
 		const mark = this.#open();
 		let built: T;
 		try {
@@ -804,7 +797,7 @@ export class Arena {
 	}
 
 	commit(): CommitScope {
-		if (this.#scopes > 0) throw new Error('engine.scope() called while a build is running: open the scope before the build');
+		if (this.#scopes > 0) throw new Error(SCOPE_IN_BUILD);
 		const mark = this.#open();
 		return {
 			keep: <N extends object>(node: N): N => this.#keep(mark, node),
@@ -1883,7 +1876,7 @@ export class Arena {
 		if (held.form === 'child') {
 			const { kind, at } = held;
 			if (kind === ERROR_KIND_ID || this.writtenPlaces(kind) === undefined) return this.#textCell(kind, this.#sourceTextOf(at)) + edges;
-			if (this.#noFullForm.has(kind) && this.parsed(at)) {
+			if (keepsSource(this.engine().trivia, kind) && this.parsed(at)) {
 				this.hold(at);
 				return cell;
 			}
@@ -2309,7 +2302,7 @@ export class Arena {
 	}
 
 	textNode(entry: { readonly $type: number; readonly $text: string }): object {
-		if (this.#views.leaves[entry.$type] !== undefined) return leafLiteral(entry.$type, entry.$text, undefined, this.#handle);
+		if (this.#views.leaves[entry.$type] !== undefined) return leafLiteral(entry.$type, entry.$text, this.#handle);
 		const read = asReadOutput({ ...entry });
 		holdParsedTree(read, this.token);
 		return this.#wrap(read, this.tree) as object;
@@ -2638,7 +2631,7 @@ export class Arena {
 	#stepsAt(holder: number, word: number, item: number): readonly RouteStep[] {
 		if (word >= 0) return [{ key: this.#cellPlace(this.kindAt(holder), word)[2], item }];
 		const { site, side } = sideOfStep(word, this.format);
-		const entry: RouteStep = { side, item };
+		const entry: RouteStep = { key: side, item };
 		if (site === undefined) return [entry];
 		const { slot, item: unit } = this.#sitePlace(this.kindAt(holder), ...site);
 		return [{ key: slot, item: unit }, entry];
@@ -2957,10 +2950,6 @@ export class Arena {
 		const at = read === undefined ? this.readOf(keyName(node, this.format.nodeId).node) : read[0];
 		const held = this.#errors.get(at);
 		return held !== undefined && held.allocation === (read === undefined ? this.#allocationOf(at) : read[1]) ? held.regions : NO_ERRORS;
-	}
-
-	withOf(kind: number): BuiltWith | undefined {
-		return this.#views.withs[kind];
 	}
 
 	#widthOf(kind: number): number {

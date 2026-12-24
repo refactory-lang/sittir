@@ -271,7 +271,7 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 					? (factoryMap[kind] as AnyUntypedNode)
 					: (factoryMap[kind]! as (t: string) => AnyUntypedNode)(text);
 			const diffs =
-				kindIdDiffs(fromResult, factoryResult) ?? structuralDiff(fromResult, factoryResult);
+				kindIdDiffs(fromResult, factoryResult) ?? structuralDiff(materialize(fromResult, accessorOf), materialize(factoryResult, accessorOf));
 			if (diffs.length > 0) {
 				divergentCount++;
 				errors.push({

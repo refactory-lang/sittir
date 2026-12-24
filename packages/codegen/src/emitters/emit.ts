@@ -165,7 +165,8 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		generatedIdTables,
 		inlineKinds,
 		synthesizedKinds,
-		rootKind
+		rootKind,
+		settersOf: (kind) => factoryEmitter.settersOf(kind)
 	});
 
 	const addressTables = addressTablesFor(nodeMap, kindEntries, sitePreferences, optionsBlock);

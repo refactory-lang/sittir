@@ -40,7 +40,7 @@ const NO_READS: Pick<
 	isEmpty: noRead
 };
 type Views = ConstructorParameters<typeof Arena>[3];
-const NO_VIEWS: Views = { withs: {}, words: {}, places: {}, leaves: {} };
+const NO_VIEWS: Views = { words: {}, places: {}, leaves: {} };
 
 const metaBytes = (words: number): number => {
 	const blocks = Math.ceil(words / 64);

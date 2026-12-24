@@ -1,6 +1,7 @@
 import type { AnyUntypedNode } from '@sittir/types';
 import { isLive, type EngineHandle, type LiveEngine } from './engine-scope.ts';
 import { applyHost } from './reparse.ts';
+import { dataOf } from './handle.ts';
 import { enterPath, Leave, type NodeDataLayout, sidesOf } from './node-data.ts';
 import { storedSlotValues } from './record-view.ts';
 import { handleArenaOf } from './built-ref.ts';
@@ -94,7 +95,10 @@ function parseBack(
 function textWithoutComments(engine: LiveEngine, node: AnyUntypedNode): string {
 	if (sidesOf(node) === undefined) return engine.render(node).toString();
 	const arena = handleArenaOf(node);
-	if (arena === undefined) return engine.render({ ...node, $_layout: { ...(node as { readonly $_layout?: NodeDataLayout }).$_layout, trivia: undefined } } as AnyUntypedNode).toString();
+	if (arena === undefined) {
+		const data = dataOf(node) as { readonly $_layout?: NodeDataLayout };
+		return engine.render({ ...data, $_layout: { ...data.$_layout, trivia: undefined } } as unknown as AnyUntypedNode).toString();
+	}
 	const bare = arena.view(arena.copy(node, node.$type as number, true)) as AnyUntypedNode;
 	try {
 		writeTrivia(bare, { leading: [], trailing: [] });

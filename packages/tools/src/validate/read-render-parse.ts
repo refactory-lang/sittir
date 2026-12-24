@@ -13,6 +13,7 @@ import { writeSync } from 'node:fs';
 import type { AnyUntypedNode, NodeTrivia } from '@sittir/types';
 import { sourceSpans, type TriviaSides } from '@sittir/common';
 import {
+	dataOf,
 	nodeText,
 	carryPlace,
 	isCoordinate,
@@ -487,6 +488,7 @@ export function leadingTriviaRenderedWidth(
 		(triviaOf(node)?.leading?.length ?? 0) > 0 || childSlots(node).some((slot) => hasLeading(slot.child));
 
 	const measured = rendered(data);
+	const stored = dataOf(data) as AnyUntypedNode;
 	let current = measured;
 	let stripped = false;
 	const strip = (node: AnyUntypedNode, rebuild: (inner: AnyUntypedNode) => AnyUntypedNode): void => {
@@ -506,7 +508,7 @@ export function leadingTriviaRenderedWidth(
 			}
 		}
 	};
-	strip(data, (inner) => inner);
+	strip(stored, (inner) => inner);
 	if (!stripped) return 0;
 	const body = current.trimStart();
 	const line = body.split('\n')[0]!;
@@ -791,7 +793,8 @@ export function candidateData(data: AnyUntypedNode, triviaOf: (node: object) => 
 		writeTrivia(data, { leading: [], trailing: [] });
 		return data;
 	}
-	const candidate = markEdited({ ...data, $_layout: { ...data.$_layout, trivia: { ...trivia, leading: [], trailing: [] } } } as AnyUntypedNode);
+	const stored = dataOf(data) as AnyUntypedNode;
+	const candidate = markEdited({ ...stored, $_layout: { ...stored.$_layout, trivia: { ...trivia, leading: [], trailing: [] } } } as AnyUntypedNode);
 	carryPlace(data, candidate);
 	return candidate;
 }

@@ -5,7 +5,7 @@ import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
 import { restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
+import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -3734,15 +3734,4 @@ export const draftKinds: DraftKinds = {
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'MethodDeclaration.name')
 	}
-};
-
-export const draftLeaves: DraftLeaves = {
-	[TSKindId.FormatSpecifierText]: R.objectFormatSpecifierText$view,
-	[TSKindId.TypeConversion]: R.objectTypeConversion$view,
-	[TSKindId.Identifier]: R.objectIdentifier$view,
-	[TSKindId.IntegerDecimalImaginary]: R.objectIntegerDecimalImaginary$view,
-	[TSKindId.IntegerDecimalPlain]: R.objectIntegerDecimalPlain$view,
-	[TSKindId.LineContinuationNewline]: R.objectLineContinuationNewline$view,
-	[TSKindId.StringFragment]: R.objectStringFragment$view,
-	[TSKindId.EscapeInterpolation]: R.objectEscapeInterpolation$view
 };

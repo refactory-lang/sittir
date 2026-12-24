@@ -173,8 +173,7 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 			expect([String(given), String(whole)]).toEqual(['9, /* end */', '/* 1 */ [9] /* 7 */']);
 		});
 
-		const copied = nodeStorage === 'object' ? it.fails : it;
-		copied('is a copy there when another tree holds it already, which that leaves as it was', () => {
+		it('is a copy there when another tree holds it already, which that leaves as it was', () => {
 			const given = list(nine());
 			const own = engine.build.arrayExpression.list(given);
 			const whole = engine.build.letDeclaration({ name: g(), value: engine.build.arrayExpression.list(nine()) });
@@ -391,8 +390,7 @@ describe.each(['object', 'arena'] as const)('the blank start and the last line b
 		expect(given.map(String)).toEqual(picks.map(([, , printed]) => printed));
 	});
 
-	const elsewhere = nodeStorage === 'object' ? it.fails : it;
-	elsewhere("are the document's own, so a comment of it placed in another brings none", async () => {
+	it("are the document's own, so a comment of it placed in another brings none", async () => {
 		using engine: any = await rust.createEngine({ nodeStorage });
 		const made = engine.build.sourceFile({ statements: [] });
 		made.$trivia.inner(...engine.parse('\n\n/* a */').$trivia.inner());

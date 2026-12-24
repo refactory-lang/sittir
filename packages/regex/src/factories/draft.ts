@@ -4,7 +4,7 @@ import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs } from '@sittir/types';
 import { restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
+import { stageLeaf, stageNode, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -484,21 +484,4 @@ export const draftKinds: DraftKinds = {
 		build: (slots) => R.buildInlineFlagsGroupDisable({ disabled: slots._disabled, pattern: slots._pattern } as never),
 		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
 	}
-};
-
-export const draftLeaves: DraftLeaves = {
-	[TSKindId.PatternCharacter]: R.objectPatternCharacter$view,
-	[TSKindId.PosixClassName]: R.objectPosixClassName$view,
-	[TSKindId.ClassCharacter]: R.objectClassCharacter$view,
-	[TSKindId.Flags]: R.objectFlags$view,
-	[TSKindId.DecimalEscape]: R.objectDecimalEscape$view,
-	[TSKindId.CharacterClassEscapeText1]: R.objectCharacterClassEscapeText1$view,
-	[TSKindId.CharacterClassEscapeText2]: R.objectCharacterClassEscapeText2$view,
-	[TSKindId.UnicodeCharacterEscape]: R.objectUnicodeCharacterEscape$view,
-	[TSKindId.UnicodePropertyValue]: R.objectUnicodePropertyValue$view,
-	[TSKindId.ControlEscape]: R.objectControlEscape$view,
-	[TSKindId.ControlLetterEscape]: R.objectControlLetterEscape$view,
-	[TSKindId.GroupName]: R.objectGroupName$view,
-	[TSKindId.DecimalDigits]: R.objectDecimalDigits$view,
-	[TSKindId.UnicodePropertyName]: R.objectUnicodePropertyName$view
 };

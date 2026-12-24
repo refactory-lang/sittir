@@ -5,7 +5,7 @@ import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, ConfigOf, NonEmptyArray, OmitEach, WidenSlots } from '@sittir/types';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
+import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -5088,18 +5088,4 @@ export const draftKinds: DraftKinds = {
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'types' }
 	}
-};
-
-export const draftLeaves: DraftLeaves = {
-	[TSKindId.UnescapedDoubleStringFragment]: R.objectUnescapedDoubleStringFragment$view,
-	[TSKindId.UnescapedSingleStringFragment]: R.objectUnescapedSingleStringFragment$view,
-	[TSKindId.RegexPattern]: R.objectRegexPattern$view,
-	[TSKindId.RegexFlags]: R.objectRegexFlags$view,
-	[TSKindId.Identifier]: R.objectIdentifier$view,
-	[TSKindId.NumberDecimal]: R.objectNumberDecimal$view,
-	[TSKindId.HtmlComment]: R.objectHtmlComment$view,
-	[TSKindId.JsxText]: R.objectJsxText$view,
-	[TSKindId.TemplateChars]: R.objectTemplateChars$view,
-	[TSKindId.TernaryQmark]: R.objectTernaryQmark$view,
-	[TSKindId.ErrorRecovery]: R.objectErrorRecovery$view
 };

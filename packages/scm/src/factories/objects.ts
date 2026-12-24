@@ -2,50 +2,38 @@
 
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import type {
-	Admit,
-	LeafLiteral,
-	ListItems,
-	NonEmptyArgs,
-	NonEmptyArray,
-	RefuseUndeclared,
-	RefusingConfig
-} from '@sittir/types';
-import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
+import type { Admit, LeafLiteral, ListItems, NonEmptyArgs, RefuseUndeclared, RefusingConfig } from '@sittir/types';
+import type { Held, EngineHandle, HoistHop, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
-	admitChildren,
-	hoistedWith,
 	hoistRead,
-	listSlotWith,
-	elementsWith,
-	rebuilt,
 	refuseJSON,
 	nodeEquals,
-	releaseNothing,
 	RECEIVER,
 	SOURCE,
 	Source,
 	HANDLE,
 	SELF,
-	takeRoute,
+	TREE,
 	INPUT,
-	WITH,
+	ERROR_KIND_ID,
+	startOf,
+	placeSlot,
 	callSetter,
 	objectSlot,
 	objectSlots,
 	objectHop,
-	applySetter,
 	objectLeading,
 	objectTrailing,
 	objectRender,
 	objectEngine,
-	objectText,
+	objectDispose,
+	showPosition,
+	leafView,
+	errorView,
 	handleToString,
 	handleSave,
 	leafLiteral,
-	LEAF_LITERAL,
-	LEAF_HOLDER,
 	objectInner,
 	restItems
 } from '@sittir/common/utils';
@@ -76,12 +64,26 @@ export function buildProgram(...args: unknown[]): T.Program.Bound {
 	currentHandle()?.admit?.(TSKindId.Program, children);
 	const { _definitions } = D.buildProgram$data(children);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'program', { definitions: _definitions });
+	const start = startOf(handle);
+	return objectProgram$view(
+		{
+			$type: TSKindId.Program as const,
+			_definitions: placeSlot(handle, 'program', 'definitions', start, '_definitions', _definitions),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.Program.Bound;
+}
+
+function objectProgram$definitions(this: Held): unknown {
+	return objectSlots(this, '_definitions', viewNode);
+}
+function objectProgram$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Program as const,
-		_definitions,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		definitions: objectProgram$definitions,
 		$render: objectRender,
@@ -91,33 +93,18 @@ export function buildProgram(...args: unknown[]): T.Program.Bound {
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
 		$save: handleSave,
-		[SOURCE]: Source.Factory,
+		$errors: (data as { readonly $errors?: unknown }).$errors,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[WITH]: buildProgram$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { definitions: objectProgram$with$definitions, [RECEIVER]: node };
+	node.$with = { definitions: $with$definitions, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.Program.Bound;
-}
-
-function buildProgram$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'definitions':
-			return applySetter(args, (...vs: Admit<T.Definition>[]) =>
-				rebuilt(node, handle, () => buildProgram(...restItems(vs)))
-			);
-	}
-	throw new Error(`program has no $with.${setter}`);
-}
-export function objectProgram$definitions(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_definitions');
-}
-export function objectProgram$with$definitions(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'definitions', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildEscapeSequence(content: string, affix?: true): T.EscapeSequence.Bound;
@@ -125,12 +112,26 @@ export function buildEscapeSequence(text: `\\${string}`, affix: false): T.Escape
 export function buildEscapeSequence(input: string, affix: boolean = true): T.EscapeSequence.Bound {
 	const { _content } = D.buildEscapeSequence$data(input, affix);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'escape_sequence', { content: _content });
+	const start = startOf(handle);
+	return objectEscapeSequence$view(
+		{
+			$type: TSKindId.EscapeSequence as const,
+			_content: placeSlot(handle, 'escape_sequence', 'content', start, '_content', _content),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.EscapeSequence.Bound;
+}
+
+function objectEscapeSequence$content(this: Held): unknown {
+	return objectSlot(this, '_content', viewNode);
+}
+function objectEscapeSequence$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.EscapeSequence as const,
-		_content,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		content: objectEscapeSequence$content,
 		$render: objectRender,
@@ -139,109 +140,56 @@ export function buildEscapeSequence(input: string, affix: boolean = true): T.Esc
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[WITH]: buildEscapeSequence$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { content: objectEscapeSequence$with$content, [RECEIVER]: node };
+	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.EscapeSequence.Bound;
-}
-
-function buildEscapeSequence$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildEscapeSequence(value)));
-	}
-	throw new Error(`escape_sequence has no $with.${setter}`);
-}
-export function objectEscapeSequence$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectEscapeSequence$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.Identifier as const,
-		D.buildIdentifier$text(text),
-		objectIdentifier$view
-	) as unknown as LeafLiteral<T.Identifier.Bound['$type']>;
-}
-
-export function objectIdentifier$view(literal: Held, holder: Held): T.Identifier.Bound {
-	const handle = holder[HANDLE];
-	const node = {
-		$type: TSKindId.Identifier as const,
-		$link: takeRoute(),
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
-		$_layout: undefined,
-		$text: objectText,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
-	};
-	node[SELF] = node;
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.Identifier.Bound;
+	return leafLiteral(TSKindId.Identifier as const, D.buildIdentifier$text(text)) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
 export function buildImmediateIdentifier(text: string): LeafLiteral<T.ImmediateIdentifier.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.ImmediateIdentifier as const,
-		D.buildImmediateIdentifier$text(text),
-		objectImmediateIdentifier$view
+		D.buildImmediateIdentifier$text(text)
 	) as unknown as LeafLiteral<T.ImmediateIdentifier.Bound['$type']>;
-}
-
-export function objectImmediateIdentifier$view(literal: Held, holder: Held): T.ImmediateIdentifier.Bound {
-	const handle = holder[HANDLE];
-	const node = {
-		$type: TSKindId.ImmediateIdentifier as const,
-		$link: takeRoute(),
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
-		$_layout: undefined,
-		$text: objectText,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
-	};
-	node[SELF] = node;
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImmediateIdentifier.Bound;
 }
 
 export function buildCapture<V extends Admit<T.ImmediateIdentifier>>(value: V & RefuseUndeclared<V>): T.Capture.Bound;
 export function buildCapture(value: Admit<T.ImmediateIdentifier>): T.Capture.Bound {
 	const { _name } = D.buildCapture$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'capture', { name: _name });
+	const start = startOf(handle);
+	return objectCapture$view(
+		{
+			$type: TSKindId.Capture as const,
+			_name: placeSlot(handle, 'capture', 'name', start, '_name', _name),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.Capture.Bound;
+}
+
+function objectCapture$name(this: Held): unknown {
+	return objectSlot(this, '_name', viewNode);
+}
+function objectCapture$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Capture as const,
-		_name,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		name: objectCapture$name,
 		$render: objectRender,
@@ -250,33 +198,17 @@ export function buildCapture(value: Admit<T.ImmediateIdentifier>): T.Capture.Bou
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[WITH]: buildCapture$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { name: objectCapture$with$name, [RECEIVER]: node };
+	node.$with = { name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.Capture.Bound;
-}
-
-function buildCapture$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.ImmediateIdentifier>) =>
-				rebuilt(node, handle, () => buildCapture(value))
-			);
-	}
-	throw new Error(`capture has no $with.${setter}`);
-}
-export function objectCapture$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectCapture$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildString<V extends Admit<T.StringContent>>(
@@ -315,12 +247,27 @@ export function buildString(...args: unknown[]) {
 function _buildString(value?: Admit<T.StringContent>): T.String.Bound {
 	const { _string_content } = D.buildString$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'string', { stringContent: _string_content });
+	const start = startOf(handle);
+	return objectString$view(
+		{
+			$type: TSKindId.String as const,
+			_string_content: placeSlot(handle, 'string', 'stringContent', start, '_string_content', _string_content),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.String.Bound;
+}
+
+const objectString$stringContent$hops: readonly HoistHop[] = [objectHop('contents', '_content', true, viewNode)];
+function objectString$stringContent(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_string_content', viewNode), objectString$stringContent$hops, true);
+}
+function objectString$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.String as const,
-		_string_content,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		stringContent: objectString$stringContent,
 		$render: objectRender,
@@ -329,66 +276,17 @@ function _buildString(value?: Admit<T.StringContent>): T.String.Bound {
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[WITH]: buildString$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { stringContent: objectString$with$stringContent, [RECEIVER]: node };
+	node.$with = { stringContent: $with$stringContent, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.String.Bound;
-}
-
-function buildString$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'stringContent':
-			return hoistedWith(
-				node,
-				'stringContent',
-				'_string_content',
-				'contents',
-				true,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'stringContent',
-									kind: TSKindId.StringContent as const,
-									items: 'contents',
-									optional: true,
-									make: buildStringContent
-								},
-								(value?: Admit<NonNullable<T.StringContent>>) => _buildString(value)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: (buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.StringContent
-			);
-	}
-	throw new Error(`string has no $with.${setter}`);
-}
-const objectString$stringContent$hops: readonly HoistHop[] = [objectHop('contents', '_content', true)];
-export function objectString$stringContent(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_string_content'), objectString$stringContent$hops, true);
-}
-export function objectString$with$stringContent(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'stringContent', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildImmediateString<V extends Admit<T.StringContent>>(
@@ -429,12 +327,40 @@ export function buildImmediateString(...args: unknown[]) {
 function _buildImmediateString(value?: Admit<T.StringContent>): T.ImmediateString.Bound {
 	const { _string_content } = D.buildImmediateString$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'immediate_string', { stringContent: _string_content });
+	const start = startOf(handle);
+	return objectImmediateString$view(
+		{
+			$type: TSKindId.ImmediateString as const,
+			_string_content: placeSlot(
+				handle,
+				'immediate_string',
+				'stringContent',
+				start,
+				'_string_content',
+				_string_content
+			),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.ImmediateString.Bound;
+}
+
+const objectImmediateString$stringContent$hops: readonly HoistHop[] = [
+	objectHop('contents', '_content', true, viewNode)
+];
+function objectImmediateString$stringContent(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_string_content', viewNode), objectImmediateString$stringContent$hops, true);
+}
+function objectImmediateString$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
 		$type: TSKindId.ImmediateString as const,
-		_string_content,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		stringContent: objectImmediateString$stringContent,
 		$render: objectRender,
@@ -443,66 +369,17 @@ function _buildImmediateString(value?: Admit<T.StringContent>): T.ImmediateStrin
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[WITH]: buildImmediateString$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { stringContent: objectImmediateString$with$stringContent, [RECEIVER]: node };
+	node.$with = { stringContent: $with$stringContent, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImmediateString.Bound;
-}
-
-function buildImmediateString$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'stringContent':
-			return hoistedWith(
-				node,
-				'stringContent',
-				'_string_content',
-				'contents',
-				true,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'stringContent',
-									kind: TSKindId.StringContent as const,
-									items: 'contents',
-									optional: true,
-									make: buildStringContent
-								},
-								(value?: Admit<NonNullable<T.StringContent>>) => _buildImmediateString(value)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: (buildStringContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.StringContent
-			);
-	}
-	throw new Error(`immediate_string has no $with.${setter}`);
-}
-const objectImmediateString$stringContent$hops: readonly HoistHop[] = [objectHop('contents', '_content', true)];
-export function objectImmediateString$stringContent(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_string_content'), objectImmediateString$stringContent$hops, true);
-}
-export function objectImmediateString$with$stringContent(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'stringContent', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildStringContent<A extends NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>(
@@ -516,12 +393,26 @@ export function buildStringContent(...args: unknown[]): T.StringContent.Bound {
 	currentHandle()?.admit?.(TSKindId.StringContent, children);
 	const { _content } = D.buildStringContent$data(children);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'string_content', { contents: _content });
+	const start = startOf(handle);
+	return objectStringContent$view(
+		{
+			$type: TSKindId.StringContent as const,
+			_content: placeSlot(handle, 'string_content', 'contents', start, '_content', _content),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.StringContent.Bound;
+}
+
+function objectStringContent$contents(this: Held): unknown {
+	return objectSlots(this, '_content', viewNode);
+}
+function objectStringContent$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.StringContent as const,
-		_content,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		contents: objectStringContent$contents,
 		$render: objectRender,
@@ -530,66 +421,24 @@ export function buildStringContent(...args: unknown[]): T.StringContent.Bound {
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[WITH]: buildStringContent$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { contents: objectStringContent$with$contents, [RECEIVER]: node };
+	node.$with = { contents: $with$contents, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.StringContent.Bound;
-}
-
-function buildStringContent$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'contents':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>) =>
-				rebuilt(node, handle, () => buildStringContent(...restItems(vs)))
-			);
-	}
-	throw new Error(`string_content has no $with.${setter}`);
-}
-export function objectStringContent$contents(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_content');
-}
-export function objectStringContent$with$contents(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'contents', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildStringContentText(text: string): LeafLiteral<T.StringContentText.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.StringContentText as const,
-		D.buildStringContentText$text(text),
-		objectStringContentText$view
+		D.buildStringContentText$text(text)
 	) as unknown as LeafLiteral<T.StringContentText.Bound['$type']>;
-}
-
-export function objectStringContentText$view(literal: Held, holder: Held): T.StringContentText.Bound {
-	const handle = holder[HANDLE];
-	const node = {
-		$type: TSKindId.StringContentText as const,
-		$link: takeRoute(),
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
-		$_layout: undefined,
-		$text: objectText,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
-	};
-	node[SELF] = node;
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.StringContentText.Bound;
 }
 
 export function buildParameters<A extends NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>>(
@@ -603,12 +452,26 @@ export function buildParameters(...args: unknown[]): T.Parameters.Bound {
 	currentHandle()?.admit?.(TSKindId.Parameters, children);
 	const { _elements } = D.buildParameters$data(children);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'parameters', { elements: _elements });
+	const start = startOf(handle);
+	return objectParameters$view(
+		{
+			$type: TSKindId.Parameters as const,
+			_elements: placeSlot(handle, 'parameters', 'elements', start, '_elements', _elements),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.Parameters.Bound;
+}
+
+function objectParameters$elements(this: Held): unknown {
+	return objectSlots(this, '_elements', viewNode);
+}
+function objectParameters$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Parameters as const,
-		_elements,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		elements: objectParameters$elements,
 		$render: objectRender,
@@ -617,33 +480,17 @@ export function buildParameters(...args: unknown[]): T.Parameters.Bound {
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[WITH]: buildParameters$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { elements: objectParameters$with$elements, [RECEIVER]: node };
+	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.Parameters.Bound;
-}
-
-function buildParameters$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>) =>
-				rebuilt(node, handle, () => buildParameters(...restItems(vs)))
-			);
-	}
-	throw new Error(`parameters has no $with.${setter}`);
-}
-export function objectParameters$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
-}
-export function objectParameters$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildComment(content: string, affix?: true): T.Comment.Bound;
@@ -651,12 +498,26 @@ export function buildComment(text: `;${string}`, affix: false): T.Comment.Bound;
 export function buildComment(input: string, affix: boolean = true): T.Comment.Bound {
 	const { _content } = D.buildComment$data(input, affix);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'comment', { content: _content });
+	const start = startOf(handle);
+	return objectComment$view(
+		{
+			$type: TSKindId.Comment as const,
+			_content: placeSlot(handle, 'comment', 'content', start, '_content', _content),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.Comment.Bound;
+}
+
+function objectComment$content(this: Held): unknown {
+	return objectSlot(this, '_content', viewNode);
+}
+function objectComment$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Comment as const,
-		_content,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		content: objectComment$content,
 		$render: objectRender,
@@ -664,30 +525,16 @@ export function buildComment(input: string, affix: boolean = true): T.Comment.Bo
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[WITH]: buildComment$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { content: objectComment$with$content, [RECEIVER]: node };
-	return node as unknown as T.Comment.Bound;
-}
-
-function buildComment$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildComment(value)));
-	}
-	throw new Error(`comment has no $with.${setter}`);
-}
-export function objectComment$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectComment$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildList<
@@ -698,13 +545,30 @@ export function buildList(config: T.List.Config): T.List.Bound {
 	currentHandle()?.admit?.(TSKindId.List, [config]);
 	const { _definitions, _elements } = D.buildList$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'list', { definitions: _definitions, elements: _elements });
+	const start = startOf(handle);
+	return objectList$view(
+		{
+			$type: TSKindId.List as const,
+			_definitions: placeSlot(handle, 'list', 'definitions', start, '_definitions', _definitions),
+			_elements: placeSlot(handle, 'list', 'elements', start, '_elements', _elements),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.List.Bound;
+}
+
+function objectList$definitions(this: Held): unknown {
+	return objectSlots(this, '_definitions', viewNode);
+}
+function objectList$elements(this: Held): unknown {
+	return objectSlots(this, '_elements', viewNode);
+}
+function objectList$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.List as const,
-		_definitions,
-		_elements,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		definitions: objectList$definitions,
 		elements: objectList$elements,
@@ -714,45 +578,17 @@ export function buildList(config: T.List.Config): T.List.Bound {
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildList$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { definitions: objectList$with$definitions, elements: objectList$with$elements, [RECEIVER]: node };
+	node.$with = { definitions: $with$definitions, elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.List.Bound;
-}
-
-function buildList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.List.Config;
-	switch (setter) {
-		case 'definitions':
-			return applySetter(args, (...values: Admit<NonEmptyArray<T.Definition>>) =>
-				rebuilt(node, handle, () => buildList({ ...config, definitions: restItems(values) }))
-			);
-		case 'elements':
-			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildList({ ...config, elements: restItems(values) }))
-			);
-	}
-	throw new Error(`list has no $with.${setter}`);
-}
-export function objectList$definitions(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_definitions');
-}
-export function objectList$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
-}
-export function objectList$with$definitions(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'definitions', args);
-}
-export function objectList$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildGrouping<
@@ -765,13 +601,30 @@ export function buildGrouping(config: T.Grouping.Config): T.Grouping.Bound {
 	currentHandle()?.admit?.(TSKindId.Grouping, [config]);
 	const { _grouping_group, _elements } = D.buildGrouping$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'grouping', { groupingGroups: _grouping_group, elements: _elements });
+	const start = startOf(handle);
+	return objectGrouping$view(
+		{
+			$type: TSKindId.Grouping as const,
+			_grouping_group: placeSlot(handle, 'grouping', 'groupingGroups', start, '_grouping_group', _grouping_group),
+			_elements: placeSlot(handle, 'grouping', 'elements', start, '_elements', _elements),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.Grouping.Bound;
+}
+
+function objectGrouping$groupingGroups(this: Held): unknown {
+	return objectSlots(this, '_grouping_group', viewNode);
+}
+function objectGrouping$elements(this: Held): unknown {
+	return objectSlots(this, '_elements', viewNode);
+}
+function objectGrouping$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Grouping as const,
-		_grouping_group,
-		_elements,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		groupingGroups: objectGrouping$groupingGroups,
 		elements: objectGrouping$elements,
@@ -781,57 +634,17 @@ export function buildGrouping(config: T.Grouping.Config): T.Grouping.Bound {
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildGrouping$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = {
-		groupingGroups: objectGrouping$with$groupingGroups,
-		elements: objectGrouping$with$elements,
-		[RECEIVER]: node
-	};
+	node.$with = { groupingGroups: $with$groupingGroups, elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.Grouping.Bound;
-}
-
-function buildGrouping$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.Grouping.Config;
-	switch (setter) {
-		case 'groupingGroups':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					elementsWith(
-						node,
-						args,
-						{ slot: 'groupingGroups', keys: ['groupExpression', 'anchor'], make: buildGroupingGroup },
-						(...values: Admit<NonEmptyArray<T.GroupingGroup>>) =>
-							buildGrouping({ ...config, groupingGroups: restItems(values) })
-					)
-				)
-			);
-		case 'elements':
-			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildGrouping({ ...config, elements: restItems(values) }))
-			);
-	}
-	throw new Error(`grouping has no $with.${setter}`);
-}
-export function objectGrouping$groupingGroups(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_grouping_group');
-}
-export function objectGrouping$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
-}
-export function objectGrouping$with$groupingGroups(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'groupingGroups', args);
-}
-export function objectGrouping$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildMissingNode(): T.EmptyMissingNode;
@@ -845,13 +658,30 @@ export function buildMissingNode(config: Partial<T.MissingNode.Config> = {}): T.
 	currentHandle()?.admit?.(TSKindId.MissingNode, [config]);
 	const { _name, _elements } = D.buildMissingNode$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'missing_node', { name: _name, elements: _elements });
+	const start = startOf(handle);
+	return objectMissingNode$view(
+		{
+			$type: TSKindId.MissingNode as const,
+			_name: placeSlot(handle, 'missing_node', 'name', start, '_name', _name),
+			_elements: placeSlot(handle, 'missing_node', 'elements', start, '_elements', _elements),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.MissingNode.Bound;
+}
+
+function objectMissingNode$name(this: Held): unknown {
+	return objectSlot(this, '_name', viewNode);
+}
+function objectMissingNode$elements(this: Held): unknown {
+	return objectSlots(this, '_elements', viewNode);
+}
+function objectMissingNode$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.MissingNode as const,
-		_name,
-		_elements,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		name: objectMissingNode$name,
 		elements: objectMissingNode$elements,
@@ -861,45 +691,17 @@ export function buildMissingNode(config: Partial<T.MissingNode.Config> = {}): T.
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildMissingNode$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { name: objectMissingNode$with$name, elements: objectMissingNode$with$elements, [RECEIVER]: node };
+	node.$with = { name: $with$name, elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.MissingNode.Bound;
-}
-
-function buildMissingNode$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.MissingNode.Config;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value?: Admit<T.Identifier | T.String>) =>
-				rebuilt(node, handle, () => buildMissingNode({ ...config, name: value }))
-			);
-		case 'elements':
-			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildMissingNode({ ...config, elements: restItems(values) }))
-			);
-	}
-	throw new Error(`missing_node has no $with.${setter}`);
-}
-export function objectMissingNode$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectMissingNode$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
-}
-export function objectMissingNode$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectMissingNode$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildAnonymousNode<
@@ -910,13 +712,30 @@ export function buildAnonymousNode(config: T.AnonymousNode.Config): T.AnonymousN
 	currentHandle()?.admit?.(TSKindId.AnonymousNode, [config]);
 	const { _name, _elements } = D.buildAnonymousNode$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'anonymous_node', { name: _name, elements: _elements });
+	const start = startOf(handle);
+	return objectAnonymousNode$view(
+		{
+			$type: TSKindId.AnonymousNode as const,
+			_name: placeSlot(handle, 'anonymous_node', 'name', start, '_name', _name),
+			_elements: placeSlot(handle, 'anonymous_node', 'elements', start, '_elements', _elements),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.AnonymousNode.Bound;
+}
+
+function objectAnonymousNode$name(this: Held): unknown {
+	return objectSlot(this, '_name', viewNode);
+}
+function objectAnonymousNode$elements(this: Held): unknown {
+	return objectSlots(this, '_elements', viewNode);
+}
+function objectAnonymousNode$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.AnonymousNode as const,
-		_name,
-		_elements,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		name: objectAnonymousNode$name,
 		elements: objectAnonymousNode$elements,
@@ -926,45 +745,17 @@ export function buildAnonymousNode(config: T.AnonymousNode.Config): T.AnonymousN
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildAnonymousNode$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { name: objectAnonymousNode$with$name, elements: objectAnonymousNode$with$elements, [RECEIVER]: node };
+	node.$with = { name: $with$name, elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AnonymousNode.Bound;
-}
-
-function buildAnonymousNode$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.AnonymousNode.Config;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.AnonymousNode.Config>['name']>) =>
-				rebuilt(node, handle, () => buildAnonymousNode({ ...config, name: value }))
-			);
-		case 'elements':
-			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildAnonymousNode({ ...config, elements: restItems(values) }))
-			);
-	}
-	throw new Error(`anonymous_node has no $with.${setter}`);
-}
-export function objectAnonymousNode$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectAnonymousNode$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
-}
-export function objectAnonymousNode$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectAnonymousNode$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildFieldDefinition<
@@ -977,13 +768,34 @@ export function buildFieldDefinition(config: T.FieldDefinition.Config): T.FieldD
 	currentHandle()?.admit?.(TSKindId.FieldDefinition, [config]);
 	const { _name, _definition } = D.buildFieldDefinition$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'field_definition', { name: _name, definition: _definition });
+	const start = startOf(handle);
+	return objectFieldDefinition$view(
+		{
+			$type: TSKindId.FieldDefinition as const,
+			_name: placeSlot(handle, 'field_definition', 'name', start, '_name', _name),
+			_definition: placeSlot(handle, 'field_definition', 'definition', start, '_definition', _definition),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.FieldDefinition.Bound;
+}
+
+function objectFieldDefinition$name(this: Held): unknown {
+	return objectSlot(this, '_name', viewNode);
+}
+function objectFieldDefinition$definition(this: Held): unknown {
+	return objectSlot(this, '_definition', viewNode);
+}
+function objectFieldDefinition$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
 		$type: TSKindId.FieldDefinition as const,
-		_name,
-		_definition,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		name: objectFieldDefinition$name,
 		definition: objectFieldDefinition$definition,
@@ -993,61 +805,43 @@ export function buildFieldDefinition(config: T.FieldDefinition.Config): T.FieldD
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildFieldDefinition$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = {
-		name: objectFieldDefinition$with$name,
-		definition: objectFieldDefinition$with$definition,
-		[RECEIVER]: node
-	};
+	node.$with = { name: $with$name, definition: $with$definition, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FieldDefinition.Bound;
-}
-
-function buildFieldDefinition$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.FieldDefinition.Config;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildFieldDefinition({ ...config, name: value }))
-			);
-		case 'definition':
-			return applySetter(args, (value: Admit<T.Definition>) =>
-				rebuilt(node, handle, () => buildFieldDefinition({ ...config, definition: value }))
-			);
-	}
-	throw new Error(`field_definition has no $with.${setter}`);
-}
-export function objectFieldDefinition$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectFieldDefinition$definition(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_definition');
-}
-export function objectFieldDefinition$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectFieldDefinition$with$definition(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'definition', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildNegatedField<V extends Admit<T.Identifier>>(value: V & RefuseUndeclared<V>): T.NegatedField.Bound;
 export function buildNegatedField(value: Admit<T.Identifier>): T.NegatedField.Bound {
 	const { _identifier } = D.buildNegatedField$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'negated_field', { identifier: _identifier });
+	const start = startOf(handle);
+	return objectNegatedField$view(
+		{
+			$type: TSKindId.NegatedField as const,
+			_identifier: placeSlot(handle, 'negated_field', 'identifier', start, '_identifier', _identifier),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.NegatedField.Bound;
+}
+
+function objectNegatedField$identifier(this: Held): unknown {
+	return objectSlot(this, '_identifier', viewNode);
+}
+function objectNegatedField$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.NegatedField as const,
-		_identifier,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		identifier: objectNegatedField$identifier,
 		$render: objectRender,
@@ -1056,31 +850,17 @@ export function buildNegatedField(value: Admit<T.Identifier>): T.NegatedField.Bo
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[WITH]: buildNegatedField$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { identifier: objectNegatedField$with$identifier, [RECEIVER]: node };
+	node.$with = { identifier: $with$identifier, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.NegatedField.Bound;
-}
-
-function buildNegatedField$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'identifier':
-			return applySetter(args, (value: Admit<T.Identifier>) => rebuilt(node, handle, () => buildNegatedField(value)));
-	}
-	throw new Error(`negated_field has no $with.${setter}`);
-}
-export function objectNegatedField$identifier(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_identifier');
-}
-export function objectNegatedField$with$identifier(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'identifier', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildPredicate<
@@ -1091,16 +871,39 @@ export function buildPredicate(config: T.Predicate.Config): T.Predicate.Bound {
 	currentHandle()?.admit?.(TSKindId.Predicate, [config]);
 	const { _prefix, _name, _type, _parameters } = D.buildPredicate$data(config, buildParameters);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'predicate', { prefix: _prefix, name: _name, type: _type, parameters: _parameters });
+	const start = startOf(handle);
+	return objectPredicate$view(
+		{
+			$type: TSKindId.Predicate as const,
+			_prefix,
+			_name: placeSlot(handle, 'predicate', 'name', start, '_name', _name),
+			_type,
+			_parameters: placeSlot(handle, 'predicate', 'parameters', start, '_parameters', _parameters),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.Predicate.Bound;
+}
+
+function objectPredicate$prefix(this: Held): unknown {
+	return this[INPUT]._prefix;
+}
+function objectPredicate$name(this: Held): unknown {
+	return objectSlot(this, '_name', viewNode);
+}
+function objectPredicate$type(this: Held): unknown {
+	return this[INPUT]._type;
+}
+const objectPredicate$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', true, viewNode)];
+function objectPredicate$parameters(this: Held): unknown {
+	return hoistRead(objectSlot(this, '_parameters', viewNode), objectPredicate$parameters$hops, true);
+}
+function objectPredicate$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Predicate as const,
-		_prefix,
-		_name,
-		_type,
-		_parameters,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		prefix: objectPredicate$prefix,
 		name: objectPredicate$name,
@@ -1112,105 +915,23 @@ export function buildPredicate(config: T.Predicate.Config): T.Predicate.Bound {
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildPredicate$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
 	node.$with = {
-		prefix: objectPredicate$with$prefix,
-		name: objectPredicate$with$name,
-		type: objectPredicate$with$type,
-		parameters: objectPredicate$with$parameters,
+		prefix: $with$prefix,
+		name: $with$name,
+		type: $with$type,
+		parameters: $with$parameters,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.Predicate.Bound;
-}
-
-function buildPredicate$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.Predicate.Config;
-	switch (setter) {
-		case 'prefix':
-			return applySetter(args, (value: Admit<NonNullable<T.Predicate.Config>['prefix']>) =>
-				rebuilt(node, handle, () => buildPredicate({ ...config, prefix: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.ImmediateIdentifier>) =>
-				rebuilt(node, handle, () => buildPredicate({ ...config, name: value }))
-			);
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Predicate.Config>['type']>) =>
-				rebuilt(node, handle, () => buildPredicate({ ...config, type: value }))
-			);
-		case 'parameters':
-			return hoistedWith(
-				node,
-				'parameters',
-				'_parameters',
-				'elements',
-				true,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'parameters',
-									kind: TSKindId.Parameters as const,
-									items: 'elements',
-									optional: true,
-									make: buildParameters
-								},
-								(value?: Admit<NonNullable<T.Predicate.Config>['parameters']>) =>
-									buildPredicate({ ...config, parameters: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: (buildParameters as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.Parameters
-			);
-	}
-	throw new Error(`predicate has no $with.${setter}`);
-}
-export function objectPredicate$prefix(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._prefix;
-}
-export function objectPredicate$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectPredicate$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._type;
-}
-const objectPredicate$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', true)];
-export function objectPredicate$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectPredicate$parameters$hops, true);
-}
-export function objectPredicate$with$prefix(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'prefix', args);
-}
-export function objectPredicate$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectPredicate$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-export function objectPredicate$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'parameters', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildListElementQuantifier<V extends Admit<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>>(
@@ -1221,12 +942,25 @@ export function buildListElementQuantifier(
 ): T.ListElementQuantifier.Bound {
 	const { _quantifier } = D.buildListElementQuantifier$data(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'list_element_quantifier', { quantifier: _quantifier });
+	const start = startOf(handle);
+	return objectListElementQuantifier$view(
+		{ $type: TSKindId.ListElementQuantifier as const, _quantifier, $_layout: undefined, [SOURCE]: Source.Factory },
+		handle,
+		start
+	) as unknown as T.ListElementQuantifier.Bound;
+}
+
+function objectListElementQuantifier$quantifier(this: Held): unknown {
+	return this[INPUT]._quantifier;
+}
+function objectListElementQuantifier$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
 		$type: TSKindId.ListElementQuantifier as const,
-		_quantifier,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		quantifier: objectListElementQuantifier$quantifier,
 		$render: objectRender,
@@ -1235,33 +969,17 @@ export function buildListElementQuantifier(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[WITH]: buildListElementQuantifier$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = { quantifier: objectListElementQuantifier$with$quantifier, [RECEIVER]: node };
+	node.$with = { quantifier: $with$quantifier, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ListElementQuantifier.Bound;
-}
-
-function buildListElementQuantifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'quantifier':
-			return applySetter(args, (value: Admit<NonNullable<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>>) =>
-				rebuilt(node, handle, () => buildListElementQuantifier(value))
-			);
-	}
-	throw new Error(`list_element_quantifier has no $with.${setter}`);
-}
-export function objectListElementQuantifier$quantifier(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._quantifier;
-}
-export function objectListElementQuantifier$with$quantifier(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'quantifier', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildGroupExpressionArm<
@@ -1274,13 +992,34 @@ export function buildGroupExpressionArm(config: T.GroupExpressionArm.Config): T.
 	currentHandle()?.admit?.(TSKindId.GroupExpressionArm, [config]);
 	const { _left, _right } = D.buildGroupExpressionArm$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'group_expression_arm', { left: _left, right: _right });
+	const start = startOf(handle);
+	return objectGroupExpressionArm$view(
+		{
+			$type: TSKindId.GroupExpressionArm as const,
+			_left: placeSlot(handle, 'group_expression_arm', 'left', start, '_left', _left),
+			_right: placeSlot(handle, 'group_expression_arm', 'right', start, '_right', _right),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.GroupExpressionArm.Bound;
+}
+
+function objectGroupExpressionArm$left(this: Held): unknown {
+	return objectSlot(this, '_left', viewNode);
+}
+function objectGroupExpressionArm$right(this: Held): unknown {
+	return objectSlot(this, '_right', viewNode);
+}
+function objectGroupExpressionArm$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
 		$type: TSKindId.GroupExpressionArm as const,
-		_left,
-		_right,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		left: objectGroupExpressionArm$left,
 		right: objectGroupExpressionArm$right,
@@ -1290,49 +1029,17 @@ export function buildGroupExpressionArm(config: T.GroupExpressionArm.Config): T.
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildGroupExpressionArm$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = {
-		left: objectGroupExpressionArm$with$left,
-		right: objectGroupExpressionArm$with$right,
-		[RECEIVER]: node
-	};
+	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.GroupExpressionArm.Bound;
-}
-
-function buildGroupExpressionArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.GroupExpressionArm.Config;
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<T.Definition | T.GroupExpressionArm>) =>
-				rebuilt(node, handle, () => buildGroupExpressionArm({ ...config, left: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<T.Definition | T.GroupExpressionArm>) =>
-				rebuilt(node, handle, () => buildGroupExpressionArm({ ...config, right: value }))
-			);
-	}
-	throw new Error(`group_expression_arm has no $with.${setter}`);
-}
-export function objectGroupExpressionArm$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
-}
-export function objectGroupExpressionArm$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
-}
-export function objectGroupExpressionArm$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectGroupExpressionArm$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildNamedNodeExpressionArm<
@@ -1345,13 +1052,34 @@ export function buildNamedNodeExpressionArm(config: T.NamedNodeExpressionArm.Con
 	currentHandle()?.admit?.(TSKindId.NamedNodeExpressionArm, [config]);
 	const { _left, _right } = D.buildNamedNodeExpressionArm$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'named_node_expression_arm', { left: _left, right: _right });
+	const start = startOf(handle);
+	return objectNamedNodeExpressionArm$view(
+		{
+			$type: TSKindId.NamedNodeExpressionArm as const,
+			_left: placeSlot(handle, 'named_node_expression_arm', 'left', start, '_left', _left),
+			_right: placeSlot(handle, 'named_node_expression_arm', 'right', start, '_right', _right),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.NamedNodeExpressionArm.Bound;
+}
+
+function objectNamedNodeExpressionArm$left(this: Held): unknown {
+	return objectSlot(this, '_left', viewNode);
+}
+function objectNamedNodeExpressionArm$right(this: Held): unknown {
+	return objectSlot(this, '_right', viewNode);
+}
+function objectNamedNodeExpressionArm$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
 		$type: TSKindId.NamedNodeExpressionArm as const,
-		_left,
-		_right,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		left: objectNamedNodeExpressionArm$left,
 		right: objectNamedNodeExpressionArm$right,
@@ -1361,49 +1089,17 @@ export function buildNamedNodeExpressionArm(config: T.NamedNodeExpressionArm.Con
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildNamedNodeExpressionArm$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = {
-		left: objectNamedNodeExpressionArm$with$left,
-		right: objectNamedNodeExpressionArm$with$right,
-		[RECEIVER]: node
-	};
+	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.NamedNodeExpressionArm.Bound;
-}
-
-function buildNamedNodeExpressionArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.NamedNodeExpressionArm.Config;
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>) =>
-				rebuilt(node, handle, () => buildNamedNodeExpressionArm({ ...config, left: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>) =>
-				rebuilt(node, handle, () => buildNamedNodeExpressionArm({ ...config, right: value }))
-			);
-	}
-	throw new Error(`named_node_expression_arm has no $with.${setter}`);
-}
-export function objectNamedNodeExpressionArm$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
-}
-export function objectNamedNodeExpressionArm$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
-}
-export function objectNamedNodeExpressionArm$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectNamedNodeExpressionArm$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildGroupingGroup<GroupExpressionSlot extends T.GroupingGroup.Config['groupExpression']>(
@@ -1413,14 +1109,37 @@ export function buildGroupingGroup(config: T.GroupingGroup.Config): T.GroupingGr
 	currentHandle()?.admit?.(TSKindId.GroupingGroup, [config]);
 	const { _group_expression, _anchor } = D.buildGroupingGroup$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'grouping_group', { groupExpression: _group_expression, anchor: _anchor });
+	const start = startOf(handle);
+	return objectGroupingGroup$view(
+		{
+			$type: TSKindId.GroupingGroup as const,
+			_group_expression: placeSlot(
+				handle,
+				'grouping_group',
+				'groupExpression',
+				start,
+				'_group_expression',
+				_group_expression
+			),
+			_anchor,
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.GroupingGroup.Bound;
+}
+
+function objectGroupingGroup$groupExpression(this: Held): unknown {
+	return objectSlot(this, '_group_expression', viewNode);
+}
+function objectGroupingGroup$anchor(this: Held): unknown {
+	return this[INPUT]._anchor;
+}
+function objectGroupingGroup$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.GroupingGroup as const,
-		_group_expression,
-		_anchor,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		groupExpression: objectGroupingGroup$groupExpression,
 		anchor: objectGroupingGroup$anchor,
@@ -1430,49 +1149,17 @@ export function buildGroupingGroup(config: T.GroupingGroup.Config): T.GroupingGr
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildGroupingGroup$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = {
-		groupExpression: objectGroupingGroup$with$groupExpression,
-		anchor: objectGroupingGroup$with$anchor,
-		[RECEIVER]: node
-	};
+	node.$with = { groupExpression: $with$groupExpression, anchor: $with$anchor, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.GroupingGroup.Bound;
-}
-
-function buildGroupingGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.GroupingGroup.Config;
-	switch (setter) {
-		case 'groupExpression':
-			return applySetter(args, (value: Admit<T.Definition | T.GroupExpressionArm>) =>
-				rebuilt(node, handle, () => buildGroupingGroup({ ...config, groupExpression: value }))
-			);
-		case 'anchor':
-			return applySetter(args, (value?: Admit<NonNullable<T.GroupingGroup.Config>['anchor']>) =>
-				rebuilt(node, handle, () => buildGroupingGroup({ ...config, anchor: value }))
-			);
-	}
-	throw new Error(`grouping_group has no $with.${setter}`);
-}
-export function objectGroupingGroup$groupExpression(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_group_expression');
-}
-export function objectGroupingGroup$anchor(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._anchor;
-}
-export function objectGroupingGroup$with$groupExpression(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'groupExpression', args);
-}
-export function objectGroupingGroup$with$anchor(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'anchor', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export const buildAnchor: TSKindId.Anchor = TSKindId.Anchor;
@@ -1491,15 +1178,41 @@ export function buildNamedNodePlain(config: T.NamedNodePlain.Config): T.NamedNod
 	currentHandle()?.admit?.(TSKindId.NamedNodePlain, [config]);
 	const { _name, _named_node_group, _elements } = D.buildNamedNodePlain$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'named_node_plain', { name: _name, namedNodeGroup: _named_node_group, elements: _elements });
+	const start = startOf(handle);
+	return objectNamedNodePlain$view(
+		{
+			$type: TSKindId.NamedNodePlain as const,
+			_name: placeSlot(handle, 'named_node_plain', 'name', start, '_name', _name),
+			_named_node_group: placeSlot(
+				handle,
+				'named_node_plain',
+				'namedNodeGroup',
+				start,
+				'_named_node_group',
+				_named_node_group
+			),
+			_elements: placeSlot(handle, 'named_node_plain', 'elements', start, '_elements', _elements),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.NamedNodePlain.Bound;
+}
+
+function objectNamedNodePlain$name(this: Held): unknown {
+	return objectSlot(this, '_name', viewNode);
+}
+function objectNamedNodePlain$namedNodeGroup(this: Held): unknown {
+	return objectSlot(this, '_named_node_group', viewNode);
+}
+function objectNamedNodePlain$elements(this: Held): unknown {
+	return objectSlots(this, '_elements', viewNode);
+}
+function objectNamedNodePlain$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.NamedNodePlain as const,
-		_name,
-		_named_node_group,
-		_elements,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		name: objectNamedNodePlain$name,
 		namedNodeGroup: objectNamedNodePlain$namedNodeGroup,
@@ -1510,60 +1223,17 @@ export function buildNamedNodePlain(config: T.NamedNodePlain.Config): T.NamedNod
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildNamedNodePlain$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = {
-		name: objectNamedNodePlain$with$name,
-		namedNodeGroup: objectNamedNodePlain$with$namedNodeGroup,
-		elements: objectNamedNodePlain$with$elements,
-		[RECEIVER]: node
-	};
+	node.$with = { name: $with$name, namedNodeGroup: $with$namedNodeGroup, elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.NamedNodePlain.Bound;
-}
-
-function buildNamedNodePlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.NamedNodePlain.Config;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.NamedNodePlain.Config>['name']>) =>
-				rebuilt(node, handle, () => buildNamedNodePlain({ ...config, name: value }))
-			);
-		case 'namedNodeGroup':
-			return applySetter(args, (value?: Admit<T.NamedNodeGroup>) =>
-				rebuilt(node, handle, () => buildNamedNodePlain({ ...config, namedNodeGroup: value }))
-			);
-		case 'elements':
-			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildNamedNodePlain({ ...config, elements: restItems(values) }))
-			);
-	}
-	throw new Error(`named_node_plain has no $with.${setter}`);
-}
-export function objectNamedNodePlain$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectNamedNodePlain$namedNodeGroup(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_named_node_group');
-}
-export function objectNamedNodePlain$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
-}
-export function objectNamedNodePlain$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectNamedNodePlain$with$namedNodeGroup(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'namedNodeGroup', args);
-}
-export function objectNamedNodePlain$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildNamedNodeSupertyped<
@@ -1581,21 +1251,49 @@ export function buildNamedNodeSupertyped(config: T.NamedNodeSupertyped.Config): 
 	currentHandle()?.admit?.(TSKindId.NamedNodeSupertyped, [config]);
 	const { _supertype, _name, _named_node_group, _elements } = D.buildNamedNodeSupertyped$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'named_node_supertyped', {
-			supertype: _supertype,
-			name: _name,
-			namedNodeGroup: _named_node_group,
-			elements: _elements
-		});
+	const start = startOf(handle);
+	return objectNamedNodeSupertyped$view(
+		{
+			$type: TSKindId.NamedNodeSupertyped as const,
+			_supertype: placeSlot(handle, 'named_node_supertyped', 'supertype', start, '_supertype', _supertype),
+			_name: placeSlot(handle, 'named_node_supertyped', 'name', start, '_name', _name),
+			_named_node_group: placeSlot(
+				handle,
+				'named_node_supertyped',
+				'namedNodeGroup',
+				start,
+				'_named_node_group',
+				_named_node_group
+			),
+			_elements: placeSlot(handle, 'named_node_supertyped', 'elements', start, '_elements', _elements),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.NamedNodeSupertyped.Bound;
+}
+
+function objectNamedNodeSupertyped$supertype(this: Held): unknown {
+	return objectSlot(this, '_supertype', viewNode);
+}
+function objectNamedNodeSupertyped$name(this: Held): unknown {
+	return objectSlot(this, '_name', viewNode);
+}
+function objectNamedNodeSupertyped$namedNodeGroup(this: Held): unknown {
+	return objectSlot(this, '_named_node_group', viewNode);
+}
+function objectNamedNodeSupertyped$elements(this: Held): unknown {
+	return objectSlots(this, '_elements', viewNode);
+}
+function objectNamedNodeSupertyped$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
 		$type: TSKindId.NamedNodeSupertyped as const,
-		_supertype,
-		_name,
-		_named_node_group,
-		_elements,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		supertype: objectNamedNodeSupertyped$supertype,
 		name: objectNamedNodeSupertyped$name,
@@ -1607,71 +1305,23 @@ export function buildNamedNodeSupertyped(config: T.NamedNodeSupertyped.Config): 
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildNamedNodeSupertyped$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
 	node.$with = {
-		supertype: objectNamedNodeSupertyped$with$supertype,
-		name: objectNamedNodeSupertyped$with$name,
-		namedNodeGroup: objectNamedNodeSupertyped$with$namedNodeGroup,
-		elements: objectNamedNodeSupertyped$with$elements,
+		supertype: $with$supertype,
+		name: $with$name,
+		namedNodeGroup: $with$namedNodeGroup,
+		elements: $with$elements,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.NamedNodeSupertyped.Bound;
-}
-
-function buildNamedNodeSupertyped$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.NamedNodeSupertyped.Config;
-	switch (setter) {
-		case 'supertype':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildNamedNodeSupertyped({ ...config, supertype: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.ImmediateIdentifier | T.ImmediateString>) =>
-				rebuilt(node, handle, () => buildNamedNodeSupertyped({ ...config, name: value }))
-			);
-		case 'namedNodeGroup':
-			return applySetter(args, (value?: Admit<T.NamedNodeGroup>) =>
-				rebuilt(node, handle, () => buildNamedNodeSupertyped({ ...config, namedNodeGroup: value }))
-			);
-		case 'elements':
-			return applySetter(args, (...values: Admit<T.ListElement[]>) =>
-				rebuilt(node, handle, () => buildNamedNodeSupertyped({ ...config, elements: restItems(values) }))
-			);
-	}
-	throw new Error(`named_node_supertyped has no $with.${setter}`);
-}
-export function objectNamedNodeSupertyped$supertype(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_supertype');
-}
-export function objectNamedNodeSupertyped$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectNamedNodeSupertyped$namedNodeGroup(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_named_node_group');
-}
-export function objectNamedNodeSupertyped$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
-}
-export function objectNamedNodeSupertyped$with$supertype(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'supertype', args);
-}
-export function objectNamedNodeSupertyped$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectNamedNodeSupertyped$with$namedNodeGroup(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'namedNodeGroup', args);
-}
-export function objectNamedNodeSupertyped$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildNamedNodeGroupChildren<
@@ -1683,17 +1333,41 @@ export function buildNamedNodeGroupChildren(config: T.NamedNodeGroupChildren.Con
 	currentHandle()?.admit?.(TSKindId.NamedNodeGroupChildren, [config]);
 	const { _anchor, _named_node_expressions } = D.buildNamedNodeGroupChildren$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'named_node_group_children', {
-			anchor: _anchor,
-			namedNodeExpressions: _named_node_expressions
-		});
+	const start = startOf(handle);
+	return objectNamedNodeGroupChildren$view(
+		{
+			$type: TSKindId.NamedNodeGroupChildren as const,
+			_anchor,
+			_named_node_expressions: placeSlot(
+				handle,
+				'named_node_group_children',
+				'namedNodeExpressions',
+				start,
+				'_named_node_expressions',
+				_named_node_expressions
+			),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.NamedNodeGroupChildren.Bound;
+}
+
+function objectNamedNodeGroupChildren$anchor(this: Held): unknown {
+	return this[INPUT]._anchor;
+}
+function objectNamedNodeGroupChildren$namedNodeExpressions(this: Held): unknown {
+	return objectSlots(this, '_named_node_expressions', viewNode);
+}
+function objectNamedNodeGroupChildren$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
 		$type: TSKindId.NamedNodeGroupChildren as const,
-		_anchor,
-		_named_node_expressions,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		anchor: objectNamedNodeGroupChildren$anchor,
 		namedNodeExpressions: objectNamedNodeGroupChildren$namedNodeExpressions,
@@ -1703,59 +1377,17 @@ export function buildNamedNodeGroupChildren(config: T.NamedNodeGroupChildren.Con
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildNamedNodeGroupChildren$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
-	node.$with = {
-		anchor: objectNamedNodeGroupChildren$with$anchor,
-		namedNodeExpressions: objectNamedNodeGroupChildren$with$namedNodeExpressions,
-		[RECEIVER]: node
-	};
+	node.$with = { anchor: $with$anchor, namedNodeExpressions: $with$namedNodeExpressions, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.NamedNodeGroupChildren.Bound;
-}
-
-function buildNamedNodeGroupChildren$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.NamedNodeGroupChildren.Config;
-	switch (setter) {
-		case 'anchor':
-			return applySetter(args, (value?: Admit<NonNullable<T.NamedNodeGroupChildren.Config>['anchor']>) =>
-				rebuilt(node, handle, () => buildNamedNodeGroupChildren({ ...config, anchor: value }))
-			);
-		case 'namedNodeExpressions':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					elementsWith(
-						node,
-						args,
-						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
-						(...values: Admit<NonEmptyArray<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>>) =>
-							buildNamedNodeGroupChildren({ ...config, namedNodeExpressions: restItems(values) })
-					)
-				)
-			);
-	}
-	throw new Error(`named_node_group_children has no $with.${setter}`);
-}
-export function objectNamedNodeGroupChildren$anchor(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._anchor;
-}
-export function objectNamedNodeGroupChildren$namedNodeExpressions(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlots(this, '_named_node_expressions');
-}
-export function objectNamedNodeGroupChildren$with$anchor(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'anchor', args);
-}
-export function objectNamedNodeGroupChildren$with$namedNodeExpressions(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'namedNodeExpressions', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export function buildNamedNodeGroupAnchoredLast<
@@ -1773,19 +1405,45 @@ export function buildNamedNodeGroupAnchoredLast(
 	currentHandle()?.admit?.(TSKindId.NamedNodeGroupAnchoredLast, [config]);
 	const { _anchor, _named_node_expressions, _last } = D.buildNamedNodeGroupAnchoredLast$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'named_node_group_anchored_last', {
-			anchor: _anchor,
-			namedNodeExpressions: _named_node_expressions,
-			last: _last
-		});
+	const start = startOf(handle);
+	return objectNamedNodeGroupAnchoredLast$view(
+		{
+			$type: TSKindId.NamedNodeGroupAnchoredLast as const,
+			_anchor,
+			_named_node_expressions: placeSlot(
+				handle,
+				'named_node_group_anchored_last',
+				'namedNodeExpressions',
+				start,
+				'_named_node_expressions',
+				_named_node_expressions
+			),
+			_last: placeSlot(handle, 'named_node_group_anchored_last', 'last', start, '_last', _last),
+			$_layout: undefined,
+			[SOURCE]: Source.Factory
+		},
+		handle,
+		start
+	) as unknown as T.NamedNodeGroupAnchoredLast.Bound;
+}
+
+function objectNamedNodeGroupAnchoredLast$anchor(this: Held): unknown {
+	return this[INPUT]._anchor;
+}
+function objectNamedNodeGroupAnchoredLast$namedNodeExpressions(this: Held): unknown {
+	return objectSlots(this, '_named_node_expressions', viewNode);
+}
+function objectNamedNodeGroupAnchoredLast$last(this: Held): unknown {
+	return objectSlot(this, '_last', viewNode);
+}
+function objectNamedNodeGroupAnchoredLast$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
 	const node = {
 		$type: TSKindId.NamedNodeGroupAnchoredLast as const,
-		_anchor,
-		_named_node_expressions,
-		_last,
-		$_layout: undefined,
-		$link: undefined,
+		$link: route,
 		$with: undefined as unknown as object,
 		anchor: objectNamedNodeGroupAnchoredLast$anchor,
 		namedNodeExpressions: objectNamedNodeGroupAnchoredLast$namedNodeExpressions,
@@ -1796,73 +1454,22 @@ export function buildNamedNodeGroupAnchoredLast(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
+		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildNamedNodeGroupAnchoredLast$with,
+		[INPUT]: data,
 		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
+		[Symbol.dispose]: objectDispose
 	};
 	node[SELF] = node;
 	node.$with = {
-		anchor: objectNamedNodeGroupAnchoredLast$with$anchor,
-		namedNodeExpressions: objectNamedNodeGroupAnchoredLast$with$namedNodeExpressions,
-		last: objectNamedNodeGroupAnchoredLast$with$last,
+		anchor: $with$anchor,
+		namedNodeExpressions: $with$namedNodeExpressions,
+		last: $with$last,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.NamedNodeGroupAnchoredLast.Bound;
-}
-
-function buildNamedNodeGroupAnchoredLast$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.NamedNodeGroupAnchoredLast.Config;
-	switch (setter) {
-		case 'anchor':
-			return applySetter(args, (value?: Admit<NonNullable<T.NamedNodeGroupAnchoredLast.Config>['anchor']>) =>
-				rebuilt(node, handle, () => buildNamedNodeGroupAnchoredLast({ ...config, anchor: value }))
-			);
-		case 'namedNodeExpressions':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					elementsWith(
-						node,
-						args,
-						{ slot: 'namedNodeExpressions', keys: ['left', 'right'], make: buildNamedNodeExpressionArm },
-						(...values: Admit<(T.Definition | T.NegatedField | T.NamedNodeExpressionArm)[]>) =>
-							buildNamedNodeGroupAnchoredLast({ ...config, namedNodeExpressions: restItems(values) })
-					)
-				)
-			);
-		case 'last':
-			return applySetter(args, (value: Admit<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>) =>
-				rebuilt(node, handle, () => buildNamedNodeGroupAnchoredLast({ ...config, last: value }))
-			);
-	}
-	throw new Error(`named_node_group_anchored_last has no $with.${setter}`);
-}
-export function objectNamedNodeGroupAnchoredLast$anchor(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._anchor;
-}
-export function objectNamedNodeGroupAnchoredLast$namedNodeExpressions(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlots(this, '_named_node_expressions');
-}
-export function objectNamedNodeGroupAnchoredLast$last(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_last');
-}
-export function objectNamedNodeGroupAnchoredLast$with$anchor(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'anchor', args);
-}
-export function objectNamedNodeGroupAnchoredLast$with$namedNodeExpressions(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'namedNodeExpressions', args);
-}
-export function objectNamedNodeGroupAnchoredLast$with$last(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'last', args);
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
 }
 
 export const buildTight: TSKindId.Tight = TSKindId.Tight;
@@ -1957,3 +1564,123 @@ export const _factoryMap = {
 	_dedent: buildDedent
 } as const;
 export type _FactoryMap = typeof _factoryMap;
+
+export function $with$anchor(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'anchor', args);
+}
+export function $with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+export function $with$contents(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'contents', args);
+}
+export function $with$definition(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'definition', args);
+}
+export function $with$definitions(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'definitions', args);
+}
+export function $with$elements(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'elements', args);
+}
+export function $with$groupExpression(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'groupExpression', args);
+}
+export function $with$groupingGroups(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'groupingGroups', args);
+}
+export function $with$identifier(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'identifier', args);
+}
+export function $with$last(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'last', args);
+}
+export function $with$left(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'left', args);
+}
+export function $with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
+}
+export function $with$namedNodeExpressions(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'namedNodeExpressions', args);
+}
+export function $with$namedNodeGroup(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'namedNodeGroup', args);
+}
+export function $with$parameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameters', args);
+}
+export function $with$prefix(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'prefix', args);
+}
+export function $with$quantifier(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'quantifier', args);
+}
+export function $with$right(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'right', args);
+}
+export function $with$stringContent(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'stringContent', args);
+}
+export function $with$supertype(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'supertype', args);
+}
+export function $with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
+}
+export function viewNode(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+	switch (data.$type) {
+		case 33 /* Program */:
+			return objectProgram$view(data, handle, route);
+		case 1 /* EscapeSequence */:
+			return objectEscapeSequence$view(data, handle, route);
+		case 39 /* Capture */:
+			return objectCapture$view(data, handle, route);
+		case 40 /* String */:
+			return objectString$view(data, handle, route);
+		case 41 /* ImmediateString */:
+			return objectImmediateString$view(data, handle, route);
+		case 42 /* StringContent */:
+			return objectStringContent$view(data, handle, route);
+		case 43 /* Parameters */:
+			return objectParameters$view(data, handle, route);
+		case 12 /* Comment */:
+			return objectComment$view(data, handle, route);
+		case 44 /* List */:
+			return objectList$view(data, handle, route);
+		case 45 /* Grouping */:
+			return objectGrouping$view(data, handle, route);
+		case 46 /* MissingNode */:
+			return objectMissingNode$view(data, handle, route);
+		case 47 /* AnonymousNode */:
+			return objectAnonymousNode$view(data, handle, route);
+		case 50 /* FieldDefinition */:
+			return objectFieldDefinition$view(data, handle, route);
+		case 51 /* NegatedField */:
+			return objectNegatedField$view(data, handle, route);
+		case 52 /* Predicate */:
+			return objectPredicate$view(data, handle, route);
+		case 54 /* ListElementQuantifier */:
+			return objectListElementQuantifier$view(data, handle, route);
+		case 56 /* GroupExpressionArm */:
+			return objectGroupExpressionArm$view(data, handle, route);
+		case 57 /* NamedNodeExpressionArm */:
+			return objectNamedNodeExpressionArm$view(data, handle, route);
+		case 58 /* GroupingGroup */:
+			return objectGroupingGroup$view(data, handle, route);
+		case 61 /* NamedNodePlain */:
+			return objectNamedNodePlain$view(data, handle, route);
+		case 62 /* NamedNodeSupertyped */:
+			return objectNamedNodeSupertyped$view(data, handle, route);
+		case 63 /* NamedNodeGroupChildren */:
+			return objectNamedNodeGroupChildren$view(data, handle, route);
+		case 64 /* NamedNodeGroupAnchoredLast */:
+			return objectNamedNodeGroupAnchoredLast$view(data, handle, route);
+		case 5 /* Identifier */:
+		case 6 /* ImmediateIdentifier */:
+		case 11 /* StringContentText */:
+			return leafView(data, handle, route);
+	}
+	if (data.$type === ERROR_KIND_ID) return errorView(data, handle, route);
+	throw new Error(`no view shows a node of kind ${data.$type}`);
+}

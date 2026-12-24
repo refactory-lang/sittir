@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { dataOf, nodeAddressOf, treeOf } from '@sittir/common/utils';
 import { routeReadOf } from '../../../common/src/record-view.ts';
 import type { QueryPlan } from '@sittir/types';
 import { requireGrammarModule } from '../../src/grammar-internals.ts';
@@ -13,10 +13,10 @@ afterAll(releaseTrackedEngines);
 
 interface Walked {
 	readonly $type: number;
-	readonly _delimiter?: number;
 	readonly $query: () => { readonly $descendants: Iterable<Walked | number> };
-	readonly [storage: string]: unknown;
 }
+
+const storedOf = (node: Walked): { readonly _delimiter?: number; readonly [storage: string]: unknown } => dataOf(node) as never;
 
 const nodesOf = (root: Walked): readonly Walked[] => [root, ...root.$query().$descendants].filter((node): node is Walked => typeof node !== 'number');
 
@@ -47,7 +47,7 @@ describe.each(CASES)('%s, %s storage: the native delimiter and count leaves read
 				const records = nodesOf(root);
 				if (objects.length !== records.length) misses.push(`${entry.name}: ${records.length} nodes against ${objects.length}`);
 				objects.forEach((object, at) => {
-					const stamp = object._delimiter;
+					const stamp = storedOf(object)._delimiter;
 					if (stamp === undefined) return;
 					lists += 1;
 					if ((stamp & 2) !== 0) trailing += 1;
@@ -61,14 +61,15 @@ describe.each(CASES)('%s, %s storage: the native delimiter and count leaves read
 			for (const node of nodesOf(root)) {
 				const holds = (plan: QueryPlan): boolean | undefined => holdsOn(node, plan);
 				const name = KIND_NAMES.get(node.$type);
-				const stored = (querySlots[node.$type] ?? []).filter(([, , , storage]) => Array.isArray(node[storage]));
+				const data = storedOf(node);
+				const stored = (querySlots[node.$type] ?? []).filter(([, , , storage]) => Array.isArray(data[storage]));
 				if (stored.length === 0) continue;
 				lists += 1;
-				const stamp = node._delimiter ?? 0;
+				const stamp = data._delimiter ?? 0;
 				if ((stamp & 2) !== 0) trailing += 1;
 				for (const delimiter of [1, 2]) if (holds({ op: 'delimiter', delimiter }) !== ((stamp & delimiter) !== 0)) misses.push(`${name} delimiter ${delimiter} against ${stamp}`);
 				for (const [accessor, slot, , storage] of stored) {
-					const values = (node[storage] as readonly unknown[]).filter((item) => item !== null).length;
+					const values = (data[storage] as readonly unknown[]).filter((item) => item !== null).length;
 					const slots = { [node.$type]: slot };
 					if (holds({ op: 'count', min: values, slots }) !== true || holds({ op: 'count', min: values + 1, slots }) !== false) misses.push(`${name}.${accessor} count ${values}`);
 				}

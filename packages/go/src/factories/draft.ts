@@ -5,7 +5,7 @@ import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
+import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -2545,17 +2545,4 @@ export const draftKinds: DraftKinds = {
 			R.buildTypeConstraint(...((slots._type ?? []) as unknown as Parameters<typeof R.buildTypeConstraint>)),
 		many: ['types']
 	}
-};
-
-export const draftLeaves: DraftLeaves = {
-	[TSKindId.SourceFileText]: R.objectSourceFileText$view,
-	[TSKindId.Identifier]: R.objectIdentifier$view,
-	[TSKindId.RawStringLiteralContent]: R.objectRawStringLiteralContent$view,
-	[TSKindId.InterpretedStringLiteralContent]: R.objectInterpretedStringLiteralContent$view,
-	[TSKindId.IntLiteralArm1]: R.objectIntLiteralArm1$view,
-	[TSKindId.IntLiteralArm3]: R.objectIntLiteralArm3$view,
-	[TSKindId.IntLiteralArm4]: R.objectIntLiteralArm4$view,
-	[TSKindId.IntLiteralArm5]: R.objectIntLiteralArm5$view,
-	[TSKindId.FloatLiteralArm2]: R.objectFloatLiteralArm2$view,
-	[TSKindId.ImportSpecListArm]: R.objectImportSpecListArm$view
 };

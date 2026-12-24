@@ -15,8 +15,6 @@ import {
 	elementsWith,
 	seatWith,
 	listSlotWith,
-	ownerView,
-	refuseParsedStub,
 	rebuilt,
 	applySetter,
 	fillsSlot,
@@ -144,7 +142,7 @@ function buildSourceFile$set(
 		}
 	}
 }
-export function withSourceFile(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSourceFile(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
@@ -183,7 +181,7 @@ function buildPackageClause$patch(source: object, value: Admit<T.Identifier>): T
 	const node = setSlots(source, TSKindId.PackageClause as const, [{ at: 0, key: '_identifier', value: _identifier }]);
 	return node as unknown as T.PackageClause.Bound;
 }
-export function withPackageClause(node: object, setter: string, args: readonly unknown[]): unknown {
+function withPackageClause(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'identifier':
@@ -205,7 +203,7 @@ function buildImportDeclaration$patch(
 	const node = setSlots(source, TSKindId.ImportDeclaration as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.ImportDeclaration.Bound;
 }
-export function withImportDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImportDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -269,7 +267,7 @@ function buildImportSpec$set(
 		}
 	}
 }
-export function withImportSpec(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImportSpec(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -294,7 +292,7 @@ function buildImportSpecList$patch(source: object, value?: Admit<T.ImportSpecLis
 	]);
 	return node as unknown as T.ImportSpecList.Bound;
 }
-export function withImportSpecList(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImportSpecList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	const readGroup_importSpecListGroup = () => builtInputs(node).config['importSpecListGroup'] as object | undefined;
 	switch (setter) {
@@ -357,7 +355,7 @@ function buildConstDeclaration$patch(
 	const node = setSlots(source, TSKindId.ConstDeclaration as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.ConstDeclaration.Bound;
 }
-export function withConstDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withConstDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -421,7 +419,7 @@ function buildConstSpec$set(
 		}
 	}
 }
-export function withConstSpec(node: object, setter: string, args: readonly unknown[]): unknown {
+function withConstSpec(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	const readGroup_constSpecGroup = () => builtInputs(node).config['constSpecGroup'] as object | undefined;
 	switch (setter) {
@@ -485,7 +483,7 @@ function buildVarDeclaration$patch(source: object, value: Admit<T.VarSpec | T.Va
 	const node = setSlots(source, TSKindId.VarDeclaration as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.VarDeclaration.Bound;
 }
-export function withVarDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withVarDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -549,7 +547,7 @@ function buildVarSpec$set(
 		}
 	}
 }
-export function withVarSpec(node: object, setter: string, args: readonly unknown[]): unknown {
+function withVarSpec(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'names':
@@ -633,7 +631,7 @@ function _buildVarSpecList$set(
 		}
 	}
 }
-export function withVarSpecList(node: object, setter: string, args: readonly unknown[]): unknown {
+function withVarSpecList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'varSpecs':
@@ -819,7 +817,7 @@ function buildFunctionDeclaration$set(
 		}
 	}
 }
-export function withFunctionDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFunctionDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -1062,7 +1060,7 @@ function buildMethodDeclaration$set(
 		}
 	}
 }
-export function withMethodDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withMethodDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'receiver':
@@ -1168,8 +1166,6 @@ function _buildTypeParameterList$patch(
 	value: Admit<T.TypeParameterDeclarations>
 ): T.TypeParameterList.Bound {
 	const { _type_parameter_declarations } = D.buildTypeParameterList$data(value);
-	const listView = ownerView(_type_parameter_declarations, '_item');
-	if (listView.length === undefined) refuseParsedStub('_type_parameter_declarations');
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_parameter_list', { typeParameterDeclarations: _type_parameter_declarations });
@@ -1183,7 +1179,7 @@ function _buildTypeParameterList$patch(
 	);
 	return node as unknown as T.TypeParameterList.Bound;
 }
-export function withTypeParameterList(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeParameterList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'typeParameterDeclarations':
@@ -1289,7 +1285,7 @@ function buildTypeParameterDeclaration$set(
 		}
 	}
 }
-export function withTypeParameterDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeParameterDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'names':
@@ -1337,8 +1333,6 @@ export function withTypeParameterDeclaration(node: object, setter: string, args:
 
 function _buildParameterList$patch(source: object, value?: Admit<T.ParameterListElements>): T.ParameterList.Bound {
 	const { _elements } = D.buildParameterList$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter_list', { elements: _elements });
 	handle?.verifyStored?.(TSKindId.ParameterList as const, { _elements });
@@ -1351,7 +1345,7 @@ function _buildParameterList$patch(source: object, value?: Admit<T.ParameterList
 	);
 	return node as unknown as T.ParameterList.Bound;
 }
-export function withParameterList(node: object, setter: string, args: readonly unknown[]): unknown {
+function withParameterList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
@@ -1453,7 +1447,7 @@ function buildParameterDeclaration$set(
 		}
 	}
 }
-export function withParameterDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withParameterDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'names':
@@ -1529,7 +1523,7 @@ function buildVariadicParameterDeclaration$set(
 		}
 	}
 }
-export function withVariadicParameterDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withVariadicParameterDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -1631,7 +1625,7 @@ function buildTypeAlias$set(
 		}
 	}
 }
-export function withTypeAlias(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeAlias(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -1698,7 +1692,7 @@ function buildTypeDeclaration$patch(
 	const node = setSlots(source, TSKindId.TypeDeclaration as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.TypeDeclaration.Bound;
 }
-export function withTypeDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -1796,7 +1790,7 @@ function buildTypeSpec$set(
 		}
 	}
 }
-export function withTypeSpec(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeSpec(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -1862,7 +1856,7 @@ function buildExpressionList$patch(source: object, ...args: unknown[]): T.Expres
 	const node = setSlots(source, TSKindId.ExpressionList as const, [{ at: 0, key: '_expression', value: _expression }]);
 	return node as unknown as T.ExpressionList.Bound;
 }
-export function withExpressionList(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExpressionList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expressions':
@@ -1881,7 +1875,7 @@ function buildParenthesizedType$patch(source: object, value: Admit<T.Type>): T.P
 	const node = setSlots(source, TSKindId.ParenthesizedType as const, [{ at: 0, key: '_type', value: _type }]);
 	return node as unknown as T.ParenthesizedType.Bound;
 }
-export function withParenthesizedType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withParenthesizedType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -1954,7 +1948,7 @@ function buildGenericType$set(
 		}
 	}
 }
-export function withGenericType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withGenericType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -2006,8 +2000,6 @@ export function withGenericType(node: object, setter: string, args: readonly unk
 
 function _buildTypeArguments$patch(source: object, value: Admit<T.TypeElems>): T.TypeArguments.Bound {
 	const { _type_elems } = D.buildTypeArguments$data(value);
-	const listView = ownerView(_type_elems, '_item');
-	if (listView.length === undefined) refuseParsedStub('_type_elems');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_arguments', { typeElems: _type_elems });
 	handle?.verifyStored?.(TSKindId.TypeArguments as const, { _type_elems });
@@ -2020,7 +2012,7 @@ function _buildTypeArguments$patch(source: object, value: Admit<T.TypeElems>): T
 	);
 	return node as unknown as T.TypeArguments.Bound;
 }
-export function withTypeArguments(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeArguments(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'typeElems':
@@ -2070,7 +2062,7 @@ function buildPointerType$patch(source: object, value: Admit<T.Type>): T.Pointer
 	const node = setSlots(source, TSKindId.PointerType as const, [{ at: 0, key: '_type', value: _type }]);
 	return node as unknown as T.PointerType.Bound;
 }
-export function withPointerType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withPointerType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -2134,7 +2126,7 @@ function buildArrayType$set(
 		}
 	}
 }
-export function withArrayType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withArrayType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'length':
@@ -2159,7 +2151,7 @@ function buildImplicitLengthArrayType$patch(source: object, value: Admit<T.Type>
 	]);
 	return node as unknown as T.ImplicitLengthArrayType.Bound;
 }
-export function withImplicitLengthArrayType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImplicitLengthArrayType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'element':
@@ -2178,7 +2170,7 @@ function buildSliceType$patch(source: object, value: Admit<T.Type>): T.SliceType
 	const node = setSlots(source, TSKindId.SliceType as const, [{ at: 0, key: '_element', value: _element }]);
 	return node as unknown as T.SliceType.Bound;
 }
-export function withSliceType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSliceType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'element':
@@ -2199,7 +2191,7 @@ function _buildStructType$patch(source: object, value?: Admit<T.FieldDeclaration
 	]);
 	return node as unknown as T.StructType.Bound;
 }
-export function withStructType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withStructType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'fieldDeclarationList':
@@ -2233,7 +2225,7 @@ function buildNegatedType$patch(source: object, value: Admit<T.Type>): T.Negated
 	const node = setSlots(source, TSKindId.NegatedType as const, [{ at: 0, key: '_type', value: _type }]);
 	return node as unknown as T.NegatedType.Bound;
 }
-export function withNegatedType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withNegatedType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -2258,7 +2250,7 @@ function buildFieldDeclarationList$patch(
 	]);
 	return node as unknown as T.FieldDeclarationList.Bound;
 }
-export function withFieldDeclarationList(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFieldDeclarationList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	const readGroup_fieldDeclarationListGroup = () =>
 		builtInputs(node).config['fieldDeclarationListGroup'] as object | undefined;
@@ -2361,7 +2353,7 @@ function buildFieldDeclaration$set(
 		}
 	}
 }
-export function withFieldDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFieldDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'names': {
@@ -2444,7 +2436,7 @@ function buildInterfaceType$patch(source: object, value?: Admit<T.InterfaceTypeG
 	]);
 	return node as unknown as T.InterfaceType.Bound;
 }
-export function withInterfaceType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withInterfaceType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	const readGroup_interfaceTypeGroup = () => builtInputs(node).config['interfaceTypeGroup'] as object | undefined;
 	switch (setter) {
@@ -2586,7 +2578,7 @@ function buildMethodElem$set(
 		}
 	}
 }
-export function withMethodElem(node: object, setter: string, args: readonly unknown[]): unknown {
+function withMethodElem(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -2652,7 +2644,7 @@ function buildTypeElem$patch(source: object, ...args: unknown[]): T.TypeElem.Bou
 	const node = setSlots(source, TSKindId.TypeElem as const, [{ at: 0, key: '_type', value: _type }]);
 	return node as unknown as T.TypeElem.Bound;
 }
-export function withTypeElem(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeElem(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
@@ -2716,7 +2708,7 @@ function buildMapType$set(
 		}
 	}
 }
-export function withMapType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withMapType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'key':
@@ -2798,7 +2790,7 @@ function buildFunctionType$set(
 		}
 	}
 }
-export function withFunctionType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFunctionType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'parameters':
@@ -2858,7 +2850,7 @@ function _buildBlock$patch(source: object, value?: Admit<T.StatementList>): T.Bl
 	const node = setSlots(source, TSKindId.Block as const, [{ at: 0, key: '_statement_list', value: _statement_list }]);
 	return node as unknown as T.Block.Bound;
 }
-export function withBlock(node: object, setter: string, args: readonly unknown[]): unknown {
+function withBlock(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'statementList':
@@ -2895,7 +2887,7 @@ function buildStatementList$patch(
 	const node = setSlots(source, TSKindId.StatementList as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.StatementList.Bound;
 }
-export function withStatementList(node: object, setter: string, args: readonly unknown[]): unknown {
+function withStatementList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -2916,7 +2908,7 @@ function buildExpressionStatement$patch(source: object, value: Admit<T.Expressio
 	]);
 	return node as unknown as T.ExpressionStatement.Bound;
 }
-export function withExpressionStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExpressionStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
@@ -2980,7 +2972,7 @@ function buildSendStatement$set(
 		}
 	}
 }
-export function withSendStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSendStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'channel':
@@ -3051,7 +3043,7 @@ function buildReceiveStatement$set(
 		}
 	}
 }
-export function withReceiveStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withReceiveStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'receiveStatementGroup':
@@ -3076,7 +3068,7 @@ function buildIncStatement$patch(source: object, value: Admit<T.Expression>): T.
 	const node = setSlots(source, TSKindId.IncStatement as const, [{ at: 0, key: '_expression', value: _expression }]);
 	return node as unknown as T.IncStatement.Bound;
 }
-export function withIncStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withIncStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
@@ -3095,7 +3087,7 @@ function buildDecStatement$patch(source: object, value: Admit<T.Expression>): T.
 	const node = setSlots(source, TSKindId.DecStatement as const, [{ at: 0, key: '_expression', value: _expression }]);
 	return node as unknown as T.DecStatement.Bound;
 }
-export function withDecStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withDecStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
@@ -3189,7 +3181,7 @@ function buildAssignmentStatement$set(
 		}
 	}
 }
-export function withAssignmentStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withAssignmentStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'left':
@@ -3334,7 +3326,7 @@ function buildShortVarDeclaration$set(
 		}
 	}
 }
-export function withShortVarDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
+function withShortVarDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'left':
@@ -3464,7 +3456,7 @@ function buildLabeledStatement$set(
 		}
 	}
 }
-export function withLabeledStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withLabeledStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'label':
@@ -3487,7 +3479,7 @@ function buildEmptyLabeledStatement$patch(source: object, value: Admit<T.Identif
 	const node = setSlots(source, TSKindId.EmptyLabeledStatement as const, [{ at: 0, key: '_label', value: _label }]);
 	return node as unknown as T.EmptyLabeledStatement.Bound;
 }
-export function withEmptyLabeledStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withEmptyLabeledStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'label':
@@ -3506,7 +3498,7 @@ function buildBreakStatement$patch(source: object, value?: Admit<T.Identifier>):
 	const node = setSlots(source, TSKindId.BreakStatement as const, [{ at: 0, key: '_label', value: _label }]);
 	return node as unknown as T.BreakStatement.Bound;
 }
-export function withBreakStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withBreakStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'label':
@@ -3525,7 +3517,7 @@ function buildContinueStatement$patch(source: object, value?: Admit<T.Identifier
 	const node = setSlots(source, TSKindId.ContinueStatement as const, [{ at: 0, key: '_label', value: _label }]);
 	return node as unknown as T.ContinueStatement.Bound;
 }
-export function withContinueStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withContinueStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'label':
@@ -3544,7 +3536,7 @@ function buildGotoStatement$patch(source: object, value: Admit<T.Identifier>): T
 	const node = setSlots(source, TSKindId.GotoStatement as const, [{ at: 0, key: '_identifier', value: _identifier }]);
 	return node as unknown as T.GotoStatement.Bound;
 }
-export function withGotoStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withGotoStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'identifier':
@@ -3565,7 +3557,7 @@ function _buildReturnStatement$patch(source: object, value?: Admit<T.ExpressionL
 	]);
 	return node as unknown as T.ReturnStatement.Bound;
 }
-export function withReturnStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withReturnStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expressionList':
@@ -3616,7 +3608,7 @@ function buildGoStatement$patch(source: object, value: Admit<T.Expression>): T.G
 	const node = setSlots(source, TSKindId.GoStatement as const, [{ at: 0, key: '_expression', value: _expression }]);
 	return node as unknown as T.GoStatement.Bound;
 }
-export function withGoStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withGoStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
@@ -3635,7 +3627,7 @@ function buildDeferStatement$patch(source: object, value: Admit<T.Expression>): 
 	const node = setSlots(source, TSKindId.DeferStatement as const, [{ at: 0, key: '_expression', value: _expression }]);
 	return node as unknown as T.DeferStatement.Bound;
 }
-export function withDeferStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withDeferStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
@@ -3750,7 +3742,7 @@ function buildIfStatement$set(
 		}
 	}
 }
-export function withIfStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withIfStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'initializer':
@@ -3854,7 +3846,7 @@ function buildForStatement$set(
 		}
 	}
 }
-export function withForStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -3962,7 +3954,7 @@ function buildForClause$set(
 		}
 	}
 }
-export function withForClause(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForClause(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'initializer':
@@ -4035,7 +4027,7 @@ function buildRangeClause$set(
 		}
 	}
 }
-export function withRangeClause(node: object, setter: string, args: readonly unknown[]): unknown {
+function withRangeClause(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'receiveStatementGroup':
@@ -4134,7 +4126,7 @@ function buildExpressionSwitchStatement$set(
 		}
 	}
 }
-export function withExpressionSwitchStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExpressionSwitchStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'initializer':
@@ -4216,7 +4208,7 @@ function buildExpressionCase$set(
 		}
 	}
 }
-export function withExpressionCase(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExpressionCase(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
@@ -4287,7 +4279,7 @@ function _buildDefaultCase$patch(source: object, value?: Admit<T.StatementList>)
 	]);
 	return node as unknown as T.DefaultCase.Bound;
 }
-export function withDefaultCase(node: object, setter: string, args: readonly unknown[]): unknown {
+function withDefaultCase(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'statementList':
@@ -4416,7 +4408,7 @@ function buildTypeSwitchStatement$set(
 		}
 	}
 }
-export function withTypeSwitchStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeSwitchStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'initializer':
@@ -4529,7 +4521,7 @@ function buildTypeCase$set(
 		}
 	}
 }
-export function withTypeCase(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeCase(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
@@ -4569,7 +4561,7 @@ function buildSelectStatement$patch(source: object, ...args: unknown[]): T.Selec
 	const node = setSlots(source, TSKindId.SelectStatement as const, [{ at: 0, key: '_elements', value: _elements }]);
 	return node as unknown as T.SelectStatement.Bound;
 }
-export function withSelectStatement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSelectStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
@@ -4640,7 +4632,7 @@ function buildCommunicationCase$set(
 		}
 	}
 }
-export function withCommunicationCase(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCommunicationCase(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'communication':
@@ -4683,7 +4675,7 @@ function buildParenthesizedExpression$patch(
 	]);
 	return node as unknown as T.ParenthesizedExpression.Bound;
 }
-export function withParenthesizedExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withParenthesizedExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
@@ -4705,7 +4697,7 @@ function buildCallExpression$patch(
 	const node = setSlots(source, TSKindId.CallExpression as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.CallExpression.Bound;
 }
-export function withCallExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCallExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -4726,7 +4718,7 @@ function buildVariadicArgument$patch(source: object, value: Admit<T.Expression>)
 	]);
 	return node as unknown as T.VariadicArgument.Bound;
 }
-export function withVariadicArgument(node: object, setter: string, args: readonly unknown[]): unknown {
+function withVariadicArgument(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
@@ -4751,7 +4743,7 @@ function buildSpecialArgumentList$patch(
 	]);
 	return node as unknown as T.SpecialArgumentList.Bound;
 }
-export function withSpecialArgumentList(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSpecialArgumentList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	const readGroup_specialArgumentListGroup = () =>
 		builtInputs(node).config['specialArgumentListGroup'] as object | undefined;
@@ -4829,8 +4821,6 @@ export function withSpecialArgumentList(node: object, setter: string, args: read
 
 function _buildArgumentList$patch(source: object, value?: Admit<T.ArgumentListElements>): T.ArgumentList.Bound {
 	const { _elements } = D.buildArgumentList$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list', { elements: _elements });
 	handle?.verifyStored?.(TSKindId.ArgumentList as const, { _elements });
@@ -4843,7 +4833,7 @@ function _buildArgumentList$patch(source: object, value?: Admit<T.ArgumentListEl
 	);
 	return node as unknown as T.ArgumentList.Bound;
 }
-export function withArgumentList(node: object, setter: string, args: readonly unknown[]): unknown {
+function withArgumentList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
@@ -4942,7 +4932,7 @@ function buildSelectorExpression$set(
 		}
 	}
 }
-export function withSelectorExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSelectorExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operand':
@@ -5010,7 +5000,7 @@ function buildIndexExpression$set(
 		}
 	}
 }
-export function withIndexExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withIndexExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operand':
@@ -5113,7 +5103,7 @@ function buildSliceExpression$set(
 		}
 	}
 }
-export function withSliceExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSliceExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operand':
@@ -5212,7 +5202,7 @@ function buildTypeAssertionExpression$set(
 		}
 	}
 }
-export function withTypeAssertionExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeAssertionExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operand':
@@ -5318,7 +5308,7 @@ function buildTypeConversionExpression$set(
 		}
 	}
 }
-export function withTypeConversionExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeConversionExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -5404,7 +5394,7 @@ function buildTypeInstantiationExpression$set(
 		}
 	}
 }
-export function withTypeInstantiationExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeInstantiationExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -5510,7 +5500,7 @@ function buildCompositeLiteral$set(
 		}
 	}
 }
-export function withCompositeLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCompositeLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -5576,8 +5566,6 @@ export function withCompositeLiteral(node: object, setter: string, args: readonl
 
 function _buildLiteralValue$patch(source: object, value?: Admit<T.LiteralValueElements>): T.LiteralValue.Bound {
 	const { _elements } = D.buildLiteralValue$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'literal_value', { elements: _elements });
 	handle?.verifyStored?.(TSKindId.LiteralValue as const, { _elements });
@@ -5590,7 +5578,7 @@ function _buildLiteralValue$patch(source: object, value?: Admit<T.LiteralValueEl
 	);
 	return node as unknown as T.LiteralValue.Bound;
 }
-export function withLiteralValue(node: object, setter: string, args: readonly unknown[]): unknown {
+function withLiteralValue(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
@@ -5644,7 +5632,7 @@ function buildLiteralElement$patch(
 	const node = setSlots(source, TSKindId.LiteralElement as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.LiteralElement.Bound;
 }
-export function withLiteralElement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withLiteralElement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -5708,7 +5696,7 @@ function buildKeyedElement$set(
 		}
 	}
 }
-export function withKeyedElement(node: object, setter: string, args: readonly unknown[]): unknown {
+function withKeyedElement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'key':
@@ -5984,7 +5972,7 @@ function buildFuncLiteral$set(
 		}
 	}
 }
-export function withFuncLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFuncLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'parameters':
@@ -6114,7 +6102,7 @@ function buildUnaryExpression$set(
 		}
 	}
 }
-export function withUnaryExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withUnaryExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operator':
@@ -6201,7 +6189,7 @@ function buildBinaryExpression$set(
 		}
 	}
 }
-export function withBinaryExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withBinaryExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'left':
@@ -6273,7 +6261,7 @@ function buildQualifiedType$set(
 		}
 	}
 }
-export function withQualifiedType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withQualifiedType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'package':
@@ -6302,7 +6290,7 @@ function buildRawStringLiteral$patch(
 	]);
 	return node as unknown as T.RawStringLiteral.Bound;
 }
-export function withRawStringLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
+function withRawStringLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'rawStringLiteralContent':
@@ -6325,7 +6313,7 @@ function buildInterpretedStringLiteral$patch(source: object, ...args: unknown[])
 	]);
 	return node as unknown as T.InterpretedStringLiteral.Bound;
 }
-export function withInterpretedStringLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
+function withInterpretedStringLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
@@ -6348,7 +6336,7 @@ function buildEscapeSequenceArm1$patch(
 	const node = setSlots(source, TSKindId.EscapeSequenceArm1 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.EscapeSequenceArm1.Bound;
 }
-export function withEscapeSequenceArm1(node: object, setter: string, args: readonly unknown[]): unknown {
+function withEscapeSequenceArm1(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6371,7 +6359,7 @@ function buildEscapeSequenceArm2$patch(
 	const node = setSlots(source, TSKindId.EscapeSequenceArm2 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.EscapeSequenceArm2.Bound;
 }
-export function withEscapeSequenceArm2(node: object, setter: string, args: readonly unknown[]): unknown {
+function withEscapeSequenceArm2(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6394,7 +6382,7 @@ function buildEscapeSequenceArm3$patch(
 	const node = setSlots(source, TSKindId.EscapeSequenceArm3 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.EscapeSequenceArm3.Bound;
 }
-export function withEscapeSequenceArm3(node: object, setter: string, args: readonly unknown[]): unknown {
+function withEscapeSequenceArm3(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6417,7 +6405,7 @@ function buildEscapeSequenceArm4$patch(
 	const node = setSlots(source, TSKindId.EscapeSequenceArm4 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.EscapeSequenceArm4.Bound;
 }
-export function withEscapeSequenceArm4(node: object, setter: string, args: readonly unknown[]): unknown {
+function withEscapeSequenceArm4(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6440,7 +6428,7 @@ function buildEscapeSequenceArm5$patch(
 	const node = setSlots(source, TSKindId.EscapeSequenceArm5 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.EscapeSequenceArm5.Bound;
 }
-export function withEscapeSequenceArm5(node: object, setter: string, args: readonly unknown[]): unknown {
+function withEscapeSequenceArm5(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6515,7 +6503,7 @@ function buildFloatLiteralArm1$set(
 		}
 	}
 }
-export function withFloatLiteralArm1(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFloatLiteralArm1(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6542,7 +6530,7 @@ function buildFloatLiteralArm3$patch(
 	const node = setSlots(source, TSKindId.FloatLiteralArm3 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.FloatLiteralArm3.Bound;
 }
-export function withFloatLiteralArm3(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFloatLiteralArm3(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6622,7 +6610,7 @@ function buildFloatLiteralArm4Arm1$set(
 		}
 	}
 }
-export function withFloatLiteralArm4Arm1(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFloatLiteralArm4Arm1(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'prefix':
@@ -6706,7 +6694,7 @@ function buildFloatLiteralArm4Arm2$set(
 		}
 	}
 }
-export function withFloatLiteralArm4Arm2(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFloatLiteralArm4Arm2(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'prefix':
@@ -6790,7 +6778,7 @@ function buildFloatLiteralArm4Arm3$set(
 		}
 	}
 }
-export function withFloatLiteralArm4Arm3(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFloatLiteralArm4Arm3(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'prefix':
@@ -6817,7 +6805,7 @@ function buildImaginaryLiteralArm1$patch(
 	const node = setSlots(source, TSKindId.ImaginaryLiteralArm1 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.ImaginaryLiteralArm1.Bound;
 }
-export function withImaginaryLiteralArm1(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm1(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6840,7 +6828,7 @@ function buildImaginaryLiteralArm2$patch(
 	const node = setSlots(source, TSKindId.ImaginaryLiteralArm2 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.ImaginaryLiteralArm2.Bound;
 }
-export function withImaginaryLiteralArm2(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm2(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6863,7 +6851,7 @@ function buildImaginaryLiteralArm3$patch(
 	const node = setSlots(source, TSKindId.ImaginaryLiteralArm3 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.ImaginaryLiteralArm3.Bound;
 }
-export function withImaginaryLiteralArm3(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm3(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6886,7 +6874,7 @@ function buildImaginaryLiteralArm4$patch(
 	const node = setSlots(source, TSKindId.ImaginaryLiteralArm4 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.ImaginaryLiteralArm4.Bound;
 }
-export function withImaginaryLiteralArm4(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm4(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6909,7 +6897,7 @@ function buildImaginaryLiteralArm5$patch(
 	const node = setSlots(source, TSKindId.ImaginaryLiteralArm5 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.ImaginaryLiteralArm5.Bound;
 }
-export function withImaginaryLiteralArm5(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm5(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6932,7 +6920,7 @@ function buildImaginaryLiteralArm6$patch(
 	const node = setSlots(source, TSKindId.ImaginaryLiteralArm6 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.ImaginaryLiteralArm6.Bound;
 }
-export function withImaginaryLiteralArm6(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm6(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6955,7 +6943,7 @@ function buildImaginaryLiteralArm7$patch(
 	const node = setSlots(source, TSKindId.ImaginaryLiteralArm7 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.ImaginaryLiteralArm7.Bound;
 }
-export function withImaginaryLiteralArm7(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm7(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -6978,7 +6966,7 @@ function buildImaginaryLiteralArm8$patch(
 	const node = setSlots(source, TSKindId.ImaginaryLiteralArm8 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.ImaginaryLiteralArm8.Bound;
 }
-export function withImaginaryLiteralArm8(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm8(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -7003,7 +6991,7 @@ function buildImaginaryLiteralArm9Arm1$patch(
 	]);
 	return node as unknown as T.ImaginaryLiteralArm9Arm1.Bound;
 }
-export function withImaginaryLiteralArm9Arm1(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm9Arm1(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -7028,7 +7016,7 @@ function buildImaginaryLiteralArm9Arm2$patch(
 	]);
 	return node as unknown as T.ImaginaryLiteralArm9Arm2.Bound;
 }
-export function withImaginaryLiteralArm9Arm2(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm9Arm2(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -7053,7 +7041,7 @@ function buildImaginaryLiteralArm9Arm3$patch(
 	]);
 	return node as unknown as T.ImaginaryLiteralArm9Arm3.Bound;
 }
-export function withImaginaryLiteralArm9Arm3(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImaginaryLiteralArm9Arm3(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -7072,7 +7060,7 @@ function buildCommentArm1$patch(source: object, input: string, affix: boolean = 
 	const node = setSlots(source, TSKindId.CommentArm1 as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.CommentArm1.Bound;
 }
-export function withCommentArm1(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCommentArm1(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -7092,7 +7080,7 @@ function buildCommentArm2$patch(source: object, input: string, affix: boolean = 
 	checkDelimited(handle, node, _delimited_buildCommentArm2, [_content]);
 	return node as unknown as T.CommentArm2.Bound;
 }
-export function withCommentArm2(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCommentArm2(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -7157,7 +7145,7 @@ function buildSourceFileArm1$set(
 		}
 	}
 }
-export function withSourceFileArm1(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSourceFileArm1(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'statement':
@@ -7228,7 +7216,7 @@ function buildSourceFileArm2$set(
 		}
 	}
 }
-export function withSourceFileArm2(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSourceFileArm2(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'topLevelDeclaration':
@@ -7324,7 +7312,7 @@ function _buildImportSpecs$set(
 		}
 	}
 }
-export function withImportSpecs(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImportSpecs(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -7439,7 +7427,7 @@ function _buildTypeParameterDeclarations$set(
 		}
 	}
 }
-export function withTypeParameterDeclarations(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeParameterDeclarations(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -7555,7 +7543,7 @@ function _buildParameterListElements$set(
 		}
 	}
 }
-export function withParameterListElements(node: object, setter: string, args: readonly unknown[]): unknown {
+function withParameterListElements(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -7664,7 +7652,7 @@ function _buildTypeDeclarationElements$set(
 		}
 	}
 }
-export function withTypeDeclarationElements(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeDeclarationElements(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -7764,7 +7752,7 @@ function _buildTypeElems$set(
 		}
 	}
 }
-export function withTypeElems(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeElems(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -7872,7 +7860,7 @@ function _buildFieldDeclarations$set(
 		}
 	}
 }
-export function withFieldDeclarations(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFieldDeclarations(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -7977,7 +7965,7 @@ function _buildInterfaceElems$set(
 		}
 	}
 }
-export function withInterfaceElems(node: object, setter: string, args: readonly unknown[]): unknown {
+function withInterfaceElems(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -8082,7 +8070,7 @@ function _buildStatements$set(
 		}
 	}
 }
-export function withStatements(node: object, setter: string, args: readonly unknown[]): unknown {
+function withStatements(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -8180,7 +8168,7 @@ function buildCallExpressionArm1$set(
 		}
 	}
 }
-export function withCallExpressionArm1(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCallExpressionArm1(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'function':
@@ -8320,7 +8308,7 @@ function buildCallExpressionArm2$set(
 		}
 	}
 }
-export function withCallExpressionArm2(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCallExpressionArm2(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'function':
@@ -8486,7 +8474,7 @@ function _buildArgumentListElements$set(
 		}
 	}
 }
-export function withArgumentListElements(node: object, setter: string, args: readonly unknown[]): unknown {
+function withArgumentListElements(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -8581,7 +8569,7 @@ function _buildTypes$set(
 		}
 	}
 }
-export function withTypes(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypes(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -8693,7 +8681,7 @@ function _buildLiteralValueElements$set(
 		}
 	}
 }
-export function withLiteralValueElements(node: object, setter: string, args: readonly unknown[]): unknown {
+function withLiteralValueElements(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
@@ -8798,7 +8786,7 @@ function buildImportSpecListGroup$set(
 		}
 	}
 }
-export function withImportSpecListGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImportSpecListGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'importSpecs':
@@ -8917,7 +8905,7 @@ function _buildConstDeclarationArm$set(
 		}
 	}
 }
-export function withConstDeclarationArm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withConstDeclarationArm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'constSpecs':
@@ -9010,7 +8998,7 @@ function buildConstSpecGroup$set(
 		}
 	}
 }
-export function withConstSpecGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withConstSpecGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -9116,7 +9104,7 @@ function buildVarSpecArm$set(
 		}
 	}
 }
-export function withVarSpecArm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withVarSpecArm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -9231,7 +9219,7 @@ function buildTypeDeclarationGroup$set(
 		}
 	}
 }
-export function withTypeDeclarationGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeDeclarationGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
@@ -9293,7 +9281,7 @@ function buildTypeDeclarationArm$patch(
 	]);
 	return node as unknown as T.TypeDeclarationArm.Bound;
 }
-export function withTypeDeclarationArm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeDeclarationArm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	const readGroup_typeDeclarationGroup = () => builtInputs(node).config['typeDeclarationGroup'] as object | undefined;
 	switch (setter) {
@@ -9417,7 +9405,7 @@ function buildFieldDeclarationListGroup$set(
 		}
 	}
 }
-export function withFieldDeclarationListGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFieldDeclarationListGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'fieldDeclarations':
@@ -9481,7 +9469,7 @@ function buildFieldDeclarationArm$patch(
 	const node = setSlots(source, TSKindId.FieldDeclarationArm as const, [{ at: 0, key: '_type', value: _type }]);
 	return node as unknown as T.FieldDeclarationArm.Bound;
 }
-export function withFieldDeclarationArm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFieldDeclarationArm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -9569,7 +9557,7 @@ function buildInterfaceTypeGroup$set(
 		}
 	}
 }
-export function withInterfaceTypeGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withInterfaceTypeGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'interfaceElems':
@@ -9681,7 +9669,7 @@ function buildStatementListGroup$set(
 		}
 	}
 }
-export function withStatementListGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withStatementListGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'sourceFileText':
@@ -9758,7 +9746,7 @@ function buildStatementListArm$set(
 		}
 	}
 }
-export function withStatementListArm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withStatementListArm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'statements':
@@ -9872,7 +9860,7 @@ function buildReceiveStatementGroup$set(
 		}
 	}
 }
-export function withReceiveStatementGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withReceiveStatementGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'left':
@@ -10012,7 +10000,7 @@ function buildSpecialArgumentListGroup$set(
 		}
 	}
 }
-export function withSpecialArgumentListGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withSpecialArgumentListGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
@@ -10052,7 +10040,7 @@ function buildChannelTypeBidirectional$patch(source: object, value: Admit<T.Type
 	const node = setSlots(source, TSKindId.ChannelTypeBidirectional as const, [{ at: 0, key: '_value', value: _value }]);
 	return node as unknown as T.ChannelTypeBidirectional.Bound;
 }
-export function withChannelTypeBidirectional(node: object, setter: string, args: readonly unknown[]): unknown {
+function withChannelTypeBidirectional(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
@@ -10071,7 +10059,7 @@ function buildChannelTypeSendOnly$patch(source: object, value: Admit<T.Type>): T
 	const node = setSlots(source, TSKindId.ChannelTypeSendOnly as const, [{ at: 0, key: '_value', value: _value }]);
 	return node as unknown as T.ChannelTypeSendOnly.Bound;
 }
-export function withChannelTypeSendOnly(node: object, setter: string, args: readonly unknown[]): unknown {
+function withChannelTypeSendOnly(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
@@ -10090,7 +10078,7 @@ function buildChannelTypeReceiveOnly$patch(source: object, value: Admit<T.Type>)
 	const node = setSlots(source, TSKindId.ChannelTypeReceiveOnly as const, [{ at: 0, key: '_value', value: _value }]);
 	return node as unknown as T.ChannelTypeReceiveOnly.Bound;
 }
-export function withChannelTypeReceiveOnly(node: object, setter: string, args: readonly unknown[]): unknown {
+function withChannelTypeReceiveOnly(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
@@ -10109,7 +10097,7 @@ function buildRuneLiteralPlain$patch(source: object, input: string, affix: boole
 	const node = setSlots(source, TSKindId.RuneLiteralPlain as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.RuneLiteralPlain.Bound;
 }
-export function withRuneLiteralPlain(node: object, setter: string, args: readonly unknown[]): unknown {
+function withRuneLiteralPlain(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -10134,7 +10122,7 @@ function buildRuneLiteralEscapedHexByte$patch(
 	]);
 	return node as unknown as T.RuneLiteralEscapedHexByte.Bound;
 }
-export function withRuneLiteralEscapedHexByte(node: object, setter: string, args: readonly unknown[]): unknown {
+function withRuneLiteralEscapedHexByte(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -10159,7 +10147,7 @@ function buildRuneLiteralEscapedOctalByte$patch(
 	]);
 	return node as unknown as T.RuneLiteralEscapedOctalByte.Bound;
 }
-export function withRuneLiteralEscapedOctalByte(node: object, setter: string, args: readonly unknown[]): unknown {
+function withRuneLiteralEscapedOctalByte(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -10184,7 +10172,7 @@ function buildRuneLiteralEscapedLittleU$patch(
 	]);
 	return node as unknown as T.RuneLiteralEscapedLittleU.Bound;
 }
-export function withRuneLiteralEscapedLittleU(node: object, setter: string, args: readonly unknown[]): unknown {
+function withRuneLiteralEscapedLittleU(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -10209,7 +10197,7 @@ function buildRuneLiteralEscapedBigU$patch(
 	]);
 	return node as unknown as T.RuneLiteralEscapedBigU.Bound;
 }
-export function withRuneLiteralEscapedBigU(node: object, setter: string, args: readonly unknown[]): unknown {
+function withRuneLiteralEscapedBigU(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -10233,7 +10221,7 @@ function buildRuneLiteralEscapedChar$patch(
 	]);
 	return node as unknown as T.RuneLiteralEscapedChar.Bound;
 }
-export function withRuneLiteralEscapedChar(node: object, setter: string, args: readonly unknown[]): unknown {
+function withRuneLiteralEscapedChar(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -10254,7 +10242,7 @@ function buildTypeConstraint$patch(source: object, ...args: unknown[]): T.TypeCo
 	const node = setSlots(source, TSKindId.TypeConstraint as const, [{ at: 0, key: '_type', value: _type }]);
 	return node as unknown as T.TypeConstraint.Bound;
 }
-export function withTypeConstraint(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTypeConstraint(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
@@ -10263,4 +10251,305 @@ export function withTypeConstraint(node: object, setter: string, args: readonly 
 			);
 	}
 	throw new Error(`type_constraint has no $with.${setter}`);
+}
+
+export function withNode(node: object, setter: string, args: readonly unknown[]): unknown {
+	const kind = (node as { readonly $type: number }).$type;
+	switch (kind) {
+		case 75 /* EscapeSequenceArm1 */:
+			return withEscapeSequenceArm1(node, setter, args);
+		case 76 /* EscapeSequenceArm2 */:
+			return withEscapeSequenceArm2(node, setter, args);
+		case 77 /* EscapeSequenceArm3 */:
+			return withEscapeSequenceArm3(node, setter, args);
+		case 78 /* EscapeSequenceArm4 */:
+			return withEscapeSequenceArm4(node, setter, args);
+		case 79 /* EscapeSequenceArm5 */:
+			return withEscapeSequenceArm5(node, setter, args);
+		case 85 /* FloatLiteralArm1 */:
+			return withFloatLiteralArm1(node, setter, args);
+		case 87 /* FloatLiteralArm3 */:
+			return withFloatLiteralArm3(node, setter, args);
+		case 88 /* FloatLiteralArm4Arm1 */:
+			return withFloatLiteralArm4Arm1(node, setter, args);
+		case 89 /* FloatLiteralArm4Arm2 */:
+			return withFloatLiteralArm4Arm2(node, setter, args);
+		case 90 /* FloatLiteralArm4Arm3 */:
+			return withFloatLiteralArm4Arm3(node, setter, args);
+		case 91 /* ImaginaryLiteralArm1 */:
+			return withImaginaryLiteralArm1(node, setter, args);
+		case 92 /* ImaginaryLiteralArm2 */:
+			return withImaginaryLiteralArm2(node, setter, args);
+		case 93 /* ImaginaryLiteralArm3 */:
+			return withImaginaryLiteralArm3(node, setter, args);
+		case 94 /* ImaginaryLiteralArm4 */:
+			return withImaginaryLiteralArm4(node, setter, args);
+		case 95 /* ImaginaryLiteralArm5 */:
+			return withImaginaryLiteralArm5(node, setter, args);
+		case 96 /* ImaginaryLiteralArm6 */:
+			return withImaginaryLiteralArm6(node, setter, args);
+		case 97 /* ImaginaryLiteralArm7 */:
+			return withImaginaryLiteralArm7(node, setter, args);
+		case 98 /* ImaginaryLiteralArm8 */:
+			return withImaginaryLiteralArm8(node, setter, args);
+		case 99 /* ImaginaryLiteralArm9Arm1 */:
+			return withImaginaryLiteralArm9Arm1(node, setter, args);
+		case 100 /* ImaginaryLiteralArm9Arm2 */:
+			return withImaginaryLiteralArm9Arm2(node, setter, args);
+		case 101 /* ImaginaryLiteralArm9Arm3 */:
+			return withImaginaryLiteralArm9Arm3(node, setter, args);
+		case 102 /* CommentArm1 */:
+			return withCommentArm1(node, setter, args);
+		case 103 /* CommentArm2 */:
+			return withCommentArm2(node, setter, args);
+		case 117 /* RuneLiteralPlain */:
+			return withRuneLiteralPlain(node, setter, args);
+		case 118 /* RuneLiteralEscapedHexByte */:
+			return withRuneLiteralEscapedHexByte(node, setter, args);
+		case 119 /* RuneLiteralEscapedOctalByte */:
+			return withRuneLiteralEscapedOctalByte(node, setter, args);
+		case 120 /* RuneLiteralEscapedLittleU */:
+			return withRuneLiteralEscapedLittleU(node, setter, args);
+		case 121 /* RuneLiteralEscapedBigU */:
+			return withRuneLiteralEscapedBigU(node, setter, args);
+		case 122 /* RuneLiteralEscapedChar */:
+			return withRuneLiteralEscapedChar(node, setter, args);
+		case 133 /* SourceFile */:
+			return withSourceFile(node, setter, args);
+		case 134 /* PackageClause */:
+			return withPackageClause(node, setter, args);
+		case 135 /* ImportDeclaration */:
+			return withImportDeclaration(node, setter, args);
+		case 136 /* ImportSpec */:
+			return withImportSpec(node, setter, args);
+		case 138 /* ImportSpecList */:
+			return withImportSpecList(node, setter, args);
+		case 140 /* ConstDeclaration */:
+			return withConstDeclaration(node, setter, args);
+		case 141 /* ConstSpec */:
+			return withConstSpec(node, setter, args);
+		case 142 /* VarDeclaration */:
+			return withVarDeclaration(node, setter, args);
+		case 143 /* VarSpec */:
+			return withVarSpec(node, setter, args);
+		case 144 /* VarSpecList */:
+			return withVarSpecList(node, setter, args);
+		case 145 /* FunctionDeclaration */:
+			return withFunctionDeclaration(node, setter, args);
+		case 146 /* MethodDeclaration */:
+			return withMethodDeclaration(node, setter, args);
+		case 147 /* TypeParameterList */:
+			return withTypeParameterList(node, setter, args);
+		case 148 /* TypeParameterDeclaration */:
+			return withTypeParameterDeclaration(node, setter, args);
+		case 149 /* ParameterList */:
+			return withParameterList(node, setter, args);
+		case 150 /* ParameterDeclaration */:
+			return withParameterDeclaration(node, setter, args);
+		case 151 /* VariadicParameterDeclaration */:
+			return withVariadicParameterDeclaration(node, setter, args);
+		case 152 /* TypeAlias */:
+			return withTypeAlias(node, setter, args);
+		case 153 /* TypeDeclaration */:
+			return withTypeDeclaration(node, setter, args);
+		case 154 /* TypeSpec */:
+			return withTypeSpec(node, setter, args);
+		case 155 /* ExpressionList */:
+			return withExpressionList(node, setter, args);
+		case 156 /* ParenthesizedType */:
+			return withParenthesizedType(node, setter, args);
+		case 158 /* GenericType */:
+			return withGenericType(node, setter, args);
+		case 159 /* TypeArguments */:
+			return withTypeArguments(node, setter, args);
+		case 160 /* PointerType */:
+			return withPointerType(node, setter, args);
+		case 161 /* ArrayType */:
+			return withArrayType(node, setter, args);
+		case 162 /* ImplicitLengthArrayType */:
+			return withImplicitLengthArrayType(node, setter, args);
+		case 163 /* SliceType */:
+			return withSliceType(node, setter, args);
+		case 164 /* StructType */:
+			return withStructType(node, setter, args);
+		case 165 /* NegatedType */:
+			return withNegatedType(node, setter, args);
+		case 166 /* FieldDeclarationList */:
+			return withFieldDeclarationList(node, setter, args);
+		case 167 /* FieldDeclaration */:
+			return withFieldDeclaration(node, setter, args);
+		case 168 /* InterfaceType */:
+			return withInterfaceType(node, setter, args);
+		case 169 /* MethodElem */:
+			return withMethodElem(node, setter, args);
+		case 170 /* TypeElem */:
+			return withTypeElem(node, setter, args);
+		case 171 /* MapType */:
+			return withMapType(node, setter, args);
+		case 173 /* FunctionType */:
+			return withFunctionType(node, setter, args);
+		case 174 /* Block */:
+			return withBlock(node, setter, args);
+		case 175 /* StatementList */:
+			return withStatementList(node, setter, args);
+		case 179 /* ExpressionStatement */:
+			return withExpressionStatement(node, setter, args);
+		case 180 /* SendStatement */:
+			return withSendStatement(node, setter, args);
+		case 181 /* ReceiveStatement */:
+			return withReceiveStatement(node, setter, args);
+		case 182 /* IncStatement */:
+			return withIncStatement(node, setter, args);
+		case 183 /* DecStatement */:
+			return withDecStatement(node, setter, args);
+		case 184 /* AssignmentStatement */:
+			return withAssignmentStatement(node, setter, args);
+		case 185 /* ShortVarDeclaration */:
+			return withShortVarDeclaration(node, setter, args);
+		case 186 /* LabeledStatement */:
+			return withLabeledStatement(node, setter, args);
+		case 187 /* EmptyLabeledStatement */:
+			return withEmptyLabeledStatement(node, setter, args);
+		case 189 /* BreakStatement */:
+			return withBreakStatement(node, setter, args);
+		case 190 /* ContinueStatement */:
+			return withContinueStatement(node, setter, args);
+		case 191 /* GotoStatement */:
+			return withGotoStatement(node, setter, args);
+		case 192 /* ReturnStatement */:
+			return withReturnStatement(node, setter, args);
+		case 193 /* GoStatement */:
+			return withGoStatement(node, setter, args);
+		case 194 /* DeferStatement */:
+			return withDeferStatement(node, setter, args);
+		case 195 /* IfStatement */:
+			return withIfStatement(node, setter, args);
+		case 196 /* ForStatement */:
+			return withForStatement(node, setter, args);
+		case 197 /* ForClause */:
+			return withForClause(node, setter, args);
+		case 198 /* RangeClause */:
+			return withRangeClause(node, setter, args);
+		case 199 /* ExpressionSwitchStatement */:
+			return withExpressionSwitchStatement(node, setter, args);
+		case 200 /* ExpressionCase */:
+			return withExpressionCase(node, setter, args);
+		case 201 /* DefaultCase */:
+			return withDefaultCase(node, setter, args);
+		case 202 /* TypeSwitchStatement */:
+			return withTypeSwitchStatement(node, setter, args);
+		case 204 /* TypeCase */:
+			return withTypeCase(node, setter, args);
+		case 205 /* SelectStatement */:
+			return withSelectStatement(node, setter, args);
+		case 206 /* CommunicationCase */:
+			return withCommunicationCase(node, setter, args);
+		case 208 /* ParenthesizedExpression */:
+			return withParenthesizedExpression(node, setter, args);
+		case 209 /* CallExpression */:
+			return withCallExpression(node, setter, args);
+		case 210 /* VariadicArgument */:
+			return withVariadicArgument(node, setter, args);
+		case 211 /* SpecialArgumentList */:
+			return withSpecialArgumentList(node, setter, args);
+		case 212 /* ArgumentList */:
+			return withArgumentList(node, setter, args);
+		case 213 /* SelectorExpression */:
+			return withSelectorExpression(node, setter, args);
+		case 214 /* IndexExpression */:
+			return withIndexExpression(node, setter, args);
+		case 215 /* SliceExpression */:
+			return withSliceExpression(node, setter, args);
+		case 216 /* TypeAssertionExpression */:
+			return withTypeAssertionExpression(node, setter, args);
+		case 217 /* TypeConversionExpression */:
+			return withTypeConversionExpression(node, setter, args);
+		case 218 /* TypeInstantiationExpression */:
+			return withTypeInstantiationExpression(node, setter, args);
+		case 219 /* CompositeLiteral */:
+			return withCompositeLiteral(node, setter, args);
+		case 220 /* LiteralValue */:
+			return withLiteralValue(node, setter, args);
+		case 221 /* LiteralElement */:
+			return withLiteralElement(node, setter, args);
+		case 222 /* KeyedElement */:
+			return withKeyedElement(node, setter, args);
+		case 223 /* FuncLiteral */:
+			return withFuncLiteral(node, setter, args);
+		case 224 /* UnaryExpression */:
+			return withUnaryExpression(node, setter, args);
+		case 225 /* BinaryExpression */:
+			return withBinaryExpression(node, setter, args);
+		case 226 /* QualifiedType */:
+			return withQualifiedType(node, setter, args);
+		case 227 /* RawStringLiteral */:
+			return withRawStringLiteral(node, setter, args);
+		case 228 /* InterpretedStringLiteral */:
+			return withInterpretedStringLiteral(node, setter, args);
+		case 236 /* SourceFileArm1 */:
+			return withSourceFileArm1(node, setter, args);
+		case 237 /* SourceFileArm2 */:
+			return withSourceFileArm2(node, setter, args);
+		case 238 /* ImportSpecs */:
+			return withImportSpecs(node, setter, args);
+		case 239 /* TypeParameterDeclarations */:
+			return withTypeParameterDeclarations(node, setter, args);
+		case 240 /* ParameterListElements */:
+			return withParameterListElements(node, setter, args);
+		case 241 /* TypeDeclarationElements */:
+			return withTypeDeclarationElements(node, setter, args);
+		case 242 /* TypeElems */:
+			return withTypeElems(node, setter, args);
+		case 243 /* FieldDeclarations */:
+			return withFieldDeclarations(node, setter, args);
+		case 244 /* InterfaceElems */:
+			return withInterfaceElems(node, setter, args);
+		case 245 /* Statements */:
+			return withStatements(node, setter, args);
+		case 246 /* CallExpressionArm1 */:
+			return withCallExpressionArm1(node, setter, args);
+		case 247 /* CallExpressionArm2 */:
+			return withCallExpressionArm2(node, setter, args);
+		case 248 /* ArgumentListElements */:
+			return withArgumentListElements(node, setter, args);
+		case 249 /* Types */:
+			return withTypes(node, setter, args);
+		case 250 /* LiteralValueElements */:
+			return withLiteralValueElements(node, setter, args);
+		case 252 /* ImportSpecListGroup */:
+			return withImportSpecListGroup(node, setter, args);
+		case 253 /* ConstDeclarationArm */:
+			return withConstDeclarationArm(node, setter, args);
+		case 254 /* ConstSpecGroup */:
+			return withConstSpecGroup(node, setter, args);
+		case 255 /* VarSpecArm */:
+			return withVarSpecArm(node, setter, args);
+		case 256 /* TypeDeclarationGroup */:
+			return withTypeDeclarationGroup(node, setter, args);
+		case 257 /* TypeDeclarationArm */:
+			return withTypeDeclarationArm(node, setter, args);
+		case 258 /* FieldDeclarationListGroup */:
+			return withFieldDeclarationListGroup(node, setter, args);
+		case 259 /* FieldDeclarationArm */:
+			return withFieldDeclarationArm(node, setter, args);
+		case 260 /* InterfaceTypeGroup */:
+			return withInterfaceTypeGroup(node, setter, args);
+		case 261 /* StatementListGroup */:
+			return withStatementListGroup(node, setter, args);
+		case 262 /* StatementListArm */:
+			return withStatementListArm(node, setter, args);
+		case 263 /* ReceiveStatementGroup */:
+			return withReceiveStatementGroup(node, setter, args);
+		case 264 /* SpecialArgumentListGroup */:
+			return withSpecialArgumentListGroup(node, setter, args);
+		case 265 /* ChannelTypeBidirectional */:
+			return withChannelTypeBidirectional(node, setter, args);
+		case 266 /* ChannelTypeSendOnly */:
+			return withChannelTypeSendOnly(node, setter, args);
+		case 267 /* ChannelTypeReceiveOnly */:
+			return withChannelTypeReceiveOnly(node, setter, args);
+		case 294 /* TypeConstraint */:
+			return withTypeConstraint(node, setter, args);
+	}
+	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
 }

@@ -21,8 +21,6 @@ import {
 	currentHandle,
 	admitChildren,
 	checkDelimited,
-	ownerView,
-	refuseParsedStub,
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
@@ -44,9 +42,7 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
-import * as O from './objects.js';
 import * as D from './data.js';
-import * as S from './setters.js';
 
 import {
 	type _ReservedWord_buildIdentifier,
@@ -85,8 +81,7 @@ export function buildHexIntegerLiteral(
 ): LeafLiteral<T.HexIntegerLiteral.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.HexIntegerLiteral as const,
-		D.buildHexIntegerLiteral$text(text),
-		O.objectHexIntegerLiteral$view
+		D.buildHexIntegerLiteral$text(text)
 	) as unknown as LeafLiteral<T.HexIntegerLiteral.Bound['$type']>;
 }
 
@@ -211,11 +206,9 @@ export function buildCharacterLiteral(input: string, affix: boolean = true): T.C
 }
 
 export function buildStringFragment(text: string): LeafLiteral<T.StringFragment.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.StringFragment as const,
-		D.buildStringFragment$text(text),
-		O.objectStringFragment$view
-	) as unknown as LeafLiteral<T.StringFragment.Bound['$type']>;
+	return leafLiteral(TSKindId.StringFragment as const, D.buildStringFragment$text(text)) as unknown as LeafLiteral<
+		T.StringFragment.Bound['$type']
+	>;
 }
 
 function leafStringFragment(
@@ -253,8 +246,7 @@ function leafStringFragment(
 export function buildMultilineStringFragment(text: string): LeafLiteral<T.MultilineStringFragment.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.MultilineStringFragment as const,
-		D.buildMultilineStringFragment$text(text),
-		O.objectMultilineStringFragment$view
+		D.buildMultilineStringFragment$text(text)
 	) as unknown as LeafLiteral<T.MultilineStringFragment.Bound['$type']>;
 }
 
@@ -1632,8 +1624,6 @@ export function buildResourceSpecification(...args: unknown[]) {
 }
 function _buildResourceSpecification(value: Admit<T.Resources>): T.ResourceSpecification.Bound {
 	const { _resources } = D.buildResourceSpecification$data(value);
-	const listView = ownerView(_resources, '_item');
-	if (listView.length === undefined) refuseParsedStub('_resources');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'resource_specification', { resources: _resources });
 	const arena = engineArenaOf(handle);
@@ -1959,8 +1949,6 @@ export function buildElementValueArrayInitializer(...args: unknown[]) {
 }
 function _buildElementValueArrayInitializer(value?: Admit<T.ElementValues>): T.ElementValueArrayInitializer.Bound {
 	const { _element_values } = D.buildElementValueArrayInitializer$data(value);
-	const listView = ownerView(_element_values, '_item');
-	if (listView.length === undefined) refuseParsedStub('_element_values');
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'element_value_array_initializer', { elementValues: _element_values });
@@ -3507,8 +3495,6 @@ export function buildArrayInitializer(...args: unknown[]) {
 }
 function _buildArrayInitializer(value?: Admit<T.VariableInitializers>): T.ArrayInitializer.Bound {
 	const { _variable_initializers } = D.buildArrayInitializer$data(value);
-	const listView = ownerView(_variable_initializers, '_item');
-	if (listView.length === undefined) refuseParsedStub('_variable_initializers');
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'array_initializer', { variableInitializers: _variable_initializers });
@@ -3913,11 +3899,10 @@ export const buildSuper: TSKindId.Super = TSKindId.Super;
 export function buildIdentifier<const W extends string>(
 	text: W extends _ReservedWord_buildIdentifier ? never : W
 ): LeafLiteral<T.Identifier.Bound['$type'], W> {
-	return leafLiteral(
-		TSKindId.Identifier as const,
-		D.buildIdentifier$text(text),
-		O.objectIdentifier$view
-	) as unknown as LeafLiteral<T.Identifier.Bound['$type'], W>;
+	return leafLiteral(TSKindId.Identifier as const, D.buildIdentifier$text(text)) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type'],
+		W
+	>;
 }
 
 function leafIdentifier(
@@ -3953,11 +3938,9 @@ function leafIdentifier(
 }
 
 export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.Identifier as const,
-		D.buildIdentifier_unguarded$text(text),
-		O.objectIdentifier$view
-	) as unknown as LeafLiteral<T.Identifier.Bound['$type']>;
+	return leafLiteral(TSKindId.Identifier as const, D.buildIdentifier_unguarded$text(text)) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
 export function buildLineComment(content: string, affix?: true): T.LineComment.Bound;
@@ -3996,8 +3979,7 @@ export function buildBlockComment(input: string, affix: boolean = true): T.Block
 export function buildDecimalIntegerLiteralArm1(text: string): LeafLiteral<T.DecimalIntegerLiteralArm1.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.DecimalIntegerLiteralArm1 as const,
-		D.buildDecimalIntegerLiteralArm1$text(text),
-		O.objectDecimalIntegerLiteralArm1$view
+		D.buildDecimalIntegerLiteralArm1$text(text)
 	) as unknown as LeafLiteral<T.DecimalIntegerLiteralArm1.Bound['$type']>;
 }
 
@@ -4041,8 +4023,7 @@ export function buildDecimalIntegerLiteralArm2(
 ): LeafLiteral<T.DecimalIntegerLiteralArm2.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.DecimalIntegerLiteralArm2 as const,
-		D.buildDecimalIntegerLiteralArm2$text(text),
-		O.objectDecimalIntegerLiteralArm2$view
+		D.buildDecimalIntegerLiteralArm2$text(text)
 	) as unknown as LeafLiteral<T.DecimalIntegerLiteralArm2.Bound['$type']>;
 }
 
@@ -4216,8 +4197,7 @@ export function buildDecimalFloatingPointLiteralArm4Arm1(
 ): LeafLiteral<T.DecimalFloatingPointLiteralArm4Arm1.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.DecimalFloatingPointLiteralArm4Arm1 as const,
-		D.buildDecimalFloatingPointLiteralArm4Arm1$text(text),
-		O.objectDecimalFloatingPointLiteralArm4Arm1$view
+		D.buildDecimalFloatingPointLiteralArm4Arm1$text(text)
 	) as unknown as LeafLiteral<T.DecimalFloatingPointLiteralArm4Arm1.Bound['$type']>;
 }
 
@@ -4258,8 +4238,7 @@ export function buildDecimalFloatingPointLiteralArm4Arm2(
 ): LeafLiteral<T.DecimalFloatingPointLiteralArm4Arm2.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.DecimalFloatingPointLiteralArm4Arm2 as const,
-		D.buildDecimalFloatingPointLiteralArm4Arm2$text(text),
-		O.objectDecimalFloatingPointLiteralArm4Arm2$view
+		D.buildDecimalFloatingPointLiteralArm4Arm2$text(text)
 	) as unknown as LeafLiteral<T.DecimalFloatingPointLiteralArm4Arm2.Bound['$type']>;
 }
 
@@ -4300,8 +4279,7 @@ export function buildHexFloatingPointLiteralArm1(
 ): LeafLiteral<T.HexFloatingPointLiteralArm1.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.HexFloatingPointLiteralArm1 as const,
-		D.buildHexFloatingPointLiteralArm1$text(text),
-		O.objectHexFloatingPointLiteralArm1$view
+		D.buildHexFloatingPointLiteralArm1$text(text)
 	) as unknown as LeafLiteral<T.HexFloatingPointLiteralArm1.Bound['$type']>;
 }
 
@@ -5077,8 +5055,7 @@ export function buildQualifiedThis(value: Admit<T.Identifier | T.ScopedIdentifie
 export function buildTextBlockWhiteSpace(text: string): LeafLiteral<T.TextBlockWhiteSpace.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.TextBlockWhiteSpace as const,
-		D.buildTextBlockWhiteSpace$text(text),
-		O.objectTextBlockWhiteSpace$view
+		D.buildTextBlockWhiteSpace$text(text)
 	) as unknown as LeafLiteral<T.TextBlockWhiteSpace.Bound['$type']>;
 }
 
@@ -5750,167 +5727,6 @@ export const _factoryMap = {
 export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
-	withs: Object.freeze({
-		3: S.withOctalIntegerLiteral,
-		4: S.withBinaryIntegerLiteral,
-		7: S.withCharacterLiteral,
-		15: S.withEscapeSequenceText,
-		117: S.withLineComment,
-		118: S.withBlockComment,
-		122: S.withDecimalFloatingPointLiteralArm1,
-		123: S.withDecimalFloatingPointLiteralArm2,
-		124: S.withDecimalFloatingPointLiteralArm3Arm1,
-		125: S.withDecimalFloatingPointLiteralArm3Arm2,
-		129: S.withHexFloatingPointLiteralArm2,
-		130: S.withEscapeSequenceArm1,
-		131: S.withEscapeSequenceArm2,
-		132: S.withEscapeSequenceArm3,
-		133: S.withEscapeSequenceArm4,
-		134: S.withEscapeSequenceArm5,
-		159: S.withProgram,
-		169: S.withStringInterpolation,
-		170: S.withMultilineStringLiteralArm1,
-		173: S.withCastExpression,
-		174: S.withAssignmentExpression,
-		175: S.withBinaryExpression,
-		176: S.withInstanceofExpression,
-		177: S.withLambdaExpression,
-		178: S.withInferredParameters,
-		179: S.withTernaryExpression,
-		180: S.withUnaryExpression,
-		183: S.withArrayCreationExpression,
-		184: S.withDimensionsExpr,
-		185: S.withParenthesizedExpression,
-		186: S.withClassLiteral,
-		187: S.withObjectCreationExpression,
-		188: S.withUnqualifiedObjectCreationExpression,
-		189: S.withFieldAccess,
-		190: S.withTemplateExpression,
-		191: S.withArrayAccess,
-		192: S.withMethodInvocation,
-		193: S.withArgumentList,
-		194: S.withMethodReference,
-		195: S.withTypeArguments,
-		196: S.withWildcard,
-		197: S.withWildcardBounds,
-		198: S.withDimensions,
-		199: S.withSwitchExpression,
-		200: S.withSwitchBlock,
-		201: S.withSwitchBlockStatementGroup,
-		202: S.withSwitchRule,
-		203: S.withSwitchLabel,
-		204: S.withPattern,
-		205: S.withTypePattern,
-		206: S.withRecordPattern,
-		207: S.withRecordPatternBody,
-		208: S.withRecordPatternComponent,
-		209: S.withGuard,
-		211: S.withBlock,
-		212: S.withExpressionStatement,
-		213: S.withLabeledStatement,
-		214: S.withAssertStatement,
-		215: S.withDoStatement,
-		216: S.withBreakStatement,
-		217: S.withContinueStatement,
-		218: S.withReturnStatement,
-		219: S.withYieldStatement,
-		220: S.withSynchronizedStatement,
-		221: S.withThrowStatement,
-		223: S.withCatchClause,
-		224: S.withCatchFormalParameter,
-		225: S.withCatchType,
-		226: S.withFinallyClause,
-		227: S.withTryWithResourcesStatement,
-		228: S.withResourceSpecification,
-		229: S.withResource,
-		230: S.withIfStatement,
-		231: S.withWhileStatement,
-		232: S.withForStatement,
-		233: S.withEnhancedForStatement,
-		235: S.withMarkerAnnotation,
-		236: S.withAnnotation,
-		237: S.withAnnotationArgumentList,
-		238: S.withElementValuePair,
-		240: S.withElementValueArrayInitializer,
-		242: S.withModuleDeclaration,
-		243: S.withModuleBody,
-		245: S.withRequiresModuleDirective,
-		247: S.withExportsModuleDirective,
-		248: S.withOpensModuleDirective,
-		249: S.withUsesModuleDirective,
-		250: S.withProvidesModuleDirective,
-		251: S.withPackageDeclaration,
-		252: S.withImportDeclaration,
-		253: S.withAsterisk,
-		254: S.withEnumDeclaration,
-		255: S.withEnumBody,
-		256: S.withEnumBodyDeclarations,
-		257: S.withEnumConstant,
-		258: S.withClassDeclaration,
-		259: S.withModifiers,
-		260: S.withTypeParameters,
-		261: S.withTypeParameter,
-		262: S.withTypeBound,
-		263: S.withSuperclass,
-		264: S.withSuperInterfaces,
-		265: S.withTypeList,
-		266: S.withPermits,
-		267: S.withClassBody,
-		268: S.withStaticInitializer,
-		269: S.withConstructorDeclaration,
-		271: S.withConstructorBody,
-		272: S.withExplicitConstructorInvocation,
-		273: S.withScopedIdentifier,
-		274: S.withFieldDeclaration,
-		275: S.withRecordDeclaration,
-		276: S.withAnnotationTypeDeclaration,
-		277: S.withAnnotationTypeBody,
-		278: S.withAnnotationTypeElementDeclaration,
-		280: S.withInterfaceDeclaration,
-		281: S.withExtendsInterfaces,
-		282: S.withInterfaceBody,
-		283: S.withConstantDeclaration,
-		285: S.withVariableDeclarator,
-		287: S.withArrayInitializer,
-		290: S.withAnnotatedType,
-		291: S.withScopedTypeIdentifier,
-		292: S.withGenericType,
-		293: S.withArrayType,
-		299: S.withFormalParameter,
-		300: S.withReceiverParameter,
-		301: S.withSpreadParameter,
-		302: S.withThrows,
-		303: S.withLocalVariableDeclaration,
-		304: S.withMethodDeclaration,
-		305: S.withCompactConstructorDeclaration,
-		309: S.withArrayCreationExpressionArm1,
-		310: S.withArrayCreationExpressionArm2,
-		311: S.withResources,
-		312: S.withElementValues,
-		313: S.withEnumConstants,
-		314: S.withExplicitConstructorInvocationArm1,
-		315: S.withExplicitConstructorInvocationArm2,
-		316: S.withVariableInitializers,
-		317: S.withCastExpressionArm,
-		318: S.withObjectCreationExpressionArm,
-		319: S.withMethodInvocationArm,
-		320: S.withWildcardBoundsArm,
-		321: S.withSwitchLabelArm,
-		322: S.withRecordPatternComponentArm,
-		323: S.withAssertStatementArm,
-		324: S.withResourceArm,
-		325: S.withForStatementArm,
-		326: S.withQualifiedSuper,
-		327: S.withQualifiedThis,
-		328: S.withFormalParametersReceiver,
-		329: S.withFormalParametersList,
-		330: S.withStringLiteralLine,
-		331: S.withStringLiteralTextBlock,
-		332: S.withTryStatementCatches,
-		333: S.withTryStatementFinally,
-		334: S.withUpdateExpressionPostfix,
-		335: S.withUpdateExpressionPrefix
-	}),
 	words: Object.freeze({
 		3: 6,
 		4: 6,

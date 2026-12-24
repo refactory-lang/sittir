@@ -2,7 +2,7 @@
 // items, which the runtime setter admits, through the untyped path.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { isCoordinate } from '@sittir/common/utils';
+import { dataOf, isCoordinate } from '@sittir/common/utils';
 import python from '../src/index.ts';
 
 const SOURCE = 'match x:\n    case C(a, b):\n        pass\n';
@@ -62,7 +62,7 @@ describe('a hoisted setter given a coordinate of its wrapper`s kind, object stor
 		using engine = await createEngine(python, { nodeStorage: 'object', verifyStructure: 'runtime' });
 		const kinds = engine.kinds as unknown as Record<string, number>;
 		const root: any = engine.parse(SOURCE, { depth: 4 });
-		const [coordinate] = coordinatesOf(root, kinds.CasePattern!);
+		const [coordinate] = coordinatesOf(dataOf(root), kinds.CasePattern!);
 		expect(isCoordinate(coordinate)).toBe(true);
 		const pattern: any = [...root.$query().$descendants].find((node: any) => node?.$type === kinds.ClassPattern);
 		const [, second] = pattern.arguments();

@@ -2,7 +2,7 @@ import { asciiJson } from '../util/generated-source.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { builtWithLines, receivedMembers, triviaSides, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
+import { receivedMembers, triviaSides, withLines, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
 
 import type { RecordLayout, RecordPlace } from './record-layout.ts';
 import { VERBATIM_FIELD, nodeRecordLayout } from './render-module.ts';
@@ -164,10 +164,6 @@ export function recordRefusalLines(node: { readonly kind: string }): string[] {
 	return [`  throw new Error(${asciiJson(`${node.kind} has no record view, so a record engine cannot build it yet`)});`];
 }
 
-export function leafLiteralLines(typeExpr: string, textExpr: string, view: string, result: string): string[] {
-	return [`  return leafLiteral(${typeExpr}, ${textExpr}, ${view}) as unknown as ${result};`];
-}
-
 const LEAF_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'leafLeading', trailing: 'leafTrailing', inner: 'leafInner' };
 
 function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions | undefined): string[] {
@@ -199,8 +195,6 @@ function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions 
 	];
 }
 
-export const SETTERS = 'S';
-
 interface ViewKind {
 	readonly kind: string;
 	readonly kindId?: number;
@@ -208,7 +202,7 @@ interface ViewKind {
 }
 
 export class BuiltViewTable {
-	readonly #withs = new Map<number, string>();
+	readonly #withs = new Map<number, { readonly name: string; readonly kind: string }>();
 	readonly #leaves = new Map<number, { readonly name: string; readonly body: string }>();
 	readonly #required = new Map<number, string>();
 	readonly #widths = new Map<number, number>();
@@ -218,9 +212,21 @@ export class BuiltViewTable {
 		const kindId = viewKindId(node);
 		if (this.#withs.has(kindId)) throw new Error(`record views: ${node.kind} has two record builders that each write its setters`);
 		const name = `with${node.typeName}`;
-		this.#withs.set(kindId, name);
+		this.#withs.set(kindId, { name, kind: node.typeName });
 		this.#places.set(kindId, `[${places.join(', ')}]`);
-		return builtWithLines(name, node.kind, inputs, readers, setters);
+		return withLines(name, node.kind, inputs, readers, setters);
+	}
+
+	withNodeLines(): string[] {
+		return [
+			'export function withNode(node: object, setter: string, args: readonly unknown[]): unknown {',
+			'  const kind = (node as { readonly $type: number }).$type;',
+			'  switch (kind) {',
+			...[...this.#withs].sort(([a], [b]) => a - b).flatMap(([kindId, { name, kind }]) => [`    case ${kindId} /* ${kind} */:`, `      return ${name}(node, setter, args);`]),
+			'  }',
+			'  throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);',
+			'}'
+		];
 	}
 
 	width(node: ViewKind, layout: RecordLayout): void {
@@ -248,17 +254,15 @@ export class BuiltViewTable {
 		return { name, lines };
 	}
 
-	tableLines(noFullForm: readonly number[]): string[] {
+	tableLines(): string[] {
 		for (const [kindId, kind] of this.#required) {
 			if (!this.#withs.has(kindId)) throw new Error(`record views: a form builder writes ${kind} records, and ${kind} has no setters`);
 		}
 		const entries = (table: ReadonlyMap<number, string | number>) => [...table].sort(([a], [b]) => a - b).map(([kindId, value]) => ` ${kindId}: ${value}`).join(',');
 		return [
 			'export const builtViews: BuiltViews = Object.freeze({',
-			`  withs: Object.freeze({${entries(new Map([...this.#withs].map(([kindId, name]) => [kindId, `${SETTERS}.${name}`])))} }),`,
 			`  words: Object.freeze({${entries(this.#widths)} }),`,
 			`  places: Object.freeze({${entries(this.#places)} } as const),`,
-			...(noFullForm.length === 0 ? [] : [`  noFullForm: Object.freeze([${noFullForm.join(', ')}]),`]),
 			`  leaves: Object.freeze({${entries(new Map([...this.#leaves].map(([kindId, { name }]) => [kindId, name])))} })`,
 			'});'
 		];

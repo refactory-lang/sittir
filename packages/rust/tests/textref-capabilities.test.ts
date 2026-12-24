@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sharedEngine } from '@sittir/common/testing';
 import { LINK, readStored, sideOf, snapshotOf, writeTrivia, type Link } from '@sittir/common/utils';
-import { NO_READ_ROUTES, type NoReadRoute } from '../../common/src/handle.ts';
+import { dataOf, INPUT, NO_READ_ROUTES, type NoReadRoute } from '../../common/src/handle.ts';
 import type { ReadIdentity } from '../../common/src/read.ts';
 import { chunkOf, type CellFormat } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
@@ -520,7 +520,7 @@ describe("the check of a view's route, in arena storage", () => {
 		expect(() => check(value)).not.toThrow();
 		expect(() => check(moved(value, { $type: rust.kinds.Metavariable }))).toThrow(/no longer holds/);
 		for (const at of [{ ...coordinate, $site: [coordinate.$site[0], 1] }, { ...coordinate, $span: { ...coordinate.$span, start: coordinate.$span.start - 1 } }])
-			expect(() => check(moved(value, { $_layout: { at } }))).toThrow(/no longer holds/);
+			expect(() => check(moved(value, { [INPUT]: { ...dataOf(value as object), $_layout: { at } } }))).toThrow(/no longer holds/);
 	});
 
 	it('refuses a route that starts at another node than the root, and a built leaf whose cell names another text', () => {

@@ -3,13 +3,14 @@
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
 import { createEngine } from '@sittir/common';
+import { dataOf } from '@sittir/common/utils';
 
 const ts = await createEngine(typescript, { nodeStorage: 'object' });
 
 type Stored = Record<string, unknown>;
 
 function read(source: string): unknown {
-	return ts.parse(source, { depth: Infinity });
+	return dataOf(ts.parse(source, { depth: Infinity }));
 }
 
 function storedOfKind(node: unknown, kind: number): Stored | undefined {

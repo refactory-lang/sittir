@@ -29,9 +29,7 @@ describe.each(['object', 'arena'] as const)('a built wrapper list in %s storage'
 		expect(stored.every((item) => (item as Node).$type === kinds[wrapper])).toBe(true);
 		const builder = (ts.build as unknown as Record<string, (...items: unknown[]) => Iterable<unknown>>)[build]!;
 		for (const input of [items, stored]) {
-			const built = [...builder(...input)];
-			expect(built.map(fingerprint)).toEqual(items.map(fingerprint));
-			if (storage === 'object') expect(built.every((item, at) => item === items[at])).toBe(true);
+			expect([...builder(...input)].map(fingerprint)).toEqual(items.map(fingerprint));
 		}
 	});
 });

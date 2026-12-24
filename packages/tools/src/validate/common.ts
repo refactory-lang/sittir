@@ -844,10 +844,6 @@ export function materializeBuildInput(
 	return validationNodeStorage === 'arena' ? materializeHoldingTree(root, accessorOf, onAccessorThrow) : materialize(root, accessorOf, onAccessorThrow);
 }
 
-export function builtStorageOf(node: unknown, accessorOf: SlotAccessorOf): unknown {
-	return validationNodeStorage === 'arena' ? materialize(node, accessorOf) : node;
-}
-
 export function materializeDetached(
 	root: unknown,
 	accessorOf: SlotAccessorOf,
@@ -1573,10 +1569,10 @@ function writePlacedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeTo
 	const parentKind = opts.kindNameFromId?.(kind);
 	const reads = new Map(storedSlotValues(source as object, opts.accessorOf));
 	for (const [storage, held] of storedSlotValues(built, opts.accessorOf)) {
+		if (typeof held !== 'object' || held === null) continue;
 		const value = reads.get(storage);
 		const sources = [value].flat();
-		const items = Array.isArray(held) ? held : [held];
-		let placed: readonly unknown[] | undefined;
+		const items = [storedSlotRead(built, opts.accessorOf(kind).accessors[storage] ?? storage.slice(1), storage, Array.isArray(held))].flat();
 		for (let index = 0; index < items.length && index < sources.length; index++) {
 			const read = hydrateForConfig(sources[index] as ReadNodeLike, opts);
 			if (typeof read !== 'object' || read === null) continue;
@@ -1586,9 +1582,7 @@ function writePlacedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeTo
 			}
 			const from = isLeafLiteral(read) ? leafSources.get(read) : read;
 			const trivia = from === undefined ? undefined : groupSides(from, opts);
-			if (trivia === undefined) continue;
-			placed ??= [storedSlotRead(built, opts.accessorOf(kind).accessors[storage] ?? storage.slice(1), storage, Array.isArray(held))].flat();
-			writeTrivia(placed[index] as object, trivia);
+			if (trivia !== undefined) writeTrivia(items[index] as object, trivia);
 		}
 	}
 }

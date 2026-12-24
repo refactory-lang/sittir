@@ -25,8 +25,6 @@ import {
 	currentHandle,
 	admitChildren,
 	checkDelimited,
-	ownerView,
-	refuseParsedStub,
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
@@ -48,9 +46,7 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
-import * as O from './objects.js';
 import * as D from './data.js';
-import * as S from './setters.js';
 
 import { _delimited_buildBlockComment } from './data.js';
 
@@ -194,8 +190,7 @@ export function buildTokenRepetitionPatternText(
 ): LeafLiteral<T.TokenRepetitionPatternText.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.TokenRepetitionPatternText as const,
-		D.buildTokenRepetitionPatternText$text(text),
-		O.objectTokenRepetitionPatternText$view
+		D.buildTokenRepetitionPatternText$text(text)
 	) as unknown as LeafLiteral<T.TokenRepetitionPatternText.Bound['$type']>;
 }
 
@@ -739,8 +734,6 @@ export function buildEnumVariantList(...args: unknown[]) {
 }
 function _buildEnumVariantList(value?: Admit<T.EnumVariantListElements>): T.EnumVariantList.Bound {
 	const { _elements } = D.buildEnumVariantList$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_variant_list', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -841,8 +834,6 @@ export function buildFieldDeclarationList(...args: unknown[]) {
 }
 function _buildFieldDeclarationList(value?: Admit<T.FieldDeclarationListElements>): T.FieldDeclarationList.Bound {
 	const { _elements } = D.buildFieldDeclarationList$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_list', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -938,8 +929,6 @@ function _buildOrderedFieldDeclarationList(
 	value?: Admit<T.OrderedFieldDeclarationListElements>
 ): T.OrderedFieldDeclarationList.Bound {
 	const { _elements } = D.buildOrderedFieldDeclarationList$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'ordered_field_declaration_list', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -1362,8 +1351,6 @@ export function buildWhereClause(...args: unknown[]) {
 }
 function _buildWhereClause(value?: Admit<T.WherePredicates>): T.WhereClause.Bound {
 	const { _where_predicates } = D.buildWhereClause$data(value);
-	const listView = ownerView(_where_predicates, '_item');
-	if (listView.length === undefined) refuseParsedStub('_where_predicates');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'where_clause', { wherePredicates: _where_predicates });
 	const arena = engineArenaOf(handle);
@@ -1693,8 +1680,6 @@ export function buildTypeParameters(...args: unknown[]) {
 }
 function _buildTypeParameters(value: Admit<T.TypeParametersElements>): T.TypeParameters.Bound {
 	const { _elements } = D.buildTypeParameters$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameters', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -1973,8 +1958,6 @@ export function buildUseList(...args: unknown[]) {
 }
 function _buildUseList(value?: Admit<T.UseClauses>): T.UseList.Bound {
 	const { _use_clauses } = D.buildUseList$data(value);
-	const listView = ownerView(_use_clauses, '_item');
-	if (listView.length === undefined) refuseParsedStub('_use_clauses');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_list', { useClauses: _use_clauses });
 	const arena = engineArenaOf(handle);
@@ -2310,8 +2293,6 @@ export function buildTupleType(...args: unknown[]) {
 }
 function _buildTupleType(value: Admit<T.TupleTypeElements>): T.TupleType.Bound {
 	const { _elements } = D.buildTupleType$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -2537,8 +2518,6 @@ export function buildUseBounds(...args: unknown[]) {
 }
 function _buildUseBounds(value?: Admit<T.UseBoundsElements>): T.UseBounds.Bound {
 	const { _bounds } = D.buildUseBounds$data(value);
-	const listView = ownerView(_bounds, '_item');
-	if (listView.length === undefined) refuseParsedStub('_bounds');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_bounds', { bounds: _bounds });
 	const arena = engineArenaOf(handle);
@@ -2602,8 +2581,6 @@ export function buildTypeArguments(...args: unknown[]) {
 }
 function _buildTypeArguments(value: Admit<T.TypeArgumentsElements>): T.TypeArguments.Bound {
 	const { _elements } = D.buildTypeArguments$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_arguments', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -3103,8 +3080,6 @@ export function buildArguments(...args: unknown[]) {
 }
 function _buildArguments(value?: Admit<T.ArgumentsElements>): T.Arguments.Bound {
 	const { _elements } = D.buildArguments$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'arguments', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -3181,8 +3156,6 @@ export function buildTupleExpression(...args: unknown[]) {
 }
 function _buildTupleExpression(value: Admit<T.TupleExpressionElements>): T.TupleExpression.Bound {
 	const { _elements } = D.buildTupleExpression$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -3275,8 +3248,6 @@ export function buildFieldInitializerList(...args: unknown[]) {
 }
 function _buildFieldInitializerList(value?: Admit<T.FieldInitializerListElements>): T.FieldInitializerList.Bound {
 	const { _initializers } = D.buildFieldInitializerList$data(value);
-	const listView = ownerView(_initializers, '_item');
-	if (listView.length === undefined) refuseParsedStub('_initializers');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_initializer_list', { initializers: _initializers });
 	const arena = engineArenaOf(handle);
@@ -4134,8 +4105,6 @@ export function buildTuplePattern(...args: unknown[]) {
 }
 function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePattern.Bound {
 	const { _elements } = D.buildTuplePattern$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -4194,8 +4163,6 @@ export function buildSlicePattern(...args: unknown[]) {
 }
 function _buildSlicePattern(value?: Admit<T.Patterns>): T.SlicePattern.Bound {
 	const { _elements } = D.buildSlicePattern$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'slice_pattern', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -4385,11 +4352,9 @@ export function buildStringLiteral(config: T.StringLiteral.Config): T.StringLite
 }
 
 export function buildStringOpen(text: string): LeafLiteral<T.StringOpen.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.StringOpen as const,
-		D.buildStringOpen$text(text),
-		O.objectStringOpen$view
-	) as unknown as LeafLiteral<T.StringOpen.Bound['$type']>;
+	return leafLiteral(TSKindId.StringOpen as const, D.buildStringOpen$text(text)) as unknown as LeafLiteral<
+		T.StringOpen.Bound['$type']
+	>;
 }
 
 function leafStringOpen(
@@ -4511,11 +4476,10 @@ export function buildBlockComment(
 }
 
 export function buildIdentifier<const W extends string>(text: W): LeafLiteral<T.Identifier.Bound['$type'], W> {
-	return leafLiteral(
-		TSKindId.Identifier as const,
-		D.buildIdentifier$text(text),
-		O.objectIdentifier$view
-	) as unknown as LeafLiteral<T.Identifier.Bound['$type'], W>;
+	return leafLiteral(TSKindId.Identifier as const, D.buildIdentifier$text(text)) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type'],
+		W
+	>;
 }
 
 function leafIdentifier(
@@ -5963,11 +5927,9 @@ export function buildCharLiteralPlain(config: T.CharLiteralPlain.Config): T.Char
 }
 
 export function buildCharLiteralEmpty(text: string): LeafLiteral<T.CharLiteralEmpty.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.CharLiteralEmpty as const,
-		D.buildCharLiteralEmpty$text(text),
-		O.objectCharLiteralEmpty$view
-	) as unknown as LeafLiteral<T.CharLiteralEmpty.Bound['$type']>;
+	return leafLiteral(TSKindId.CharLiteralEmpty as const, D.buildCharLiteralEmpty$text(text)) as unknown as LeafLiteral<
+		T.CharLiteralEmpty.Bound['$type']
+	>;
 }
 
 function leafCharLiteralEmpty(
@@ -6915,8 +6877,7 @@ export function buildMatchArmBlockEnding(config: T.MatchArmBlockEnding.Config): 
 export function buildLineCommentExtraSlashes(text: string): LeafLiteral<T.LineCommentExtraSlashes.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.LineCommentExtraSlashes as const,
-		D.buildLineCommentExtraSlashes$text(text),
-		O.objectLineCommentExtraSlashes$view
+		D.buildLineCommentExtraSlashes$text(text)
 	) as unknown as LeafLiteral<T.LineCommentExtraSlashes.Bound['$type']>;
 }
 
@@ -6987,8 +6948,7 @@ export function buildLineCommentDocInner(value: Admit<T.DocComment>): T.LineComm
 export function buildLineCommentRegular(text: string): LeafLiteral<T.LineCommentRegular.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.LineCommentRegular as const,
-		D.buildLineCommentRegular$text(text),
-		O.objectLineCommentRegular$view
+		D.buildLineCommentRegular$text(text)
 	) as unknown as LeafLiteral<T.LineCommentRegular.Bound['$type']>;
 }
 
@@ -7059,8 +7019,7 @@ export function buildBlockCommentDocInner(value?: Admit<T.BlockCommentContent>):
 export function buildBlockCommentRegular(text: string): LeafLiteral<T.BlockCommentRegular.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.BlockCommentRegular as const,
-		D.buildBlockCommentRegular$text(text),
-		O.objectBlockCommentRegular$view
+		D.buildBlockCommentRegular$text(text)
 	) as unknown as LeafLiteral<T.BlockCommentRegular.Bound['$type']>;
 }
 
@@ -7953,8 +7912,6 @@ export function buildArrayExpressionList(...args: unknown[]) {
 }
 function _buildArrayExpressionList(value?: Admit<T.ArrayExpressionListElements>): T.ArrayExpressionList.Bound {
 	const { _elements } = D.buildArrayExpressionList$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_expression_list', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -7996,11 +7953,9 @@ export function buildFloatLiteral<const N extends string | number>(
 	text: N & NumericLiteral<N, false>
 ): LeafLiteral<T.FloatLiteral.Bound['$type']>;
 export function buildFloatLiteral(text: string | number): LeafLiteral<T.FloatLiteral.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.FloatLiteral as const,
-		D.buildFloatLiteral$text(text),
-		O.objectFloatLiteral$view
-	) as unknown as LeafLiteral<T.FloatLiteral.Bound['$type']>;
+	return leafLiteral(TSKindId.FloatLiteral as const, D.buildFloatLiteral$text(text)) as unknown as LeafLiteral<
+		T.FloatLiteral.Bound['$type']
+	>;
 }
 
 function leafFloatLiteral(
@@ -8036,11 +7991,9 @@ function leafFloatLiteral(
 }
 
 export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.StringContent as const,
-		D.buildStringContent$text(text),
-		O.objectStringContent$view
-	) as unknown as LeafLiteral<T.StringContent.Bound['$type']>;
+	return leafLiteral(TSKindId.StringContent as const, D.buildStringContent$text(text)) as unknown as LeafLiteral<
+		T.StringContent.Bound['$type']
+	>;
 }
 
 function leafStringContent(
@@ -8078,8 +8031,7 @@ function leafStringContent(
 export function buildRawStringLiteralContent(text: string): LeafLiteral<T.RawStringLiteralContent.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.RawStringLiteralContent as const,
-		D.buildRawStringLiteralContent$text(text),
-		O.objectRawStringLiteralContent$view
+		D.buildRawStringLiteralContent$text(text)
 	) as unknown as LeafLiteral<T.RawStringLiteralContent.Bound['$type']>;
 }
 
@@ -8160,11 +8112,9 @@ export function buildRawStringLiteralEnd(
 }
 
 export function buildDocComment(text: string): LeafLiteral<T.DocComment.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.DocComment as const,
-		D.buildDocComment$text(text),
-		O.objectDocComment$view
-	) as unknown as LeafLiteral<T.DocComment.Bound['$type']>;
+	return leafLiteral(TSKindId.DocComment as const, D.buildDocComment$text(text)) as unknown as LeafLiteral<
+		T.DocComment.Bound['$type']
+	>;
 }
 
 function leafDocComment(
@@ -8200,8 +8150,7 @@ function leafDocComment(
 export function buildBlockCommentContent(text: string): LeafLiteral<T.BlockCommentContent.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.BlockCommentContent as const,
-		D.buildBlockCommentContent$text(text),
-		O.objectBlockCommentContent$view
+		D.buildBlockCommentContent$text(text)
 	) as unknown as LeafLiteral<T.BlockCommentContent.Bound['$type']>;
 }
 
@@ -8467,8 +8416,6 @@ function _buildParametersElementsReceiverGroup(
 	value?: Admit<T.ParametersElements>
 ): T.ParametersElementsReceiverGroup.Bound {
 	const { _elements } = D.buildParametersElementsReceiverGroup$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters_elements_receiver_group', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -8482,11 +8429,9 @@ function _buildParametersElementsReceiverGroup(
 }
 
 export function buildErrorSentinel(text: string): LeafLiteral<T.ErrorSentinel.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.ErrorSentinel as const,
-		D.buildErrorSentinel$text(text),
-		O.objectErrorSentinel$view
-	) as unknown as LeafLiteral<T.ErrorSentinel.Bound['$type']>;
+	return leafLiteral(TSKindId.ErrorSentinel as const, D.buildErrorSentinel$text(text)) as unknown as LeafLiteral<
+		T.ErrorSentinel.Bound['$type']
+	>;
 }
 
 function leafErrorSentinel(
@@ -9583,245 +9528,6 @@ export const _factoryMap = {
 export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
-	withs: Object.freeze({
-		127: S.withShebang,
-		131: S.withMetavariable,
-		141: S.withIntegerLiteralDecimal,
-		142: S.withIntegerLiteralHex,
-		143: S.withIntegerLiteralBinary,
-		144: S.withIntegerLiteralOctal,
-		145: S.withCharLiteralPlain,
-		147: S.withCharLiteralEscapedSimple,
-		148: S.withCharLiteralEscapedUnicodeFixed,
-		149: S.withCharLiteralEscapedUnicodeBraced,
-		150: S.withCharLiteralEscapedHex,
-		151: S.withEscapeSequenceSimple,
-		152: S.withEscapeSequenceUnicodeFixed,
-		153: S.withEscapeSequenceUnicodeBraced,
-		154: S.withEscapeSequenceHex,
-		159: S.withRawStringLiteralStart,
-		161: S.withRawStringLiteralEnd,
-		176: S.withSourceFile,
-		179: S.withExpressionStatement,
-		181: S.withMacroRule,
-		184: S.withTokenBindingPattern,
-		185: S.withTokenRepetitionPattern,
-		188: S.withTokenRepetition,
-		189: S.withNonSpecialToken,
-		190: S.withAttributeItem,
-		191: S.withInnerAttributeItem,
-		192: S.withAttribute,
-		195: S.withDeclarationList,
-		197: S.withUnionItem,
-		198: S.withEnumItem,
-		199: S.withEnumVariantList,
-		200: S.withEnumVariant,
-		201: S.withFieldDeclarationList,
-		202: S.withFieldDeclaration,
-		203: S.withOrderedFieldDeclarationList,
-		204: S.withExternCrateDeclaration,
-		205: S.withConstItem,
-		206: S.withStaticItem,
-		207: S.withTypeItem,
-		208: S.withFunctionItem,
-		209: S.withFunctionSignatureItem,
-		210: S.withWhereClause,
-		212: S.withImplItem,
-		213: S.withTraitItem,
-		214: S.withAssociatedType,
-		215: S.withTraitBounds,
-		216: S.withHigherRankedTraitBound,
-		217: S.withRemovedTraitBound,
-		218: S.withTypeParameters,
-		219: S.withConstParameter,
-		220: S.withTypeParameter,
-		221: S.withLifetimeParameter,
-		222: S.withLetDeclaration,
-		223: S.withUseDeclaration,
-		225: S.withScopedUseList,
-		226: S.withUseList,
-		227: S.withUseAsClause,
-		228: S.withUseWildcard,
-		229: S.withParameters,
-		230: S.withSelfParameter,
-		231: S.withVariadicParameter,
-		232: S.withParameter,
-		233: S.withExternModifier,
-		234: S.withVisibilityModifier,
-		236: S.withBracketedType,
-		237: S.withLifetime,
-		238: S.withArrayType,
-		240: S.withTupleType,
-		242: S.withGenericFunction,
-		243: S.withGenericType,
-		244: S.withGenericTypeWithTurbofish,
-		245: S.withBoundedType,
-		246: S.withUseBounds,
-		247: S.withTypeArguments,
-		248: S.withTypeBinding,
-		249: S.withReferenceType,
-		252: S.withAbstractType,
-		253: S.withDynamicType,
-		256: S.withMacroInvocation,
-		260: S.withQualifiedIdentifier,
-		264: S.withUnaryExpression,
-		265: S.withTryExpression,
-		267: S.withBinaryExpression,
-		268: S.withAssignmentExpression,
-		269: S.withCompoundAssignmentExpr,
-		270: S.withTypeCastExpression,
-		271: S.withReturnExpression,
-		272: S.withYieldExpression,
-		273: S.withCallExpression,
-		274: S.withArguments,
-		276: S.withParenthesizedExpression,
-		277: S.withTupleExpression,
-		279: S.withStructExpression,
-		280: S.withFieldInitializerList,
-		281: S.withShorthandFieldInitializer,
-		282: S.withFieldInitializer,
-		283: S.withBaseFieldInitializer,
-		284: S.withIfExpression,
-		285: S.withLetCondition,
-		286: S.withLetChain,
-		288: S.withElseClause,
-		289: S.withMatchExpression,
-		290: S.withMatchBlock,
-		292: S.withLastMatchArm,
-		293: S.withMatchPattern,
-		294: S.withWhileExpression,
-		295: S.withLoopExpression,
-		296: S.withForExpression,
-		297: S.withConstBlock,
-		299: S.withClosureParameters,
-		300: S.withLabel,
-		301: S.withBreakExpression,
-		302: S.withContinueExpression,
-		303: S.withIndexExpression,
-		304: S.withAwaitExpression,
-		305: S.withFieldExpression,
-		306: S.withUnsafeBlock,
-		307: S.withAsyncBlock,
-		308: S.withGenBlock,
-		309: S.withTryBlock,
-		310: S.withBlock,
-		312: S.withGenericPattern,
-		313: S.withTuplePattern,
-		314: S.withSlicePattern,
-		315: S.withTupleStructPattern,
-		316: S.withStructPattern,
-		319: S.withMutPattern,
-		321: S.withRefPattern,
-		322: S.withCapturedPattern,
-		323: S.withReferencePattern,
-		327: S.withNegativeLiteral,
-		329: S.withStringLiteral,
-		330: S.withRawStringLiteral,
-		334: S.withLineComment,
-		337: S.withBlockComment,
-		339: S.withMacroRules,
-		340: S.withEnumVariantListElements,
-		341: S.withFieldDeclarationListElements,
-		342: S.withOrderedFieldDeclarationListElements,
-		343: S.withWherePredicates,
-		344: S.withTypeParametersElements,
-		345: S.withUseClauses,
-		346: S.withParametersElements,
-		347: S.withUseBoundsElements,
-		348: S.withTypeArgumentsElements,
-		349: S.withArgumentsElements,
-		350: S.withFieldInitializerListElements,
-		351: S.withPatterns,
-		352: S.withStructPatternElements,
-		353: S.withUseWildcardGroup,
-		354: S.withOrPatternElements,
-		359: S.withDynamicTypeElements,
-		360: S.withAbstractTypeElements,
-		361: S.withBoundedTypeElements,
-		362: S.withParenthesizedType,
-		363: S.withTupleTypeElements,
-		364: S.withSliceType,
-		369: S.withAttributedElement,
-		370: S.withArrayExpressionListElements,
-		371: S.withTupleExpressionElements,
-		374: S.withAttributeInput,
-		375: S.withClosureExpressionBlock,
-		376: S.withClosureExpressionExpr,
-		377: S.withReferenceExpressionRawConst,
-		378: S.withReferenceExpressionRawMut,
-		379: S.withReferenceExpressionMut,
-		380: S.withReferenceExpressionBare,
-		381: S.withImplItemPositiveClause,
-		382: S.withImplItemNegativeClause,
-		383: S.withVisibilityModifierPubScopeInPath,
-		384: S.withVisibilityModifierPubScope,
-		385: S.withVisibilityModifierPub,
-		386: S.withFunctionTypeTraitForm,
-		387: S.withFunctionTypeFnForm,
-		388: S.withWherePredicateLifetime,
-		389: S.withWherePredicateTypeBound,
-		390: S.withModItemExternal,
-		391: S.withModItemInline,
-		392: S.withPointerTypeConst,
-		393: S.withPointerTypeMut,
-		395: S.withRangeExpressionBounded,
-		396: S.withRangeExpressionLowerBounded,
-		397: S.withRangeExpressionUpperBounded,
-		398: S.withRangeExpressionUnbounded,
-		399: S.withExpressionStatementWithSemi,
-		400: S.withForeignModItemSemi,
-		401: S.withForeignModItemBody,
-		402: S.withMatchArmWithComma,
-		403: S.withMatchArmBlockEnding,
-		405: S.withLineCommentDocOuter,
-		406: S.withLineCommentDocInner,
-		407: S.withBlockCommentDocOuter,
-		408: S.withBlockCommentDocInner,
-		410: S.withParenTokenTreeMacro,
-		411: S.withBracketTokenTreeMacro,
-		412: S.withBraceTokenTreeMacro,
-		416: S.withDelimTokenTreeParen,
-		417: S.withDelimTokenTreeBracket,
-		418: S.withDelimTokenTreeBrace,
-		419: S.withFieldPatternShorthand,
-		420: S.withFieldPatternNamed,
-		421: S.withMacroDefinitionParen,
-		422: S.withMacroDefinitionBracket,
-		423: S.withMacroDefinitionBrace,
-		424: S.withRangePatternUpperBounded,
-		425: S.withRangePatternBounded,
-		426: S.withRangePatternLowerBounded,
-		427: S.withStructItemBrace,
-		428: S.withStructItemTuple,
-		429: S.withStructItemUnit,
-		430: S.withAttributedFieldDeclaration,
-		431: S.withAttributedEnumVariant,
-		432: S.withAttributedParameter,
-		433: S.withArgument,
-		434: S.withAttributedOrderedField,
-		435: S.withTypeArgument,
-		436: S.withMatchBlockArms,
-		437: S.withParenthesizedTraitBound,
-		441: S.withParenthesizedPattern,
-		443: S.withOrPatternList,
-		444: S.withOrPatternPrefix,
-		445: S.withTuplePatternElements,
-		446: S.withArrayExpressionRepeat,
-		447: S.withArrayExpressionList,
-		448: S.withAttributedTypeParameter,
-		449: S.withTraitInterfaceDeclarationBody,
-		450: S.withExtensionDeclarationBody,
-		451: S.withReceiverParameterDeclaration,
-		452: S.withAttributedParameterReceiver,
-		453: S.withParametersElementsReceiver,
-		454: S.withParametersElementsReceiverGroup,
-		488: S.withClosureParameter,
-		489: S.withConstPattern,
-		492: S.withMacroPattern,
-		493: S.withMacroType,
-		494: S.withMethodDeclaration,
-		496: S.withSignatureMethodDeclaration
-	}),
 	words: Object.freeze({
 		127: 4,
 		131: 4,

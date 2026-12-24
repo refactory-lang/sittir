@@ -1,5 +1,4 @@
 import type { EngineHandle } from './engine-scope.ts';
-import type { Held } from './handle.ts';
 import type { ListViewWrapper } from './list-fills.ts';
 
 export type DraftSteps = readonly [step: DraftStep, ...inner: DraftStep[]];
@@ -26,5 +25,3 @@ export interface DraftKind {
 }
 
 export type DraftKinds = Readonly<Record<number, DraftKind>>;
-
-export type DraftLeaves = Readonly<Record<number, (literal: Held, holder: Held) => object>>;

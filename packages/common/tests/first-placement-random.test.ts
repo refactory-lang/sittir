@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import rust from '../../rust/src/index.ts';
 import { updateDraft, withDraft } from '../src/with-draft.ts';
+import { repeatedUnder } from './support/stored-data.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Callback = (draft: any, build: any) => unknown;
@@ -86,18 +87,26 @@ function nodesOf(node: any, into: any[] = []): any[] {
 }
 
 // A draft gives a few built nodes to many places, changes some of them there and moves what it gave. The same draft
-// with a new node at every use says what the result must be. Object storage still keeps the placed node itself in every
-// slot it is put in, so there both are expected to fail.
+// with a new node at every use says what the result must be.
 describe.each(['object', 'arena'] as const)('random drafts that place built nodes several times, in %s storage', (nodeStorage) => {
 	let engine: any;
 	beforeAll(async () => void (engine = await rust.createEngine({ nodeStorage })));
 	afterAll(() => engine.dispose());
 
-	const placed = nodeStorage === 'object' ? it.fails : it;
 	const live = (): number => engine.diagnostics.arenaMemory?.()?.live ?? 0;
 	const call = (callee: any, ...args: any[]): any => engine.build.callExpression({ function: callee, arguments: args });
 	const comment = (text: string): any => engine.build.blockComment.docOuter(` ${text} `);
 	const commentOf = (node: any): any => node.$trivia.leading().find(isObject);
+	// An expired view of object storage refuses an update; it reads on from the data it holds.
+	const isExpired = (view: any): boolean => {
+		try {
+			if (nodeStorage === 'arena') flat(view);
+			else update(view, () => {});
+			return false;
+		} catch {
+			return true;
+		}
+	};
 
 	const build = ({ kind, name, commented }: Root): any => {
 		if (kind === 'comment') return comment(name);
@@ -142,14 +151,14 @@ describe.each(['object', 'arena'] as const)('random drafts that place built node
 		return [node, () => node];
 	};
 
-	const run = ({ updates, built }: Drawn, own: Own, callback: Callback): (() => any) => {
+	const run = ({ updates, built }: Drawn, own: Own, callback: Callback): readonly [made: () => any, others: readonly any[]] => {
 		const [node, read] = receiver(built, own);
 		if (updates) {
 			update(node, callback);
-			return read;
+			return [read, []];
 		}
 		const made = own(edited(node, callback));
-		return () => made;
+		return [() => made, [node]];
 	};
 
 	const rounds = (seed: number, check: (drawn: Drawn, own: Own, random: Random) => void): void => {
@@ -164,12 +173,12 @@ describe.each(['object', 'arena'] as const)('random drafts that place built node
 		}
 	};
 
-	placed.each([1, 2])('print what new nodes would, and leave each node at its first place (seed %i)', (seed) => {
+	it.each([1, 2])('print what new nodes would, and leave each node at its first place (seed %i)', (seed) => {
 		rounds(seed, (drawn, own, random) => {
 			const { roots, updates, built } = drawn;
 			const about = JSON.stringify(drawn);
 			const news: { readonly root: number; readonly node: any }[] = [];
-			const wanted = run(drawn, own, editOf(drawn, (root) => {
+			const [wanted] = run(drawn, own, editOf(drawn, (root) => {
 				const node = own(build(roots[root]!));
 				news.push({ root, node });
 				return node;
@@ -177,7 +186,7 @@ describe.each(['object', 'arena'] as const)('random drafts that place built node
 			const given = roots.map((root) => own(build(root)));
 			const texts = given.map(flat);
 			const inside = given.map((node, root) => insideOf(node, roots[root]!));
-			const made = run(drawn, own, editOf(drawn, (root) => given[root]));
+			const [made, others] = run(drawn, own, editOf(drawn, (root) => given[root]));
 			expect(flat(made()), about).toBe(flat(wanted()));
 
 			const [there, here] = [nodesOf(wanted()), nodesOf(made())];
@@ -186,16 +195,16 @@ describe.each(['object', 'arena'] as const)('random drafts that place built node
 				const first = rootAt.indexOf(root);
 				expect(here.flatMap((place, at) => (isAt(node, place) ? [at] : [])), about).toEqual(first < 0 ? [] : [first]);
 				expect(flat(node), about).toBe(first < 0 ? texts[root] : flat(here[first]));
-				let read: string;
-				try {
-					read = flat(inside[root]);
-				} catch {
+				if (isExpired(inside[root])) {
 					expect(roots[root]!.kind === 'array' || flat(node) !== texts[root], `${about}: refused what was read from node ${root}`).toBe(true);
 					continue;
 				}
 				const place = insideOf(first < 0 ? node : here[first], roots[root]!);
-				expect([read, isAt(inside[root], place)], about).toEqual([flat(place), true]);
+				expect([flat(inside[root]), isAt(inside[root], place)], about).toEqual([flat(place), true]);
 			}
+
+			const alone = given.filter((_, root) => !rootAt.includes(root));
+			if (nodeStorage === 'object') expect(repeatedUnder(made(), ...others, ...alone), `${about}: data in two places`).toEqual([]);
 
 			for (let turn = 0; turn < 3 && (built || !updates); turn++) {
 				const trees = [nodesOf(wanted()), nodesOf(made())];
@@ -208,7 +217,7 @@ describe.each(['object', 'arena'] as const)('random drafts that place built node
 		});
 	});
 
-	placed.each([1, 2])('move nothing when they throw part-way (seed %i)', (seed) => {
+	it.each([1, 2])('move nothing when they throw part-way (seed %i)', (seed) => {
 		let threw = 0;
 		rounds(seed, (drawn, own, random) => {
 			const { roots, updates, built } = drawn;

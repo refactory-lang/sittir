@@ -34,6 +34,7 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 			strict: loaders.strict ?? (async () => strict)
 		},
 		draftBuilders: async () => ({}),
+		setters: async () => ({}),
 		trivia: { kindName: () => undefined, kinds: new Set<string>(), innerGaps: {} },
 		rootKinds: [1],
 		createNative: (opts?: { options?: FakeRenderOptions }) => {
@@ -57,7 +58,7 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 			natives.push(native);
 			return native;
 		},
-		wrap: (root: object, tree: object) => ({ ...root, wrappedWith: tree })
+		view: (data: object, handle: { readonly current: object }) => ({ ...data, shownIn: handle.current })
 	};
 	return {
 		language: {
@@ -165,9 +166,10 @@ describe('createEngine', () => {
 		expect(String(b.render(b.build.leaf('n')))).toBe('Bn');
 	});
 
-	it('parses through the native engine and wraps the root with its tree', async () => {
+	it('parses through the native engine and shows the root as a node of the engine', async () => {
 		const e = await engineOf();
-		expect(e.parse('src')).toEqual({ $type: 1, text: 'src', wrappedWith: { source: 'src' } });
+		const { shownIn, ...root } = e.parse('src');
+		expect([shownIn === e, root]).toEqual([true, { $type: 1, text: 'src' }]);
 	});
 
 	it('disposes its native engine', async () => {

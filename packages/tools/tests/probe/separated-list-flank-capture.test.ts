@@ -5,12 +5,8 @@
  * merged from the former `object_type_content_comma`/`_semi` split by the
  * plan's Task 7. Three concerns:
  *
- * - Wire capture (the `_delimiter` bitflag: leading = 1, trailing = 2): the
- *   `wrap-separated-list-emit` unit tests only assert the EMITTED SOURCE
- *   contains the expected calls; this exercises the actual generated
- *   `wrapObjectTypeContent` against a real parse, locking in the
- *   span-comparison mechanism's runtime correctness (see
- *   `emitSeparatedListWrap`'s doc comment, codegen/src/emitters/wrap.ts).
+ * - Capture (the `_delimiter` bitflag: leading = 1, trailing = 2): what a
+ *   read of a real parse stores for the delimiters its source writes.
  * - Render (Task 5/7's `emitListSlot`/`buildSeparatorKindMatchLines`): a
  *   real production bug here (a hardcoded space silently dropping every
  *   separator) was found and fixed only by Task 7's manual `probe-kind`

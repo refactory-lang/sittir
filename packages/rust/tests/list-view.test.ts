@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import rust from '../src/index.ts';
 import { createEngine } from '@sittir/common';
 import { Delimiter } from '@sittir/common/utils';
+import { dataOf } from '../../common/src/handle.ts';
 
 const rs = await createEngine(rust);
 const objects = await createEngine(rust, { nodeStorage: 'object' });
@@ -65,9 +66,9 @@ describe('a parameter branch keeps its ordinary list as a ReadonlyArray of the i
 	});
 
 	it('arrives with its list node already read, so sizing the view reads nothing more', () => {
-		const list = listOf(parametersOf(functionOf('fn f(a: i32, b: i32) {}\n', objects))) as unknown as Record<string, unknown>;
+		const list = listOf(parametersOf(functionOf('fn f(a: i32, b: i32) {}\n', objects)));
 		expect(list).not.toHaveProperty('$parentHandle');
-		expect(list._item).toHaveLength(2);
+		expect((dataOf(list) as { readonly _item: unknown })._item).toHaveLength(2);
 	});
 
 	it('reads an empty parameter branch with no list', () => {
@@ -109,5 +110,34 @@ describe('a slot that holds a list takes its builder arguments', () => {
 		const [a, b] = listOf(params);
 		expect(params.$with.elements(rs.build.parametersElements(b!, a!)).$render()).toBe('(b: i32, a: i32)');
 		expect(params.$with.elements().$render()).toBe('()');
+	});
+});
+
+describe.each([
+	['object', objects],
+	['arena', rs]
+] as const)('one item of a list in %s storage', (_, engine) => {
+	const { build, kinds } = engine as any;
+	const call = (name: string) => build.callExpression({ function: build.identifier(name), arguments: [] });
+	const parsed = (kind: string): any => (engine.parse('fn f() { g(a, [p(1), q(2)]); }') as any).$query().$descendants.ofType(kinds[kind]).at(0);
+
+	it.each([
+		['built', () => build.arrayExpressionList(build.arrayExpressionListElements(call('p'), call('q')))],
+		['parsed', () => parsed('ArrayExpressionList')]
+	])('is one node through its owner and through the list the owner holds: %s', (_, make) => {
+		const owner = make();
+		const elements = owner.elements();
+		expect([owner.length, elements.length]).toEqual([2, 2]);
+		for (const at of [0, 1]) expect(elements[at]).toBe(owner[at]);
+	});
+
+	it.each([
+		['built', () => build.argumentsElements(call('p'), call('q'))],
+		['parsed', () => parsed('ArgumentsElements')]
+	])('is one node as an item and as the content of the wrapper around it: %s', (_, make) => {
+		const list = make();
+		const wrappers = list.items();
+		expect(wrappers.map(({ $type }: any) => $type)).toEqual([kinds.Argument, kinds.Argument]);
+		for (const at of [0, 1]) expect(wrappers[at].expression()).toBe(list[at]);
 	});
 });

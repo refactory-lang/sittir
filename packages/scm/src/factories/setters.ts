@@ -36,7 +36,7 @@ function buildProgram$patch(source: object, ...args: unknown[]): T.Program.Bound
 	const node = setSlots(source, TSKindId.Program as const, [{ at: 0, key: '_definitions', value: _definitions }]);
 	return node as unknown as T.Program.Bound;
 }
-export function withProgram(node: object, setter: string, args: readonly unknown[]): unknown {
+function withProgram(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'definitions':
@@ -55,7 +55,7 @@ function buildEscapeSequence$patch(source: object, input: string, affix: boolean
 	const node = setSlots(source, TSKindId.EscapeSequence as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.EscapeSequence.Bound;
 }
-export function withEscapeSequence(node: object, setter: string, args: readonly unknown[]): unknown {
+function withEscapeSequence(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -74,7 +74,7 @@ function buildCapture$patch(source: object, value: Admit<T.ImmediateIdentifier>)
 	const node = setSlots(source, TSKindId.Capture as const, [{ at: 0, key: '_name', value: _name }]);
 	return node as unknown as T.Capture.Bound;
 }
-export function withCapture(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCapture(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -93,7 +93,7 @@ function _buildString$patch(source: object, value?: Admit<T.StringContent>): T.S
 	const node = setSlots(source, TSKindId.String as const, [{ at: 0, key: '_string_content', value: _string_content }]);
 	return node as unknown as T.String.Bound;
 }
-export function withString(node: object, setter: string, args: readonly unknown[]): unknown {
+function withString(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'stringContent':
@@ -146,7 +146,7 @@ function _buildImmediateString$patch(source: object, value?: Admit<T.StringConte
 	]);
 	return node as unknown as T.ImmediateString.Bound;
 }
-export function withImmediateString(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImmediateString(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'stringContent':
@@ -199,7 +199,7 @@ function buildStringContent$patch(source: object, ...args: unknown[]): T.StringC
 	const node = setSlots(source, TSKindId.StringContent as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.StringContent.Bound;
 }
-export function withStringContent(node: object, setter: string, args: readonly unknown[]): unknown {
+function withStringContent(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'contents':
@@ -220,7 +220,7 @@ function buildParameters$patch(source: object, ...args: unknown[]): T.Parameters
 	const node = setSlots(source, TSKindId.Parameters as const, [{ at: 0, key: '_elements', value: _elements }]);
 	return node as unknown as T.Parameters.Bound;
 }
-export function withParameters(node: object, setter: string, args: readonly unknown[]): unknown {
+function withParameters(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
@@ -239,7 +239,7 @@ function buildComment$patch(source: object, input: string, affix: boolean = true
 	const node = setSlots(source, TSKindId.Comment as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.Comment.Bound;
 }
-export function withComment(node: object, setter: string, args: readonly unknown[]): unknown {
+function withComment(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -301,7 +301,7 @@ function buildList$set(
 		}
 	}
 }
-export function withList(node: object, setter: string, args: readonly unknown[]): unknown {
+function withList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'definitions':
@@ -369,7 +369,7 @@ function buildGrouping$set(
 		}
 	}
 }
-export function withGrouping(node: object, setter: string, args: readonly unknown[]): unknown {
+function withGrouping(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'groupingGroups':
@@ -445,7 +445,7 @@ function buildMissingNode$set(
 		}
 	}
 }
-export function withMissingNode(node: object, setter: string, args: readonly unknown[]): unknown {
+function withMissingNode(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -513,7 +513,7 @@ function buildAnonymousNode$set(
 		}
 	}
 }
-export function withAnonymousNode(node: object, setter: string, args: readonly unknown[]): unknown {
+function withAnonymousNode(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -581,7 +581,7 @@ function buildFieldDefinition$set(
 		}
 	}
 }
-export function withFieldDefinition(node: object, setter: string, args: readonly unknown[]): unknown {
+function withFieldDefinition(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -604,7 +604,7 @@ function buildNegatedField$patch(source: object, value: Admit<T.Identifier>): T.
 	const node = setSlots(source, TSKindId.NegatedField as const, [{ at: 0, key: '_identifier', value: _identifier }]);
 	return node as unknown as T.NegatedField.Bound;
 }
-export function withNegatedField(node: object, setter: string, args: readonly unknown[]): unknown {
+function withNegatedField(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'identifier':
@@ -708,7 +708,7 @@ function buildPredicate$set(
 		}
 	}
 }
-export function withPredicate(node: object, setter: string, args: readonly unknown[]): unknown {
+function withPredicate(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'prefix':
@@ -777,7 +777,7 @@ function buildListElementQuantifier$patch(
 	]);
 	return node as unknown as T.ListElementQuantifier.Bound;
 }
-export function withListElementQuantifier(node: object, setter: string, args: readonly unknown[]): unknown {
+function withListElementQuantifier(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'quantifier':
@@ -844,7 +844,7 @@ function buildGroupExpressionArm$set(
 		}
 	}
 }
-export function withGroupExpressionArm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withGroupExpressionArm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'left':
@@ -920,7 +920,7 @@ function buildNamedNodeExpressionArm$set(
 		}
 	}
 }
-export function withNamedNodeExpressionArm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withNamedNodeExpressionArm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'left':
@@ -989,7 +989,7 @@ function buildGroupingGroup$set(
 		}
 	}
 }
-export function withGroupingGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withGroupingGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'groupExpression':
@@ -1076,7 +1076,7 @@ function buildNamedNodePlain$set(
 		}
 	}
 }
-export function withNamedNodePlain(node: object, setter: string, args: readonly unknown[]): unknown {
+function withNamedNodePlain(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
@@ -1191,7 +1191,7 @@ function buildNamedNodeSupertyped$set(
 		}
 	}
 }
-export function withNamedNodeSupertyped(node: object, setter: string, args: readonly unknown[]): unknown {
+function withNamedNodeSupertyped(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'supertype':
@@ -1281,7 +1281,7 @@ function buildNamedNodeGroupChildren$set(
 		}
 	}
 }
-export function withNamedNodeGroupChildren(node: object, setter: string, args: readonly unknown[]): unknown {
+function withNamedNodeGroupChildren(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'anchor':
@@ -1388,7 +1388,7 @@ function buildNamedNodeGroupAnchoredLast$set(
 		}
 	}
 }
-export function withNamedNodeGroupAnchoredLast(node: object, setter: string, args: readonly unknown[]): unknown {
+function withNamedNodeGroupAnchoredLast(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'anchor':
@@ -1415,4 +1415,57 @@ export function withNamedNodeGroupAnchoredLast(node: object, setter: string, arg
 			);
 	}
 	throw new Error(`named_node_group_anchored_last has no $with.${setter}`);
+}
+
+export function withNode(node: object, setter: string, args: readonly unknown[]): unknown {
+	const kind = (node as { readonly $type: number }).$type;
+	switch (kind) {
+		case 1 /* EscapeSequence */:
+			return withEscapeSequence(node, setter, args);
+		case 12 /* Comment */:
+			return withComment(node, setter, args);
+		case 33 /* Program */:
+			return withProgram(node, setter, args);
+		case 39 /* Capture */:
+			return withCapture(node, setter, args);
+		case 40 /* String */:
+			return withString(node, setter, args);
+		case 41 /* ImmediateString */:
+			return withImmediateString(node, setter, args);
+		case 42 /* StringContent */:
+			return withStringContent(node, setter, args);
+		case 43 /* Parameters */:
+			return withParameters(node, setter, args);
+		case 44 /* List */:
+			return withList(node, setter, args);
+		case 45 /* Grouping */:
+			return withGrouping(node, setter, args);
+		case 46 /* MissingNode */:
+			return withMissingNode(node, setter, args);
+		case 47 /* AnonymousNode */:
+			return withAnonymousNode(node, setter, args);
+		case 50 /* FieldDefinition */:
+			return withFieldDefinition(node, setter, args);
+		case 51 /* NegatedField */:
+			return withNegatedField(node, setter, args);
+		case 52 /* Predicate */:
+			return withPredicate(node, setter, args);
+		case 54 /* ListElementQuantifier */:
+			return withListElementQuantifier(node, setter, args);
+		case 56 /* GroupExpressionArm */:
+			return withGroupExpressionArm(node, setter, args);
+		case 57 /* NamedNodeExpressionArm */:
+			return withNamedNodeExpressionArm(node, setter, args);
+		case 58 /* GroupingGroup */:
+			return withGroupingGroup(node, setter, args);
+		case 61 /* NamedNodePlain */:
+			return withNamedNodePlain(node, setter, args);
+		case 62 /* NamedNodeSupertyped */:
+			return withNamedNodeSupertyped(node, setter, args);
+		case 63 /* NamedNodeGroupChildren */:
+			return withNamedNodeGroupChildren(node, setter, args);
+		case 64 /* NamedNodeGroupAnchoredLast */:
+			return withNamedNodeGroupAnchoredLast(node, setter, args);
+	}
+	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
 }

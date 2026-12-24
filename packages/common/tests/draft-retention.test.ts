@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
+import { EXPIRED_VIEW } from '../src/handle.ts';
 
 function counts<T>(fixture: string): T {
 	const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fileURLToPath(new URL(`./fixtures/${fixture}`, import.meta.url))], {
@@ -46,4 +47,22 @@ it('nothing holds the read an update replaced whole once the updated tree is rel
 
 it.fails.each(['object', 'arena'])('an updated tree holds nothing of the read it replaced whole once it has rendered, in %s storage', (storage) => {
 	expect(updated().replaced[storage]).toBe(0);
+}, 120_000);
+
+interface KeptChild {
+	readonly left: number;
+	readonly held: number;
+	readonly reads: readonly string[];
+	readonly refused: readonly string[];
+	readonly updated: readonly string[];
+	readonly inOneRun: readonly string[];
+}
+
+const NOT_KEPT = '$update: the tree this node was read from was released, or collected because nothing kept its root: keep the root as long as you edit through its children';
+
+it('a child kept from a tree of object storage does not keep the tree: it reads on, and $update through it asks for the root', () => {
+	const { trees, report } = counts<{ readonly trees: number; readonly report: Readonly<Record<string, KeptChild>> }>('child-of-collected-tree.mts');
+	const [body, edited] = ['{ one; two; }', '{ one; two; three; }'];
+	const kept = (whole: string): KeptChild => ({ left: 0, held: trees, reads: [`${body} two;`], refused: [NOT_KEPT], updated: [`updated: ${whole} ${edited}`], inOneRun: ['updated', EXPIRED_VIEW] });
+	expect(report).toEqual({ built: kept('fn a()'), edited: kept('fn b()'), parsed: kept('fn a()') });
 }, 120_000);

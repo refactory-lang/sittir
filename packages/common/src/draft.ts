@@ -1,7 +1,7 @@
 import type { AnyUntypedNode, QuerySlots } from '@sittir/types';
 import { admitEngines, currentHandle, inEngine, isLive, type EngineHandle } from './engine-scope.ts';
-import type { DraftKind, DraftKinds, DraftLeaves } from './draft-kinds.ts';
-import { leafLiteral, type LeafLiteral, type LeafView } from './leaf-literal.ts';
+import type { DraftKind, DraftKinds } from './draft-kinds.ts';
+import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { changeCount, optionSetter } from './handle.ts';
 import { nodeText, sidesOf, slotOf } from './node-data.ts';
 import { Source } from './source.ts';
@@ -88,7 +88,6 @@ Object.setPrototypeOf(DraftNode.prototype, members);
 export class DraftSession {
 	readonly #querySlots: QuerySlots;
 	readonly #kinds: DraftKinds;
-	readonly #leaves: DraftLeaves;
 	readonly #handle: DraftHandle;
 	readonly #refuseTexts: TextCheck | undefined;
 	#engine: EngineHandle | undefined;
@@ -100,9 +99,7 @@ export class DraftSession {
 		this.#engine = engine;
 		this.#refuseTexts = refuseTexts;
 		this.#querySlots = engine.querySlots;
-		const { draftKinds, draftLeaves } = builders as { readonly draftKinds?: DraftKinds; readonly draftLeaves?: DraftLeaves };
-		this.#kinds = draftKinds ?? {};
-		this.#leaves = draftLeaves ?? {};
+		this.#kinds = (builders as { readonly draftKinds?: DraftKinds }).draftKinds ?? {};
 		const live = (): EngineHandle => this.#live();
 		this.#handle = {
 			session: this,
@@ -163,7 +160,7 @@ export class DraftSession {
 	}
 
 	literal({ kind, text }: DraftLeafData, handle: EngineHandle): LeafLiteral {
-		return leafLiteral(kind, text, this.#leaves[kind] as LeafView | undefined, handle);
+		return leafLiteral(kind, text, handle);
 	}
 
 	kindOf(kind: number): DraftKind | undefined {

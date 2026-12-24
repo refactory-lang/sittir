@@ -44,6 +44,14 @@ export interface TriviaFacts<Kind extends number = number> {
 	 * Inside an inner gap such a unit owns sides; an anonymous token does not.
 	 */
 	readonly namedUnits: ReadonlySet<number>;
+	/**
+	 * Engine plumbing, not for callers: the kind ids of the trivia whose slots
+	 * leave part of its text out, such as a C# directive, whose blanks and
+	 * whose own comment are in none of them. An entry of such a kind keeps the
+	 * source it was read from wherever it is placed. Absent when the grammar
+	 * has none.
+	 */
+	readonly noFullForm?: ReadonlySet<number>;
 	readonly whitespace?: { readonly run: RegExp; readonly kindIdByText: { readonly [text: string]: number } };
 	readonly comment?: ((text: string) => AnyUntypedNode) | undefined;
 	readonly spelled?: readonly SpelledTrivia[];
@@ -126,10 +134,10 @@ export interface NodeMethods {
 	toJSON(): never;
 	/**
 	 * Whether `other` is this node, by address: a node a query returns and the node an accessor returns for the same
-	 * position are `$equals` though they may be two objects, and two placements of one spelling are not. A built node of
-	 * object construction, and a node built but not yet placed, equal only themselves, and so does a copy of a node (a
-	 * spread or `Object.assign` of it). In arena storage a node whose owner was released or whose engine was disposed
-	 * equals only itself; in object storage it still equals the other views of its site. Never throws.
+	 * position are `$equals` though they may be two objects, and so are a built node and the first place it was put in.
+	 * Two placements of one spelling are not. A copy of a node (a spread or `Object.assign` of it) equals only itself. In
+	 * arena storage a node whose owner was released or whose engine was disposed equals only itself; in object storage it
+	 * still equals the other views of its site. Never throws.
 	 *
 	 * @param other - Any value.
 	 * @returns `true` when `other` names the same node of the same engine, of the same kind.
@@ -291,6 +299,8 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	readonly records: () => Promise<object>;
 	/** Loads the draft builders, which a callback's `build` builds through. */
 	readonly draftBuilders: () => Promise<object>;
+	/** Loads the setters, which a node's `$with` calls. */
+	readonly setters: () => Promise<object>;
 	readonly trivia: TriviaFacts<API['kindId']>;
 	/** The kinds of the grammar's root, stamped at generation. */
 	readonly rootKinds: readonly number[];
@@ -303,6 +313,8 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	createNative(options?: NativeEngineOptions<API['options']>): NativeLanguageEngine<API>;
 	wrap(root: unknown, tree: unknown): API['root'];
 	hydrate(node: unknown, tree: unknown): unknown;
+	/** The node an engine's object storage shows for `data`, reached by `route` from its tree's root; `given` and `contents` are what a builder was given for a list it shows. */
+	view(data: object, handle: unknown, route: unknown, given?: unknown, contents?: unknown): object;
 	readonly portable?: PortableRows;
 	/** Loads the language's portable build table; a language with no bindings has none. */
 	readonly portableBuild?: () => Promise<PortableBuildTable>;
@@ -449,8 +461,8 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * The builders of this engine's mode, each returning a node this engine built. A builder reads its input while it
 	 * builds, so an accessor on that input (a getter, or a proxy's trap) runs inside the build. An accessor may build
 	 * further input, but one that releases or keeps a node or writes a side is unsupported: in arena storage a build's
-	 * refusal can't account for it. In arena storage, opening or closing a scope, or calling `render` or `create` with a
-	 * build callback, from inside a build throws.
+	 * refusal can't account for it. Opening a scope, or calling `render` or `create` with a build callback, from inside a
+	 * build throws, and in arena storage so does closing a scope.
 	 */
 	readonly build: BuildSurface<API, M>;
 	readonly is: API['is'];
@@ -513,8 +525,8 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * and left open is closed when the callback ends, as `using` would close it.
 	 *
 	 * @throws When `node` was built by another engine, and when it is a built record that was released, as a commit
-	 * scope's close releases the records it did not keep. What a build callback throws, and, in arena storage, a
-	 * build callback called while a build is running.
+	 * scope's close releases the records it did not keep. What a build callback throws, and a build callback called
+	 * while a build is running.
 	 */
 	readonly render: RenderCall<API, NodeInput<API>> & RenderCall<API, StoredInput<API> | RenderBuilder<API, M> | SnapshotInput<API>>;
 	/**
@@ -527,7 +539,7 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * so is a node it placed into that. A scope `fn` opened and left open is closed when `fn` ends, as `using` would
 	 * close it.
 	 *
-	 * @throws What `fn` throws, and, in arena storage, when called while a build is running.
+	 * @throws What `fn` throws, and when called while a build is running.
 	 */
 	readonly create: (path: string, fn: (build: BuildSurface<API, M>) => RootInput<API>) => Pending;
 	/**
@@ -545,10 +557,11 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * Releases what a builder result holds, a `$with` result included, as its `[Symbol.dispose]` does. Under record
 	 * construction a result holds its record until it is placed into a parent or a side, and a built
 	 * leaf holds the records written to its sides until it is placed; a node already placed, read,
-	 * parsed or released, and any node of object construction, holds nothing, so its release does
-	 * nothing. A record nothing holds any more is freed with every child only it held, and a read
-	 * through a node whose memory was freed throws. A result dropped without a release keeps its
-	 * record until the engine is disposed.
+	 * parsed or released holds nothing, so its release does nothing. A record nothing holds any more
+	 * is freed with every child only it held, and a read through a node whose memory was freed throws.
+	 * A result dropped without a release keeps its record until the engine is disposed. Under object
+	 * construction a result dropped without a release stays in memory until the synchronous run that
+	 * built it ends, and a release lets go of it at once. The node itself reads on.
 	 *
 	 * @throws When `node` was built by another engine.
 	 */
@@ -558,10 +571,10 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * engine builds or edits while the scope is the innermost one open, and each built leaf whose sides hold records,
 	 * is released when the scope closes, except the nodes its `keep` keeps. Scopes nest, and a close releases only its
 	 * own scope's nodes. Parsed trees are left alone. Under object construction a scope holds nothing, so its close
-	 * does nothing and its `keep` returns what it is given.
+	 * does nothing and its `keep` returns what it is given. A node built before the scope opened stays a node of its
+	 * own: one built inside the scope gets a copy of it.
 	 *
-	 * @throws When the engine is disposed, and under record construction while a build is running, as from an
-	 * accessor on a builder's input.
+	 * @throws When the engine is disposed, and while a build is running, as from an accessor on a builder's input.
 	 */
 	readonly scope: () => CommitScope;
 	/** Releases the native engine; `using` invokes the same cleanup at scope exit. */

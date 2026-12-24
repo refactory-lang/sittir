@@ -2,6 +2,7 @@ import type { KindMembership, StructureRow, StructureTable } from '@sittir/types
 
 export interface NamedMembership extends KindMembership {
 	readonly nameOf?: (kind: number) => string | undefined;
+	readonly view?: (data: object) => object;
 }
 import { checkArms } from './arm-check.ts';
 import { rejectBareText } from './runtime.ts';
@@ -10,9 +11,11 @@ import { isNodeValue } from './utils.ts';
 import { isCoordinate } from './read.ts';
 import { sourceOf } from './source-stamp.ts';
 import { isArenaNode } from './built-arena.ts';
+import { dataOf } from './handle.ts';
+import { isTypedNode } from './stored-slot.ts';
 
 export function verifyStructure(value: unknown, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
-	if (typeof value === 'object' && value !== null && !seen.has(value) && !isArenaNode(value)) verifyNode(value as Record<string, unknown>, table, membership, seen);
+	if (typeof value === 'object' && value !== null && !seen.has(dataOf(value)) && !isArenaNode(value)) verifyNode(dataOf(value) as Record<string, unknown>, table, membership, seen);
 }
 
 function verifyNode(node: Record<string, unknown>, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
@@ -29,9 +32,9 @@ function verifyBuilt(value: unknown, table: StructureTable, membership: NamedMem
 		for (const item of value) verifyBuilt(item, table, membership, seen);
 		return;
 	}
-	if (typeof value !== 'object' || value === null || seen.has(value)) return;
-	const node = value as Record<string, unknown>;
-	if (sourceOf(node) === Source.Factory) verifyNode(node, table, membership, seen);
+	if (typeof value !== 'object' || value === null) return;
+	const node = dataOf(value) as Record<string, unknown>;
+	if (!seen.has(node) && sourceOf(node) === Source.Factory) verifyNode(node, table, membership, seen);
 }
 
 export function checkHoisted(row: StructureRow, property: string, values: readonly unknown[], membership: NamedMembership): void {
@@ -68,7 +71,7 @@ function placementMisfit(value: unknown, [foldId, held]: readonly [fold: number,
 	if (fold === undefined || typeof value !== 'object' || value === null || isCoordinate(value)) return undefined;
 	const type = (value as { $type?: unknown }).$type;
 	if (typeof type !== 'number' || !membership.isMember(foldId, type)) return undefined;
-	const node = value as Readonly<Record<string, unknown>>;
+	const node = (isTypedNode(value) ? value : (membership.view?.(value) ?? value)) as Readonly<Record<string, unknown>>;
 	let misfit: string | undefined;
 	for (const name of held) {
 		const reads = fold.narrowings?.find(([narrowing]) => narrowing === name)?.[1];

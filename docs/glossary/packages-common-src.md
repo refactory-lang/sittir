@@ -6,7 +6,7 @@ Loads a language's hooks once per descriptor object: later engines for the same 
 
 ### `packages/common/src/create-engine.ts::loadBuilders`
 
-Loads one of a language's builder modules an engine needs beside its namespace: the record builders for an engine storing records, and the draft builders for every engine, since a callback's `build` cannot wait for a load. A failure names the module and the language and carries the original error as its `cause`.
+Loads one of a language's modules an engine needs beside its namespace: the record builders for an engine storing records, and for every engine the setters and the draft builders, since neither a `$with` nor a callback's `build` can wait for a load. A failure names the module and the language and carries the original error as its `cause`.
 
 ### `packages/common/src/create-engine.ts::nativeEngineOptions`
 
@@ -58,7 +58,7 @@ How a scoped builder namespace makes one call: the builder it reached, the `this
 
 ### `packages/common/src/create-engine.ts::engineCall`
 
-The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, inside the arena's scope when the engine builds records.
+The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, inside a `scope` of the engine's storage, so a builder that throws leaves the nodes it was given as they were.
 
 ### `packages/common/src/create-engine.ts::draftCall`
 
@@ -92,7 +92,7 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `structure` is the language's structure table, present in every verify mode; `refuseLostArm` reads it when a setter may have left a node in no arm. `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
 
-`records` and `builtArena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`).
+`records` and `arena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`).
 
 ### `packages/common/src/engine-scope.ts::inEngine`
 
@@ -140,79 +140,43 @@ Records the engine handle that read a tree (`TreeEngineHandle`), so the wrap lay
 
 ### `packages/common/src/engine-scope.ts::TreeEngineHandle`
 
-The handle a parsed tree is bound to: an `EngineHandle` that also carries the engine's generated `hydrate`. Only `createEngine` binds trees, so only its handle needs it; a handle that only scopes factory calls (a validator's, a test's) has none. `hydrateStored` reads it, so a stored coordinate always hydrates and never falls back to the raw value. An edit reads the slot tables from it, and which kinds a slot takes (`structure`, `membership`).
+The handle a parsed tree is bound to: an `EngineHandle` that also carries the engine's generated `hydrate`. Only `createEngine` binds trees, so only its handle needs it; a handle that only scopes factory calls (a validator's, a test's) has none. `hydrateStored` reads it, so a stored coordinate always hydrates and never falls back to the raw value. `view` shows stored data as a node (`ViewNode`). An edit reads the slot tables from it, and which kinds a slot takes (`structure`, `membership`).
+
+### `packages/common/src/engine-scope.ts::ViewNode`
+
+The language's function that shows stored data as a node (`viewNode`, which `factories/objects.ts` generates). `data` is what a tree stores and `route` the view's place in its tree (`ObjectLink`), `null` for a node no route reaches. `given` and `contents` are what a builder or an edit was given for the items of a list it shows, so that items the caller holds already stay the list's members (`holdBuiltItems`, `holdOwnedItems`).
 
 ### `packages/common/src/engine-scope.ts::hydrateStored`
 
-A coordinate a built node stores, as the parsed node it names: the coordinate's tree token selects the engine that read it, and that engine's generated `hydrate` reads and wraps it, so what a built holder, a parsed holder and a query return are `$equals` one another. Any other value passes through unchanged. A coordinate is refused rather than returned raw: one that holds no token (a copy, `assertHoldsTree`), one whose engine was disposed or whose tree was released (the message names the tree), and one read through an engine of another language. A factory resolves a list owner's read stub through it before sizing the list, a built node's slots through `objectSlot` and `objectSlots`, and a trivia reader through `hydrateTriviaEntry`.
+A coordinate a built node stores, as the parsed node it names: the coordinate's tree token selects the engine that read it, and that engine's generated `hydrate` reads and wraps it, so what a built holder, a parsed holder and a query return are `$equals` one another. Any other value passes through unchanged. A coordinate is refused rather than returned raw: one that holds no token (a copy, `assertHoldsTree`), one whose engine was disposed or whose tree was released (the message names the tree; both by `liveTreeOf`), and one read through an engine of another language. A factory resolves a list owner's read stub through it before sizing the list, and a trivia reader an entry (`hydrateTriviaEntry`).
+
+### `packages/common/src/engine-scope.ts::liveTreeOf`
+
+The tree a coordinate names. Refused when the coordinate holds no token (`assertHoldsTree`), and when the tree was released or its engine disposed; the message names the tree.
 
 ### `packages/common/src/utils.ts::isNodeValue`
 
 Whether a value is a node or a coordinate (`isNode` or `isCoordinate`): the one test every coercer, `isNodeOfKind` and `configFieldOr` ask, so a coordinate a built node stores is taken as the node it names wherever a node is. The one array that can be a node is a list of a draft, while a builder of its callback runs. No array is a coordinate, so a plain one is told apart without that test, which every list builder would otherwise pay.
 
-### `packages/common/src/stored-slot.ts::HydrateOne`
+### `packages/common/src/stored-slot.ts::linkOf`
 
-How one stored value becomes what an accessor returns: `hydrateWith` bound to a parsed node's tree and wrap, or `hydrateStored` for a built node.
+The link the children of an object-storage view are routed under, `null` for a view no route reaches. A read through a root holds the root's data for the rest of the run (`ObjectStorage::keep`), so `$update` through the child it gives finds the tree, whatever became of the root's view.
 
-### `packages/common/src/stored-slot.ts::hydratedLists`
+### `packages/common/src/stored-slot.ts::linked`
 
-The list slots `hydrateSlotsBy` has already written back: each holds the frozen items an accessor returns, so a later call returns it as it is. Membership, not `Object.isFrozen`, marks them, since a built node may store a frozen array that still holds coordinates.
+The link one step below `link`: item `item` of `key`, -1 in a slot of one value.
 
-### `packages/common/src/stored-slot.ts::hydrateSlotBy`
+### `packages/common/src/stored-slot.ts::readChild`
 
-The one write-back for a single slot: the slot's value hydrated by `hydrateOne`, written back when it changed. The parsed and built accessors both go through it.
+What a stored coordinate names, read from its live tree (`liveTreeOf`): the native read's data in object storage, a view in arena storage.
 
-What a slot of a routed holder holds is that holder's own view only when its link leads to the holder. Anything else there is stored data, which the holder makes its own view of (`viewAt`): what the holder was read with, a node placed from elsewhere, or a child an edit rebuilt. A root also asks whether its tree was updated since.
+### `packages/common/src/stored-slot.ts::childView`
 
-A typed node in a built holder is returned at once. Asking a built child whether it is a coordinate looks up a key no node has, which cost more than the rest of the read.
-
-### `packages/common/src/stored-slot.ts::hydrateSlotsBy`
-
-`hydrateSlotBy` for a list slot: every item hydrated once, the slot then holding the frozen items. A slot that holds one element rather than an array goes through `hydrateSlotBy`. An array has no member to keep a link in, so `hydratedLists` keeps the link of the holder that hydrated it, and any other holder hydrates it again.
-
-### `packages/common/src/stored-slot.ts::viewAt`
-
-The view at `route` of a value stored in a slot of `node`. A typed node (placed from elsewhere, or rebuilt in place) gives a new view over its data, which keeps the node's source identity. A leaf that got comments before its holder became a root takes the route itself, since nothing else holds those comments.
-
-### `packages/common/src/object-route.ts::takeRoute`
-
-The link of the view being made, or `null` when no route reaches it. Each generated wrap takes it into its node literal, before it makes anything else. It is handed over this way, not as a parameter, because a list reads the items it holds by index while it is being made, and they need its link by then. Taking it clears it, so a node made inside another never takes its holder's.
-
-### `packages/common/src/object-route.ts::enterRoute`
-
-Sets the link the next wrap takes (`takeRoute`). The caller clears it once the hydration is over, whether or not a wrap took it.
-
-### `packages/common/src/object-route.ts::storedData`
-
-What a node in a slot is stored as, without the views made of it: the data a parse read it as, or its slots as they stand, with its layout. Any holder can make its own view of it (`viewAt`), so one node can stand in two places.
-
-### `packages/common/src/object-route.ts::dataOfRoot`
-
-The stored data of a route's root, with its layout and source identity put back on it (`ObjectRoot`).
-
-### `packages/common/src/object-route.ts::linkOf`
-
-The link an object-storage node's children are reached through. A root gets a start of its own here, at its first child read, before any slot of it holds a view. `undefined` for a built node, whose children are roots themselves, for an arena view, and for a node no route reached.
+What a slot's or a side's stored value reads as, at the place `route` names: data as its view, a coordinate as the view of what it names, and anything else (a kind id, a flag, text, a node that is a view already) as it is. `handle` is the holder's; a holder without one gives a parsed child the engine of its tree.
 
 ### `packages/common/src/handle.ts::takeMembers`
 
-Gives a root handle the slots of the node an edit made of it and drops those the new node lacks, so every reference to the root sees the edit. The handle keeps its own methods, its link and the errors its parse reported.
-
-### `packages/common/src/object-route.ts::takeNode`
-
-`takeMembers`, with what an object-storage node holds beside its slots: its tree, data, options and source identity.
-
-### `packages/common/src/object-route.ts::replaceHeld`
-
-`Arena::replaceRoot` for object storage: makes `made` what the root's owner holds. The old root drops its data, so a view kept from before the edit holds only what it read itself.
-
-### `packages/common/src/stored-slot.ts::hydrateSlotWith`
-
-A wrapped node's single-slot accessor: `hydrateSlotBy` with `hydrateWith`.
-
-### `packages/common/src/stored-slot.ts::hydrateSlotsWith`
-
-A wrapped node's list-slot accessor: `hydrateSlotsBy` with `hydrateWith`.
+Gives a root handle the members of the view an edit made of it and drops those the new one lacks, such as an index past the end of a shorter list, so every reference to the root sees the edit. The handle keeps its own methods, its link and the errors its parse reported.
 
 ### `packages/common/src/tree-token.ts::registerTree`
 
@@ -302,7 +266,7 @@ The entries of one batch, by the storage the query started in: `treeEntries` or 
 
 ### `packages/common/src/query.ts::treeEntries`
 
-The entries of an object-storage batch. Each node's coordinate is hydrated under its own link (`viewAt`), so the view has the `$link` its holder's accessor would give it and `$update` finds its way back. Each call makes a new view, `$equals` the one the accessor returns. A node no route leads to, and every node of a query whose receiver has no route itself, is hydrated with none: it reads as any other, and `$update` refuses it. A query yields each parser node once, as its alias envelope where an envelope and its content share one node.
+The entries of an object-storage batch. Each node is read by its coordinate and shown at its own place (`childView`), so the view has the `$link` its holder's accessor would give it and `$update` finds its way back. Each call makes a new view, `$equals` the one the accessor returns. A node no route leads to, and every node of a query whose receiver has no route itself, is shown with none: it reads as any other, and `$update` refuses it. A query yields each parser node once, as its alias envelope where an envelope and its content share one node.
 
 ### `packages/common/src/query.ts::recordEntries`
 
@@ -474,11 +438,7 @@ The engine a value belongs to when that engine is of another language than `iden
 
 ### `packages/common/src/engine-scope.ts::admitChildren`
 
-The refusal of a child from another language's engine, at the two writers of a node's children: every generated builder that has an engine in scope (`builderHandleLines`), which a direct call, a call through an engine's build table and a built node's `$with` all reach, and a parsed node's `$with`, slot by slot (`admitSlot`). Both run the one per-slot check (`admitEngines`). `slots` maps each slot's config key to its value; a list's items are each checked, one level down and no further. A child of another language throws `cannot build a <language> <kind> with a <language> node in its <slot>`. A child of an engine of the same language that stores its nodes differently (`stampEngineStorage`) throws too: an object node and a record never hold one another, so neither backend has a case for the other's nodes. It is the early refusal: a foreign coordinate that reaches the native engine another way names no tree of it and is refused at lookup.
-
-### `packages/common/src/engine-scope.ts::admitSlot`
-
-One slot's value as a parsed node's `$with` writes it, returned unchanged once two checks under the node's engine pass. The first is the build-input check a builder runs (`handle.admit`, which exists only under `verifyStructure: 'runtime'`), given the slot as the one declared key of a config, so a list slot given an absent item is refused as a build refuses it. Under any other mode the optional call evaluates nothing. The second is the engine check (`admitEngines`). `kind` is the node's kind id, which the generated wrap stamps (`admittedSlot`). Under no engine the value is returned unchecked. A parsed node held as an object edits by rebuilding through its wrap rather than a builder, so the wrap's setters write each new value through it.
+The refusal of a child from another language's engine for the record builders, which a direct call, a call through an engine's build table and a `$with` all reach. It runs the one per-slot check (`admitEngines`); an object builder makes the same check as it stores each child (`placeSlot`). `slots` maps each slot's config key to its value; a list's items are each checked, one level down and no further. A child of another language throws `cannot build a <language> <kind> with a <language> node in its <slot>`. A child of an engine of the same language that stores its nodes differently (`stampEngineStorage`) throws too: an object node and a record never hold one another, so neither backend has a case for the other's nodes. It is the early refusal: a foreign coordinate that reaches the native engine another way names no tree of it and is refused at lookup.
 
 ### `packages/common/src/engine-scope.ts::hydrateOn`
 
@@ -559,7 +519,7 @@ Binds the runtime to a grammar's type map. `isNode` is the shared implementation
 
 ### `packages/common/src/verify-structure.ts::NamedMembership`
 
-The kind membership table a `'runtime'` engine's structure verifier reads, with the engine's way to name a kind id (`nameOf`, the engine's `kindName`), so a refusal can name the kinds it speaks of. The membership a grammar generates has no names; `createEngine` adds them.
+The kind membership table a `'runtime'` engine's structure verifier reads, with the engine's way to name a kind id (`nameOf`, the engine's `kindName`), so a refusal can name the kinds it speaks of, and to show stored data as a node (`view`), for a check that reads through accessors. The membership a grammar generates has neither; `createEngine` adds them.
 
 ### `packages/common/src/verify-structure.ts::verifyStructure`
 
@@ -665,13 +625,13 @@ The stored layout of a node's list slots (`NodeLayout.slots`), which applies to 
 
 A node's comments and layout as data: its own sides (`sidesOf`), its units' (`unitSidesOf`) and its list slots' stored layout (`slotsOf`), each only where it has any. A parsed node whose tree is in object storage gives all three in one native call (`TreeHandle.nodeLayout`), where each reader would make its own. It is what a copy of a node must be given to print as the node does, since a copy looks nothing up on the node it came from. A snapshot takes them from here, and so does a tool that copies a node into plain data. A comment a read placed is a coordinate that holds its tree, so the data is good while that tree lives.
 
-### `packages/common/src/node-data.ts::setSlotLayouts`
-
-Gives an object-storage node the stored layout of its list slots (`$_layout.slots`), as `slotsOf` reads it: an edit writes there what the node it came from has.
-
 ### `packages/common/src/node-data.ts::itemIdentity`
 
-What a slot item is the same item by across a rebuild: a read node, or one rebuilt from a read node, by the node it names, and any other value as `nodeIdentity` says. Object storage names the node by its handle (`sourceHandleOf`), arena storage by its key: the place the value carries (`placeOf`), or for a rebuilt node read back from its holder, the node its record says it was rebuilt from (`Arena.rebuiltFrom`). It says what an item came from, not that the two are the same: `originsOf` asks it only for what no item is itself.
+What a slot item is the same item by across a rebuild: a read node, or one rebuilt from a read node, by the node it names, and any other value as `nodeIdentity` says. Object storage names the node by its handle (`sourceHandleOf`), arena storage by its key: the place the value carries (`placeOf`), or for a rebuilt node read back from its holder, the node its record says it was rebuilt from (`Arena.rebuiltFrom`). An item an edit of object storage copied has the name of the item it was copied from (`nameAsCopy`). It says what an item came from, not that the two are the same: `originsOf` asks it only for what no item is itself.
+
+### `packages/common/src/node-data.ts::nameAsCopy`
+
+Gives an item an edit copied the name of the item it was copied from, which `itemIdentity` reads. The sides beside a list's units are carried by the items around them, so where a list has such sides its copied items must be known again. Built data has no address that could say it.
 
 ### `packages/common/src/node-data.ts::originsOf`
 
@@ -751,17 +711,13 @@ What a parsed node's `$query` runs: the query facet its engine makes for it. It 
 
 ### `packages/common/src/utils.ts::rebuilt`
 
-What every `$with` setter and every draft runs its edit through. It runs the edit inside the node's own engine (or plainly, when the node has none), and gives the node the edit made what it keeps of the node it came from: that a read produced it (`carryParsed`), its source identity (`carryPlace`), and the comments and layout beside it, beside the tokens and leaves in its slots, and beside a new list or wrapper that took the place of one it held. In arena storage the copy of the record brings the comments and layout (`Arena::copy`, `Arena::view`). In object storage `carryStoredSides` writes them on the new node.
+What every `$with` setter and every draft runs its edit through. It runs the edit inside the node's own engine (or plainly, when the node has none), and gives the node the edit made what it keeps of the node it came from: that a read produced it (`carryParsed`), its source identity (`carryPlace`), and the comments and layout beside it, beside the tokens and leaves in its slots, and beside a new list or wrapper that took the place of one it held. The copy the edit starts from brings the comments and layout (`Arena::copy` and `Arena::view`, `ObjectStorage::setSlots`).
 
 They are copied as the edit is made, and a render of the new node looks up nothing on the node it came from. So a comment written later on that node does not appear on the new one, and a side the caller cleared stays clear through the next edit.
 
 An edit that gives an empty node its first child is refused while a comment or an `ERROR` is inside it: nothing says on which side of the child it belongs, so the call throws and names the kind. Inner layout alone (whitespace and depth members, which cross as bare kinds) spelled the inside of the empty node, so a node that gains a child takes an empty inner side in its place: `{\n}` takes its first statement as `{}` does. A node that has content already keeps its inner side, where a parse puts an `ERROR` it met between two words of the node. The edited node returns through the handle's `settle`, so a `'runtime'` engine checks its structure, whether it was read or built.
 
-In arena storage the whole call is one `Arena.scope`, so an edit that is refused leaves no record behind.
-
-### `packages/common/src/utils.ts::carryStoredSides`
-
-Object storage's half of `rebuilt`: writes on the edited node, as its own data, every side the node it came from has, its units' sides at the items they moved to (`realignedUnits`) and its list slots' layout, all from one read of that node (`storedLayoutOf`). The comments of each leaf it kept follow (`carryLeafSides`), and what each new list or wrapper takes from the one it replaced (`carryRebuiltSlot`).
+The whole call is one scope of the storage (`editing`), so an edit that is refused leaves nothing behind.
 
 ### `packages/common/src/utils.ts::triviaSide`
 
@@ -769,11 +725,11 @@ Object storage's half of `rebuilt`: writes on the edited node, as its own data, 
 
 ### `packages/common/src/node-data.ts::holdParsedTree`
 
-`holdTree` for the objects a read returned, which is where read provenance starts (`carryParsedTree` passes it from a record view to the child objects its cells hold): every object it visits also counts as read (`isParsed`), and is stamped `Source.Ts` (`stampSource`), so it stays a node after an edit drops its tree token. The engine's read sites call it; a caller that re-holds a copy calls `holdTree`, so the copy holds the tree without counting as read. Provenance is a symbol member naming the object itself. A spread copies members, so a copy carries the member, but it names the object it was copied from, and the copy does not count as read: a copy built with different trivia must not inherit a fact about its original. An object that takes no member (frozen or sealed) is kept in a weak set instead, which only such objects enter. A weak set holding every read object would put an entry per read in one module-wide table, which the engine rehashes at the first add after each collection.
+`holdTree` for the objects a read returned, which is where read provenance starts (`carryParsed` passes it on to an object made from one): every object it visits also counts as read (`isParsed`), and is stamped `Source.Ts` (`stampSource`), so it stays a node after an edit drops its tree token. The engine's read sites call it; a caller that re-holds a copy calls `holdTree`, so the copy holds the tree without counting as read. Provenance is a symbol member naming the object itself. A spread copies members, so a copy carries the member, but it names the object it was copied from, and the copy does not count as read: a copy built with different trivia must not inherit a fact about its original. An object that takes no member (frozen or sealed) is kept in a weak set instead, which only such objects enter. A weak set holding every read object would put an entry per read in one module-wide table, which the engine rehashes at the first add after each collection.
 
 ### `packages/common/src/node-data.ts::carryParsed`
 
-Carries read provenance from a read object to an object made from it that is the same node in another shape but holds no tree: a `$with` rebuild (`rebuilt`, `carryRebuiltSlot`), since an edit drops the tree token, and the validator's `materialize` copy, which is detached data and must not cross as a coordinate. An object that is itself read, and so holds the tree too, takes `carryParsedTree` instead. Every other copy is not read.
+Carries read provenance from a read object to an object made from it that is the same node in another shape but holds no tree: an edit's result (`rebuilt`), and a leaf or token that takes the place of a read one in it (`ObjectStorage`), since an edit drops the tree token, and the validator's `materialize` copy, which is detached data and must not cross as a coordinate. Every other copy is not read.
 
 ### `packages/common/src/node-data.ts::toDetachedNodeData`
 
@@ -794,15 +750,19 @@ An entry with its own source identity is its own evidence. Adjacency is judged o
 
 ### `packages/common/src/node-data.ts::placeOf`
 
-Where a node sits in its source: a read node's own tree token, tree handle, end, span and stamped kind, or, for a node an edit rebuilt, the identity the edit carried forward from the node it replaced (`carryPlace`). It is evidence of layout only: an edited node never slices, but the render finds through it whether the list ended with a separator and where its lines began (`$_layout.sides`), and it can be judged adjacent to its neighbours. Its comments are its own (`rebuilt`). The identity is kept under a private, non-enumerable symbol, so it never reaches the wire and a spread copy never inherits it; `$span` stays the public fact of a node whose text is its source's.
+Where a node sits in its source: a read node's own tree token, tree handle, end, span and stamped kind, or, for a node an edit rebuilt, the identity the edit carried forward from the node it replaced (`carryPlace`). It is evidence of layout only: an edited node never slices, but the render finds through it whether the list ended with a separator and where its lines began (`$_layout.sides`), and it can be judged adjacent to its neighbours. Its comments are its own (`rebuilt`). The identity is kept beside the node's data and not in it, so it never reaches the wire and a spread copy never inherits it; `$span` stays the public fact of a node whose text is its source's.
+
+### `packages/common/src/node-data.ts::copiedData`
+
+A copy of one node's stored data that shares its children. A copy of read data counts as read and has the same place in its source, neither of which a spread carries over.
 
 ### `packages/common/src/node-data.ts::standFor`
 
-Makes `to` stand for the parsed node `source` identifies: one a parse produced, at that place in its source. For a view or data made of an edited root, which says neither itself.
+Makes `to` stand for the parsed node `source` identifies: one a parse produced, at that place in its source. For an arena view of an edited root, which says neither itself.
 
-### `packages/common/src/utils.ts::carryRebuiltSlot`
+### `packages/common/src/node-data.ts::standForNothing`
 
-What a new list or wrapper takes in the place of one of its kind that the edited node held, in object storage. Only the kinds an edit builds around existing nodes count, and the list kinds (`standsForReplaced`): such a node stands for the one it replaces. It takes each side it holds none of, its units' sides at the items they moved to, and its list slot's layout (`giveSides`), then that a read produced the old one (`carryParsed`) and its source identity (`carryPlace`). A side the new node holds, an empty one too, stays its own. A node of another kind, or one that already has a source identity, is left as it is.
+Undoes what `carryParsed` and `carryPlace` wrote on a node's data: it no longer counts as read and has no place in a source.
 
 ### `packages/common/src/utils.ts::NodeAddress`
 
@@ -868,11 +828,7 @@ The elements a list stores: its array, or the one element it holds, or none. The
 
 ### `packages/common/src/utils.ts::ownerView`
 
-What a list owner knows of the list it holds, read once when the owner is built: the list itself, and its stored elements. An owner normally holds the list node already read, with its elements as stubs. A list stored only as a read stub (a parent handle and a child index) carries no count, so the owner's `hydrate` reads it. A wrap passes its own `hydrateChild`, the path its accessors take, so the list arrives wrapped, with its children seated in the model's slots, and `count` names a model slot whatever key the parser gave the items. Without a hydrator (a factory) the elements are unknown and the owner cannot count them. A built record's list view is already the list, so it is used as it is.
-
-### `packages/common/src/utils.ts::ownerRead`
-
-How a list owner reads the items it holds by index while it is made: from the list it already holds, each reached through the owner and then the list, or through the list's own reader when its elements are not known. `storage` and `count` are the keys a route names the list and its items by.
+What the record view of a list owner knows of the list it holds, read once when the view is made: the list itself, and its stored elements. A list that arrives as a stub (a parent handle and a child index) carries no count, so the view's `hydrate` reads it, by the path its accessors take, with its children in the model's slots, and `count` names a model slot whatever key the parser gave the items. A built record's list view is already the list, so it is used as it is. An object owner reads its list's data instead (`ownedList`, `listLength`).
 
 ### `packages/common/src/utils.ts::handleSnapshot`
 
@@ -889,10 +845,6 @@ A list option an owner reads from its list's stored `_<option>`, or the option's
 ### `packages/common/src/node-data.ts::slotSeparatorOf`
 
 The separator a list writes between its items, as a grammar id: its live tree's for a parsed list (its slot's stored separator where its source's gaps differ from what the read-time options render, else the one those options render, which also answers a list with no gap to measure), else that of the list it was rebuilt from. Rebuilding a list with this separator reproduces its source's separators, since the stored separator is the majority of its gaps.
-
-### `packages/common/src/utils.ts::refuseParsedStub`
-
-The refusal of a raw factory given a list owner's storage that is a read stub, a parsed list that cannot be counted without its tree. A factory has no tree, and `engine.build` already refuses a bare stub, so the build throws naming the stub rather than carrying a node whose `length` or items cannot be read. A built owner's `length` is always plain data, so it keeps its fast shape.
 
 ### `packages/common/src/node-data.ts::spanOf`
 
@@ -921,7 +873,7 @@ Refuses a delimited composite whose content would not read back inside its own d
 
 ### `packages/common/src/delimited-check.ts::textWithoutComments`
 
-A node's text without the comments and layout before and after it: a comment before a text block would otherwise be what is found where the block was rendered. A node with neither renders as it is. In arena storage a copy of the record is given empty sides, rendered and released; in object storage the node is rendered from its data without them.
+A node's text without the comments and layout before and after it: a comment before a text block would otherwise be what is found where the block was rendered. A node with neither renders as it is. In arena storage a copy of the record is given empty sides, rendered and released; in object storage a copy of the node's data without them is rendered.
 
 ### `packages/common/src/query.ts::portablePathArgument`
 
@@ -946,10 +898,6 @@ A keyword-presence slot's loose input as what the slot stores: `true` for any pr
 ### `packages/common/src/utils.ts::hydrateTriviaEntry`
 
 A trivia entry as a reader of trivia gets it. A coordinate is read and wrapped through the tree it holds (`hydrateStored`, which refuses a coordinate that lost its tree). Data with no methods, an `ERROR` region or a comment written as detached data, is wrapped as its kind's node through the tree whose table holds it, or, on a node an edit made, the tree the data itself names. A node and a layout member's kind id are returned as they are.
-
-### `packages/common/src/utils.ts::hydratedEntries`
-
-A trivia side as its reader gets it, each entry through `hydrateTriviaEntry` on the tree whose table answered the side (`sideEntries`). A side with nothing to wrap is returned as the same array.
 
 ### `packages/common/src/read.ts::INDEX_RANGE`
 
@@ -1033,11 +981,15 @@ Refuses a view a coordinate names, a parsed leaf or a parsed record view, whose 
 
 ### `packages/common/src/utils.ts::writeTrivia`
 
-The one writer of a node's sides. Each side `trivia` holds replaces the one the node held, and the sides it leaves out stay. A node whose sides a table holds (`tableAt`) is written there: a parsed node's in its tree's table at its index, a built record's in its arena's table at its address, which is the engine's store a native render reads. A placed arena leaf's go to the row of the one site its view names (`Arena::writeLeafSide`), once its view shows its holder live (`refuseReleasedLeaf`). Any other node is written in its own data (`$_layout.trivia`). A table takes each entry as detached data (`snapshotOf`): it outlives any other tree the entry was read from, and a snapshot of the tree returns its sides as they are. The trivia writes (`triviaWriter`), a rebuild's carried sides (`rebuilt`) and the validator's copied sides (`writeSides`, `carryGroupTrivia`) all go through it, so a built record's sides reach its render whoever writes them.
+The one writer of a node's sides. Each side `trivia` holds replaces the one the node held, and the sides it leaves out stay. A node whose sides a table holds (`tableAt`) is written there: a parsed node's in its tree's table at its index, a built record's in its arena's table at its address, which is the engine's store a native render reads. A placed arena leaf's go to the row of the one site its view names (`Arena::writeLeafSide`), once its view shows its holder live (`refuseReleasedLeaf`). A built node of object storage is written in its data (`ObjectStorage::writeSides`), and a raw object in its own (`$_layout.trivia`). What a side takes is the side's own: a table gets an entry read elsewhere as data (`entryWire`), so it outlives the tree the entry was read from, and names only the comments its own source has there and trivia that keeps its source (`keepsSource`). The trivia writes (`triviaWriter`), a rebuild's carried sides (`rebuilt`) and the validator's copied sides (`writeSides`, `carryGroupTrivia`) all go through it, so a built record's sides reach its render whoever writes them.
 
 ### `packages/common/src/utils.ts::triviaWriter`
 
 The `$trivia` reads and writes of one node, bound to its engine: each item becomes an entry under the engine (`triviaEntryOf`), and each write goes where the node's sides are held (`writeTrivia`). `inner` writes only to an empty node of a kind with an inner site; a read hydrates what the side holds (`sideOf`).
+
+### `packages/common/src/utils.ts::unitSideRead`
+
+The entries on one side of a unit, as views whose route goes through the unit's place. A unit is stored as its kind id and has no `$trivia` of its own.
 
 ### `packages/common/src/trivia-entry.ts::refuseInnerSide`
 
@@ -1108,10 +1060,6 @@ What a child holds under an accessor's name: what a node's method returns, or th
 ### `packages/common/src/node-data.ts::hasNodeText`
 
 Whether a value has a text member in either form, a node's `$text()` method or native data's `$text` string, decided by the member's type alone. It never calls the method: a node's text is made strictly on access, and a method backed by the tree's native `text(span)` would otherwise cost a native call and a string on every check. `isNode`, which every coercer runs, tests text presence here; code that needs the text itself reads it through `nodeText`.
-
-### `packages/common/src/node-data.ts::carryParsedTree`
-
-`holdParsedTree` for one object that a read of `from` produced. `to` gets `from`'s tree token (`carryTree`), its source stamp (`carrySourceStamp`) and its read provenance (`carryParsed`), and is returned. A record view reads each child leaf and child record stub out of its holder's cells (`cellData`) instead of through the engine's read sites. This gives those objects the same three facts a read object holds, so a view of a child is a `Source.Ts` node on the arena wire just as a read node is on the object wire.
 
 ### `packages/common/src/node-data.ts::writtenSides`
 
@@ -1969,7 +1917,7 @@ The text check of a callback's builders on an engine with the strict builders (`
 
 ### `packages/common/src/create-engine.ts::attempting`
 
-Runs a build through the engine's built arena's `attempt` when it has one, so a build that throws gives back what it wrote; otherwise runs the build directly.
+Runs a build callback through the `attempt` of the engine's storage, so a callback that throws leaves nothing behind and one started while a builder runs is refused.
 
 ### `packages/common/src/create-engine.ts::releasing`
 
@@ -2062,6 +2010,10 @@ Splits a key `nodeKey` made back into its holder's address and packed site, site
 ### `packages/common/src/trivia.ts::standsForReplaced`
 
 Whether a node of this kind takes over the comments and layout of the one it replaces in a slot: a kind an edit builds around existing nodes, or a list kind (`TriviaFacts.rebuildWrappers`, `TriviaFacts.listKinds`). Its delimiters and its own edges are the ones the old node had, while a node of any other kind stands for itself.
+
+### `packages/common/src/trivia.ts::keepsSource`
+
+Whether trivia of `kind` keeps the source it was read from wherever it is placed (`TriviaFacts.noFullForm`), in both storages.
 
 ### `packages/common/src/record-cell.ts::packedSite`
 
@@ -2437,7 +2389,7 @@ Spells a number in a builder's decimal parts, scientific or not, or returns `und
 
 ### `packages/common/src/stored-slot.ts::storedSlotRead`
 
-The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else what an object node stores under `storage`, hydrated as its accessor hydrates it (`objectSlot`, `objectSlots`), and `undefined` when it stores none. A slot keeps what its first read hydrates, so this read and the accessor must hydrate alike: a parsed node's stored children are native data until one of them wraps them. A parsed object node (one that holds its read tree) has no native read, so it is not looked up. `many` picks the list read; it defaults to whether the stored value is an array. The portable reader and the classifier read claimed wrappers through it.
+The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else the view of what an object node stores under `storage` (`objectSlot`, `objectSlots`), and `undefined` when it stores none. `many` picks the list read; it defaults to whether the stored value is an array. `view` shows the stored data: the caller's module gives it, else the node's engine does, and a node with neither is refused (`NO_ENGINE`). The portable reader and the classifier read claimed wrappers through it.
 
 ### `packages/common/src/hoist-read.ts::HoistHop`
 
@@ -2453,7 +2405,7 @@ The value of a hoisted slot: `first`, the stored wrapper, walked through `hops`.
 
 ### `packages/common/src/record-view.ts::nativeSlotReader`
 
-The native read of a node's slot by accessor, when the node's tree registered one: the stored read the engine gives a hoisted slot on a parsed tree or a built arena. `undefined` for a node with no tree or a slot with no registered read.
+The read of a node's slot as the tree stores it, for a slot whose accessor goes on through a wrapper: the engine's native read for a record, parsed or built, and for a node of object storage the wrapper it stores (`storedSlotRead`). `undefined` for a slot whose accessor returns what is stored.
 
 ### `packages/common/src/record-view.ts::slotReader`
 
@@ -2469,7 +2421,7 @@ The native slot reads a tree registered, by kind id and accessor.
 
 ### `packages/common/src/engine-scope.ts::admitEngines`
 
-The engine check of one slot's value. A child of another language's engine, or of an engine of the same language that stores its nodes the other way, is refused (`admitChild`). A list's items are each checked. `kind` names the node being written: a kind name from a builder (`admitChildren`), or a kind id from a parsed node's edit (`admitSlot`) or a copy written into the arena (`utils.ts::setSlot`). The refusal message shows the id as its name (`kindLabel`). Under no engine it checks nothing. It is the whole check on an arena copy, because that copy is taken only when the build-input check is off (`utils.ts::patchesByCopy`).
+The engine check of one slot's value. A child of another language's engine, or of an engine of the same language that stores its nodes the other way, is refused (`admitChild`). A list's items are each checked. `kind` names the node being written: a kind name from a record builder (`admitChildren`) or a setter that copies the node (`utils.ts::setSlot`), or a kind id from a draft. The refusal message shows the id as its name (`kindLabel`). Under no engine it checks nothing. It is the whole check on a setter's copy, because that copy is taken only when the build-input check is off (`utils.ts::patchesByCopy`).
 
 ### `packages/common/src/engine-scope.ts::kindLabel`
 
@@ -2507,14 +2459,6 @@ The element a list item builds. A config object of the element's group (`isGroup
 
 The runtime of a node's `$has(name)`: whether the slot `name` holds a value, answered by calling the node's own getter and testing the result against `undefined`. It reads no stored property, so a node held as an object and a view over an arena chunk answer alike. The guard is exact only for a name the type declares as deciding the shape (a branch's required slot, a flattened group's seat or its one required key); for any other name it is a plain presence test. It is a node member, not data (`MEMBER_KEYS`), so a copy of a node's data never carries it.
 
-### `packages/common/src/utils.ts::carryLeafSides`
-
-The object-storage half of a `$with` copy's leaf trivia (`rebuilt`): for each leaf in one slot of the source, held as a view made for the source, whose literal the copy holds at the same place (a slot the setter left alone), the sides written through the source's view are written through the copy's read of that slot. Arena storage copies the site rows with the record instead, so the two agree.
-
-### `packages/common/src/utils.ts::heldLeafSides`
-
-The sides a source holder's leaf view holds, when the copy took that view's literal at the same place; else `undefined`.
-
 ### `packages/common/src/utils.ts::objectRender`
 
 `$render` of every object node: the node rendered through the engine handle it holds (`renderText`).
@@ -2525,27 +2469,73 @@ The sides a source holder's leaf view holds, when the copy took that view's lite
 
 ### `packages/common/src/utils.ts::objectQuery`
 
-`$query` of a parsed object node that carries a read index: a query over the node through its handle (`queryOf`). A node with no handle is refused (`NO_ENGINE`).
+`$query` of a parsed object node (`showPosition`): a query over the node through its handle (`queryOf`). A node with no handle is refused (`NO_ENGINE`).
 
 ### `packages/common/src/utils.ts::objectText`
 
-`$text` of an object leaf. A built leaf's view answers its literal's text (`LEAF_TEXT`). A parsed leaf answers the text of the data it was read from (`[INPUT]`, `textOf`); it reads the held data because `textOf` of the node itself calls `$text`.
+`$text` of an object leaf: the text of the data its view shows (`textOf`).
+
+### `packages/common/src/utils.ts::showPosition`
+
+Gives a parsed node's view what only such a node has: its position (`$_layout.at`) and, with an engine, `$query` and `$snapshot`. They are added after the view's literal, so a built node carries none of them.
+
+### `packages/common/src/utils.ts::leafView`
+
+The view of a leaf: one function for every leaf kind, since they differ in kind and text alone. It serves parsed and built leaves, and the leaves a parse gives an arena node.
+
+### `packages/common/src/utils.ts::interiorLeafView`
+
+`leafView` for a kind that stands only inside a token. No comment can stand there, so it has no `$trivia` member at all.
+
+### `packages/common/src/utils.ts::errorView`
+
+The view of an `ERROR` node: a leaf's, with the members of a parsed node (`showPosition`), since a parse wholly in error returns one as its root.
 
 ### `packages/common/src/stored-slot.ts::objectSlot`
 
-Slot `key` of an object node as its kind's shared accessor reads it, tested on each call by whether the node holds the tree it was read from (`[READ_TREE]`). A parsed node hydrates the slot through the generated `hydrate` of the engine its tree is bound to (`hydrateOn`, looked up only when a value is wrapped); a built node hydrates its stored value (`hydrateStored`), so a coordinate it stores becomes the node every route returns. Either way the result is written back into the slot. It is the one place that choice is made: every read of an object node's slot, the stored read's included, comes through it. It lives here, not in a grammar's modules, so the objects module that holds the shared members imports nothing from its wrap module.
+Slot `key` of an object node as its kind's shared accessor reads it: a plain value as it is stored, a node as the view of it at its place (`childView`). The view is made at the first read and kept in the node's `$cache`, so every read returns the same object and the data is never written. It is the one place an object node's slot is read, the stored read included. The module that holds the accessors passes its view function, so this one imports nothing of a grammar.
 
 ### `packages/common/src/stored-slot.ts::objectSlots`
 
-`objectSlot` for a slot that holds a list: each stored item hydrated the same way, parsed or built.
+`objectSlot` for a slot that holds a list: a frozen array of the items' views, kept in the same way. An item the node shows under an index already is taken from there (`itemView`), so `list[0]` and what the accessor returns are one object.
+
+### `packages/common/src/stored-slot.ts::objectList`
+
+`objectSlot` for the slot an owner keeps its list in. The owner shows the list's items as its own, so the list is made over the views the owner has already, and `owner[0]` and `owner.elements()[0]` are one object. Nothing is spent on it until the list itself is asked for.
+
+### `packages/common/src/stored-slot.ts::viewsOf`
+
+`childView` for each of `entries`, the items of `key` below `holder`.
+
+### `packages/common/src/stored-slot.ts::standsAt`
+
+Whether `node` is a view at item `item` of `key` directly below `link`. A list takes a view it was given as its member only then.
+
+### `packages/common/src/stored-slot.ts::wasReadAt`
+
+Whether `node` was read at `key` of the place `link` names, as whichever item, by its own route. A comment that one write took off a parsed node's side and the next gives back is that node's comment again by this test.
 
 ### `packages/common/src/utils.ts::objectHop`
 
-One hop of an object node's hoisted read: the wrapper's slot, read the way the wrapper's own origin reads it, parsed, built or an arena view placed in a built node (`storedSlotRead`).
+One hop of an object node's hoisted read: the wrapper's slot, as the wrapper stores it (`storedSlotRead`), shown by the calling module's view function.
 
 ### `packages/common/src/utils.ts::holdBuiltItems`
 
-Fills a built object-storage list's index slots from the elements stored under `key`, hydrated as its items accessor hydrates them (`objectSlots`), so `list[i]`, iteration and the accessor hand back the same object, a placed leaf's view included; with a wrapper, an index slot holds a wrapper that carries only its content as that content (`collapseWrapper`). A list storing nothing under `key` gets no index slots. Because the slots are plain data a node holds from its build, a placed leaf's view is made here, at build, not on first read.
+Fills the index slots of a list a builder or an edit makes, so `list[i]`, iteration and the accessor hand back the same objects. An item the caller gave stays the member when its view stands at its place in the list now, which spares a view for each new item; any other gets a view of what the list stores. With a wrapper, an index slot shows a wrapper that carries only its content as that content, and `contents` are the contents the wrappers were just made from, taken in the same way.
+
+`given` can be another view of the list: the owner it was read through, whose members are the list's already, or a list stored again at a new place, whose members are shown again at their places below it.
+
+### `packages/common/src/utils.ts::holdOwnedItems`
+
+Fills the index slots of an owner, which shows the items of the list it holds as its own. When the owner is made from a view of its list, the view's items are the owner's: a list that moved stands at its place already, and one stored as it was read is shown again there. Else the items are read at the first use of an index slot, each at its place in the list. `key` is where the owner stores the list and `count` where the list stores its items; `read` is the reader of a list that is reached through wrappers, or the wrapper whose content the list shows.
+
+### `packages/common/src/utils.ts::ownedList`
+
+The data of the list an owner stores, read from its tree when the owner stores a coordinate; `undefined` when there is none.
+
+### `packages/common/src/utils.ts::listLength`
+
+How many items a list has, counted in its data under `count`, or asked of its view for a list of an arena.
 
 ### `packages/common/src/utils.ts::refuseLoneDelimiter`
 
@@ -2615,7 +2605,7 @@ One read of a fold's narrowing as the structure table holds it, `[accessor, kind
 
 ### `packages/common/src/equals.ts::nodeEquals`
 
-Every node literal names it as `$equals`, the one test of whether two views are one node: each route makes a new view, and only a holder's cache keeps one. A copy of a node (a spread, `Object.assign`) carries the original's self-pointer (`SELF`), so it equals nothing but itself, and a node does not equal it. It compares what each view already carries: the tree (the token every read object holds, `treeTokenOf`, which for arena storage is the engine's arena token; else a built arena node's `$tree`), the kind, and the chunk words view an arena view carries (`$words`: a record view's own chunk, a leaf's holder's; absent off an arena) first, then the address: a record view's `$at`; a placed arena leaf's site (`$site`, `sameLeafSite`; a leaf builder's literal has no address); a read node's coordinate (`$node`, with `$site` for a node a cell names, or the tree handle for an object read). An alias envelope and its content differ by kind, so they are never equal. A node with no tree (an object built node) or no address (a `$with` draft, which drops its coordinate) equals only itself, and no node equals a value of another engine, or a value that is not a node (one whose `$equals` is not this function), an object carrying a node's address fields included. In arena storage a matched address must also still be held (`liveView`, `leafIsLive`, `Arena::holdsView`), so a view of a released record, a freed chunk or a disposed engine equals only itself; it never throws. A view read before an `$update` changed its tree equals only itself there as well. Object-storage equality ignores expiry: two views of one released site still agree, and so do two views of a node an update left as it was. A chunk number comes back once its chunk is freed, and a freed chunk's words view is never a later chunk's, so a view kept past the free never equals the node a later chunk holds at its address.
+Every node literal names it as `$equals`, the one test of whether two views are one node: each route makes a new view, and only a holder's cache keeps one. A copy of a node (a spread, `Object.assign`) carries the original's self-pointer (`SELF`), so it equals nothing but itself, and a node does not equal it. Two views of one stored object are equal, which decides for built nodes of object storage. Else it compares what each view already carries: the tree (the token every read object holds, `treeTokenOf`, which for arena storage is the engine's arena token; else a built arena node's `$tree`), the kind, and the chunk words view an arena view carries (`$words`: a record view's own chunk, a leaf's holder's; absent off an arena) first, then the address: a record view's `$at`; a placed arena leaf's site (`$site`, `sameLeafSite`; a leaf builder's literal has no address); a read node's coordinate (`$node`, with `$site` for a node a cell names, or the tree handle for an object read). An alias envelope and its content differ by kind, so they are never equal. A node with no tree (a built object node) or no address equals only the views of its own data, and no node equals a value of another engine, or a value that is not a node (one whose `$equals` is not this function), an object carrying a node's address fields included. In arena storage a matched address must also still be held (`liveView`, `leafIsLive`, `Arena::holdsView`), so a view of a released record, a freed chunk or a disposed engine equals only itself; it never throws. A view read before an `$update` changed its tree equals only itself there as well. Object-storage equality ignores expiry: two views of one released site still agree, and so do two views of a node an update left as it was. A chunk number comes back once its chunk is freed, and a freed chunk's words view is never a later chunk's, so a view kept past the free never equals the node a later chunk holds at its address.
 
 ### `packages/common/src/equals.ts::liveView`
 
@@ -2623,23 +2613,15 @@ Whether an addressed view `nodeEquals` matched is still live in arena storage: t
 
 ### `packages/common/src/leaf-literal.ts::leafLiteral`
 
-What a leaf builder returns in either storage: a frozen literal (`LeafLiteral`) of the leaf's kind and text. It keeps the engine handle it was built under (the current build scope's unless one is given; an arena reading a side entry gives its own), its kind's object-storage view maker (`LEAF_VIEW`), and itself under `LEAF_LITERAL`, so one property probe finds the literal of a literal or of a view. It holds no trivia and has no address. Its `$text` is a placed leaf's (`leafText`), which answers a literal's own text (`LEAF_TEXT`) before any arena read, so a read site that meets literals and views calls one function. A builder places it as it places the leaf's text: arena storage interns the text into the holder's cell; object storage stores the literal, and the slot's first read turns it into a view (`viewOfLiteral`). Trivia is written through the leaf read back from its holder, at that site only.
+What a leaf builder returns in either storage: a frozen literal (`LeafLiteral`) of the leaf's kind and text. It keeps the engine handle it was built under (the current build scope's unless one is given; an arena reading a side entry gives its own). It holds no trivia and has no address. Its `$text` is a placed leaf's (`leafText`), which answers a literal's own text (`LEAF_TEXT`) before any arena read, so a read site that meets literals and views calls one function. A builder places it as it places the leaf's text: arena storage interns the text into the holder's cell, object storage stores data of the leaf's kind and text (`placeSlot`), and what is read back is a view of that place. Trivia is written through the leaf read back from its holder, at that place only.
 
 ### `packages/common/src/leaf-literal.ts::leafText`
 
 The `$text` of a built leaf, a literal (`leafLiteral`) and a placed leaf's view in arena storage alike. A literal answers its own text (`LEAF_TEXT`). A view answers the text of its TextRef (`Arena::textOfBuilt`). When the arena's release count (`Arena::releaseCount`) differs from the view's (`RELEASE_COUNT`), it first asks `refuseReleasedLeaf`, which finds its holder live and restamps the count. The read makes that count test itself, so a read with no release since makes no call before its text. The miss reads the text on its own branch rather than rejoining the read after the call. `refuseReleasedLeaf` is an imported function, so V8 compiles the call even when no miss has run yet. A read that rejoined after it would have to check the leaf's, the arena's and the built text's shapes again on every read with no release since. Literals and views share the one function so that a read site meeting both calls one `$text`.
 
-### `packages/common/src/leaf-literal.ts::viewOfLiteral`
-
-The object-storage read of a value a holder stores in a slot. A literal becomes its kind's view, made for `holder`: it reads and renders through the holder's engine handle and holds the literal's text, whichever engine of the language built the literal. A view made for `holder` is itself; a view made for another holder (a leaf read from one holder and given to another's builder) becomes a fresh view of its literal with the comments it had there, and a side written later at one site never reaches the other. A value that is no leaf, or a literal with no view maker (one an arena reads back from a side entry, `Arena::textNode`), returns as it is. The accessor writes what it returns back into the holder, which keeps it.
-
-### `packages/common/src/leaf-literal.ts::heldLeafLiteral`
-
-The literal an object-storage view made for `holder` was made from, else `undefined`: how a `$with` copy tells a leaf slot its setter left alone (`carryLeafSides`).
-
 ### `packages/common/src/leaf-literal.ts::LeafLiteral`
 
-A leaf literal (`leafLiteral`): the public members (`@sittir/types`' `LeafLiteral`), with its text, engine handle, view maker and itself under symbols. `$type` and `$text` are its own members, since node data is read from own keys and `$text` among them marks a leaf; `$render`, `toString` and `$engine` stand on the prototype, which makes a leaf smaller and faster to build than own members would, and a leaf is built for every name and literal a builder places.
+A leaf literal (`leafLiteral`): the public members (`@sittir/types`' `LeafLiteral`), with its text and engine handle under symbols. `$type` and `$text` are its own members, since node data is read from own keys and `$text` among them marks a leaf; `$render`, `toString` and `$engine` stand on the prototype, which makes a leaf smaller and faster to build than own members would, and a leaf is built for every name and literal a builder places.
 
 ### `packages/common/src/leaf-literal.ts::LeafLiteral::constructor`
 
@@ -2657,26 +2639,6 @@ What `$render` gives, so a string that takes the literal takes its text. A place
 
 The engine the literal was built under, or `undefined` when it was built with none.
 
-### `packages/common/src/leaf-literal.ts::HeldLeaf`
-
-What an object-storage leaf view carries besides its kind's members: the literal it was made from (`LEAF_LITERAL`) and the holder it was made for (`LEAF_HOLDER`).
-
-### `packages/common/src/leaf-literal.ts::LeafView`
-
-A kind's object-storage view maker: the view of `literal` that `holder` reads. There is one per kind, `object<Type>$view` in the language's objects.ts, and the kind's leaf builders in both storages stamp it on the literal they return (records.ts imports it), so a literal any engine of the language built reads in an object node as that node's own. The view holds the literal and its holder's engine handle, and reads its text from the literal, so its members are the kind's shared functions.
-
-### `packages/common/src/leaf-literal.ts::LEAF_VIEW`
-
-The symbol a leaf literal keeps its kind's object-storage view maker under (`LeafView`); a literal an arena reads back from a side entry (`Arena::textNode`) has none.
-
-### `packages/common/src/leaf-literal.ts::LEAF_LITERAL`
-
-The symbol a leaf literal keeps itself under, and an object-storage view the literal it was made from, so `viewOfLiteral` finds a stored leaf's literal with one property read, which misses for every other node.
-
-### `packages/common/src/leaf-literal.ts::LEAF_HOLDER`
-
-The symbol an object-storage leaf view keeps the holder it was made for under: its site, the leaf's address in object storage.
-
 ### `packages/common/src/handle.ts::isLeafLiteral`
 
 Whether a value is a leaf literal, a leaf builder's result (`leafLiteral`): it carries `LEAF_TEXT`. A view of a placed leaf is not one. It sits with the handle guards so that engine admission (`admitChildren`), which takes a literal from any engine of its language, imports it without a cycle.
@@ -2689,17 +2651,21 @@ The symbol a leaf literal keeps its text under; the mark `isLeafLiteral` tests.
 
 The arena's release count (`Arena::releaseCount`) a view last passed the release check at (`Arena::refuseReleasedRead`): a leaf's, which its maker (`LeafMaker`) stamps with the count its holder was read live at; a parsed leaf's coordinate's, which `parsedLeaf` stamps with the count its caller passes; and a record view's slot cache's (`$cache`), which `cacheOf` stamps when it makes the cache. While the arena's count equals it, no release that can free what a view names was queued and no engine disposed since, so a placed leaf's text (`leafText`), `refuseReleasedLeaf`, a parsed leaf's text (`parsedLeaf`), `liveWords` and `Arena::refuseReleasedView` skip the check; when it differs they check, and a pass stamps the current count.
 
-### `packages/common/src/handle.ts::WITH`
-
-The key under which a node holds the setter dispatcher of the builder, form or wrap that made it. A kind's shared setter functions call through it (`callSetter`), so every origin names the same setter functions and rebuilds through its own dispatcher. The node holds it, not its `$with`, so a `$with` holds only its setters and its node (`[RECEIVER]`) on either storage.
-
 ### `packages/common/src/handle.ts::WithMembers`
 
-A `$with` object as a shared setter function receives it: the node it belongs to (`Received`), which holds its dispatcher (`[WITH]`).
+A `$with` object as a shared setter function receives it: the node it belongs to (`Received`).
 
-### `packages/common/src/handle.ts::callSetter`
+### `packages/common/src/handle.ts::setterOf`
 
-Runs one setter of a `$with` object: its receiving node (`receiverOf`, which refuses a setter called off its object), the setter's name and its arguments, passed to the node's dispatcher (`[WITH]`). What the setter returns is a root of its own (`standAlone`).
+The language's setters, as an engine's handle carries them (`withNode` of `factories/setters.ts`). A node with no engine has none and is refused (`NOT_EDITABLE`). Reaching them through the handle keeps the modules that hold the nodes from importing the setters, which import those modules.
+
+### `packages/common/src/handle.ts::NOT_EDITABLE`
+
+The refusal of a `$with` on a node that has no engine, such as one a raw builder made outside any.
+
+### `packages/common/src/utils.ts::callSetter`
+
+Runs one setter of a `$with` object: its receiving node (`receiverOf`, which refuses a setter called off its object), the setter's name and its arguments, passed to the language's setters, which the node's engine carries (`setterOf`). Every node of either storage names the same setter functions, so what an edit does is written once.
 
 ### `packages/common/src/handle.ts::LeafMaker`
 
@@ -2770,25 +2736,27 @@ Makes a root handle a view of what its owner holds now, in place, so the referen
 
 ### `packages/common/src/handle.ts::ObjectRoot`
 
-What a route starts at in object storage: the data the root is stored as (`held`), the tree that data is read from, and the root's layout and source identity (`place`), which an edited root's data does not carry. They are kept apart because a root is made at a first child read and few are ever updated: putting them together (`dataOfRoot`) waits for an update. It never names the root's handle, so a child kept past its root keeps nothing else that was read of the tree.
+What a route starts at in object storage, one object for each root. `link`, `key`, `item` and `root` say where the root stands: nowhere (`null`, and `root` names itself) or at a step below its holder. Placing the root writes the place into this object, so its handle and every view read from it before lead on into the holder's tree, and nothing walks its parts to say so.
+
+`held` is the root's data: strongly for the rest of the run that made or read the root, then through a `WeakRef` (`ObjectStorage::keep`). `heldAt` is the root's place in the storage's list of what to let go of then. `owner` names what stands for the root once an `$update` replaced what it held or its handle went to a copy of it (`TreeOwner`). `born` is when it was made, which says whether it belongs to the commit scope that is open.
+
+It names no view, so a child kept past its root keeps nothing else that was read of the tree.
 
 ### `packages/common/src/handle.ts::ObjectLink`
 
-The route of one object-storage view: its last step (`RouteStep`), its holder's link (`link`, `null` for a start) and the root it starts at. A view gets its link when its holder first hydrates it, and keeps it.
+The route of one object-storage view: its last step (`RouteStep`), its holder's link (`link`, `null` for a start) and the root it starts at. A view gets its link when it is made, and keeps it.
 
 ### `packages/common/src/handle.ts::LinkedObject`
 
-The member an object-storage node keeps its route in, under the key an arena view keeps its link (`Routed`). A parsed or edited node holds its link, or `null` until a route reaches it. A built node holds `undefined`: it is its own root. It is a string key written before the first symbol key of every node literal, for the reason `Routed` gives.
+The member an object-storage node keeps its route in, under the key an arena view keeps its link (`Routed`): its link, a root's own start, or `null` when no route reaches the node. It is a string key written before the first symbol key of every node literal, for the reason `Routed` gives.
 
-### `packages/common/src/handle.ts::ROOT`
+### `packages/common/src/handle.ts::isObjectNode`
 
-The link of a root none of whose children was read yet. All such roots share this one frozen value, so making a root costs no allocation; `linkOf` gives a root a start of its own when a child is first read.
+Whether a value is a node of object storage: a view with data behind it (`[INPUT]`). Stored data, a coordinate, a leaf literal and an arena view are none.
 
-### `packages/common/src/handle.ts::standAlone`
+### `packages/common/src/handle.ts::dataOf`
 
-Marks what a parse, a setter or an editor returns as a root, and returns it. Only an object-storage node that holds no link yet is marked: a built node is a root as it is, and an arena view has its start from the arena.
-
-The items a list holds by index get a link from `ROOT` as well. They are plain properties, so reading one runs no code, and after an update made through an item `list[0]` would still be the old one. A route that starts at `ROOT` is how `updateDraft` knows and refuses them. The items share a root of their own, which keeps the tree they are read from.
+The data an object-storage view shows, or the value itself when it is no such view. What is known about a node beyond its slots (the tree it holds, that a read produced it, its place in its source) is kept on this object or by it, so every view of a node agrees on it.
 
 ### `packages/common/src/handle.ts::isReplaced`
 
@@ -2880,7 +2848,7 @@ Whether two text lists each hold one text and it is the same.
 
 ### `packages/common/src/portable/project-values.ts::storedRead`
 
-A hoisted slot as the tree stores it, through the read the grammar generated for it, which the caller names by kind and accessor. That read takes a parsed node's or a built arena's tree for granted, so a node with no tree is read as a stored-slot read reads it.
+A hoisted slot as the tree stores it, through the read the grammar generated for it, which the caller names by kind and accessor. That read takes a record for granted, so a node of object storage is read as a stored-slot read reads it (`storedSlotRead`).
 
 ### `packages/common/src/portable/project-values.ts::presentItems`
 
@@ -3126,7 +3094,7 @@ Keeps a compound's or list's construction and returns the draft node that stands
 
 ### `packages/common/src/draft.ts::DraftSession::literal`
 
-The leaf literal of a staged leaf, with its kind's view, for the handle of the engine it is made for.
+The leaf literal of a staged leaf, for the handle of the engine it is made for.
 
 ### `packages/common/src/draft.ts::DraftSession::kindOf`
 
@@ -3176,7 +3144,23 @@ Whether a draft of the tree of `root` is open, by either editor. `$update` refus
 
 ### `packages/common/src/handle.ts::isBeingUpdated`
 
-Whether an `$update` of the tree of `root` is running. Its root can't be placed until the callback has ended (`Arena::place`). A `$with` replaces nothing, so it is not asked about: the node it starts from can be placed while it runs, as a copy.
+Whether an `$update` of the tree of `root` is running. Its root can't be placed until the callback has ended (`Arena::place`, `ObjectStorage::place`). A `$with` replaces nothing, so it is not asked about: the node it starts from can be placed while it runs, as a copy.
+
+### `packages/common/src/handle.ts::PLACED_WHILE_UPDATED`
+
+The refusal of a root placed while an `$update` of its tree runs (`isBeingUpdated`), in either storage.
+
+### `packages/common/src/handle.ts::UPDATE_IN_BUILD`
+
+The refusal of an `$update` while a builder or a build callback runs, in either storage.
+
+### `packages/common/src/handle.ts::CALLBACK_IN_BUILD`
+
+The refusal of a build callback started while a builder runs, in either storage.
+
+### `packages/common/src/handle.ts::SCOPE_IN_BUILD`
+
+The refusal of a commit scope opened while a builder runs, in either storage.
 
 ### `packages/common/src/handle.ts::isInCallback`
 
@@ -3230,10 +3214,6 @@ What a draft needs to edit a node of one kind. `build` builds it from stored slo
 
 A language's draft facts by kind, generated in `factories/draft.ts`.
 
-### `packages/common/src/draft-kinds.ts::DraftLeaves`
-
-The view each leaf kind's literal is given, by kind.
-
 ### `packages/common/src/with-draft.ts::withDraft`
 
 Edits a copy of `node` in a callback and returns the copy, or `node` itself when the callback wrote nothing. The callback gets a draft of the node and the builders of its language, whose constructions stay in the callback. It must be synchronous, and what it returns is ignored. When it throws, or when the result is refused, nothing is made. In arena storage a node released before the callback or in it is refused, even when nothing was written. While the callback runs, `$update` refuses the node's tree.
@@ -3242,11 +3222,14 @@ The copy is made at the end, in one pass: only slots the callback changed go thr
 
 ### `packages/common/src/with-draft.ts::updateDraft`
 
-Edits the tree `node` belongs to, at the place `node` stands in it, and returns nothing. The draft opens on the whole tree and goes down the view's route to the item the callback gets, so publishing rebuilds each holder above it as an edit of the root would. The result replaces what the tree's owner holds (`Arena::replaceRoot`, `replaceHeld`). Every view of the tree is then out of date: the next edit refuses it, and in arena storage the next read does. A caller reads again from the root, whose handle catches up by itself.
+Edits the tree `node` belongs to, at the place `node` stands in it, and returns nothing. The draft opens on the whole tree and goes down the view's route to the item the callback gets, so publishing rebuilds each holder above it as an edit of the root would. The result replaces what the tree's owner holds (`replaceRoot`, of `Arena` or `ObjectStorage`). Every view of the tree is then out of date: the next edit refuses it, and in arena storage the next read does. A caller reads again from the root, whose handle catches up by itself.
+
+A caller who edits through a child keeps the root as well, above all across an `await`. In object storage a child does not keep the tree it was read from: a run that reads the child from its root can edit through it until the run ends, and after that only while something else keeps the root. In arena storage the tree stays until it is released.
 
 Refused before the callback runs:
 
 - a view read before an earlier change, and a node no route reaches;
+- a child whose tree was collected since, in object storage;
 - a leaf built on its own: it is a value, copied into each place it is put in, so it has no tree to change and no way to those places;
 - a tree a callback is editing already, by either editor: the inner commit would take the tree away from under the outer draft;
 - an item of a list that stands alone. The list holds its items as plain properties, so after the commit `list[0]` would still be the old item, and a link from the items to the list would keep everything read of it alive. Updating the list itself does the same job.
@@ -3461,9 +3444,13 @@ A list as an array the caller can use, and the function that ends it. It is a pr
 
 A stored node read slot by slot without making views of its children, which an edit of a long list depends on. Slots are read by their `querySlots` row.
 
-### `packages/common/src/stored-node.ts::StoredNode::placed`
+### `packages/common/src/stored-node.ts::StoredNode::kept`
 
-An item an edit leaves as it is, in the form the edited list takes it: a view in arena storage, whose writer copies from one, and the stored item itself in object storage, which stays unread.
+What an edit stores for the node when it leaves it as it is. Arena storage gives the node's view, and its writer counts or copies the record. Object storage gives what the holder stores, or a copy of it when `copies` says that the result must share nothing built.
+
+### `packages/common/src/stored-node.ts::StoredNode::keptItem`
+
+`kept` for one item of a slot. In object storage the item stays unread.
 
 ### `packages/common/src/stored-node.ts::StoredNode::slot`
 
@@ -3479,11 +3466,11 @@ One item of a repeated slot, reading no other.
 
 ### `packages/common/src/stored-node.ts::ObjectNode`
 
-A node of object storage, read or built, or a child of one still held as read data.
+A node of object storage as an edit reads it: its data, its place in the tree and what its holder stores for it, which an edit that leaves the node alone hands on (`StoredNode::kept`). A view of it is made only when something asks for one.
 
 ### `packages/common/src/stored-node.ts::ObjectNode::constructor`
 
-Over `held`, with the tree its read data is hydrated from.
+Over `data`, shown at `link`. `node` is the node's view when there is one already, and `stored` what the holder stores: for a parsed child its coordinate, whose data was read to get here.
 
 ### `packages/common/src/stored-node.ts::ObjectNode::kind`
 
@@ -3491,7 +3478,7 @@ The node's kind.
 
 ### `packages/common/src/stored-node.ts::ObjectNode::node`
 
-The node itself, hydrated when it was still read data.
+The view of the node, made when it is first asked for.
 
 ### `packages/common/src/stored-node.ts::ObjectNode::slot`
 
@@ -3504,6 +3491,14 @@ See `StoredNode::length`.
 ### `packages/common/src/stored-node.ts::ObjectNode::item`
 
 See `StoredNode::item`.
+
+### `packages/common/src/stored-node.ts::ObjectNode::kept`
+
+See `StoredNode::kept`. A copy is given the name of its original (`nameAsCopy`).
+
+### `packages/common/src/stored-node.ts::ObjectNode::keptItem`
+
+See `StoredNode::keptItem`. A copied item is named where its holder has sides beside units.
 
 ### `packages/common/src/stored-node.ts::RecordNode`
 
@@ -3533,33 +3528,33 @@ See `StoredNode::length`.
 
 See `StoredNode::item`.
 
-### `packages/common/src/stored-node.ts::ViewNode`
+### `packages/common/src/stored-node.ts::AccessorNode`
 
 A record whose kind no builder writes slot by slot, so nothing says where its cells are: read through its view's accessors.
 
-### `packages/common/src/stored-node.ts::ViewNode::constructor`
+### `packages/common/src/stored-node.ts::AccessorNode::constructor`
 
 Over the view.
 
-### `packages/common/src/stored-node.ts::ViewNode::kind`
+### `packages/common/src/stored-node.ts::AccessorNode::kind`
 
 The view's kind.
 
-### `packages/common/src/stored-node.ts::ViewNode::slot`
+### `packages/common/src/stored-node.ts::AccessorNode::slot`
 
 See `StoredNode::slot`.
 
-### `packages/common/src/stored-node.ts::ViewNode::length`
+### `packages/common/src/stored-node.ts::AccessorNode::length`
 
 See `StoredNode::length`.
 
-### `packages/common/src/stored-node.ts::ViewNode::item`
+### `packages/common/src/stored-node.ts::AccessorNode::item`
 
 See `StoredNode::item`.
 
 ### `packages/common/src/stored-node.ts::storedNodeOf`
 
-The `StoredNode` of a node, by where it is stored. `tree` is the tree read data came from, for a child not hydrated yet. A root handle catches up with its owner first (`resolveRoot`).
+The `StoredNode` of a node, by where it is stored. `handle` is the engine's, for stored data that no view shows. A root handle catches up with its owner first (`resolveRoot`).
 
 ### `packages/common/src/list-fills.ts::StoredDecoration`
 
@@ -3607,9 +3602,139 @@ Copies built records and runs with everything a builder placed under them, in th
 
 Builds a word from a string for a slot that reserves some words, which it refuses with the slot's name and the reason. A caller whose slot also takes enum members passes their table and what refuses one: a reserved word that is a member is then refused by the member's name in `kinds`, which is what the caller should give. Both are read only once a word is refused, so an accepted word pays one map lookup. A word given as a node is not checked: it was checked where it was made.
 
-### `packages/common/src/utils.ts::SlotChange`
+### `packages/common/src/object-storage.ts::SlotChange`
 
 A new value for one slot, named both by its number among its kind's places (`Arena::placesOf`) and by its storage key, so a setter names the slot without knowing how its node is stored.
+
+### `packages/common/src/object-storage.ts::NodeData`
+
+A node as object storage keeps it: its kind, its slots under their storage keys, its layout (its sides, its units' sides and, for a read node, its position), the tree it was read from (`[TREE]`) and, on data a builder or an edit wrote, `[SOURCE]`, which is `Source.Factory`. It has no methods; `viewNode` shows it.
+
+A slot or a side holds data, a coordinate or a plain value, never a view. What a tree keeps in memory is then what it is made of, whichever of its nodes callers have views of.
+
+### `packages/common/src/object-storage.ts::ListOptions`
+
+The delimiter and the separator an edit of a list states; `undefined` leaves the one the list has.
+
+### `packages/common/src/object-storage.ts::ObjectRoute`
+
+A view's route from the root its owner holds now: the root's start, the steps down to the view, and the root's data.
+
+### `packages/common/src/object-storage.ts::ObjectStorage`
+
+What one engine does with the nodes it keeps as JavaScript objects: where a built node is placed, what an edit copies, what an `$update` replaces and how long a root's data is held. It is the counterpart of `Arena` and answers to the same names, so builders, setters and drafts call either one alike.
+
+A node is data (`NodeData`) and the views that show it. A view names its place by its link (`ObjectLink`), and every route starts at an object of the root's (`ObjectRoot`).
+
+### `packages/common/src/object-storage.ts::ObjectStorage::constructor`
+
+For the engine behind `handle`, or with none for nodes no engine made (`objectsOf`).
+
+### `packages/common/src/object-storage.ts::ObjectStorage::scope`
+
+Runs one builder, setter or edit. What it places is final once the outermost call has returned. A call that throws has placed nothing: each root it took stands alone again, and the views of a holder it made are refused.
+
+When the outermost call ends, the uses of a root that was given more than once are settled (`#settleClaims`): the root stands at the first place in the order of the finished node, as `Arena::place` describes, and the other places have copies.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::refuseUpdateInBuild`
+
+See `Arena::refuseUpdateInBuild`.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::attempt`
+
+Runs a build callback, refused while a builder runs. It is a commit scope of its own (`commit`): a root the caller had before is copied into what the callback makes, so it is still the caller's root when the tree the callback made is dropped.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::commit`
+
+Opens a commit scope: a root made before it stays its caller's, and is copied where it is placed inside. In object storage nothing is released when the scope closes, and `keep` returns the node it is given. Refused while a builder runs.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::keep`
+
+Keeps a root's data for the rest of the run: strongly until the next microtask, which turns the hold into a `WeakRef`. `$update` through a child then finds the tree for as long as the run that read the child lasts, and a child a caller keeps for longer does not keep the tree. Data held weakly already is only looked at, which keeps it until the run ends as well.
+
+It holds the root's own data and nothing that was read through it: a run that reads many parsed files keeps little of each.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::release`
+
+What `engine.release` and `[Symbol.dispose]` do to a root in object storage: they let go of its data, so its memory can go before the run ends. A view that is still there reads as before, and `$update` through a child is refused once the tree is collected. For a child it does nothing.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::place`
+
+What a holder's slot or side gets for `node`, a view.
+
+- A root a builder or an edit of this engine made moves there at its first placement: its own data is stored, and its handle, with every view read from it before, becomes a view of that place (`ObjectRoot`).
+- A parsed root is stored as a copy of its data, whose children are coordinates, and a parsed child as it was read.
+- Any other built node is copied with everything built below it (`copyOf`): a node that stands somewhere already, a root of another engine, one made outside the open commit scope, and the node a `$with` starts from.
+
+The root of a tree whose `$update` callback is running is refused, and so is a view read before an edit changed its tree.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::copyOf`
+
+A copy of built data and of everything built below it and on its sides; what a read left is shared. It keeps its own list of what is still to copy, so a deep tree cannot overflow the stack. A node that took over the comments of the one it replaced is copied as it was given.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::editing`
+
+See `Arena::editing`.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::rewriting`
+
+See `Arena::rewriting`. `repeated` says that the part stands in several places, and each then gets a copy.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::updating`
+
+Runs `publish`, which makes what an `$update` puts in the place of the tree of `route`, as one scope. What it leaves as it was stays the tree's own data. What it makes belongs to the commit scope the tree was made in.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::setSlots`
+
+`utils.ts::setSlots` in object storage: new data with the changed slots placed and the rest carried from `source`. A `$with` copies what it carries, so the two nodes share nothing built; an `$update`, and a draft that changes a node it was given, keep it.
+
+A value that is what the slot holds already counts as unchanged. A new list or wrapper of a kind an edit builds around existing nodes (`standsForReplaced`) takes over the comments, the layout and the source identity of the one it replaces, unless it has its own. The sides beside a list's units move with the items they stand next to.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::writeSides`
+
+Writes the sides `trivia` holds on a built node and leaves the others. A comment the side holds already stays the one it is. Any other becomes the side's own: a built one that stood alone moves there, and one from elsewhere is copied. A copy of a parsed comment names nothing of the source it was read from, so no comment keeps a tree in memory and none brings the blank lines around it along; only trivia whose slots leave out part of its text keeps its source (`keepsSource`).
+
+A view read before an edit is refused, the node's or an entry's, and a write that is refused writes nothing.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::writeUnitSides`
+
+`writeSides` for the sides beside a node's units, all of them at once. A comment beside any unit of the node stays the one it is when it moves to another.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::rootOfView`
+
+See `Arena::rootOfView`.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::routeTo`
+
+The route an edit follows down to a view, checked against what the tree holds now. Refused: a node no route reaches, a view read before an edit changed its tree, a view whose data no longer stands at its place, and a child whose tree was collected, whose refusal says to keep the root.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::refuseStaleRoute`
+
+Refuses what `routeTo` refuses.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::rootOf`
+
+The root of a route, as an edit reads it.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::replaceRoot`
+
+Makes `made`, the root an edit rebuilt, what its owner holds. The new content is written into the root's own data object, so a holder the root stands in has it at once. The root's handle catches up when it is next used (`TreeOwner`), and every other view of the old tree is out of date.
+
+### `packages/common/src/object-storage.ts::objectsOf`
+
+The object storage behind a handle, or for none the one nodes without an engine share. That one opens no scope, so a raw builder's placements are final at once.
+
+### `packages/common/src/object-storage.ts::startOf`
+
+A start for a root that is about to be made (`ObjectRoot`). Builders, setters and `parse` make it before the view, because placing a child writes it into the child's route.
+
+### `packages/common/src/object-storage.ts::placeSlot`
+
+What a builder or a setter stores in a slot: a node as `ObjectStorage::place` gives it, a leaf literal as data of its kind and text, and any other value as it is. A list becomes an array of its own, so a caller's array is never kept. A node that is not this engine's is checked first (`admitChild`). Generated builders call it only for slots that can hold nodes.
+
+### `packages/common/src/object-storage.ts::objectDispose`
+
+`[Symbol.dispose]` of an object-storage node (`ObjectStorage::release`).
 
 ### `packages/common/src/utils.ts::setSlot`
 
@@ -3617,7 +3742,7 @@ A record with one slot replaced: the writer of the direct setters in arena stora
 
 ### `packages/common/src/utils.ts::setSlots`
 
-A copy of a record (`Arena::copy`) with some of its slots replaced, given in the order of their places; the one writer of a setter's and a draft's changes in arena storage. The copy has its cells already, so only the changed places are visited. List options are written after them when given, else kept. For a list owner, `shown` is the change of the slot it keeps its list in, whose items its view shows as its own.
+Replaces some slots of a node, given in the order of their places, and returns the new node, with the comments, layout and other slots of the one it came from: the one writer of a setter's and a draft's changes. In arena storage it is a copy of the record (`Arena::copy`), which has its cells already, so only the changed places are visited; in object storage `ObjectStorage::setSlots`. List options are written after the slots when given, else kept. For a list owner, `shown` is the change of the slot it keeps its list in, whose items its view shows as its own.
 
 ### `packages/common/src/utils.ts::setListOptions`
 

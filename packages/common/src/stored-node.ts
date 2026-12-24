@@ -1,12 +1,12 @@
 import type { AnyUntypedNode, QuerySlotEntry } from '@sittir/types';
 import { isFlagPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
-import { hydrateOn, hydrateStored } from './engine-scope.ts';
-import { isRecordPosition, READ_TREE, resolveRoot, type Held, type RecordPosition } from './handle.ts';
-import { viewOfLiteral } from './leaf-literal.ts';
-import { carryPlace, coordinateOf } from './node-data.ts';
-import type { TreeHandle } from './read.ts';
+import { hydrateOn, type TreeEngineHandle } from './engine-scope.ts';
+import { dataOf, HANDLE, isObjectNode, isRecordPosition, resolveRoot, type ObjectLink, type RecordPosition } from './handle.ts';
+import { nameAsCopy, type NodeDataLayout } from './node-data.ts';
+import type { ObjectStorage } from './object-storage.ts';
+import { isCoordinate } from './read.ts';
 import { childPosition, recordCount, recordFlag, recordItem, recordLength, recordSlot } from './record-view.ts';
-import { hydrateWith, isTypedNode, type WrapNode } from './stored-slot.ts';
+import { hydrateWith, isTypedNode, linked, readChild, type WrapNode } from './stored-slot.ts';
 
 type Members = Readonly<Record<string, unknown>>;
 type Accessors = Readonly<Record<string, (() => unknown) | undefined>>;
@@ -18,65 +18,85 @@ export abstract class StoredNode {
 	abstract length(row: QuerySlotEntry): number;
 	abstract item(row: QuerySlotEntry, at: number): unknown;
 
-	placed(row: QuerySlotEntry, at: number): unknown {
+	kept(_copies: boolean): unknown {
+		return this.node;
+	}
+
+	keptItem(row: QuerySlotEntry, at: number, copies: boolean): unknown {
 		const held = this.item(row, at);
-		return held instanceof StoredNode ? held.node : held;
+		return held instanceof StoredNode ? held.kept(copies) : held;
 	}
 }
 
 const viewOn: WrapNode = (data, tree) => hydrateOn(tree, data);
-const asRead: WrapNode = (data) => data;
-
-const hasKind = (value: unknown): value is Members & { readonly $type: number } => typeof value === 'object' && value !== null && typeof (value as Members).$type === 'number';
 
 export class ObjectNode extends StoredNode {
-	readonly #held: Members & { readonly $type: number };
-	readonly #tree: TreeHandle | undefined;
+	readonly data: Members & { readonly $type: number };
+	readonly #stored: object;
+	readonly #handle: TreeEngineHandle | undefined;
+	readonly #link: ObjectLink | null;
 	#node: AnyUntypedNode | undefined;
 
-	constructor(held: Members & { readonly $type: number }, tree: TreeHandle | undefined) {
+	constructor(data: object, handle: TreeEngineHandle | undefined, link: ObjectLink | null, node?: object, stored: object = data) {
 		super();
-		this.#held = held;
-		this.#tree = tree;
+		this.data = data as Members & { readonly $type: number };
+		this.#stored = stored;
+		this.#handle = handle;
+		this.#link = link;
+		this.#node = node as AnyUntypedNode | undefined;
 	}
 
 	get kind(): number {
-		return this.#held.$type;
+		return this.data.$type;
 	}
 
 	get node(): AnyUntypedNode {
-		return (this.#node ??= (isTypedNode(this.#held) ? this.#held : this.#hydrated()) as AnyUntypedNode);
+		return (this.#node ??= this.#handle!.view(this.data, this.#handle, this.#link) as AnyUntypedNode);
 	}
 
-	#hydrated(): object {
-		const node = hydrateWith(this.#held, this.#tree!, viewOn) as object;
-		if (coordinateOf(this.#held) === undefined) carryPlace(this.#held, node);
-		return node;
+	override kept(copies: boolean): unknown {
+		const objects = this.#handle?.objects;
+		if (objects === undefined) return this.node;
+		return copies ? copyIn(objects, this.#stored, true) : this.#stored;
 	}
 
 	slot([, , , key]: QuerySlotEntry): unknown {
-		return this.#read(this.#held[key]);
+		return this.#read(this.data[key], key, -1);
 	}
 
 	length([, , , key]: QuerySlotEntry): number {
-		const stored = this.#held[key];
+		const stored = this.data[key];
 		return Array.isArray(stored) ? stored.length : stored === undefined || stored === null ? 0 : 1;
 	}
 
-	item(row: QuerySlotEntry, at: number): unknown {
-		return this.#read(this.placed(row, at));
+	item([, , , key]: QuerySlotEntry, at: number): unknown {
+		return this.#read(this.#itemAt(key, at), key, Array.isArray(this.data[key]) ? at : -1);
 	}
 
-	override placed([, , , key]: QuerySlotEntry, at: number): unknown {
-		const stored = this.#held[key];
+	override keptItem(row: QuerySlotEntry, at: number, copies: boolean): unknown {
+		const objects = this.#handle?.objects;
+		if (objects === undefined) return super.keptItem(row, at, copies);
+		const stored = this.#itemAt(row[3], at);
+		return copies && typeof stored === 'object' && stored !== null ? copyIn(objects, stored, (this.data.$_layout as NodeDataLayout | undefined)?.units !== undefined) : stored;
+	}
+
+	#itemAt(key: string, at: number): unknown {
+		const stored = this.data[key];
 		return Array.isArray(stored) ? (stored[at] as unknown) : stored;
 	}
 
-	#read(stored: unknown): unknown {
-		const literal = viewOfLiteral(stored, this.#held);
-		const value = this.#tree === undefined ? hydrateStored(literal) : hydrateWith(literal, this.#tree, asRead);
-		return hasKind(value) ? storedNodeOf(value, this.#tree) : value;
+	#read(stored: unknown, key: string, at: number): unknown {
+		const value = isCoordinate(stored) ? readChild(stored) : stored;
+		if (typeof value !== 'object' || value === null || typeof (value as Members).$type !== 'number') return value;
+		if (isTypedNode(value)) return storedNodeOf(value);
+		return new ObjectNode(value, this.#handle, this.#link === null ? null : linked(this.#link, key, at), undefined, stored as object);
 	}
+}
+
+function copyIn(objects: ObjectStorage, stored: object, named: boolean): object {
+	const copy = objects.copyOf(stored);
+	if (named && copy !== stored) nameAsCopy(copy, stored);
+	return copy;
 }
 
 export class RecordNode extends StoredNode {
@@ -128,7 +148,7 @@ export class RecordNode extends StoredNode {
 	}
 }
 
-export class ViewNode extends StoredNode {
+export class AccessorNode extends StoredNode {
 	readonly node: AnyUntypedNode;
 
 	constructor(node: AnyUntypedNode) {
@@ -155,12 +175,13 @@ export class ViewNode extends StoredNode {
 
 function recordNodeOf(position: RecordPosition, arena: Arena, node?: AnyUntypedNode): StoredNode {
 	const places = arena.writtenPlaces(position.$type);
-	return places === undefined ? new ViewNode(node ?? (arena.node(position.$at, position.$link, position.$cellWord, position.$item) as AnyUntypedNode)) : new RecordNode(position, arena, places, node);
+	return places === undefined ? new AccessorNode(node ?? (arena.node(position.$at, position.$link, position.$cellWord, position.$item) as AnyUntypedNode)) : new RecordNode(position, arena, places, node);
 }
 
-export function storedNodeOf(node: object, tree: TreeHandle | undefined = undefined): StoredNode {
+export function storedNodeOf(node: object, handle?: TreeEngineHandle): StoredNode {
 	resolveRoot(node);
-	if (!isRecordPosition(node)) return new ObjectNode(node as Members & { readonly $type: number }, (node as unknown as Held)[READ_TREE] ?? (isTypedNode(node) ? undefined : tree));
+	if (isObjectNode(node)) return new ObjectNode(dataOf(node), node[HANDLE] as TreeEngineHandle | undefined, node.$link ?? null, node);
+	if (!isRecordPosition(node)) return new ObjectNode(node, handle, null, isTypedNode(node) ? node : undefined);
 	const { arena } = node.$tree;
-	return arena === undefined ? new ViewNode(node as unknown as AnyUntypedNode) : recordNodeOf(node, arena, node as unknown as AnyUntypedNode);
+	return arena === undefined ? new AccessorNode(node as unknown as AnyUntypedNode) : recordNodeOf(node, arena, node as unknown as AnyUntypedNode);
 }

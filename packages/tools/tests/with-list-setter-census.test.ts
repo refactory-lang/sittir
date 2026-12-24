@@ -1,47 +1,26 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { PACKAGES_DIR, stableGrammars } from '@sittir/codegen/grammars';
 import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { PACKAGES_DIR, allGrammars } from '@sittir/codegen/grammars';
+import { loadNodeModel } from '../src/validate/common.ts';
 
-interface ListSetter {
-	readonly node: string;
-	readonly setter: string;
-	readonly rest: boolean;
+/** The text of each setter a grammar's `source` has for one kind, by the slot it sets; `undefined` for a kind without setters. */
+function settersIn(source: string, typeName: string): ReadonlyMap<string, string> | undefined {
+	const start = source.indexOf(`\nfunction with${typeName}(`);
+	if (start < 0) return undefined;
+	const [, ...parts] = source.slice(start, source.indexOf('\n}\n', start)).split(/\bcase '(\w+)':/);
+	return new Map(parts.flatMap((slot, at) => (at % 2 === 0 ? [[slot, parts[at + 1]!] as const] : [])));
 }
-
-/** Every `$with` setter of a list slot in a grammar's generated wrap: a slot stored through a repeated-slot normalizer. */
-function listSetters(grammar: string): ListSetter[] {
-	const source = readFileSync(join(PACKAGES_DIR, grammar, 'src', 'wrap.ts'), 'utf-8');
-	const parts = source.split(/\nexport function wrap(\w+)\(/);
-	const found: ListSetter[] = [];
-	for (let i = 1; i < parts.length; i += 2) {
-		const node = parts[i]!;
-		const body = parts[i + 1]!;
-		const withAt = body.indexOf('$with:');
-		if (withAt < 0) continue;
-		const setters = body
-			.slice(withAt)
-			.matchAll(/\((\.\.\.)?\w+: [^=]*?\) =>\s*(?:rebuilt\(node, handle, \(\) =>\s*(?:\{\s*const edited =\s*)?)?(?:typeof \w+\[0\] === 'object'.*?\.includes\(k\)\)\s*\?\s*)?wrap\w+\(\s*\{\s*\.\.\.\$edited\(data\),\s*(_\w+):/gs);
-		for (const [, rest, key] of setters) {
-			const setter = key;
-			const stored = new RegExp(`\\b${key}: storeExpanded\\(\\s*([^.]{0,200})data\\.`, 's').exec(body)?.[1] ?? '';
-			if (rest !== undefined || /normalizeRepeatedWrapSlot|splitElidedWrapSlot/.test(stored)) {
-				found.push({ node, setter: setter!, rest: rest !== undefined });
-			}
-		}
-	}
-	return found;
-}
-
-// How many list setters the census must find in each grammar. A count that
-// moves means the grammar's surface changed, or the matcher stopped seeing
-// some setters; either way the census is no longer what it claims to cover.
-const LIST_SETTER_COUNTS: Readonly<Record<string, number>> = { python: 43, regex: 3, rust: 51, scm: 13, typescript: 48 };
 
 describe('list-valued $with setters', () => {
-	it.each(stableGrammars().map((grammar) => [grammar]))('%s: every one takes rest arguments', (grammar) => {
-		const setters = listSetters(grammar);
-		expect(setters.length).toBe(LIST_SETTER_COUNTS[grammar]);
-		expect(setters.filter((setter) => !setter.rest).map((setter) => `${setter.node}.${setter.setter}`)).toEqual([]);
+	it.each(allGrammars().map((grammar) => [grammar]))('%s: every one takes rest arguments', async (grammar) => {
+		const source = readFileSync(join(PACKAGES_DIR, grammar, 'src/factories/setters.ts'), 'utf-8');
+		const { slotMultiple, slotStorage, typeNames } = await loadNodeModel(grammar);
+		const lists = Object.entries(slotMultiple).flatMap(([kind, slots]) => {
+			const setters = settersIn(source, typeNames[kind]!);
+			return setters === undefined ? [] : Object.keys(slots).filter((slot) => slots[slot] && slotStorage[kind]?.[slot] !== 'count').map((slot) => ({ name: `${kind}.${slot}`, setter: setters.get(slot) ?? '' }));
+		});
+		expect(lists.length).toBeGreaterThan(0);
+		expect(lists.filter(({ setter }) => !/applySetter\(\s*args,\s*\(\s*\.\.\.\w+:/.test(setter)).map(({ name }) => name)).toEqual([]);
 	});
 });

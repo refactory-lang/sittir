@@ -147,8 +147,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(text(edited)).toBe('fn foo(a: A, c: C) {}');
 		});
 
-		const placed = nodeStorage === 'object' ? it.fails : it;
-		placed('makes two items of a draft node or an ordinary node placed twice, the ordinary node the first of its two', () => {
+		it('makes two items of a draft node or an ordinary node placed twice, the ordinary node the first of its two', () => {
 			const ordinary = engine.build.parameter({ name: 'o', type: engine.build.identifier('O') } as never);
 			const edited = edit(fn(), (draft, build) => {
 				const made = x(build);

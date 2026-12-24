@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AnyUntypedNode, TriviaFacts } from '@sittir/types';
 import { createEngine } from '../src/create-engine.ts';
 import { createRenderHandle } from '../src/engine.ts';
-import { inTreeEngine } from '../src/engine-scope.ts';
+import { inEngine, inTreeEngine, type EngineHandle } from '../src/engine-scope.ts';
 import { languageGuards } from '../src/language.ts';
 import { ERROR_KIND_ID } from '../src/error-kind.ts';
 import { Source } from '../src/source.ts';
@@ -44,6 +44,7 @@ function fakeLanguage(name: string) {
 			strict: async () => ({})
 		},
 		draftBuilders: async () => ({}),
+		setters: async () => ({}),
 		trivia,
 		createNative: (opts?: { options?: Options }) => {
 			const label = String.fromCharCode(65 + engines++);
@@ -62,7 +63,7 @@ function fakeLanguage(name: string) {
 				dispose: () => undefined
 			};
 		},
-		wrap: (root: object, tree: object) => inTreeEngine(tree, () => asRead(node({ ...root })))
+		view: (data: object, handle: EngineHandle) => inEngine(handle, () => asRead(node({ ...data })))
 	};
 	const language = { name, kinds: {}, load: async () => hooks, get is() { return is; } };
 	const is = languageGuards(

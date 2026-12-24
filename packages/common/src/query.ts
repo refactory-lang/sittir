@@ -15,13 +15,12 @@ import type {
 	SlotSubject,
 	NodeCoordinate
 } from '@sittir/types';
-import { inTreeEngine } from './engine-scope.ts';
+import { inTreeEngine, treeEngineHandle, type ViewNode } from './engine-scope.ts';
 import type { CellSite } from './record-cell.ts';
-import type { ReadIdentity, TreeHandle } from './read.ts';
+import { readNode, type ReadIdentity, type TreeHandle } from './read.ts';
 import type { Arena } from './built-arena.ts';
-import { refuseExpiredLink, type Link, type ObjectLink } from './handle.ts';
-import { linkOf } from './object-route.ts';
-import { viewAt } from './stored-slot.ts';
+import { isObjectNode, refuseExpiredLink, type Link, type ObjectLink } from './handle.ts';
+import { childView, linked, linkOf } from './stored-slot.ts';
 import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
@@ -71,6 +70,7 @@ export interface QueryHooks {
 	readonly portable: PortableRows | undefined;
 	readonly kindName: (kind: number) => string | undefined;
 	readonly wrap: (data: unknown, tree: unknown) => unknown;
+	readonly view: ViewNode;
 }
 
 const BATCH_GROWTH = 4;
@@ -88,10 +88,10 @@ export function queryFacet(node: object, hooks: QueryHooks): object {
 	return new Proxy<Facet>({ node, kind: typeof kind === 'number' ? kind : -1, from, context }, FACET);
 }
 
-type Start = { readonly arena: undefined; readonly link: ObjectLink | undefined } | { readonly arena: Arena; readonly link: Link | null };
+type Start = { readonly arena: undefined; readonly link: ObjectLink | null } | { readonly arena: Arena; readonly link: Link | null };
 
 function startAt(node: object, arena: Arena | undefined): Start {
-	return arena === undefined ? { arena, link: linkOf(node) } : { arena, link: linkUnder(node, arena) };
+	return arena === undefined ? { arena, link: isObjectNode(node) ? linkOf(node) : null } : { arena, link: linkUnder(node, arena) };
 }
 
 interface Context {
@@ -508,9 +508,9 @@ function entriesOf(batch: DescendantBatch, context: Context): readonly Entry[] {
 const NO_ROUTES = 'a query answered nodes with no route to them';
 const NO_ROUTE = -2;
 
-function treeEntries({ items, prefixes, routes }: DescendantBatch, start: ObjectLink | undefined, { tree, hooks }: Context): readonly Entry[] {
-	const linkTo = start && routeLinks(start, prefixes, (link, step) => ({ link, key: storageKeyOf(hooks.querySlots, prefixes[step + 1]!, prefixes[step + 2]!), item: prefixes[step + 3]!, root: link.root }));
-	const hydrate = (held: unknown): unknown => hydrateWith(held, tree, hooks.wrap);
+function treeEntries({ items, prefixes, routes }: DescendantBatch, start: ObjectLink | null, { tree, hooks }: Context): readonly Entry[] {
+	const linkTo = start && routeLinks(start, prefixes, (link, step) => linked(link, storageKeyOf(hooks.querySlots, prefixes[step + 1]!, prefixes[step + 2]!), prefixes[step + 3]!));
+	const handle = treeEngineHandle(tree);
 	return items.map((item, index) => {
 		if (typeof item === 'number') return entryOfItem(item);
 		const coordinate = item as NodeCoordinate;
@@ -520,7 +520,7 @@ function treeEntries({ items, prefixes, routes }: DescendantBatch, start: Object
 			kind: coordinate.$type,
 			address: coordinateAddress(coordinate),
 			node: undefined,
-			hydrate: () => inTreeEngine(tree, () => (link === undefined ? hydrate(coordinate) : viewAt(link, coordinate, coordinate, hydrate)))
+			hydrate: () => childView(readNode(tree, coordinate), handle, link ?? null, hooks.view)
 		};
 	});
 }

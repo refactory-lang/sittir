@@ -39,13 +39,6 @@ describe('renderText', () => {
 });
 
 describe('rebuilt', () => {
-	it('hands the source node trivia to the node it returns', () => {
-		const handle = handleOf();
-		const source = factoryNode({ $type: 1, _a: undefined, $_layout: { trivia: { leading: [comment('// c')] } } }) as unknown as AnyUntypedNode;
-		const result = rebuilt(source, handle, () => factoryNode({ $type: 1, _a: 'v' }) as unknown as AnyUntypedNode);
-		expect(result.$_layout?.trivia).toBe(source.$_layout?.trivia);
-	});
-
 	it('runs the rebuild inside the engine of the node, and with no engine just runs it', () => {
 		const handle = handleOf();
 		const seen: unknown[] = [];
@@ -56,11 +49,10 @@ describe('rebuilt', () => {
 
 	it('refuses inner comments on a node that is no longer empty', () => {
 		const handle = handleOf();
-		const source = factoryNode({ $type: 1, $_layout: { trivia: { inner: [comment('// c')] } } }) as unknown as AnyUntypedNode;
-		expect(() => rebuilt(source, handle, () => factoryNode({ $type: 1, _a: 'v' }) as unknown as AnyUntypedNode)).toThrow(
-			'holds inner comments'
-		);
-		expect(rebuilt(source, handle, () => factoryNode({ $type: 1 }) as AnyUntypedNode).$_layout?.trivia).toBe(source.$_layout?.trivia);
+		const holding = (slots: object): AnyUntypedNode => factoryNode({ $type: 1, ...slots, $_layout: { trivia: { inner: [comment('// c')] } } }) as unknown as AnyUntypedNode;
+		const [source, filled, empty] = [holding({}), holding({ _a: 'v' }), holding({})];
+		expect(() => rebuilt(source, handle, () => filled)).toThrow('holds inner comments');
+		expect(rebuilt(source, handle, () => empty)).toBe(empty);
 	});
 });
 

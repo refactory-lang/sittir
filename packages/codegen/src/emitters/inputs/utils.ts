@@ -12,6 +12,7 @@ export interface TriviaFactsInput {
 	readonly layout: readonly number[];
 	readonly innerRegions: readonly (readonly [kindId: number, regions: readonly string[]])[];
 	readonly namedUnits: readonly number[];
+	readonly noFullForm: readonly number[];
 	readonly whitespace?: WhitespaceFactsInput;
 }
 

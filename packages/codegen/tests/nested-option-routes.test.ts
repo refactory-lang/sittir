@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { storedSlotRead } from '@sittir/common/utils';
+import { storedSlotRead, type ViewNode } from '@sittir/common/utils';
 import { PACKAGES_DIR } from '../src/grammars.ts';
 import python from '../../python/src/index.ts';
 import regex from '../../regex/src/index.ts';
@@ -168,7 +168,7 @@ type Row = { kind: string; form: string; route: string; result: string };
 type Gap = { key: string; text: string };
 type Probed = { rows: Row[]; gaps: Gap[]; unbuildable: string[] };
 
-function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: ModelNode[], grammar: string): Probed {
+function probe(engine: Engine, coercers: Coercers, view: ViewNode, root: ModelNode, nodes: ModelNode[], grammar: string): Probed {
 	const byKind = new Map(nodes.map((node) => [node.kind, node]));
 	const rows: Row[] = [];
 	const gaps: Gap[] = [];
@@ -238,7 +238,7 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 								const ahead = path.slice(path.indexOf(hop)).map((later) => engine.kinds[pascal(later.child.kind)]);
 								return ahead.includes((node as { $type?: unknown }).$type) ? [node] : [];
 							}
-							const holder = hop.slot.chain?.storage[0] === hop.child.kind ? storedSlotRead(node, hop.slot.propertyName, `_${hop.slot.name}`) : node[hop.slot.propertyName]?.();
+							const holder = hop.slot.chain?.storage[0] === hop.child.kind ? storedSlotRead(node, hop.slot.propertyName, `_${hop.slot.name}`, undefined, view) : node[hop.slot.propertyName]?.();
 							return (Array.isArray(holder) ? holder : [holder]).filter((c): c is Built => c !== undefined && c !== null);
 						})
 					);
@@ -298,10 +298,11 @@ describe.each(['object', 'arena'] as const)('a nested child option reaches the c
 		for (const { name, definition } of GRAMMARS) {
 			const engine = (await createEngine(definition as never, { nodeStorage })) as unknown as Engine;
 			const coercers = (await import(`../../${name}/src/factories/coerce.ts`)) as Coercers;
+			const { viewNode } = (await import(`../../${name}/src/factories/objects.ts`)) as { readonly viewNode: ViewNode };
 			try {
 				const nodes = nodesOf(name);
 				for (const root of nodes) {
-					const { rows, gaps } = probe(engine, coercers, root, nodes, name);
+					const { rows, gaps } = probe(engine, coercers, viewNode, root, nodes, name);
 					for (const gap of gaps) {
 						if (DECLARED_GAPS.includes(gap.key)) declared.add(gap.key);
 						else failures.push(gap.text);

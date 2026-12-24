@@ -1,10 +1,10 @@
 import type { TreeMember, TreeToken } from '@sittir/types';
 import type { TreeHandle } from './read.ts';
-import { isHandle, resolveRoot } from './handle.ts';
+import { dataOf, isHandle, resolveRoot } from './handle.ts';
 
 export type { TreeToken };
 
-export const TREE = Symbol('sittir.tree') as typeof TreeMember;
+export const TREE: typeof TreeMember = Symbol('sittir.tree') as typeof TreeMember;
 
 type Holder = { [TREE]?: TreeToken | null };
 
@@ -20,7 +20,7 @@ export function holdTreeOn(node: object, token: TreeToken): void {
 
 /** The token `node` holds, or `undefined` when it holds no tree. */
 export function treeTokenOf(node: object): TreeToken | undefined {
-	const own = (node as Holder)[TREE];
+	const own = (dataOf(node) as Holder)[TREE];
 	if (own != null) return own;
 	const tree = (node as { readonly $tree?: TreeHandle }).$tree;
 	if (tree === undefined || !isHandle(node)) return undefined;

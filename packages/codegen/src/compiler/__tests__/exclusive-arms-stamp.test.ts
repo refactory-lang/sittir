@@ -1,8 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { storageNodeOf } from '../model/node-map.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
-import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
-import { emitWrap } from '../../__tests__/helpers/emit-wrap.ts';
+import { emitFactoryModules } from '../../__tests__/helpers/emit-factories.ts';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
@@ -69,14 +68,9 @@ describe('arm-crossing setters emission', () => {
 		return { generatedIdTables: assembled.generatedIdTables as never, nodeMap: assembled.nodeMap };
 	};
 
-	it('clears the scalar arm when a parsed rest setter sets the list arm', () => {
-		const wrap = emitWrap({ ...listArm(), grammar: 'synth' });
-		expect(wrap).toMatch(/_value: undefined, _items: /);
-	});
-
-	it('clears the scalar arm when a built rest setter sets the list arm', () => {
-		const factories = emitFactories({ ...listArm(), grammar: 'synth' });
-		expect(factories).toMatch(/value: undefined, items: restItems/);
+	it('clears the scalar arm when a rest setter sets the list arm', () => {
+		const { setters } = emitFactoryModules({ ...listArm(), grammar: 'synth' });
+		expect(setters).toMatch(/value: undefined, items: restItems/);
 	});
 });
 
@@ -91,13 +85,9 @@ describe('arm-crossing setters in a co-optional branch', () => {
 		return { generatedIdTables: assembled.generatedIdTables as never, nodeMap: assembled.nodeMap };
 	};
 
-	it('refuses the parsed surface of a choice whose arm holds a co-optional branch', () => {
-		expect(() => emitWrap({ ...branchArm(), grammar: 'synth' })).toThrow(/optional branch/);
-	});
-
-	it('clears the other arm when a built setter in the branch sets a defined value', () => {
-		const factories = emitFactories({ ...branchArm(), grammar: 'synth' });
-		expect(factories).toMatch(/right: undefined, exponent: value/);
+	it('clears the other arm when a setter in the branch sets a defined value', () => {
+		const { setters } = emitFactoryModules({ ...branchArm(), grammar: 'synth' });
+		expect(setters).toMatch(/right: undefined, exponent: value/);
 	});
 });
 
@@ -116,14 +106,14 @@ describe('arm-crossing setters', () => {
 		expect(crossing('shared')).toEqual([]);
 	});
 
-	it('clears a list on a parsed node with its empty form, and leaves the config absent', () => {
+	it('leaves the slots of the other arm absent from the config, and stores a list left out as an empty one', () => {
 		const assembled = assembledOf({
 			input: choice(seq(field('names', repeat1(sym('word'))), field('kind', sym('digits'))), field('other', sym('word'))),
 			...leaves
 		});
-		const surfaces = { nodeMap: assembled.nodeMap, generatedIdTables: assembled.generatedIdTables as never, grammar: 'synth' };
-		expect(emitWrap(surfaces)).toMatch(/_names: \[\],\s*_kind: undefined,\s*_other:/);
-		expect(emitFactories(surfaces)).toMatch(/names: undefined,\s*kind: undefined,\s*other: value/);
+		const { setters, data } = emitFactoryModules({ nodeMap: assembled.nodeMap, generatedIdTables: assembled.generatedIdTables as never, grammar: 'synth' });
+		expect(setters).toMatch(/names: undefined,\s*kind: undefined,\s*other: value/);
+		expect(data).toContain('(config.names ?? [])');
 	});
 
 	it('types a setter without undefined only for a slot its arm requires, and only when no arm is empty', () => {

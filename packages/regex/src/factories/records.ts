@@ -35,9 +35,7 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
-import * as O from './objects.js';
 import * as D from './data.js';
-import * as S from './setters.js';
 
 export function buildPattern<V extends Admit<T.Alternation | T.Term>>(value: V & RefuseUndeclared<V>): T.Pattern.Bound;
 export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bound {
@@ -166,11 +164,9 @@ export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): 
 }
 
 export function buildPatternCharacter(text: string): LeafLiteral<T.PatternCharacter.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.PatternCharacter as const,
-		D.buildPatternCharacter$text(text),
-		O.objectPatternCharacter$view
-	) as unknown as LeafLiteral<T.PatternCharacter.Bound['$type']>;
+	return leafLiteral(TSKindId.PatternCharacter as const, D.buildPatternCharacter$text(text)) as unknown as LeafLiteral<
+		T.PatternCharacter.Bound['$type']
+	>;
 }
 
 function leafPatternCharacter(
@@ -250,11 +246,9 @@ export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.Posi
 }
 
 export function buildPosixClassName(text: string): LeafLiteral<T.PosixClassName.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.PosixClassName as const,
-		D.buildPosixClassName$text(text),
-		O.objectPosixClassName$view
-	) as unknown as LeafLiteral<T.PosixClassName.Bound['$type']>;
+	return leafLiteral(TSKindId.PosixClassName as const, D.buildPosixClassName$text(text)) as unknown as LeafLiteral<
+		T.PosixClassName.Bound['$type']
+	>;
 }
 
 function leafPosixClassName(
@@ -310,11 +304,9 @@ export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound
 }
 
 export function buildClassCharacter(text: string): LeafLiteral<T.ClassCharacter.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.ClassCharacter as const,
-		D.buildClassCharacter$text(text),
-		O.objectClassCharacter$view
-	) as unknown as LeafLiteral<T.ClassCharacter.Bound['$type']>;
+	return leafLiteral(TSKindId.ClassCharacter as const, D.buildClassCharacter$text(text)) as unknown as LeafLiteral<
+		T.ClassCharacter.Bound['$type']
+	>;
 }
 
 function leafClassCharacter(
@@ -468,7 +460,7 @@ function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.B
 }
 
 export function buildFlags(text: string): LeafLiteral<T.Flags.Bound['$type']> {
-	return leafLiteral(TSKindId.Flags as const, D.buildFlags$text(text), O.objectFlags$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.Flags as const, D.buildFlags$text(text)) as unknown as LeafLiteral<
 		T.Flags.Bound['$type']
 	>;
 }
@@ -604,11 +596,9 @@ export function buildNamedGroupBackreference(value: Admit<T.GroupName>): T.Named
 }
 
 export function buildDecimalEscape(text: string): LeafLiteral<T.DecimalEscape.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.DecimalEscape as const,
-		D.buildDecimalEscape$text(text),
-		O.objectDecimalEscape$view
-	) as unknown as LeafLiteral<T.DecimalEscape.Bound['$type']>;
+	return leafLiteral(TSKindId.DecimalEscape as const, D.buildDecimalEscape$text(text)) as unknown as LeafLiteral<
+		T.DecimalEscape.Bound['$type']
+	>;
 }
 
 function leafDecimalEscape(
@@ -665,8 +655,7 @@ export function buildCharacterClassEscape(
 export function buildCharacterClassEscapeText1(text: string): LeafLiteral<T.CharacterClassEscapeText1.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.CharacterClassEscapeText1 as const,
-		D.buildCharacterClassEscapeText1$text(text),
-		O.objectCharacterClassEscapeText1$view
+		D.buildCharacterClassEscapeText1$text(text)
 	) as unknown as LeafLiteral<T.CharacterClassEscapeText1.Bound['$type']>;
 }
 
@@ -705,8 +694,7 @@ function leafCharacterClassEscapeText1(
 export function buildCharacterClassEscapeText2(text: string): LeafLiteral<T.CharacterClassEscapeText2.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.CharacterClassEscapeText2 as const,
-		D.buildCharacterClassEscapeText2$text(text),
-		O.objectCharacterClassEscapeText2$view
+		D.buildCharacterClassEscapeText2$text(text)
 	) as unknown as LeafLiteral<T.CharacterClassEscapeText2.Bound['$type']>;
 }
 
@@ -745,8 +733,7 @@ function leafCharacterClassEscapeText2(
 export function buildUnicodeCharacterEscape(text: string): LeafLiteral<T.UnicodeCharacterEscape.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.UnicodeCharacterEscape as const,
-		D.buildUnicodeCharacterEscape$text(text),
-		O.objectUnicodeCharacterEscape$view
+		D.buildUnicodeCharacterEscape$text(text)
 	) as unknown as LeafLiteral<T.UnicodeCharacterEscape.Bound['$type']>;
 }
 
@@ -824,8 +811,7 @@ export function buildUnicodePropertyValueExpression(
 export function buildUnicodePropertyValue(text: string): LeafLiteral<T.UnicodePropertyValue.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.UnicodePropertyValue as const,
-		D.buildUnicodePropertyValue$text(text),
-		O.objectUnicodePropertyValue$view
+		D.buildUnicodePropertyValue$text(text)
 	) as unknown as LeafLiteral<T.UnicodePropertyValue.Bound['$type']>;
 }
 
@@ -862,11 +848,9 @@ function leafUnicodePropertyValue(
 }
 
 export function buildControlEscape(text: string): LeafLiteral<T.ControlEscape.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.ControlEscape as const,
-		D.buildControlEscape$text(text),
-		O.objectControlEscape$view
-	) as unknown as LeafLiteral<T.ControlEscape.Bound['$type']>;
+	return leafLiteral(TSKindId.ControlEscape as const, D.buildControlEscape$text(text)) as unknown as LeafLiteral<
+		T.ControlEscape.Bound['$type']
+	>;
 }
 
 function leafControlEscape(
@@ -904,8 +888,7 @@ function leafControlEscape(
 export function buildControlLetterEscape(text: string): LeafLiteral<T.ControlLetterEscape.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.ControlLetterEscape as const,
-		D.buildControlLetterEscape$text(text),
-		O.objectControlLetterEscape$view
+		D.buildControlLetterEscape$text(text)
 	) as unknown as LeafLiteral<T.ControlLetterEscape.Bound['$type']>;
 }
 
@@ -958,11 +941,9 @@ export function buildIdentityEscape(input: string, affix: boolean = true): T.Ide
 }
 
 export function buildGroupName(text: string): LeafLiteral<T.GroupName.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.GroupName as const,
-		D.buildGroupName$text(text),
-		O.objectGroupName$view
-	) as unknown as LeafLiteral<T.GroupName.Bound['$type']>;
+	return leafLiteral(TSKindId.GroupName as const, D.buildGroupName$text(text)) as unknown as LeafLiteral<
+		T.GroupName.Bound['$type']
+	>;
 }
 
 function leafGroupName(
@@ -1001,11 +982,9 @@ export function buildDecimalDigits<const N extends string | number | bigint>(
 	text: N & NumericLiteral<N, true>
 ): LeafLiteral<T.DecimalDigits.Bound['$type']>;
 export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<T.DecimalDigits.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.DecimalDigits as const,
-		D.buildDecimalDigits$text(text),
-		O.objectDecimalDigits$view
-	) as unknown as LeafLiteral<T.DecimalDigits.Bound['$type']>;
+	return leafLiteral(TSKindId.DecimalDigits as const, D.buildDecimalDigits$text(text)) as unknown as LeafLiteral<
+		T.DecimalDigits.Bound['$type']
+	>;
 }
 
 function leafDecimalDigits(
@@ -1255,8 +1234,7 @@ export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBla
 export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePropertyName.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.UnicodePropertyName as const,
-		D.buildUnicodePropertyName$text(text),
-		O.objectUnicodePropertyName$view
+		D.buildUnicodePropertyName$text(text)
 	) as unknown as LeafLiteral<T.UnicodePropertyName.Bound['$type']>;
 }
 
@@ -1408,37 +1386,6 @@ export const _factoryMap = {
 export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
-	withs: Object.freeze({
-		43: S.withIdentityEscape,
-		51: S.withPattern,
-		52: S.withAlternation,
-		53: S.withTerm,
-		55: S.withLookaroundAssertion,
-		56: S.withLookaheadAssertion,
-		57: S.withLookbehindAssertion,
-		58: S.withCharacterClass,
-		59: S.withPosixCharacterClass,
-		61: S.withClassRange,
-		62: S.withAnonymousCapturingGroup,
-		63: S.withNamedCapturingGroup,
-		64: S.withNonCapturingGroup,
-		67: S.withZeroOrMore,
-		68: S.withOneOrMore,
-		69: S.withOptional,
-		70: S.withCountQuantifier,
-		71: S.withBackreferenceEscape,
-		72: S.withNamedGroupBackreference,
-		73: S.withCharacterClassEscape,
-		75: S.withUnicodePropertyValueExpression,
-		78: S.withTermGroup,
-		79: S.withCountQuantifierGroup,
-		80: S.withCountQuantifierArm,
-		81: S.withCharacterClassEscapeArm,
-		82: S.withUnicodePropertyValueExpressionGroup,
-		84: S.withInlineFlagsGroupEnable,
-		85: S.withInlineFlagsGroupToggle,
-		86: S.withInlineFlagsGroupDisable
-	}),
 	words: Object.freeze({
 		43: 4,
 		51: 3,

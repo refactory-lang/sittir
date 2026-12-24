@@ -11,12 +11,12 @@ const verifying = await sharedEngine(() => createEngine(java, { verifyStructure:
 describe('loose repeated-envelope inputs', () => {
 	it('coerces a single text array per element', () => {
 		expect(jv.build.modifiers(['public', 'static']).$render().toString()).toBe('public static');
-		expect(objects.build.modifiers(['public', 'static'])._elements).toEqual([jv.kinds.PublicKeyword, jv.kinds.StaticKeyword]);
+		expect(objects.build.modifiers(['public', 'static']).elements()).toEqual([jv.kinds.PublicKeyword, jv.kinds.StaticKeyword]);
 	});
 
 	it('coerces a single enum array per element', () => {
 		expect(jv.build.modifiers([jv.kinds.PublicKeyword, jv.kinds.StaticKeyword]).$render().toString()).toBe('public static');
-		expect(objects.build.modifiers([jv.kinds.PublicKeyword, jv.kinds.StaticKeyword])._elements).toEqual([jv.kinds.PublicKeyword, jv.kinds.StaticKeyword]);
+		expect(objects.build.modifiers([jv.kinds.PublicKeyword, jv.kinds.StaticKeyword]).elements()).toEqual([jv.kinds.PublicKeyword, jv.kinds.StaticKeyword]);
 	});
 
 	it('accepts a readonly array', () => {
@@ -32,14 +32,14 @@ describe('loose repeated-envelope inputs', () => {
 	it('keeps config arrays equivalent to spread arguments', () => {
 		const spread = jv.build.modifiers('public', 'static');
 		const config = jv.build.modifiers({ elements: ['public', 'static'] });
-		expect(config._elements).toEqual(spread._elements);
+		expect(config.elements()).toEqual(spread.elements());
 		expect(config.$render().toString()).toBe(spread.$render().toString());
 	});
 
 	it('preserves held-node reconstruction', () => {
 		const original = jv.build.modifiers('public', 'static');
 		const rebuilt = jv.build.modifiers(original);
-		expect(rebuilt._elements).toEqual(original._elements);
+		expect(rebuilt.elements()).toEqual(original.elements());
 		expect(rebuilt.$render().toString()).toBe('public static');
 	});
 });

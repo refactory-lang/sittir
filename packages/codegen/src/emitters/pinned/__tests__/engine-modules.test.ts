@@ -70,9 +70,10 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 			'createNative: (options) => nativeLanguageEngine<RegexAPI, IndentChar>(createRenderEngine(options)),',
 			'wrap: (root, tree) => wrapNode(root as PatternRoot & ParsedRoot, tree as TreeHandle),',
 			'export const hooks: LanguageHooks<RegexAPI> = Object.freeze<LanguageHooks<RegexAPI>>({\n',
+			"setters: () => import('./factories/setters.js'),",
 			'trivia: triviaFacts,',
 			'rootKinds: Object.freeze([]),',
-			"hydrate: (node, tree) => hydrate(node, tree as TreeHandle)\n});\n"
+			'hydrate: (node, tree) => hydrate(node, tree as TreeHandle),\n\tview: viewNode\n});\n'
 		])
 			expect(text).toContain(line);
 		expect(text).not.toContain('portable');

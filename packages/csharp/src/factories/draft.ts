@@ -13,7 +13,7 @@ import type {
 	WidenSlots
 } from '@sittir/types';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
+import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -5138,35 +5138,4 @@ export const draftKinds: DraftKinds = {
 		build: (slots) => R.buildElementBindingExpression(slots._arguments as never),
 		properties: { arguments: { via: [[TSKindId.Arguments, 'items']] } }
 	}
-};
-
-export const draftLeaves: DraftLeaves = {
-	[TSKindId.AttributeTargetSpecifier]: R.objectAttributeTargetSpecifier$view,
-	[TSKindId.InterpolationFormatClause]: R.objectInterpolationFormatClause$view,
-	[TSKindId.CharacterLiteralContent]: R.objectCharacterLiteralContent$view,
-	[TSKindId.StringLiteralContent]: R.objectStringLiteralContent$view,
-	[TSKindId.StringLiteralEncoding]: R.objectStringLiteralEncoding$view,
-	[TSKindId.RawStringLiteralText]: R.objectRawStringLiteralText$view,
-	[TSKindId.Identifier]: R.objectIdentifier$view,
-	[TSKindId.PreprocIfText2]: R.objectPreprocIfText2$view,
-	[TSKindId.PreprocArg]: R.objectPreprocArg$view,
-	[TSKindId.IntegerLiteralArm1]: R.objectIntegerLiteralArm1$view,
-	[TSKindId.IntegerLiteralArm2]: R.objectIntegerLiteralArm2$view,
-	[TSKindId.IntegerLiteralArm3]: R.objectIntegerLiteralArm3$view,
-	[TSKindId.EscapeSequenceArm1]: R.objectEscapeSequenceArm1$view,
-	[TSKindId.EscapeSequenceArm2]: R.objectEscapeSequenceArm2$view,
-	[TSKindId.EscapeSequenceArm3]: R.objectEscapeSequenceArm3$view,
-	[TSKindId.EscapeSequenceArm4]: R.objectEscapeSequenceArm4$view,
-	[TSKindId.TypeParameterConstraintClass]: R.objectTypeParameterConstraintClass$view,
-	[TSKindId.InterpolationRegularStart]: R.objectInterpolationRegularStart$view,
-	[TSKindId.InterpolationVerbatimStart]: R.objectInterpolationVerbatimStart$view,
-	[TSKindId.InterpolationRawStart]: R.objectInterpolationRawStart$view,
-	[TSKindId.InterpolationStartQuote]: R.objectInterpolationStartQuote$view,
-	[TSKindId.InterpolationEndQuote]: R.objectInterpolationEndQuote$view,
-	[TSKindId.InterpolationOpenBrace]: R.objectInterpolationOpenBrace$view,
-	[TSKindId.InterpolationCloseBrace]: R.objectInterpolationCloseBrace$view,
-	[TSKindId.StringContent]: R.objectStringContent$view,
-	[TSKindId.RawStringStart]: R.objectRawStringStart$view,
-	[TSKindId.RawStringEnd]: R.objectRawStringEnd$view,
-	[TSKindId.RawStringContent]: R.objectRawStringContent$view
 };

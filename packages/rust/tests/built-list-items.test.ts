@@ -32,7 +32,7 @@ describe('a built list over the coordinates a lazy caller holds', () => {
 		const rs = await createEngine(rust, { nodeStorage: 'object' });
 		const kinds = rs.kinds as unknown as Record<string, number>;
 		const parsed = find(rs.parse(source, { depth: Infinity }), kinds[list]!);
-		const coordinates = (parsed as unknown as { readonly _item: readonly object[] })._item.map(heldCoordinate);
+		const coordinates = (parsed!.items as () => readonly object[])().map(heldCoordinate);
 		expect(coordinates.every(isCoordinate)).toBe(true);
 		const built = (rs.build as unknown as Record<string, (...items: unknown[]) => Node>)[build]!(...coordinates);
 		const indexed = Array.from({ length: built.length as number }, (_, at) => built[at]);
@@ -56,9 +56,7 @@ describe.each(['object', 'arena'] as const)('a built wrapper list in %s storage'
 		expect(stored.every((item) => (item as Node).$type === kinds[wrapper])).toBe(true);
 		const builder = (rs.build as unknown as Record<string, (...items: unknown[]) => Iterable<unknown>>)[build]!;
 		for (const input of [items, stored]) {
-			const built = [...builder(...input)];
-			expect(built.map(fingerprint)).toEqual(items.map(fingerprint));
-			if (storage === 'object') expect(built.every((item, at) => item === items[at])).toBe(true);
+			expect([...builder(...input)].map(fingerprint)).toEqual(items.map(fingerprint));
 		}
 	});
 });

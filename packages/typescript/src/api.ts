@@ -12,6 +12,7 @@ import type { IndentChar, Options } from './options.js';
 import { querySlots, structure, triviaFacts } from './utils.js';
 import { buildCommentBlock, buildCommentLine } from './factories/raw.js';
 import { coerceToCommentLine } from './factories/coerce.js';
+import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ProgramRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type ProgramTree } from './wrap.js';
@@ -50,6 +51,7 @@ export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<T
 	}),
 	records: () => import('./factories/records.js'),
 	draftBuilders: () => import('./factories/draft.js'),
+	setters: () => import('./factories/setters.js'),
 	trivia: Object.freeze({
 		...triviaFacts,
 		comment: coerceToCommentLine,
@@ -66,6 +68,7 @@ export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<T
 	createNative: (options) => nativeLanguageEngine<TypescriptAPI, IndentChar>(createRenderEngine(options)),
 	wrap: (root, tree) => wrapNode(root as ProgramRoot & ParsedRoot, tree as TreeHandle),
 	hydrate: (node, tree) => hydrate(node, tree as TreeHandle),
+	view: viewNode,
 	portable: rows,
 	portableBuild: () => import('./portable/table.js').then((m) => m.build),
 	queryModifiers,

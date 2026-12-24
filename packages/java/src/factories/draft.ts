@@ -5,7 +5,7 @@ import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
+import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -3035,17 +3035,4 @@ export const draftKinds: DraftKinds = {
 			R.buildUpdateExpressionPrefix({ operator: slots._operator, expression: slots._expression } as never),
 		units: ['expression']
 	}
-};
-
-export const draftLeaves: DraftLeaves = {
-	[TSKindId.HexIntegerLiteral]: R.objectHexIntegerLiteral$view,
-	[TSKindId.StringFragment]: R.objectStringFragment$view,
-	[TSKindId.MultilineStringFragment]: R.objectMultilineStringFragment$view,
-	[TSKindId.Identifier]: R.objectIdentifier$view,
-	[TSKindId.DecimalIntegerLiteralArm1]: R.objectDecimalIntegerLiteralArm1$view,
-	[TSKindId.DecimalIntegerLiteralArm2]: R.objectDecimalIntegerLiteralArm2$view,
-	[TSKindId.DecimalFloatingPointLiteralArm4Arm1]: R.objectDecimalFloatingPointLiteralArm4Arm1$view,
-	[TSKindId.DecimalFloatingPointLiteralArm4Arm2]: R.objectDecimalFloatingPointLiteralArm4Arm2$view,
-	[TSKindId.HexFloatingPointLiteralArm1]: R.objectHexFloatingPointLiteralArm1$view,
-	[TSKindId.TextBlockWhiteSpace]: R.objectTextBlockWhiteSpace$view
 };

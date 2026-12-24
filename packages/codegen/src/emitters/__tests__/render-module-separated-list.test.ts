@@ -4,7 +4,7 @@
  * Covers:
  * - renderNodeDataStruct: `delimiter`/`separator_kind`
  *   sibling node-struct fields, gated on leadingDelimiter/trailingDelimiter/
- *   separatorRule exactly like wrap.ts's `emitSeparatedListWrap` wire capture.
+ *   separatorRule.
  * - buildTypedTemplateBody: the `leading`/`trailing`/`separator` expressions
  *   of the emitted `ListView`, read from the list's slot. Each list is built
  *   as the compiler builds it: its slot comes from the list's own rule, so

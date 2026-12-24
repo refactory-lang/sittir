@@ -10,7 +10,7 @@ Read the [implementation plan](../plans/2026-12-18-textref-rendered-text.md) for
 
 - Removed: `isParsedNode` and `isFactoryNode`; the provenance API (`SOURCE`, `sourceOf`, `Source`, `SourceMember`, `HoldsSource`, `source.ts`, `source-stamp.ts`), which retires the arena handles' `SOURCE` stamp; `scope.keep()` and `CommitScope.keep`; the argument-taking `$trivia` setters and `writeTriviaSide` / `writeUnitSides`; the raw `$words` view on handles.
 - Added: callable `$with(callback)`, returning an independent result; `$update(callback)`, returning `void` and committing to the current owner; the bound draft builders as each callback's second argument; draft lists as ordinary arrays.
-- Changed: equality (a copy or repeated placement compares distinct; views of one live site agree); every borrowed view expires after a changed `$update`. A borrowed view also expires on its owner's explicit release, scope close or engine disposal. In arena storage a read through an expired view fails. In object storage reads and equality are unchecked and cost nothing: an expired view keeps reading the data it holds, which the collector keeps alive, and compares as a live view of its site would; an expired arena view equals only itself (the user, 2026-12-21, "Approve the row", then "Drop the check in object storage"). In both storages an expired view cannot commit: `$update` checks the owner token once per call. Positions and snapshots already returned keep their data.
+- Changed: equality (a copy or repeated placement compares distinct; views of one live site agree); every borrowed view expires after a changed `$update`. A borrowed view also expires on its owner's explicit release, scope close or engine disposal, and in object storage once the collector has taken a tree whose root nothing kept ([first placement](#first-placement)). In arena storage a read through an expired view fails. In object storage reads and equality are unchecked and cost nothing: an expired view keeps reading the data it holds, which the collector keeps alive, and compares as a live view of its site would; an expired arena view equals only itself (the user, 2026-12-21, "Approve the row", then "Drop the check in object storage"). In both storages an expired view cannot commit: `$update` checks the owner token once per call. Positions and snapshots already returned keep their data.
 
 **Rows for routes in arena storage** (the user, 2026-12-22, "Approve rows and cost").
 
@@ -94,7 +94,7 @@ Here `renamed` and `extended` are separately owned functions. Neither changes wh
 
 A successful `$update` with writes changes what every root alias sees. A no-write callback publishes nothing. Repeated writes to the same field leave one final binding. A successful write that restores the earlier spelling still counts as a write. No structural comparison is needed.
 
-**Borrowed receivers.** When `fn` came from `file`, `fn.$with(...)` returns only a function. It leaves `file` and the original `fn` usable. A changed result is an owned root. Without writes, the returned `fn` is the same borrow. `fn.$update(...)` asks the owning file to commit at that occurrence. On success with writes, reacquire the function and sibling views from `file`. The prior views have expired, even when their records did not move. A standalone function is its own root and remains usable through the same handle.
+**Borrowed receivers.** When `fn` came from `file`, `fn.$with(...)` returns only a function. It leaves `file` and the original `fn` usable. A changed result is an owned root. Without writes, the returned `fn` is the same borrow. `fn.$update(...)` asks the owning file to commit at that occurrence. On success with writes, reacquire the function and sibling views from `file`. The prior views have expired, even when their records did not move. A standalone function is its own root and remains usable through the same handle. A caller who edits through a child keeps the root, above all across an `await`: in object storage a child doesn't keep its tree.
 
 ### Routes on borrowed views
 
@@ -198,7 +198,7 @@ An owner names one current tree. A changed `$with` creates an owner. A changed `
 
 | Operation | New structure | Lifetime |
 | --- | --- | --- |
-| Read a child or list item | A borrowed view on demand | Expires on owner release, successful `$update` with writes or explicit view invalidation; in object storage an expired view's reads are unchecked and return the data it holds |
+| Read a child or list item | A borrowed view on demand | Expires on owner release, successful `$update` with writes or explicit view invalidation, and in object storage once the collector has taken a tree whose root nothing kept; in object storage an expired view's reads are unchecked and return the data it holds |
 | `$with` without writes | None | The identical receiver keeps its existing lifetime and capabilities |
 | Changed `$with`, direct `$with.slot` or direct `$trivia.with` | All surviving structure of the selected receiver once | Register an independent root. The input keeps its original lifetime |
 | `$update` without writes | None | Keep the same owner, views and read |

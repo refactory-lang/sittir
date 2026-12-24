@@ -8,7 +8,6 @@ type Item = { body(): { statements(): readonly Sided[] } };
 
 describe.each(constructions)('a parsed comment put in a side (%s)', (construction, rs) => {
 	const b = rs.build;
-	const apart = construction === 'objects' ? it.fails : it;
 	const rendered = (node: unknown) => rs.render(node as never).toString();
 	const parsedComment = () => (rs.parse('fn f() {\n    x(); /* c */\n}\n').statements()[0] as unknown as Item).body().statements()[0]!.$trivia.trailing()[0] as object;
 
@@ -28,7 +27,7 @@ describe.each(constructions)('a parsed comment put in a side (%s)', (constructio
 		expect([rendered(onBuilt(parsedComment())), rendered(onAnotherRead(parsedComment())[0])]).toEqual(['y; /* c */', 'fn g() {\n    z(); /* c */\n}']);
 	});
 
-	apart('is a node of its own at each place', () => {
+	it('is a node of its own at each place', () => {
 		const comment = parsedComment();
 		const placed = [onBuilt(comment), onAnotherRead(comment)[1]].map((holder) => asNode(holder.$trivia.trailing()[0]));
 		expect(placed.map((entry) => [entry.$equals(entry), entry.$equals(comment)])).toEqual([[true, false], [true, false]]);

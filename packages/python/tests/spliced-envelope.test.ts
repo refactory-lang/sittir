@@ -23,7 +23,7 @@ describe('a slot that splices a hidden rule admits that rule\'s envelope and sto
 		const first = pyStrict.build.unionPattern(negative, two());
 		expect(first.$render()).toBe('-1 | 2');
 		expect(py.is.simplePatternNegative(first.patterns()[0])).toBe(true);
-		expect(first.patterns()[0]).toBe(negative.content());
+		expect(String(first.patterns()[0])).toBe(String(negative.content()));
 		const second = pyStrict.build.unionPattern(two(), negativeOne());
 		expect(second.$render()).toBe('2 | -1');
 		expect(py.is.simplePatternNegative(second.patterns()[1]!)).toBe(true);

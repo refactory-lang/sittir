@@ -1,6 +1,7 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { FIELD, PATTERN, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
+import { emitFactoryModules } from '../../__tests__/helpers/emit-factories.ts';
 import { emitWrap } from '../../__tests__/helpers/emit-wrap.ts';
 import {
 	AssembledBranch,
@@ -50,12 +51,16 @@ function makeTransparentHiddenGroupNodeMap(kindEntries: readonly GeneratedKindEn
 }
 
 describe('wrap emitter — polymorph variant stamping', () => {
-	it('emits wrap accessors and dispatch for hidden helper groups', () => {
-		const wrapSrc = emitWrap({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeHiddenGroupNodeMap(kindEntries))});
+	it('emits a view with accessors and its dispatch for hidden helper groups, in both storages', () => {
+		const config = { grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeHiddenGroupNodeMap(kindEntries)) };
+		const wrapSrc = emitWrap(config);
+		const { objects } = emitFactoryModules(config);
 
-		expect(wrapSrc).toContain('export function wrapAssignmentEq(data: T.AssignmentEq, tree: TreeHandle): T.AssignmentEq.Parsed {');
-		expect(wrapSrc).toContain('right: O.objectAssignmentEq$right,');
-		expect(wrapSrc).toContain('[TSKindId.AssignmentEq]: (d, t) => wrapAssignmentEq(d as unknown as T.AssignmentEq, t),');
+		expect(wrapSrc).toContain('function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentEq.Parsed {');
+		expect(wrapSrc).toContain('right: viewAssignmentEq$right,');
+		expect(wrapSrc).toMatch(/\/\* AssignmentEq \*\/:\s+return viewAssignmentEq\(data, tree\);/);
+		expect(objects).toContain('right: objectAssignmentEq$right,');
+		expect(objects).toMatch(/\/\* AssignmentEq \*\/:\s+return objectAssignmentEq\$view\(data, handle, route\);/);
 		// A hidden helper visible only through its own alias name is MERGED
 		// into that alias symbol by tree-sitter — one id serves both
 		// spellings, and the native read's KIND_NAMES lookup already yields
@@ -65,41 +70,27 @@ describe('wrap emitter — polymorph variant stamping', () => {
 		expect(wrapSrc).not.toContain("'assignment_eq': '_assignment_eq'");
 	});
 
-	it('keeps hidden alias-source helper wraps even without parser-symbol ids', () => {
+	it('emits no view for a hidden helper the parser issues no id for: views are dispatched by kind id, so nothing could reach one', () => {
 		const wrapSrc = emitWrap({
 			grammar: 'synth',
 			...withIdTables(makeHiddenGroupNodeMap, kindIdTablesOf([{ kind: 'identifier', id: 1 }]))
 		});
 
-		expect(wrapSrc).toContain('export function wrapAssignmentEq(data: T.AssignmentEq, tree: TreeHandle) {');
-		// With a catalog present the dispatch table is numeric-keyed. A kind
-		// the catalog cannot resolve (even through findKindEntry's alias
-		// chain) has no parser-issued id to dispatch on — a
-		// `TSKindId.<typeName>` key would reference a nonexistent enum
-		// member (the CloseParen/Oror breakage class), so no row is
-		// emitted: the rescued wrap FUNCTION is the whole runtime surface.
-		expect(wrapSrc).not.toContain('[TSKindId.AssignmentEq]');
+		expect(wrapSrc).not.toContain('AssignmentEq');
 	});
 
-	it('emits no wrap for a hoisted helper without a factory surface, like any other compound', () => {
+	it('emits no view for a hoisted helper without a factory surface, like any other compound', () => {
 		const wrapSrc = emitWrap({ grammar: 'synth', ...withGeneratedIdTables(makeNoFactoryHiddenGroupNodeMap) });
 
-		expect(wrapSrc).not.toContain('export function wrapAssignmentEq(');
+		expect(wrapSrc).not.toContain('viewAssignmentEq');
 	});
 
 	it('flattens transparent hidden helper groups to their single wrapped child', () => {
 		const wrapSrc = emitWrap({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeTransparentHiddenGroupNodeMap(kindEntries))});
 
-		expect(wrapSrc).toContain(
-			'export function wrapExportStatementDefault(data: T.ExportStatementDefault, tree: TreeHandle): T.ExportStatementDefault.Parsed {'
-		);
-		expect(wrapSrc).toMatch(/^\s+(\w+): O\.objectExportStatementDefault\$\1,$/m);
-		expect(wrapSrc).toContain(
-			'[TSKindId.ExportStatementDefault]: (d, t) => wrapExportStatementDefault(d as unknown as T.ExportStatementDefault, t),'
-		);
-		expect(wrapSrc).not.toContain(
-			'export function wrapExportStatementDefault(data: T.ExportStatementDefault, tree: TreeHandle): T.ExportStatementDefault.Parsed {\n  return withMethods({'
-		);
+		expect(wrapSrc).toContain('function viewExportStatementDefault(data: RecordPosition, tree: TreeHandle): T.ExportStatementDefault.Parsed {');
+		expect(wrapSrc).toMatch(/^\s+(\w+): viewExportStatementDefault\$\1,$/m);
+		expect(wrapSrc).toMatch(/\/\* ExportStatementDefault \*\/:\s+return viewExportStatementDefault\(data, tree\);/);
 	});
 
 	it('keeps synthesized canonical alias-source helpers on the wrap surface', () => {
@@ -108,12 +99,8 @@ describe('wrap emitter — polymorph variant stamping', () => {
 			synthesizedKinds: new Set(['_export_statement_default'])
 		});
 
-		expect(wrapSrc).toContain(
-			'export function wrapExportStatementDefault(data: T.ExportStatementDefault, tree: TreeHandle): T.ExportStatementDefault.Parsed {'
-		);
-		expect(wrapSrc).toContain(
-			'[TSKindId.ExportStatementDefault]: (d, t) => wrapExportStatementDefault(d as unknown as T.ExportStatementDefault, t),'
-		);
+		expect(wrapSrc).toContain('function viewExportStatementDefault(data: RecordPosition, tree: TreeHandle): T.ExportStatementDefault.Parsed {');
+		expect(wrapSrc).toMatch(/\/\* ExportStatementDefault \*\/:\s+return viewExportStatementDefault\(data, tree\);/);
 	});
 
 });

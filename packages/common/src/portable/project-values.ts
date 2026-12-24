@@ -8,7 +8,8 @@ import { isErrorNode } from '../utils.ts';
 import { storedSlotRead } from '../stored-slot.ts';
 import { treeOf } from '../tree-token.ts';
 import { hasKind } from './classify.ts';
-import { engineSlotsOf, treeOfNode } from '../record-view.ts';
+import { isRecordPosition } from '../handle.ts';
+import { engineSlotsOf } from '../record-view.ts';
 import { spelledMember } from '../spelled.ts';
 
 export interface ReadNode {
@@ -78,7 +79,7 @@ export const oneOf = (value: unknown): unknown => (Array.isArray(value) ? value[
 export const presentValue = (value: unknown): unknown => (value === null || (Array.isArray(value) && value.length === 0) ? undefined : value);
 
 export const storedRead = (node: object, native: (this: object) => unknown, accessor: string, storage: string): unknown =>
-	treeOfNode(node) === undefined ? storedSlotRead(node, accessor, storage) : native.call(node);
+	isRecordPosition(node) ? native.call(node) : storedSlotRead(node, accessor, storage);
 
 export const presentItems = (value: unknown): readonly unknown[] => asList(value).filter((item) => item !== null);
 

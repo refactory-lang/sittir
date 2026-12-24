@@ -10,6 +10,7 @@ import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, JavaNode, JavaTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
 import { querySlots, structure, triviaFacts } from './utils.js';
+import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ProgramRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type ProgramTree } from './wrap.js';
@@ -48,6 +49,7 @@ export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI
 	}),
 	records: () => import('./factories/records.js'),
 	draftBuilders: () => import('./factories/draft.js'),
+	setters: () => import('./factories/setters.js'),
 	trivia: triviaFacts,
 	rootKinds: Object.freeze([159]),
 	querySlots,
@@ -57,6 +59,7 @@ export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI
 	createNative: (options) => nativeLanguageEngine<JavaAPI, IndentChar>(createRenderEngine(options)),
 	wrap: (root, tree) => wrapNode(root as ProgramRoot & ParsedRoot, tree as TreeHandle),
 	hydrate: (node, tree) => hydrate(node, tree as TreeHandle),
+	view: viewNode,
 	portable: rows,
 	portableBuild: () => import('./portable/table.js').then((m) => m.build),
 	queryModifiers,

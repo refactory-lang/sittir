@@ -33,7 +33,7 @@ function buildPattern$patch(source: object, value: Admit<T.Alternation | T.Term>
 	const node = setSlots(source, TSKindId.Pattern as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.Pattern.Bound;
 }
-export function withPattern(node: object, setter: string, args: readonly unknown[]): unknown {
+function withPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -54,7 +54,7 @@ function buildAlternation$patch(source: object, ...args: unknown[]): T.Alternati
 	const node = setSlots(source, TSKindId.Alternation as const, [{ at: 0, key: '_terms', value: _terms }]);
 	return node as unknown as T.Alternation.Bound;
 }
-export function withAlternation(node: object, setter: string, args: readonly unknown[]): unknown {
+function withAlternation(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'terms':
@@ -75,7 +75,7 @@ function buildTerm$patch(source: object, ...args: unknown[]): T.Term.Bound {
 	const node = setSlots(source, TSKindId.Term as const, [{ at: 0, key: '_term_group', value: _term_group }]);
 	return node as unknown as T.Term.Bound;
 }
-export function withTerm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTerm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'termGroups':
@@ -104,7 +104,7 @@ function buildLookaroundAssertion$patch(
 	const node = setSlots(source, TSKindId.LookaroundAssertion as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.LookaroundAssertion.Bound;
 }
-export function withLookaroundAssertion(node: object, setter: string, args: readonly unknown[]): unknown {
+function withLookaroundAssertion(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -173,7 +173,7 @@ function buildLookaheadAssertion$set(
 		}
 	}
 }
-export function withLookaheadAssertion(node: object, setter: string, args: readonly unknown[]): unknown {
+function withLookaheadAssertion(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operator':
@@ -260,7 +260,7 @@ function buildLookbehindAssertion$set(
 		}
 	}
 }
-export function withLookbehindAssertion(node: object, setter: string, args: readonly unknown[]): unknown {
+function withLookbehindAssertion(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operator':
@@ -385,7 +385,7 @@ function buildCharacterClass$set(
 		}
 	}
 }
-export function withCharacterClass(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCharacterClass(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'negation':
@@ -431,7 +431,7 @@ function buildPosixCharacterClass$patch(source: object, value: Admit<T.PosixClas
 	]);
 	return node as unknown as T.PosixCharacterClass.Bound;
 }
-export function withPosixCharacterClass(node: object, setter: string, args: readonly unknown[]): unknown {
+function withPosixCharacterClass(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'posixClassName':
@@ -495,7 +495,7 @@ function buildClassRange$set(
 		}
 	}
 }
-export function withClassRange(node: object, setter: string, args: readonly unknown[]): unknown {
+function withClassRange(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'start':
@@ -520,7 +520,7 @@ function _buildAnonymousCapturingGroup$patch(source: object, value: Admit<T.Patt
 	]);
 	return node as unknown as T.AnonymousCapturingGroup.Bound;
 }
-export function withAnonymousCapturingGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withAnonymousCapturingGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'pattern':
@@ -620,7 +620,7 @@ function buildNamedCapturingGroup$set(
 		}
 	}
 }
-export function withNamedCapturingGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withNamedCapturingGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operator':
@@ -661,7 +661,7 @@ function _buildNonCapturingGroup$patch(source: object, value: Admit<T.Pattern>):
 	const node = setSlots(source, TSKindId.NonCapturingGroup as const, [{ at: 0, key: '_pattern', value: _pattern }]);
 	return node as unknown as T.NonCapturingGroup.Bound;
 }
-export function withNonCapturingGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withNonCapturingGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'pattern':
@@ -722,7 +722,7 @@ function buildZeroOrMore$set(
 		}
 	}
 }
-export function withZeroOrMore(node: object, setter: string, args: readonly unknown[]): unknown {
+function withZeroOrMore(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'lazy':
@@ -769,7 +769,7 @@ function buildOneOrMore$set(
 		}
 	}
 }
-export function withOneOrMore(node: object, setter: string, args: readonly unknown[]): unknown {
+function withOneOrMore(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'lazy':
@@ -813,7 +813,7 @@ function buildOptional$set(source: object, ...[slot, input]: ['lazy', Partial<T.
 		}
 	}
 }
-export function withOptional(node: object, setter: string, args: readonly unknown[]): unknown {
+function withOptional(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'lazy':
@@ -877,7 +877,7 @@ function buildCountQuantifier$set(
 		}
 	}
 }
-export function withCountQuantifier(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCountQuantifier(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -902,7 +902,7 @@ function buildBackreferenceEscape$patch(source: object, value: Admit<T.GroupName
 	]);
 	return node as unknown as T.BackreferenceEscape.Bound;
 }
-export function withBackreferenceEscape(node: object, setter: string, args: readonly unknown[]): unknown {
+function withBackreferenceEscape(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'groupName':
@@ -926,7 +926,7 @@ function buildNamedGroupBackreference$patch(
 	]);
 	return node as unknown as T.NamedGroupBackreference.Bound;
 }
-export function withNamedGroupBackreference(node: object, setter: string, args: readonly unknown[]): unknown {
+function withNamedGroupBackreference(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'groupName':
@@ -948,7 +948,7 @@ function buildCharacterClassEscape$patch(
 	const node = setSlots(source, TSKindId.CharacterClassEscape as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.CharacterClassEscape.Bound;
 }
-export function withCharacterClassEscape(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCharacterClassEscape(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -1030,7 +1030,7 @@ function buildUnicodePropertyValueExpression$set(
 		}
 	}
 }
-export function withUnicodePropertyValueExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withUnicodePropertyValueExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'unicodePropertyValueExpressionGroup':
@@ -1059,7 +1059,7 @@ function buildIdentityEscape$patch(source: object, input: string, affix: boolean
 	const node = setSlots(source, TSKindId.IdentityEscape as const, [{ at: 0, key: '_content', value: _content }]);
 	return node as unknown as T.IdentityEscape.Bound;
 }
-export function withIdentityEscape(node: object, setter: string, args: readonly unknown[]): unknown {
+function withIdentityEscape(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -1123,7 +1123,7 @@ function buildTermGroup$set(
 		}
 	}
 }
-export function withTermGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withTermGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -1148,7 +1148,7 @@ function buildCountQuantifierGroup$patch(source: object, value?: Admit<T.Decimal
 	]);
 	return node as unknown as T.CountQuantifierGroup.Bound;
 }
-export function withCountQuantifierGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCountQuantifierGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'decimalDigits':
@@ -1221,7 +1221,7 @@ function buildCountQuantifierArm$set(
 		}
 	}
 }
-export function withCountQuantifierArm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCountQuantifierArm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'decimalDigits':
@@ -1307,7 +1307,7 @@ function buildCharacterClassEscapeArm$set(
 		}
 	}
 }
-export function withCharacterClassEscapeArm(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCharacterClassEscapeArm(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'characterClassEscapeText2':
@@ -1342,11 +1342,7 @@ function buildUnicodePropertyValueExpressionGroup$patch(
 	]);
 	return node as unknown as T.UnicodePropertyValueExpressionGroup.Bound;
 }
-export function withUnicodePropertyValueExpressionGroup(
-	node: object,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
+function withUnicodePropertyValueExpressionGroup(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'unicodePropertyName':
@@ -1419,7 +1415,7 @@ function buildInlineFlagsGroupEnable$set(
 		}
 	}
 }
-export function withInlineFlagsGroupEnable(node: object, setter: string, args: readonly unknown[]): unknown {
+function withInlineFlagsGroupEnable(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'enabled':
@@ -1526,7 +1522,7 @@ function buildInlineFlagsGroupToggle$set(
 		}
 	}
 }
-export function withInlineFlagsGroupToggle(node: object, setter: string, args: readonly unknown[]): unknown {
+function withInlineFlagsGroupToggle(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'enabled':
@@ -1621,7 +1617,7 @@ function buildInlineFlagsGroupDisable$set(
 		}
 	}
 }
-export function withInlineFlagsGroupDisable(node: object, setter: string, args: readonly unknown[]): unknown {
+function withInlineFlagsGroupDisable(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'disabled':
@@ -1648,4 +1644,69 @@ export function withInlineFlagsGroupDisable(node: object, setter: string, args: 
 			);
 	}
 	throw new Error(`inline_flags_group_disable has no $with.${setter}`);
+}
+
+export function withNode(node: object, setter: string, args: readonly unknown[]): unknown {
+	const kind = (node as { readonly $type: number }).$type;
+	switch (kind) {
+		case 43 /* IdentityEscape */:
+			return withIdentityEscape(node, setter, args);
+		case 51 /* Pattern */:
+			return withPattern(node, setter, args);
+		case 52 /* Alternation */:
+			return withAlternation(node, setter, args);
+		case 53 /* Term */:
+			return withTerm(node, setter, args);
+		case 55 /* LookaroundAssertion */:
+			return withLookaroundAssertion(node, setter, args);
+		case 56 /* LookaheadAssertion */:
+			return withLookaheadAssertion(node, setter, args);
+		case 57 /* LookbehindAssertion */:
+			return withLookbehindAssertion(node, setter, args);
+		case 58 /* CharacterClass */:
+			return withCharacterClass(node, setter, args);
+		case 59 /* PosixCharacterClass */:
+			return withPosixCharacterClass(node, setter, args);
+		case 61 /* ClassRange */:
+			return withClassRange(node, setter, args);
+		case 62 /* AnonymousCapturingGroup */:
+			return withAnonymousCapturingGroup(node, setter, args);
+		case 63 /* NamedCapturingGroup */:
+			return withNamedCapturingGroup(node, setter, args);
+		case 64 /* NonCapturingGroup */:
+			return withNonCapturingGroup(node, setter, args);
+		case 67 /* ZeroOrMore */:
+			return withZeroOrMore(node, setter, args);
+		case 68 /* OneOrMore */:
+			return withOneOrMore(node, setter, args);
+		case 69 /* Optional */:
+			return withOptional(node, setter, args);
+		case 70 /* CountQuantifier */:
+			return withCountQuantifier(node, setter, args);
+		case 71 /* BackreferenceEscape */:
+			return withBackreferenceEscape(node, setter, args);
+		case 72 /* NamedGroupBackreference */:
+			return withNamedGroupBackreference(node, setter, args);
+		case 73 /* CharacterClassEscape */:
+			return withCharacterClassEscape(node, setter, args);
+		case 75 /* UnicodePropertyValueExpression */:
+			return withUnicodePropertyValueExpression(node, setter, args);
+		case 78 /* TermGroup */:
+			return withTermGroup(node, setter, args);
+		case 79 /* CountQuantifierGroup */:
+			return withCountQuantifierGroup(node, setter, args);
+		case 80 /* CountQuantifierArm */:
+			return withCountQuantifierArm(node, setter, args);
+		case 81 /* CharacterClassEscapeArm */:
+			return withCharacterClassEscapeArm(node, setter, args);
+		case 82 /* UnicodePropertyValueExpressionGroup */:
+			return withUnicodePropertyValueExpressionGroup(node, setter, args);
+		case 84 /* InlineFlagsGroupEnable */:
+			return withInlineFlagsGroupEnable(node, setter, args);
+		case 85 /* InlineFlagsGroupToggle */:
+			return withInlineFlagsGroupToggle(node, setter, args);
+		case 86 /* InlineFlagsGroupDisable */:
+			return withInlineFlagsGroupDisable(node, setter, args);
+	}
+	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
 }

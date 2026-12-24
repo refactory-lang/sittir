@@ -72,19 +72,20 @@ describe.each(['object', 'arena'] as const)('a held copy of a read node, built i
 		expect(outcomes[1]).toBe(outcomes[0]);
 	});
 
-	it("a copy of the parse root on a read's side behaves as the root's handle there, once the root is released", async () => {
+	it("a copy of a comment on another read's side behaves as the comment's handle there, once the tree it came from is released", async () => {
 		const outcomes = await Promise.all((['handle', 'copy'] as const).map(async (form) => {
 			using made = await createEngine(python, { nodeStorage });
 			const engine = made as unknown as Engine & { diagnostics: { parseAndRead(source: string): { root: object } } };
-			const root = engine.parse(SOURCE, { depth: Infinity }) as object & { [Symbol.dispose]?(): void };
+			const root = engine.parse(`# c\n${SOURCE}`, { depth: Infinity });
+			const comment = root.statements()[0]!.$trivia.leading()[0]!;
 			const { root: holder } = engine.diagnostics.parseAndRead('y = 2\n');
-			writeTrivia(holder, { leading: [placedForms(root)[form]] } as never);
+			writeTrivia(holder, { leading: [placedForms(comment)[form]] } as never);
 			root[Symbol.dispose]?.();
 			engine.parse('pass\n');
 			return outcome(() => JSON.stringify(snapshotOf(holder)));
 		}));
 		expect(outcomes[1]).toBe(outcomes[0]);
-		expect(outcomes[0]).not.toMatch(/^threw/);
+		expect(outcomes[0]).toContain('"_content":" c"');
 	});
 });
 

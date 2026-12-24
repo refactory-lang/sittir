@@ -11,8 +11,8 @@ import { createEngine } from '@sittir/common';
 import { isNode, nodeAddressOf } from '@sittir/common/utils';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import type { Arena } from '../../common/src/built-arena.ts';
-import type { RouteStep } from '../../common/src/handle.ts';
-import { linkOf } from '../../common/src/object-route.ts';
+import type { Held, ObjectLink, RouteStep } from '../../common/src/handle.ts';
+import { linkOf } from '../../common/src/stored-slot.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries, loadStorageKindNameFromId } from '../src/validate/common.ts';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
@@ -30,9 +30,9 @@ type Root = Node & { readonly $tree?: { readonly arena?: Arena }; $query(): Quer
 function stepsOf(node: Node, arena: Arena | undefined): readonly RouteStep[] | undefined {
 	if (arena !== undefined) return arena.routeTo(node).steps;
 	const steps: RouteStep[] = [];
-	let link = linkOf(node);
-	for (; link !== undefined && link.link !== null; link = link.link) steps.unshift(link);
-	return link === undefined ? undefined : steps;
+	let link: ObjectLink | null = linkOf(node as unknown as Held);
+	for (; link !== null && link.link !== null; link = link.link) steps.unshift(link);
+	return link === null ? undefined : steps;
 }
 
 class Routes {
@@ -43,7 +43,7 @@ class Routes {
 	}
 
 	of(node: Node): string {
-		const steps = stepsOf(node, this.#arena)?.map(({ key, side, item }) => `${key ?? side}[${Math.max(item, 0)}]`);
+		const steps = stepsOf(node, this.#arena)?.map(({ key, item }) => `${key}[${Math.max(item, 0)}]`);
 		return `kind ${node.$type} at ${steps?.join(' ') ?? NO_ROUTE}`;
 	}
 

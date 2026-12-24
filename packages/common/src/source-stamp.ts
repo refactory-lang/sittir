@@ -4,7 +4,7 @@ import type { TreeHandle } from './read.ts';
 import { isHandle, isParsedPosition } from './handle.ts';
 import { isHeldParsed } from './node-data.ts';
 
-export const SOURCE = Symbol('sittir.source-stamp') as typeof SourceMember;
+export const SOURCE: typeof SourceMember = Symbol('sittir.source-stamp') as typeof SourceMember;
 
 type Stamped = { [SOURCE]?: Source };
 

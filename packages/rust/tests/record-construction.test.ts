@@ -267,13 +267,13 @@ describe('record construction', () => {
 		expect(leafText(fn.name())).toBe('f');
 	});
 
-	it("resolves the record of a rebuild's source once in the rebuild, beside the two the setter's copy resolves", () => {
+	it("resolves the record of a setter's source twice: to see that it can be copied, and to copy it", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
 		const live = vi.spyOn(Arena.prototype, 'liveAt');
 		try {
 			const renamed = fn.$with.name(b.identifier('g'));
-			expect(live.mock.calls.filter(([node]) => node === fn)).toHaveLength(3);
+			expect(live.mock.calls.filter(([node]) => node === fn)).toHaveLength(2);
 			expect(String(renamed)).toBe('fn g() {}');
 		} finally {
 			live.mockRestore();
@@ -655,7 +655,7 @@ describe('record construction', () => {
 			expect(parents.map((parent) => text(engine, parent).includes('// note'))).toEqual([true, false]);
 		};
 		it('render in the parent the node went into, written after the parents were built, and not in one that holds a copy: records', isWhereItWent(records));
-		it.fails('render in the parent the node went into, written after the parents were built, and not in one that holds a copy: objects', isWhereItWent(objects));
+		it('render in the parent the node went into, written after the parents were built, and not in one that holds a copy: objects', isWhereItWent(objects));
 
 		it("render a built comment entry as the object builders render it, and read it back as the builder's node", () => {
 			const written = (engine: typeof objects) => {

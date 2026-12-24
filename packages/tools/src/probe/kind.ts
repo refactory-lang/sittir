@@ -113,7 +113,7 @@ import { sittirDirOf } from '@sittir/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 import type { AnyUntypedNode, NodeCoordinate } from '@sittir/types';
 import { sourceSpans, type ByteSpan, type SourceSpans } from '@sittir/common';
-import { coordinateOf, spanOf, readNode as readUntyped, PLAIN_KINDS, toNodeData, type TreeHandle } from '@sittir/common/utils';
+import { coordinateOf, dataOf, spanOf, readNode as readUntyped, PLAIN_KINDS, toNodeData, type TreeHandle } from '@sittir/common/utils';
 import { readStdin } from '../read-stdin.ts';
 // ---------------------------------------------------------------------------
 // CLI
@@ -1067,7 +1067,7 @@ function plainData(value: unknown): unknown {
 	if (Array.isArray(value)) return value.map((entry) => plainData(entry) ?? null);
 	if (value === null || typeof value !== 'object') return value;
 	const out: Record<string, unknown> = {};
-	for (const [key, member] of Object.entries(value)) {
+	for (const [key, member] of Object.entries(dataOf(value))) {
 		const plain = plainData(member);
 		if (plain !== undefined) out[key] = plain;
 	}

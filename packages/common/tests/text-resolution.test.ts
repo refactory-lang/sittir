@@ -69,7 +69,7 @@ const arenaOf = (): Arena =>
 		),
 		(data) => data,
 		{ current: {}, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
-		{ withs: {}, words: {}, places: {}, leaves: {} }
+		{ words: {}, places: {}, leaves: {} }
 	);
 
 describe('one resolver gives a TextRef its text', () => {

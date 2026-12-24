@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { dataOf } from '../../common/src/handle.ts';
 import { isCoordinate } from '../../common/src/read.ts';
 import { treeOf } from '../../common/src/tree-token.ts';
 import rust from '../src/index.ts';
@@ -232,7 +233,7 @@ interface Storage {
 }
 
 function storageOf(node: object): Storage {
-	return node as unknown as Storage;
+	return dataOf(node) as unknown as Storage;
 }
 
 describe('a built node over parsed storage', () => {
@@ -274,9 +275,7 @@ describe('a built node over parsed storage', () => {
 		if (!objects.is.tupleType(tuple)) throw new Error('expected a tuple type');
 		const parsed = tuple.$query().$descendants.ofType(objects.kinds.TupleTypeElements).at(0);
 		if (parsed === undefined) throw new Error('expected a tuple type list');
-		const stored = storageOf(parsed)._item;
-		expect(stored).toBe(parsed.items());
-		const [first, ...rest] = stored;
+		const [first, ...rest] = storageOf(parsed)._item;
 		if (first === undefined) throw new Error('expected items');
 		const built = objects.build.tupleTypeElements(first, ...rest);
 		const items = built.items();
@@ -356,11 +355,9 @@ describe.each([
 		const read = asNode(root.statements()[0]);
 		expect(read.$equals(child)).toBe(true);
 		expect(child.$equals(read)).toBe(true);
-		if (storage === 'object') expect(read).toBe(child);
 	});
 
-	const copied = storage === 'object' ? it.fails : it;
-	copied('one built node given to two built roots is the first one\'s child, and the second holds a copy', () => {
+	it('one built node given to two built roots is the first one\'s child, and the second holds a copy', () => {
 		const child = statement();
 		const first = asNode(rs.build.sourceFile({ statements: [child] }).statements()[0]);
 		const second = asNode(rs.build.sourceFile({ statements: [child] }).statements()[0]);

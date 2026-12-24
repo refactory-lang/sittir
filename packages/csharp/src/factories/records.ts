@@ -23,8 +23,6 @@ import {
 	currentHandle,
 	admitChildren,
 	checkDelimited,
-	ownerView,
-	refuseParsedStub,
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
@@ -47,9 +45,7 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
-import * as O from './objects.js';
 import * as D from './data.js';
-import * as S from './setters.js';
 
 import { type _ReservedWord_buildIdentifier, _delimited_buildCommentArm2 } from './data.js';
 
@@ -271,8 +267,7 @@ export function buildAttributeList(config: T.AttributeList.Config): T.AttributeL
 export function buildAttributeTargetSpecifier(text: string): LeafLiteral<T.AttributeTargetSpecifier.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.AttributeTargetSpecifier as const,
-		D.buildAttributeTargetSpecifier$text(text),
-		O.objectAttributeTargetSpecifier$view
+		D.buildAttributeTargetSpecifier$text(text)
 	) as unknown as LeafLiteral<T.AttributeTargetSpecifier.Bound['$type']>;
 }
 
@@ -533,8 +528,6 @@ function _buildEnumMemberDeclarationList(
 	value?: Admit<T.EnumMemberDeclarationListElements>
 ): T.EnumMemberDeclarationList.Bound {
 	const { _elements } = D.buildEnumMemberDeclarationList$data(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_member_declaration_list', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -1989,8 +1982,6 @@ export function buildBracketedArgumentList(...args: unknown[]) {
 }
 function _buildBracketedArgumentList(value: Admit<T.Arguments>): T.BracketedArgumentList.Bound {
 	const { _arguments } = D.buildBracketedArgumentList$data(value);
-	const listView = ownerView(_arguments, '_item');
-	if (listView.length === undefined) refuseParsedStub('_arguments');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bracketed_argument_list', { arguments: _arguments });
 	const arena = engineArenaOf(handle);
@@ -3509,8 +3500,6 @@ export function buildPropertyPatternClause(...args: unknown[]) {
 }
 function _buildPropertyPatternClause(value?: Admit<T.Subpatterns>): T.PropertyPatternClause.Bound {
 	const { _subpatterns } = D.buildPropertyPatternClause$data(value);
-	const listView = ownerView(_subpatterns, '_item');
-	if (listView.length === undefined) refuseParsedStub('_subpatterns');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'property_pattern_clause', { subpatterns: _subpatterns });
 	const arena = engineArenaOf(handle);
@@ -4558,8 +4547,7 @@ export function buildInterpolationAlignmentClause(value: Admit<T.Expression>): T
 export function buildInterpolationFormatClause(text: string): LeafLiteral<T.InterpolationFormatClause.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.InterpolationFormatClause as const,
-		D.buildInterpolationFormatClause$text(text),
-		O.objectInterpolationFormatClause$view
+		D.buildInterpolationFormatClause$text(text)
 	) as unknown as LeafLiteral<T.InterpolationFormatClause.Bound['$type']>;
 }
 
@@ -4884,8 +4872,6 @@ function _buildAnonymousObjectCreationExpression(
 	value?: Admit<T.AnonymousObjectMemberDeclarators>
 ): T.AnonymousObjectCreationExpression.Bound {
 	const { _anonymous_object_member_declarators } = D.buildAnonymousObjectCreationExpression$data(value);
-	const listView = ownerView(_anonymous_object_member_declarators, '_item');
-	if (listView.length === undefined) refuseParsedStub('_anonymous_object_member_declarators');
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'anonymous_object_creation_expression', {
@@ -5094,8 +5080,6 @@ export function buildCollectionExpression(...args: unknown[]) {
 }
 function _buildCollectionExpression(value?: Admit<T.CollectionElements>): T.CollectionExpression.Bound {
 	const { _collection_elements } = D.buildCollectionExpression$data(value);
-	const listView = ownerView(_collection_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_collection_elements');
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'collection_expression', { collectionElements: _collection_elements });
@@ -5208,8 +5192,6 @@ export function buildInitializerExpression(...args: unknown[]) {
 }
 function _buildInitializerExpression(value?: Admit<T.Expressions>): T.InitializerExpression.Bound {
 	const { _expressions } = D.buildInitializerExpression$data(value);
-	const listView = ownerView(_expressions, '_item');
-	if (listView.length === undefined) refuseParsedStub('_expressions');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'initializer_expression', { expressions: _expressions });
 	const arena = engineArenaOf(handle);
@@ -5521,8 +5503,7 @@ export function buildCharacterLiteral(
 export function buildCharacterLiteralContent(text: string): LeafLiteral<T.CharacterLiteralContent.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.CharacterLiteralContent as const,
-		D.buildCharacterLiteralContent$text(text),
-		O.objectCharacterLiteralContent$view
+		D.buildCharacterLiteralContent$text(text)
 	) as unknown as LeafLiteral<T.CharacterLiteralContent.Bound['$type']>;
 }
 
@@ -5587,8 +5568,7 @@ export function buildStringLiteral(config: Partial<T.StringLiteral.Config> = {})
 export function buildStringLiteralContent(text: string): LeafLiteral<T.StringLiteralContent.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.StringLiteralContent as const,
-		D.buildStringLiteralContent$text(text),
-		O.objectStringLiteralContent$view
+		D.buildStringLiteralContent$text(text)
 	) as unknown as LeafLiteral<T.StringLiteralContent.Bound['$type']>;
 }
 
@@ -5625,8 +5605,7 @@ function leafStringLiteralContent(
 export function buildStringLiteralEncoding(text: string): LeafLiteral<T.StringLiteralEncoding.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.StringLiteralEncoding as const,
-		D.buildStringLiteralEncoding$text(text),
-		O.objectStringLiteralEncoding$view
+		D.buildStringLiteralEncoding$text(text)
 	) as unknown as LeafLiteral<T.StringLiteralEncoding.Bound['$type']>;
 }
 
@@ -5732,8 +5711,7 @@ export function buildRawStringLiteral(config: T.RawStringLiteral.Config): T.RawS
 export function buildRawStringLiteralText(text: string): LeafLiteral<T.RawStringLiteralText.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.RawStringLiteralText as const,
-		D.buildRawStringLiteralText$text(text),
-		O.objectRawStringLiteralText$view
+		D.buildRawStringLiteralText$text(text)
 	) as unknown as LeafLiteral<T.RawStringLiteralText.Bound['$type']>;
 }
 
@@ -5772,11 +5750,10 @@ function leafRawStringLiteralText(
 export function buildIdentifier<const W extends string>(
 	text: W extends _ReservedWord_buildIdentifier ? never : W
 ): LeafLiteral<T.Identifier.Bound['$type'], W> {
-	return leafLiteral(
-		TSKindId.Identifier as const,
-		D.buildIdentifier$text(text),
-		O.objectIdentifier$view
-	) as unknown as LeafLiteral<T.Identifier.Bound['$type'], W>;
+	return leafLiteral(TSKindId.Identifier as const, D.buildIdentifier$text(text)) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type'],
+		W
+	>;
 }
 
 function leafIdentifier(
@@ -5812,11 +5789,9 @@ function leafIdentifier(
 }
 
 export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.Identifier as const,
-		D.buildIdentifier_unguarded$text(text),
-		O.objectIdentifier$view
-	) as unknown as LeafLiteral<T.Identifier.Bound['$type']>;
+	return leafLiteral(TSKindId.Identifier as const, D.buildIdentifier_unguarded$text(text)) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
 export function buildPreprocIf<
@@ -5861,11 +5836,9 @@ export function buildPreprocIf(config: T.PreprocIf.Config): T.PreprocIf.Bound {
 }
 
 export function buildPreprocIfText2(text: string): LeafLiteral<T.PreprocIfText2.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.PreprocIfText2 as const,
-		D.buildPreprocIfText2$text(text),
-		O.objectPreprocIfText2$view
-	) as unknown as LeafLiteral<T.PreprocIfText2.Bound['$type']>;
+	return leafLiteral(TSKindId.PreprocIfText2 as const, D.buildPreprocIfText2$text(text)) as unknown as LeafLiteral<
+		T.PreprocIfText2.Bound['$type']
+	>;
 }
 
 function leafPreprocIfText2(
@@ -6542,11 +6515,9 @@ export function buildPreprocElifInAttributeList(
 }
 
 export function buildPreprocArg(text: string): LeafLiteral<T.PreprocArg.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.PreprocArg as const,
-		D.buildPreprocArg$text(text),
-		O.objectPreprocArg$view
-	) as unknown as LeafLiteral<T.PreprocArg.Bound['$type']>;
+	return leafLiteral(TSKindId.PreprocArg as const, D.buildPreprocArg$text(text)) as unknown as LeafLiteral<
+		T.PreprocArg.Bound['$type']
+	>;
 }
 
 function leafPreprocArg(
@@ -6919,8 +6890,7 @@ export function buildIntegerLiteralArm1(
 ): LeafLiteral<T.IntegerLiteralArm1.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.IntegerLiteralArm1 as const,
-		D.buildIntegerLiteralArm1$text(text),
-		O.objectIntegerLiteralArm1$view
+		D.buildIntegerLiteralArm1$text(text)
 	) as unknown as LeafLiteral<T.IntegerLiteralArm1.Bound['$type']>;
 }
 
@@ -6964,8 +6934,7 @@ export function buildIntegerLiteralArm2(
 ): LeafLiteral<T.IntegerLiteralArm2.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.IntegerLiteralArm2 as const,
-		D.buildIntegerLiteralArm2$text(text),
-		O.objectIntegerLiteralArm2$view
+		D.buildIntegerLiteralArm2$text(text)
 	) as unknown as LeafLiteral<T.IntegerLiteralArm2.Bound['$type']>;
 }
 
@@ -7009,8 +6978,7 @@ export function buildIntegerLiteralArm3(
 ): LeafLiteral<T.IntegerLiteralArm3.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.IntegerLiteralArm3 as const,
-		D.buildIntegerLiteralArm3$text(text),
-		O.objectIntegerLiteralArm3$view
+		D.buildIntegerLiteralArm3$text(text)
 	) as unknown as LeafLiteral<T.IntegerLiteralArm3.Bound['$type']>;
 }
 
@@ -7265,8 +7233,7 @@ export function buildRealLiteralArm4(
 export function buildEscapeSequenceArm1(text: string): LeafLiteral<T.EscapeSequenceArm1.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.EscapeSequenceArm1 as const,
-		D.buildEscapeSequenceArm1$text(text),
-		O.objectEscapeSequenceArm1$view
+		D.buildEscapeSequenceArm1$text(text)
 	) as unknown as LeafLiteral<T.EscapeSequenceArm1.Bound['$type']>;
 }
 
@@ -7305,8 +7272,7 @@ function leafEscapeSequenceArm1(
 export function buildEscapeSequenceArm2(text: string): LeafLiteral<T.EscapeSequenceArm2.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.EscapeSequenceArm2 as const,
-		D.buildEscapeSequenceArm2$text(text),
-		O.objectEscapeSequenceArm2$view
+		D.buildEscapeSequenceArm2$text(text)
 	) as unknown as LeafLiteral<T.EscapeSequenceArm2.Bound['$type']>;
 }
 
@@ -7345,8 +7311,7 @@ function leafEscapeSequenceArm2(
 export function buildEscapeSequenceArm3(text: string): LeafLiteral<T.EscapeSequenceArm3.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.EscapeSequenceArm3 as const,
-		D.buildEscapeSequenceArm3$text(text),
-		O.objectEscapeSequenceArm3$view
+		D.buildEscapeSequenceArm3$text(text)
 	) as unknown as LeafLiteral<T.EscapeSequenceArm3.Bound['$type']>;
 }
 
@@ -7385,8 +7350,7 @@ function leafEscapeSequenceArm3(
 export function buildEscapeSequenceArm4(text: string): LeafLiteral<T.EscapeSequenceArm4.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.EscapeSequenceArm4 as const,
-		D.buildEscapeSequenceArm4$text(text),
-		O.objectEscapeSequenceArm4$view
+		D.buildEscapeSequenceArm4$text(text)
 	) as unknown as LeafLiteral<T.EscapeSequenceArm4.Bound['$type']>;
 }
 
@@ -8440,8 +8404,7 @@ export function buildTypeParameterConstraintClass(
 ): LeafLiteral<T.TypeParameterConstraintClass.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.TypeParameterConstraintClass as const,
-		D.buildTypeParameterConstraintClass$text(text),
-		O.objectTypeParameterConstraintClass$view
+		D.buildTypeParameterConstraintClass$text(text)
 	) as unknown as LeafLiteral<T.TypeParameterConstraintClass.Bound['$type']>;
 }
 
@@ -8795,8 +8758,7 @@ export function buildUsingDirectiveAlias(config: T.UsingDirectiveAlias.Config): 
 export function buildInterpolationRegularStart(text: string): LeafLiteral<T.InterpolationRegularStart.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.InterpolationRegularStart as const,
-		D.buildInterpolationRegularStart$text(text),
-		O.objectInterpolationRegularStart$view
+		D.buildInterpolationRegularStart$text(text)
 	) as unknown as LeafLiteral<T.InterpolationRegularStart.Bound['$type']>;
 }
 
@@ -8837,8 +8799,7 @@ export function buildInterpolationVerbatimStart(
 ): LeafLiteral<T.InterpolationVerbatimStart.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.InterpolationVerbatimStart as const,
-		D.buildInterpolationVerbatimStart$text(text),
-		O.objectInterpolationVerbatimStart$view
+		D.buildInterpolationVerbatimStart$text(text)
 	) as unknown as LeafLiteral<T.InterpolationVerbatimStart.Bound['$type']>;
 }
 
@@ -8877,8 +8838,7 @@ function leafInterpolationVerbatimStart(
 export function buildInterpolationRawStart(text: string): LeafLiteral<T.InterpolationRawStart.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.InterpolationRawStart as const,
-		D.buildInterpolationRawStart$text(text),
-		O.objectInterpolationRawStart$view
+		D.buildInterpolationRawStart$text(text)
 	) as unknown as LeafLiteral<T.InterpolationRawStart.Bound['$type']>;
 }
 
@@ -8917,8 +8877,7 @@ function leafInterpolationRawStart(
 export function buildInterpolationStartQuote(text: string): LeafLiteral<T.InterpolationStartQuote.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.InterpolationStartQuote as const,
-		D.buildInterpolationStartQuote$text(text),
-		O.objectInterpolationStartQuote$view
+		D.buildInterpolationStartQuote$text(text)
 	) as unknown as LeafLiteral<T.InterpolationStartQuote.Bound['$type']>;
 }
 
@@ -8957,8 +8916,7 @@ function leafInterpolationStartQuote(
 export function buildInterpolationEndQuote(text: string): LeafLiteral<T.InterpolationEndQuote.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.InterpolationEndQuote as const,
-		D.buildInterpolationEndQuote$text(text),
-		O.objectInterpolationEndQuote$view
+		D.buildInterpolationEndQuote$text(text)
 	) as unknown as LeafLiteral<T.InterpolationEndQuote.Bound['$type']>;
 }
 
@@ -8997,8 +8955,7 @@ function leafInterpolationEndQuote(
 export function buildInterpolationOpenBrace(text: string): LeafLiteral<T.InterpolationOpenBrace.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.InterpolationOpenBrace as const,
-		D.buildInterpolationOpenBrace$text(text),
-		O.objectInterpolationOpenBrace$view
+		D.buildInterpolationOpenBrace$text(text)
 	) as unknown as LeafLiteral<T.InterpolationOpenBrace.Bound['$type']>;
 }
 
@@ -9037,8 +8994,7 @@ function leafInterpolationOpenBrace(
 export function buildInterpolationCloseBrace(text: string): LeafLiteral<T.InterpolationCloseBrace.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.InterpolationCloseBrace as const,
-		D.buildInterpolationCloseBrace$text(text),
-		O.objectInterpolationCloseBrace$view
+		D.buildInterpolationCloseBrace$text(text)
 	) as unknown as LeafLiteral<T.InterpolationCloseBrace.Bound['$type']>;
 }
 
@@ -9075,11 +9031,9 @@ function leafInterpolationCloseBrace(
 }
 
 export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.StringContent as const,
-		D.buildStringContent$text(text),
-		O.objectStringContent$view
-	) as unknown as LeafLiteral<T.StringContent.Bound['$type']>;
+	return leafLiteral(TSKindId.StringContent as const, D.buildStringContent$text(text)) as unknown as LeafLiteral<
+		T.StringContent.Bound['$type']
+	>;
 }
 
 function leafStringContent(
@@ -9115,11 +9069,9 @@ function leafStringContent(
 }
 
 export function buildRawStringStart(text: string): LeafLiteral<T.RawStringStart.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.RawStringStart as const,
-		D.buildRawStringStart$text(text),
-		O.objectRawStringStart$view
-	) as unknown as LeafLiteral<T.RawStringStart.Bound['$type']>;
+	return leafLiteral(TSKindId.RawStringStart as const, D.buildRawStringStart$text(text)) as unknown as LeafLiteral<
+		T.RawStringStart.Bound['$type']
+	>;
 }
 
 function leafRawStringStart(
@@ -9155,11 +9107,9 @@ function leafRawStringStart(
 }
 
 export function buildRawStringEnd(text: string): LeafLiteral<T.RawStringEnd.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.RawStringEnd as const,
-		D.buildRawStringEnd$text(text),
-		O.objectRawStringEnd$view
-	) as unknown as LeafLiteral<T.RawStringEnd.Bound['$type']>;
+	return leafLiteral(TSKindId.RawStringEnd as const, D.buildRawStringEnd$text(text)) as unknown as LeafLiteral<
+		T.RawStringEnd.Bound['$type']
+	>;
 }
 
 function leafRawStringEnd(
@@ -9195,11 +9145,9 @@ function leafRawStringEnd(
 }
 
 export function buildRawStringContent(text: string): LeafLiteral<T.RawStringContent.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.RawStringContent as const,
-		D.buildRawStringContent$text(text),
-		O.objectRawStringContent$view
-	) as unknown as LeafLiteral<T.RawStringContent.Bound['$type']>;
+	return leafLiteral(TSKindId.RawStringContent as const, D.buildRawStringContent$text(text)) as unknown as LeafLiteral<
+		T.RawStringContent.Bound['$type']
+	>;
 }
 
 function leafRawStringContent(
@@ -9911,254 +9859,6 @@ export const _factoryMap = {
 export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
-	withs: Object.freeze({
-		169: S.withVerbatimStringLiteral,
-		194: S.withShebangDirective,
-		199: S.withRealLiteralArm1,
-		200: S.withRealLiteralArm2,
-		201: S.withRealLiteralArm3,
-		202: S.withRealLiteralArm4,
-		207: S.withCommentArm1,
-		208: S.withCommentArm2,
-		252: S.withCompilationUnit,
-		254: S.withGlobalStatement,
-		255: S.withExternAliasDirective,
-		256: S.withUsingDirective,
-		257: S.withGlobalAttribute,
-		258: S.withAttribute,
-		259: S.withAttributeArgumentList,
-		260: S.withAttributeArgument,
-		261: S.withAttributeList,
-		264: S.withNamespaceDeclaration,
-		265: S.withFileScopedNamespaceDeclaration,
-		267: S.withClassDeclaration,
-		269: S.withStructDeclaration,
-		273: S.withEnumMemberDeclarationList,
-		274: S.withEnumMemberDeclaration,
-		275: S.withInterfaceDeclaration,
-		277: S.withDelegateDeclaration,
-		279: S.withRecordDeclaration,
-		283: S.withPrimaryConstructorBaseType,
-		285: S.withTypeParameterList,
-		286: S.withTypeParameter,
-		287: S.withBaseList,
-		288: S.withTypeParameterConstraintsClause,
-		291: S.withOperatorDeclaration,
-		292: S.withConversionOperatorDeclaration,
-		293: S.withDeclarationList,
-		295: S.withFieldDeclaration,
-		296: S.withConstructorDeclaration,
-		298: S.withDestructorDeclaration,
-		299: S.withMethodDeclaration,
-		300: S.withEventDeclaration,
-		301: S.withEventFieldDeclaration,
-		302: S.withAccessorList,
-		303: S.withAccessorDeclaration,
-		304: S.withIndexerDeclaration,
-		305: S.withBracketedParameterList,
-		306: S.withPropertyDeclaration,
-		307: S.withExplicitInterfaceSpecifier,
-		308: S.withParameterList,
-		309: S.withParameter,
-		310: S.withParameterArray,
-		311: S.withConstructorInitializer,
-		312: S.withArgumentList,
-		313: S.withTuplePattern,
-		314: S.withArgument,
-		315: S.withBlock,
-		316: S.withArrowExpressionClause,
-		318: S.withVariableDeclaration,
-		319: S.withUsingVariableDeclaration,
-		320: S.withVariableDeclarator,
-		321: S.withUsingVariableDeclarator,
-		322: S.withBracketedArgumentList,
-		324: S.withAliasQualifiedName,
-		326: S.withQualifiedName,
-		327: S.withGenericName,
-		331: S.withArrayType,
-		333: S.withArrayRankSpecifier,
-		334: S.withNullableType,
-		335: S.withPointerType,
-		337: S.withFunctionPointerType,
-		338: S.withCallingConvention,
-		339: S.withFunctionPointerParameter,
-		341: S.withRefType,
-		343: S.withScopedType,
-		345: S.withTupleType,
-		346: S.withTupleElement,
-		349: S.withCheckedStatement,
-		351: S.withDoStatement,
-		353: S.withExpressionStatement,
-		354: S.withFixedStatement,
-		355: S.withForStatement,
-		357: S.withReturnStatement,
-		358: S.withLockStatement,
-		359: S.withYieldStatement,
-		361: S.withSwitchBody,
-		362: S.withSwitchSection,
-		363: S.withThrowStatement,
-		364: S.withTryStatement,
-		365: S.withCatchClause,
-		366: S.withCatchDeclaration,
-		367: S.withCatchFilterClause,
-		368: S.withFinallyClause,
-		369: S.withUnsafeStatement,
-		370: S.withUsingStatement,
-		371: S.withForeachStatement,
-		373: S.withGotoStatement,
-		374: S.withLabeledStatement,
-		375: S.withIfStatement,
-		376: S.withWhileStatement,
-		377: S.withLocalDeclarationStatement,
-		378: S.withLocalFunctionStatement,
-		381: S.withParenthesizedPatternWithDesignation,
-		382: S.withConstantPattern,
-		383: S.withNameInvocationPattern,
-		384: S.withComplexInvocationExpression,
-		385: S.withParenthesizedPattern,
-		386: S.withVarPattern,
-		387: S.withTypePattern,
-		388: S.withListPattern,
-		389: S.withRecursivePattern,
-		390: S.withPositionalPatternClause,
-		391: S.withPropertyPatternClause,
-		392: S.withSubpattern,
-		393: S.withRelationalPattern,
-		394: S.withNegatedPattern,
-		395: S.withAndPattern,
-		396: S.withOrPattern,
-		397: S.withDeclarationPattern,
-		398: S.withVariableDesignation,
-		399: S.withParenthesizedVariableDesignation,
-		404: S.withAssignmentExpression,
-		405: S.withBinaryExpression,
-		406: S.withPostfixUnaryExpression,
-		407: S.withPrefixUnaryExpression,
-		408: S.withPointerIndirectionExpression,
-		409: S.withQueryExpression,
-		410: S.withFromClause,
-		413: S.withJoinClause,
-		416: S.withJoinIntoClause,
-		417: S.withLetClause,
-		418: S.withOrderByClause,
-		419: S.withWhereClause,
-		421: S.withGroupClause,
-		422: S.withSelectClause,
-		423: S.withConditionalExpression,
-		424: S.withConditionalAccessExpression,
-		425: S.withAsExpression,
-		426: S.withIsExpression,
-		427: S.withIsPatternExpression,
-		428: S.withCastExpression,
-		429: S.withCheckedExpression,
-		430: S.withInvocationExpression,
-		431: S.withSwitchExpression,
-		433: S.withSwitchExpressionArm,
-		434: S.withWhenClause,
-		435: S.withAwaitExpression,
-		436: S.withThrowExpression,
-		437: S.withElementAccessExpression,
-		438: S.withInterpolatedStringExpression,
-		442: S.withInterpolation,
-		443: S.withInterpolationAlignmentClause,
-		445: S.withMemberAccessExpression,
-		446: S.withMemberBindingExpression,
-		447: S.withObjectCreationExpression,
-		448: S.withParenthesizedExpression,
-		449: S.withParenthesizedLvalueExpression,
-		450: S.withLambdaExpression,
-		453: S.withArrayCreationExpression,
-		454: S.withAnonymousMethodExpression,
-		455: S.withAnonymousObjectCreationExpression,
-		457: S.withImplicitArrayCreationExpression,
-		458: S.withImplicitObjectCreationExpression,
-		459: S.withImplicitStackallocExpression,
-		460: S.withCollectionExpression,
-		461: S.withCollectionElement,
-		462: S.withExpressionElement,
-		463: S.withSpreadElement,
-		464: S.withInitializerExpression,
-		465: S.withDeclarationExpression,
-		466: S.withDefaultExpression,
-		467: S.withWithExpression,
-		469: S.withWithInitializer,
-		470: S.withSizeofExpression,
-		471: S.withTypeofExpression,
-		472: S.withMakerefExpression,
-		473: S.withRefExpression,
-		474: S.withReftypeExpression,
-		475: S.withRefvalueExpression,
-		476: S.withStackallocExpression,
-		477: S.withRangeExpression,
-		478: S.withTupleExpression,
-		480: S.withCharacterLiteral,
-		483: S.withStringLiteral,
-		485: S.withRawStringLiteral,
-		487: S.withPreprocIf,
-		488: S.withPreprocElse,
-		489: S.withPreprocElif,
-		490: S.withPreprocIfInTopLevel,
-		491: S.withPreprocElseInTopLevel,
-		492: S.withPreprocElifInTopLevel,
-		493: S.withPreprocIfInExpression,
-		494: S.withPreprocElseInExpression,
-		495: S.withPreprocElifInExpression,
-		496: S.withPreprocIfInEnumMemberDeclaration,
-		497: S.withPreprocElseInEnumMemberDeclaration,
-		498: S.withPreprocElifInEnumMemberDeclaration,
-		499: S.withPreprocIfInAttributeList,
-		500: S.withPreprocElseInAttributeList,
-		501: S.withPreprocElifInAttributeList,
-		503: S.withPreprocParenthesizedExpression,
-		504: S.withUnaryExpression,
-		505: S.withPreprocBinaryExpression,
-		506: S.withPreprocRegion,
-		507: S.withPreprocEndregion,
-		508: S.withPreprocLine,
-		509: S.withPreprocPragma,
-		510: S.withPreprocNullable,
-		511: S.withPreprocError,
-		512: S.withPreprocWarning,
-		513: S.withPreprocDefine,
-		514: S.withPreprocUndef,
-		515: S.withAttributes,
-		516: S.withEnumMemberDeclarationListElements,
-		518: S.withArguments,
-		519: S.withForStatementConditionsInitializer,
-		520: S.withSwitchSectionArm1,
-		521: S.withSwitchSectionArm2,
-		522: S.withListPatternElements,
-		523: S.withSubpatterns,
-		524: S.withSwitchExpressionArms,
-		525: S.withAnonymousObjectMemberDeclarators,
-		526: S.withCollectionElements,
-		527: S.withExpressions,
-		528: S.withWithInitializers,
-		529: S.withPreprocLineArm1,
-		530: S.withPreprocLineArm2,
-		531: S.withPreprocPragmaArm1,
-		532: S.withPreprocPragmaArm2,
-		533: S.withAttributeArgumentArm,
-		534: S.withPropertyDeclarationArm,
-		535: S.withCallingConventionArm,
-		536: S.withForeachStatementInitializerArm,
-		537: S.withSubpatternArm,
-		538: S.withQueryBodyGroup,
-		539: S.withAnonymousObjectMemberDeclaratorArm,
-		542: S.withOrdering,
-		543: S.withSwitchStatementParenthesized,
-		544: S.withSwitchStatementTuple,
-		549: S.withTypeParameterConstraintDefault,
-		550: S.withEnumDeclarationWithBody,
-		551: S.withEnumDeclarationWithoutBody,
-		552: S.withDeclarationListBodyWithBody,
-		554: S.withTypeArgumentListUnbound,
-		555: S.withTypeArgumentListBound,
-		556: S.withRecordBaseNames,
-		557: S.withRecordBasePrimaryConstructor,
-		558: S.withUsingDirectiveAlias,
-		610: S.withElementBindingExpression
-	}),
 	words: Object.freeze({
 		169: 5,
 		194: 4,
@@ -11307,7 +11007,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		610: [[2, false, '_arguments']]
 	} as const),
-	noFullForm: Object.freeze([506, 507, 508, 509, 510, 511, 512, 513, 514]),
 	leaves: Object.freeze({
 		1: leafIdentifier,
 		165: leafCharacterLiteralContent,

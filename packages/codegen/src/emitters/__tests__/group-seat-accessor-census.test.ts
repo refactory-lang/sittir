@@ -83,14 +83,10 @@ describe('a group seat flattens exactly the group fields its config surface name
 			}
 			const hints = seated.flatMap(({ hints }) => hints);
 			const keyed = hints.filter((hint) => hint.keys.length > 0);
-			const readerSites = (source: string): readonly number[] => [...source.matchAll(/const readGroup_\w+ = /g)].map((match) => match.index);
-			for (const file of ['factories/objects.ts', 'factories/setters.ts']) {
-				expect(readerSites(read(grammar, file)), file).toHaveLength(keyed.length);
-			}
-			const wrap = read(grammar, 'wrap.ts');
-			expect(readerSites(wrap), 'object wraps').toHaveLength(keyed.length);
-			const keyReads = [...wrap.matchAll(/return groupField\(viewSlot<T\.\w+ \| undefined>\(this, [^)]*\), '\w+'\);/g)];
-			expect(keyReads, 'record views').toHaveLength(hints.flatMap((hint) => hint.keys).length);
+			expect([...read(grammar, 'factories/setters.ts').matchAll(/const readGroup_\w+ = /g)], 'setters').toHaveLength(keyed.length);
+			const keys = hints.flatMap((hint) => hint.keys);
+			expect([...read(grammar, 'factories/objects.ts').matchAll(/return groupField\(objectSlot\(this, '\w+', viewNode\) as object \| undefined, '\w+'\);/g)], 'object views').toHaveLength(keys.length);
+			expect([...read(grammar, 'wrap.ts').matchAll(/return groupField\(viewSlot<T\.\w+ \| undefined>\(this, [^)]*\), '\w+'\);/g)], 'record views').toHaveLength(keys.length);
 		});
 	}
 });
@@ -109,9 +105,7 @@ describe('an elements seat sets the element config objects its config surface ta
 				expect(block, `${node.kind}.${fact.slot}`).toMatch(new RegExp(`readonly${fact.slot}:SlotHint<[\\s\\S]*?,(?:true|false),(?:true|false),T\\.${fact.group}\\.Config>;`));
 			}
 			const wrappedOnly = wrappedItemLists(nodeMap, kindEntriesOf[grammar]!).filter(({ list }) => elementConfigsOf(list, nodeMap).length === 0);
-			const seatCalls = (file: string): number => [...read(grammar, file).matchAll(/\b(?:withElementsSeat|elementsWith)\(/g)].length;
-			expect(seatCalls('factories/objects.ts')).toBe(seats.length + wrappedOnly.length);
-			expect(seatCalls('wrap.ts')).toBe(seats.length + wrappedOnly.length);
+			expect([...read(grammar, 'factories/setters.ts').matchAll(/\belementsWith\(/g)]).toHaveLength(seats.length + wrappedOnly.length);
 		});
 
 		it(`${grammar}: every slot that holds a list carries its held kind's element config`, () => {
@@ -119,10 +113,7 @@ describe('an elements seat sets the element config objects its config surface ta
 			const carried = [...nodeMap.nodes.values()]
 				.flatMap((node) => listSlotHints(node, nodeMap))
 				.filter((hint) => itemsElementConfigOf(hint.kind, nodeMap) !== undefined);
-			for (const file of ['wrap.ts', 'factories/objects.ts']) {
-				const specs = [...read(grammar, file).matchAll(/element:\s*\{\s*keys:/g)];
-				expect(specs).toHaveLength(carried.length);
-			}
+			expect([...read(grammar, 'factories/setters.ts').matchAll(/element:\s*\{\s*keys:/g)]).toHaveLength(carried.length);
 		});
 	}
 });

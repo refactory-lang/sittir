@@ -92,7 +92,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		expect(leaf.$text()).toBe('x');
 	});
 
-	(nodeStorage === 'object' ? it.fails : it)('changes the comments of a leaf where it stands in what was built', () => {
+	it('changes the comments of a leaf where it stands in what was built', () => {
 		const call = build.callExpression({ function: build.identifier('x'), arguments: build.arguments() });
 		update(call.function(), (draft) => draft.$trivia.with({ leading: ['/* n */'] }));
 		expect(text(call)).toBe('/* n */ x()');
@@ -281,6 +281,22 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		expect(text(kept)).toBe('fn again() {}');
 	});
 
+	it.each([
+		['built', () => build.functionItem({ name: 'f', parameters: [build.parameter({ name: 'a', type: build.identifier('A') })], body: build.block() }), (root: any) => root.parameters()[0]],
+		['parsed', () => parse('fn f(a: A) {}\n'), (root: any) => root.statements()[0].parameters()[0]]
+	])('is refused through a child of a %s tree that was released, which object storage reads on', (_, make, childOf) => {
+		const root = make();
+		const child = childOf(root);
+		engine.release(root);
+		let called = false;
+		expect(() => update(child, () => void (called = true))).toThrow('was released');
+		expect(called).toBe(false);
+		if (nodeStorage === 'arena') return void expect(() => text(child)).toThrow('was released');
+		expect(text(child)).toBe('a: A');
+		update(childOf(root), renamed('z'));
+		expect(text(root).trim()).toBe('fn f(z: A) {}');
+	});
+
 	it('leaves the root what its parse reported, and none of what reads its text', () => {
 		const root = parse('fn f() {}\n@@\nfn h() {}\n');
 		const errors = root.$errors;
@@ -370,8 +386,6 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 type Donor = 'a built node' | 'a result of $with' | 'a parsed node';
 type Holder = 'a setter' | '$with' | '$update' | 'a builder';
 
-// Object storage still keeps the placed node itself in the slot, so no tree has it alone. The cases that show it
-// are expected to fail.
 describe.each(['object', 'arena'] as const)('a node and the tree it was placed in, in %s storage', (nodeStorage) => {
 	let engine: Engine<RustAPI>;
 	let build: any;
@@ -385,7 +399,6 @@ describe.each(['object', 'arena'] as const)('a node and the tree it was placed i
 	const file = (source = 'fn z() {}\n'): any => engine.parse(source as never);
 	const parameter = (name: string): any => build.parameter({ name, type: build.identifier('T') });
 	const functionOf = (name: string, ...parameters: unknown[]): any => build.functionItem({ name, parameters, body: build.block() });
-	const pinned = (broken: boolean): typeof it => (broken ? (it.fails as typeof it) : it);
 
 	const donors: Readonly<Record<Donor, () => { readonly node: any; readonly from: any }>> = {
 		'a built node': () => {
@@ -425,7 +438,7 @@ describe.each(['object', 'arena'] as const)('a node and the tree it was placed i
 	};
 
 	for (const [donor, holder] of (['a built node', 'a result of $with'] as const).flatMap((donor) => holds.map((holder) => [donor, holder] as const))) {
-		pinned(nodeStorage === 'object')(`makes ${donor} its place in the tree ${holder} put it in, which an update through it changes once`, () => {
+		it(`makes ${donor} its place in the tree ${holder} put it in, which an update through it changes once`, () => {
 			const { node } = donors[donor]();
 			const root = holders[holder](node);
 			expect([root.statements()[0].$equals(node), node.$equals(root.statements()[0])]).toEqual([true, true]);
@@ -435,7 +448,7 @@ describe.each(['object', 'arena'] as const)('a node and the tree it was placed i
 		});
 
 		for (const [through, [change, after]] of Object.entries(changes)) {
-			pinned(nodeStorage === 'object')(`makes ${donor} a view of what was there once the tree ${holder} put it in is updated through ${through}`, () => {
+			it(`makes ${donor} a view of what was there once the tree ${holder} put it in is updated through ${through}`, () => {
 				const { node } = donors[donor]();
 				const root = holders[holder](node);
 				change(root);
@@ -454,8 +467,7 @@ describe.each(['object', 'arena'] as const)('a node and the tree it was placed i
 		});
 
 		for (const [through, [change, after]] of Object.entries(changes)) {
-			const isShared = nodeStorage === 'object' && holder === 'a builder' && (through === 'it' || through === 'a child of it');
-			pinned(isShared)(`leaves a parsed node as it was when the tree ${holder} placed it in is updated through ${through}`, () => {
+			it(`leaves a parsed node as it was when the tree ${holder} placed it in is updated through ${through}`, () => {
 				const { node, from } = donors['a parsed node']();
 				const root = holders[holder](node);
 				change(root);
@@ -464,7 +476,7 @@ describe.each(['object', 'arena'] as const)('a node and the tree it was placed i
 		}
 	}
 
-	pinned(nodeStorage === 'object')('changes a tree when a node inside what was placed in it is updated', () => {
+	it('changes a tree when a node inside what was placed in it is updated', () => {
 		const inner = parameter('a');
 		const root = file().$with.statements(functionOf('k', inner));
 		root.statements()[0].name();
@@ -473,7 +485,7 @@ describe.each(['object', 'arena'] as const)('a node and the tree it was placed i
 		refused(inner);
 	});
 
-	pinned(nodeStorage === 'object')('gives each tree a node is placed in after its first what the node was then', () => {
+	it('gives each tree a node is placed in after its first what the node was then', () => {
 		const first = functionOf('f', parameter('a'));
 		const made = ['b', 'c', 'd'].map((name) => {
 			update(first.parameters()[0], renamed(name));

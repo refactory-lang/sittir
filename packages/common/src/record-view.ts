@@ -5,7 +5,7 @@ import { spelledMember } from './spelled.ts';
 import { arenaRefOf } from './built-ref.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { treeOf } from './tree-token.ts';
-import { treeArena, treeNativeSlots, treeSlotTable, treeStructureTable } from './engine-scope.ts';
+import { treeEngineHandle, treeNativeSlots, treeSlotTable, type TreeEngineHandle } from './engine-scope.ts';
 import { type Arena } from './built-arena.ts';
 import { builderInputs, type BuilderInputs } from './builder-inputs.ts';
 import {
@@ -22,7 +22,8 @@ import {
 	type RecordCell
 } from './record-cell.ts';
 import { asReadOutput, coordinateOf, holdParsedTree, isStorageKey, type ReadOutput } from './node-data.ts';
-import { isRecordPosition, LINK, refuseExpired, refuseExpiredLink, RELEASE_COUNT, resolveRoot, type Link, type RecordHandle, type RecordPosition, type Routed, type RoutedCoordinate } from './handle.ts';
+import { storedSlotRead } from './stored-slot.ts';
+import { dataOf, HANDLE, isObjectNode, isRecordPosition, LINK, refuseExpired, refuseExpiredLink, RELEASE_COUNT, resolveRoot, type Link, type RecordHandle, type RecordPosition, type Routed, type RoutedCoordinate } from './handle.ts';
 
 export function positionWords(position: RecordPosition): ChunkWords {
 	const own = (position as Partial<RecordHandle>).$words;
@@ -146,15 +147,6 @@ export function rowData(stub: RecordPosition): unknown {
 }
 
 type Members = Readonly<Record<string, (...args: unknown[]) => unknown>>;
-
-/** A handle's setter `name` called with `args`: its kind's record setter where its engine builds records, else its row's `$with`. */
-export function rowWith(node: RecordPosition, wrap: (data: object, tree: TreeHandle) => unknown, name: string, args: readonly unknown[]): unknown {
-	const arena = node.$tree.arena ?? treeArena(node.$tree);
-	if (arena === undefined) return (rowOf(node, wrap).$with as Members)[name]!(...args);
-	const set = arena.withOf(node.$type);
-	if (set === undefined) throw new Error(`no record builder writes kind ${node.$type}, so a node of that kind has no $with`);
-	return set(node, name, args);
-}
 
 /** A handle's trivia `side` read or written with `items`, through its row's `$trivia`. */
 export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeHandle) => unknown, side: string, items: readonly unknown[]): unknown {
@@ -313,7 +305,7 @@ function chosenDelimiterOf(node: object): unknown {
 }
 
 function chosenListSetting(node: object, key: '_delimiter' | '_separator', read: (holder: RecordPosition) => number | undefined): unknown {
-	const own = (node as Record<string, unknown>)[key];
+	const own = (dataOf(node) as Record<string, unknown>)[key];
 	return own !== undefined || !isRecordPosition(node) ? own : read(node);
 }
 
@@ -348,10 +340,10 @@ export function slotValuesOf(node: object, rows: readonly QuerySlotEntry[], refu
 }
 
 export function builtInputs(node: object): BuilderInputs {
-	if (!isRecordPosition(node)) throw new Error('a built row reads the record of a record handle');
-	const tree = node.$tree;
-	const kind = node.$type;
-	const inputs = builderInputs(treeSlotTable(tree)?.[kind] ?? [], treeStructureTable(tree)?.[kind], (accessor) => {
+	const tables = isObjectNode(node) ? (node[HANDLE] as TreeEngineHandle | undefined) : isRecordPosition(node) ? treeEngineHandle(node.$tree) : undefined;
+	if (tables === undefined) throw new Error('a built row reads a node an engine built or parsed');
+	const kind = (node as { readonly $type: number }).$type;
+	const inputs = builderInputs(tables.querySlots[kind] ?? [], tables.structure[kind], (accessor) => {
 		const read = slotReader(node, accessor);
 		return typeof read === 'function' ? listed((read as () => unknown).call(node)) : undefined;
 	});
@@ -374,9 +366,12 @@ export function treeOfNode(node: object): TreeHandle | undefined {
 }
 
 export function nativeSlotReader(node: object, accessor: string): ((this: object) => unknown) | undefined {
-	const tree = treeOfNode(node);
-	const kind = (node as { readonly $type?: unknown }).$type;
-	return tree === undefined || typeof kind !== 'number' ? undefined : treeNativeSlots(tree)?.[kind]?.[accessor];
+	if (isRecordPosition(node)) return treeNativeSlots(node.$tree)?.[node.$type]?.[accessor];
+	const tables = isObjectNode(node) ? (node[HANDLE] as TreeEngineHandle | undefined) : undefined;
+	const kind = (node as { readonly $type: number }).$type;
+	if (tables?.nativeSlots?.[kind]?.[accessor] === undefined) return undefined;
+	const row = tables.querySlots[kind]?.find(([name]) => name === accessor);
+	return row && (() => storedSlotRead(node, accessor, row[3]));
 }
 
 export function slotReader(node: object, accessor: string): unknown {
@@ -395,7 +390,8 @@ export function storedSlotValues(
 	refused?: (slot: RefusedSlot) => void
 ): [storageKey: string, value: unknown][] {
 	if (isRecordPosition(node)) return slotValuesOf(node, slotsOf((node as { readonly $type: number }).$type), refused);
-	const stored = Object.keys(node).filter(isStorageKey).map((key): [string, unknown] => [key, (node as Record<string, unknown>)[key]]);
+	const data = dataOf(node) as Readonly<Record<string, unknown>>;
+	const stored = Object.keys(data).filter(isStorageKey).map((key): [string, unknown] => [key, data[key]]);
 	const kind = (node as { readonly $type?: unknown }).$type;
 	if (typeof kind !== 'number' || !stored.some(([, value]) => typeof value === 'string')) return stored;
 	const spellings = new Map(slotsOf(kind).flatMap((row) => (row[6] === undefined ? [] : [[row[3], row[6]] as const])));

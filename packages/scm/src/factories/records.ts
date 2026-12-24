@@ -26,9 +26,7 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
-import * as O from './objects.js';
 import * as D from './data.js';
-import * as S from './setters.js';
 
 export function buildProgram(): T.EmptyProgram;
 export function buildProgram<A extends Admit<T.Definition[]>>(...children: A & RefuseUndeclared<A>): T.Program.Bound;
@@ -68,11 +66,9 @@ export function buildEscapeSequence(input: string, affix: boolean = true): T.Esc
 }
 
 export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
-	return leafLiteral(
-		TSKindId.Identifier as const,
-		D.buildIdentifier$text(text),
-		O.objectIdentifier$view
-	) as unknown as LeafLiteral<T.Identifier.Bound['$type']>;
+	return leafLiteral(TSKindId.Identifier as const, D.buildIdentifier$text(text)) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
 function leafIdentifier(
@@ -110,8 +106,7 @@ function leafIdentifier(
 export function buildImmediateIdentifier(text: string): LeafLiteral<T.ImmediateIdentifier.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.ImmediateIdentifier as const,
-		D.buildImmediateIdentifier$text(text),
-		O.objectImmediateIdentifier$view
+		D.buildImmediateIdentifier$text(text)
 	) as unknown as LeafLiteral<T.ImmediateIdentifier.Bound['$type']>;
 }
 
@@ -283,8 +278,7 @@ export function buildStringContent(...args: unknown[]): T.StringContent.Bound {
 export function buildStringContentText(text: string): LeafLiteral<T.StringContentText.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.StringContentText as const,
-		D.buildStringContentText$text(text),
-		O.objectStringContentText$view
+		D.buildStringContentText$text(text)
 	) as unknown as LeafLiteral<T.StringContentText.Bound['$type']>;
 }
 
@@ -803,31 +797,6 @@ export const _factoryMap = {
 export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
-	withs: Object.freeze({
-		1: S.withEscapeSequence,
-		12: S.withComment,
-		33: S.withProgram,
-		39: S.withCapture,
-		40: S.withString,
-		41: S.withImmediateString,
-		42: S.withStringContent,
-		43: S.withParameters,
-		44: S.withList,
-		45: S.withGrouping,
-		46: S.withMissingNode,
-		47: S.withAnonymousNode,
-		50: S.withFieldDefinition,
-		51: S.withNegatedField,
-		52: S.withPredicate,
-		54: S.withListElementQuantifier,
-		56: S.withGroupExpressionArm,
-		57: S.withNamedNodeExpressionArm,
-		58: S.withGroupingGroup,
-		61: S.withNamedNodePlain,
-		62: S.withNamedNodeSupertyped,
-		63: S.withNamedNodeGroupChildren,
-		64: S.withNamedNodeGroupAnchoredLast
-	}),
 	words: Object.freeze({
 		1: 4,
 		12: 4,

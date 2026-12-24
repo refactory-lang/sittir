@@ -482,7 +482,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		expect(live(engine)).toBe(start);
 	});
 
-	it('a build callback an input getter calls inside a running build is refused in arena storage, as engine.scope() is', async () => {
+	it('a build callback an input getter calls inside a running build is refused, as engine.scope() is', async () => {
 		const seen: string[] = [];
 		const engine: Engine<RustAPI> = await createEngine(rust, { nodeStorage });
 		engines.push(engine);
@@ -502,13 +502,8 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 					})
 				)
 				.toString();
-		if (nodeStorage === 'arena') {
-			expect(built).toThrow(/build callback .*while a build is running/);
-			expect(seen).toEqual([]);
-		} else {
-			expect(built()).toBe('a + b');
-			expect(seen).toEqual(['seen']);
-		}
+		expect(built).toThrow(/build callback .*while a build is running/);
+		expect(seen).toEqual([]);
 	});
 
 	type Scope = ReturnType<Engine<RustAPI>['scope']>;

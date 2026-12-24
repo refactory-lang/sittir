@@ -24,32 +24,20 @@ function makeComment(text: string): LineComment {
 	return rs.build.lineComment(rs.build.lineCommentRegular(text));
 }
 
-/** The runtime's trivia storage key — a `$trivia` position mutates the node and
- *  stashes entries here; probed structurally because the key is
- *  deliberately not part of the public node type surface. */
-type TriviaData = { leading?: unknown[]; trailing?: unknown[] };
-function triviaDataOf(node: unknown): TriviaData | undefined {
-	return (node as { $_layout?: { trivia?: TriviaData } }).$_layout?.trivia;
-}
-
 describe('$trivia integration', () => {
 	it('attaches leading trivia via rest args', () => {
 		const comment = makeComment('// hello');
 		const fn = makeFn('main');
 		const result = fn.$trivia.leading(comment);
 		expect(result).toBe(fn);
-		const td = triviaDataOf(fn);
-		expect(td).toBeDefined();
-		expect(td?.leading).toHaveLength(1);
+		expect(fn.$trivia.leading()).toHaveLength(1);
 	});
 
 	it('attaches trailing trivia through its position', () => {
 		const comment = makeComment('// end');
 		const fn = makeFn('main');
 		fn.$trivia.trailing(comment);
-		const td = triviaDataOf(fn);
-		expect(td).toBeDefined();
-		expect(td?.trailing).toHaveLength(1);
+		expect(fn.$trivia.trailing()).toHaveLength(1);
 	});
 
 	it('a position set twice keeps the last call (overwrite)', () => {
@@ -58,23 +46,24 @@ describe('$trivia integration', () => {
 		const fn = makeFn('main');
 		fn.$trivia.leading(c1);
 		fn.$trivia.leading(c2);
-		expect(triviaDataOf(fn)?.leading).toHaveLength(1);
+		expect(fn.$trivia.leading()).toHaveLength(1);
 	});
 
 	it('$with rebuild carries trivia to the rebuilt node', () => {
 		const comment = makeComment('// hello');
 		const fn = makeFn('main');
 		fn.$trivia.leading(comment);
-		expect(triviaDataOf(fn)).toBeDefined();
 		const rebuilt = fn.$with.name(rs.build.identifier('other'));
 		expect(rebuilt).not.toBe(fn);
-		expect(triviaDataOf(rebuilt)).toBe(triviaDataOf(fn));
+		const [own, carried] = [fn, rebuilt].map((node) => node.$trivia.leading().map((entry) => String(entry)));
+		expect(own).toHaveLength(1);
+		expect(carried).toEqual(own);
 	});
 
 	it('builds loose text into line comments', () => {
 		const fn = makeFn('main');
 		fn.$trivia.leading('// hello', '// a');
-		expect((triviaDataOf(fn)?.leading as { $type: unknown }[] | undefined)?.map((entry) => entry.$type)).toEqual([
+		expect(fn.$trivia.leading().map((entry) => (entry as { readonly $type: unknown }).$type)).toEqual([
 			rs.kinds.LineComment,
 			rs.kinds.LineComment
 		]);

@@ -111,29 +111,6 @@ import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearin
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
-export function collectAliasTargetToSourceMap(nodeMap: NodeMap): Map<string, string> {
-	const out = new Map<string, string>();
-	for (const [kind, node] of nodeMap.nodes) {
-		if (!node.surfaceHidden) continue;
-		if (!node.userFacing) continue;
-		if (storageNodeOf(node) instanceof AssembledPunctuation) continue;
-		const visible = kind.replace(/^_+/, '');
-		if (visible.length === 0) continue;
-		if (nodeMap.nodes.has(visible)) continue;
-		out.set(visible, kind);
-	}
-	for (const [, node] of nodeMap.nodes) {
-		if (!(storageNodeOf(node) instanceof AssembledSupertype)) continue;
-		for (const [storage, parse] of Object.entries((storageNodeOf(node) as AssembledSupertype).subtypeParseNames ?? {})) {
-			if (!nodeMap.nodes.has(storage)) continue;
-			if (!nodeMap.nodes.has(parse) && !out.has(parse)) out.set(parse, storage);
-			const catalogKey = `_${parse}`;
-			if (!nodeMap.nodes.has(catalogKey) && !out.has(catalogKey)) out.set(catalogKey, storage);
-		}
-	}
-	return out;
-}
-
 export function referencedKinds(nodeMap: NodeMap): Set<string> {
 	const referenced = new Set<string>();
 	for (const [, node] of nodeMap.nodes) {

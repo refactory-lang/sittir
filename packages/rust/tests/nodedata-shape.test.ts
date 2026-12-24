@@ -22,6 +22,7 @@ import { describe, it, expect } from 'vitest';
 import rust from '../src/index.ts';
 import { createEngine, Source, sourceOf } from '@sittir/common';
 import { HANDLE } from '@sittir/common/utils';
+import { dataOf } from '../../common/src/handle.ts';
 
 const rs = await createEngine(rust, { nodeStorage: 'object' });
 const verifying = await createEngine(rust, { verifyStructure: 'runtime', nodeStorage: 'object' });
@@ -54,17 +55,14 @@ describe('Factory shape — branch node', () => {
 		expect((node as unknown as Record<string, unknown>)['$fields']).toBeUndefined();
 	});
 
-	it('FR-001: named field is stored under _<name> prefix (full UntypedNode, not the raw config value)', () => {
-		// A loose string config value ('my_fn') is coerced into a proper leaf
-		// UntypedNode object before storage for the `_name` child slot exercised
-		// here (matches its typed accessor signature, `identifier(): Identifier`,
-		// never `identifier(): string`). This is NOT a blanket claim about every
+	it("FR-001: named field is stored under the _<name> prefix of the node's data (a leaf's data, not the raw config value)", () => {
+		// A loose string config value ('my_fn') is coerced into a leaf before
+		// storage for the `_name` child slot exercised here (matches its typed
+		// accessor signature, `identifier(): Identifier`, never
+		// `identifier(): string`). This is NOT a blanket claim about every
 		// `_<name>` slot — auto-stamped kind-enum slots (e.g. python's `_type`)
-		// legitimately store a primitive numeric `TSKindId`, not UntypedNode.
-		const rec = node as unknown as Record<string, unknown>;
-		expect(rec['_name']).toBeDefined();
-		expect(typeof rec['_name']).toBe('object');
-		expect((rec['_name'] as { $text(): string }).$text()).toBe('my_fn');
+		// legitimately store a primitive numeric `TSKindId`, not a node's data.
+		expect((dataOf(node) as Record<string, unknown>)['_name']).toMatchObject({ $type: rs.kinds.Identifier, $text: 'my_fn' });
 	});
 
 	it('FR-002: accessor function is an enumerable own member of the node', () => {
@@ -81,16 +79,16 @@ describe('Factory shape — branch node', () => {
 		expect(value.$text()).toBe('my_fn');
 	});
 
-	it('SC-004: Object.keys() lists the $-metadata, the _-storage and the readers of the node', () => {
+	it('SC-004: Object.keys() lists the $-metadata and the readers of the node, and none of its storage', () => {
 		const keys = Object.keys(node);
-		// A reader is an enumerable member; every key is a member or data
+		// A reader is an enumerable member
 		expect(keys).toContain('name');
 		expect(keys).toEqual(expect.arrayContaining(['$render', 'toJSON', '$trivia', '$with']));
 		// $type is present; provenance is read by sourceOf, and a node has no $source member
 		expect(keys).toContain('$type');
 		expect('$source' in node).toBe(false);
-		// _name is present (de-hoisted storage)
-		expect(keys).toContain('_name');
+		// _name is in the node's data
+		expect(keys.filter((key) => key.startsWith('_'))).toEqual([]);
 		// $fields is NOT present (FR-001)
 		expect(keys).not.toContain('$fields');
 	});
@@ -226,8 +224,7 @@ describe('Factory shape — container node', () => {
 		// slot — its own kind-derived `_<kind>` storage key, present as a
 		// structural fact regardless of whether the array is empty. There is
 		// no generic `$children` fallback key.
-		const keys = Object.keys(container);
-		const storageKeys = keys.filter((k) => k.startsWith('_'));
+		const storageKeys = Object.keys(dataOf(container)).filter((k) => k.startsWith('_'));
 		// Repeated/array slots carry pluralized kind-derived storage keys.
 		expect(storageKeys).toEqual(['_declarations']);
 	});

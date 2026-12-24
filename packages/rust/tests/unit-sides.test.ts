@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { writeUnitSides } from '@sittir/common/utils';
 import { unitSidesOf } from '../../common/src/node-data.ts';
+import { handleOf, unitSideRead } from '../../common/src/utils.ts';
 import { constructions } from './constructions.mts';
 
 const source = 'fn f() {\n    /* c */ ;\n    x();\n}\n';
@@ -53,7 +54,9 @@ describe.each(constructions)("a built node's sites once it takes the place of a 
 		const value = edited.value() as typeof range;
 		expect(edited.$render()).toBe('let r = /* l */ c.. /* u */d;');
 		expect(text((value.start() as typeof start).$trivia.leading() as readonly unknown[])).toEqual(['/* l */']);
-		expect(unitSidesOf(value)?.map((unit) => ({ ...unit, trailing: text(unit.trailing) }))).toEqual([{ slot: '_operator', item: 0, trailing: ['/* u */'] }]);
+		expect(unitSidesOf(value)?.map(({ slot, item }) => [slot, item])).toEqual([['_operator', 0]]);
+		const sides = (['leading', 'trailing'] as const).map((side) => text(unitSideRead(value, handleOf(value as never)!, '_operator', 0, side)));
+		expect(sides).toEqual([[], ['/* u */']]);
 	});
 });
 

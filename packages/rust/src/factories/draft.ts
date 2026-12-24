@@ -14,7 +14,7 @@ import type {
 	WidenSlots
 } from '@sittir/types';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
+import { stageLeaf, stageNode, wordAt, type DraftKinds } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -5225,20 +5225,4 @@ export const draftKinds: DraftKinds = {
 		name: (text) =>
 			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords0, 'SignatureMethodDeclaration.name')
 	}
-};
-
-export const draftLeaves: DraftLeaves = {
-	[TSKindId.TokenRepetitionPatternText]: R.objectTokenRepetitionPatternText$view,
-	[TSKindId.StringOpen]: R.objectStringOpen$view,
-	[TSKindId.Identifier]: R.objectIdentifier$view,
-	[TSKindId.CharLiteralEmpty]: R.objectCharLiteralEmpty$view,
-	[TSKindId.LineCommentExtraSlashes]: R.objectLineCommentExtraSlashes$view,
-	[TSKindId.LineCommentRegular]: R.objectLineCommentRegular$view,
-	[TSKindId.BlockCommentRegular]: R.objectBlockCommentRegular$view,
-	[TSKindId.FloatLiteral]: R.objectFloatLiteral$view,
-	[TSKindId.StringContent]: R.objectStringContent$view,
-	[TSKindId.RawStringLiteralContent]: R.objectRawStringLiteralContent$view,
-	[TSKindId.DocComment]: R.objectDocComment$view,
-	[TSKindId.BlockCommentContent]: R.objectBlockCommentContent$view,
-	[TSKindId.ErrorSentinel]: R.objectErrorSentinel$view
 };
