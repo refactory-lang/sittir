@@ -10200,7 +10200,7 @@ type declaration_parameter$Slots = {
 };
 type declaration_type_class$Slots = {
 	readonly bases: declaration_type_class$179_bases$item$Item;
-	readonly decorators: declaration_type_class$179_decorators$Item;
+	readonly decorators: declaration_type_class$179_decorators$Item | declaration_type_class$179_decorators$1$Item;
 	readonly doc: declaration_type_class$179_doc$Item;
 	readonly members: declaration_type_class$179_members$Item;
 	readonly typeParameters:
@@ -10662,17 +10662,17 @@ type statement_exec$Slots = {
 	readonly locals: statement_exec$177_locals$Item;
 };
 type statement_if$Slots = {
-	readonly alternative: statement_if$156_alternative$Item;
+	readonly alternative: statement_if$156_alternative$1$Item;
 	readonly condition: statement_if$156_condition$Item;
 	readonly statements: statement_if$156_statements$Item;
 };
 type statement_if$156_157$Slots = {
-	readonly alternative: statement_if$156_alternative$Item | statement_if$157_alternative$Item;
+	readonly alternative: statement_if$156_alternative$1$Item | statement_if$157_alternative$1$Item;
 	readonly condition: statement_if$156_condition$Item | statement_if$157_condition$Item;
 	readonly statements: statement_if$156_statements$Item | statement_if$157_statements$Item;
 };
 type statement_if$157$Slots = {
-	readonly alternative: statement_if$157_alternative$Item;
+	readonly alternative: statement_if$157_alternative$1$Item;
 	readonly condition: statement_if$157_condition$Item;
 	readonly statements: statement_if$157_statements$Item;
 };
@@ -33405,6 +33405,295 @@ const declaration_type_class$179_decorators = (value: declaration_type_class$Slo
 			return unbuilt('declaration.type.class.decorators', value);
 	}
 };
+type declaration_type_class$179_decorators$1$Item =
+	| _I1
+	| PythonMap['narrowings']['declaration.type.class']['decorators']['expression.lambda'];
+const declaration_type_class$179_decorators$1 = (value: declaration_type_class$Slots['decorators']) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+		return b.decorator(b.identifier(admittedWord(value, slotWords0, 'Decorator.expression')));
+	}
+	if (typeof value === 'bigint') {
+		return b.decorator(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.decorator(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.decorator(literal_number_float$101({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return b.decorator(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.decorator(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260, 261, 290,
+					291, 292, 293, 294
+				]
+			)
+		)
+			return b.decorator(value);
+		return unseated('declaration.type.class.decorators', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return b.decorator(expression_assignment$148(value));
+		case 'await':
+		case 'expression.await':
+			return b.decorator(expression_await$261(value));
+		case 'add':
+		case 'expression.binary.arithmetic.add':
+			return b.decorator(expression_binary_arithmetic_add$213(value));
+		case 'divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.decorator(expression_binary_arithmetic_divide$213(value));
+		case 'exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.decorator(expression_binary_arithmetic_exponent$213(value));
+		case 'floor_divide':
+		case 'expression.binary.arithmetic.floor_divide':
+			return b.decorator(expression_binary_arithmetic_floor_divide$213(value));
+		case 'modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.decorator(expression_binary_arithmetic_modulo$213(value));
+		case 'multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.decorator(expression_binary_arithmetic_multiply$213(value));
+		case 'subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.decorator(expression_binary_arithmetic_subtract$213(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.decorator(expression_binary_bitwise_and$213(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.decorator(expression_binary_bitwise_or$213(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.decorator(expression_binary_bitwise_xor$213(value));
+		case 'chain':
+		case 'expression.binary.comparison.chain':
+			return b.decorator(expression_binary_comparison_chain$217(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.decorator(expression_binary_comparison_equal$217(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.decorator(expression_binary_comparison_greater$217(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.decorator(expression_binary_comparison_greater_equal$217(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.decorator(expression_binary_comparison_less$217(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.decorator(expression_binary_comparison_less_equal$217(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.decorator(expression_binary_comparison_not_equal$217(value));
+		case 'legacy':
+		case 'expression.binary.comparison.not_equal.legacy':
+			return b.decorator(expression_binary_comparison_not_equal_legacy$217(value));
+		case 'is':
+		case 'expression.binary.identity.is':
+			return b.decorator(expression_binary_identity_is$217(value));
+		case 'is_not':
+		case 'expression.binary.identity.is_not':
+			return b.decorator(expression_binary_identity_is_not$217(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.decorator(expression_binary_logical_and$212(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.decorator(expression_binary_logical_or$212(value));
+		case 'matrix_multiply':
+		case 'expression.binary.matrix_multiply':
+			return b.decorator(expression_binary_matrix_multiply$213(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return b.decorator(expression_binary_membership_in$217(value));
+		case 'not_in':
+		case 'expression.binary.membership.not_in':
+			return b.decorator(expression_binary_membership_not_in$217(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.decorator(expression_binary_shift_left$213(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.decorator(expression_binary_shift_right$213(value));
+		case 'call':
+		case 'expression.call':
+			return b.decorator(expression_call$228(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return b.decorator(expression_call_member$228(value));
+		case 'collection.list':
+		case 'expression.collection.list':
+			return b.decorator(expression_collection_list$237(value));
+		case 'collection.map':
+		case 'expression.collection.map':
+			return b.decorator(expression_collection_map$240(value));
+		case 'collection.set':
+		case 'expression.collection.set':
+			return b.decorator(expression_collection_set$238(value));
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return b.decorator(expression_collection_tuple$239(value));
+		case 'generator':
+		case 'expression.comprehension.generator':
+			return b.decorator(expression_comprehension_generator$245(value));
+		case 'comprehension.list':
+		case 'expression.comprehension.list':
+			return b.decorator(expression_comprehension_list$242(value));
+		case 'comprehension.map':
+		case 'expression.comprehension.map':
+			return b.decorator(expression_comprehension_map$243(value));
+		case 'comprehension.set':
+		case 'expression.comprehension.set':
+			return b.decorator(expression_comprehension_set$244(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.decorator(expression_conditional$250(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.decorator(expression_lambda$218(value));
+		case 'expression.member':
+			return b.decorator(expression_member$225(value));
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.decorator(expression_parenthesized$246(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.decorator(expression_subscript$226(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.decorator(expression_unary_bitwise_not$214(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.decorator(expression_unary_negation$214(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.decorator(expression_unary_not$211(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.decorator(expression_unary_plus$214(value));
+		case 'identifier':
+			return b.decorator(identifier$1(admittedStructure(value, slotWords0, 'Decorator.expression')));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.decorator(literal_boolean_false$69(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.decorator(literal_boolean_true$68(value));
+		case 'ellipsis':
+		case 'literal.ellipsis':
+			return b.decorator(literal_ellipsis$63(value));
+		case 'null':
+		case 'literal.null':
+			return b.decorator(literal_null$70(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.decorator(literal_number_float$101(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.decorator(literal_number_float_leading_point$102(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.decorator(literal_number_float_scientific$103(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.decorator(literal_number_integer$100(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.decorator(literal_number_integer_big$98(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.decorator(literal_number_integer_big_binary$94(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.decorator(literal_number_integer_big_hex$90(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.decorator(literal_number_integer_big_octal$92(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.decorator(literal_number_integer_binary$95(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.decorator(literal_number_integer_hex$91(value));
+		case 'imaginary':
+		case 'literal.number.integer.imaginary':
+			return b.decorator(literal_number_integer_imaginary$99(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.decorator(literal_number_integer_octal$93(value));
+		case 'string':
+		case 'literal.string':
+			return b.decorator(literal_string$252(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.decorator(literal_string_bytes$252(value));
+		case 'bytes.multiline':
+		case 'literal.string.bytes.multiline':
+			return b.decorator(literal_string_bytes_multiline$252(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.decorator(literal_string_bytes_raw$252(value));
+		case 'bytes.raw.multiline':
+		case 'literal.string.bytes.raw.multiline':
+			return b.decorator(literal_string_bytes_raw_multiline$252(value));
+		case 'concatenated':
+		case 'literal.string.concatenated':
+			return b.decorator(literal_string_concatenated$251(value));
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.decorator(literal_string_interpolated$252(value));
+		case 'deferred':
+		case 'literal.string.interpolated.deferred':
+			return b.decorator(literal_string_interpolated_deferred$252(value));
+		case 'deferred.multiline':
+		case 'literal.string.interpolated.deferred.multiline':
+			return b.decorator(literal_string_interpolated_deferred_multiline$252(value));
+		case 'deferred.raw':
+		case 'literal.string.interpolated.deferred.raw':
+			return b.decorator(literal_string_interpolated_deferred_raw$252(value));
+		case 'deferred.raw.multiline':
+		case 'literal.string.interpolated.deferred.raw.multiline':
+			return b.decorator(literal_string_interpolated_deferred_raw_multiline$252(value));
+		case 'interpolated.multiline':
+		case 'literal.string.interpolated.multiline':
+			return b.decorator(literal_string_interpolated_multiline$252(value));
+		case 'interpolated.raw':
+		case 'literal.string.interpolated.raw':
+			return b.decorator(literal_string_interpolated_raw$252(value));
+		case 'interpolated.raw.multiline':
+		case 'literal.string.interpolated.raw.multiline':
+			return b.decorator(literal_string_interpolated_raw_multiline$252(value));
+		case 'string.multiline':
+		case 'literal.string.multiline':
+			return b.decorator(literal_string_multiline$252(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.decorator(literal_string_raw$252(value));
+		case 'string.raw.multiline':
+		case 'literal.string.raw.multiline':
+			return b.decorator(literal_string_raw_multiline$252(value));
+		case 'unicode':
+		case 'literal.string.unicode':
+			return b.decorator(literal_string_unicode$252(value));
+		default:
+			return unbuilt('declaration.type.class.decorators', value);
+	}
+};
 type declaration_type_class$179_doc$Item = _I10;
 const declaration_type_class$179_doc = (value: declaration_type_class$Slots['doc']) => {
 	if (typeof value === 'string') {
@@ -33898,7 +34187,7 @@ const declaration_type_class$179_members = (value: declaration_type_class$Slots[
 				decorators: atLeast(
 					'declaration.type.class.decorators',
 					1,
-					(value.decorators ?? []).map(declaration_type_class$179_decorators)
+					(value.decorators ?? []).map(declaration_type_class$179_decorators$1)
 				)
 			});
 		}
@@ -75082,10 +75371,10 @@ const statement_global$175_names = (value: statement_global$175_names$Item) => {
 			return unbuilt('statement.global.names', value);
 	}
 };
-type statement_if$156_alternative$Item =
+type statement_if$156_alternative$1$Item =
 	| _I55
 	| PythonMap['narrowings']['statement.if']['alternative']['expression.lambda'];
-const statement_if$156_alternative = (value: statement_if$156_157$Slots['alternative']) => {
+const statement_if$156_alternative$1 = (value: statement_if$156_157$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'break':
@@ -76642,10 +76931,10 @@ const statement_if$156_statements = (value: statement_if$156_157$Slots['statemen
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_if$157_alternative$Item =
+type statement_if$157_alternative$1$Item =
 	| _I55
 	| PythonMap['narrowings']['statement.if']['alternative']['expression.lambda'];
-const statement_if$157_alternative = (value: statement_if$156_157$Slots['alternative']) => {
+const statement_if$157_alternative$1 = (value: statement_if$156_157$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'break':
@@ -91245,8 +91534,8 @@ const statement_if$156 = (
 				: b.elseClause(
 						b.suiteBlock(
 							b.block(
-								statement_if$156_alternative(alternative$first),
-								...alternative$rest.map(statement_if$156_alternative)
+								statement_if$156_alternative$1(alternative$first),
+								...alternative$rest.map(statement_if$156_alternative$1)
 							)
 						)
 					)
@@ -91292,8 +91581,8 @@ const statement_if$157 = (
 				: b.elseClause(
 						b.suiteBlock(
 							b.block(
-								statement_if$157_alternative(alternative$first),
-								...alternative$rest.map(statement_if$157_alternative)
+								statement_if$157_alternative$1(alternative$first),
+								...alternative$rest.map(statement_if$157_alternative$1)
 							)
 						)
 					)

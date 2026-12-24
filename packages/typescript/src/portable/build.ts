@@ -17040,6 +17040,29 @@ const declaration_import_clause$197_specifiers = (value: declaration_import_clau
 			return unbuilt('declaration.import.clause.specifiers', value);
 	}
 };
+type declaration_import_clause$197_specifiers$1$Item = _I17;
+const declaration_import_clause$197_specifiers$1 = (value: declaration_import_clause$197_specifiers$1$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.import.clause.specifiers', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.clause.specifiers', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [199])) return value;
+		return unseated('declaration.import.clause.specifiers', value);
+	}
+	switch (value.$path) {
+		case 'namespace':
+		case 'declaration.import.namespace':
+			return declaration_import_namespace$199(value);
+		case 'specifier':
+		case 'declaration.import.specifier':
+			return unbuilt('declaration.import.clause.specifiers', value);
+		default:
+			return unbuilt('declaration.import.clause.specifiers', value);
+	}
+};
 type declaration_import_clause$197_specifiers$1$item$Item = _I17;
 const declaration_import_clause$197_specifiers$1$item = (
 	value: declaration_import_clause$197_specifiers$1$item$Item
@@ -149220,7 +149243,7 @@ const statement_if$211_alternative = (value: statement_if$Slots['alternative']) 
 			return unbuilt('statement.if.alternative', value);
 	}
 };
-const statement_if$211_alternative$only = (
+const statement_if$211_alternative$1$only = (
 	value: ArmInput<PathInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>['alternative']
 ) => {
 	if (!listed(value) || value.length !== 1) return undefined;
@@ -169054,7 +169077,7 @@ const declaration_import_clause$197 = (
 						!(specifiers$first === undefined) &&
 						specifiers$rest.length === 0 &&
 						sitsIn(specifiers$first, ['declaration.import.namespace', 'namespace'], [199])
-							? declaration_import_clause$197_specifiers(specifiers$first)
+							? declaration_import_clause$197_specifiers$1(specifiers$first)
 							: b.namedImports(
 									b.importSpecifiers(
 										declaration_import_clause$197_specifiers$1$item(specifiers$first),
@@ -176023,7 +176046,7 @@ const statement_if$211 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	{
-		const alternative$only = statement_if$211_alternative$only(input.alternative);
+		const alternative$only = statement_if$211_alternative$1$only(input.alternative);
 		if (alternative$only !== undefined)
 			return b.ifStatement({
 				condition: statement_if$211_condition(input.condition),
