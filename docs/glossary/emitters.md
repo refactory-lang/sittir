@@ -12558,9 +12558,6 @@ The Rust constant a kind has in `kind_ids.rs`: the screaming-snake name of its m
 
 The Rust constant a parser field has in `field_ids.rs`: the field name in upper case. Fields stay under their module (`field_ids::NAME`) because a field and a kind can share a name.
 
-### `packages/codegen/src/emitters/field-id-rust.ts::emitFieldIdRust`
-
-The source of `render/field_ids.rs`: one `FieldId` constant per entry of the parser's field table, in id order. The ids are `parser.c`'s own, so a generated attribute names a field by constant and the native reader compares ids without looking a name up.
 
 ### `packages/codegen/src/emitters/shared.ts::slotDropKindIds`
 
@@ -15020,3 +15017,24 @@ Whether a value needs parentheses where it is called, constructed, read from or 
 ### `packages/codegen/src/emitters/value-expression.ts::needsAssertedParentheses`
 
 Whether a value needs parentheses before `as`: a nullish or an arrow would otherwise assert only its last operand.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::IdConstantInput`
+
+One constant of a generated id table: the Rust name it is declared by and the parser's id it holds.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::FieldIdsEmitInput`
+
+What `src/render/field_ids.rs` is written from: the grammar, which the header names, and one constant per parser field in id order.
+
+### `packages/codegen/src/emitters/pinned/id-tables.ts::emitFieldIds`
+
+Writes `field_ids.rs` through the pinned Rust builders: the parser-tables header, the import of `FieldId`, and one `pub const` per field. The blank lines are `'\n\n'` trivia, since Rust output is written as rendered and no formatter follows.
+
+### `packages/codegen/src/emitters/field-id-rust.ts::fieldIdsEmitInput`
+
+The emit input of `field_ids.rs`: the parser's fields in id order, each under its constant name.
+
+### `packages/codegen/src/util/generated-source.ts::parserTablesNotice`
+
+The sentence a file derived from `parser.c` opens with, without its comment marker, so a string writer and a comment builder share it.
+

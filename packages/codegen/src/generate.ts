@@ -6,7 +6,7 @@ import { readsGrammarBindings } from './dsl/evaluate-package.ts';
 import { assertPackageBindingsFresh } from './bindings/module.ts';
 
 import { emitKindIdRust } from './emitters/kind-id-rust.ts';
-import { emitFieldIdRust } from './emitters/field-id-rust.ts';
+import { fieldIdsEmitInput } from './emitters/field-id-rust.ts';
 import { configEmitInput } from './emitters/config.ts';
 import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from './grammars.ts';
 import { emitEnrichedShapeSource } from './grammar-shapes/emit-grammar-shape.ts';
@@ -320,7 +320,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...stalePortableExpectations, ...emitDiagnostics],
 			is,
 			kindIds: emitKindIdRust({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables }),
-			fieldIds: emitFieldIdRust(cfg.grammar, generatedIdTables),
+			fieldIds: await moduleText('src/render/field_ids.rs', join('..', '..', '..', 'rust', 'crates', `sittir-${cfg.grammar}`, 'src', 'field_ids.rs'), fieldIdsEmitInput(cfg.grammar, generatedIdTables)),
 			nodeMap,
 			generatedIdTables,
 			renderModule: emitted.renderModule,
