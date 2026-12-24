@@ -2027,10 +2027,15 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 	};
 
-	const rootArmName = (path: string, arm: PortableBuildArm): string | undefined => {
-		const name = armFunctionName(path, arm);
-		if (!armFunctions.has(name) && !failed.has(name)) writeArms({ name, path, arm });
-		return armName(path, arm);
+	const withArmsWritten = <T>(build: () => T): T => {
+		for (;;) {
+			try {
+				return build();
+			} catch (error) {
+				if (!(error instanceof NamesUnwritten)) throw error;
+				writeArms(error.named);
+			}
+		}
 	};
 
 	let pathFunctions: Statement[];
@@ -2106,7 +2111,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			let returns: TypeNode | undefined;
 			try {
 				if (held.length > 0) fail(`arm ${held[0]!.kind} builds only in its holder`);
-				tracked(identifierOf(path), () => {
+				withArmsWritten(() => tracked(identifierOf(path), () => {
+					statements.length = 0;
 					type = narrowedInput(pathInputType(path), [identifierOf(path)]);
 					if (arms.some((arm) => input.narrowings[arm.kind] !== undefined)) {
 						const results = arms.map((arm) => (rootPlacingsOf(arm).every(({ within }) => within.length === 0) ? armReturnType(arm) : undefined));
@@ -2115,14 +2121,14 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 					statements.push(...claimGuards(path, arms, value, false));
 					if (row.builds !== undefined) {
 						const built = (arm: PortableBuildArm): Consequence => {
-							const name = rootArmName(path, arm);
+							const name = armName(path, arm);
 							return name === undefined ? unbuilt(path, value) : ret(call(id(name), value));
 						};
 						statements.push(...(scalarChoice(path, arms, value, built, unbuilt(path, value)) ?? fail('a path that picks its arm by its value builds no scalar')));
 						return;
 					}
 					for (const [i, arm] of arms.entries()) {
-						const name = rootArmName(path, arm);
+						const name = armName(path, arm);
 						if (name === undefined) {
 							generated = false;
 							break;
@@ -2136,7 +2142,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						statements.push(when(condition, placed.length === 1 ? placed[0]! : block(...placed)));
 						if (i === arms.length - 1) statements.push(noFormBuilds(path, arms, value));
 					}
-				});
+				}));
 			} catch (error) {
 				if (!(error instanceof Unfit)) throw error;
 				failed.set(path, error);
