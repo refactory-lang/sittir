@@ -11729,15 +11729,7 @@
             }
           ]
         }
-      ],
-      "container": {
-        "slot": "expression",
-        "kinds": [
-          "expression"
-        ],
-        "terminals": [],
-        "list": false
-      }
+      ]
     },
     "null": {
       "vocab": "literal.null",

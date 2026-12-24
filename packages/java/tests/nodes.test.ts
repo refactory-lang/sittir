@@ -190,35 +190,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('cast_expression', () => {
 		it('factory produces correct type', () => {
-			const node = ir.castExpression({
-				castExpressionArm: {
-					$type: TSKindId.CastExpressionArm,
-					type: TSKindId.BooleanType as never,
-					value: TSKindId.This as never
-				} as never
-			});
+			const node = ir.castExpression({ types: [TSKindId.BooleanType as never], value: TSKindId.This as never });
 			expect(node.$type).toBe(TSKindId.CastExpression);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.castExpression({
-				castExpressionArm: {
-					$type: TSKindId.CastExpressionArm,
-					type: TSKindId.BooleanType as never,
-					value: TSKindId.This as never
-				} as never
-			});
+			const node = ir.castExpression({ types: [TSKindId.BooleanType as never], value: TSKindId.This as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('cast_expression sub-factories', () => {
-		it('arm builds the parent', () => {
-			const node = ir.castExpression.arm({ type: TSKindId.BooleanType as never, value: TSKindId.This as never });
-			expect(node.$type).toBe(TSKindId.CastExpression);
-			expect((node as any).castExpressionArm()?.$type).toBe(TSKindId.CastExpressionArm);
-			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -1487,13 +1466,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('cast builds the parent', () => {
-			const node = ir.assertStatement.cast({
-				castExpressionArm: {
-					$type: TSKindId.CastExpressionArm,
-					type: TSKindId.BooleanType as never,
-					value: TSKindId.This as never
-				} as never
-			});
+			const node = ir.assertStatement.cast({ types: [TSKindId.BooleanType as never], value: TSKindId.This as never });
 			expect(node.$type).toBe(TSKindId.AssertStatement);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
@@ -1514,12 +1487,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					} as never
 				]
 			});
-			expect(node.$type).toBe(TSKindId.AssertStatement);
-			expect((node as any).content()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('cast.arm builds the parent', () => {
-			const node = ir.assertStatement.cast.arm({ type: TSKindId.BooleanType as never, value: TSKindId.This as never });
 			expect(node.$type).toBe(TSKindId.AssertStatement);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);

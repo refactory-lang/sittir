@@ -31,45 +31,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between _call_signature, constructor_type on '=>' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_call_signature",
-          "constructor_type"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "_call_signature"
-        ],
-        [
-          "constructor_type"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'<'",
-          "'('",
-          "'new'",
-          "formal_parameters"
-        ],
-        "lookahead": "'=>'",
-        "interpretations": [
-          "_call_signature",
-          "constructor_type"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between _call_signature, function_type on '=>' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -92,6 +53,7 @@
       "conflict": {
         "symbolSequence": [
           "'<'",
+          "'('",
           "'('",
           "formal_parameters"
         ],
@@ -139,50 +101,6 @@
         "interpretations": [
           "primary_expression",
           "_for_header"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between _import_type_qualifier, _import_type_nested_identifier on '.' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_import_type_qualifier",
-          "_import_type_nested_identifier"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_import_type_qualifier"
-        ],
-        [
-          "_import_type_nested_identifier",
-          "nested_identifier"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "expression",
-          "'as'",
-          "'import'",
-          "'('",
-          "string",
-          "')'",
-          "'.'",
-          "_identifier_name"
-        ],
-        "lookahead": "'.'",
-        "interpretations": [
-          "_import_type_nested_identifier",
-          "_import_type_qualifier"
         ]
       }
     }
@@ -741,55 +659,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between await_expression, instantiation_expression, binary_expression_default, call_expression_call on '<' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "await_expression",
-          "instantiation_expression",
-          "binary_expression_default",
-          "call_expression_call"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "await_expression"
-        ],
-        [
-          "instantiation_expression"
-        ],
-        [
-          "binary_expression_default",
-          "binary_expression"
-        ],
-        [
-          "call_expression_call",
-          "call_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'await'",
-          "expression"
-        ],
-        "lookahead": "'<'",
-        "interpretations": [
-          "instantiation_expression",
-          "binary_expression_default",
-          "call_expression_call",
-          "await_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between class on 'class' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -945,6 +814,48 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between expression, instantiation_expression, call_expression_call on '<' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "expression",
+          "instantiation_expression",
+          "call_expression_call"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "expression"
+        ],
+        [
+          "instantiation_expression"
+        ],
+        [
+          "call_expression_call",
+          "call_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "primary_expression"
+        ],
+        "lookahead": "'<'",
+        "interpretations": [
+          "expression",
+          "instantiation_expression",
+          "call_expression_call"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between import, import_type on '(' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -991,102 +902,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between instantiation_expression, binary_expression_default, call_expression_call, update_expression_prefix on '<' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "instantiation_expression",
-          "binary_expression_default",
-          "call_expression_call",
-          "update_expression_prefix"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "instantiation_expression"
-        ],
-        [
-          "binary_expression_default",
-          "binary_expression"
-        ],
-        [
-          "call_expression_call",
-          "call_expression"
-        ],
-        [
-          "update_expression_prefix",
-          "update_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'++'",
-          "expression"
-        ],
-        "lookahead": "'<'",
-        "interpretations": [
-          "instantiation_expression",
-          "binary_expression_default",
-          "call_expression_call",
-          "update_expression_prefix"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between instantiation_expression, binary_expression_default, call_expression_call on '<' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "instantiation_expression",
-          "binary_expression_default",
-          "call_expression_call"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "instantiation_expression"
-        ],
-        [
-          "binary_expression_default",
-          "binary_expression"
-        ],
-        [
-          "call_expression_call",
-          "call_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "expression",
-          "'*'",
-          "expression"
-        ],
-        "lookahead": "'<'",
-        "interpretations": [
-          "instantiation_expression",
-          "binary_expression_default",
-          "call_expression_call",
-          "binary_expression_default"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between labeled_statement, _property_name on ':' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -1124,37 +939,42 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between nested_identifier, nested_type_identifier on '.' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between new_expression, instantiation_expression, call_expression_call on '<' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "nested_identifier",
-          "nested_type_identifier"
+          "new_expression",
+          "instantiation_expression",
+          "call_expression_call"
         ]
       },
-      "step": "upstream-declared",
+      "step": "default",
       "sourceChains": [
         [
-          "nested_identifier"
+          "new_expression"
         ],
         [
-          "nested_type_identifier"
+          "instantiation_expression"
+        ],
+        [
+          "call_expression_call",
+          "call_expression"
         ]
       ],
       "conflict": {
         "symbolSequence": [
-          "expression",
-          "'as'",
-          "identifier",
-          "'.'",
-          "_identifier_name"
+          "'new'",
+          "primary_expression"
         ],
-        "lookahead": "'.'",
+        "lookahead": "'<'",
         "interpretations": [
-          "nested_identifier",
-          "nested_type_identifier"
+          "instantiation_expression",
+          "call_expression_call",
+          "new_expression",
+          "new_expression",
+          "new_expression"
         ]
       }
     }
@@ -2005,6 +1825,44 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between primary_expression, constructor_type on '<' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "constructor_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "constructor_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'<'",
+          "'('",
+          "'new'"
+        ],
+        "lookahead": "'<'",
+        "interpretations": [
+          "primary_expression",
+          "constructor_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between primary_expression, for_initializer_using_kind, _for_header_arm3_for_declaration on '[' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -2650,55 +2508,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between unary_expression, instantiation_expression, binary_expression_default, call_expression_call on '<' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "unary_expression",
-          "instantiation_expression",
-          "binary_expression_default",
-          "call_expression_call"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "unary_expression"
-        ],
-        [
-          "instantiation_expression"
-        ],
-        [
-          "binary_expression_default",
-          "binary_expression"
-        ],
-        [
-          "call_expression_call",
-          "call_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'delete'",
-          "expression"
-        ],
-        "lookahead": "'<'",
-        "interpretations": [
-          "instantiation_expression",
-          "binary_expression_default",
-          "call_expression_call",
-          "unary_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between using_declaration, primary_expression on '[' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -3098,6 +2907,97 @@
     "code": "conflict-unnecessary-upstream",
     "severity": "info",
     "grammar": "typescript",
+    "message": "upstream declares the conflict call_expression, instantiation_expression, binary_expression, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "call_expression",
+        "instantiation_expression",
+        "binary_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "upstream declares the conflict call_expression, instantiation_expression, binary_expression, unary_expression, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "call_expression",
+        "instantiation_expression",
+        "binary_expression",
+        "unary_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "upstream declares the conflict call_expression, instantiation_expression, binary_expression, update_expression, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "call_expression",
+        "instantiation_expression",
+        "binary_expression",
+        "update_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "upstream declares the conflict call_expression, instantiation_expression, binary_expression, await_expression, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "call_expression",
+        "instantiation_expression",
+        "binary_expression",
+        "await_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "upstream declares the conflict nested_identifier, nested_type_identifier, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "nested_identifier",
+        "nested_type_identifier"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "upstream declares the conflict _call_signature, constructor_type, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_call_signature",
+        "constructor_type"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "upstream declares the conflict primary_expression, literal_type, rest_pattern, which the reshaped grammar never reports",
     "canProceed": true,
     "details": {
@@ -3164,6 +3064,103 @@
         "rest_pattern",
         "primary_type",
         "primary_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "typescript",
+    "ownerKind": "await_expression",
+    "message": "the authored 'await_expression' changes its dynamic precedence from [] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "await_expression",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "await_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "typescript",
+    "ownerKind": "call_expression",
+    "message": "the authored 'call_expression' changes its dynamic precedence from [] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "call_expression",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "call_expression_call"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "typescript",
+    "ownerKind": "instantiation_expression",
+    "message": "the authored 'instantiation_expression' changes its dynamic precedence from [] upstream to [-1]",
+    "canProceed": true,
+    "details": {
+      "rule": "instantiation_expression",
+      "upstream": [],
+      "landed": [
+        -1
+      ],
+      "landedIn": [
+        "instantiation_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "typescript",
+    "ownerKind": "labeled_statement",
+    "message": "the authored 'labeled_statement' changes its dynamic precedence from [-1] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "labeled_statement",
+      "upstream": [
+        -1
+      ],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "labeled_statement"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "typescript",
+    "ownerKind": "new_expression",
+    "message": "the authored 'new_expression' changes its dynamic precedence from [] upstream to [2]",
+    "canProceed": true,
+    "details": {
+      "rule": "new_expression",
+      "upstream": [],
+      "landed": [
+        2
+      ],
+      "landedIn": [
+        "new_expression"
       ]
     }
   },

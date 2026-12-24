@@ -1256,7 +1256,7 @@
     "fields": {
       "type": {
         "multiple": true,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "_type",
@@ -1266,8 +1266,12 @@
       },
       "value": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
+          {
+            "type": "cast_expression",
+            "named": true
+          },
           {
             "type": "lambda_expression",
             "named": true
@@ -1275,41 +1279,17 @@
           {
             "type": "primary_expression",
             "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "cast_expression_arm",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "cast_expression_arm",
-    "named": true,
-    "fields": {
-      "type": {
-        "multiple": false,
-        "required": true,
-        "types": [
+          },
           {
-            "type": "_type",
+            "type": "switch_expression",
             "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": true,
-        "types": [
+          },
           {
-            "type": "expression",
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -5017,7 +4997,11 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression_postfix",
             "named": true
           }
         ]

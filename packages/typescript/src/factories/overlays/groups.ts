@@ -18,6 +18,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly update: Overlay.Routes<Builders>['updateExpression'];
 		readonly new: Builders['buildNewExpression'];
 		readonly yield: Overlay.Routes<Builders>['yieldExpression'];
+		readonly arrowFunction: Overlay.Routes<Builders>['arrowFunction'];
 	};
 	readonly primaryExpression: {
 		readonly subscript: Builders['buildSubscriptExpression'];
@@ -37,7 +38,6 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly object: Builders['buildObject'];
 		readonly array: Builders['buildArray'];
 		readonly function: Builders['buildFunctionExpression'];
-		readonly arrowFunction: Overlay.Routes<Builders>['arrowFunction'];
 		readonly generatorFunction: Builders['buildGeneratorFunction'];
 		readonly class: Builders['buildClass'];
 		readonly metaProperty: Overlay.Routes<Builders>['metaProperty'];

@@ -190,10 +190,7 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 ];
 
 const refusedThoughValid: ReadonlyArray<readonly [row: string, source: string]> = [
-	['member modifier words', 'let a: (accessor)[];\n'],
-	['member modifier words', 'f<accessor>();\n'],
-	['member modifier words', 'let a: (typeof accessor)[];\n'],
-	['member modifier words', 'let a: (typeof abstract)[];\n']
+	['member modifier words', 'let a: (accessor)[];\n']
 ];
 
 const accepted: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>]> = [
@@ -217,7 +214,10 @@ const accepted: ReadonlyArray<readonly [row: string, source: string, path: strin
 			'f = constructor => { constructor.prototype.x = 1 };\n',
 			'f = accessor => { accessor.x = abstract };\n',
 			'type T = (readonly [accessor: string, b: X])[];\n',
-			'type T = (readonly [accessor?: string])[];\n'
+			'type T = (readonly [accessor?: string])[];\n',
+			'f<accessor>();\n',
+			'let a: (typeof accessor)[];\n',
+			'let a: (typeof abstract)[];\n'
 		] as const
 	).map((source) => ['member modifier words', source, 'file', {}] as const),
 	['Y25', 'c ? () => { return } : b;\n', 'expression.conditional', { condition: 'c', alternative: 'b' }],

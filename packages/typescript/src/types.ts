@@ -2685,7 +2685,8 @@ export enum ExpressionKind {
 	TernaryExpression = 'ternary_expression',
 	UpdateExpression = 'update_expression',
 	NewExpression = 'new_expression',
-	YieldExpression = 'yield_expression'
+	YieldExpression = 'yield_expression',
+	ArrowFunction = 'arrow_function'
 }
 
 export enum PrimaryExpressionKind {
@@ -2706,7 +2707,6 @@ export enum PrimaryExpressionKind {
 	Object = 'object',
 	Array = 'array',
 	FunctionExpression = 'function_expression',
-	ArrowFunction = 'arrow_function',
 	GeneratorFunction = 'generator_function',
 	Class = 'class',
 	MetaProperty = 'meta_property',
@@ -4890,7 +4890,7 @@ export interface ArrowFunction {
 
 export interface NewExpression {
 	readonly $type: TSKindId.NewExpression;
-	readonly _callee: PrimaryExpression;
+	readonly _callee: PrimaryExpression | NewExpression;
 	readonly _type_arguments?: TypeArguments;
 	readonly _arguments?: Arguments;
 	readonly __slotNames__?: {
@@ -4909,7 +4909,8 @@ export interface NewExpression {
 					| TSKindId.FalseKeyword
 					| TSKindId.NullKeyword
 			  >
-			| PrimaryExpression;
+			| PrimaryExpression
+			| NewExpression;
 		readonly type_arguments?: readonly Type[] | undefined;
 	};
 	readonly __wrapperHints__?: {
@@ -4938,7 +4939,7 @@ export interface NewExpression {
 			readonly arguments: ListSlotHint<T.Arguments.BuildArgs>;
 		};
 	};
-	readonly callee: () => PrimaryExpression;
+	readonly callee: () => PrimaryExpression | NewExpression;
 	readonly typeArguments: () => NonEmptyArray<Type> | undefined;
 	readonly arguments: () => Arguments | undefined;
 }
@@ -4973,7 +4974,7 @@ export interface AwaitExpression {
 
 export interface MemberExpression {
 	readonly $type: TSKindId.MemberExpression;
-	readonly _object: Expression | PrimaryExpression | TSKindId.Import;
+	readonly _object: PrimaryExpression | NewExpression | TSKindId.Import;
 	readonly _operator: TSKindId.Dot | TSKindId.OptionalChain | TSKindId.QmarkDot;
 	readonly _property: PrivatePropertyIdentifier | Identifier;
 	readonly __slotNames__?: {
@@ -4994,8 +4995,8 @@ export interface MemberExpression {
 					| TSKindId.Import
 					| TSKindId.ImportKeyword
 			  >
-			| Expression
-			| PrimaryExpression;
+			| PrimaryExpression
+			| NewExpression;
 		readonly operator: KindEnum<'.' | '?.', TSKindId.Dot | TSKindId.OptionalChain | TSKindId.QmarkDot>;
 	};
 	readonly __looseHints__?: {
@@ -5008,14 +5009,14 @@ export interface MemberExpression {
 		readonly object: SlotHint<NonNullable<ConfigOf<T.MemberExpression>>['object']>;
 		readonly property: SlotHint<T.PrivatePropertyIdentifier | T.Identifier>;
 	};
-	readonly object: () => Expression | PrimaryExpression | TSKindId.Import;
+	readonly object: () => PrimaryExpression | NewExpression | TSKindId.Import;
 	readonly operator: () => TSKindId.Dot | TSKindId.OptionalChain | TSKindId.QmarkDot;
 	readonly property: () => PrivatePropertyIdentifier | Identifier;
 }
 
 export interface SubscriptExpression {
 	readonly $type: TSKindId.SubscriptExpression;
-	readonly _object: Expression | PrimaryExpression;
+	readonly _object: PrimaryExpression | NewExpression;
 	readonly _optional_chain: boolean;
 	readonly _index: Expression | SequenceExpression;
 	readonly __slotNames__?: {
@@ -5034,8 +5035,8 @@ export interface SubscriptExpression {
 					| TSKindId.FalseKeyword
 					| TSKindId.NullKeyword
 			  >
-			| Expression
-			| PrimaryExpression;
+			| PrimaryExpression
+			| NewExpression;
 		readonly optional_chain?: BaseBooleanKeyword<'?.'>;
 		readonly index:
 			| KindEnum<
@@ -5059,7 +5060,7 @@ export interface SubscriptExpression {
 		readonly optionalChain: SlotHint<NonNullable<T.SubscriptExpression.Config>['optionalChain'], true>;
 		readonly index: SlotHint<NonNullable<T.SubscriptExpression.Config>['index']>;
 	};
-	readonly object: () => Expression | PrimaryExpression;
+	readonly object: () => PrimaryExpression | NewExpression;
 	readonly optionalChain: () => boolean;
 	readonly index: () => Expression | SequenceExpression;
 }
@@ -5775,7 +5776,7 @@ export interface ComputedPropertyName {
 
 export interface NonNullExpression {
 	readonly $type: TSKindId.NonNullExpression;
-	readonly _expression: Expression;
+	readonly _expression: PrimaryExpression | NewExpression | InstantiationExpression;
 	readonly __slotNames__?: {
 		readonly _expression: 'expression';
 	};
@@ -5790,15 +5791,17 @@ export interface NonNullExpression {
 					| TSKindId.FalseKeyword
 					| TSKindId.NullKeyword
 			  >
-			| Expression;
+			| PrimaryExpression
+			| NewExpression
+			| InstantiationExpression;
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W2;
 	};
 	readonly __slotHints__?: {
-		readonly expression: SlotHint<NonNullable<T.Expression>>;
+		readonly expression: SlotHint<NonNullable<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>>;
 	};
-	readonly expression: () => Expression;
+	readonly expression: () => PrimaryExpression | NewExpression | InstantiationExpression;
 }
 
 export interface FunctionSignature {
@@ -6085,7 +6088,7 @@ export interface SatisfiesExpression {
 
 export interface InstantiationExpression {
 	readonly $type: TSKindId.InstantiationExpression;
-	readonly _function: Expression;
+	readonly _function: PrimaryExpression | NewExpression;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
 		readonly _function: 'function';
@@ -6102,7 +6105,8 @@ export interface InstantiationExpression {
 					| TSKindId.FalseKeyword
 					| TSKindId.NullKeyword
 			  >
-			| Expression;
+			| PrimaryExpression
+			| NewExpression;
 		readonly type_arguments: NonEmptyArray<Type>;
 	};
 	readonly __wrapperHints__?: {
@@ -6124,7 +6128,7 @@ export interface InstantiationExpression {
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs>;
 		};
 	};
-	readonly function: () => Expression;
+	readonly function: () => PrimaryExpression | NewExpression;
 	readonly typeArguments: () => NonEmptyArray<Type>;
 }
 
@@ -10056,7 +10060,7 @@ export interface ExportStatementNamespaceExport {
 
 export interface CallExpressionCall {
 	readonly $type: TSKindId.CallExpressionCall;
-	readonly _callee: Expression | TSKindId.Import;
+	readonly _callee: PrimaryExpression | NewExpression | TSKindId.Import;
 	readonly _type_arguments?: TypeArguments;
 	readonly _arguments: Arguments;
 	readonly __slotNames__?: {
@@ -10077,7 +10081,8 @@ export interface CallExpressionCall {
 					| TSKindId.Import
 					| TSKindId.ImportKeyword
 			  >
-			| Expression;
+			| PrimaryExpression
+			| NewExpression;
 		readonly type_arguments?: readonly Type[] | undefined;
 		readonly arguments: readonly (Expression | SpreadElement | null)[];
 	};
@@ -10108,7 +10113,7 @@ export interface CallExpressionCall {
 			readonly arguments: ListSlotHint<T.Arguments.BuildArgs>;
 		};
 	};
-	readonly callee: () => Expression | TSKindId.Import;
+	readonly callee: () => PrimaryExpression | NewExpression | TSKindId.Import;
 	readonly typeArguments: () => NonEmptyArray<Type> | undefined;
 	readonly arguments: () => readonly (Expression | SpreadElement | null)[];
 }
@@ -12543,7 +12548,8 @@ export type Expression =
 	| TernaryExpression
 	| UpdateExpression
 	| NewExpression
-	| YieldExpression;
+	| YieldExpression
+	| ArrowFunction;
 
 export type PrimaryExpression =
 	| SubscriptExpression
@@ -12563,7 +12569,6 @@ export type PrimaryExpression =
 	| Object
 	| Array
 	| FunctionExpression
-	| ArrowFunction
 	| GeneratorFunction
 	| Class
 	| MetaProperty
@@ -25363,7 +25368,7 @@ export namespace NonNullExpression {
 	}
 	export type Loose = LooseFor<TSKindId.NonNullExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.NonNullExpression>;
-	export type BuildArgs = [value: Admit<T.Expression>];
+	export type BuildArgs = [value: Admit<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>];
 	export type LooseArgs = [value: T.NonNullExpression.Loose];
 	export type Kind = TSKindId.NonNullExpression;
 }

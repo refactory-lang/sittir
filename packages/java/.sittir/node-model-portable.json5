@@ -1,6 +1,17 @@
 {
   "grammar": "java",
   "kinds": {
+    "_non_empty_type_arguments": {
+      "container": {
+        "slot": "element",
+        "kinds": [
+          "_type",
+          "wildcard"
+        ],
+        "terminals": [],
+        "list": true
+      }
+    },
     "_unqualified_object_creation_expression": {
       "vocab": "expression.call.construct",
       "read": [
@@ -1425,17 +1436,6 @@
             {
               "owner": "cast_expression",
               "slot": "value"
-            }
-          ]
-        },
-        {
-          "name": "castExpressionArm",
-          "route": "slot",
-          "slot": "cast_expression_arm",
-          "path": [
-            {
-              "owner": "cast_expression",
-              "slot": "cast_expression_arm"
             }
           ]
         }
@@ -4499,7 +4499,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  319
+                  318
                 ],
                 "slots": {
                   "192": 0
@@ -6385,7 +6385,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "334": 1
+                  "333": 1
                 }
               }
             }
@@ -6410,7 +6410,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "334": 1
+                  "333": 1
                 }
               }
             }
@@ -6470,7 +6470,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "335": 0
+                  "334": 0
                 }
               }
             }
@@ -6495,7 +6495,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "335": 0
+                  "334": 0
                 }
               }
             }

@@ -339,19 +339,19 @@ function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object
 	return optioned(_untagged(kind, rest), options);
 }
 
-function _resolveByKind<K extends keyof _FromMap>(
-	kind: K,
+function _resolveByKind(
+	kind: keyof _FromMap,
 	rest: _LooseFieldInput,
 	options?: object,
 	refused?: ReadonlyMap<string, string>,
 	where?: string
-): ReturnType<_FromMap[K]> {
+): AnyUntypedNode | number {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
 	const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;
-	if (typeof text === 'string') return _buildGuardedText(text, kind, refused, where) as ReturnType<_FromMap[K]>;
+	if (typeof text === 'string') return _buildGuardedText(text, kind, refused, where) as AnyUntypedNode | number;
 	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
-		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
-	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
+		return _buildWithOptions(kind, rest, options) as AnyUntypedNode | number;
+	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => AnyUntypedNode | number;
 	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "\u2026" }`);
@@ -442,60 +442,60 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	string_interpolation: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291, 292, 293,
-		318, 327, 330, 331, 334, 335
+		317, 326, 329, 330, 333, 334
 	]),
 	multiline_string_literal_arm1: new Set([15, 130, 131, 132, 133, 134]),
 	parenthesized_expression: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291, 292, 293,
-		318, 327, 330, 331, 334, 335
+		317, 326, 329, 330, 333, 334
 	]),
 	class_literal: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 291, 292, 293]),
-	object_creation_expression: new Set([188, 318]),
-	wildcard_bounds: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 290, 291, 292, 293, 320]),
-	switch_label: new Set([321]),
+	object_creation_expression: new Set([188, 317]),
+	wildcard_bounds: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 290, 291, 292, 293, 319]),
+	switch_label: new Set([320]),
 	pattern: new Set([205, 206]),
-	record_pattern_component: new Set([67, 322]),
+	record_pattern_component: new Set([67, 321]),
 	guard: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291, 292, 293,
-		318, 327, 330, 331, 334, 335
+		317, 326, 329, 330, 333, 334
 	]),
 	expression_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291, 292, 293,
-		318, 327, 330, 331, 334, 335
+		317, 326, 329, 330, 333, 334
 	]),
 	assert_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291, 292, 293,
-		318, 323, 327, 330, 331, 334, 335
+		317, 322, 326, 329, 330, 333, 334
 	]),
 	break_statement: new Set([1]),
 	continue_statement: new Set([1]),
 	return_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291, 292, 293,
-		318, 327, 330, 331, 334, 335
+		317, 326, 329, 330, 333, 334
 	]),
 	yield_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291, 292, 293,
-		318, 327, 330, 331, 334, 335
+		317, 326, 329, 330, 333, 334
 	]),
 	throw_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291, 292, 293,
-		318, 327, 330, 331, 334, 335
+		317, 326, 329, 330, 333, 334
 	]),
 	finally_clause: new Set([211]),
-	resource_specification: new Set([1, 189, 229, 311, 324]),
-	resource: new Set([1, 189, 324]),
+	resource_specification: new Set([1, 189, 229, 311, 323]),
+	resource: new Set([1, 189, 323]),
 	marker_annotation: new Set([1, 273]),
 	element_value_array_initializer: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 235, 236, 240,
-		273, 291, 292, 293, 312, 318, 327, 330, 331, 334, 335
+		273, 291, 292, 293, 312, 317, 326, 329, 330, 333, 334
 	]),
 	uses_module_directive: new Set([1, 273]),
 	asterisk: new Set([1, 273]),
@@ -507,19 +507,19 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	array_initializer: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 287, 291, 292,
-		293, 316, 318, 327, 330, 331, 334, 335
+		293, 316, 317, 326, 329, 330, 333, 334
 	]),
-	resources: new Set([1, 189, 229, 324]),
+	resources: new Set([1, 189, 229, 323]),
 	element_values: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 235, 236, 240,
-		273, 291, 292, 293, 312, 318, 327, 330, 331, 334, 335
+		273, 291, 292, 293, 312, 317, 326, 329, 330, 333, 334
 	]),
 	enum_constants: new Set([1, 257]),
 	variable_initializers: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 287, 291, 292,
-		293, 316, 318, 327, 330, 331, 334, 335
+		293, 316, 317, 326, 329, 330, 333, 334
 	]),
 	wildcard_bounds_arm: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 290, 291, 292, 293]),
 	qualified_super: new Set([1, 273]),
@@ -1477,6 +1477,11 @@ const _K7: readonly string[] = [
 	'method_reference',
 	'array_creation_expression',
 	'template_expression',
+	'unary_expression',
+	'update_expression_postfix',
+	'update_expression_prefix',
+	'cast_expression',
+	'switch_expression',
 	'lambda_expression'
 ];
 const _K8: readonly string[] = ['identifier'];
@@ -1898,6 +1903,29 @@ const _K53: readonly string[] = [
 ];
 const _K54: readonly string[] = ['multiline_string_fragment'];
 const _K55: readonly string[] = ['multiline_string_literal_arm1', 'string_interpolation'];
+const _K56: readonly string[] = [
+	'octal_integer_literal',
+	'binary_integer_literal',
+	'decimal_floating_point_literal_arm1',
+	'decimal_floating_point_literal_arm2',
+	'decimal_floating_point_literal_arm3_arm1',
+	'decimal_floating_point_literal_arm3_arm2',
+	'hex_floating_point_literal_arm2',
+	'character_literal',
+	'string_literal_line',
+	'string_literal_text_block',
+	'class_literal',
+	'qualified_this',
+	'parenthesized_expression',
+	'object_creation_expression',
+	'field_access',
+	'array_access',
+	'method_invocation',
+	'method_reference',
+	'array_creation_expression',
+	'template_expression',
+	'update_expression_postfix'
+];
 const _S0: ReadonlyMap<string, string> = new Map([
 	['abstract', 'is a reserved word'],
 	['assert', 'is a reserved word'],
@@ -2374,7 +2402,7 @@ export function resolveCastExpression_types(
 			_resolveMany<T.Type>(_v, _K5, _K6, undefined, _S0, 'CastExpression.types', _members0)
 		),
 		(item) => coerceMixedEnumStorage(item, [])
-	);
+	) as Admit<T.CastExpression['_type']>;
 }
 
 export function resolveCastExpression_value(
@@ -2382,32 +2410,30 @@ export function resolveCastExpression_value(
 ): Admit<T.CastExpression['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.PrimaryExpression | T.LambdaExpression>(value, _K2, _K7, undefined, _S0, 'CastExpression.value')
+			_resolveOne<
+				| T.PrimaryExpression
+				| T.UnaryExpression
+				| T.UpdateExpression
+				| T.CastExpression
+				| T.SwitchExpression
+				| T.LambdaExpression
+			>(value, _K2, _K7, 'update_expression_postfix', _S0, 'CastExpression.value')
 		),
 		[]
 	);
 }
 
-export function resolveCastExpression_castExpressionArm(
-	value: T.CastExpression.LooseConfig['castExpressionArm']
-): Admit<T.CastExpression['_cast_expression_arm']> {
-	return _resolveOneBranch<T.CastExpressionArm>(value, 'cast_expression_arm', undefined, true);
-}
-
-export function coerceToCastExpression<const I extends T.CastExpression.Loose | undefined>(
+export function coerceToCastExpression<const I extends T.CastExpression.Loose>(
 	input: RefusingInput<I, T.CastExpression.Loose>
 ): ReturnType<typeof F.buildCastExpression>;
 
-export function coerceToCastExpression(input?: undefined): ReturnType<typeof F.buildCastExpression>;
-
-export function coerceToCastExpression(input?: T.CastExpression.Loose): ReturnType<typeof F.buildCastExpression> {
-	if (!_isLooseConfig<T.CastExpression.LooseConfig | undefined>(input))
+export function coerceToCastExpression(input: T.CastExpression.Loose): ReturnType<typeof F.buildCastExpression> {
+	if (!_isLooseConfig<T.CastExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildCastExpression>;
 	currentHandle()?.admit?.(TSKindId.CastExpression, [input]);
 	return F.buildCastExpression({
-		types: resolveCastExpression_types(input?.types),
-		value: resolveCastExpression_value(input?.value),
-		castExpressionArm: resolveCastExpression_castExpressionArm(input?.castExpressionArm)
+		types: resolveCastExpression_types(input.types),
+		value: resolveCastExpression_value(input.value)
 	});
 }
 
@@ -2993,7 +3019,10 @@ export function coerceToObjectCreationExpression(
 export function resolveUnqualifiedObjectCreationExpression_typeArguments(
 	value: T.UnqualifiedObjectCreationExpression.LooseConfig['typeArguments']
 ): Admit<T.UnqualifiedObjectCreationExpression['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<{
+		readonly $type: TSKindId.TypeArguments;
+		readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+	}>(value, 'type_arguments', undefined, true);
 }
 
 export function resolveUnqualifiedObjectCreationExpression_annotations(
@@ -3231,7 +3260,10 @@ export function resolveMethodReference_content(
 export function resolveMethodReference_typeArguments(
 	value: T.MethodReference.LooseConfig['typeArguments']
 ): Admit<T.MethodReference['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<{
+		readonly $type: TSKindId.TypeArguments;
+		readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+	}>(value, 'type_arguments', undefined, true);
 }
 
 export function resolveMethodReference_method(
@@ -7678,7 +7710,10 @@ export function coerceToEnumConstants(...input: T.EnumConstants.LooseArgs): Retu
 export function resolveExplicitConstructorInvocationArm1_typeArguments(
 	value: T.ExplicitConstructorInvocationArm1.LooseConfig['typeArguments']
 ): Admit<T.ExplicitConstructorInvocationArm1['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<{
+		readonly $type: TSKindId.TypeArguments;
+		readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+	}>(value, 'type_arguments', undefined, true);
 }
 
 export function resolveExplicitConstructorInvocationArm1_constructor_(
@@ -7720,7 +7755,10 @@ export function resolveExplicitConstructorInvocationArm2_object(
 export function resolveExplicitConstructorInvocationArm2_typeArguments(
 	value: T.ExplicitConstructorInvocationArm2.LooseConfig['typeArguments']
 ): Admit<T.ExplicitConstructorInvocationArm2['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<{
+		readonly $type: TSKindId.TypeArguments;
+		readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+	}>(value, 'type_arguments', undefined, true);
 }
 
 export function coerceToExplicitConstructorInvocationArm2<const I extends T.ExplicitConstructorInvocationArm2.Loose>(
@@ -7831,44 +7869,6 @@ export function coerceToVariableInitializers(
 	);
 }
 
-export function resolveCastExpressionArm_type(
-	value: T.CastExpressionArm.LooseConfig['type']
-): Admit<T.CastExpressionArm['_type']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Type>(value, _K5, _K6, undefined, _S0, 'CastExpressionArm.type', _members0)
-		),
-		[]
-	);
-}
-
-export function resolveCastExpressionArm_value(
-	value: T.CastExpressionArm.LooseConfig['value']
-): Admit<T.CastExpressionArm['_value']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K2, _K3, undefined, _S0, 'CastExpressionArm.value')
-		),
-		[]
-	);
-}
-
-export function coerceToCastExpressionArm<const I extends T.CastExpressionArm.Loose>(
-	input: RefusingInput<I, T.CastExpressionArm.Loose>
-): ReturnType<typeof F.buildCastExpressionArm>;
-
-export function coerceToCastExpressionArm(
-	input: T.CastExpressionArm.Loose
-): ReturnType<typeof F.buildCastExpressionArm> {
-	if (!_isLooseConfig<T.CastExpressionArm.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildCastExpressionArm>;
-	currentHandle()?.admit?.(TSKindId.CastExpressionArm, [input]);
-	return F.buildCastExpressionArm({
-		type: resolveCastExpressionArm_type(input.type),
-		value: resolveCastExpressionArm_value(input.value)
-	});
-}
-
 export function resolveObjectCreationExpressionArm_primaryExpression(
 	value: T.ObjectCreationExpressionArm.LooseConfig['primaryExpression']
 ): Admit<T.ObjectCreationExpressionArm['_primary_expression']> {
@@ -7890,7 +7890,10 @@ export function resolveObjectCreationExpressionArm_primaryExpression(
 export function resolveObjectCreationExpressionArm_typeArguments(
 	value: T.ObjectCreationExpressionArm.LooseConfig['typeArguments']
 ): Admit<T.ObjectCreationExpressionArm['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<{
+		readonly $type: TSKindId.TypeArguments;
+		readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+	}>(value, 'type_arguments', undefined, true);
 }
 
 export function resolveObjectCreationExpressionArm_annotations(
@@ -7970,7 +7973,10 @@ export function resolveMethodInvocationArm_object(
 export function resolveMethodInvocationArm_typeArguments(
 	value: T.MethodInvocationArm.LooseConfig['typeArguments']
 ): Admit<T.MethodInvocationArm['_type_arguments']> {
-	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
+	return _resolveOneBranch<{
+		readonly $type: TSKindId.TypeArguments;
+		readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+	}>(value, 'type_arguments', undefined, true);
 }
 
 export function resolveMethodInvocationArm_property(
@@ -8501,7 +8507,14 @@ export function resolveUpdateExpressionPostfix_expression(
 ): Admit<T.UpdateExpressionPostfix['_expression']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K2, _K3, undefined, _S0, 'UpdateExpressionPostfix.expression')
+			_resolveOne<T.PrimaryExpression | T.UpdateExpressionPostfix>(
+				value,
+				_K2,
+				_K56,
+				undefined,
+				_S0,
+				'UpdateExpressionPostfix.expression'
+			)
 		),
 		[]
 	);
@@ -8758,7 +8771,6 @@ export interface _FromMap {
 	readonly explicit_constructor_invocation_arm1: typeof coerceToExplicitConstructorInvocationArm1;
 	readonly explicit_constructor_invocation_arm2: typeof coerceToExplicitConstructorInvocationArm2;
 	readonly variable_initializers: typeof coerceToVariableInitializers;
-	readonly cast_expression_arm: typeof coerceToCastExpressionArm;
 	readonly object_creation_expression_arm: typeof coerceToObjectCreationExpressionArm;
 	readonly method_invocation_arm: typeof coerceToMethodInvocationArm;
 	readonly wildcard_bounds_arm: typeof coerceToWildcardBoundsArm;
@@ -8946,7 +8958,6 @@ export const _fromMap: _FromMap = {
 	explicit_constructor_invocation_arm1: coerceToExplicitConstructorInvocationArm1,
 	explicit_constructor_invocation_arm2: coerceToExplicitConstructorInvocationArm2,
 	variable_initializers: coerceToVariableInitializers,
-	cast_expression_arm: coerceToCastExpressionArm,
 	object_creation_expression_arm: coerceToObjectCreationExpressionArm,
 	method_invocation_arm: coerceToMethodInvocationArm,
 	wildcard_bounds_arm: coerceToWildcardBoundsArm,
@@ -8993,7 +9004,7 @@ export const _slotKeys: {
 	string_interpolation: ['expression'],
 	multiline_string_literal_arm1: ['content'],
 	escape_sequence_text: ['content'],
-	cast_expression: ['types', 'value', 'castExpressionArm'],
+	cast_expression: ['types', 'value'],
 	assignment_expression: ['left', 'operator', 'right'],
 	binary_expression: ['left', 'operator', 'right'],
 	instanceof_expression: ['left', 'right'],
@@ -9136,7 +9147,6 @@ export const _slotKeys: {
 	explicit_constructor_invocation_arm1: ['typeArguments', 'constructor_'],
 	explicit_constructor_invocation_arm2: ['object', 'typeArguments'],
 	variable_initializers: ['items'],
-	cast_expression_arm: ['type', 'value'],
 	object_creation_expression_arm: [
 		'primaryExpression',
 		'typeArguments',

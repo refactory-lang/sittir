@@ -14,6 +14,7 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	FoldBuilt,
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
@@ -57,8 +58,6 @@ import {
 	objectSlots,
 	objectHop,
 	applySetter,
-	fillsSlot,
-	refuseLostArm,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -787,33 +786,24 @@ export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
 
 export function buildCastExpression<
 	TypesSlot extends T.CastExpression.Config['types'],
-	ValueSlot extends T.CastExpression.Config['value'],
-	CastExpressionArmSlot extends T.CastExpression.Config['castExpressionArm']
+	ValueSlot extends T.CastExpression.Config['value']
 >(
-	config?: RefusingConfig<
-		Partial<T.CastExpression.Config>,
-		{ types: TypesSlot; value: ValueSlot; castExpressionArm: CastExpressionArmSlot },
-		T.CastExpression
-	>
+	config: RefusingConfig<T.CastExpression.Config, { types: TypesSlot; value: ValueSlot }, T.CastExpression>
 ): T.CastExpression.Bound;
-export function buildCastExpression(config: Partial<T.CastExpression.Config> = {}): T.CastExpression.Bound {
+export function buildCastExpression(config: T.CastExpression.Config): T.CastExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.CastExpression, [config]);
-	const _type = listStorage<NonNullable<T.CastExpression['_type']>>(config.types ?? [], kindIdStorage);
+	const _type = listStorage<NonNullable<T.CastExpression['_type']>>(config.types, kindIdStorage);
 	const _value = kindIdStorage<NonNullable<T.CastExpression['_value']>>(config.value);
-	const _cast_expression_arm = config.castExpressionArm;
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'cast_expression', { types: _type, value: _value, castExpressionArm: _cast_expression_arm });
+	if (handle !== undefined) admitChildren(handle, 'cast_expression', { types: _type, value: _value });
 	const node = {
 		$type: TSKindId.CastExpression as const,
 		_type,
 		_value,
-		_cast_expression_arm,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		types: objectCastExpression$types,
 		value: objectCastExpression$value,
-		castExpressionArm: objectCastExpression$castExpressionArm,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -826,12 +816,7 @@ export function buildCastExpression(config: Partial<T.CastExpression.Config> = {
 		[WITH]: buildCastExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		types: objectCastExpression$with$types,
-		value: objectCastExpression$with$value,
-		castExpressionArm: objectCastExpression$with$castExpressionArm,
-		[RECEIVER]: node
-	};
+	node.$with = { types: objectCastExpression$with$types, value: objectCastExpression$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CastExpression.Bound;
 }
@@ -849,32 +834,11 @@ function buildCastExpression$with(node: Held, setter: string, args: readonly unk
 							Extract<NonNullable<NonNullable<T.CastExpression.Config>['types']>, readonly unknown[]>[number]
 						>
 					>
-				) =>
-					rebuilt(node, handle, () =>
-						fillsSlot(restItems(values))
-							? (fillsSlot(config.value) || refuseLostArm(node, handle, '_type', true),
-								buildCastExpression({ ...config, castExpressionArm: undefined, types: restItems(values) }))
-							: (refuseLostArm(node, handle, '_type', false),
-								buildCastExpression({ ...config, types: restItems(values) }))
-					)
+				) => rebuilt(node, handle, () => buildCastExpression({ ...config, types: restItems(values) }))
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.CastExpression.Config>['value']>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(value)
-						? (fillsSlot(config.types) || refuseLostArm(node, handle, '_value', true),
-							buildCastExpression({ ...config, castExpressionArm: undefined, value: value }))
-						: (refuseLostArm(node, handle, '_value', false), buildCastExpression({ ...config, value: value }))
-				)
-			);
-		case 'castExpressionArm':
-			return applySetter(args, (value: Admit<T.CastExpressionArm>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(value)
-						? buildCastExpression({ ...config, types: undefined, value: undefined, castExpressionArm: value })
-						: (refuseLostArm(node, handle, '_cast_expression_arm', false),
-							buildCastExpression({ ...config, castExpressionArm: value }))
-				)
+				rebuilt(node, handle, () => buildCastExpression({ ...config, value: value }))
 			);
 	}
 	throw new Error(`cast_expression has no $with.${setter}`);
@@ -885,17 +849,11 @@ export function objectCastExpression$types(this: Held & Readonly<Record<string, 
 export function objectCastExpression$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
 }
-export function objectCastExpression$castExpressionArm(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_cast_expression_arm');
-}
 export function objectCastExpression$with$types(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'types', args);
 }
 export function objectCastExpression$with$value(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'value', args);
-}
-export function objectCastExpression$with$castExpressionArm(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'castExpressionArm', args);
 }
 
 export function buildAssignmentExpression<
@@ -1813,8 +1771,12 @@ function buildUnqualifiedObjectCreationExpression$with(node: Held, setter: strin
 							optional: true,
 							make: buildTypeArguments
 						},
-						(value?: Admit<T.TypeArguments>) =>
-							buildUnqualifiedObjectCreationExpression({ ...config, typeArguments: value })
+						(
+							value?: Admit<{
+								readonly $type: TSKindId.TypeArguments;
+								readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+							}>
+						) => buildUnqualifiedObjectCreationExpression({ ...config, typeArguments: value })
 					)
 				)
 			);
@@ -2368,7 +2330,12 @@ function buildMethodReference$with(node: Held, setter: string, args: readonly un
 							optional: true,
 							make: buildTypeArguments
 						},
-						(value?: Admit<T.TypeArguments>) => buildMethodReference({ ...config, typeArguments: value })
+						(
+							value?: Admit<{
+								readonly $type: TSKindId.TypeArguments;
+								readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+							}>
+						) => buildMethodReference({ ...config, typeArguments: value })
 					)
 				)
 			);
@@ -2401,10 +2368,10 @@ export function objectMethodReference$with$method(this: WithMembers, ...args: un
 export function buildTypeArguments(): T.EmptyTypeArguments;
 export function buildTypeArguments<A extends Admit<(T.Type | T.Wildcard)[]>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeArguments, 'elements'>>
-): T.TypeArguments.Bound;
+): FoldBuilt<{ readonly elements: A }, TSKindId.TypeArguments, T.FoldFacts>;
 export function buildTypeArguments<V extends ListItems<Admit<(T.Type | T.Wildcard)[]>>>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeArguments, 'elements'>>
-): T.TypeArguments.Bound;
+): FoldBuilt<{ readonly elements: V }, TSKindId.TypeArguments, T.FoldFacts>;
 export function buildTypeArguments(...args: unknown[]): T.TypeArguments.Bound {
 	const children = restItems(args) as unknown as Admit<(T.Type | T.Wildcard)[]>;
 	currentHandle()?.admit?.(TSKindId.TypeArguments, children);
@@ -13798,8 +13765,12 @@ function buildExplicitConstructorInvocationArm1$with(node: Held, setter: string,
 							optional: true,
 							make: buildTypeArguments
 						},
-						(value?: Admit<T.TypeArguments>) =>
-							buildExplicitConstructorInvocationArm1({ ...config, typeArguments: value })
+						(
+							value?: Admit<{
+								readonly $type: TSKindId.TypeArguments;
+								readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+							}>
+						) => buildExplicitConstructorInvocationArm1({ ...config, typeArguments: value })
 					)
 				)
 			);
@@ -13904,8 +13875,12 @@ function buildExplicitConstructorInvocationArm2$with(node: Held, setter: string,
 							optional: true,
 							make: buildTypeArguments
 						},
-						(value?: Admit<T.TypeArguments>) =>
-							buildExplicitConstructorInvocationArm2({ ...config, typeArguments: value })
+						(
+							value?: Admit<{
+								readonly $type: TSKindId.TypeArguments;
+								readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+							}>
+						) => buildExplicitConstructorInvocationArm2({ ...config, typeArguments: value })
 					)
 				)
 			);
@@ -14069,71 +14044,6 @@ export function objectVariableInitializers$with$delimiter(this: WithMembers, ...
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildCastExpressionArm<
-	TypeSlot extends T.CastExpressionArm.Config['type'],
-	ValueSlot extends T.CastExpressionArm.Config['value']
->(
-	config: RefusingConfig<T.CastExpressionArm.Config, { type: TypeSlot; value: ValueSlot }, T.CastExpressionArm>
-): T.CastExpressionArm.Bound;
-export function buildCastExpressionArm(config: T.CastExpressionArm.Config): T.CastExpressionArm.Bound {
-	currentHandle()?.admit?.(TSKindId.CastExpressionArm, [config]);
-	const _type = kindIdStorage<NonNullable<T.CastExpressionArm['_type']>>(config.type);
-	const _value = kindIdStorage<NonNullable<T.CastExpressionArm['_value']>>(config.value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'cast_expression_arm', { type: _type, value: _value });
-	const node = {
-		$type: TSKindId.CastExpressionArm as const,
-		_type,
-		_value,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		type: objectCastExpressionArm$type,
-		value: objectCastExpressionArm$value,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildCastExpressionArm$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { type: objectCastExpressionArm$with$type, value: objectCastExpressionArm$with$value, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.CastExpressionArm.Bound;
-}
-
-function buildCastExpressionArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.CastExpressionArm.Config;
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.CastExpressionArm.Config>['type']>) =>
-				rebuilt(node, handle, () => buildCastExpressionArm({ ...config, type: value }))
-			);
-		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.CastExpressionArm.Config>['value']>) =>
-				rebuilt(node, handle, () => buildCastExpressionArm({ ...config, value: value }))
-			);
-	}
-	throw new Error(`cast_expression_arm has no $with.${setter}`);
-}
-export function objectCastExpressionArm$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectCastExpressionArm$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_value');
-}
-export function objectCastExpressionArm$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-export function objectCastExpressionArm$with$value(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'value', args);
-}
-
 export function buildObjectCreationExpressionArm<
 	PrimaryExpressionSlot extends T.ObjectCreationExpressionArm.Config['primaryExpression'],
 	TypeArgumentsSlot extends T.ObjectCreationExpressionArm.Config['typeArguments'],
@@ -14251,7 +14161,12 @@ function buildObjectCreationExpressionArm$with(node: Held, setter: string, args:
 							optional: true,
 							make: buildTypeArguments
 						},
-						(value?: Admit<T.TypeArguments>) => buildObjectCreationExpressionArm({ ...config, typeArguments: value })
+						(
+							value?: Admit<{
+								readonly $type: TSKindId.TypeArguments;
+								readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+							}>
+						) => buildObjectCreationExpressionArm({ ...config, typeArguments: value })
 					)
 				)
 			);
@@ -14443,7 +14358,12 @@ function buildMethodInvocationArm$with(node: Held, setter: string, args: readonl
 							optional: true,
 							make: buildTypeArguments
 						},
-						(value?: Admit<T.TypeArguments>) => buildMethodInvocationArm({ ...config, typeArguments: value })
+						(
+							value?: Admit<{
+								readonly $type: TSKindId.TypeArguments;
+								readonly elements: () => NonEmptyArray<T.Type | T.Wildcard>;
+							}>
+						) => buildMethodInvocationArm({ ...config, typeArguments: value })
 					)
 				)
 			);
@@ -15998,7 +15918,6 @@ export type FluentKindMap = {
 	explicit_constructor_invocation_arm1: T.ExplicitConstructorInvocationArm1.Bound;
 	explicit_constructor_invocation_arm2: T.ExplicitConstructorInvocationArm2.Bound;
 	variable_initializers: T.VariableInitializers.Bound;
-	cast_expression_arm: T.CastExpressionArm.Bound;
 	object_creation_expression_arm: T.ObjectCreationExpressionArm.Bound;
 	method_invocation_arm: T.MethodInvocationArm.Bound;
 	wildcard_bounds_arm: T.WildcardBoundsArm.Bound;
@@ -16186,7 +16105,6 @@ export const _factoryMap = {
 	explicit_constructor_invocation_arm1: buildExplicitConstructorInvocationArm1,
 	explicit_constructor_invocation_arm2: buildExplicitConstructorInvocationArm2,
 	variable_initializers: buildVariableInitializers,
-	cast_expression_arm: buildCastExpressionArm,
 	object_creation_expression_arm: buildObjectCreationExpressionArm,
 	method_invocation_arm: buildMethodInvocationArm,
 	wildcard_bounds_arm: buildWildcardBoundsArm,
