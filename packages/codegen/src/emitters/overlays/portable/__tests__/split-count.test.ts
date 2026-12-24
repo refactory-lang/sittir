@@ -36,8 +36,8 @@ const CLAIMS = [
 
 const declaringSplit: Vocabulary = {
 	...EMPTY_VOCABULARY,
-	kinds: new Map([[PATH, { name: 'TypeAlias', own: new Map([['split', { optional: true, flag: false }]]), parent: undefined, refines: undefined }]]),
-	slots: (path) => (path === PATH ? new Map([['split', { optional: true, flag: false }]]) : new Map())
+	kinds: new Map([[PATH, { name: 'TypeAlias', own: new Map([['split', { optional: true, modifier: false }]]), parent: undefined, refines: undefined }]]),
+	slots: (path) => (path === PATH ? new Map([['split', { optional: true, modifier: false }]]) : new Map())
 };
 
 const boundsOf = async (vocabulary: Vocabulary): Promise<readonly PortableSlotRoute[]> => {

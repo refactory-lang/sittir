@@ -36,8 +36,8 @@ export function buildImportDeclaration(value: Admit<T.ImportSpec | T.ImportSpecL
 }
 
 export function buildImportSpec(config: T.ImportSpec.Config): T.ImportSpec.Bound {
-	const { _name, _path } = D.buildImportSpec$data(config);
-	return stageNode(TSKindId.ImportSpec as const, { _name, _path }) as unknown as T.ImportSpec.Bound;
+	const { _name, _module } = D.buildImportSpec$data(config);
+	return stageNode(TSKindId.ImportSpec as const, { _name, _module }) as unknown as T.ImportSpec.Bound;
 }
 
 export const buildDot: TSKindId.Dot = TSKindId.Dot;
@@ -1679,9 +1679,9 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.PackageClause]: { build: (slots) => R.buildPackageClause(slots._identifier as never) },
 	[TSKindId.ImportDeclaration]: { build: (slots) => R.buildImportDeclaration(slots._content as never) },
 	[TSKindId.ImportSpec]: {
-		build: (slots) => R.buildImportSpec({ name: slots._name, path: slots._path } as never),
+		build: (slots) => R.buildImportSpec({ name: slots._name, module: slots._module } as never),
 		units: ['name'],
-		properties: { path: { list: TSKindId.InterpretedStringLiteral } },
+		properties: { module: { list: TSKindId.InterpretedStringLiteral } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'ImportSpec.name')
 	},
@@ -1715,7 +1715,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.VarSpecList]: {
 		build: (slots, options) =>
-			R.buildVarSpecList({ separator: slots._separator, ...options } as never, ...((slots._var_spec ?? []) as never[])),
+			R.buildVarSpecList({ separator: slots._separator, ...options } as never, (slots._var_spec ?? []) as never),
 		many: ['varSpecs'],
 		settings: [['separator', '_separator']],
 		list: { items: 'varSpecs' }
@@ -2309,14 +2309,14 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ImportSpecs]: {
 		build: (slots, options) =>
-			R.buildImportSpecs({ separator: slots._separator, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildImportSpecs({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['separator', '_separator']],
 		list: {
 			items: 'items',
 			wrapper: {
 				kind: TSKindId.ImportSpec,
-				content: 'path',
+				content: 'module',
 				decorations: [{ accessor: 'name', storage: '_name', many: false }]
 			}
 		}
@@ -2325,7 +2325,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildTypeParameterDeclarations(
 				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
+				(slots._item ?? []) as never
 			),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
@@ -2333,10 +2333,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ParameterListElements]: {
 		build: (slots, options) =>
-			R.buildParameterListElements(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildParameterListElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
@@ -2345,7 +2342,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildTypeDeclarationElements(
 				{ separator: slots._separator, ...options } as never,
-				...((slots._item ?? []) as never[])
+				(slots._item ?? []) as never
 			),
 		many: ['items'],
 		settings: [['separator', '_separator']],
@@ -2353,31 +2350,28 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.TypeElems]: {
 		build: (slots, options) =>
-			R.buildTypeElems({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildTypeElems({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
 	},
 	[TSKindId.FieldDeclarations]: {
 		build: (slots, options) =>
-			R.buildFieldDeclarations(
-				{ separator: slots._separator, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildFieldDeclarations({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['separator', '_separator']],
 		list: { items: 'items' }
 	},
 	[TSKindId.InterfaceElems]: {
 		build: (slots, options) =>
-			R.buildInterfaceElems({ separator: slots._separator, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildInterfaceElems({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['separator', '_separator']],
 		list: { items: 'items' }
 	},
 	[TSKindId.Statements]: {
 		build: (slots, options) =>
-			R.buildStatements({ separator: slots._separator, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildStatements({ separator: slots._separator, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		units: ['items'],
 		settings: [['separator', '_separator']],
@@ -2412,10 +2406,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ArgumentListElements]: {
 		build: (slots, options) =>
-			R.buildArgumentListElements(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildArgumentListElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
@@ -2423,17 +2414,14 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.Types]: {
 		build: (slots, options) =>
-			R.buildTypes({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildTypes({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
 	},
 	[TSKindId.LiteralValueElements]: {
 		build: (slots, options) =>
-			R.buildLiteralValueElements(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildLiteralValueElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
@@ -2450,7 +2438,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildConstDeclarationArm(
 				{ separator: slots._separator, ...options } as never,
-				...((slots._const_spec ?? []) as never[])
+				(slots._const_spec ?? []) as never
 			),
 		many: ['constSpecs'],
 		settings: [['separator', '_separator']],

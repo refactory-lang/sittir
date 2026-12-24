@@ -4014,26 +4014,26 @@ export interface IsGuards {
 	};
 }
 
-const _supertype_type_ids = new Set<number>([1, 157, 225, 159, 163, 167, 160, 162, 170, 264, 265, 266, 172, 164, 155]);
-const _supertype_simpleType_ids = new Set<number>([1, 157, 225, 159, 163, 167, 160, 162, 170, 264, 265, 266, 172, 164]);
-const _supertype_channelType_ids = new Set<number>([264, 265, 266]);
+const _supertype_type_ids = new Set<number>([1, 158, 226, 160, 164, 168, 161, 163, 171, 265, 266, 267, 173, 165, 156]);
+const _supertype_simpleType_ids = new Set<number>([1, 158, 226, 160, 164, 168, 161, 163, 171, 265, 266, 267, 173, 165]);
+const _supertype_channelType_ids = new Set<number>([265, 266, 267]);
 const _supertype_statement_ids = new Set<number>([
-	139, 152, 141, 178, 179, 181, 182, 183, 184, 191, 192, 193, 194, 195, 198, 201, 204, 185, 187, 188, 189, 190, 173, 176
+	140, 153, 142, 179, 180, 182, 183, 184, 185, 192, 193, 194, 195, 196, 199, 202, 205, 186, 188, 189, 190, 191, 174, 177
 ]);
-const _supertype_simpleStatement_ids = new Set<number>([178, 179, 181, 182, 183, 184]);
+const _supertype_simpleStatement_ids = new Set<number>([179, 180, 182, 183, 184, 185]);
 const _supertype_expression_ids = new Set<number>([
-	223, 224, 212, 213, 214, 208, 215, 216, 217, 1, 218, 222, 226, 227, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
-	93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 118, 119, 120, 121, 122, 123, 70, 71, 72, 73, 207
+	224, 225, 213, 214, 215, 209, 216, 217, 218, 1, 219, 223, 227, 228, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91,
+	92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 117, 118, 119, 120, 121, 122, 69, 70, 71, 72, 208
 ]);
-const _supertype_escapeSequence_ids = new Set<number>([76, 77, 78, 79, 80]);
-const _supertype_intLiteral_ids = new Set<number>([81, 82, 83, 84, 85]);
-const _supertype_floatLiteral_ids = new Set<number>([86, 87, 88, 89, 90, 91]);
-const _supertype_imaginaryLiteral_ids = new Set<number>([92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102]);
-const _supertype_runeLiteral_ids = new Set<number>([118, 119, 120, 121, 122, 123]);
-const _supertype_comment_ids = new Set<number>([103, 104]);
-const _supertype_floatLiteralArm4_ids = new Set<number>([89, 90, 91]);
-const _supertype_imaginaryLiteralArm9_ids = new Set<number>([100, 101, 102]);
-const _supertype_runeLiteralEscaped_ids = new Set<number>([119, 120, 121, 122, 123]);
+const _supertype_escapeSequence_ids = new Set<number>([75, 76, 77, 78, 79]);
+const _supertype_intLiteral_ids = new Set<number>([80, 81, 82, 83, 84]);
+const _supertype_floatLiteral_ids = new Set<number>([85, 86, 87, 88, 89, 90]);
+const _supertype_imaginaryLiteral_ids = new Set<number>([91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101]);
+const _supertype_runeLiteral_ids = new Set<number>([117, 118, 119, 120, 121, 122]);
+const _supertype_comment_ids = new Set<number>([102, 103]);
+const _supertype_floatLiteralArm4_ids = new Set<number>([88, 89, 90]);
+const _supertype_imaginaryLiteralArm9_ids = new Set<number>([99, 100, 101]);
+const _supertype_runeLiteralEscaped_ids = new Set<number>([118, 119, 120, 121, 122]);
 const _supertype_layout_ids = new Set<number>([124, 125, 126, 127, 128, 129, 130, 131]);
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.SimpleType, _supertype_simpleType_ids],
@@ -4336,12 +4336,12 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _form_LiteralElement_guard = _vg(_g(TSKindId.LiteralElement), {
 		literalValue: _at(_kind_LiteralElement_guard, 'content', _kind_LiteralValue_guard, true)
 	});
-	const _supertype_channelType_guard = _vg(_mg(171), {
+	const _supertype_channelType_guard = _vg(_mg(172), {
 		bidirectional: _kind_ChannelTypeBidirectional_guard,
 		sendOnly: _kind_ChannelTypeSendOnly_guard,
 		receiveOnly: _kind_ChannelTypeReceiveOnly_guard
 	});
-	const _supertype_simpleStatement_guard = _vg(_mg(177), {
+	const _supertype_simpleStatement_guard = _vg(_mg(178), {
 		expression: _kind_ExpressionStatement_guard,
 		send: _kind_SendStatement_guard,
 		inc: _kind_IncStatement_guard,
@@ -4349,14 +4349,14 @@ export function guardsWith(test: KindTest): IsGuards {
 		assignment: _kind_AssignmentStatement_guard,
 		shortVar: _kind_ShortVarDeclaration_guard
 	});
-	const _supertype_escapeSequence_guard = _vg(_mg(228), {
+	const _supertype_escapeSequence_guard = _vg(_mg(229), {
 		arm1: _kind_EscapeSequenceArm1_guard,
 		arm2: _kind_EscapeSequenceArm2_guard,
 		arm3: _kind_EscapeSequenceArm3_guard,
 		arm4: _kind_EscapeSequenceArm4_guard,
 		arm5: _kind_EscapeSequenceArm5_guard
 	});
-	const _supertype_intLiteral_guard = _vg(_mg(229), {
+	const _supertype_intLiteral_guard = _vg(_mg(230), {
 		arm1: _kind_IntLiteralArm1_guard,
 		arm2: _kind_IntLiteralArm2_guard,
 		arm3: _kind_IntLiteralArm3_guard,
@@ -4367,24 +4367,24 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm1: _kind_CommentArm1_guard,
 		arm2: _kind_CommentArm2_guard
 	});
-	const _supertype_floatLiteralArm4_guard = _vg(_mg(233), {
+	const _supertype_floatLiteralArm4_guard = _vg(_mg(234), {
 		arm1: _kind_FloatLiteralArm4Arm1_guard,
 		arm2: _kind_FloatLiteralArm4Arm2_guard,
 		arm3: _kind_FloatLiteralArm4Arm3_guard
 	});
-	const _supertype_imaginaryLiteralArm9_guard = _vg(_mg(234), {
+	const _supertype_imaginaryLiteralArm9_guard = _vg(_mg(235), {
 		arm1: _kind_ImaginaryLiteralArm9Arm1_guard,
 		arm2: _kind_ImaginaryLiteralArm9Arm2_guard,
 		arm3: _kind_ImaginaryLiteralArm9Arm3_guard
 	});
-	const _supertype_runeLiteralEscaped_guard = _vg(_mg(267), {
+	const _supertype_runeLiteralEscaped_guard = _vg(_mg(268), {
 		hexByte: _kind_RuneLiteralEscapedHexByte_guard,
 		octalByte: _kind_RuneLiteralEscapedOctalByte_guard,
 		littleU: _kind_RuneLiteralEscapedLittleU_guard,
 		bigU: _kind_RuneLiteralEscapedBigU_guard,
 		char: _kind_RuneLiteralEscapedChar_guard
 	});
-	const _supertype_simpleType_guard = _vg(_mg(156), {
+	const _supertype_simpleType_guard = _vg(_mg(157), {
 		identifier: _kind_Identifier_guard,
 		generic: _kind_GenericType_guard,
 		qualified: _kind_QualifiedType_guard,
@@ -4398,13 +4398,13 @@ export function guardsWith(test: KindTest): IsGuards {
 		function: _kind_FunctionType_guard,
 		negated: _kind_NegatedType_guard
 	});
-	const _supertype_floatLiteral_guard = _vg(_mg(230), {
+	const _supertype_floatLiteral_guard = _vg(_mg(231), {
 		arm1: _kind_FloatLiteralArm1_guard,
 		arm2: _kind_FloatLiteralArm2_guard,
 		arm3: _kind_FloatLiteralArm3_guard,
 		arm4: _supertype_floatLiteralArm4_guard
 	});
-	const _supertype_imaginaryLiteral_guard = _vg(_mg(231), {
+	const _supertype_imaginaryLiteral_guard = _vg(_mg(232), {
 		arm1: _kind_ImaginaryLiteralArm1_guard,
 		arm2: _kind_ImaginaryLiteralArm2_guard,
 		arm3: _kind_ImaginaryLiteralArm3_guard,
@@ -4415,7 +4415,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm8: _kind_ImaginaryLiteralArm8_guard,
 		arm9: _supertype_imaginaryLiteralArm9_guard
 	});
-	const _supertype_runeLiteral_guard = _vg(_mg(232), {
+	const _supertype_runeLiteral_guard = _vg(_mg(233), {
 		plain: _kind_RuneLiteralPlain_guard,
 		escaped: _supertype_runeLiteralEscaped_guard
 	});
@@ -4580,9 +4580,9 @@ export function guardsWith(test: KindTest): IsGuards {
 		type: _supertype_type_guard,
 		simpleType: _supertype_simpleType_guard,
 		channelType: _supertype_channelType_guard,
-		statement: _mg(175),
+		statement: _mg(176),
 		simpleStatement: _supertype_simpleStatement_guard,
-		expression: _mg(206),
+		expression: _mg(207),
 		escapeSequence: _supertype_escapeSequence_guard,
 		intLiteral: _supertype_intLiteral_guard,
 		floatLiteral: _supertype_floatLiteral_guard,

@@ -329,12 +329,33 @@ fn a_block_moved_to_another_depth_is_re_indented_from_its_first_line_in_both_sto
     );
 }
 
+#[test]
+fn a_union_s_operator_after_a_line_comment_and_a_blank_line_starts_its_own_line_in_both_storages() {
+    let typescript = typescript();
+    renders_as(&typescript, "type A =\n  | B // c\n\n  | C;\n", "or_type_expression", "| B // c\n\n  | C", &["| B // c\n\n| C"; 2]);
+    renders_as(&typescript, "type A =\n  | B\n\n  // c\n  | C;\n", "or_type_expression", "| B\n\n  // c\n  | C", &["| B\n\n// c\n| C"; 2]);
+    renders_as(&typescript, "type A =\n  | B\n\n  | C;\n", "or_type_expression", "| B\n\n  | C", &["| B\n\n| C"; 2]);
+}
+
+#[test]
+fn a_comma_after_a_line_comment_and_a_blank_line_comes_before_the_blank_line_in_both_storages() {
+    let typescript = typescript();
+    renders_as(&typescript, "x = [a // c\n\n  , b];\n", "array", "[a // c\n\n  , b]", &["[a // c\n\n  , b]", "[a // c\n,\n\nb]"]);
+    renders_as(&typescript, "x = [a // c\n\n  , // d\n\n  b];\n", "array", "[a // c\n\n  , // d\n\n  b]", &["[a // c\n\n  , // d\n\n  b]", "[a // c\n,\n\n// d\n\nb]"]);
+    renders_as(&rust(), "fn f(a: A // c\n\n    , b: B) {}\n", "parameters", "(a: A // c\n\n    , b: B)", &["(a: A // c\n\n    , b: B)", "(a: A // c\n,\n\nb: B)"]);
+    renders_as(&python(), "x = [a # c\n\n  , b]\n", "list", "[a # c\n\n  , b]", &["[a # c\n\n  , b]", "[a # c\n,\n\nb]"]);
+}
+
 /// The index of the node of kind `kind` spanning `text` in `tree`'s source.
 fn node_spanning<G: EngineGrammar>(tree: &ParsedTree<G>, source: &str, kind: &str, text: &str) -> NodeIndex {
     (0..sittir_core::read::descendant_count(&tree.tree().root_node()))
         .map(NodeIndex::new)
         .find(|&index| sittir_core::engine::node_at_index(tree.tree(), index).is_some_and(|node| node.kind() == kind && &source[sittir_core::types::Span::of(&node).range()] == text))
         .unwrap_or_else(|| panic!("{source:?} has a {kind} node spanning {text:?}"))
+}
+
+fn typescript() -> Renders<sittir_typescript::TypeScriptGrammar, sittir_typescript::render::AnyNode> {
+    Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts }
 }
 
 fn python() -> Renders<sittir_python::PythonGrammar, sittir_python::render::AnyNode> {
@@ -423,7 +444,7 @@ fn a_node_s_inside_is_its_own_and_its_first_item_keeps_its_leading_comment_while
 
 #[test]
 fn a_list_child_renders_with_the_extras_and_errors_its_edge_items_hold() {
-    for (source, edited) in [("(e, f=g)", "(e, f =g)"), ("(a:str=\"x\", b=c)", "(a:str= \"x\", b =c)")] {
+    for (source, edited) in [("(e, f=g)", "(e, f =g)"), ("(a:\"x\", b=c)", "(a: \"x\", b =c)")] {
         renders_as(&python(), source, "tuple", source, &[source, edited]);
     }
     renders_as(&rust(), "error(\"was {:?}\", first_char(.0))", "arguments", "(.0)", &["(.0)", "(. 0)"]);
@@ -437,7 +458,7 @@ fn a_list_child_renders_with_the_comment_a_unit_at_its_edge_holds() {
         ("type A = Vec</* c */ u8>;", "type_argument", "u8", "/* c */ u8"),
         ("type A = Vec<T, u8 /* c */>;", "type_arguments_elements", "T, u8", "T, u8 /* c */"),
         ("struct S(pub u8 /* c */);", "attributed_ordered_field", "pub u8", "pub u8 /* c */"),
-        ("type A = (i8, u8 /* c */);", "types", "i8, u8", "i8, u8 /* c */"),
+        ("type A = (i8, u8 /* c */);", "tuple_type_elements", "i8, u8", "i8, u8 /* c */"),
         ("fn f() { g(/* c */ true, x); }", "arguments_elements", "true, x", "/* c */ true, x"),
         ("type A = Vec<u8 /* c */,>;", "type_arguments_elements", "u8 /* c */,", "u8 /* c */,"),
         ("type A = Vec<u8 /* c */, T>;", "type_arguments_elements", "u8 /* c */, T", "u8 /* c */, T"),

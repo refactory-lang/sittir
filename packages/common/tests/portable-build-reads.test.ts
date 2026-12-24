@@ -20,7 +20,7 @@ describe("a route's build places only what its read keeps", () => {
 
 	it.each([
 		['a bare text', 'x', 'the text "x"'],
-		['an expression the read keeps elsewhere', { $path: 'expression.call', function: 'f', arguments: [] }, 'expression.call']
+		['an expression the read keeps elsewhere', { $path: 'expression.call', callee: 'f', arguments: [] }, 'expression.call']
 	])('refuses %s in the docstring, naming its seat', (_, doc, what) => {
 		expect(() => built(doc)).toThrow(new RegExp(`declaration\\.function's doc .*${what.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
 	});

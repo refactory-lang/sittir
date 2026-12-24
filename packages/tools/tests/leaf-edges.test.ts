@@ -53,7 +53,7 @@ describe('a macro separator leaf keeps its own text', () => {
 	const MACROS: readonly (readonly [source: string, kind: string, text: string])[] = [
 		['macro_rules! zero_or_one {\n    ($($e:expr),?) => {\n       $($e),?\n    };\n}', 'macro_definition_brace', '),?'],
 		['macro_rules! _m { () => {\n  $($($x + $e),*),*\n} }', 'macro_definition_brace', '),*'],
-		['macro_rules! _m { () => {\n  $($e),?\n} }', 'token_tree_brace', '),?']
+		['macro_rules! _m { () => {\n  $($e),?\n} }', 'brace_token_tree_macro', '),?']
 	];
 	for (const [source, kind, text] of MACROS) {
 		it(`${kind} of ${JSON.stringify(source.slice(0, 40))}`, async () => {

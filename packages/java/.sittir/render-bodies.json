@@ -90,7 +90,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "path"
 		},
 		{
 			"kind": "slot",
@@ -901,22 +901,23 @@
 							"text": ")"
 						},
 						{
-							"kind": "seam",
-							"field": "rparen_after"
-						},
-						{
 							"kind": "if",
 							"arms": [
 								{
 									"test": "value",
 									"body": [
 										{
+											"kind": "seam",
+											"field": "rparen_after"
+										},
+										{
 											"kind": "slot",
 											"name": "value"
 										}
 									]
 								}
-							]
+							],
+							"padded": true
 						}
 					]
 				}
@@ -1753,7 +1754,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "key"
+			"name": "parameter"
 		},
 		{
 			"kind": "seam",
@@ -3252,7 +3253,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "path"
 		},
 		{
 			"kind": "seam",
@@ -3464,7 +3465,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "method"
 		},
 		{
 			"kind": "seam",
@@ -4317,15 +4318,15 @@
 			"text": "return"
 		},
 		{
-			"kind": "seam",
-			"field": "return_keyword_after"
-		},
-		{
 			"kind": "if",
 			"arms": [
 				{
 					"test": "expression",
 					"body": [
+						{
+							"kind": "seam",
+							"field": "return_keyword_after"
+						},
 						{
 							"kind": "slot",
 							"name": "expression",
@@ -4336,7 +4337,8 @@
 						}
 					]
 				}
-			]
+			],
+			"padded": true
 		},
 		{
 			"kind": "seam",
@@ -5350,15 +5352,15 @@
 							"text": "="
 						},
 						{
-							"kind": "seam",
-							"field": "eq_after"
-						},
-						{
 							"kind": "if",
 							"arms": [
 								{
 									"test": "value",
 									"body": [
+										{
+											"kind": "seam",
+											"field": "eq_after"
+										},
 										{
 											"kind": "slot",
 											"name": "value",
@@ -5369,7 +5371,8 @@
 										}
 									]
 								}
-							]
+							],
+							"padded": true
 						}
 					]
 				}

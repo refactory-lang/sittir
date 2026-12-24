@@ -142,10 +142,10 @@ export function buildImportDeclaration$data(
 	return { _content } as unknown as Pick<T.ImportDeclaration, '_content'>;
 }
 
-export function buildImportSpec$data(config: T.ImportSpec.Config): Pick<T.ImportSpec, '_name' | '_path'> {
+export function buildImportSpec$data(config: T.ImportSpec.Config): Pick<T.ImportSpec, '_name' | '_module'> {
 	const _name = kindIdStorage<NonNullable<T.ImportSpec['_name']>>(config.name);
-	const _path = config.path;
-	return { _name, _path } as unknown as Pick<T.ImportSpec, '_name' | '_path'>;
+	const _module = config.module;
+	return { _name, _module } as unknown as Pick<T.ImportSpec, '_name' | '_module'>;
 }
 
 export function buildImportSpecList$data(
@@ -1527,7 +1527,7 @@ export function buildImportSpecs$data(
 ): Pick<T.ImportSpecs, '_item' | '_separator'> {
 	const _mapped = elements.map(
 		(e): T.ImportSpec =>
-			toElement(e, { make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } }) as T.ImportSpec
+			toElement(e, { make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } }) as T.ImportSpec
 	);
 	const _item = _mapped;
 	const _separator = options.separator;

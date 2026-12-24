@@ -133,7 +133,7 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 		['whose last item ends it', '() => {}', '() => {} /* c */']
 	])('past the bracket of a list %s stay with the list', (_, rules, kept) => {
 		const made = statement(`macro_rules! m [\n    ${rules}\n]/* c */;\n`);
-		expect([made.$with.name(g()), made.$with.macroRules(...made.macroRules())].map(String)).toEqual([`macro_rules! g[${kept}];`, `macro_rules! m[${kept}];`]);
+		expect([made.$with.name(g()), made.$with.macroRules(...made.macroRules())].map(String)).toEqual([`macro_rules! g[${kept}];`, `macro_rules! m[\n    ${kept}\n];`]);
 	});
 
 	describe('a new list in the place of the one it held', () => {
@@ -197,13 +197,13 @@ describe.each(['object', 'arena'] as const)('what a parse could not read between
 		using engine: any = await csharp.createEngine({ nodeStorage });
 		const once = edit(nodeOf(engine, 'class A { IEnumerable<int> M() { yield $$$ return x; } }', csharp.kinds.YieldStatement), engine.build.identifier('y'));
 		const twice = edit(once, engine.build.identifier('z'));
-		expect([once, twice].map((made) => [String(made), unread(made)])).toEqual([['yield $$$ return y ;', ['$$$']], ['yield $$$ return z ;', ['$$$']]]);
+		expect([once, twice].map((made) => [String(made), unread(made)])).toEqual([['yield $$$ return y;', ['$$$']], ['yield $$$ return z;', ['$$$']]]);
 	});
 
 	it('goes inside the brackets of a list set with items', async () => {
 		using engine: any = await go.createEngine({ nodeStorage });
 		const node = nodeOf(engine, 'package p\n\nfunc f() {\n\tselect $$$ {\n\tcase <-c:\n\t}\n}\n', go.kinds.SelectStatement);
-		expect(String(node.$with.elements(...node.elements()))).toBe('select { $$$ case <-c: }');
+		expect(String(node.$with.elements(...node.elements()))).toBe('select { $$$ case <-c:\n}');
 	});
 
 	it('is not left beside the first child of a node that had none', async () => {
@@ -354,7 +354,7 @@ describe.each(['object', 'arena'] as const)('a directive of a C# file, whose spa
 		other.$trivia.inner(...body.$trivia.inner());
 		const made = [edited, edited.$with.statements(), other];
 		engine.release(root);
-		const printed = `{\n${directives}\n}`;
+		const printed = `{\n${directives.replace(/^/gm, '    ')}\n}`;
 		expect([made.map(String), made.map(read)]).toEqual([[printed, printed, printed], [was, was, was]]);
 	});
 });
@@ -432,6 +432,6 @@ describe('the records an edit writes in arena storage', () => {
 		const source = 'unsafe class A { delegate* unmanaged[Cdecl, Stdcall] /* 1 */ <int> f; }';
 		const node = engine.parse(source).$query().$descendants.ofType(csharp.kinds.CallingConvention).at(0);
 		const edit = (): any => node.$with.callingConventionArm(...node.callingConventionArm().elements());
-		expect([String(edit()), leftBy(engine, edit)]).toEqual(['unmanaged [ Cdecl , Stdcall ] /* 1 */', 0]);
+		expect([String(edit()), leftBy(engine, edit)]).toEqual(['unmanaged [Cdecl, Stdcall] /* 1 */', 0]);
 	});
 });

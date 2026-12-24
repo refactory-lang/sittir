@@ -40,6 +40,7 @@ export const build: PortableBuildTable = {
 		dimensions: 'spread',
 		doStatement: 'config',
 		elementValueArrayInitializer: 'forwarded',
+		elementValuePair: 'config',
 		elementValues: 'elements',
 		enhancedForStatement: 'config',
 		enumConstant: 'config',
@@ -137,25 +138,26 @@ export const build: PortableBuildTable = {
 		yieldStatement: 'direct'
 	},
 	paths: {
-		attribute: {
+		'argument.named': {
 			root: true,
 			arms: [
 				{
-					kind: 235,
-					builder: 'markerAnnotation',
+					kind: 238,
+					builder: 'elementValuePair',
 					slots: [
 						{
-							name: 'name',
+							name: 'parameter',
 							steps: [
 								{
-									key: 'name'
+									key: 'parameter'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [235, 'name'],
-									kinds: [1, 273],
+									at: [238, 'parameter'],
+									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 89,
@@ -165,32 +167,110 @@ export const build: PortableBuildTable = {
 									}
 								}
 							]
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [238, 'value'],
+									kinds: [
+										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
+										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
+										199, 235, 236, 240, 307, 308, 327, 330, 331, 334, 335
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 90,
+									tokens: {
+										this: 115
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['parameter', 'value']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		attribute: {
+			root: true,
+			arms: [
+				{
+					kind: 235,
+					builder: 'markerAnnotation',
+					slots: [
+						{
+							name: 'path',
+							steps: [
+								{
+									key: 'path'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [235, 'path'],
+									kinds: [1, 273],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 88,
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
 					when: [
 						{
 							absent: ['arguments'],
-							required: ['name']
+							required: ['path']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 236,
 					builder: 'annotation',
 					slots: [
 						{
-							name: 'name',
+							name: 'path',
 							steps: [
 								{
-									key: 'name'
+									key: 'path'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [236, 'name'],
+									at: [236, 'path'],
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
@@ -211,6 +291,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: true,
 							seats: [
 								{
 									at: [236, 'arguments'],
@@ -221,7 +302,7 @@ export const build: PortableBuildTable = {
 									kinds: [
 										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
 										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
-										199, 235, 236, 238, 307, 308, 327, 330, 331, 334, 335
+										199, 235, 236, 238, 240, 307, 308, 327, 330, 331, 334, 335
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -241,41 +322,6 @@ export const build: PortableBuildTable = {
 										}
 									],
 									many: true
-								},
-								{
-									at: [312, 'items'],
-									kinds: [
-										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
-										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
-										199, 235, 236, 240, 307, 308, 327, 330, 331, 334, 335
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 88,
-									tokens: {
-										this: 115
-									},
-									pattern: {
-										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'annotationArgumentList',
-											key: 'contents',
-											optional: true
-										},
-										{
-											builder: 'elementValueArrayInitializer',
-											key: 'elementValues',
-											optional: true
-										},
-										{
-											builder: 'elementValues',
-											key: 'items'
-										}
-									],
-									many: true
 								}
 							],
 							takers: {
@@ -284,13 +330,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'name']
+							required: ['arguments', 'path']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -309,7 +356,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [262, 'types'],
@@ -337,13 +384,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['types']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -426,13 +474,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['content', 'switchLabel']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -451,7 +500,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [201, 'switchLabels'],
@@ -550,13 +599,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['switchLabels']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -600,16 +650,17 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'catchFormalParameter']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['group']
+			modifiers: ['group']
 		},
 		'clause.extends': {
 			root: true,
@@ -652,13 +703,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -678,7 +730,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [281, 'typeList'],
@@ -716,13 +768,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['typeList']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -758,13 +811,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['path']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -776,7 +830,7 @@ export const build: PortableBuildTable = {
 					builder: 'blockComment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -814,7 +868,7 @@ export const build: PortableBuildTable = {
 					builder: 'blockComment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -852,7 +906,7 @@ export const build: PortableBuildTable = {
 					builder: 'lineComment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -946,7 +1000,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -958,13 +1012,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['declarators', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1031,7 +1086,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1057,13 +1112,14 @@ export const build: PortableBuildTable = {
 							kind: 140
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['declarators', 'modifiers', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1130,7 +1186,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1156,13 +1212,14 @@ export const build: PortableBuildTable = {
 							kind: 138
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['declarators', 'modifiers', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1230,13 +1287,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['parameters', 'throws', 'typeParameters'],
 							required: ['body', 'name']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 269,
@@ -1317,7 +1375,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1398,13 +1456,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1489,7 +1548,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1584,13 +1643,14 @@ export const build: PortableBuildTable = {
 							kind: 140
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'modifiers', 'name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1675,7 +1735,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1770,13 +1830,14 @@ export const build: PortableBuildTable = {
 							kind: 139
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'modifiers', 'name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1861,7 +1922,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1956,13 +2017,14 @@ export const build: PortableBuildTable = {
 							kind: 138
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'modifiers', 'name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -2093,13 +2155,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -2151,7 +2214,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2163,7 +2226,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						static: {
 							presets: [
 								{
@@ -2204,10 +2267,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['declarators', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['transient', 'abstract', 'static', 'readonly', 'volatile']
+			modifiers: ['transient', 'abstract', 'static', 'readonly', 'volatile']
 		},
 		'declaration.member.field.private': {
 			root: true,
@@ -2257,7 +2321,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2283,7 +2347,7 @@ export const build: PortableBuildTable = {
 							kind: 140
 						}
 					],
-					flags: {
+					modifiers: {
 						static: {
 							presets: [
 								{
@@ -2324,10 +2388,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['declarators', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['transient', 'abstract', 'static', 'readonly', 'volatile']
+			modifiers: ['transient', 'abstract', 'static', 'readonly', 'volatile']
 		},
 		'declaration.member.field.protected': {
 			root: true,
@@ -2377,7 +2442,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2403,7 +2468,7 @@ export const build: PortableBuildTable = {
 							kind: 139
 						}
 					],
-					flags: {
+					modifiers: {
 						static: {
 							presets: [
 								{
@@ -2444,10 +2509,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['declarators', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['transient', 'abstract', 'static', 'readonly', 'volatile']
+			modifiers: ['transient', 'abstract', 'static', 'readonly', 'volatile']
 		},
 		'declaration.member.field.public': {
 			root: true,
@@ -2497,7 +2563,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2523,7 +2589,7 @@ export const build: PortableBuildTable = {
 							kind: 138
 						}
 					],
-					flags: {
+					modifiers: {
 						static: {
 							presets: [
 								{
@@ -2564,10 +2630,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['declarators', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['transient', 'abstract', 'static', 'readonly', 'volatile']
+			modifiers: ['transient', 'abstract', 'static', 'readonly', 'volatile']
 		},
 		'declaration.member.method': {
 			root: true,
@@ -2686,7 +2753,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2798,8 +2865,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -2812,7 +2879,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -2822,10 +2923,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters', 'returnType']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.private': {
 			root: true,
@@ -2944,7 +3046,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -3070,8 +3172,8 @@ export const build: PortableBuildTable = {
 							kind: 140
 						}
 					],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3084,7 +3186,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3094,10 +3230,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters', 'returnType']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.protected': {
 			root: true,
@@ -3216,7 +3353,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -3342,8 +3479,8 @@ export const build: PortableBuildTable = {
 							kind: 139
 						}
 					],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3356,7 +3493,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3366,10 +3537,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters', 'returnType']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.public': {
 			root: true,
@@ -3488,7 +3660,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -3614,8 +3786,8 @@ export const build: PortableBuildTable = {
 							kind: 138
 						}
 					],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3628,7 +3800,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3638,10 +3844,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters', 'returnType']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.signature': {
 			root: true,
@@ -3761,7 +3968,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -3857,8 +4064,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3871,7 +4078,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3881,10 +4122,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters', 'returnType']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['static', 'readonly', 'default', 'strictfp', 'synchronized', 'final']
+			modifiers: ['readonly', 'default', 'strictfp', 'synchronized', 'final']
 		},
 		'declaration.member.method.signature.abstract': {
 			root: true,
@@ -4004,7 +4246,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -4114,8 +4356,8 @@ export const build: PortableBuildTable = {
 							kind: 141
 						}
 					],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -4128,7 +4370,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -4138,10 +4414,1278 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters', 'returnType']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['static', 'readonly', 'default', 'strictfp', 'synchronized', 'final']
+			modifiers: ['readonly', 'default', 'strictfp', 'synchronized', 'final']
+		},
+		'declaration.member.method.static': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 9,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 10,
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 11,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					],
+					valueless: true
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
+		},
+		'declaration.member.method.static.private': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 9,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 10,
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 11,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 140
+						},
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					],
+					valueless: true
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
+		},
+		'declaration.member.method.static.protected': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 9,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 10,
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 11,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 139
+						},
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					],
+					valueless: true
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
+		},
+		'declaration.member.method.static.public': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 9,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 10,
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 11,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 138
+						},
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					],
+					valueless: true
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.static_block': {
 			root: true,
@@ -4168,13 +5712,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['block']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -4255,7 +5800,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						reflective: {
 							presets: [
 								{
@@ -4276,10 +5821,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['body', 'name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['reflective']
+			modifiers: ['reflective']
 		},
 		'declaration.parameter': {
 			root: true,
@@ -4395,16 +5941,17 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['name', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['readonly']
+			modifiers: ['readonly']
 		},
 		'declaration.parameter.receiver': {
 			root: true,
@@ -4488,16 +6035,17 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['unannotatedType']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['readonly']
+			modifiers: ['readonly']
 		},
 		'declaration.parameter.variadic': {
 			root: true,
@@ -4588,16 +6136,17 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['unannotatedType', 'variableDeclarator']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['readonly']
+			modifiers: ['readonly']
 		},
 		'declaration.type.class': {
 			root: true,
@@ -4806,7 +6355,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						abstract: {
 							presets: [
 								{
@@ -4830,7 +6379,8 @@ export const build: PortableBuildTable = {
 							absent: ['modifiers', 'parameters'],
 							required: ['body', 'name']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 275,
@@ -5010,32 +6560,17 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['extends', 'permits'],
 							required: ['body', 'name', 'parameters']
 						}
 					],
-					holders: [
-						[159, 'toplevelStatements'],
-						[201, 'statements'],
-						[211, 'statements'],
-						[213, 'statement'],
-						[215, 'body'],
-						[230, 'consequence'],
-						[230, 'alternative'],
-						[231, 'body'],
-						[232, 'body'],
-						[233, 'body'],
-						[256, 'classBodyDeclarations'],
-						[267, 'classBodyDeclarations'],
-						[271, 'statements'],
-						[282, 'elements']
-					]
+					valueless: true
 				}
 			],
-			flags: ['nonSealed', 'sealed', 'strictfp', 'abstract', 'final']
+			modifiers: ['nonSealed', 'sealed', 'strictfp', 'abstract', 'final']
 		},
 		'declaration.type.enum': {
 			root: true,
@@ -5149,16 +6684,17 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.type.enum.private': {
 			root: true,
@@ -5285,16 +6821,17 @@ export const build: PortableBuildTable = {
 							kind: 140
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'modifiers', 'name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.type.enum.public': {
 			root: true,
@@ -5421,16 +6958,17 @@ export const build: PortableBuildTable = {
 							kind: 138
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'modifiers', 'name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.type.interface': {
 			root: true,
@@ -5605,16 +7143,17 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['nonSealed', 'sealed', 'strictfp']
+			modifiers: ['nonSealed', 'sealed', 'strictfp']
 		},
 		'declaration.type_parameter': {
 			root: true,
@@ -5682,16 +7221,17 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['identifier']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.variable': {
 			root: false,
@@ -5758,7 +7298,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['declarators', 'modifiers'],
@@ -5768,7 +7308,8 @@ export const build: PortableBuildTable = {
 					holders: [
 						[176, 'right'],
 						[204, 'content']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 303,
@@ -5831,7 +7372,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -5843,7 +7384,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['name'],
@@ -5863,7 +7404,8 @@ export const build: PortableBuildTable = {
 						[232, 'body'],
 						[233, 'body'],
 						[271, 'statements']
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -5943,7 +7485,7 @@ export const build: PortableBuildTable = {
 							presence: true
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['declarators', 'modifiers'],
@@ -5953,7 +7495,8 @@ export const build: PortableBuildTable = {
 					holders: [
 						[176, 'right'],
 						[204, 'content']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 303,
@@ -6015,7 +7558,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -6041,7 +7584,7 @@ export const build: PortableBuildTable = {
 							kind: 119
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['name'],
@@ -6061,7 +7604,8 @@ export const build: PortableBuildTable = {
 						[232, 'body'],
 						[233, 'body'],
 						[271, 'statements']
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6159,13 +7703,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'operator', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6243,13 +7788,14 @@ export const build: PortableBuildTable = {
 							kind: 21
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6327,13 +7873,14 @@ export const build: PortableBuildTable = {
 							kind: 25
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6411,13 +7958,14 @@ export const build: PortableBuildTable = {
 							kind: 26
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6495,13 +8043,14 @@ export const build: PortableBuildTable = {
 							kind: 27
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6579,13 +8128,14 @@ export const build: PortableBuildTable = {
 							kind: 24
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6663,13 +8213,14 @@ export const build: PortableBuildTable = {
 							kind: 28
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6747,13 +8298,14 @@ export const build: PortableBuildTable = {
 							kind: 23
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6831,13 +8383,14 @@ export const build: PortableBuildTable = {
 							kind: 29
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6915,13 +8468,14 @@ export const build: PortableBuildTable = {
 							kind: 30
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -6999,13 +8553,14 @@ export const build: PortableBuildTable = {
 							kind: 31
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -7083,13 +8638,14 @@ export const build: PortableBuildTable = {
 							kind: 22
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -7181,13 +8737,14 @@ export const build: PortableBuildTable = {
 							kind: 40
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -7275,13 +8832,14 @@ export const build: PortableBuildTable = {
 							kind: 43
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -7369,13 +8927,14 @@ export const build: PortableBuildTable = {
 							kind: 46
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -7463,13 +9022,14 @@ export const build: PortableBuildTable = {
 							kind: 42
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -7557,13 +9117,14 @@ export const build: PortableBuildTable = {
 							kind: 41
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -7651,13 +9212,14 @@ export const build: PortableBuildTable = {
 							kind: 18
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -7745,13 +9307,14 @@ export const build: PortableBuildTable = {
 							kind: 44
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -7839,13 +9402,14 @@ export const build: PortableBuildTable = {
 							kind: 45
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -7933,13 +9497,14 @@ export const build: PortableBuildTable = {
 							kind: 36
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8027,13 +9592,14 @@ export const build: PortableBuildTable = {
 							kind: 32
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8121,13 +9687,14 @@ export const build: PortableBuildTable = {
 							kind: 34
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8215,13 +9782,14 @@ export const build: PortableBuildTable = {
 							kind: 33
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8309,13 +9877,14 @@ export const build: PortableBuildTable = {
 							kind: 35
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8403,13 +9972,14 @@ export const build: PortableBuildTable = {
 							kind: 37
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8497,13 +10067,14 @@ export const build: PortableBuildTable = {
 							kind: 38
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8591,13 +10162,14 @@ export const build: PortableBuildTable = {
 							kind: 39
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8676,13 +10248,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8768,13 +10341,14 @@ export const build: PortableBuildTable = {
 							kind: 47
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8860,13 +10434,14 @@ export const build: PortableBuildTable = {
 							kind: 48
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8952,13 +10527,14 @@ export const build: PortableBuildTable = {
 							kind: 49
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -8970,7 +10546,7 @@ export const build: PortableBuildTable = {
 					builder: 'methodInvocation',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
 									key: 'content'
@@ -9039,13 +10615,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -9073,7 +10650,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['annotations', 'arguments', 'classBody', 'type', 'typeArguments'],
@@ -9126,7 +10703,8 @@ export const build: PortableBuildTable = {
 						[325, 'inits'],
 						[334, 'expression'],
 						[335, 'expression']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 188,
@@ -9307,14 +10885,15 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['content'],
 							required: ['arguments', 'type']
 						}
 					],
-					holders: [[187, 'content']]
+					holders: [[187, 'content']],
+					valueless: true
 				}
 			]
 		},
@@ -9326,7 +10905,7 @@ export const build: PortableBuildTable = {
 					builder: 'methodInvocation',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
 									key: 'content'
@@ -9441,17 +11020,18 @@ export const build: PortableBuildTable = {
 									many: true
 								}
 							],
-							requires: [['function']]
+							requires: [['callee']]
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -9510,13 +11090,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['templateArgument', 'templateProcessor']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -9611,8 +11192,9 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -9670,10 +11252,10 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							absent: ['annotations', 'content', 'type'],
+							absent: ['annotations', 'content', 'elements', 'type'],
 							required: []
 						}
 					],
@@ -9681,7 +11263,69 @@ export const build: PortableBuildTable = {
 						[285, 'value'],
 						[310, 'value'],
 						[316, 'items']
-					]
+					],
+					valueless: true
+				},
+				{
+					kind: 240,
+					builder: 'elementValueArrayInitializer',
+					slots: [
+						{
+							name: 'elements',
+							steps: [
+								{
+									key: 'elementValues',
+									stored: '_element_values',
+									builder: 'elementValues',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [312, 'items'],
+									kinds: [
+										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
+										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
+										199, 235, 236, 240, 307, 308, 327, 330, 331, 334, 335
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 91,
+									tokens: {
+										this: 115
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									many: true
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: ['annotations', 'content', 'type', 'variableInitializers'],
+							required: []
+						}
+					],
+					holders: [
+						[237, 'contents'],
+						[238, 'value'],
+						[278, 'value'],
+						[312, 'items']
+					],
+					valueless: true
 				},
 				{
 					kind: 183,
@@ -9754,10 +11398,10 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							absent: ['variableInitializers'],
+							absent: ['elements', 'variableInitializers'],
 							required: ['content', 'type']
 						}
 					],
@@ -9807,7 +11451,8 @@ export const build: PortableBuildTable = {
 						[325, 'inits'],
 						[334, 'expression'],
 						[335, 'expression']
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -9919,13 +11564,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['alternative', 'condition', 'consequence']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -9971,16 +11617,16 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
-			],
-			flags: ['debug']
+			]
 		},
 		'expression.lambda': {
 			root: true,
@@ -9997,7 +11643,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [177, 'parameters'],
@@ -10075,13 +11721,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -10117,7 +11764,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							spelled: 'property',
@@ -10132,7 +11779,8 @@ export const build: PortableBuildTable = {
 						[189, 'object'],
 						[194, 'content'],
 						[319, 'object']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 327,
@@ -10163,7 +11811,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							spelled: 'property',
@@ -10220,7 +11868,8 @@ export const build: PortableBuildTable = {
 						[325, 'inits'],
 						[334, 'expression'],
 						[335, 'expression']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 189,
@@ -10284,13 +11933,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['object', 'property']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 319,
@@ -10359,14 +12009,15 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['object', 'property']
 						}
 					],
-					holders: [[192, 'content']]
+					holders: [[192, 'content']],
+					valueless: true
 				}
 			]
 		},
@@ -10467,17 +12118,17 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'name',
+							name: 'method',
 							steps: [
 								{
-									key: 'name'
+									key: 'method'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [194, 'name'],
+									at: [194, 'method'],
 									kinds: [1, 57],
 									leaf: 'identifier',
 									texts: [1],
@@ -10494,13 +12145,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'object']
+							required: ['method', 'object']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -10546,13 +12198,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -10629,13 +12282,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['array', 'index']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -10693,13 +12347,14 @@ export const build: PortableBuildTable = {
 							kind: 56
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['operand']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -10753,13 +12408,14 @@ export const build: PortableBuildTable = {
 							kind: 41
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['operand']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -10813,13 +12469,14 @@ export const build: PortableBuildTable = {
 							kind: 55
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['operand']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -10873,20 +12530,21 @@ export const build: PortableBuildTable = {
 							kind: 40
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['operand']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
 		'expression.update': {
 			root: false,
 			arms: [],
-			flags: ['prefix']
+			modifiers: ['prefix']
 		},
 		'expression.update.decrement': {
 			root: true,
@@ -10938,17 +12596,18 @@ export const build: PortableBuildTable = {
 							kind: 150
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							flag: 'prefix',
+							modifier: 'prefix',
 							set: true
 						},
 						{
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 334,
@@ -10997,20 +12656,21 @@ export const build: PortableBuildTable = {
 							kind: 150
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							flag: 'prefix',
+							modifier: 'prefix',
 							set: false
 						},
 						{
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['prefix']
+			modifiers: ['prefix']
 		},
 		'expression.update.increment': {
 			root: true,
@@ -11062,17 +12722,18 @@ export const build: PortableBuildTable = {
 							kind: 149
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							flag: 'prefix',
+							modifier: 'prefix',
 							set: true
 						},
 						{
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 334,
@@ -11121,20 +12782,21 @@ export const build: PortableBuildTable = {
 							kind: 149
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							flag: 'prefix',
+							modifier: 'prefix',
 							set: false
 						},
 						{
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['prefix']
+			modifiers: ['prefix']
 		},
 		file: {
 			root: true,
@@ -11219,8 +12881,9 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -11232,7 +12895,7 @@ export const build: PortableBuildTable = {
 					builder: 'identifier',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11296,7 +12959,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['annotations', 'qualifier'],
@@ -11304,8 +12967,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					holders: [
-						[235, 'name'],
-						[236, 'name'],
+						[235, 'path'],
+						[236, 'path'],
 						[242, 'name'],
 						[245, 'module'],
 						[247, 'package'],
@@ -11321,7 +12984,8 @@ export const build: PortableBuildTable = {
 						[273, 'scope'],
 						[326, 'object'],
 						[327, 'object']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 291,
@@ -11392,7 +13056,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['scope'],
@@ -11432,7 +13096,8 @@ export const build: PortableBuildTable = {
 						[320, 'type'],
 						[322, 'unannotatedType'],
 						[324, 'type']
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -11443,7 +13108,7 @@ export const build: PortableBuildTable = {
 					kind: 115,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11455,7 +13120,7 @@ export const build: PortableBuildTable = {
 					kind: 116,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11468,7 +13133,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11481,7 +13146,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11516,16 +13181,17 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['content']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['byte']
+			modifiers: ['byte']
 		},
 		'literal.class': {
 			root: true,
@@ -11570,13 +13236,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -11588,8 +13255,9 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -11602,7 +13270,7 @@ export const build: PortableBuildTable = {
 					numeric: [],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -11617,7 +13285,7 @@ export const build: PortableBuildTable = {
 					numeric: [],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -11632,7 +13300,7 @@ export const build: PortableBuildTable = {
 					numeric: [],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -11646,7 +13314,7 @@ export const build: PortableBuildTable = {
 					builder: 'decimalFloatingPointLiteralArm3Arm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['$value'],
@@ -11659,7 +13327,7 @@ export const build: PortableBuildTable = {
 					builder: 'hexFloatingPointLiteralArm2',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['$value'],
@@ -11672,7 +13340,7 @@ export const build: PortableBuildTable = {
 					builder: 'decimalFloatingPointLiteralArm4.arm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11685,7 +13353,7 @@ export const build: PortableBuildTable = {
 					builder: 'decimalFloatingPointLiteralArm4.arm2',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11698,7 +13366,7 @@ export const build: PortableBuildTable = {
 					builder: 'hexFloatingPointLiteral.arm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11721,7 +13389,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -11735,7 +13403,7 @@ export const build: PortableBuildTable = {
 					builder: 'decimalIntegerLiteral.arm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11785,7 +13453,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -11812,7 +13480,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -11863,7 +13531,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -11911,14 +13579,15 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'string_literal',
 							value: 330,
 							default: true
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 331,
@@ -11960,13 +13629,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'string_literal',
 							value: 331
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -11978,7 +13648,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -12016,7 +13686,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm2',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -12053,7 +13723,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm3',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -12090,7 +13760,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm4',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -12127,7 +13797,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm5',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -12204,8 +13874,9 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -12217,7 +13888,7 @@ export const build: PortableBuildTable = {
 					builder: 'stringFragment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12231,7 +13902,7 @@ export const build: PortableBuildTable = {
 					builder: 'multilineStringFragment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12257,7 +13928,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [259, 'elements'],
@@ -12284,13 +13955,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['elements']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -12318,15 +13990,55 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['content']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
+		},
+		'pattern.element.struct.field': {
+			root: true,
+			arms: [
+				{
+					kind: 208,
+					builder: 'recordPatternComponent',
+					slots: [
+						{
+							name: 'content',
+							steps: [
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [208, 'content'],
+									kinds: [67, 322],
+									tokens: {
+										_: 67
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['content']
+						}
+					],
+					valueless: true
+				}
+			],
+			modifiers: ['byReference', 'mutable']
 		},
 		'pattern.expression.call.construct': {
 			root: true,
@@ -12387,53 +14099,16 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['content', 'recordPatternBody']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
-		},
-		'pattern.struct.field': {
-			root: true,
-			arms: [
-				{
-					kind: 208,
-					builder: 'recordPatternComponent',
-					slots: [
-						{
-							name: 'content',
-							steps: [
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [208, 'content'],
-									kinds: [67, 322],
-									tokens: {
-										_: 67
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['content']
-						}
-					]
-				}
-			],
-			flags: ['byReference', 'mutable']
 		},
 		'pattern.wildcard': {
 			root: true,
@@ -12442,8 +14117,9 @@ export const build: PortableBuildTable = {
 					kind: 67,
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -12488,13 +14164,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['content']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -12582,8 +14259,9 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -12620,8 +14298,9 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -12658,8 +14337,9 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -12835,13 +14515,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['condition', 'consequence']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -12877,7 +14558,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						static: {
 							presets: [
 								{
@@ -12898,10 +14579,11 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
-			flags: ['static']
+			modifiers: ['static']
 		},
 		'statement.labeled': {
 			root: true,
@@ -13006,13 +14688,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['identifier', 'statement']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -13179,13 +14862,14 @@ export const build: PortableBuildTable = {
 							]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['content'],
 							required: ['body']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 232,
@@ -13382,13 +15066,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'content']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -13490,13 +15175,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'condition']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -13715,13 +15401,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'name', 'type', 'value']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -13823,13 +15510,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'condition']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -13849,7 +15537,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -13959,13 +15647,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'resources']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -14012,8 +15701,9 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -14070,13 +15760,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['body', 'condition']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -14122,13 +15813,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -14140,12 +15832,13 @@ export const build: PortableBuildTable = {
 					builder: 'tryStatementFinally',
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
-		'type.array': {
+		'type.expression.collection.list': {
 			root: true,
 			arms: [
 				{
@@ -14214,17 +15907,18 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['dimensions', 'element']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
-		'type.generic': {
+		'type.expression.instantiation': {
 			root: true,
 			arms: [
 				{
@@ -14232,13 +15926,14 @@ export const build: PortableBuildTable = {
 					builder: 'genericType',
 					slots: [
 						{
-							name: 'content',
+							name: 'type',
 							steps: [
 								{
 									key: 'content'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [292, 'content'],
@@ -14301,13 +15996,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['content', 'typeArguments']
+							required: ['type', 'typeArguments']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -14318,8 +16014,9 @@ export const build: PortableBuildTable = {
 					kind: 109,
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -14330,8 +16027,9 @@ export const build: PortableBuildTable = {
 					kind: 106,
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -14342,7 +16040,7 @@ export const build: PortableBuildTable = {
 					kind: 107,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'float'
@@ -14353,7 +16051,7 @@ export const build: PortableBuildTable = {
 					kind: 108,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'double'
@@ -14369,8 +16067,9 @@ export const build: PortableBuildTable = {
 					kind: 107,
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -14381,8 +16080,9 @@ export const build: PortableBuildTable = {
 					kind: 108,
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -14393,7 +16093,7 @@ export const build: PortableBuildTable = {
 					kind: 102,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'byte'
@@ -14404,7 +16104,7 @@ export const build: PortableBuildTable = {
 					kind: 103,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'short'
@@ -14415,7 +16115,7 @@ export const build: PortableBuildTable = {
 					kind: 104,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'int'
@@ -14426,7 +16126,7 @@ export const build: PortableBuildTable = {
 					kind: 105,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'long'
@@ -14437,7 +16137,7 @@ export const build: PortableBuildTable = {
 					kind: 106,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'char'
@@ -14445,7 +16145,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['unsigned']
+			modifiers: ['unsigned']
 		},
 		'type.primitive.integral.int16': {
 			root: true,
@@ -14454,11 +16154,12 @@ export const build: PortableBuildTable = {
 					kind: 103,
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			],
-			flags: ['unsigned']
+			modifiers: ['unsigned']
 		},
 		'type.primitive.integral.int32': {
 			root: true,
@@ -14467,11 +16168,12 @@ export const build: PortableBuildTable = {
 					kind: 104,
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			],
-			flags: ['unsigned']
+			modifiers: ['unsigned']
 		},
 		'type.primitive.integral.int64': {
 			root: true,
@@ -14480,11 +16182,12 @@ export const build: PortableBuildTable = {
 					kind: 105,
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			],
-			flags: ['unsigned']
+			modifiers: ['unsigned']
 		},
 		'type.primitive.integral.int8': {
 			root: true,
@@ -14493,11 +16196,12 @@ export const build: PortableBuildTable = {
 					kind: 102,
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			],
-			flags: ['unsigned']
+			modifiers: ['unsigned']
 		},
 		'type.primitive.void': {
 			root: true,
@@ -14506,8 +16210,9 @@ export const build: PortableBuildTable = {
 					kind: 110,
 					slots: [],
 					presets: [],
-					flags: {},
-					when: []
+					modifiers: {},
+					when: [],
+					valueless: true
 				}
 			]
 		}
@@ -14527,7 +16232,9 @@ export const build: PortableBuildTable = {
 		'AnnotatedConstants',
 		'ArrayCreationExpressions',
 		'Assertions',
+		'AttributeArguments',
 		'AttributedTypes',
+		'Attributes',
 		'BlockComments',
 		'BoundClauses',
 		'BoundedQuantification',
@@ -14590,10 +16297,14 @@ export const build: PortableBuildTable = {
 		'Modules',
 		'MultilineStrings',
 		'MultiwayBranch',
+		'NamedArguments',
 		'OpenModules',
 		'PackageClauses',
 		'ParametricPolymorphism',
 		'PostTestLoops',
+		'PrimitiveCharacterTypes',
+		'PrimitiveSizedNumberTypes',
+		'PrimitiveTypes',
 		'ReadonlyMembers',
 		'Records',
 		'ResourceManagement',
@@ -14821,7 +16532,7 @@ export const build: PortableBuildTable = {
 			words: 3
 		},
 		{
-			site: 'MethodReference.name',
+			site: 'MethodReference.method',
 			words: 4
 		},
 		{
@@ -14965,7 +16676,7 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'Annotation.name',
+			site: 'Annotation.path',
 			words: 0
 		},
 		{
@@ -14973,11 +16684,19 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'ElementValues.items',
+			site: 'MarkerAnnotation.path',
 			words: 0
 		},
 		{
-			site: 'MarkerAnnotation.name',
+			site: 'ElementValuePair.parameter',
+			words: 0
+		},
+		{
+			site: 'ElementValuePair.value',
+			words: 0
+		},
+		{
+			site: 'ElementValues.items',
 			words: 0
 		}
 	],

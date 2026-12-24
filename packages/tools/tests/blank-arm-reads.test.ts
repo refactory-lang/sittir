@@ -36,7 +36,10 @@ function blankArmSlots(grammar: string): string[] {
 // A source whose parse holds a node of each blank-arm slot's kind that chose none.
 const CHOSE_NONE: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 	python: { 'ForInClause.trailing_comma': '[x for x in a, b]\n' },
-	rust: { 'LastMatchArm.trailing_comma': 'fn f() { match x { a => 1, b => 2 } }\n' },
+	rust: {
+		'LastMatchArm.trailing_comma': 'fn f() { match x { a => 1, b => 2 } }\n',
+		'OrPatternList.leading_vert': 'fn f() { match x { A | B => 1 } }\n'
+	},
 	typescript: {
 		'ClassBodyMemberMethod.terminator': 'class C { m() {} n() {} }',
 		'ClassDeclaration.terminator': 'class C {} x',
@@ -46,6 +49,7 @@ const CHOSE_NONE: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 		'ForDeclarationUsingKind.terminator': 'for (using x of y) {}',
 		'FunctionDeclaration.terminator': 'function f() {} x',
 		'GeneratorFunctionDeclaration.terminator': 'function* g() {} x',
+		'ImportTypeAttributes.trailing_comma': 'let a: import("m", { with: { a: "b" } }).x;',
 		'SetterParameters.trailing_comma': 'class C { set x(v) {} }',
 		'StatementBlock.terminator': '{} x'
 	}

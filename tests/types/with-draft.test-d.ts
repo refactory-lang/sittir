@@ -9,7 +9,7 @@
 
 import type { Draft, DraftArray, DraftBuilders, DraftCallback, DraftNode, Engine } from '@sittir/types';
 import python, { type Call, type FunctionDefinition, type PythonAPI, type ReturnStatement } from '@sittir/python';
-import rust, { type Block, type CallExpression, type FunctionItem, type Identifier, type LetDeclaration, type Parameter, type RustAPI, type SourceFile } from '@sittir/rust';
+import rust, { type Block, type CallExpression, type FunctionItem, type Identifier, type LetDeclaration, type MacroInvocation, type Parameter, type RustAPI, type SourceFile } from '@sittir/rust';
 import typescript, { type Array as ArrayLiteral, type FormalParametersElements, type FunctionDeclaration, type Program, type TypescriptAPI } from '@sittir/typescript';
 
 declare function editRust<N>(edit: DraftCallback<N, DraftBuilders<Engine<RustAPI>['build']>>): void;
@@ -41,7 +41,7 @@ editRust<FunctionItem>((draft, build) => {
 	draft.name = parsed;
 	const { name } = draft;
 	draft.name = name;
-	const spelled: string = draft.name.$type === rust.kinds.Identifier ? draft.name.text : draft.name.name;
+	const spelled: string = draft.name.text;
 	const asynchronous: boolean = draft.async;
 	draft.async = !asynchronous;
 	draft.returnType = undefined;
@@ -100,7 +100,7 @@ editTypescript<ArrayLiteral>((draft, build) => {
 editTypescript<Program>((draft) => void draft.statements.splice(0));
 
 editPython<ReturnStatement>((draft, build) => {
-	draft.expressions = build.call({ function: 'f', arguments: [] });
+	draft.expressions = build.call({ callee: 'f', arguments: [] });
 	draft.expressions = undefined;
 });
 editPython<Call>((draft) => {
@@ -169,12 +169,17 @@ engine.build.parameters([part]);
 engine.render(part);
 
 editRust<FunctionItem>((draft) => {
-	if (engine.is.identifier(draft.name)) draft.name.text.trim();
-	if (engine.is.metavariable(draft.name)) draft.name.name.trim();
 	for (const statement of draft.body.statements) {
 		if (engine.is.expressionStatement.withSemi(statement)) statement.$type satisfies typeof rust.kinds.ExpressionStatement;
 		if (engine.is.letDeclaration(statement)) statement.type = undefined;
 	}
+});
+
+editRust<MacroInvocation>((draft) => {
+	const last = draft.callee.$type === rust.kinds.Identifier ? draft.callee : draft.callee.name;
+	if (engine.is.identifier(draft.callee)) draft.callee.text.trim();
+	else void draft.callee.name;
 	// @ts-expect-error a guard tells one part of a union from the others
-	if (engine.is.identifier(draft.name)) void draft.name.name;
+	if (engine.is.identifier(draft.callee)) void draft.callee.name;
+	return last;
 });

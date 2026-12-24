@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import rust from '@sittir/rust';
 import type { PortableBuildTable } from '@sittir/types';
 import { createEngine } from '../src/create-engine.ts';
-import { classifierOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
+import { classifierOf, modifierHolders, modifierHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
 import { portableReader, type PortableCarry } from '../src/portable/read.ts';
 
 const engine = await createEngine(rust, { api: 'strict' });
@@ -16,13 +16,13 @@ const readerOf = (built: PortableBuildTable) =>
 		table: built,
 		classify: classifierOf(rows),
 		factsOf: () => [],
-		flagHolds: (value, flag) => flagHolds(rows, value, flag),
-		flagsOf: (kind) => Object.keys(rows.flags[kind] ?? {}),
+		modifierHolds: (value, flag) => modifierHolds(rows, value, flag),
+		modifiersOf: (kind) => Object.keys(rows.modifiers[kind] ?? {}),
 		textOf: (value) => portableTextOf(rows, value),
 		slotsOf: (node) => slotsOf(rows, node),
 		readSlots: (node, path, flags) => readSlots(rows, node, path, flags),
 		otherTested: (node, path) => otherTested(rows, node, path),
-		flagHolders: (node, flags) => flagHolders(rows, node, flags)
+		modifierHolders: (node, flags) => modifierHolders(rows, node, flags)
 	});
 
 const withoutSlot = (path: string, name: string): PortableBuildTable => {

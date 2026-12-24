@@ -128,6 +128,7 @@ export async function run(options: VocabularyFeaturesOptions = {}): Promise<numb
 		return 0;
 	}
 	if (options.check) {
+		for (const crossing of p.crossings) console.log(`crossing: ${crossing}`);
 		const issues = drift(dir, files);
 		for (const issue of issues) console.error(issue);
 		return issues.length > 0 ? 1 : 0;

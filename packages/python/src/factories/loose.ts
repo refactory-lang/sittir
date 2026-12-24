@@ -124,7 +124,6 @@ export {
 	coerceToPositionalSeparator as buildPositionalSeparator,
 	coerceToKeywordSeparator as buildKeywordSeparator,
 	coerceToSimpleStatementsElements as buildSimpleStatementsElements,
-	coerceToSubjects as buildSubjects,
 	coerceToWithClauseWithItems as buildWithClauseWithItems,
 	coerceToTypes as buildTypes,
 	coerceToArgumentListElements as buildArgumentListElements,
@@ -137,13 +136,13 @@ export {
 	coerceToTypeParamsItems as buildTypeParamsItems,
 	coerceToTuplePatternElements as buildTuplePatternElements,
 	coerceToTupleElements as buildTupleElements,
-	coerceToCaseTuplePattern as buildCaseTuplePattern,
-	coerceToCaseListPattern as buildCaseListPattern,
+	coerceToCaseTuplePatternElements as buildCaseTuplePatternElements,
 	coerceToPrintArguments as buildPrintArguments,
 	coerceToPrintChevronArguments as buildPrintChevronArguments,
 	coerceToPrintStatementChevron as buildPrintStatementChevron,
 	coerceToPrintStatementPlain as buildPrintStatementPlain,
 	coerceToWildcardPattern as buildWildcardPattern,
+	coerceToClassPatternArguments as buildClassPatternArguments,
 	coerceToComprehensionClauses as buildComprehensionClauses,
 	coerceToIntegerHexLong as buildIntegerHexLong,
 	coerceToIntegerHexPlain as buildIntegerHexPlain,
@@ -181,11 +180,17 @@ export {
 	coerceToSuiteInline as buildSuiteInline,
 	coerceToSuiteBlock as buildSuiteBlock,
 	coerceToSuiteEmpty as buildSuiteEmpty,
+	coerceToNamespaceImportDeclaration as buildNamespaceImportDeclaration,
 	coerceToComparisonOperatorComparator as buildComparisonOperatorComparator,
 	coerceToYieldFromClause as buildYieldFromClause,
+	coerceToCaseListPattern as buildCaseListPattern,
+	coerceToCaseTuplePattern as buildCaseTuplePattern,
+	coerceToCaseParenthesizedPattern as buildCaseParenthesizedPattern,
 	coerceToTypeParamTypeVar as buildTypeParamTypeVar,
 	coerceToTypeParamTypeVarTuple as buildTypeParamTypeVarTuple,
 	coerceToTypeParamParamSpec as buildTypeParamParamSpec,
+	coerceToParenthesizedPattern as buildParenthesizedPattern,
+	coerceToNames as buildNames,
 	coerceToStringFragment as buildStringFragment,
 	coerceToEscapeInterpolation as buildEscapeInterpolation,
 	coerceToIndent as buildIndent,
@@ -200,10 +205,9 @@ export {
 	coerceToBlockClassDeclaration as buildBlockClassDeclaration,
 	coerceToSuiteBlockClassDeclaration as buildSuiteBlockClassDeclaration,
 	coerceToDecoratedDefinitionClassDeclaration as buildDecoratedDefinitionClassDeclaration,
-	coerceToNames as buildNames,
 	coerceToBareTuplePattern as buildBareTuplePattern,
-	coerceToRestPattern as buildRestPattern,
-	coerceToMapRestPattern as buildMapRestPattern,
+	coerceToSpreadPattern as buildSpreadPattern,
+	coerceToMapSpreadPattern as buildMapSpreadPattern,
 	coerceToAsPatternTarget as buildAsPatternTarget,
 	coerceToLambdaExpression as buildLambdaExpression,
 	coerceToFormatExpression as buildFormatExpression,
@@ -224,15 +228,14 @@ export const comparisonOperator$seated: Seat<
 	ReturnType<typeof C.coerceToComparisonOperator>
 > = K.comparisonOperator$comparators(C.coerceToComparisonOperator, C.coerceToComparisonOperatorComparator);
 
-export const matchStatement$seated: Seat<
-	T.MatchStatement.LooseArgs,
-	ReturnType<typeof C.coerceToMatchStatement>
-> = K.matchStatement$subject(C.coerceToMatchStatement, C.coerceToSubjects);
-
-export const classPattern$seated: Seat<
-	T.ClassPattern.LooseArgs,
-	ReturnType<typeof C.coerceToClassPattern>
-> = K.classPattern$arguments(C.coerceToClassPattern, C.coerceToListPatternCasePatterns);
+export const execStatement$seated: Seat<
+	T.ExecStatement.LooseArgs,
+	ReturnType<typeof C.coerceToExecStatement>,
+	false,
+	undefined,
+	{},
+	'globals'
+> = K.execStatement$branch(C.coerceToExecStatement);
 
 export const floatPoint$seated: Seat<
 	T.FloatPoint.LooseArgs,

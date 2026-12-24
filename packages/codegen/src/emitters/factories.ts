@@ -50,13 +50,14 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { arrayTypeOf, holdsOwnKind, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, quoteKey, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
+import type { BuilderSurface } from './overlays/module.ts';
+import { arrayTypeOf, defaultArrayKind, holdsOwnKind, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, quoteKey, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { slotResolverKinds } from '../compiler/model/from.ts';
 import type { TypeParameter } from './inputs/types.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
-import { slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, factoryTakesSpreadChildren, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
+import { isHiddenStructuralFactoryKind, slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, factoryTakesSpreadChildren, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
 import { DataConstructors, type DataParam } from './data-constructors.ts';
 import { DraftKindTable } from './draft-kinds.ts';
 import { defaultFormOf, formDefinedProperties, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
@@ -418,8 +419,7 @@ function buildFactoryMapEntries(
 ): MapEntry[] {
 	const mapEntries: MapEntry[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
-		const isHiddenGroup = node.surfaceHidden && !(storageNodeOf(node) instanceof AssembledPunctuation);
-		if (!node.userFacing && !isHiddenGroup) continue;
+		if (!node.userFacing && !isHiddenStructuralFactoryKind(node)) continue;
 		if (!node.rawFactoryName) continue;
 		if (isHiddenPresenceMarker(node) || isNamelessCopy(node)) continue;
 		if (!hasCatalogEntry(kindEntries, kind)) continue;
@@ -1553,9 +1553,17 @@ function looseValueOf(elementType: string): string {
 	return `LooseValue<${elementType}, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>`;
 }
 
-function looseNodeOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	return node.foldedInto === undefined ? `T.${node.typeName}.Loose` : looseValueOf(foldMemberTypeText(node, nodeMap, kindEntries, foldNarrowingsOf(nodeMap, kindEntries), 'T.'));
+function looseSlotOf(elementType: string, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	const array = defaultArrayKind(slot, nodeMap, kindEntries);
+	return looseValueOf(array === undefined ? elementType : `${elementType} | BareArray<T.${array.typeName}>`);
 }
+
+function looseNodeOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], own = `T.${node.typeName}.Loose`): string {
+	return node.foldedInto === undefined ? own : looseValueOf(foldMemberTypeText(node, nodeMap, kindEntries, foldNarrowingsOf(nodeMap, kindEntries), 'T.'));
+}
+
+const looseListOf = (node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string =>
+	looseNodeOf(node, nodeMap, kindEntries, `Admit<T.${node.typeName}> | T.${node.typeName}.LooseConfig`);
 
 function registeredSlotSource(
 	node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>,
@@ -1644,6 +1652,12 @@ function withTrailingOptions(surface: FactorySurface, optionsType: string): Fact
 	};
 }
 
+function seatedElementOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ((row: 'BuildArgs' | 'LooseArgs', own: string, slot: AssembledNonterminal) => string) | undefined {
+	const seated = emittedElementsSeats(node, nodeMap, kindEntries);
+	if (seated.length === 0) return undefined;
+	return (row, own, slot) => `(${[own, ...seated.filter((seat) => slotKindNames(slot).includes(seat.group.kind)).map((seat) => `T.${seat.group.typeName}.${row}[0]`)].join(' | ')})`;
+}
+
 function spreadElementType(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
 	return constructionChildElementType({ children: [slot] }, nodeMap, kindEntries);
 }
@@ -1660,20 +1674,20 @@ function resolveConfigFactorySurface(
 		const looseChild = childElementType({ children: [spreadFacts.slot] }, nodeMap, kindEntries);
 		if (spreadFacts.multiple) {
 			const looseElementOf = (s: AssembledNonterminal): string =>
-				[...new Set([childElementType({ children: [s] }, nodeMap, kindEntries), coercedChildElementType(s, nodeMap, kindEntries)].map(looseValueOf))].join(' | ');
+				[...new Set([childElementType({ children: [s] }, nodeMap, kindEntries), coercedChildElementType(s, nodeMap, kindEntries)].map((type) => looseSlotOf(withHoles(spreadFacts.slot, type), s, nodeMap, kindEntries)))].join(' | ');
 			const { nonEmpty } = spreadFacts;
 			const strictOf = (s: AssembledNonterminal): string => spreadElementType(s, nodeMap, kindEntries);
+			const seated = seatedElementOf(node, nodeMap, kindEntries);
+			const rowLooseElement = (s: AssembledNonterminal): string => (seated === undefined ? looseElementOf(s) : seated('LooseArgs', looseElementOf(s), s));
 			const param = refusingWhole(
 				{
 					label: 'children',
 					optional: false,
 					rest: true,
 					strictType: slotItemsTypeOf(spreadFacts.slot, (s) => withHoles(spreadFacts.slot, nonEmpty ? admitNodes(strictOf(s)) : strictOf(s))),
+					...(seated === undefined ? {} : { rowStrictType: slotItemsTypeOf(spreadFacts.slot, (s) => withHoles(spreadFacts.slot, seated('BuildArgs', admitNodes(strictOf(s)), s))) }),
 					looseType: slotItemsTypeOf(spreadFacts.slot, looseElementOf),
-					rowLooseType:
-						slotMinimum(spreadFacts.slot) === 2
-							? `${slotItemsTypeOf(spreadFacts.slot, looseElementOf)} | [${looseNodeOf(node, nodeMap, kindEntries)}]`
-							: slotItemsTypeOf(spreadFacts.slot, (s) => `${looseNodeOf(node, nodeMap, kindEntries)} | ${looseElementOf(s)}`),
+					rowLooseType: `${slotItemsTypeOf(spreadFacts.slot, rowLooseElement)} | [${looseListOf(node, nodeMap, kindEntries)}]`,
 					...(nonEmpty ? {} : { admitsNodes: true as const })
 				},
 				node,
@@ -1697,7 +1711,7 @@ function resolveConfigFactorySurface(
 				optional: !spreadFacts.required,
 				rest: false,
 				strictType: elementType,
-				looseType: looseValueOf(looseChild),
+				looseType: looseSlotOf(looseChild, spreadFacts.slot, nodeMap, kindEntries),
 				rowLooseType: looseNodeOf(node, nodeMap, kindEntries),
 				rowLooseOptional: !spreadFacts.required || nodeStorage.argumentOptional(nodeMap),
 				admitsNodes: true
@@ -1730,7 +1744,7 @@ function resolveConfigFactorySurface(
 			optional,
 			rest: false,
 			strictType: elemType,
-			looseType: looseValueOf(withNumber(childElementType({ children: [singleField] }, nodeMap, kindEntries))),
+			looseType: looseSlotOf(withNumber(childElementType({ children: [singleField] }, nodeMap, kindEntries)), singleField, nodeMap, kindEntries),
 			rowLooseType: looseNodeOf(node, nodeMap, kindEntries),
 			rowLooseOptional: optional || nodeStorage.argumentOptional(nodeMap),
 			admitsNodes: true
@@ -2353,7 +2367,7 @@ function draftBuildOf(builder: string, { value, items, config = [], settings }: 
 	const options = settings === undefined ? [] : [`{ ${held}...options } as never`];
 	const values =
 		items !== undefined
-			? [`...((slots.${items} ?? []) as ${settings === undefined ? `unknown as Parameters<typeof R.${builder}>` : 'never[]'})`]
+			? [settings === undefined ? `...((slots.${items} ?? []) as unknown as Parameters<typeof R.${builder}>)` : `(slots.${items} ?? []) as never`]
 			: value !== undefined
 				? [`slots.${value} as never`]
 				: config.length === 0 && settings === undefined
@@ -3021,6 +3035,12 @@ export function listOptionKeys(surface: {
 	];
 }
 
+export function loneItemDelimiter(list: AssembledList): { readonly dropped: (items: string, delimiter: string) => string; readonly refusal: string } | undefined {
+	const side = list.singleElementNeedsTrailing ? 'trailing' : list.singleElementNeedsLeading ? 'leading' : undefined;
+	if (side === undefined) return undefined;
+	return { dropped: (items, delimiter) => `${items}.length === 1 && ${delimiter} === Delimiter.None`, refusal: `refuseLoneDelimiter(${asciiJson(list.kind)}, ${asciiJson(side)})` };
+}
+
 const LIST_OPTION_STORAGE_TYPE: Readonly<Record<string, string>> = { separator: 'number', delimiter: 'Delimiter' };
 
 export function listOptionStorageSignatures(surface: Parameters<typeof listOptionKeys>[0]): readonly PropertySignature[] {
@@ -3550,9 +3570,9 @@ export function separatedListSurface(
 	readonly elemType: string;
 	readonly storageElemType: string;
 	readonly strictElemType: string;
-	readonly looseElemTypeForArray: string;
 	readonly elementsType: string;
 	readonly itemsType: string;
+	readonly itemsOver: (surface: BuilderSurface, element: (own: string, slot: AssembledNonterminal) => string) => string;
 	readonly rawElementsType: string;
 	readonly separatorKindUnion: string;
 	readonly candidateKindNames: readonly string[];
@@ -3608,13 +3628,18 @@ export function separatedListSurface(
 		seated ? slotListTypeOf(contentSlot, seat, 'mutable') : arrayTypeOf(nodeStorage.minimum, whole, 'mutable');
 	const storageOf = (slot: AssembledNonterminal): string => fieldElementType(slot, nodeMap, kindEntries);
 	const rawOf = (slot: AssembledNonterminal): string => withAdmittedTypes(storageOf(slot), slot, nodeMap, kindEntries);
+	const looseElemTypeForArray = parenthesizeUnion(looseElemType);
+	const itemsOver = (side: BuilderSurface, element: (own: string, slot: AssembledNonterminal) => string): string =>
+		seated
+			? slotListTypeOf(contentSlot, (slot) => element(side === 'strict' ? admitNodes(rawOf(slot)) : looseSlotOf(storageOf(slot), slot, nodeMap, kindEntries), slot), 'mutable')
+			: itemsTypeOf(nodeStorage.minimum, element(side === 'strict' ? strictElemType : looseSlotOf(looseElemTypeForArray, contentSlot, nodeMap, kindEntries), contentSlot));
 	return {
 		elemType,
 		storageElemType: baseElemType,
 		strictElemType,
-		looseElemTypeForArray: parenthesizeUnion(looseElemType),
 		elementsType: listType(strictElemType, (slot) => admitNodes(rawOf(slot))),
-		itemsType: seated ? slotListTypeOf(contentSlot, (slot) => admitNodes(rawOf(slot)), 'mutable') : itemsTypeOf(nodeStorage.minimum, strictElemType),
+		itemsType: itemsOver('strict', (own) => own),
+		itemsOver,
 		rawElementsType: listType(elemType, rawOf),
 		...listOptionParts(nodeStorage, nodeMap, kindEntries),
 		wrapper,
@@ -3638,21 +3663,23 @@ function listBuiltTypeSurface(
 			: []),
 		...(surface.hasDelimiterOption ? [{ name: 'delimiter', input: delimiterUnionFor(nodeStorage), optional: true, rest: false }] : [])
 	];
-	const seated = emittedElementsSeats(node, nodeMap, kindEntries);
-	const element = (own: string, row: 'BuildArgs' | 'LooseArgs'): string =>
-		`(${[own, ...seated.map((seat) => `T.${seat.group.typeName}.${row}[0]`)].join(' | ')})`;
+	const seated = seatedElementOf(node, nodeMap, kindEntries);
+	const element =
+		(row: 'BuildArgs' | 'LooseArgs') =>
+		(own: string, slot: AssembledNonterminal): string =>
+			seated === undefined ? `(${own})` : seated(row, own, slot);
+	const looseElement = element('LooseArgs');
 	return {
 		mainType: `T.${node.typeName}`,
 		members: [],
 		setters,
-		buildArgs: listRestParamType(nodeStorage.minimum, element(surface.strictElemType, 'BuildArgs'), surface.optionsType, surface.separatorRequired),
+		buildArgs: listRestParamType(surface.itemsOver('strict', element('BuildArgs')), surface.optionsType, surface.separatorRequired),
 		looseArgs: listRestParamType(
-			nodeStorage.minimum,
-			element(nodeStorage.minimum === 2 ? looseValueOf(surface.looseElemTypeForArray) : `${looseNodeOf(node, nodeMap, kindEntries)} | ${looseValueOf(surface.looseElemTypeForArray)}`, 'LooseArgs'),
+			surface.itemsOver('loose', (own, slot) => looseElement([own, ...(surface.wrapper === undefined ? [] : [`T.${surface.wrapper.typeName}.LooseConfig`])].join(' | '), slot)),
 			surface.optionsType,
 			surface.separatorRequired,
-			element(looseValueOf(surface.looseElemTypeForArray), 'LooseArgs'),
-			nodeStorage.minimum === 2 ? `list: ${looseNodeOf(node, nodeMap, kindEntries)}` : undefined
+			undefined,
+			`list: ${looseListOf(node, nodeMap, kindEntries)}`
 		),
 		maxArgs: undefined
 	};
@@ -3672,10 +3699,6 @@ export function withLeadingOptions(optionsType: string, params: readonly Paramet
 	return [{ label: 'options', type: listOptionsParam(optionsType) }, ...params];
 }
 
-export interface KeyedConfigSplit {
-	readonly kind: string;
-	readonly listKey: string;
-}
 
 function leadingOptionsTest(head: string, keys: readonly string[]): string {
 	return (
@@ -3697,33 +3720,12 @@ function optionsGiven({ type, keys }: LeadingOptions, given: GivenOption, curren
 	return `{ ${keys.map((key) => `${key}: ${given(key)} ?? ${current(key)}`).join(', ')} } as ${type}`;
 }
 
-export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args', keyed?: KeyedConfigSplit): string[] {
+export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args'): string[] {
 	const head = `${source}[0]`;
-	const optsFirst = `  const _optsFirst = ${leadingOptionsTest(head, options.keys)};`;
-	if (keyed === undefined) {
-		return [
-			optsFirst,
-			`  const options = (_optsFirst ? (${head} as unknown) : {}) as ${options.type};`,
-			`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
-		];
-	}
-	const tail = '_tail';
-	const reads = options.keys.flatMap((key, at) => [
-		`  const _own${at} = _keyed === undefined ? undefined : (_keyed as Record<string, unknown>)[${asciiJson(key)}];`,
-		`  const _held${at} = (_options as Record<string, unknown> | undefined)?.[${asciiJson(key)}];`,
-		`  if (_own${at} !== undefined && _held${at} !== undefined) throw new TypeError(${asciiJson(`${keyed.kind}: ${key} given twice, in the options and in the config`)});`
-	]);
-	const merged = options.keys.map((key, at) => `  if (_own${at} !== undefined) _merged[${asciiJson(key)}] = _own${at}; else if (_held${at} !== undefined) _merged[${asciiJson(key)}] = _held${at};`);
 	return [
-		optsFirst,
-		`  const ${tail} = (_optsFirst ? ${source}.slice(1) : ${source}) as readonly unknown[];`,
-		`  const _keyed = ${tail}.length === 1 && typeof ${tail}[0] === 'object' && ${tail}[0] !== null && !Array.isArray(${tail}[0]) && !isNodeValue(${tail}[0]) && ${asciiJson(keyed.listKey)} in (${tail}[0] as object) ? ${tail}[0] : undefined;`,
-		`  const _options = _optsFirst ? ${head} : undefined;`,
-		...reads,
-		`  const _merged: Record<string, unknown> = {};`,
-		...merged,
-		`  const options = (_keyed === undefined ? (_optsFirst ? ${head} : {}) : _merged) as ${options.type};`,
-		`  const ${restName} = ${tail} as unknown as ${restType};`
+		`  const _optsFirst = ${leadingOptionsTest(head, options.keys)};`,
+		`  const options = (_optsFirst ? (${head} as unknown) : {}) as ${options.type};`,
+		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
 	];
 }
 
@@ -3795,14 +3797,14 @@ function emitSeparatedListFactory(
 		}
 		sideHead.push('  const _separator = options.separator;');
 	}
-	const soleTrailing = hasDelimiterOption && nodeStorage.singleElementNeedsTrailing;
+	const lone = loneItemDelimiter(nodeStorage);
 	if (hasDelimiterOption) {
 		sideHead.push('  const _delimiter = options.delimiter;');
 	}
 	const dataHead = [
 		...contentHead,
 		...sideHead,
-		...(soleTrailing ? [`  if (elements.length === 1 && _delimiter === Delimiter.None) throw new Error('${node.kind}: one element always spells its trailing separator, so its delimiter is never None');`] : [])
+		...(lone === undefined ? [] : [`  if (${lone.dropped('elements', '_delimiter')}) ${lone.refusal};`])
 	];
 	const dataParams: readonly DataParam[] = [
 		{ name: 'elements', type: elementsType },
@@ -3823,13 +3825,12 @@ function emitSeparatedListFactory(
 		const kindMembers = objectMembersOf(node.typeName);
 		const view = listSelfViewParts(plan.viewPlan!, plan.viewPlan!.hoisted ? { elements: contentStorageKey } : { key: contentStorageKey }, contentAccessorName, 'factory', fn, kindMembers);
 		const impl = hasOptions ? `_${fn}` : fn;
-		const copies = backend.name === 'records' && canonical !== undefined && hasOptions && !soleTrailing;
+		const copies = backend.name === 'records' && canonical !== undefined && hasOptions && lone === undefined;
 		const optionsSet = (option: string): Pick<SetterEntry, 'body' | 'reads'> =>
 			copies
 				? { body: `${impl}$set(node, ${asciiJson(option)}, { ${option}: v })`, reads: [] }
 				: { body: backend.name === 'records' ? `${impl}$patch(node, elements, { ...options, ${option}: v })` : `${fn}({ ...options, ${option}: v }, ...elements)`, reads: ['elements', 'options'] };
-		const resets = (items: string): string => `${items}.length === 1 && options.delimiter === Delimiter.None`;
-		const carriedOf = (items: string): string => (soleTrailing ? `(${resets(items)} ? { ...options, delimiter: undefined } : options)` : 'options');
+		const carriedOf = (items: string): string => (lone === undefined ? 'options' : `(${lone.dropped(items, 'options.delimiter')} ? { ...options, delimiter: undefined } : options)`);
 		const setTo = (items: string, options: string | undefined): string =>
 			backend.name !== 'records'
 				? `${fn}(${options === undefined ? '' : `${options}, `}...${items})`
@@ -3841,7 +3842,7 @@ function emitSeparatedListFactory(
 		const led: LeadingOptions | undefined = hasOptions ? { type: optionsType, keys: listOptionKeys(surface) } : undefined;
 		const contentWith = (items: string, given: GivenOption): string => {
 			const current = (key: string): string =>
-				copies ? `(listSettingsOf(node) as ${optionsType} | undefined)?.${key}` : soleTrailing && key === 'delimiter' ? `(${resets(items)} ? undefined : options.delimiter)` : `options.${key}`;
+				copies ? `(listSettingsOf(node) as ${optionsType} | undefined)?.${key}` : lone !== undefined && key === 'delimiter' ? `(${lone.dropped(items, 'options.delimiter')} ? undefined : options.delimiter)` : `options.${key}`;
 			return setTo(items, optionsGiven(led!, given, current));
 		};
 		const contentSet = leadingOptionsSet(led, contentSetOf, contentWith);
@@ -4255,7 +4256,7 @@ function objectLeafViewOf(typeName: string): string {
 	return `${objectMembersOf(typeName)}$view`;
 }
 
-const OBJECT_MEMBER_VALUES = ['HANDLE', 'SELF', 'takeRoute', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
+const OBJECT_MEMBER_VALUES = ['HANDLE', 'SELF', 'takeRoute', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];
+const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];

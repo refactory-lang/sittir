@@ -14,7 +14,7 @@ import { DELIMITER_IMPORT, collectAliasTargetToSourceMap, isMultiple, finalSeatO
 import { isSlotBearingCompound } from '../compiler/model/shared.ts';
 import { formDefinedProperties } from '../compiler/model/refine-forms.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
-import { setAcrossArms, itemsOptionsOf, leadingOptionsSet, type GivenOption, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, objectMembersOf, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
+import { setAcrossArms, itemsOptionsOf, leadingOptionsSet, type GivenOption, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, loneItemDelimiter, objectMembersOf, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
 import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
 import { errorKindEntry, kindEnumEntryOf, kindIdRef } from './kind-discriminant.ts';
 import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -640,10 +640,14 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 	if (node.kindEntry === undefined) return [];
 	const kindId = kindIdRef(kindEnumEntryOf(node.kindEntry, kindEntries));
 	const itemsOptions = itemsOptionsOf(node, nodeMap, kindEntries);
-	const optionStore = (key: string, given: GivenOption): string => {
+	const lone = nodeStorage instanceof AssembledList ? loneItemDelimiter(nodeStorage) : undefined;
+	const optionStore = (key: string, items: string, given?: GivenOption): string => {
 		const slot = nodeStorage.slots.find((option) => option.propertyName === key);
 		const storage = slot?.storageKey ?? `_${key}`;
-		const value = `${given(key)} ?? data.${storage}`;
+		const rule = key === 'delimiter' ? lone : undefined;
+		const kept = rule === undefined ? `data.${storage}` : `(${rule.dropped(items, `data.${storage}`)} ? undefined : data.${storage})`;
+		const set = given === undefined || rule === undefined ? given?.(key) : `(${rule.dropped(items, given(key))} ? ${rule.refusal} : ${given(key)})`;
+		const value = set === undefined ? kept : `${set} ?? ${kept}`;
 		return `${storage}: ${slot === undefined ? value : admittedSlot(kindId, key, value)}`;
 	};
 	return nodeStorage.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
@@ -664,8 +668,8 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 				params: `...v: ${restType}`,
 				body: leadingOptionsSet(
 					itemsOptions?.slot === f ? itemsOptions.options : undefined,
-					(items) => itemsSet(items, ''),
-					(items, given) => itemsSet(items, itemsOptions!.options.keys.map((key) => `, ${optionStore(key, given)}`).join('')),
+					(items) => itemsSet(items, lone === undefined ? '' : `, ${optionStore('delimiter', items)}`),
+					(items, given) => itemsSet(items, itemsOptions!.options.keys.map((key) => `, ${optionStore(key, items, given)}`).join('')),
 					'v'
 				)
 			};
@@ -700,10 +704,14 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 
 function listOptionSetters(node: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
 	const surface = separatedListSurface(node, nodeMap, kindEntries);
+	const nodeStorage = storageNodeOf(node);
+	const lone = loneItemDelimiter(nodeStorage);
+	const items = `storedElements(data.${canonicalSeparatedListField(nodeStorage).storageKey})`;
+	const stored = (key: string): string => (key === 'delimiter' && lone !== undefined ? `${lone.dropped(items, 'v')} ? ${lone.refusal} : v` : 'v');
 	return listOptionKeys(surface).map((key) => ({
 		name: key,
 		params: `v: NonNullable<(${surface.optionsType})[${asciiJson(key)}]>`,
-		body: `wrap${node.typeName}({ ...$edited(data), _${key}: v }, tree)`
+		body: `wrap${node.typeName}({ ...$edited(data), _${key}: ${stored(key)} }, tree)`
 	}));
 }
 
@@ -908,7 +916,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		const lines: string[] = [
 			GENERATED_HEADER,
 			'',
-			`import { ${['restItems', 'fillsSlot', 'refuseLostArm', 'admitSplicedEnvelope', 'admitSlot', 'markEdited as $edited', 'RECEIVER', 'carryParsedTree', 'indexOf', 'hydrateWith', 'hydrateSlotWith', 'hydrateSlotsWith', 'inTreeEngine', 'currentHandle', 'listSlotWith', 'hoistedWith', 'listElementsHop', 'wrapHoisted', 'isNodeOfKind', 'wholeOr', 'elementsWith', 'seatWith', 'groupField', 'LIST_METHODS', 'listIterator', 'listItems', 'holdReadItems', 'listSeparatorOf', 'listSeparator', 'storedElements', 'ownerView', 'ownerRead', 'ownerElements', 'isCoordinate', 'readNode', 'listOption', 'checkDelimited', ...(anyShapes(this.#ctx.nodeMap, this.#kindEntries) ? ['hasSlot'] : []), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'SOURCE', 'Source', 'TREE', 'treeTokenOf', 'queryOf', 'snapshotOf', 'HANDLE', 'SELF', 'takeRoute', 'INPUT', 'READ_TREE', 'WITH', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', ...triviaInnerImports(this.#ctx), 'objectRender', 'objectEngine', 'objectQuery', 'objectText', 'textOf', 'isRecordPosition', 'positionWords', 'recordSlot', 'recordPresent', 'recordCount', 'countStorage', 'recordFlag', 'childSlot', 'childItems', 'recordLength', 'recordDelimiter', 'rowData', 'rowOf', 'rowWith', 'handleTrivia', 'handleRender', 'handleSave', 'handleToString', 'handleEngine', 'handleDispose', 'handleQuery', 'handleSnapshot', 'hoistRead', ...blankArmImports(this.#ctx.nodeMap), ...spelledReadImports(this.#ctx.nodeMap)].join(', ')} } from '@sittir/common/utils';`,
+			`import { ${['restItems', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'admitSplicedEnvelope', 'admitSlot', 'markEdited as $edited', 'RECEIVER', 'carryParsedTree', 'indexOf', 'hydrateWith', 'hydrateSlotWith', 'hydrateSlotsWith', 'inTreeEngine', 'currentHandle', 'listSlotWith', 'hoistedWith', 'listElementsHop', 'wrapHoisted', 'isNodeOfKind', 'wholeOr', 'elementsWith', 'seatWith', 'groupField', 'LIST_METHODS', 'listIterator', 'listItems', 'holdReadItems', 'listSeparatorOf', 'listSeparator', 'storedElements', 'ownerView', 'ownerRead', 'ownerElements', 'isCoordinate', 'readNode', 'listOption', 'checkDelimited', ...(anyShapes(this.#ctx.nodeMap, this.#kindEntries) ? ['hasSlot'] : []), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'SOURCE', 'Source', 'TREE', 'treeTokenOf', 'queryOf', 'snapshotOf', 'HANDLE', 'SELF', 'takeRoute', 'INPUT', 'READ_TREE', 'WITH', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', ...triviaInnerImports(this.#ctx), 'objectRender', 'objectEngine', 'objectQuery', 'objectText', 'textOf', 'isRecordPosition', 'positionWords', 'recordSlot', 'recordPresent', 'recordCount', 'countStorage', 'recordFlag', 'childSlot', 'childItems', 'recordLength', 'recordDelimiter', 'rowData', 'rowOf', 'rowWith', 'handleTrivia', 'handleRender', 'handleSave', 'handleToString', 'handleEngine', 'handleDispose', 'handleQuery', 'handleSnapshot', 'hoistRead', ...blankArmImports(this.#ctx.nodeMap), ...spelledReadImports(this.#ctx.nodeMap)].join(', ')} } from '@sittir/common/utils';`,
 			"import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';",
 			"import type { ParsedRoot } from '@sittir/common/engine';",
 			"import type { Admit, AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@sittir/types';",
@@ -993,6 +1001,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			'restItems',
 			'fillsSlot',
 			'refuseLostArm',
+			'refuseLoneDelimiter',
 			'admitSlot',
 			'listSlotWith',
 			'hoistedWith',

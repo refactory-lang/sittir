@@ -9,7 +9,7 @@ import type {
 	WireNode
 } from '@sittir/types';
 import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
-import { alignedItems, asReadOutput, coordinateIndex, coordinateOf, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, type ReadOutput, refuseReleasedCoordinate, type SourceIdentity, standFor } from './node-data.ts';
+import { asReadOutput, coordinateIndex, coordinateOf, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, nodeKey, type ReadOutput, refuseReleasedCoordinate, type SourceIdentity, isUnitItem, standFor, unitPlaces } from './node-data.ts';
 import { decodeTree, isCoordinate } from './read.ts';
 import { mintTreeToken, registerTree, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './read.ts';
@@ -413,6 +413,10 @@ export type BuiltPlaceRow =
 	| readonly [word: number, run: boolean, storageKey: string];
 
 type CellPlace = Extract<BuiltPlaceRow, readonly [number, boolean, string]>;
+
+function heldBy(cell: RecordCell): number | undefined {
+	return cell.form === 'child' ? cell.at : cell.form === 'leaf' || cell.form === 'text' ? cell.text : undefined;
+}
 
 function isCellPlace(row: BuiltPlaceRow): row is CellPlace {
 	return row.length === 3 && typeof row[0] === 'number' && typeof row[1] === 'boolean';
@@ -1246,6 +1250,11 @@ export class Arena {
 		standFor(view, this.#sourceOfBuilt(start.at));
 	}
 
+	/** The key (`nodeKey`) of the node a read left in this arena that the record at `at` was rebuilt from; `undefined` for a read's own record and for one built anew. */
+	rebuiltFrom(at: number): number | undefined {
+		return this.parsed(at) ? undefined : this.#sourceOfBuilt(at)?.index;
+	}
+
 	#sourceOfBuilt(at: number): SourceIdentity | undefined {
 		const { nodeId } = this.format;
 		const side = sideUnderRows(this, this.words(at, 2)[wordOf(at, this.format) + 1]!);
@@ -1254,8 +1263,7 @@ export class Arena {
 		const { holder, span } = named;
 		const site = named.site === 0 ? undefined : unpackedSite(named.site, nodeId);
 		const held = site === undefined ? undefined : this.#cellAt(holder, this.#cellPlace(this.kindAt(holder), site[0]), site[1]);
-		const coordinate = { $node: holder, ...(site === undefined ? {} : { $site: site }) } as unknown as NodeCoordinate;
-		return { token: this.token, index: coordinateIndex(coordinate, nodeId), span, kind: held?.form === 'leaf' ? held.kind : this.kindAt(holder) } as SourceIdentity;
+		return { token: this.token, index: nodeKey(holder, named.site, nodeId), span, kind: held?.form === 'leaf' ? held.kind : this.kindAt(holder) } as SourceIdentity;
 	}
 
 	#heldIn(at: number, words: ChunkWords): boolean {
@@ -2345,21 +2353,26 @@ export class Arena {
 	}
 
 	#realignedSites(from: number, to: number, place: CellPlace, sites: EditableRows['sites'], origins: ReadonlyMap<number, number> | undefined): EditableRows['sites'] {
-		if (!sites.some(([key]) => this.#holdsUnit(from, place, siteOfKey(key, this.format).item))) return [];
-		const aligned = alignedItems(this.#identitiesAt(from, place), this.#identitiesAt(to, place, origins));
+		const held = this.#itemsAt(from, place);
+		if (!sites.some(([key]) => isUnitItem(held[siteOfKey(key, this.format).item]))) return [];
+		const own = (item: RecordCell): number | undefined => {
+			const at = heldBy(item);
+			return at === undefined ? undefined : (origins?.get(at) ?? at);
+		};
+		const source = (item: RecordCell): number | undefined => (item.form === 'child' ? this.rebuiltFrom(own(item)!) : undefined) ?? own(item);
+		const places = unitPlaces(this.#itemsAt(to, place), held, { own, source });
 		return sites.flatMap(([key, cell]) => {
 			const { word, item, side } = siteOfKey(key, this.format);
-			const at = this.#holdsUnit(from, place, item) ? aligned.get(item) : undefined;
+			const at = places.get(item);
 			return at === undefined ? [] : [[siteKey(word, at, side, this.format)!, cell] as const];
 		});
 	}
 
-	#identitiesAt(at: number, [word, run]: CellPlace, origins?: ReadonlyMap<number, number>): readonly unknown[] {
+	#itemsAt(at: number, [word, run]: CellPlace): readonly (RecordCell | number)[] {
 		const cell = this.words(at, word + 1)[wordOf(at, this.format) + word]!;
 		return Array.from(run ? this.#rowCells(cell) : [cell], (held) => {
 			const item = decodeCell(this, held);
-			if (item.form === 'unit') return item.kind;
-			return item.form === 'child' ? -(origins?.get(item.at) ?? item.at) : item.form === 'leaf' ? -item.text : undefined;
+			return item.form === 'unit' ? item.kind : item;
 		});
 	}
 

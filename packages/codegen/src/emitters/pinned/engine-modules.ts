@@ -819,8 +819,8 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 		...bound.flatMap(({ table }) => [
 			pair('portable', id('rows')),
 			pair('portableBuild', lambda([], loaded(table, dot(id('m'), 'build')))),
-			'queryFlags',
-			'querySlotFlags'
+			'queryModifiers',
+			'querySlotModifiers'
 		])
 	);
 	const root = t.program({
@@ -834,8 +834,8 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 				imported(
 					surface,
 					specifier('rows'),
-					specifier('queryFlags'),
-					specifier('querySlotFlags'),
+					specifier('queryModifiers'),
+					specifier('querySlotModifiers'),
 					typeSpecifier('PortableIs'),
 					typeSpecifier('PortableKinds')
 				)

@@ -5,10 +5,10 @@ import { holdsKinds } from '../../src/language.ts';
 
 export const IDENTITY: QueryHooks['membership'] = { isMember: (kind, type) => kind === type, membersOf: (kind) => [kind] };
 
-type FlagTables = Pick<QueryHooks, 'queryFlags' | 'querySlotFlags'>;
+type ModifierTables = Pick<QueryHooks, 'queryModifiers' | 'querySlotModifiers'>;
 
 /** The descendants view of a node on an empty synthetic tree that records each walk, with kinds named `kind_<id>`; a walk of it ends after `calls` calls. */
-export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY, flags: FlagTables = { queryFlags: {}, querySlotFlags: {} }, calls = 1) {
+export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY, flags: ModifierTables = { queryModifiers: {}, querySlotModifiers: {} }, calls = 1) {
 	const walks: DescendantWalk[] = [];
 	const node = { $type: 0, $_layout: { at: { $treeHandle: 1, $span: { start: 0, end: 0 }, $type: 0 } } } as const;
 	const token = mintTreeToken(1);

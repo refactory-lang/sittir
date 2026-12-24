@@ -88,9 +88,16 @@ export function buildAttributeTargetSpecifier(text: string): LeafLiteral<T.Attri
 	) as unknown as LeafLiteral<T.AttributeTargetSpecifier.Bound['$type']>;
 }
 
-export function buildNamespaceDeclaration(config: T.NamespaceDeclaration.Config): T.NamespaceDeclaration.Bound {
-	const { _name, _body } = D.buildNamespaceDeclaration$data(config, buildDeclarationList);
-	return stageNode(TSKindId.NamespaceDeclaration as const, { _name, _body }) as unknown as T.NamespaceDeclaration.Bound;
+export function buildNamespaceDeclaration(
+	config: T.NamespaceDeclaration.Config,
+	options?: T.NamespaceDeclaration.Options
+): T.NamespaceDeclaration.Bound {
+	const { _name, _body, _terminator } = D.buildNamespaceDeclaration$data(config, options, buildDeclarationList);
+	return stageNode(TSKindId.NamespaceDeclaration as const, {
+		_name,
+		_body,
+		_terminator
+	}) as unknown as T.NamespaceDeclaration.Bound;
 }
 
 export function buildFileScopedNamespaceDeclaration(
@@ -194,7 +201,7 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 		_base_list,
 		_type_parameter_constraints_clause,
 		_declaration_list_body
-	} = D.buildInterfaceDeclaration$data(config, buildTypeParameterList);
+	} = D.buildInterfaceDeclaration$data(config, buildTypeParameterList, buildBaseList);
 	return stageNode(TSKindId.InterfaceDeclaration as const, {
 		_attribute_lists,
 		_modifier,
@@ -275,9 +282,12 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 	}) as unknown as T.TypeParameter.Bound;
 }
 
-export function buildBaseList(config: Partial<T.BaseList.Config> = {}): T.BaseList.Bound {
-	const { _type, _argument_list } = D.buildBaseList$data(config);
-	return stageNode(TSKindId.BaseList as const, { _type, _argument_list }) as unknown as T.BaseList.Bound;
+export function buildBaseList(...args: unknown[]): T.BaseList.Bound {
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
+		Admit<T.Type | T.PrimaryConstructorBaseType>
+	>;
+	const { _type } = D.buildBaseList$data(children);
+	return stageNode(TSKindId.BaseList as const, { _type }) as unknown as T.BaseList.Bound;
 }
 
 export function buildTypeParameterConstraintsClause(
@@ -2833,10 +2843,13 @@ export function buildTypeParameterConstraintDefault(
 }
 
 export function buildEnumDeclarationWithBody(
-	config: T.EnumDeclarationWithBody.Config
+	config: T.EnumDeclarationWithBody.Config,
+	options?: T.EnumDeclarationWithBody.Options
 ): T.EnumDeclarationWithBody.Bound {
-	const { _attribute_lists, _modifier, _name, _base_list, _body } = D.buildEnumDeclarationWithBody$data(
+	const { _attribute_lists, _modifier, _name, _base_list, _body, _terminator } = D.buildEnumDeclarationWithBody$data(
 		config,
+		options,
+		buildBaseList,
 		buildEnumMemberDeclarationList,
 		buildEnumMemberDeclarationListElements
 	);
@@ -2845,14 +2858,18 @@ export function buildEnumDeclarationWithBody(
 		_modifier,
 		_name,
 		_base_list,
-		_body
+		_body,
+		_terminator
 	}) as unknown as T.EnumDeclarationWithBody.Bound;
 }
 
 export function buildEnumDeclarationWithoutBody(
 	config: T.EnumDeclarationWithoutBody.Config
 ): T.EnumDeclarationWithoutBody.Bound {
-	const { _attribute_lists, _modifier, _name, _base_list } = D.buildEnumDeclarationWithoutBody$data(config);
+	const { _attribute_lists, _modifier, _name, _base_list } = D.buildEnumDeclarationWithoutBody$data(
+		config,
+		buildBaseList
+	);
 	return stageNode(TSKindId.EnumDeclarationWithoutBody as const, {
 		_attribute_lists,
 		_modifier,
@@ -2864,44 +2881,50 @@ export function buildEnumDeclarationWithoutBody(
 export function buildDeclarationListBodyWithBody(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildDeclarationListBodyWithBody(
-			(buildDeclarationList as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
-				typeof _buildDeclarationListBodyWithBody
-			>[0]
+			buildDeclarationList() as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+			args[1] as never
 		);
 	}
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildDeclarationListBodyWithBody(args[0] as Parameters<typeof _buildDeclarationListBodyWithBody>[0]);
+	if (args[0] === undefined) {
+		return _buildDeclarationListBodyWithBody(
+			args[0] as unknown as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+			args[1] as never
+		);
 	}
-	const built =
+	const prebuilt =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
 		(args[0] as { $type?: unknown }).$type === (TSKindId.DeclarationList as const);
-	const builtSelf =
+	if (
+		args.slice(1).some((arg) => arg !== undefined) &&
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.DeclarationListBodyWithBody as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
+		(args[0] as { $type?: unknown }).$type === (TSKindId.DeclarationListBodyWithBody as const)
 	) {
 		throw new TypeError(
 			'DeclarationListBodyWithBody: a built node carries its own options; pass them when the node is built'
 		);
 	}
-	return built && args[1] === undefined
-		? _buildDeclarationListBodyWithBody(args[0] as Parameters<typeof _buildDeclarationListBodyWithBody>[0])
+	return prebuilt
+		? _buildDeclarationListBodyWithBody(
+				args[0] as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+				args[1] as never
+			)
 		: _buildDeclarationListBodyWithBody(
-				(buildDeclarationList as (...a: unknown[]) => unknown)(...args) as Parameters<
+				(buildDeclarationList as (...a: unknown[]) => unknown)(args[0]) as Parameters<
 					typeof _buildDeclarationListBodyWithBody
-				>[0]
+				>[0],
+				args[1] as never
 			);
 }
-function _buildDeclarationListBodyWithBody(value?: Admit<T.DeclarationList>): T.DeclarationListBodyWithBody.Bound {
-	const { _body } = D.buildDeclarationListBodyWithBody$data(value);
+function _buildDeclarationListBodyWithBody(
+	value?: Admit<T.DeclarationList>,
+	options?: T.DeclarationListBodyWithBody.Options
+): T.DeclarationListBodyWithBody.Bound {
+	const { _body, _terminator } = D.buildDeclarationListBodyWithBody$data(value, options);
 	return stageNode(TSKindId.DeclarationListBodyWithBody as const, {
-		_body
+		_body,
+		_terminator
 	}) as unknown as T.DeclarationListBodyWithBody.Bound;
 }
 
@@ -2943,8 +2966,6 @@ export function buildUsingDirectiveAlias(config: T.UsingDirectiveAlias.Config): 
 	const { _name, _type } = D.buildUsingDirectiveAlias$data(config);
 	return stageNode(TSKindId.UsingDirectiveAlias as const, { _name, _type }) as unknown as T.UsingDirectiveAlias.Bound;
 }
-
-export const buildOptionalSemi: TSKindId.OptionalSemi = TSKindId.OptionalSemi;
 
 export function buildInterpolationRegularStart(text: string): LeafLiteral<T.InterpolationRegularStart.Bound['$type']> {
 	return stageLeaf(
@@ -3300,7 +3321,11 @@ export const draftKinds: DraftKinds = {
 		properties: { attributes: { via: [[TSKindId.Attributes, 'items']] } }
 	},
 	[TSKindId.NamespaceDeclaration]: {
-		build: (slots) => R.buildNamespaceDeclaration({ name: slots._name, body: slots._body } as never),
+		build: (slots, options) =>
+			R.buildNamespaceDeclaration(
+				{ name: slots._name, body: slots._body } as never,
+				{ terminator: slots._terminator, ...options } as never
+			),
 		properties: { body: { via: [[TSKindId.DeclarationList, 'declarations']] } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'NamespaceDeclaration.name')
@@ -3381,7 +3406,10 @@ export const draftKinds: DraftKinds = {
 			} as never),
 		many: ['attributeLists', 'modifiers', 'typeParameterConstraintsClauses'],
 		units: ['declarationListBody'],
-		properties: { typeParameters: { via: [[TSKindId.TypeParameterList, 'typeParameters']] } },
+		properties: {
+			typeParameters: { via: [[TSKindId.TypeParameterList, 'typeParameters']] },
+			baseList: { via: [[TSKindId.BaseList, 'types']] }
+		},
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'InterfaceDeclaration.name')
 	},
@@ -3446,8 +3474,8 @@ export const draftKinds: DraftKinds = {
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'TypeParameter.name')
 	},
 	[TSKindId.BaseList]: {
-		build: (slots) => R.buildBaseList({ types: slots._type, argumentList: slots._argument_list } as never),
-		many: ['types', 'argumentList'],
+		build: (slots) => R.buildBaseList(...((slots._type ?? []) as unknown as Parameters<typeof R.buildBaseList>)),
+		many: ['types'],
 		units: ['types']
 	},
 	[TSKindId.TypeParameterConstraintsClause]: {
@@ -4813,7 +4841,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.Attributes]: {
 		build: (slots, options) =>
-			R.buildAttributes({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildAttributes({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: {
@@ -4829,7 +4857,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildEnumMemberDeclarationListElements(
 				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
+				(slots._item ?? []) as never
 			),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
@@ -4837,7 +4865,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.Arguments]: {
 		build: (slots, options) =>
-			R.buildArguments({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildArguments({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: {
@@ -4871,10 +4899,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ListPatternElements]: {
 		build: (slots, options) =>
-			R.buildListPatternElements(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildListPatternElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
@@ -4882,7 +4907,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.Subpatterns]: {
 		build: (slots, options) =>
-			R.buildSubpatterns({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildSubpatterns({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: {
@@ -4896,10 +4921,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.SwitchExpressionArms]: {
 		build: (slots, options) =>
-			R.buildSwitchExpressionArms(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildSwitchExpressionArms({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
@@ -4908,7 +4930,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildAnonymousObjectMemberDeclarators(
 				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
+				(slots._item ?? []) as never
 			),
 		many: ['items'],
 		units: ['items'],
@@ -4917,10 +4939,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.CollectionElements]: {
 		build: (slots, options) =>
-			R.buildCollectionElements(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildCollectionElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		properties: { items: { each: [[TSKindId.CollectionElement, 'content']] } },
@@ -4928,7 +4947,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.Expressions]: {
 		build: (slots, options) =>
-			R.buildExpressions({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildExpressions({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
@@ -4936,10 +4955,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.WithInitializers]: {
 		build: (slots, options) =>
-			R.buildWithInitializers(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildWithInitializers({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
@@ -5036,16 +5052,20 @@ export const draftKinds: DraftKinds = {
 		units: ['content']
 	},
 	[TSKindId.EnumDeclarationWithBody]: {
-		build: (slots) =>
-			R.buildEnumDeclarationWithBody({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
-				name: slots._name,
-				baseList: slots._base_list,
-				body: slots._body
-			} as never),
+		build: (slots, options) =>
+			R.buildEnumDeclarationWithBody(
+				{
+					attributeLists: slots._attribute_lists,
+					modifiers: slots._modifier,
+					name: slots._name,
+					baseList: slots._base_list,
+					body: slots._body
+				} as never,
+				{ terminator: slots._terminator, ...options } as never
+			),
 		many: ['attributeLists', 'modifiers'],
 		properties: {
+			baseList: { via: [[TSKindId.BaseList, 'types']] },
 			body: {
 				via: [
 					[TSKindId.EnumMemberDeclarationList, 'elements'],
@@ -5070,6 +5090,7 @@ export const draftKinds: DraftKinds = {
 				baseList: slots._base_list
 			} as never),
 		many: ['attributeLists', 'modifiers'],
+		properties: { baseList: { via: [[TSKindId.BaseList, 'types']] } },
 		name: (text) =>
 			wordAt(
 				text,
@@ -5079,7 +5100,8 @@ export const draftKinds: DraftKinds = {
 			)
 	},
 	[TSKindId.DeclarationListBodyWithBody]: {
-		build: (slots) => R.buildDeclarationListBodyWithBody(slots._body as never),
+		build: (slots, options) =>
+			R.buildDeclarationListBodyWithBody(slots._body as never, { terminator: slots._terminator, ...options } as never),
 		properties: { body: { via: [[TSKindId.DeclarationList, 'declarations']] } }
 	},
 	[TSKindId.TypeArgumentListUnbound]: {

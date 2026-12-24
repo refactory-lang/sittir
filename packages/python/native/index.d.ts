@@ -144,6 +144,24 @@ export declare function arenaBump(engine: object, address: number, more: number)
 export declare function arenaBytes(engine: object, least: number): { chunk: number; allocation: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
 
 /**
+ * r" Copies what each pair of `batch` names, a cell and its form, a
+ * r" record's (`held` 0) or a run's (1), with every record, run and
+ * r" side record builders placed under it, and puts the copy's cell
+ * r" in its source's place. `tail` says where to write: the words
+ * r" chunk builders append to, its first free word, how many of its
+ * r" blocks are ranked, and 1 for a batch that goes on; the word and
+ * r" the blocks are moved on past what the call placed. Answers 0
+ * r" once every copy is whole, else the words the next entry needs:
+ * r" the same batch then goes on in a chunk with that room, and for
+ * r" `longRunWords` or more in one of just that length. A cell whose
+ * r" copy is not begun is 0, and each other holds a count, also when
+ * r" the call refuses a batch of an odd length, an unknown form or a
+ * r" released record. An engine already disposed refuses, the batch
+ * r" left as it was.
+ */
+export declare function arenaCopy(engine: object, batch: Uint32Array, tail: Uint32Array): number
+
+/**
  * r" `descendants` for a node a read left records of in the built
  * r" arena: `from` names it past the call (JSON, see
  * r" `query::NamedAddress`), and the batch names each node it

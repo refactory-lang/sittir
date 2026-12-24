@@ -799,13 +799,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('base_list', () => {
 		it('factory produces correct type', () => {
-			const node = ir.baseList({});
+			const node = ir.baseList(TSKindId.ImplicitType as never);
 			expect(node.$type).toBe(TSKindId.BaseList);
 			expectBuiltNode(node);
 		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.baseList({});
-			expect(() => node.$render!()).not.toThrow();
+		it('render produces non-empty string', () => {
+			const node = ir.baseList(TSKindId.ImplicitType as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('var');
 		});
 	});
 
@@ -6066,12 +6068,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('optional_semi', () => {
-		it('is the kind id', () => {
-			expect(ir.optionalSemi).toBe(TSKindId.OptionalSemi);
 		});
 	});
 

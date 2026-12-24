@@ -61,7 +61,7 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 						code: 'reserved-slot-name',
 						ownerKind: node.kind,
 						slotName: slot.name,
-						message: `${node.kind}'s slot ${slot.name} is read as \`${RECORDER_FLAG_KEY}\`, which a where condition reserves for flags`,
+						message: `${node.kind}'s slot ${slot.name} is read as \`${RECORDER_FLAG_KEY}\`, which a where condition reserves for modifiers`,
 						proposal: `name the field something else in the grammar layer: field('<name>', ...)`
 					});
 				const number = numbers.get(slot.storageName);

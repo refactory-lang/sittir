@@ -240,11 +240,11 @@ export function buildArgumentList(...args: unknown[]): T.ArgumentList.Bound {
 }
 
 export function buildMethodReference(config: T.MethodReference.Config): T.MethodReference.Bound {
-	const { _content, _type_arguments, _name } = D.buildMethodReference$data(config);
+	const { _content, _type_arguments, _method } = D.buildMethodReference$data(config);
 	return stageNode(TSKindId.MethodReference as const, {
 		_content,
 		_type_arguments,
-		_name
+		_method
 	}) as unknown as T.MethodReference.Bound;
 }
 
@@ -561,13 +561,13 @@ export function buildEnhancedForStatement(config: T.EnhancedForStatement.Config)
 }
 
 export function buildMarkerAnnotation(value: Admit<T.Identifier | T.ScopedIdentifier>): T.MarkerAnnotation.Bound {
-	const { _name } = D.buildMarkerAnnotation$data(value);
-	return stageNode(TSKindId.MarkerAnnotation as const, { _name }) as unknown as T.MarkerAnnotation.Bound;
+	const { _path } = D.buildMarkerAnnotation$data(value);
+	return stageNode(TSKindId.MarkerAnnotation as const, { _path }) as unknown as T.MarkerAnnotation.Bound;
 }
 
 export function buildAnnotation(config: T.Annotation.Config): T.Annotation.Bound {
-	const { _name, _arguments } = D.buildAnnotation$data(config, buildAnnotationArgumentList);
-	return stageNode(TSKindId.Annotation as const, { _name, _arguments }) as unknown as T.Annotation.Bound;
+	const { _path, _arguments } = D.buildAnnotation$data(config, buildAnnotationArgumentList);
+	return stageNode(TSKindId.Annotation as const, { _path, _arguments }) as unknown as T.Annotation.Bound;
 }
 
 export function buildAnnotationArgumentList(...args: unknown[]): T.AnnotationArgumentList.Bound {
@@ -579,8 +579,8 @@ export function buildAnnotationArgumentList(...args: unknown[]): T.AnnotationArg
 }
 
 export function buildElementValuePair(config: T.ElementValuePair.Config): T.ElementValuePair.Bound {
-	const { _key, _value } = D.buildElementValuePair$data(config);
-	return stageNode(TSKindId.ElementValuePair as const, { _key, _value }) as unknown as T.ElementValuePair.Bound;
+	const { _parameter, _value } = D.buildElementValuePair$data(config);
+	return stageNode(TSKindId.ElementValuePair as const, { _parameter, _value }) as unknown as T.ElementValuePair.Bound;
 }
 
 export function buildElementValueArrayInitializer(): T.EmptyElementValueArrayInitializer;
@@ -1817,59 +1817,6 @@ const refusedWords0: ReadonlyMap<string, string> = new Map([
 	['interface', 'is a reserved word'],
 	['long', 'is a reserved word'],
 	['native', 'is a reserved word'],
-	['new', "is this slot's keyword"],
-	['package', 'is a reserved word'],
-	['private', 'is a reserved word'],
-	['protected', 'is a reserved word'],
-	['public', 'is a reserved word'],
-	['return', 'is a reserved word'],
-	['short', 'is a reserved word'],
-	['static', 'is a reserved word'],
-	['strictfp', 'is a reserved word'],
-	['super', 'is a reserved word'],
-	['switch', 'is a reserved word'],
-	['synchronized', 'is a reserved word'],
-	['this', 'is a reserved word'],
-	['throw', 'is a reserved word'],
-	['throws', 'is a reserved word'],
-	['transient', 'is a reserved word'],
-	['try', 'is a reserved word'],
-	['void', 'is a reserved word'],
-	['volatile', 'is a reserved word'],
-	['while', 'is a reserved word'],
-	['true', 'is a reserved word'],
-	['false', 'is a reserved word'],
-	['null', 'is a reserved word']
-]);
-const refusedWords1: ReadonlyMap<string, string> = new Map([
-	['abstract', 'is a reserved word'],
-	['assert', 'is a reserved word'],
-	['boolean', 'is a reserved word'],
-	['break', 'is a reserved word'],
-	['byte', 'is a reserved word'],
-	['case', 'is a reserved word'],
-	['catch', 'is a reserved word'],
-	['char', 'is a reserved word'],
-	['class', 'is a reserved word'],
-	['continue', 'is a reserved word'],
-	['default', 'is a reserved word'],
-	['do', 'is a reserved word'],
-	['double', 'is a reserved word'],
-	['else', 'is a reserved word'],
-	['enum', 'is a reserved word'],
-	['extends', 'is a reserved word'],
-	['final', 'is a reserved word'],
-	['finally', 'is a reserved word'],
-	['float', 'is a reserved word'],
-	['for', 'is a reserved word'],
-	['if', 'is a reserved word'],
-	['implements', 'is a reserved word'],
-	['import', 'is a reserved word'],
-	['instanceof', 'is a reserved word'],
-	['int', 'is a reserved word'],
-	['interface', 'is a reserved word'],
-	['long', 'is a reserved word'],
-	['native', 'is a reserved word'],
 	['new', 'is a reserved word'],
 	['package', 'is a reserved word'],
 	['private', 'is a reserved word'],
@@ -1894,7 +1841,7 @@ const refusedWords1: ReadonlyMap<string, string> = new Map([
 	['false', 'is a reserved word'],
 	['null', 'is a reserved word']
 ]);
-const refusedWords2: ReadonlyMap<string, string> = new Map([
+const refusedWords1: ReadonlyMap<string, string> = new Map([
 	['abstract', 'is a reserved word'],
 	['assert', 'is a reserved word'],
 	['boolean', 'is a reserved word'],
@@ -2100,12 +2047,10 @@ export const draftKinds: DraftKinds = {
 			R.buildMethodReference({
 				content: slots._content,
 				typeArguments: slots._type_arguments,
-				name: slots._name
+				method: slots._method
 			} as never),
-		units: ['content', 'name'],
-		properties: { typeArguments: { list: TSKindId.TypeArguments } },
-		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'MethodReference.name')
+		units: ['content', 'method'],
+		properties: { typeArguments: { list: TSKindId.TypeArguments } }
 	},
 	[TSKindId.TypeArguments]: {
 		build: (slots) =>
@@ -2156,7 +2101,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots) => R.buildTypePattern({ final: slots._final, type: slots._type, name: slots._name } as never),
 		units: ['type'],
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'TypePattern.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'TypePattern.name')
 	},
 	[TSKindId.RecordPattern]: {
 		build: (slots) =>
@@ -2237,7 +2182,7 @@ export const draftKinds: DraftKinds = {
 			dimensions: { list: TSKindId.Dimensions }
 		},
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords2, 'CatchFormalParameter.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'CatchFormalParameter.name')
 	},
 	[TSKindId.CatchType]: {
 		build: (slots) =>
@@ -2314,18 +2259,12 @@ export const draftKinds: DraftKinds = {
 		units: ['type', 'name', 'value', 'body'],
 		properties: { modifiers: { list: TSKindId.Modifiers }, dimensions: { list: TSKindId.Dimensions } },
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords2, 'EnhancedForStatement.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'EnhancedForStatement.name')
 	},
-	[TSKindId.MarkerAnnotation]: {
-		build: (slots) => R.buildMarkerAnnotation(slots._name as never),
-		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'MarkerAnnotation.name')
-	},
+	[TSKindId.MarkerAnnotation]: { build: (slots) => R.buildMarkerAnnotation(slots._path as never) },
 	[TSKindId.Annotation]: {
-		build: (slots) => R.buildAnnotation({ name: slots._name, arguments: slots._arguments } as never),
-		properties: { arguments: { via: [[TSKindId.AnnotationArgumentList, 'contents']] } },
-		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'Annotation.name')
+		build: (slots) => R.buildAnnotation({ path: slots._path, arguments: slots._arguments } as never),
+		properties: { arguments: { via: [[TSKindId.AnnotationArgumentList, 'contents']] } }
 	},
 	[TSKindId.AnnotationArgumentList]: {
 		build: (slots) =>
@@ -2336,7 +2275,7 @@ export const draftKinds: DraftKinds = {
 		units: ['contents']
 	},
 	[TSKindId.ElementValuePair]: {
-		build: (slots) => R.buildElementValuePair({ key: slots._key, value: slots._value } as never),
+		build: (slots) => R.buildElementValuePair({ parameter: slots._parameter, value: slots._value } as never),
 		units: ['value'],
 		properties: { value: { list: TSKindId.ElementValueArrayInitializer } }
 	},
@@ -2356,7 +2295,7 @@ export const draftKinds: DraftKinds = {
 		many: ['annotations'],
 		properties: { body: { via: [[TSKindId.ModuleBody, 'moduleDirectives']] } },
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'ModuleDeclaration.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'ModuleDeclaration.name')
 	},
 	[TSKindId.ModuleBody]: {
 		build: (slots) =>
@@ -2385,7 +2324,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots) => R.buildPackageDeclaration({ annotations: slots._annotations, name: slots._name } as never),
 		many: ['annotations'],
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'PackageDeclaration.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'PackageDeclaration.name')
 	},
 	[TSKindId.ImportDeclaration]: {
 		build: (slots) => R.buildImportDeclaration({ static: slots._static, argument: slots._argument } as never)
@@ -2409,7 +2348,7 @@ export const draftKinds: DraftKinds = {
 			}
 		},
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'EnumDeclaration.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'EnumDeclaration.name')
 	},
 	[TSKindId.EnumBody]: {
 		build: (slots) =>
@@ -2444,7 +2383,7 @@ export const draftKinds: DraftKinds = {
 			body: { list: TSKindId.ClassBody }
 		},
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'EnumConstant.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'EnumConstant.name')
 	},
 	[TSKindId.ClassDeclaration]: {
 		build: (slots) =>
@@ -2476,7 +2415,7 @@ export const draftKinds: DraftKinds = {
 			body: { list: TSKindId.ClassBody }
 		},
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'ClassDeclaration.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'ClassDeclaration.name')
 	},
 	[TSKindId.Modifiers]: {
 		build: (slots) => R.buildModifiers(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildModifiers>)),
@@ -2546,7 +2485,7 @@ export const draftKinds: DraftKinds = {
 			wordAt(
 				text,
 				R.buildIdentifier_unguarded as (text: string) => unknown,
-				refusedWords1,
+				refusedWords0,
 				'ConstructorDeclaration.name'
 			)
 	},
@@ -2567,7 +2506,7 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.ScopedIdentifier]: {
 		build: (slots) => R.buildScopedIdentifier({ scope: slots._scope, name: slots._name } as never),
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'ScopedIdentifier.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'ScopedIdentifier.name')
 	},
 	[TSKindId.FieldDeclaration]: {
 		build: (slots) =>
@@ -2602,7 +2541,7 @@ export const draftKinds: DraftKinds = {
 			body: { list: TSKindId.ClassBody }
 		},
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'RecordDeclaration.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'RecordDeclaration.name')
 	},
 	[TSKindId.AnnotationTypeDeclaration]: {
 		build: (slots) =>
@@ -2612,7 +2551,7 @@ export const draftKinds: DraftKinds = {
 			wordAt(
 				text,
 				R.buildIdentifier_unguarded as (text: string) => unknown,
-				refusedWords1,
+				refusedWords0,
 				'AnnotationTypeDeclaration.name'
 			)
 	},
@@ -2643,7 +2582,7 @@ export const draftKinds: DraftKinds = {
 			wordAt(
 				text,
 				R.buildIdentifier_unguarded as (text: string) => unknown,
-				refusedWords1,
+				refusedWords0,
 				'AnnotationTypeElementDeclaration.name'
 			)
 	},
@@ -2675,7 +2614,7 @@ export const draftKinds: DraftKinds = {
 			body: { list: TSKindId.InterfaceBody }
 		},
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'InterfaceDeclaration.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'InterfaceDeclaration.name')
 	},
 	[TSKindId.ExtendsInterfaces]: {
 		build: (slots) => R.buildExtendsInterfaces(slots._type_list as never),
@@ -2704,7 +2643,7 @@ export const draftKinds: DraftKinds = {
 		units: ['name', 'value'],
 		properties: { dimensions: { list: TSKindId.Dimensions }, value: { list: TSKindId.ArrayInitializer } },
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords2, 'VariableDeclarator.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'VariableDeclarator.name')
 	},
 	[TSKindId.ArrayInitializer]: {
 		build: (slots) => R.buildArrayInitializer(slots._variable_initializers as never),
@@ -2726,7 +2665,7 @@ export const draftKinds: DraftKinds = {
 			} as never),
 		many: ['annotations'],
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'ScopedTypeIdentifier.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'ScopedTypeIdentifier.name')
 	},
 	[TSKindId.GenericType]: {
 		build: (slots) => R.buildGenericType({ content: slots._content, typeArguments: slots._type_arguments } as never),
@@ -2748,7 +2687,7 @@ export const draftKinds: DraftKinds = {
 		units: ['type', 'name'],
 		properties: { modifiers: { list: TSKindId.Modifiers }, dimensions: { list: TSKindId.Dimensions } },
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords2, 'FormalParameter.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'FormalParameter.name')
 	},
 	[TSKindId.ReceiverParameter]: {
 		build: (slots) =>
@@ -2811,7 +2750,7 @@ export const draftKinds: DraftKinds = {
 			body: { list: TSKindId.Block }
 		},
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'MethodDeclaration.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'MethodDeclaration.name')
 	},
 	[TSKindId.CompactConstructorDeclaration]: {
 		build: (slots) =>
@@ -2825,7 +2764,7 @@ export const draftKinds: DraftKinds = {
 			wordAt(
 				text,
 				R.buildIdentifier_unguarded as (text: string) => unknown,
-				refusedWords1,
+				refusedWords0,
 				'CompactConstructorDeclaration.name'
 			)
 	},
@@ -2913,7 +2852,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.Resources]: {
 		build: (slots, options) =>
-			R.buildResources({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildResources({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		properties: { items: { each: [[TSKindId.Resource, 'content']] } },
@@ -2921,7 +2860,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ElementValues]: {
 		build: (slots, options) =>
-			R.buildElementValues({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildElementValues({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
@@ -2929,7 +2868,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.EnumConstants]: {
 		build: (slots, options) =>
-			R.buildEnumConstants({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildEnumConstants({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: {
@@ -2964,10 +2903,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.VariableInitializers]: {
 		build: (slots, options) =>
-			R.buildVariableInitializers(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildVariableInitializers({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
@@ -3036,7 +2972,7 @@ export const draftKinds: DraftKinds = {
 		units: ['type', 'name', 'value'],
 		properties: { modifiers: { list: TSKindId.Modifiers }, dimensions: { list: TSKindId.Dimensions } },
 		name: (text) =>
-			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords2, 'ResourceArm.name')
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'ResourceArm.name')
 	},
 	[TSKindId.ForStatementArm]: {
 		build: (slots) =>

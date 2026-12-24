@@ -77,7 +77,9 @@ import {
 	handleDispose,
 	handleQuery,
 	handleSnapshot,
-	hoistRead
+	hoistRead,
+	blankArmRead,
+	blankArmStored
 } from '@sittir/common/utils';
 import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
@@ -428,7 +430,7 @@ function wrapGlobalAttribute$with(node: Held, setter: string, args: readonly unk
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -725,7 +727,7 @@ function wrapAttributeList$with(node: Held, setter: string, args: readonly unkno
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -777,6 +779,7 @@ export function wrapNamespaceDeclaration(
 		$with: undefined as unknown as object,
 		name: O.objectNamespaceDeclaration$name,
 		body: O.objectNamespaceDeclaration$body,
+		terminator: O.objectNamespaceDeclaration$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -798,6 +801,7 @@ export function wrapNamespaceDeclaration(
 	node.$with = {
 		name: O.objectNamespaceDeclaration$with$name,
 		body: O.objectNamespaceDeclaration$with$body,
+		terminator: O.objectNamespaceDeclaration$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -826,7 +830,7 @@ function wrapNamespaceDeclaration$with(node: Held, setter: string, args: readonl
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -856,6 +860,18 @@ function wrapNamespaceDeclaration$with(node: Held, setter: string, args: readonl
 							: (RAW.buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.DeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (v: NonNullable<T.NamespaceDeclaration['_terminator']> | null) =>
+				rebuilt(node, handle, () =>
+					wrapNamespaceDeclaration(
+						{
+							...$edited(data),
+							_terminator: admitSlot(handle, TSKindId.NamespaceDeclaration, 'terminator', blankArmStored(v))
+						},
+						tree
+					)
+				)
 			);
 	}
 	throw new Error(`namespace_declaration has no $with.${setter}`);
@@ -1272,7 +1288,7 @@ function wrapEnumMemberDeclarationList$with(node: Held, setter: string, args: re
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1493,7 +1509,7 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1528,13 +1544,44 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 				TSKindId.TypeParameterList
 			);
 		case 'baseList':
-			return applySetter(args, (v: NonNullable<T.InterfaceDeclaration['_base_list']>) =>
-				rebuilt(node, handle, () =>
-					wrapInterfaceDeclaration(
-						{ ...$edited(data), _base_list: admitSlot(handle, TSKindId.InterfaceDeclaration, 'baseList', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: RAW.buildBaseList
+								},
+								(v: NonNullable<T.InterfaceDeclaration['_base_list']>) =>
+									wrapInterfaceDeclaration(
+										{ ...$edited(data), _base_list: admitSlot(handle, TSKindId.InterfaceDeclaration, 'baseList', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.BaseList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(
@@ -1574,6 +1621,11 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 function wrapInterfaceDeclaration$typeParameters$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.TypeParameterList | undefined>(this, '_type_parameters', tree);
+}
+
+function wrapInterfaceDeclaration$baseList$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.BaseList | undefined>(this, '_base_list', tree);
 }
 
 export function wrapDelegateDeclaration(data: T.DelegateDeclaration, tree: TreeHandle): T.DelegateDeclaration.Parsed {
@@ -1675,7 +1727,7 @@ function wrapDelegateDeclaration$with(node: Held, setter: string, args: readonly
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1718,7 +1770,7 @@ function wrapDelegateDeclaration$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1989,7 +2041,7 @@ function wrapPrimaryConstructorBaseType$with(node: Held, setter: string, args: r
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2167,7 +2219,6 @@ export function wrapBaseList(data: T.BaseList, tree: TreeHandle): T.BaseList.Par
 		$link: route,
 		$with: undefined as unknown as object,
 		types: O.objectBaseList$types,
-		argumentList: O.objectBaseList$argumentList,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2186,12 +2237,8 @@ export function wrapBaseList(data: T.BaseList, tree: TreeHandle): T.BaseList.Par
 		[Symbol.dispose]: releaseNothing
 	};
 	node[SELF] = node;
-	node.$with = {
-		types: O.objectBaseList$with$types,
-		argumentList: O.objectBaseList$with$argumentList,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	node.$with = { types: O.objectBaseList$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.BaseList.Parsed;
 }
 function wrapBaseList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -2200,18 +2247,9 @@ function wrapBaseList$with(node: Held, setter: string, args: readonly unknown[])
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...v: NonNullable<T.BaseList['_type']>[number][]) =>
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.BaseList['_type']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapBaseList({ ...$edited(data), _type: admitSlot(handle, TSKindId.BaseList, 'types', restItems(v)) }, tree)
-				)
-			);
-		case 'argumentList':
-			return applySetter(args, (...v: NonNullable<T.BaseList['_argument_list']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapBaseList(
-						{ ...$edited(data), _argument_list: admitSlot(handle, TSKindId.BaseList, 'argumentList', restItems(v)) },
-						tree
-					)
 				)
 			);
 	}
@@ -2441,7 +2479,7 @@ function wrapOperatorDeclaration$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2619,7 +2657,7 @@ function wrapConversionOperatorDeclaration$with(node: Held, setter: string, args
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2897,7 +2935,7 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3050,7 +3088,7 @@ function wrapDestructorDeclaration$with(node: Held, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3239,7 +3277,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3282,7 +3320,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3862,7 +3900,7 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4511,7 +4549,7 @@ function wrapConstructorInitializer$with(node: Held, setter: string, args: reado
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5028,7 +5066,7 @@ function wrapVariableDeclarator$with(node: Held, setter: string, args: readonly 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5261,7 +5299,7 @@ function wrapBracketedArgumentList$with(node: Held, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5539,7 +5577,7 @@ function wrapArrayType$with(node: Held, setter: string, args: readonly unknown[]
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6196,7 +6234,7 @@ function wrapCheckedStatement$with(node: Held, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6475,7 +6513,7 @@ function wrapForStatement$with(node: Held, setter: string, args: readonly unknow
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6921,7 +6959,7 @@ function wrapTryStatement$with(node: Held, setter: string, args: readonly unknow
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7037,7 +7075,7 @@ function wrapCatchClause$with(node: Held, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7230,7 +7268,7 @@ function wrapFinallyClause$with(node: Held, setter: string, args: readonly unkno
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7318,7 +7356,7 @@ function wrapUnsafeStatement$with(node: Held, setter: string, args: readonly unk
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -7975,7 +8013,7 @@ function wrapLocalFunctionStatement$with(node: Held, setter: string, args: reado
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8018,7 +8056,7 @@ function wrapLocalFunctionStatement$with(node: Held, setter: string, args: reado
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8290,7 +8328,7 @@ function wrapNameInvocationPattern$with(node: Held, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8392,7 +8430,7 @@ function wrapComplexInvocationExpression$with(node: Held, setter: string, args: 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9019,7 +9057,7 @@ function wrapPropertyPatternClause$with(node: Held, setter: string, args: readon
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10949,7 +10987,7 @@ function wrapInvocationExpression$with(node: Held, setter: string, args: readonl
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11048,7 +11086,7 @@ function wrapSwitchExpression$with(node: Held, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11394,7 +11432,7 @@ function wrapElementAccessExpression$with(node: Held, setter: string, args: read
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -12637,7 +12675,7 @@ function wrapAnonymousMethodExpression$with(node: Held, setter: string, args: re
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -12782,7 +12820,7 @@ function wrapAnonymousObjectCreationExpression$with(node: Held, setter: string, 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -12907,7 +12945,7 @@ function wrapImplicitArrayCreationExpression$with(node: Held, setter: string, ar
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13015,7 +13053,7 @@ function wrapImplicitObjectCreationExpression$with(node: Held, setter: string, a
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13139,7 +13177,7 @@ function wrapImplicitStackallocExpression$with(node: Held, setter: string, args:
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13281,7 +13319,7 @@ function wrapCollectionExpression$with(node: Held, setter: string, args: readonl
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (v: NonNullable<T.CollectionExpression['_collection_elements']>) =>
 						rebuilt(node, handle, () =>
@@ -13560,7 +13598,7 @@ function wrapInitializerExpression$with(node: Held, setter: string, args: readon
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -13777,7 +13815,7 @@ function wrapWithExpression$with(node: Held, setter: string, args: readonly unkn
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -18293,7 +18331,7 @@ function wrapCollectionElements$with(node: Held, setter: string, args: readonly 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...v: NonEmptyArray<NonNullable<T.CollectionElements['_item']>[number]>) =>
 						rebuilt(node, handle, () =>
@@ -19000,7 +19038,7 @@ function wrapPropertyDeclarationArm$with(node: Held, setter: string, args: reado
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19508,7 +19546,7 @@ function wrapSwitchStatementParenthesized$with(node: Held, setter: string, args:
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19601,7 +19639,7 @@ function wrapSwitchStatementTuple$with(node: Held, setter: string, args: readonl
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19640,7 +19678,7 @@ function wrapSwitchStatementTuple$with(node: Held, setter: string, args: readonl
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19753,6 +19791,7 @@ export function wrapEnumDeclarationWithBody(
 		name: O.objectEnumDeclarationWithBody$name,
 		baseList: O.objectEnumDeclarationWithBody$baseList,
 		body: O.objectEnumDeclarationWithBody$body,
+		terminator: O.objectEnumDeclarationWithBody$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -19777,6 +19816,7 @@ export function wrapEnumDeclarationWithBody(
 		name: O.objectEnumDeclarationWithBody$with$name,
 		baseList: O.objectEnumDeclarationWithBody$with$baseList,
 		body: O.objectEnumDeclarationWithBody$with$body,
+		terminator: O.objectEnumDeclarationWithBody$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -19821,13 +19861,47 @@ function wrapEnumDeclarationWithBody$with(node: Held, setter: string, args: read
 				)
 			);
 		case 'baseList':
-			return applySetter(args, (v: NonNullable<T.EnumDeclarationWithBody['_base_list']>) =>
-				rebuilt(node, handle, () =>
-					wrapEnumDeclarationWithBody(
-						{ ...$edited(data), _base_list: admitSlot(handle, TSKindId.EnumDeclarationWithBody, 'baseList', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: RAW.buildBaseList
+								},
+								(v: NonNullable<T.EnumDeclarationWithBody['_base_list']>) =>
+									wrapEnumDeclarationWithBody(
+										{
+											...$edited(data),
+											_base_list: admitSlot(handle, TSKindId.EnumDeclarationWithBody, 'baseList', v)
+										},
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.BaseList
 			);
 		case 'body':
 			return hoistedWith(
@@ -19838,7 +19912,7 @@ function wrapEnumDeclarationWithBody$with(node: Held, setter: string, args: read
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -19875,8 +19949,25 @@ function wrapEnumDeclarationWithBody$with(node: Held, setter: string, args: read
 				],
 				TSKindId.EnumMemberDeclarationList
 			);
+		case 'terminator':
+			return applySetter(args, (v: NonNullable<T.EnumDeclarationWithBody['_terminator']> | null) =>
+				rebuilt(node, handle, () =>
+					wrapEnumDeclarationWithBody(
+						{
+							...$edited(data),
+							_terminator: admitSlot(handle, TSKindId.EnumDeclarationWithBody, 'terminator', blankArmStored(v))
+						},
+						tree
+					)
+				)
+			);
 	}
 	throw new Error(`enum_declaration_with_body has no $with.${setter}`);
+}
+
+function wrapEnumDeclarationWithBody$baseList$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.BaseList | undefined>(this, '_base_list', tree);
 }
 
 function wrapEnumDeclarationWithBody$body$native(this: object) {
@@ -19966,16 +20057,55 @@ function wrapEnumDeclarationWithoutBody$with(node: Held, setter: string, args: r
 				)
 			);
 		case 'baseList':
-			return applySetter(args, (v: NonNullable<T.EnumDeclarationWithoutBody['_base_list']>) =>
-				rebuilt(node, handle, () =>
-					wrapEnumDeclarationWithoutBody(
-						{ ...$edited(data), _base_list: admitSlot(handle, TSKindId.EnumDeclarationWithoutBody, 'baseList', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: RAW.buildBaseList
+								},
+								(v: NonNullable<T.EnumDeclarationWithoutBody['_base_list']>) =>
+									wrapEnumDeclarationWithoutBody(
+										{
+											...$edited(data),
+											_base_list: admitSlot(handle, TSKindId.EnumDeclarationWithoutBody, 'baseList', v)
+										},
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.BaseList
 			);
 	}
 	throw new Error(`enum_declaration_without_body has no $with.${setter}`);
+}
+
+function wrapEnumDeclarationWithoutBody$baseList$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.BaseList | undefined>(this, '_base_list', tree);
 }
 
 export function wrapDeclarationListBodyWithBody(
@@ -19990,6 +20120,7 @@ export function wrapDeclarationListBodyWithBody(
 		$link: route,
 		$with: undefined as unknown as object,
 		body: O.objectDeclarationListBodyWithBody$body,
+		terminator: O.objectDeclarationListBodyWithBody$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -20008,7 +20139,11 @@ export function wrapDeclarationListBodyWithBody(
 		[Symbol.dispose]: releaseNothing
 	};
 	node[SELF] = node;
-	node.$with = { body: O.objectDeclarationListBodyWithBody$with$body, [RECEIVER]: node };
+	node.$with = {
+		body: O.objectDeclarationListBodyWithBody$with$body,
+		terminator: O.objectDeclarationListBodyWithBody$with$terminator,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DeclarationListBodyWithBody.Parsed;
 }
@@ -20026,7 +20161,7 @@ function wrapDeclarationListBodyWithBody$with(node: Held, setter: string, args: 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -20056,6 +20191,18 @@ function wrapDeclarationListBodyWithBody$with(node: Held, setter: string, args: 
 							: (RAW.buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.DeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (v: NonNullable<T.DeclarationListBodyWithBody['_terminator']> | null) =>
+				rebuilt(node, handle, () =>
+					wrapDeclarationListBodyWithBody(
+						{
+							...$edited(data),
+							_terminator: admitSlot(handle, TSKindId.DeclarationListBodyWithBody, 'terminator', blankArmStored(v))
+						},
+						tree
+					)
+				)
 			);
 	}
 	throw new Error(`declaration_list_body_with_body has no $with.${setter}`);
@@ -20410,7 +20557,7 @@ function wrapElementBindingExpression$with(node: Held, setter: string, args: rea
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -20826,6 +20973,9 @@ function viewNamespaceDeclaration$body(this: RecordHandle) {
 		true
 	);
 }
+function viewNamespaceDeclaration$terminator(this: RecordHandle) {
+	return blankArmRead(childSlot(this, 4));
+}
 function viewNamespaceDeclaration$body$native(this: RecordHandle) {
 	return viewSlot<T.DeclarationList>(this, 3);
 }
@@ -20842,6 +20992,7 @@ function viewNamespaceDeclaration(data: RecordPosition, tree: TreeHandle): T.Nam
 		$_layout: data.$_layout,
 		name: viewNamespaceDeclaration$name,
 		body: viewNamespaceDeclaration$body,
+		terminator: viewNamespaceDeclaration$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -20855,7 +21006,7 @@ function viewNamespaceDeclaration(data: RecordPosition, tree: TreeHandle): T.Nam
 		[Symbol.dispose]: handleDispose
 	};
 	node[SELF] = node;
-	node.$with = { name: $with$name, body: $with$body, [RECEIVER]: node };
+	node.$with = { name: $with$name, body: $with$body, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.NamespaceDeclaration.Parsed;
 }
@@ -21164,7 +21315,15 @@ function viewInterfaceDeclaration$typeParameters(this: RecordHandle) {
 	);
 }
 function viewInterfaceDeclaration$baseList(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 6);
+	return hoistRead(
+		viewSlot<T.BaseList | undefined>(this, 6),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			}
+		],
+		true
+	);
 }
 function viewInterfaceDeclaration$typeParameterConstraintsClauses(this: RecordHandle) {
 	return viewSlots<T.TypeParameterConstraintsClause>(this, 7, true);
@@ -21174,6 +21333,9 @@ function viewInterfaceDeclaration$declarationListBody(this: RecordHandle) {
 }
 function viewInterfaceDeclaration$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameterList | undefined>(this, 5);
+}
+function viewInterfaceDeclaration$baseList$native(this: RecordHandle) {
+	return viewSlot<T.BaseList | undefined>(this, 6);
 }
 function viewInterfaceDeclaration(data: RecordPosition, tree: TreeHandle): T.InterfaceDeclaration.Parsed {
 	const node = {
@@ -21502,10 +21664,7 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 }
 
 function viewBaseList$types(this: RecordHandle) {
-	return viewSlots<T.Type>(this, 2, true);
-}
-function viewBaseList$argumentList(this: RecordHandle) {
-	return viewSlots<T.ArgumentList>(this, 3, true);
+	return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
 }
 function viewBaseList(data: RecordPosition, tree: TreeHandle): T.BaseList.Parsed {
 	const node = {
@@ -21519,7 +21678,6 @@ function viewBaseList(data: RecordPosition, tree: TreeHandle): T.BaseList.Parsed
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		types: viewBaseList$types,
-		argumentList: viewBaseList$argumentList,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -21533,8 +21691,8 @@ function viewBaseList(data: RecordPosition, tree: TreeHandle): T.BaseList.Parsed
 		[Symbol.dispose]: handleDispose
 	};
 	node[SELF] = node;
-	node.$with = { types: $with$types, argumentList: $with$argumentList, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.BaseList.Parsed;
 }
 
@@ -31462,10 +31620,24 @@ function viewEnumDeclarationWithBody$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
 }
 function viewEnumDeclarationWithBody$baseList(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 5);
+	return hoistRead(
+		viewSlot<T.BaseList | undefined>(this, 5),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			}
+		],
+		true
+	);
 }
 function viewEnumDeclarationWithBody$body(this: RecordHandle) {
 	return hoistRead(viewSlot<T.EnumMemberDeclarationList>(this, 6), [listElementsHop('elements', 'items')], true);
+}
+function viewEnumDeclarationWithBody$terminator(this: RecordHandle) {
+	return blankArmRead(childSlot(this, 7));
+}
+function viewEnumDeclarationWithBody$baseList$native(this: RecordHandle) {
+	return viewSlot<T.BaseList | undefined>(this, 5);
 }
 function viewEnumDeclarationWithBody$body$native(this: RecordHandle) {
 	return viewSlot<T.EnumMemberDeclarationList>(this, 6);
@@ -31486,6 +31658,7 @@ function viewEnumDeclarationWithBody(data: RecordPosition, tree: TreeHandle): T.
 		name: viewEnumDeclarationWithBody$name,
 		baseList: viewEnumDeclarationWithBody$baseList,
 		body: viewEnumDeclarationWithBody$body,
+		terminator: viewEnumDeclarationWithBody$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -31505,6 +31678,7 @@ function viewEnumDeclarationWithBody(data: RecordPosition, tree: TreeHandle): T.
 		name: $with$name,
 		baseList: $with$baseList,
 		body: $with$body,
+		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -31521,6 +31695,17 @@ function viewEnumDeclarationWithoutBody$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
 }
 function viewEnumDeclarationWithoutBody$baseList(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.BaseList | undefined>(this, 5),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewEnumDeclarationWithoutBody$baseList$native(this: RecordHandle) {
 	return viewSlot<T.BaseList | undefined>(this, 5);
 }
 function viewEnumDeclarationWithoutBody(data: RecordPosition, tree: TreeHandle): T.EnumDeclarationWithoutBody.Parsed {
@@ -31573,6 +31758,9 @@ function viewDeclarationListBodyWithBody$body(this: RecordHandle) {
 		true
 	);
 }
+function viewDeclarationListBodyWithBody$terminator(this: RecordHandle) {
+	return blankArmRead(childSlot(this, 3));
+}
 function viewDeclarationListBodyWithBody$body$native(this: RecordHandle) {
 	return viewSlot<T.DeclarationList>(this, 2);
 }
@@ -31588,6 +31776,7 @@ function viewDeclarationListBodyWithBody(data: RecordPosition, tree: TreeHandle)
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		body: viewDeclarationListBodyWithBody$body,
+		terminator: viewDeclarationListBodyWithBody$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -31601,7 +31790,7 @@ function viewDeclarationListBodyWithBody(data: RecordPosition, tree: TreeHandle)
 		[Symbol.dispose]: handleDispose
 	};
 	node[SELF] = node;
-	node.$with = { body: $with$body, [RECEIVER]: node };
+	node.$with = { body: $with$body, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.DeclarationListBodyWithBody.Parsed;
 }
@@ -32223,6 +32412,9 @@ function $with$switchSections(this: Received<RecordPosition>, ...args: unknown[]
 }
 function $with$target(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.target'), _wrap, 'target', args);
+}
+function $with$terminator(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.terminator'), _wrap, 'terminator', args);
 }
 function $with$this(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.this'), _wrap, 'this', args);
@@ -32978,6 +33170,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewInterfaceDeclaration$typeParameters$native.call(this as unknown as RecordHandle)
 				: wrapInterfaceDeclaration$typeParameters$native.call(this);
+		},
+		baseList(this: object) {
+			return isRecordPosition(this)
+				? viewInterfaceDeclaration$baseList$native.call(this as unknown as RecordHandle)
+				: wrapInterfaceDeclaration$baseList$native.call(this);
 		}
 	}),
 	[TSKindId.DelegateDeclaration]: Object.freeze({
@@ -33324,10 +33521,22 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.EnumDeclarationWithBody]: Object.freeze({
+		baseList(this: object) {
+			return isRecordPosition(this)
+				? viewEnumDeclarationWithBody$baseList$native.call(this as unknown as RecordHandle)
+				: wrapEnumDeclarationWithBody$baseList$native.call(this);
+		},
 		body(this: object) {
 			return isRecordPosition(this)
 				? viewEnumDeclarationWithBody$body$native.call(this as unknown as RecordHandle)
 				: wrapEnumDeclarationWithBody$body$native.call(this);
+		}
+	}),
+	[TSKindId.EnumDeclarationWithoutBody]: Object.freeze({
+		baseList(this: object) {
+			return isRecordPosition(this)
+				? viewEnumDeclarationWithoutBody$baseList$native.call(this as unknown as RecordHandle)
+				: wrapEnumDeclarationWithoutBody$baseList$native.call(this);
 		}
 	}),
 	[TSKindId.DeclarationListBodyWithBody]: Object.freeze({

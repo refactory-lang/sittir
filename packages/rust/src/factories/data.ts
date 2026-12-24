@@ -3,13 +3,14 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArgs, ConfigOf, NonEmptyArray, OmitEach, WidenSlots } from '@sittir/types';
+import type { Admit, NonEmptyArgs, TwoOrMoreArgs, ConfigOf, NonEmptyArray, OmitEach, WidenSlots } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
 	wrapHoisted,
 	wrapHoistedEach,
 	isNodeOfKind,
 	hydrateStored,
+	refuseLoneDelimiter,
 	describeValue,
 	blankArmStored,
 	toElement,
@@ -98,10 +99,10 @@ export function buildExpressionStatement$data(
 	return { _content } as unknown as Pick<T.ExpressionStatement, '_content'>;
 }
 
-export function buildMacroRule$data(config: T.MacroRule.Config): Pick<T.MacroRule, '_left' | '_right'> {
-	const _left = config.left;
-	const _right = config.right;
-	return { _left, _right } as unknown as Pick<T.MacroRule, '_left' | '_right'>;
+export function buildMacroRule$data(config: T.MacroRule.Config): Pick<T.MacroRule, '_matcher' | '_transcriber'> {
+	const _matcher = config.matcher;
+	const _transcriber = config.transcriber;
+	return { _matcher, _transcriber } as unknown as Pick<T.MacroRule, '_matcher' | '_transcriber'>;
 }
 
 export function buildTokenBindingPattern$data(
@@ -114,15 +115,13 @@ export function buildTokenBindingPattern$data(
 
 export function buildTokenRepetitionPattern$data(
 	config: T.TokenRepetitionPattern.Config
-): Pick<T.TokenRepetitionPattern, '_token_patterns' | '_separator' | '_operator'> {
-	const _token_patterns = listStorage<NonNullable<T.TokenRepetitionPattern['_token_patterns']>>(
-		config.tokenPatterns ?? []
-	);
+): Pick<T.TokenRepetitionPattern, '_tokens' | '_separator' | '_kleene'> {
+	const _tokens = listStorage<NonNullable<T.TokenRepetitionPattern['_tokens']>>(config.tokens ?? []);
 	const _separator = config.separator;
-	const _operator = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_operator']>>(config.operator);
-	return { _token_patterns, _separator, _operator } as unknown as Pick<
+	const _kleene = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_kleene']>>(config.kleene);
+	return { _tokens, _separator, _kleene } as unknown as Pick<
 		T.TokenRepetitionPattern,
-		'_token_patterns' | '_separator' | '_operator'
+		'_tokens' | '_separator' | '_kleene'
 	>;
 }
 
@@ -137,14 +136,11 @@ export function buildTokenRepetitionPatternText$text(text: string): string {
 
 export function buildTokenRepetition$data(
 	config: T.TokenRepetition.Config
-): Pick<T.TokenRepetition, '_tokens' | '_separator' | '_operator'> {
+): Pick<T.TokenRepetition, '_tokens' | '_separator' | '_kleene'> {
 	const _tokens = listStorage<NonNullable<T.TokenRepetition['_tokens']>>(config.tokens ?? []);
 	const _separator = config.separator;
-	const _operator = kindIdStorage<NonNullable<T.TokenRepetition['_operator']>>(config.operator);
-	return { _tokens, _separator, _operator } as unknown as Pick<
-		T.TokenRepetition,
-		'_tokens' | '_separator' | '_operator'
-	>;
+	const _kleene = kindIdStorage<NonNullable<T.TokenRepetition['_kleene']>>(config.kleene);
+	return { _tokens, _separator, _kleene } as unknown as Pick<T.TokenRepetition, '_tokens' | '_separator' | '_kleene'>;
 }
 
 export function buildNonSpecialToken$data(
@@ -155,23 +151,6 @@ export function buildNonSpecialToken$data(
 		| TSKindId.Self
 		| TSKindId.Super
 		| TSKindId.Crate
-		| TSKindId.U8Keyword
-		| TSKindId.I8Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.U128Keyword
-		| TSKindId.I128Keyword
-		| TSKindId.IsizeKeyword
-		| TSKindId.UsizeKeyword
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
-		| TSKindId.BoolKeyword
-		| TSKindId.StrKeyword
-		| TSKindId.CharKeyword
 		| TSKindId.Plus
 		| TSKindId.Dash
 		| TSKindId.Star
@@ -429,17 +408,17 @@ export function buildOrderedFieldDeclarationList$data(
 export function buildExternCrateDeclaration$data(
 	config: T.ExternCrateDeclaration.Config,
 	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>
-): Pick<T.ExternCrateDeclaration, '_visibility_modifier' | '_name' | '_alias'> {
+): Pick<T.ExternCrateDeclaration, '_visibility_modifier' | '_module' | '_name'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
+	const _module = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_module']>>(config.module);
 	const _name = config.name;
-	const _alias = config.alias;
-	return { _visibility_modifier, _name, _alias } as unknown as Pick<
+	return { _visibility_modifier, _module, _name } as unknown as Pick<
 		T.ExternCrateDeclaration,
-		'_visibility_modifier' | '_name' | '_alias'
+		'_visibility_modifier' | '_module' | '_name'
 	>;
 }
 
@@ -690,17 +669,43 @@ export function buildWhereClause$data(
 	return { _where_predicates } as unknown as Pick<T.WhereClause, '_where_predicates'>;
 }
 
-export function buildWherePredicate$data(
-	config: T.WherePredicate.Config,
-	buildTraitBounds: (...args: any[]) => Admit<T.TraitBounds>
-): Pick<T.WherePredicate, '_left' | '_bounds'> {
-	const _left = kindIdStorage<NonNullable<T.WherePredicate['_left']>>(config.left);
-	const _bounds = wrapHoisted(
-		config.bounds,
-		(v: readonly never[]) => (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.TraitBounds
+export function buildImplItem$data(
+	config: T.ImplItem.Config,
+	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
+	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
+	buildExtensionDeclarationBody: (...args: any[]) => Admit<T.ExtensionDeclarationBody>
+): Pick<T.ImplItem, '_unsafe' | '_type_parameters' | '_trait' | '_type' | '_where_clause' | '_body'> {
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameters(
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameters
 	);
-	return { _left, _bounds } as unknown as Pick<T.WherePredicate, '_left' | '_bounds'>;
+	const _trait = config.trait;
+	const _type = kindIdStorage<NonNullable<T.ImplItem['_type']>>(config.type);
+	const _where_clause = config.whereClause;
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildExtensionDeclarationBody()
+					: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])),
+			TSKindId.ExtensionDeclarationBody
+		),
+		() => buildExtensionDeclarationBody()
+	);
+	return { _unsafe, _type_parameters, _trait, _type, _where_clause, _body } as unknown as Pick<
+		T.ImplItem,
+		'_unsafe' | '_type_parameters' | '_trait' | '_type' | '_where_clause' | '_body'
+	>;
 }
 
 export function buildTraitItem$data(
@@ -790,9 +795,20 @@ export function buildAssociatedType$data(
 }
 
 export function buildTraitBounds$data(
-	children: NonEmptyArgs<Admit<T.Type | T.Lifetime | T.HigherRankedTraitBound>>
+	children: NonEmptyArgs<
+		Admit<
+			| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+			| T.Lifetime
+			| T.HigherRankedTraitBound
+			| T.RemovedTraitBound
+		>
+	>
 ): Pick<T.TraitBounds, '_bounds'> {
-	const _bounds = rejectBareText(children, 'TraitBounds.bounds', 'a built Type / Lifetime / HigherRankedTraitBound');
+	const _bounds = rejectBareText(
+		children,
+		'TraitBounds.bounds',
+		'a built Exclude<Type, BoundedType | FunctionTypeFnForm> / Lifetime / HigherRankedTraitBound / RemovedTraitBound'
+	);
 	return { _bounds } as unknown as Pick<T.TraitBounds, '_bounds'>;
 }
 
@@ -811,11 +827,13 @@ export function buildHigherRankedTraitBound$data(
 			),
 		TSKindId.TypeParameters
 	);
-	const _type = kindIdStorage<NonNullable<T.HigherRankedTraitBound['_type']>>(config.type);
+	const _type = config.type;
 	return { _type_parameters, _type } as unknown as Pick<T.HigherRankedTraitBound, '_type_parameters' | '_type'>;
 }
 
-export function buildRemovedTraitBound$data(value: Admit<T.Type>): Pick<T.RemovedTraitBound, '_type'> {
+export function buildRemovedTraitBound$data(
+	value: Admit<Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>>
+): Pick<T.RemovedTraitBound, '_type'> {
 	const _type = kindIdStorage<NonNullable<T.RemovedTraitBound['_type']>>(value);
 	return { _type } as unknown as Pick<T.RemovedTraitBound, '_type'>;
 }
@@ -919,10 +937,10 @@ export function buildUseList$data(value: Admit<T.UseClauses> | undefined): Pick<
 	return { _use_clauses } as unknown as Pick<T.UseList, '_use_clauses'>;
 }
 
-export function buildUseAsClause$data(config: T.UseAsClause.Config): Pick<T.UseAsClause, '_name' | '_rename'> {
-	const _name = kindIdStorage<NonNullable<T.UseAsClause['_name']>>(config.name);
-	const _rename = config.rename;
-	return { _name, _rename } as unknown as Pick<T.UseAsClause, '_name' | '_rename'>;
+export function buildUseAsClause$data(config: T.UseAsClause.Config): Pick<T.UseAsClause, '_path' | '_name'> {
+	const _path = kindIdStorage<NonNullable<T.UseAsClause['_path']>>(config.path);
+	const _name = config.name;
+	return { _path, _name } as unknown as Pick<T.UseAsClause, '_path' | '_name'>;
 }
 
 export function buildUseWildcard$data(
@@ -978,15 +996,10 @@ export function buildVisibilityModifier$data(
 	return { _content } as unknown as Pick<T.VisibilityModifier, '_content'>;
 }
 
-export function buildBracketedType$data(value: Admit<T.Type | T.QualifiedType>): Pick<T.BracketedType, '_type'> {
-	const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(value);
-	return { _type } as unknown as Pick<T.BracketedType, '_type'>;
-}
-
-export function buildQualifiedType$data(config: T.QualifiedType.Config): Pick<T.QualifiedType, '_type' | '_alias'> {
-	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
-	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
-	return { _type, _alias } as unknown as Pick<T.QualifiedType, '_type' | '_alias'>;
+export function buildBracketedType$data(config: T.BracketedType.Config): Pick<T.BracketedType, '_type' | '_trait'> {
+	const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(config.type);
+	const _trait = kindIdStorage<NonNullable<T.BracketedType['_trait']>>(config.trait);
+	return { _type, _trait } as unknown as Pick<T.BracketedType, '_type' | '_trait'>;
 }
 
 export function buildLifetime$data(value: Admit<T.Identifier>): Pick<T.Lifetime, '_name'> {
@@ -1000,14 +1013,9 @@ export function buildArrayType$data(config: T.ArrayType.Config): Pick<T.ArrayTyp
 	return { _element, _length } as unknown as Pick<T.ArrayType, '_element' | '_length'>;
 }
 
-export function buildForLifetimes$data(value: Admit<T.Lifetimes>): Pick<T.ForLifetimes, '_lifetimes'> {
-	const _lifetimes = hydrateStored(value);
-	return { _lifetimes } as unknown as Pick<T.ForLifetimes, '_lifetimes'>;
-}
-
-export function buildTupleType$data(value: Admit<T.Types>): Pick<T.TupleType, '_types'> {
-	const _types = hydrateStored(value);
-	return { _types } as unknown as Pick<T.TupleType, '_types'>;
+export function buildTupleType$data(value: Admit<T.TupleTypeElements>): Pick<T.TupleType, '_elements'> {
+	const _elements = hydrateStored(value);
+	return { _elements } as unknown as Pick<T.TupleType, '_elements'>;
 }
 
 export function buildGenericFunction$data(
@@ -1067,10 +1075,9 @@ export function buildGenericTypeWithTurbofish$data(
 	return { _type, _type_arguments } as unknown as Pick<T.GenericTypeWithTurbofish, '_type' | '_type_arguments'>;
 }
 
-export function buildBoundedType$data(config: T.BoundedType.Config): Pick<T.BoundedType, '_left' | '_right'> {
-	const _left = kindIdStorage<NonNullable<T.BoundedType['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.BoundedType['_right']>>(config.right);
-	return { _left, _right } as unknown as Pick<T.BoundedType, '_left' | '_right'>;
+export function buildBoundedType$data(value: Admit<T.BoundedTypeElements>): Pick<T.BoundedType, '_elements'> {
+	const _elements = value;
+	return { _elements } as unknown as Pick<T.BoundedType, '_elements'>;
 }
 
 export function buildUseBounds$data(value: Admit<T.UseBoundsElements> | undefined): Pick<T.UseBounds, '_bounds'> {
@@ -1087,8 +1094,8 @@ export function buildTypeBinding$data(
 	config: T.TypeBinding.Config,
 	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
 	buildTypeArgumentsElements: (...args: any[]) => Admit<T.TypeArgumentsElements>
-): Pick<T.TypeBinding, '_name' | '_type_arguments' | '_type'> {
-	const _name = config.name;
+): Pick<T.TypeBinding, '_associated_type' | '_type_arguments' | '_type'> {
+	const _associated_type = config.associatedType;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -1102,7 +1109,10 @@ export function buildTypeBinding$data(
 		TSKindId.TypeArguments
 	);
 	const _type = kindIdStorage<NonNullable<T.TypeBinding['_type']>>(config.type);
-	return { _name, _type_arguments, _type } as unknown as Pick<T.TypeBinding, '_name' | '_type_arguments' | '_type'>;
+	return { _associated_type, _type_arguments, _type } as unknown as Pick<
+		T.TypeBinding,
+		'_associated_type' | '_type_arguments' | '_type'
+	>;
 }
 
 export function buildReferenceType$data(
@@ -1114,42 +1124,22 @@ export function buildReferenceType$data(
 	return { _lifetime, _exclusive, _type } as unknown as Pick<T.ReferenceType, '_lifetime' | '_exclusive' | '_type'>;
 }
 
-export function buildAbstractType$data(
-	config: T.AbstractType.Config,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>
-): Pick<T.AbstractType, '_type_parameters' | '_trait'> {
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						isNodeOfKind(v, TSKindId.TypeParametersElements)
-							? (v as never)
-							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _trait = config.trait;
-	return { _type_parameters, _trait } as unknown as Pick<T.AbstractType, '_type_parameters' | '_trait'>;
+export function buildAbstractType$data(value: Admit<T.AbstractTypeElements>): Pick<T.AbstractType, '_elements'> {
+	const _elements = value;
+	return { _elements } as unknown as Pick<T.AbstractType, '_elements'>;
 }
 
-export function buildDynamicType$data(
-	value: Admit<
-		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
-	>
-): Pick<T.DynamicType, '_trait'> {
-	const _trait = value;
-	return { _trait } as unknown as Pick<T.DynamicType, '_trait'>;
+export function buildDynamicType$data(value: Admit<T.DynamicTypeElements>): Pick<T.DynamicType, '_elements'> {
+	const _elements = value;
+	return { _elements } as unknown as Pick<T.DynamicType, '_elements'>;
 }
 
 export function buildMacroInvocation$data(
 	config: T.MacroInvocation.Config
-): Pick<T.MacroInvocation, '_function' | '_arguments'> {
-	const _function = config.function;
+): Pick<T.MacroInvocation, '_callee' | '_arguments'> {
+	const _callee = config.callee;
 	const _arguments = config.arguments;
-	return { _function, _arguments } as unknown as Pick<T.MacroInvocation, '_function' | '_arguments'>;
+	return { _callee, _arguments } as unknown as Pick<T.MacroInvocation, '_callee' | '_arguments'>;
 }
 
 export function buildUnaryExpression$data(
@@ -1260,8 +1250,8 @@ export function buildStructExpression$data(
 	config: T.StructExpression.Config,
 	buildFieldInitializerList: (...args: any[]) => Admit<T.FieldInitializerList>,
 	buildFieldInitializerListElements: (...args: any[]) => Admit<T.FieldInitializerListElements>
-): Pick<T.StructExpression, '_name' | '_body'> {
-	const _name = config.name;
+): Pick<T.StructExpression, '_type' | '_body'> {
+	const _type = config.type;
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -1277,7 +1267,7 @@ export function buildStructExpression$data(
 		),
 		() => buildFieldInitializerList()
 	);
-	return { _name, _body } as unknown as Pick<T.StructExpression, '_name' | '_body'>;
+	return { _type, _body } as unknown as Pick<T.StructExpression, '_type' | '_body'>;
 }
 
 export function buildFieldInitializerList$data(
@@ -1447,8 +1437,8 @@ export function buildClosureParameters$data(
 		[
 			[
 				[
-					331, 332, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 329, 1, 262, 314, 315, 317, 318,
-					323, 316, 324, 325, 320, 321, 299, 258, 434, 420, 421, 419, 385, 386
+					329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
+					321, 314, 322, 323, 318, 319, 489, 492, 440, 441, 425, 426, 424, 443, 444
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -1540,8 +1530,8 @@ export function buildGenericPattern$data(
 	config: T.GenericPattern.Config,
 	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
 	buildTypeArgumentsElements: (...args: any[]) => Admit<T.TypeArgumentsElements>
-): Pick<T.GenericPattern, '_name' | '_type_arguments'> {
-	const _name = config.name;
+): Pick<T.GenericPattern, '_type' | '_type_arguments'> {
+	const _type = config.type;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -1552,7 +1542,7 @@ export function buildGenericPattern$data(
 			),
 		TSKindId.TypeArguments
 	);
-	return { _name, _type_arguments } as unknown as Pick<T.GenericPattern, '_name' | '_type_arguments'>;
+	return { _type, _type_arguments } as unknown as Pick<T.GenericPattern, '_type' | '_type_arguments'>;
 }
 
 export function buildTuplePattern$data(
@@ -1597,16 +1587,19 @@ export function buildStructPattern$data(
 	return { _type, _fields } as unknown as Pick<T.StructPattern, '_type' | '_fields'>;
 }
 
-export function buildMutPattern$data(value: Admit<T.Identifier | T.CapturedPattern>): Pick<T.MutPattern, '_pattern'> {
-	const _pattern = value;
-	return { _pattern } as unknown as Pick<T.MutPattern, '_pattern'>;
+export function buildMutPattern$data(config: T.MutPattern.Config): Pick<T.MutPattern, '_name' | '_pattern'> {
+	const _name = config.name;
+	const _pattern = kindIdStorage<NonNullable<T.MutPattern['_pattern']>>(config.pattern);
+	return { _name, _pattern } as unknown as Pick<T.MutPattern, '_name' | '_pattern'>;
 }
 
 export function buildRefPattern$data(
-	value: Admit<T.Identifier | T.CapturedPattern | T.MutPattern>
-): Pick<T.RefPattern, '_pattern'> {
-	const _pattern = value;
-	return { _pattern } as unknown as Pick<T.RefPattern, '_pattern'>;
+	config: T.RefPattern.Config
+): Pick<T.RefPattern, '_exclusive' | '_name' | '_pattern'> {
+	const _exclusive = strictBooleanStorage(config.exclusive);
+	const _name = config.name;
+	const _pattern = kindIdStorage<NonNullable<T.RefPattern['_pattern']>>(config.pattern);
+	return { _exclusive, _name, _pattern } as unknown as Pick<T.RefPattern, '_exclusive' | '_name' | '_pattern'>;
 }
 
 export function buildCapturedPattern$data(
@@ -1780,9 +1773,7 @@ export function buildWherePredicates$data(
 }
 
 export function buildTypeParametersElements$data(
-	elements: NonEmptyArray<
-		Admit<T.AttributedTypeParameter | T.Metavariable | T.TypeParameter | T.LifetimeParameter | T.ConstParameter>
-	>,
+	elements: NonEmptyArray<Admit<T.AttributedTypeParameter | T.TypeParameter | T.LifetimeParameter | T.ConstParameter>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
 	buildAttributedTypeParameter: (...args: any[]) => Admit<T.AttributedTypeParameter>
 ): Pick<T.TypeParametersElements, '_item' | '_delimiter'> {
@@ -1802,7 +1793,6 @@ export function buildUseClauses$data(
 	elements: NonEmptyArray<
 		Admit<
 			| TSKindId.SelfModule
-			| T.Metavariable
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
@@ -1837,24 +1827,6 @@ export function buildParametersElements$data(
 	const _item = _mapped;
 	const _delimiter = options.delimiter;
 	return { _item, _delimiter } as unknown as Pick<T.ParametersElements, '_item' | '_delimiter'>;
-}
-
-export function buildLifetimes$data(
-	elements: NonEmptyArray<Admit<T.Lifetime>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-): Pick<T.Lifetimes, '_item' | '_delimiter'> {
-	const _item = rejectBareText(elements, 'Lifetimes.items', 'a built Lifetime');
-	const _delimiter = options.delimiter;
-	return { _item, _delimiter } as unknown as Pick<T.Lifetimes, '_item' | '_delimiter'>;
-}
-
-export function buildTypes$data(
-	elements: NonEmptyArray<Admit<T.Type>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-): Pick<T.Types, '_item' | '_delimiter'> {
-	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
-	const _delimiter = options.delimiter;
-	return { _item, _delimiter } as unknown as Pick<T.Types, '_item' | '_delimiter'>;
 }
 
 export function buildUseBoundsElements$data(
@@ -1910,15 +1882,6 @@ export function buildFieldInitializerListElements$data(
 	return { _item, _delimiter } as unknown as Pick<T.FieldInitializerListElements, '_item' | '_delimiter'>;
 }
 
-export function buildTuplePatternElements$data(
-	elements: NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-): Pick<T.TuplePatternElements, '_item' | '_delimiter'> {
-	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern / ClosureExpression');
-	const _delimiter = options.delimiter;
-	return { _item, _delimiter } as unknown as Pick<T.TuplePatternElements, '_item' | '_delimiter'>;
-}
-
 export function buildPatterns$data(
 	elements: NonEmptyArray<Admit<T.Pattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -1938,12 +1901,94 @@ export function buildStructPatternElements$data(
 }
 
 export function buildUseWildcardGroup$data(
-	value:
-		| Admit<TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
-		| undefined
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier> | undefined
 ): Pick<T.UseWildcardGroup, '_path'> {
 	const _path = kindIdStorage<NonNullable<T.UseWildcardGroup['_path']>>(value);
 	return { _path } as unknown as Pick<T.UseWildcardGroup, '_path'>;
+}
+
+export function buildOrPatternElements$data(
+	children: TwoOrMoreArgs<Admit<T.PatternNoTopAlt>>
+): Pick<T.OrPatternElements, '_item'> {
+	const _item = rejectBareText(children, 'OrPatternElements.items', 'a built PatternNoTopAlt');
+	return { _item } as unknown as Pick<T.OrPatternElements, '_item'>;
+}
+
+export function buildDynamicTypeElements$data(
+	children: NonEmptyArgs<
+		Admit<
+			| T.Lifetime
+			| T.UseBounds
+			| T.HigherRankedTraitBound
+			| T.RemovedTraitBound
+			| T.Identifier
+			| T.ScopedTypeIdentifier
+			| T.GenericType
+			| T.FunctionTypeTraitForm
+			| T.ParenthesizedTraitBound
+		>
+	>
+): Pick<T.DynamicTypeElements, '_item'> {
+	const _item = rejectBareText(children, 'DynamicTypeElements.items', 'buildIdentifier(\u2026)');
+	return { _item } as unknown as Pick<T.DynamicTypeElements, '_item'>;
+}
+
+export function buildAbstractTypeElements$data(
+	children: NonEmptyArgs<
+		Admit<
+			| T.Lifetime
+			| T.UseBounds
+			| T.HigherRankedTraitBound
+			| T.RemovedTraitBound
+			| T.Identifier
+			| T.ScopedTypeIdentifier
+			| T.GenericType
+			| T.FunctionTypeTraitForm
+			| T.ParenthesizedTraitBound
+		>
+	>
+): Pick<T.AbstractTypeElements, '_item'> {
+	const _item = rejectBareText(children, 'AbstractTypeElements.items', 'buildIdentifier(\u2026)');
+	return { _item } as unknown as Pick<T.AbstractTypeElements, '_item'>;
+}
+
+export function buildBoundedTypeElements$data(
+	children: NonEmptyArgs<
+		Admit<
+			| T.Lifetime
+			| T.UseBounds
+			| T.HigherRankedTraitBound
+			| T.RemovedTraitBound
+			| T.Identifier
+			| T.ScopedTypeIdentifier
+			| T.GenericType
+			| T.FunctionTypeTraitForm
+			| T.ParenthesizedTraitBound
+		>
+	>
+): Pick<T.BoundedTypeElements, '_item'> {
+	const _item = rejectBareText(children, 'BoundedTypeElements.items', 'buildIdentifier(\u2026)');
+	return { _item } as unknown as Pick<T.BoundedTypeElements, '_item'>;
+}
+
+export function buildParenthesizedType$data(value: Admit<T.Type>): Pick<T.ParenthesizedType, '_type'> {
+	const _type = kindIdStorage<NonNullable<T.ParenthesizedType['_type']>>(value);
+	return { _type } as unknown as Pick<T.ParenthesizedType, '_type'>;
+}
+
+export function buildTupleTypeElements$data(
+	elements: NonEmptyArray<Admit<T.Type>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): Pick<T.TupleTypeElements, '_item' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'TupleTypeElements.items', 'a built Type');
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_type_elements', 'trailing');
+	return { _item, _delimiter } as unknown as Pick<T.TupleTypeElements, '_item' | '_delimiter'>;
+}
+
+export function buildSliceType$data(value: Admit<T.Type>): Pick<T.SliceType, '_element'> {
+	const _element = kindIdStorage<NonNullable<T.SliceType['_element']>>(value);
+	return { _element } as unknown as Pick<T.SliceType, '_element'>;
 }
 
 export function buildAttributedElement$data(
@@ -1973,9 +2018,7 @@ export function buildTupleExpressionElements$data(
 	const _item = rejectBareText(elements, 'TupleExpressionElements.items', 'a built AttributedElement / Expression');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_expression_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+		refuseLoneDelimiter('tuple_expression_elements', 'trailing');
 	return { _item, _delimiter } as unknown as Pick<T.TupleExpressionElements, '_item' | '_delimiter'>;
 }
 
@@ -2286,76 +2329,8 @@ export function buildImplItemNegativeClause$data(
 	return { _trait } as unknown as Pick<T.ImplItemNegativeClause, '_trait'>;
 }
 
-export function buildImplItemBody$data(
-	config: T.ImplItemBody.Config,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildExtensionDeclarationBody: (...args: any[]) => Admit<T.ExtensionDeclarationBody>
-): Pick<T.ImplItemBody, '_unsafe' | '_type_parameters' | '_trait_clause' | '_type' | '_where_clause' | '_body'> {
-	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						isNodeOfKind(v, TSKindId.TypeParametersElements)
-							? (v as never)
-							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _trait_clause = config.traitClause;
-	const _type = kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type);
-	const _where_clause = config.whereClause;
-	const _body = orDefault(
-		wrapHoisted(
-			config.body,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildExtensionDeclarationBody()
-					: (buildExtensionDeclarationBody as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.ExtensionDeclarationBody
-		),
-		() => buildExtensionDeclarationBody()
-	);
-	return { _unsafe, _type_parameters, _trait_clause, _type, _where_clause, _body } as unknown as Pick<
-		T.ImplItemBody,
-		'_unsafe' | '_type_parameters' | '_trait_clause' | '_type' | '_where_clause' | '_body'
-	>;
-}
-
-export function buildImplItemSemi$data(
-	config: T.ImplItemSemi.Config,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>
-): Pick<T.ImplItemSemi, '_unsafe' | '_type_parameters' | '_trait_clause' | '_type' | '_where_clause'> {
-	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						isNodeOfKind(v, TSKindId.TypeParametersElements)
-							? (v as never)
-							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _trait_clause = config.traitClause;
-	const _type = kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type);
-	const _where_clause = config.whereClause;
-	return { _unsafe, _type_parameters, _trait_clause, _type, _where_clause } as unknown as Pick<
-		T.ImplItemSemi,
-		'_unsafe' | '_type_parameters' | '_trait_clause' | '_type' | '_where_clause'
-	>;
-}
-
 export function buildVisibilityModifierPubScopeInPath$data(
-	value: Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
-	>
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
 ): Pick<T.VisibilityModifierPubScopeInPath, '_path'> {
 	const _path = kindIdStorage<NonNullable<T.VisibilityModifierPubScopeInPath['_path']>>(value);
 	return { _path } as unknown as Pick<T.VisibilityModifierPubScopeInPath, '_path'>;
@@ -2380,51 +2355,37 @@ export function buildVisibilityModifierPub$data(
 
 export function buildFunctionTypeTraitForm$data(
 	config: T.FunctionTypeTraitForm.Config,
-	buildForLifetimes: (...args: any[]) => Admit<T.ForLifetimes>,
-	buildLifetimes: (...args: any[]) => Admit<T.Lifetimes>,
 	buildParameters: (...args: any[]) => Admit<T.Parameters>
-): Pick<T.FunctionTypeTraitForm, '_for_lifetimes' | '_trait' | '_parameters' | '_return_type'> {
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildForLifetimes(
-						isNodeOfKind(v, TSKindId.Lifetimes)
-							? (v as never)
-							: (buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.ForLifetimes
-	);
+): Pick<T.FunctionTypeTraitForm, '_trait' | '_parameters' | '_return_type'> {
 	const _trait = config.trait;
 	const _parameters = orDefault(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
 	const _return_type = kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType);
-	return { _for_lifetimes, _trait, _parameters, _return_type } as unknown as Pick<
+	return { _trait, _parameters, _return_type } as unknown as Pick<
 		T.FunctionTypeTraitForm,
-		'_for_lifetimes' | '_trait' | '_parameters' | '_return_type'
+		'_trait' | '_parameters' | '_return_type'
 	>;
 }
 
 export function buildFunctionTypeFnForm$data(
 	config: Partial<T.FunctionTypeFnForm.Config>,
-	buildForLifetimes: (...args: any[]) => Admit<T.ForLifetimes>,
-	buildLifetimes: (...args: any[]) => Admit<T.Lifetimes>,
+	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
+	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
 	buildParameters: (...args: any[]) => Admit<T.Parameters>
-): Pick<T.FunctionTypeFnForm, '_for_lifetimes' | '_unsafe' | '_extern' | '_parameters' | '_return_type'> {
-	const _for_lifetimes = wrapHoisted(
-		config.forLifetimes,
+): Pick<T.FunctionTypeFnForm, '_type_parameters' | '_unsafe' | '_extern' | '_parameters' | '_return_type'> {
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildForLifetimes(
-						isNodeOfKind(v, TSKindId.Lifetimes)
+				: buildTypeParameters(
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
 							? (v as never)
-							: (buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
-		TSKindId.ForLifetimes
+		TSKindId.TypeParameters
 	);
 	const _unsafe = strictBooleanStorage(config.unsafe);
 	const _extern = config.extern;
@@ -2433,9 +2394,52 @@ export function buildFunctionTypeFnForm$data(
 		() => buildParameters()
 	);
 	const _return_type = kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType);
-	return { _for_lifetimes, _unsafe, _extern, _parameters, _return_type } as unknown as Pick<
+	return { _type_parameters, _unsafe, _extern, _parameters, _return_type } as unknown as Pick<
 		T.FunctionTypeFnForm,
-		'_for_lifetimes' | '_unsafe' | '_extern' | '_parameters' | '_return_type'
+		'_type_parameters' | '_unsafe' | '_extern' | '_parameters' | '_return_type'
+	>;
+}
+
+export function buildWherePredicateLifetime$data(
+	config: T.WherePredicateLifetime.Config,
+	buildTraitBounds: (...args: any[]) => Admit<T.TraitBounds>
+): Pick<T.WherePredicateLifetime, '_bounded' | '_bounds'> {
+	const _bounded = config.bounded;
+	const _bounds = wrapHoisted(
+		config.bounds,
+		(v: readonly never[]) => (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.TraitBounds
+	);
+	return { _bounded, _bounds } as unknown as Pick<T.WherePredicateLifetime, '_bounded' | '_bounds'>;
+}
+
+export function buildWherePredicateTypeBound$data(
+	config: T.WherePredicateTypeBound.Config,
+	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
+	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
+	buildTraitBounds: (...args: any[]) => Admit<T.TraitBounds>
+): Pick<T.WherePredicateTypeBound, '_type_parameters' | '_bounded' | '_bounds'> {
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameters(
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameters
+	);
+	const _bounded = kindIdStorage<NonNullable<T.WherePredicateTypeBound['_bounded']>>(config.bounded);
+	const _bounds = wrapHoisted(
+		config.bounds,
+		(v: readonly never[]) => (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.TraitBounds
+	);
+	return { _type_parameters, _bounded, _bounds } as unknown as Pick<
+		T.WherePredicateTypeBound,
+		'_type_parameters' | '_bounded' | '_bounds'
 	>;
 }
 
@@ -2478,19 +2482,6 @@ export function buildModItemInline$data(
 		T.ModItemInline,
 		'_visibility_modifier' | '_name' | '_body'
 	>;
-}
-
-export function buildOrPatternBinary$data(
-	config: T.OrPatternBinary.Config
-): Pick<T.OrPatternBinary, '_left' | '_right'> {
-	const _left = kindIdStorage<NonNullable<T.OrPatternBinary['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.OrPatternBinary['_right']>>(config.right);
-	return { _left, _right } as unknown as Pick<T.OrPatternBinary, '_left' | '_right'>;
-}
-
-export function buildOrPatternPrefix$data(value: Admit<T.Pattern>): Pick<T.OrPatternPrefix, '_right'> {
-	const _right = kindIdStorage<NonNullable<T.OrPatternPrefix['_right']>>(value);
-	return { _right } as unknown as Pick<T.OrPatternPrefix, '_right'>;
 }
 
 export function buildPointerTypeConst$data(value: Admit<T.Type>): Pick<T.PointerTypeConst, '_type'> {
@@ -2643,133 +2634,49 @@ export function buildBlockCommentRegular$text(text: string): string {
 	return text;
 }
 
-export function buildTokenTreePatternParen$data(
-	children: Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>
-): Pick<T.TokenTreePatternParen, '_token_patterns'> {
-	const _token_patterns = rejectBareText(
-		children,
-		'TokenTreePatternParen.tokenPatterns',
-		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
-	);
-	return { _token_patterns } as unknown as Pick<T.TokenTreePatternParen, '_token_patterns'>;
-}
-
-export function buildTokenTreePatternBracket$data(
-	children: Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>
-): Pick<T.TokenTreePatternBracket, '_token_patterns'> {
-	const _token_patterns = rejectBareText(
-		children,
-		'TokenTreePatternBracket.tokenPatterns',
-		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
-	);
-	return { _token_patterns } as unknown as Pick<T.TokenTreePatternBracket, '_token_patterns'>;
-}
-
-export function buildTokenTreePatternBrace$data(
-	children: Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>
-): Pick<T.TokenTreePatternBrace, '_token_patterns'> {
-	const _token_patterns = rejectBareText(
-		children,
-		'TokenTreePatternBrace.tokenPatterns',
-		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
-	);
-	return { _token_patterns } as unknown as Pick<T.TokenTreePatternBrace, '_token_patterns'>;
-}
-
-export function buildTokenTreeParen$data(
-	children: Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>
-): Pick<T.TokenTreeParen, '_tokens'> {
-	const _tokens = rejectBareText(
-		children,
-		'TokenTreeParen.tokens',
-		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
-	);
-	return { _tokens } as unknown as Pick<T.TokenTreeParen, '_tokens'>;
-}
-
-export function buildTokenTreeBracket$data(
-	children: Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>
-): Pick<T.TokenTreeBracket, '_tokens'> {
-	const _tokens = rejectBareText(
-		children,
-		'TokenTreeBracket.tokens',
-		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
-	);
-	return { _tokens } as unknown as Pick<T.TokenTreeBracket, '_tokens'>;
-}
-
-export function buildTokenTreeBrace$data(
-	children: Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>
-): Pick<T.TokenTreeBrace, '_tokens'> {
-	const _tokens = rejectBareText(
-		children,
-		'TokenTreeBrace.tokens',
-		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
-	);
-	return { _tokens } as unknown as Pick<T.TokenTreeBrace, '_tokens'>;
-}
-
 export function buildDelimTokenTreeParen$data(
 	children: Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>
-): Pick<T.DelimTokenTreeParen, '_delim_tokens'> {
-	const _delim_tokens = rejectBareText(
-		children,
-		'DelimTokenTreeParen.delimTokens',
-		'a built NonSpecialToken / DelimTokenTree'
-	);
-	return { _delim_tokens } as unknown as Pick<T.DelimTokenTreeParen, '_delim_tokens'>;
+): Pick<T.DelimTokenTreeParen, '_tokens'> {
+	const _tokens = rejectBareText(children, 'DelimTokenTreeParen.tokens', 'a built NonSpecialToken / DelimTokenTree');
+	return { _tokens } as unknown as Pick<T.DelimTokenTreeParen, '_tokens'>;
 }
 
 export function buildDelimTokenTreeBracket$data(
 	children: Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>
-): Pick<T.DelimTokenTreeBracket, '_delim_tokens'> {
-	const _delim_tokens = rejectBareText(
-		children,
-		'DelimTokenTreeBracket.delimTokens',
-		'a built NonSpecialToken / DelimTokenTree'
-	);
-	return { _delim_tokens } as unknown as Pick<T.DelimTokenTreeBracket, '_delim_tokens'>;
+): Pick<T.DelimTokenTreeBracket, '_tokens'> {
+	const _tokens = rejectBareText(children, 'DelimTokenTreeBracket.tokens', 'a built NonSpecialToken / DelimTokenTree');
+	return { _tokens } as unknown as Pick<T.DelimTokenTreeBracket, '_tokens'>;
 }
 
 export function buildDelimTokenTreeBrace$data(
 	children: Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>
-): Pick<T.DelimTokenTreeBrace, '_delim_tokens'> {
-	const _delim_tokens = rejectBareText(
-		children,
-		'DelimTokenTreeBrace.delimTokens',
-		'a built NonSpecialToken / DelimTokenTree'
-	);
-	return { _delim_tokens } as unknown as Pick<T.DelimTokenTreeBrace, '_delim_tokens'>;
+): Pick<T.DelimTokenTreeBrace, '_tokens'> {
+	const _tokens = rejectBareText(children, 'DelimTokenTreeBrace.tokens', 'a built NonSpecialToken / DelimTokenTree');
+	return { _tokens } as unknown as Pick<T.DelimTokenTreeBrace, '_tokens'>;
 }
 
 export function buildFieldPatternShorthand$data(
 	config: T.FieldPatternShorthand.Config
-): Pick<T.FieldPatternShorthand, '_by_reference' | '_mutable' | '_name'> {
+): Pick<T.FieldPatternShorthand, '_by_reference' | '_mutable' | '_member'> {
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = config.name;
-	return { _by_reference, _mutable, _name } as unknown as Pick<
+	const _member = config.member;
+	return { _by_reference, _mutable, _member } as unknown as Pick<
 		T.FieldPatternShorthand,
-		'_by_reference' | '_mutable' | '_name'
+		'_by_reference' | '_mutable' | '_member'
 	>;
 }
 
 export function buildFieldPatternNamed$data(
 	config: T.FieldPatternNamed.Config
-): Pick<T.FieldPatternNamed, '_by_reference' | '_mutable' | '_name' | '_pattern'> {
+): Pick<T.FieldPatternNamed, '_by_reference' | '_mutable' | '_member' | '_pattern'> {
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = config.name;
+	const _member = config.member;
 	const _pattern = kindIdStorage<NonNullable<T.FieldPatternNamed['_pattern']>>(config.pattern);
-	return { _by_reference, _mutable, _name, _pattern } as unknown as Pick<
+	return { _by_reference, _mutable, _member, _pattern } as unknown as Pick<
 		T.FieldPatternNamed,
-		'_by_reference' | '_mutable' | '_name' | '_pattern'
+		'_by_reference' | '_mutable' | '_member' | '_pattern'
 	>;
 }
 
@@ -2846,13 +2753,7 @@ export function buildRangePatternBounded$data(
 
 export function buildRangePatternLowerBounded$data(
 	value: Admit<
-		| T.LiteralPattern
-		| TSKindId.SelfModule
-		| T.Metavariable
-		| TSKindId.Super
-		| TSKindId.Crate
-		| T.Identifier
-		| T.ScopedIdentifier
+		T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 	>
 ): Pick<T.RangePatternLowerBounded, '_start'> {
 	const _start = kindIdStorage<NonNullable<T.RangePatternLowerBounded['_start']>>(value);
@@ -3028,17 +2929,6 @@ export function buildAttributedParameter$data(
 	return { _attribute_item, _content } as unknown as Pick<T.AttributedParameter, '_attribute_item' | '_content'>;
 }
 
-export function buildAttributedTypeParameter$data(
-	config: T.AttributedTypeParameter.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
-): Pick<T.AttributedTypeParameter, '_attribute_item' | '_content'> {
-	const _attribute_item = listStorage<NonNullable<T.AttributedTypeParameter['_attribute_item']>>(
-		wrapHoistedEach(config.attributeItems, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
-	);
-	const _content = config.content;
-	return { _attribute_item, _content } as unknown as Pick<T.AttributedTypeParameter, '_attribute_item' | '_content'>;
-}
-
 export function buildArgument$data(
 	config: T.Argument.Config,
 	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
@@ -3091,12 +2981,53 @@ export function buildMatchBlockArms$data(
 	return { _arms } as unknown as Pick<T.MatchBlockArms, '_arms'>;
 }
 
-export function buildArrayExpressionSemi$data(
-	config: T.ArrayExpressionSemi.Config
-): Pick<T.ArrayExpressionSemi, '_element' | '_length'> {
-	const _element = kindIdStorage<NonNullable<T.ArrayExpressionSemi['_element']>>(config.element);
-	const _length = kindIdStorage<NonNullable<T.ArrayExpressionSemi['_length']>>(config.length);
-	return { _element, _length } as unknown as Pick<T.ArrayExpressionSemi, '_element' | '_length'>;
+export function buildParenthesizedTraitBound$data(
+	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>
+): Pick<T.ParenthesizedTraitBound, '_type'> {
+	const _type = value;
+	return { _type } as unknown as Pick<T.ParenthesizedTraitBound, '_type'>;
+}
+
+export function buildParenthesizedPattern$data(
+	value: Admit<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>
+): Pick<T.ParenthesizedPattern, '_pattern'> {
+	const _pattern = kindIdStorage<NonNullable<T.ParenthesizedPattern['_pattern']>>(value);
+	return { _pattern } as unknown as Pick<T.ParenthesizedPattern, '_pattern'>;
+}
+
+export function buildOrPatternList$data(
+	value: Admit<T.OrPatternElements>,
+	options: T.OrPatternList.Options | undefined
+): Pick<T.OrPatternList, '_leading_vert' | '_elements'> {
+	const _leading_vert = coerceKindEnumStorage<NonNullable<T.OrPatternList['_leading_vert']>>(
+		blankArmStored(options?.leadingVert),
+		[['|', TSKindId.Pipe] as const]
+	);
+	const _elements = value;
+	return { _leading_vert, _elements } as unknown as Pick<T.OrPatternList, '_leading_vert' | '_elements'>;
+}
+
+export function buildOrPatternPrefix$data(value: Admit<T.PatternNoTopAlt>): Pick<T.OrPatternPrefix, '_pattern'> {
+	const _pattern = kindIdStorage<NonNullable<T.OrPatternPrefix['_pattern']>>(value);
+	return { _pattern } as unknown as Pick<T.OrPatternPrefix, '_pattern'>;
+}
+
+export function buildTuplePatternElements$data(
+	elements: NonEmptyArray<Admit<T.Pattern>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): Pick<T.TuplePatternElements, '_item' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_pattern_elements', 'trailing');
+	return { _item, _delimiter } as unknown as Pick<T.TuplePatternElements, '_item' | '_delimiter'>;
+}
+
+export function buildArrayExpressionRepeat$data(
+	config: T.ArrayExpressionRepeat.Config
+): Pick<T.ArrayExpressionRepeat, '_element' | '_length'> {
+	const _element = kindIdStorage<NonNullable<T.ArrayExpressionRepeat['_element']>>(config.element);
+	const _length = kindIdStorage<NonNullable<T.ArrayExpressionRepeat['_length']>>(config.length);
+	return { _element, _length } as unknown as Pick<T.ArrayExpressionRepeat, '_element' | '_length'>;
 }
 
 export function buildArrayExpressionList$data(
@@ -3104,6 +3035,17 @@ export function buildArrayExpressionList$data(
 ): Pick<T.ArrayExpressionList, '_elements'> {
 	const _elements = hydrateStored(value);
 	return { _elements } as unknown as Pick<T.ArrayExpressionList, '_elements'>;
+}
+
+export function buildAttributedTypeParameter$data(
+	config: T.AttributedTypeParameter.Config,
+	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
+): Pick<T.AttributedTypeParameter, '_attribute_item' | '_content'> {
+	const _attribute_item = listStorage<NonNullable<T.AttributedTypeParameter['_attribute_item']>>(
+		wrapHoistedEach(config.attributeItems, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
+	);
+	const _content = config.content;
+	return { _attribute_item, _content } as unknown as Pick<T.AttributedTypeParameter, '_attribute_item' | '_content'>;
 }
 
 export function buildFloatLiteral$text(text: string | number): string {
@@ -3250,6 +3192,69 @@ export function buildErrorSentinel$text(text: string): string {
 	return text;
 }
 
+export function buildParenTokenTreeMacro$data(
+	children: Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>
+): Pick<T.ParenTokenTreeMacro, '_tokens'> {
+	const _tokens = rejectBareText(
+		children,
+		'ParenTokenTreeMacro.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern'
+	);
+	return { _tokens } as unknown as Pick<T.ParenTokenTreeMacro, '_tokens'>;
+}
+
+export function buildBracketTokenTreeMacro$data(
+	children: Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>
+): Pick<T.BracketTokenTreeMacro, '_tokens'> {
+	const _tokens = rejectBareText(
+		children,
+		'BracketTokenTreeMacro.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern'
+	);
+	return { _tokens } as unknown as Pick<T.BracketTokenTreeMacro, '_tokens'>;
+}
+
+export function buildBraceTokenTreeMacro$data(
+	children: Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>
+): Pick<T.BraceTokenTreeMacro, '_tokens'> {
+	const _tokens = rejectBareText(
+		children,
+		'BraceTokenTreeMacro.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern'
+	);
+	return { _tokens } as unknown as Pick<T.BraceTokenTreeMacro, '_tokens'>;
+}
+
 export function buildQualifiedIdentifier$data(
 	config: T.QualifiedIdentifier.Config
 ): Pick<T.QualifiedIdentifier, '_qualifier' | '_name'> {
@@ -3258,9 +3263,26 @@ export function buildQualifiedIdentifier$data(
 	return { _qualifier, _name } as unknown as Pick<T.QualifiedIdentifier, '_qualifier' | '_name'>;
 }
 
+export function buildMacroType$data(config: T.MacroType.Config): Pick<T.MacroType, '_callee' | '_arguments'> {
+	const _callee = config.callee;
+	const _arguments = config.arguments;
+	return { _callee, _arguments } as unknown as Pick<T.MacroType, '_callee' | '_arguments'>;
+}
+
 export function buildClosureParameter$data(value: Admit<T.Pattern>): Pick<T.ClosureParameter, '_content'> {
 	const _content = kindIdStorage<NonNullable<T.ClosureParameter['_content']>>(value);
 	return { _content } as unknown as Pick<T.ClosureParameter, '_content'>;
+}
+
+export function buildConstPattern$data(value: Admit<T.Block> | undefined): Pick<T.ConstPattern, '_body'> {
+	const _body = value;
+	return { _body } as unknown as Pick<T.ConstPattern, '_body'>;
+}
+
+export function buildMacroPattern$data(config: T.MacroPattern.Config): Pick<T.MacroPattern, '_callee' | '_arguments'> {
+	const _callee = config.callee;
+	const _arguments = config.arguments;
+	return { _callee, _arguments } as unknown as Pick<T.MacroPattern, '_callee' | '_arguments'>;
 }
 
 export function buildMethodDeclaration$data(

@@ -10,9 +10,11 @@ import {
 	isNodeOfKind,
 	hydrateStored,
 	describeValue,
+	blankArmStored,
 	toElement,
 	admitHoles,
 	admitSplicedEnvelope,
+	coerceKindEnumStorage,
 	countStorage,
 	kindIdStorage,
 	listStorage,
@@ -272,8 +274,9 @@ export function buildAttributeTargetSpecifier$text(text: string): string {
 
 export function buildNamespaceDeclaration$data(
 	config: T.NamespaceDeclaration.Config,
+	options: T.NamespaceDeclaration.Options | undefined,
 	buildDeclarationList: (...args: any[]) => Admit<T.DeclarationList>
-): Pick<T.NamespaceDeclaration, '_name' | '_body'> {
+): Pick<T.NamespaceDeclaration, '_name' | '_body' | '_terminator'> {
 	const _name = config.name;
 	const _body = orDefault(
 		wrapHoisted(
@@ -286,7 +289,11 @@ export function buildNamespaceDeclaration$data(
 		),
 		() => buildDeclarationList()
 	);
-	return { _name, _body } as unknown as Pick<T.NamespaceDeclaration, '_name' | '_body'>;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.NamespaceDeclaration['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
+	return { _name, _body, _terminator } as unknown as Pick<T.NamespaceDeclaration, '_name' | '_body' | '_terminator'>;
 }
 
 export function buildFileScopedNamespaceDeclaration$data(
@@ -405,7 +412,8 @@ export function buildEnumMemberDeclaration$data(
 
 export function buildInterfaceDeclaration$data(
 	config: T.InterfaceDeclaration.Config,
-	buildTypeParameterList: (...args: any[]) => Admit<T.TypeParameterList>
+	buildTypeParameterList: (...args: any[]) => Admit<T.TypeParameterList>,
+	buildBaseList: (...args: any[]) => Admit<T.BaseList>
 ): Pick<
 	T.InterfaceDeclaration,
 	| '_attribute_lists'
@@ -432,7 +440,12 @@ export function buildInterfaceDeclaration$data(
 				: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.TypeParameterList
 	);
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _type_parameter_constraints_clause = listStorage<
 		NonNullable<T.InterfaceDeclaration['_type_parameter_constraints_clause']>
 	>(config.typeParameterConstraintsClauses ?? []);
@@ -608,10 +621,11 @@ export function buildTypeParameter$data(
 	>;
 }
 
-export function buildBaseList$data(config: Partial<T.BaseList.Config>): Pick<T.BaseList, '_type' | '_argument_list'> {
-	const _type = listStorage<NonNullable<T.BaseList['_type']>>(config.types ?? [], kindIdStorage);
-	const _argument_list = listStorage<NonNullable<T.BaseList['_argument_list']>>(config.argumentList ?? []);
-	return { _type, _argument_list } as unknown as Pick<T.BaseList, '_type' | '_argument_list'>;
+export function buildBaseList$data(
+	children: NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>
+): Pick<T.BaseList, '_type'> {
+	const _type = rejectBareText(children, 'BaseList.types', 'a built Type / PrimaryConstructorBaseType');
+	return { _type } as unknown as Pick<T.BaseList, '_type'>;
 }
 
 export function buildTypeParameterConstraintsClause$data(
@@ -3545,9 +3559,14 @@ export function buildTypeParameterConstraintDefault$data(
 
 export function buildEnumDeclarationWithBody$data(
 	config: T.EnumDeclarationWithBody.Config,
+	options: T.EnumDeclarationWithBody.Options | undefined,
+	buildBaseList: (...args: any[]) => Admit<T.BaseList>,
 	buildEnumMemberDeclarationList: (...args: any[]) => Admit<T.EnumMemberDeclarationList>,
 	buildEnumMemberDeclarationListElements: (...args: any[]) => Admit<T.EnumMemberDeclarationListElements>
-): Pick<T.EnumDeclarationWithBody, '_attribute_lists' | '_modifier' | '_name' | '_base_list' | '_body'> {
+): Pick<
+	T.EnumDeclarationWithBody,
+	'_attribute_lists' | '_modifier' | '_name' | '_base_list' | '_body' | '_terminator'
+> {
 	const _attribute_lists = listStorage<NonNullable<T.EnumDeclarationWithBody['_attribute_lists']>>(
 		config.attributeLists ?? []
 	);
@@ -3556,7 +3575,12 @@ export function buildEnumDeclarationWithBody$data(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -3572,14 +3596,19 @@ export function buildEnumDeclarationWithBody$data(
 		),
 		() => buildEnumMemberDeclarationList()
 	);
-	return { _attribute_lists, _modifier, _name, _base_list, _body } as unknown as Pick<
+	const _terminator = coerceKindEnumStorage<NonNullable<T.EnumDeclarationWithBody['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
+	return { _attribute_lists, _modifier, _name, _base_list, _body, _terminator } as unknown as Pick<
 		T.EnumDeclarationWithBody,
-		'_attribute_lists' | '_modifier' | '_name' | '_base_list' | '_body'
+		'_attribute_lists' | '_modifier' | '_name' | '_base_list' | '_body' | '_terminator'
 	>;
 }
 
 export function buildEnumDeclarationWithoutBody$data(
-	config: T.EnumDeclarationWithoutBody.Config
+	config: T.EnumDeclarationWithoutBody.Config,
+	buildBaseList: (...args: any[]) => Admit<T.BaseList>
 ): Pick<T.EnumDeclarationWithoutBody, '_attribute_lists' | '_modifier' | '_name' | '_base_list'> {
 	const _attribute_lists = listStorage<NonNullable<T.EnumDeclarationWithoutBody['_attribute_lists']>>(
 		config.attributeLists ?? []
@@ -3589,7 +3618,12 @@ export function buildEnumDeclarationWithoutBody$data(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	return { _attribute_lists, _modifier, _name, _base_list } as unknown as Pick<
 		T.EnumDeclarationWithoutBody,
 		'_attribute_lists' | '_modifier' | '_name' | '_base_list'
@@ -3597,10 +3631,15 @@ export function buildEnumDeclarationWithoutBody$data(
 }
 
 export function buildDeclarationListBodyWithBody$data(
-	value: Admit<T.DeclarationList> | undefined
-): Pick<T.DeclarationListBodyWithBody, '_body'> {
+	value: Admit<T.DeclarationList> | undefined,
+	options: T.DeclarationListBodyWithBody.Options | undefined
+): Pick<T.DeclarationListBodyWithBody, '_body' | '_terminator'> {
 	const _body = value;
-	return { _body } as unknown as Pick<T.DeclarationListBodyWithBody, '_body'>;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.DeclarationListBodyWithBody['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
+	return { _body, _terminator } as unknown as Pick<T.DeclarationListBodyWithBody, '_body' | '_terminator'>;
 }
 
 export function buildTypeArgumentListUnbound$data(

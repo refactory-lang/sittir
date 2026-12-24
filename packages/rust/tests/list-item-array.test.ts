@@ -18,4 +18,18 @@ describe.each(['object', 'arena'] as const)('a bare array as an item of a loose 
 		using rs = await createEngine(rust, { nodeStorage });
 		expect(() => rs.build.typeParameters(rs.build.typeParameter({ name: 'T' }), ['U'] as never)).toThrow('cannot resolve value');
 	});
+
+	it('stays one item when it is the only one', async () => {
+		using rs = await createEngine(rust, { nodeStorage });
+		expect(String(rs.build.useList([['b', 'c']]))).toBe('{{b, c}}');
+		expect(String(rs.build.useList(['b', 'c']))).toBe('{b, c}');
+		expect(() => rs.build.arguments([['a', 'b']] as never)).toThrow('cannot resolve value');
+	});
+
+	it('leaves the list out when it is empty and an item is needed', async () => {
+		using rs = await createEngine(rust, { nodeStorage });
+		expect(String(rs.build.parameters([]))).toBe('()');
+		expect(String(rs.build.parameters([]))).toBe(String(rs.build.parameters()));
+		expect(String(rs.build.enumVariant({ name: 'V', body: [] }))).toBe('V {}');
+	});
 });

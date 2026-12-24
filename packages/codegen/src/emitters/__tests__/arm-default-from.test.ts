@@ -110,6 +110,6 @@ describe('arm.default reaches the emitted resolver as a hoist target', () => {
 	it('emits a clear ambiguity error when no default is declared', () => {
 		const src = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeImplNodeMap(false, kindEntries))});
 
-		expect(src).toContain('declare the arm (defaultArm())');
+		expect(src).toContain('declare the arm (arm.default)');
 	});
 });

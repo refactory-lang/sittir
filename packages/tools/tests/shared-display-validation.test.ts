@@ -13,15 +13,15 @@ it('validates both Python lambda kinds through the one factory of the fold they 
 	expect(fold).toHaveBeenCalledWith(expect.objectContaining({ $type: TSKindId.LambdaExpression }));
 	fold.mockRestore();
 	expect(result.errors).toEqual([]);
-	expect(result.total).toBe(182);
-	expect(result.pass).toBe(182);
+	expect(result.total).toBe(184);
+	expect(result.pass).toBe(184);
 	expect(result.excluded.filter((entry) => entry.kind === 'lambda_expression')).toEqual([]);
 }, 120000);
 
 it('checks the Python lambda fold\'s template', () => {
 	const result = validateTemplateCoverage('python');
 	expect(result.issues).toEqual([]);
-	expect(result.total).toBe(154);
-	expect(result.pass).toBe(154);
+	expect(result.total).toBe(158);
+	expect(result.pass).toBe(158);
 	expect(result.excluded.filter((entry) => entry.entry === 'lambda_expression')).toEqual([]);
 });

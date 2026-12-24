@@ -22,7 +22,7 @@ const PASS_STATEMENT: EmitInputs['src/portable/build.ts'] = {
 	imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 	table: {
 		builders: { passStatement: 'nullary' },
-		paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], flags: {} }] } }
+		paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] } }
 	},
 	slots: {},
 	viewed: [],
@@ -30,7 +30,7 @@ const PASS_STATEMENT: EmitInputs['src/portable/build.ts'] = {
 	textInputs: [],
 	textValues: [],
 	textKinds: [],
-	flags: {},
+	modifiers: {},
 	facts: {},
 	holes: [],
 	decided: {},
@@ -44,9 +44,9 @@ import type { PythonMap } from './map.js';
 const unrouted = (owner: string, slot: string): never => {
   throw new Error(owner + ' has no slot ' + slot);
 };
-const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | undefined => typeof input === 'object' && input !== null ? Object.entries(input).find((entry) => entry[1] !== undefined && !entry[0].startsWith('$') && !routed.includes(entry[0]))?.[0] : undefined;
+const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | undefined => typeof input === 'object' && input !== null ? Object.entries(input).find((entry) => entry[1] !== undefined && (!entry[0].startsWith('$') || entry[0] === '$value') && !routed.includes(entry[0]))?.[0] : undefined;
 const statement_pass$1 = (input: PathInput<PythonMap, 'statement.pass'>): ReturnType<typeof b.passStatement> => {
-  const unroutedSlot = unroutedIn(input, []);
+  const unroutedSlot = unroutedIn(input, ['$value']);
   if (unroutedSlot !== undefined) return unrouted('statement.pass', unroutedSlot);
   return b.passStatement();
 };

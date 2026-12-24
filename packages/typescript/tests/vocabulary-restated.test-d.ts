@@ -33,12 +33,30 @@ export declare namespace Declaration.Function.Signature {
 	}
 }
 
+export declare namespace Declaration.Member.Accessor.Setter.Signature {
+	type Child = V.Declaration.Member.Accessor.Setter.Signature<TypeScriptMap>;
+	type Parent = V.Declaration.Member.Accessor.Setter<TypeScriptMap, 'declaration.member.accessor.setter.signature'>;
+	interface Restated {
+		readonly parameter: Fit<Child['parameter'], Parent['parameter']>;
+	}
+}
+
+export declare namespace Declaration.Member.Accessor.Setter.Signature.Abstract {
+	type Child = V.Declaration.Member.Accessor.Setter.Signature.Abstract<TypeScriptMap>;
+	type Parent = V.Declaration.Member.Accessor.Setter.Signature<
+		TypeScriptMap,
+		'declaration.member.accessor.setter.signature.abstract'
+	>;
+	interface Restated {
+		readonly parameter: Fit<Child['parameter'], Parent['parameter']>;
+	}
+}
+
 export declare namespace Declaration.Member.Field.Signature {
 	type Child = V.Declaration.Member.Field.Signature<TypeScriptMap>;
 	type Parent = V.Declaration.Member.Field<TypeScriptMap, 'declaration.member.field.signature'>;
 	interface Restated {
 		readonly name: Fit<Child['name'], Parent['name']>;
-		readonly optional: Fit<Child['optional'], Parent['optional']>;
 		readonly override: Fit<Child['override'], Parent['override']>;
 		readonly readonly: Fit<Child['readonly'], Parent['readonly']>;
 		readonly static: Fit<Child['static'], Parent['static']>;
@@ -58,7 +76,6 @@ export declare namespace Declaration.Member.Method.Signature {
 		readonly readonly: Fit<Child['readonly'], Parent['readonly']>;
 		readonly receiver: Fit<Child['receiver'], Parent['receiver']>;
 		readonly returnType: Fit<Child['returnType'], Parent['returnType']>;
-		readonly static: Fit<Child['static'], Parent['static']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
 	}
 }
@@ -73,6 +90,14 @@ export declare namespace Declaration.Member.Method.Signature.Abstract {
 		readonly parameters: Fit<Child['parameters'], Parent['parameters']>;
 		readonly returnType: Fit<Child['returnType'], Parent['returnType']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
+	}
+}
+
+export declare namespace Declaration.Member.Method.Static {
+	type Child = V.Declaration.Member.Method.Static<TypeScriptMap>;
+	type Parent = V.Declaration.Member.Method<TypeScriptMap, 'declaration.member.method.static'>;
+	interface Restated {
+		readonly name: Fit<Child['name'], Parent['name']>;
 	}
 }
 
@@ -375,7 +400,7 @@ export declare namespace Expression.Call.Construct {
 	type Parent = V.Expression.Call<TypeScriptMap, 'expression.call.construct'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 	}
 }
 
@@ -392,7 +417,7 @@ export declare namespace Expression.Call.Member {
 	type Parent = V.Expression.Call<TypeScriptMap, 'expression.call.member'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 		readonly typeArguments: Fit<Child['typeArguments'], Parent['typeArguments']>;
 	}
 }
@@ -402,7 +427,7 @@ export declare namespace Expression.Call.Template {
 	type Parent = V.Expression.Call<TypeScriptMap, 'expression.call.template'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 	}
 }
 
@@ -540,11 +565,35 @@ export declare namespace Statement.Loop.While {
 	}
 }
 
-export declare namespace Type.Function.Constructor {
-	type Child = V.Type.Function.Constructor<TypeScriptMap>;
-	type Parent = V.Type.Function<TypeScriptMap, 'type.function.constructor'>;
+export declare namespace Type.Expression.Function.Constructor {
+	type Child = V.Type.Expression.Function.Constructor<TypeScriptMap>;
+	type Parent = V.Type.Expression.Function<TypeScriptMap, 'type.expression.function.constructor'>;
 	interface Restated {
 		readonly parameters: Fit<Child['parameters'], Parent['parameters']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
+	}
+}
+
+export declare namespace Type.Expression.Unary.Keyof {
+	type Child = V.Type.Expression.Unary.Keyof<TypeScriptMap>;
+	type Parent = V.Type.Expression.Unary<TypeScriptMap, 'type.expression.unary.keyof'>;
+	interface Restated {
+		readonly type: Fit<Child['type'], Parent['type']>;
+	}
+}
+
+export declare namespace Type.Expression.Unary.Readonly {
+	type Child = V.Type.Expression.Unary.Readonly<TypeScriptMap>;
+	type Parent = V.Type.Expression.Unary<TypeScriptMap, 'type.expression.unary.readonly'>;
+	interface Restated {
+		readonly type: Fit<Child['type'], Parent['type']>;
+	}
+}
+
+export declare namespace Type.Expression.Unary.Typeof {
+	type Child = V.Type.Expression.Unary.Typeof<TypeScriptMap>;
+	type Parent = V.Type.Expression.Unary<TypeScriptMap, 'type.expression.unary.typeof'>;
+	interface Restated {
+		readonly type: Fit<Child['type'], Parent['type']>;
 	}
 }

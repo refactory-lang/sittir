@@ -623,14 +623,14 @@ fn a_boundary_arm_keyed_by_a_union_member_places_its_flank_in_both_storages() {
 }
 
 #[test]
-fn a_rust_types_flank_keyed_by_a_union_member_places_both_edges_in_both_storages() {
+fn a_rust_tuple_type_flank_keyed_by_a_union_member_places_both_edges_in_both_storages() {
     use sittir_rust::render::{kind_ids, options};
     fn flanks() -> ResolvedOptions {
         let newline = kind_ids::_NEWLINE.0;
-        let serde_json::Value::Object(settings) = serde_json::json!({"types": {"item": {"start": newline, "end": newline}}}) else { unreachable!() };
+        let serde_json::Value::Object(settings) = serde_json::json!({"tupleTypeElements": {"item": {"start": newline, "end": newline}}}) else { unreachable!() };
         options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the flanks admit a newline")
     }
-    let (tree, records) = written_between_commas::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, flanks, "fn f(x: (fmt::Display, fmt::Debug)) {}", kind_ids::TYPES, "fmt::Display, fmt::Debug");
+    let (tree, records) = written_between_commas::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, flanks, "fn f(x: (fmt::Display, fmt::Debug)) {}", kind_ids::_TUPLE_TYPE_ELEMENTS, "fmt::Display, fmt::Debug");
     assert_eq!((tree.as_str(), records.as_str()), (",\nfmt::Display, fmt::Debug\n,", ",\nfmt::Display, fmt::Debug\n,"));
 }
 

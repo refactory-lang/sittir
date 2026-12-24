@@ -6,9 +6,9 @@ import type {
 	PortableNamespace,
 	PortableRows,
 	PresenceRef,
-	QueryFlags,
+	QueryModifiers,
 	QueryPlan,
-	QuerySlotFlags,
+	QuerySlotModifiers,
 	QuerySlots,
 	Recorder,
 	SlotRef,
@@ -64,8 +64,8 @@ export interface TreeQuery {
 
 export interface QueryHooks {
 	readonly querySlots: QuerySlots;
-	readonly queryFlags: QueryFlags;
-	readonly querySlotFlags: QuerySlotFlags;
+	readonly queryModifiers: QueryModifiers;
+	readonly querySlotModifiers: QuerySlotModifiers;
 	readonly membership: KindMembership;
 	readonly kindTest: KindTest;
 	readonly portable: PortableRows | undefined;
@@ -178,17 +178,17 @@ function everyAccessor(table: QuerySlots): ReadonlySet<string> {
 	return new Set(Object.values(table).flatMap((row) => row.map(([accessor]) => accessor)));
 }
 
-function everyFlag(table: QueryFlags): ReadonlySet<string> {
+function everyModifier(table: QueryModifiers): ReadonlySet<string> {
 	return new Set(Object.values(table).flatMap((flags) => Object.keys(flags)));
 }
 
 const ALWAYS: QueryPlan = Object.freeze({ op: 'and', of: Object.freeze([]) });
 
-function everySlotFlag(table: QuerySlotFlags, slot: string): ReadonlySet<string> {
+function everySlotModifier(table: QuerySlotModifiers, slot: string): ReadonlySet<string> {
 	return new Set(Object.values(table).flatMap((slots) => Object.keys(slots[slot] ?? {})));
 }
 
-type SlotFlagRow = QuerySlotFlags[number][string] | undefined;
+type SlotFlagRow = QuerySlotModifiers[number][string] | undefined;
 
 function anyOf(plans: readonly QueryPlan[]): QueryPlan {
 	const [only, ...rest] = plans;
@@ -196,16 +196,16 @@ function anyOf(plans: readonly QueryPlan[]): QueryPlan {
 }
 
 function carriedBy(context: Context, kind: number, flag: string): QueryPlan {
-	const plan = context.hooks.queryFlags[kind]?.[flag];
-	if (plan === undefined || plan === null) refuse(`query: ${kindLabel(context, kind)} has no plan for its flag ${flag}`);
+	const plan = context.hooks.queryModifiers[kind]?.[flag];
+	if (plan === undefined || plan === null) refuse(`query: ${kindLabel(context, kind)} has no plan for its modifier ${flag}`);
 	return { op: 'and', of: [{ op: 'is', self: true, types: [kind] }, plan] };
 }
 
 function slotFlagRef(context: Context, slot: string, subject: SlotSubject, row: SlotFlagRow): (flag: string) => Cond {
 	return (flag) => {
-		if (typeof flag !== 'string') refuse(`query: ${slot}.is takes the name of a flag`);
+		if (typeof flag !== 'string') refuse(`query: ${slot}.is takes the name of a modifier`);
 		const held = row?.[flag];
-		if (held === undefined) refuse(`query: no kind ${slot} holds declares the flag ${flag}`);
+		if (held === undefined) refuse(`query: no kind ${slot} holds declares the modifier ${flag}`);
 		if ('kind' in held) refuse(`query: ${flag} on ${kindLabel(context, held.kind)}, which ${slot} holds, depends on the node's context`);
 		const { types, kinds } = held;
 		const always: QueryPlan[] = types.length === 0 ? [] : [{ op: 'is', slots: subject.slots, types }];
@@ -216,21 +216,21 @@ function slotFlagRef(context: Context, slot: string, subject: SlotSubject, row: 
 
 function shapeFlagRef(context: Context, slot: string): (flag: string) => Cond {
 	return (flag) => {
-		if (typeof flag !== 'string') refuse(`query: ${slot}.is takes the name of a flag`);
-		if (!everySlotFlag(context.hooks.querySlotFlags, slot).has(flag)) refuse(`query: no kind a ${slot} slot of this grammar holds declares the flag ${flag}`);
+		if (typeof flag !== 'string') refuse(`query: ${slot}.is takes the name of a modifier`);
+		if (!everySlotModifier(context.hooks.querySlotModifiers, slot).has(flag)) refuse(`query: no kind a ${slot} slot of this grammar holds declares the modifier ${flag}`);
 		return cond(ALWAYS);
 	};
 }
 
 function flagRef(context: Context, kind: number | undefined, owner: string): (flag: string) => Cond {
 	return (flag) => {
-		if (typeof flag !== 'string') refuse('query: is takes the name of a flag');
+		if (typeof flag !== 'string') refuse('query: is takes the name of a modifier');
 		if (kind === undefined) {
-			if (!everyFlag(context.hooks.queryFlags).has(flag)) refuse(`query: no kind of this grammar declares the flag ${flag}`);
+			if (!everyModifier(context.hooks.queryModifiers).has(flag)) refuse(`query: no kind of this grammar declares the modifier ${flag}`);
 			return cond(ALWAYS);
 		}
-		const plan = context.hooks.queryFlags[kind]?.[flag];
-		if (plan === undefined) refuse(`query: ${owner} declares no flag ${flag}`);
+		const plan = context.hooks.queryModifiers[kind]?.[flag];
+		if (plan === undefined) refuse(`query: ${owner} declares no modifier ${flag}`);
 		if (plan === null) refuse(`query: ${flag} on ${owner} depends on the node's context`);
 		return cond(plan);
 	};
@@ -805,7 +805,7 @@ function recorder(context: Context, kind: number | undefined): Recorder<unknown>
 	const table = context.hooks.querySlots;
 	const owner = kind === undefined ? 'this grammar' : kindLabel(context, kind);
 	const known = kind === undefined ? undefined : slotsOf(table, kind);
-	const slotFlags = kind === undefined ? undefined : context.hooks.querySlotFlags[kind];
+	const slotFlags = kind === undefined ? undefined : context.hooks.querySlotModifiers[kind];
 	const names: ReadonlySet<string> = known === undefined ? everyAccessor(table) : new Set(known.keys());
 	const refFor = (key: string): SlotRef<string> | PresenceRef =>
 		known === undefined ? shapeRef(context, key) : refOf(context, `${owner}.${key}`, known.get(key)!, slotFlags?.[key]);

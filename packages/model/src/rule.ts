@@ -156,6 +156,7 @@ export type RuleSeparator<V = Rule> = {
 	readonly leading?: DelimiterMode;
 	readonly terminated?: true;
 	readonly finalKinds?: readonly string[];
+	readonly singleElementNeedsLeading?: true;
 	readonly singleElementNoTrailingKinds?: readonly string[];
 };
 

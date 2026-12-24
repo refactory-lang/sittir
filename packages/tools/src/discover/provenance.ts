@@ -110,7 +110,7 @@ export async function run(opts: FieldProvenanceOptions): Promise<number> {
 	process.stderr.write(`# redundant-nested: ${redundantCount}\n`);
 	process.stderr.write('\n');
 
-	process.stdout.write(['kind', 'path', 'name', 'source', 'flag'].join('\t') + '\n');
+	process.stdout.write(['kind', 'path', 'name', 'source', 'modifier'].join('\t') + '\n');
 	for (const r of filtered) {
 		const flag = r.redundantNested ? 'REDUNDANT_NESTED' : '';
 		process.stdout.write([r.kind, r.path, r.name, r.source, flag].join('\t') + '\n');

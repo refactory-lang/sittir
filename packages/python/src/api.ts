@@ -5,7 +5,7 @@ import { nativeLanguageEngine, type ParsedRoot } from '@sittir/common/engine';
 import type { ir as looseIr } from './ir.js';
 import type { ir as strictIr } from './ir-strict.js';
 import { isMember, membersOf, type is } from './is.js';
-import { rows, queryFlags, querySlotFlags, type PortableIs, type PortableKinds } from './portable/index.js';
+import { rows, queryModifiers, querySlotModifiers, type PortableIs, type PortableKinds } from './portable/index.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, PythonNode, PythonTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
@@ -60,6 +60,6 @@ export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<Pytho
 	hydrate: (node, tree) => hydrate(node, tree as TreeHandle),
 	portable: rows,
 	portableBuild: () => import('./portable/table.js').then((m) => m.build),
-	queryFlags,
-	querySlotFlags
+	queryModifiers,
+	querySlotModifiers
 });

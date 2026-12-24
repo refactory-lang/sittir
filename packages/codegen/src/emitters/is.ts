@@ -2,7 +2,7 @@ import { isBlankVariantName } from '@sittir/model/variant';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import type { NodeMap } from '../compiler/types.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { AbstractAssembledCompound, AssembledEnum, isFixedTextLeaf, isPatternLeaf, storageNodeOf, type AssembledNode, isAuthoredSupertype, isDeclaredSupertype } from '../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledEnum, isFixedTextLeaf, isPatternLeaf, isReadAsItsFold, storageNodeOf, type AssembledNode, isAuthoredSupertype, isDeclaredSupertype } from '../compiler/model/node-map.ts';
 import { membershipKindsOf } from './membership.ts';
 import { kindDiscriminantEntry, kindRefOf } from './kind-discriminant.ts';
 import type { DiscriminantInput, GuardConstInput, GuardEntryInput, GuardMemberTypeInput, GuardTableEntryInput, GuardValueInput, IdSetInput, IsEmitInput, KindRefInput, MemberRowInput, PredicateInput } from './inputs/guards.ts';
@@ -62,6 +62,7 @@ export function isEmitInput(config: EmitIsConfig): IsEmitInput {
 	const seated = seatedFormKinds(nodeMap);
 	const guardedAtOwnKey = (kind: string, node: AssembledNode): boolean =>
 		!node.hidden &&
+		!isReadAsItsFold(node) &&
 		storageNodeOf(node).modelType !== 'supertype' &&
 		kindIdOf(kind) !== undefined &&
 		findOwnKindEntry(kindEntries, kind)?.nameless !== true &&

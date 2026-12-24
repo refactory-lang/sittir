@@ -1,3 +1,5 @@
+import { needsSentinel, sentinelNamesOf } from './primitives/role.ts';
+import { layerRecordOf } from './layer-record.ts';
 import {
 	withContent,
 	pluralizeFieldName,
@@ -131,6 +133,7 @@ export interface AuthoredFieldSite {
 }
 
 export interface EnrichAuthoredConfig {
+	readonly sentinels?: ReadonlySet<string>;
 	readonly groupBodies?: readonly RuntimeRule[];
 	readonly extras?: (...args: never[]) => unknown;
 	readonly fieldSites?: ReadonlyMap<string, readonly AuthoredFieldSite[]>;
@@ -179,6 +182,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		rulesBag,
 		supertypeNames,
 		externals,
+		sentinels: authored.sentinels ?? sentinelNamesOf(layerRecordOf(baseInput)?.records.externalRoles),
 		inline: inlineNames,
 		extras: ruleListEntries(authoredExtras ?? grammarListOf(base, hasWrapper, 'extras'), 'extras'),
 		word: wordName,
@@ -1970,6 +1974,7 @@ function applyClauseHoist(
 ): Rule {
 	const { rulesBag } = ctx;
 	const seqBody = optionalSeqBodyOf(rule);
+	if (needsSentinel(seqBody ?? rule, ctx.sentinels)) return rule;
 	if (seqBody !== undefined) {
 		const recursedSeqBody = applyClauseHoist(parentKind, seqBody, ctx, counter, ambientPrecs, enclosingFieldName);
 
@@ -2249,7 +2254,7 @@ function mintStructuredChoiceArm(
 ): Rule | null {
 	const { rulesBag, clauseGroupRules, ruleOrigins } = ctx;
 	const t = (arm as { type?: string }).type;
-	if (typeof t !== 'string') return null;
+	if (typeof t !== 'string' || needsSentinel(arm, ctx.sentinels)) return null;
 	if (armStartsWithSymbol(arm, collidingLeadingNames, rulesBag)) return null;
 
 	if (isPrecWrapper(arm as { type: string })) {

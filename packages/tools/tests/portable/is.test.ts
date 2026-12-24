@@ -60,11 +60,10 @@ describe('portable is: python', async () => {
 	const { at, find } = await surfaces('python');
 	const SOURCE = 'class A:\n    @staticmethod\n    def s(): pass\n    @classmethod\n    def c(cls): pass\n    def __init__(self): pass\n    def m(self): pass\n';
 
-	it('reads a method in a class body as a method, a kind of its own, decorated or not', () => {
-		const c = find(SOURCE, 'method_declaration', undefined, 1);
+	it('reads a method that names its instance as a method, a kind of its own', () => {
 		const m = find(SOURCE, 'method_declaration', undefined, 2);
-		expect(at('declaration.member.method')(c)).toBe(true);
 		expect(at('declaration.member.method')(m)).toBe(true);
+		expect(at('declaration.function')(m)).toBe(false);
 	});
 
 	it('reads __init__ in a class body as the constructor, neither method, special method nor function', () => {
@@ -75,17 +74,19 @@ describe('portable is: python', async () => {
 		expect(at('declaration.function')(init)).toBe(false);
 	});
 
-	it.skip('reads a decorated method as static by its decorator (pending: `static` is a flag of declaration.method, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
+	it.skip('reads a method decorated @staticmethod as static, and a @classmethod not (pending: the decorator sits on the method\'s container, which a guard on the method does not read, as for the getter)', () => {
 		const s = find(SOURCE, 'method_declaration');
 		const c = find(SOURCE, 'method_declaration', undefined, 1);
 		expect(at('declaration.member.method.static')(s)).toBe(true);
 		expect(at('declaration.member.method.static')(c)).toBe(false);
 	});
 
-	it('reads a decorated method in a class body as a method, not a function', () => {
-		const s = find(SOURCE, 'method_declaration');
-		expect(at('declaration.member.method')(s)).toBe(true);
-		expect(at('declaration.function')(s)).toBe(false);
+	it('reads a static or a class method as a function, since the decorator that tells them apart is on the container', () => {
+		for (const nth of [0, 1]) {
+			const method = find(SOURCE, 'method_declaration', undefined, nth);
+			expect(at('declaration.member.method')(method)).toBe(false);
+			expect(at('declaration.function')(method)).toBe(true);
+		}
 	});
 
 	it('reads a dunder outside a class body as a plain function, neither constructor nor special', () => {
@@ -103,17 +104,17 @@ describe('portable is: python', async () => {
 		expect(at('literal.string.bytes')(b)).toBe(true);
 	});
 
-	it('reads a mapping pattern as pattern.map and a `**` rest as the map rest, never as a mapping pattern', () => {
+	it('reads a mapping pattern as pattern.expression.collection.map and a `**` rest as the map rest, never as a mapping pattern', () => {
 		const SOURCE = 'match v:\n    case {"k": v, **rest}:\n        pass\n    case [*xs, *_]:\n        pass\n';
 		const mapping = find(SOURCE, 'dict_pattern');
-		const mapRest = find(SOURCE, 'map_rest_pattern');
-		const rest = find(SOURCE, 'rest_pattern');
-		expect(at('pattern.map')(mapping)).toBe(true);
-		expect(at('pattern.map')(mapRest)).toBe(false);
-		expect(at('pattern.rest.map')(mapRest)).toBe(true);
-		expect(at('pattern.rest')(mapRest)).toBe(true);
-		expect(at('pattern.rest')(rest)).toBe(true);
-		expect(at('pattern.rest.map')(rest)).toBe(false);
+		const mapRest = find(SOURCE, 'map_spread_pattern');
+		const rest = find(SOURCE, 'spread_pattern');
+		expect(at('pattern.expression.collection.map')(mapping)).toBe(true);
+		expect(at('pattern.expression.collection.map')(mapRest)).toBe(false);
+		expect(at('pattern.element.spread.map')(mapRest)).toBe(true);
+		expect(at('pattern.element.spread')(mapRest)).toBe(true);
+		expect(at('pattern.element.spread')(rest)).toBe(true);
+		expect(at('pattern.element.spread.map')(rest)).toBe(false);
 	});
 
 	it('reads an except clause as the one catch kind, and its finally as no catch', () => {
@@ -191,25 +192,31 @@ describe('portable is: python', async () => {
 
 	it('reads a splat as a rest pattern or type, and a double splat pattern as its map refinement', () => {
 		const SOURCE = 'def f(*a, **k): pass\ndef g(a: *Ts): pass\n';
-		const rest = find(SOURCE, 'rest_pattern');
-		const map = find(SOURCE, 'map_rest_pattern');
+		const rest = find(SOURCE, 'spread_pattern');
+		const map = find(SOURCE, 'map_spread_pattern');
 		const restType = find(SOURCE, 'splat_type');
-		expect(at('pattern.rest')(rest)).toBe(true);
-		expect(at('pattern.rest.map')(rest)).toBe(false);
-		expect(at('pattern.rest.map')(map)).toBe(true);
+		expect(at('pattern.element.spread')(rest)).toBe(true);
+		expect(at('pattern.element.spread.map')(rest)).toBe(false);
+		expect(at('pattern.element.spread.map')(map)).toBe(true);
 		expect(at('type.rest')(restType)).toBe(true);
 	});
 
-	it('reads a renamed import as the import alias', () => {
-		const alias = find('import a.b as c\n', 'aliased_import');
-		expect(at('clause.import.alias')(alias)).toBe(true);
+	it('reads a renamed import as a namespace import in an import statement and as a specifier in a from-import, and each as an import binding, which a wildcard is not', () => {
+		const SOURCE = 'import a.b as c\nfrom m import x as y\nfrom n import *\n';
+		const namespace = find(SOURCE, 'namespace_import_declaration');
+		const specifier = find(SOURCE, 'aliased_import');
+		expect(at('declaration.import.namespace')(namespace)).toBe(true);
+		expect(at('declaration.import.specifier')(namespace)).toBe(false);
+		expect(at('declaration.import.specifier')(specifier)).toBe(true);
+		expect([namespace, specifier].map((node) => at('declaration.import')(node))).toEqual([true, true]);
+		expect(at('declaration.import')(find(SOURCE, 'wildcard_import'))).toBe(false);
 	});
 
 	it('reads a case as-pattern as the as-pattern, and a with item\'s as as no pattern', () => {
 		const SOURCE = 'match x:\n    case [1] as y: pass\nwith open(p) as h: pass\n';
 		const caseAs = find(SOURCE, 'case_as_pattern');
 		const withAs = find(SOURCE, 'as_pattern');
-		expect(at('pattern.as')(caseAs)).toBe(true);
+		expect(at('pattern.declaration.variable')(caseAs)).toBe(true);
 		expect(at('pattern')(withAs)).toBe(false);
 	});
 
@@ -264,15 +271,18 @@ describe('portable is: rust', async () => {
 		const SOURCE = 'fn f(x: [u8; 2]) { match x { [n @ 1, _] => 1, _ => 0 }; }\n';
 		const captured = find(SOURCE, 'captured_pattern');
 		const slice = find(SOURCE, 'slice_pattern');
-		expect(at('pattern.as')(captured)).toBe(true);
-		expect(at('pattern.list')(slice)).toBe(true);
+		expect(at('pattern.declaration.variable')(captured)).toBe(true);
+		expect(at('pattern.expression.collection.list')(slice)).toBe(true);
 	});
 
-	it('reads a numeric cast as the conversion and a renamed use as the import alias', () => {
-		const SOURCE = 'use a::b as c;\nfn f() -> u8 { 1 as u8 }\n';
+	it('reads a numeric cast as the conversion, a renamed use as the import specifier and an extern crate as the package import', () => {
+		const SOURCE = 'extern crate serde as s;\nuse a::b as c;\nfn f() -> u8 { 1 as u8 }\n';
 		const alias = find(SOURCE, 'use_as_clause');
 		const cast = find(SOURCE, 'type_cast_expression');
-		expect(at('clause.import.alias')(alias)).toBe(true);
+		expect(at('declaration.import.specifier')(alias)).toBe(true);
+		expect(at('declaration.import.package')(find(SOURCE, 'extern_crate_declaration'))).toBe(true);
+		expect(at('declaration.import')(alias)).toBe(true);
+		expect(at('declaration.import')(find(SOURCE, 'extern_crate_declaration'))).toBe(true);
 		expect(at('expression.cast.conversion')(cast)).toBe(true);
 	});
 
@@ -318,9 +328,9 @@ describe('portable is: rust', async () => {
 		for (const method of methods) expect(at('declaration.function')(method)).toBe(false);
 	});
 
-	it.skip('tells a method with a receiver from an associated function, whatever order the impl lists them in (pending: `static` is a flag of declaration.method, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
+	it('tells a method with a receiver from an associated function, whatever order the impl lists them in', () => {
 		const SOURCE = 'struct S;\nimpl S {\n    fn a(x: u8) {}\n    fn m(&self) {}\n    fn z() {}\n    fn n(&mut self, x: u8) {}\n}\n';
-		const [a, m, z, n] = [0, 1, 2, 3].map((nth) => find(SOURCE, 'function_item', undefined, nth));
+		const [a, m, z, n] = [0, 1, 2, 3].map((nth) => find(SOURCE, 'method_declaration', undefined, nth));
 		for (const fn of [m!, n!]) expect(at('declaration.member.method.static')(fn)).toBe(false);
 		for (const fn of [a!, z!]) expect(at('declaration.member.method.static')(fn)).toBe(true);
 	});
@@ -372,7 +382,7 @@ describe('portable is: rust', async () => {
 
 	it('reads an array repeat expression by its form', () => {
 		const SOURCE = 'fn f() { let a = [0; 3]; let b = [1, 2]; }\n';
-		const repeat = find(SOURCE, 'array_expression_semi');
+		const repeat = find(SOURCE, 'array_expression_repeat');
 		const list = find(SOURCE, 'array_expression_list');
 		expect(at('expression.collection.list.repeat')(repeat)).toBe(true);
 		expect(at('expression.collection.list.repeat')(list)).toBe(false);
@@ -383,20 +393,20 @@ describe('portable is: rust', async () => {
 		const inclusive = find(SOURCE, 'range_pattern_upper_bounded', '..=5');
 		const exclusive = find(SOURCE, 'range_pattern_upper_bounded', '..9');
 		const left = find(SOURCE, 'range_pattern_bounded', '1..=5');
-		expect(at('pattern.range.inclusive')(inclusive)).toBe(true);
-		expect(at('pattern.range.exclusive')(inclusive)).toBe(false);
-		expect(at('pattern.range.exclusive')(exclusive)).toBe(true);
-		expect(at('pattern.range.inclusive')(exclusive)).toBe(false);
-		expect(at('pattern.range')(left)).toBe(true);
-		expect(at('pattern.range.exclusive')(left)).toBe(false);
+		expect(at('pattern.expression.range.inclusive')(inclusive)).toBe(true);
+		expect(at('pattern.expression.range.exclusive')(inclusive)).toBe(false);
+		expect(at('pattern.expression.range.exclusive')(exclusive)).toBe(true);
+		expect(at('pattern.expression.range.inclusive')(exclusive)).toBe(false);
+		expect(at('pattern.expression.range')(left)).toBe(true);
+		expect(at('pattern.expression.range.exclusive')(left)).toBe(false);
 	});
 
 	it('reads a range with a left bound by its operator, as tree-sitter matches the claims', () => {
 		const SOURCE = 'fn f() { match x { 1..=5 => {}, 1...5 => {}, 1..5 => {}, 1.. => {}, _ => {} } }\n';
 		const ranges = ['1..=5', '1...5', '1..5', '1..'].map((text) => find(SOURCE, text === '1..' ? 'range_pattern_lower_bounded' : 'range_pattern_bounded', text));
-		expect(ranges.map((n) => at('pattern.range.inclusive')(n))).toEqual([true, true, false, false]);
-		expect(ranges.map((n) => at('pattern.range.exclusive')(n))).toEqual([false, false, true, true]);
-		expect(ranges.map((n) => at('pattern.range')(n))).toEqual([true, true, true, true]);
+		expect(ranges.map((n) => at('pattern.expression.range.inclusive')(n))).toEqual([true, true, false, false]);
+		expect(ranges.map((n) => at('pattern.expression.range.exclusive')(n))).toEqual([false, false, true, true]);
+		expect(ranges.map((n) => at('pattern.expression.range')(n))).toEqual([true, true, true, true]);
 	});
 
 	it('pins a range expression by its operator, and reads a range open at either end as exclusive', () => {
@@ -494,32 +504,28 @@ describe('portable is: typescript', async () => {
 		expect(strings.map((node) => at('literal.string')(node))).toEqual([true, true, true]);
 	});
 
-	it('reads a maybe type as a nullable type', () => {
-		const maybe = find('let a: ?string;\n', 'flow_maybe_type');
-		expect(at('type.nullable')(maybe)).toBe(true);
-	});
-
 	it('reads an array pattern as the list pattern, and its rest as the rest pattern', () => {
 		const SOURCE = 'const [a, ...b] = c;\ntype T = [...U];\n';
 		const list = find(SOURCE, 'array_pattern');
 		const rest = find(SOURCE, 'rest_pattern');
 		const restType = find(SOURCE, 'rest_type');
-		expect(at('pattern.list')(list)).toBe(true);
-		expect(at('pattern.rest')(rest)).toBe(true);
+		expect(at('pattern.expression.collection.list')(list)).toBe(true);
+		expect(at('pattern.element.spread')(rest)).toBe(true);
 		expect(at('type.rest')(restType)).toBe(true);
 	});
 
-	it('reads both assertions as the assertion, the angle-bracket one by its refinement, and import-equals as the import alias statement', () => {
+	it('reads both assertions as the assertion, the angle-bracket one by its refinement, and import-equals as the import alias declaration', () => {
 		const SOURCE = 'let a = x as T;\nlet b = <T>x;\nlet c = x satisfies T;\nimport A = N.B;\n';
 		const as = find(SOURCE, 'as_expression');
 		const angle = find(SOURCE, 'type_assertion');
 		const satisfies = find(SOURCE, 'satisfies_expression');
-		const alias = find(SOURCE, 'import_alias');
+		const alias = find(SOURCE, 'import_alias_entity_name');
 		expect(at('expression.cast.assertion')(as)).toBe(true);
 		expect(at('expression.cast.assertion.angle_bracket')(as)).toBe(false);
 		expect(at('expression.cast.assertion.angle_bracket')(angle)).toBe(true);
 		expect(at('expression.cast.satisfies')(satisfies)).toBe(true);
-		expect(at('statement.import.alias')(alias)).toBe(true);
+		expect(at('declaration.import.alias')(alias)).toBe(true);
+		expect(at('statement.import')(alias)).toBe(false);
 	});
 
 	it('reads a type parameter\'s constraint through the parameter, with no bounds clause of its own', () => {
@@ -536,9 +542,8 @@ describe('portable is: typescript', async () => {
 		for (const [path, owned] of [
 			['expression.call', Function.prototype.call],
 			['declaration.member.signature.call', Function.prototype.call],
-			['attribute.call', Function.prototype.call],
 			['declaration.member.constructor', Function.prototype.constructor],
-			['type.function.constructor', Function.prototype.constructor]
+			['type.expression.function.constructor', Function.prototype.constructor]
 		] as const) {
 			expect(typeof at(path), path).toBe('function');
 			expect(at(path), path).not.toBe(owned);
@@ -586,21 +591,31 @@ describe('portable is: typescript', async () => {
 		expect(methods.map((n) => at('declaration.member.method')(n))).toEqual([true, true, true, true]);
 	});
 
-	it('reads a mapped index signature by its form', () => {
+	it('reads a mapped type as a kind of its own, apart from an index signature', () => {
 		const SOURCE = 'type M = { [K in keyof T]: T[K] };\ninterface I { [k: string]: number }\n';
-		const mapped = find(SOURCE, 'index_signature_mapped_type_clause');
-		const colon = find(SOURCE, 'index_signature_colon');
-		expect(at('declaration.member.signature.index.mapped')(mapped)).toBe(true);
-		expect(at('declaration.member.signature.index.mapped')(colon)).toBe(false);
+		const mapped = find(SOURCE, 'mapped_type');
+		const index = find(SOURCE, 'index_signature');
+		expect(at('type.mapped')(mapped)).toBe(true);
+		expect(at('type.mapped')(index)).toBe(false);
+		expect(at('declaration.member.signature.index')(index)).toBe(true);
+		expect(at('declaration.member.signature.index')(mapped)).toBe(false);
 	});
 
-	it('pins a typeof import by its keyword, and reads a type-only import as an import', () => {
-		const SOURCE = 'import type { A } from "a";\nimport typeof B from "b";\nimport { C } from "c";\n';
+	it('reads a function expression and a class expression as declarations too, by their aliases', () => {
+		const SOURCE = 'const f = function g() {};\nconst C = class {};\nfunction h() {}\n';
+		const fn = find(SOURCE, 'function_expression');
+		const cls = find(SOURCE, 'class');
+		expect(at('expression.function')(fn)).toBe(true);
+		expect(at('declaration.function_expression')(fn)).toBe(true);
+		expect(at('expression.class')(cls)).toBe(true);
+		expect(at('declaration.class_expression')(cls)).toBe(true);
+		expect(at('declaration.function_expression')(find(SOURCE, 'function_declaration'))).toBe(false);
+	});
+
+	it('reads a type-only import as an import', () => {
+		const SOURCE = 'import type { A } from "a";\nimport { C } from "c";\n';
 		const type = find(SOURCE, 'import_statement');
-		const typeOf = find(SOURCE, 'import_statement', undefined, 1);
-		const plain = find(SOURCE, 'import_statement', undefined, 2);
-		expect(at('statement.import.typeof')(type)).toBe(false);
-		expect(at('statement.import.typeof')(typeOf)).toBe(true);
+		const plain = find(SOURCE, 'import_statement', undefined, 1);
 		expect(at('statement.import')(type)).toBe(true);
 		expect(at('statement.import')(plain)).toBe(true);
 	});
@@ -626,22 +641,16 @@ describe('portable is: typescript', async () => {
 		expect(froms.map((n) => at('statement.export.typeOnly')(n))).toEqual([true, true, false]);
 	});
 
-	it('pins a typeof specifier by its keyword, and reads a type-only specifier as a specifier', () => {
-		const SOURCE = 'import { type A, typeof B, C, type D as E, typeof F as G, H as I } from "a";\nexport { type J, typeof K, L } from "b";\n';
+	it('reads a type-only specifier as a specifier', () => {
+		const SOURCE = 'import { type A, C, type D as E, H as I } from "a";\nexport { type J, L } from "b";\n';
 		for (const form of ['import_specifier_name', 'import_specifier_as']) {
 			const type = find(SOURCE, form);
-			const typeOf = find(SOURCE, form, undefined, 1);
-			const plain = find(SOURCE, form, undefined, 2);
-			expect(at('clause.import.specifier.typeof')(type), form).toBe(false);
-			expect(at('clause.import.specifier.typeof')(typeOf), form).toBe(true);
-			expect(at('clause.import.specifier')(type), form).toBe(true);
-			expect(at('clause.import.specifier')(plain), form).toBe(true);
+			const plain = find(SOURCE, form, undefined, 1);
+			expect(at('declaration.import.specifier')(type), form).toBe(true);
+			expect(at('declaration.import.specifier')(plain), form).toBe(true);
 		}
 		const typeExport = find(SOURCE, 'export_specifier');
-		const typeofExport = find(SOURCE, 'export_specifier', undefined, 1);
-		const plainExport = find(SOURCE, 'export_specifier', undefined, 2);
-		expect(at('clause.export.specifier.typeof')(typeExport)).toBe(false);
-		expect(at('clause.export.specifier.typeof')(typeofExport)).toBe(true);
+		const plainExport = find(SOURCE, 'export_specifier', undefined, 1);
 		expect(at('clause.export.specifier')(typeExport)).toBe(true);
 		expect(at('clause.export.specifier')(plainExport)).toBe(true);
 	});
@@ -651,8 +660,8 @@ describe('portable is: typescript', async () => {
 		for (const form of ['import_specifier_name', 'import_specifier_as']) {
 			const type = find(SOURCE, form);
 			const plain = find(SOURCE, form, undefined, 1);
-			expect(at('clause.import.specifier.typeOnly')(type), form).toBe(true);
-			expect(at('clause.import.specifier.typeOnly')(plain), form).toBe(false);
+			expect(at('declaration.import.specifier.typeOnly')(type), form).toBe(true);
+			expect(at('declaration.import.specifier.typeOnly')(plain), form).toBe(false);
 		}
 		const typeExport = find(SOURCE, 'export_specifier');
 		const plainExport = find(SOURCE, 'export_specifier', undefined, 1);
@@ -670,7 +679,7 @@ describe('portable is: typescript', async () => {
 		expect(froms.map((n) => at('statement.export')(n))).toEqual([true, true, true]);
 	});
 
-	it('reads a getter, a setter and an auto-accessor as properties, and a plain method or field as neither', () => {
+	it('reads a getter and a setter as accessors, an auto-accessor as a property, and a plain method or field as neither', () => {
 		const SOURCE = 'class C { get g() { return 1; } set s(v) {} private get p() { return 2; } m() {} accessor a = 1; f = 2; }\n';
 		const getter = find(SOURCE, 'method_definition_getter');
 		const setter = find(SOURCE, 'method_definition_setter');
@@ -678,12 +687,12 @@ describe('portable is: typescript', async () => {
 		const method = find(SOURCE, 'method_definition_plain');
 		const auto = find(SOURCE, 'public_field_definition_accessor');
 		const field = find(SOURCE, 'public_field_definition_plain');
-		expect(at('declaration.member.property.getter')(getter)).toBe(true);
-		expect(at('declaration.member.property')(getter)).toBe(true);
+		expect(at('declaration.member.accessor.getter')(getter)).toBe(true);
+		expect(at('declaration.member.property')(getter)).toBe(false);
 		expect(at('declaration.member.method')(getter)).toBe(false);
-		expect(at('declaration.member.property.setter')(setter)).toBe(true);
-		expect(at('declaration.member.property.getter')(setter)).toBe(false);
-		expect(at('declaration.member.property.getter.private')(privateGetter)).toBe(true);
+		expect(at('declaration.member.accessor.setter')(setter)).toBe(true);
+		expect(at('declaration.member.accessor.getter')(setter)).toBe(false);
+		expect(at('declaration.member.accessor.getter.private')(privateGetter)).toBe(true);
 		expect(at('declaration.member.method.private')(privateGetter)).toBe(false);
 		expect(at('declaration.member.method')(method)).toBe(true);
 		expect(at('declaration.member.property')(method)).toBe(false);
@@ -693,19 +702,32 @@ describe('portable is: typescript', async () => {
 		expect(at('declaration.member.property')(field)).toBe(false);
 	});
 
-	it('reads an accessor signature as a property signature, abstract or not', () => {
+	it('reads an accessor signature as an accessor\'s signature, abstract or not, and not as a property signature', () => {
 		const SOURCE = 'interface I { get x(): number; m(): void; }\nabstract class A { abstract set y(v: number); abstract n(): void; }\n';
 		const getter = find(SOURCE, 'method_signature_getter');
 		const method = find(SOURCE, 'method_signature_plain');
 		const setter = find(SOURCE, 'abstract_method_signature_setter');
 		const abstractMethod = find(SOURCE, 'abstract_method_signature_plain');
-		expect(at('declaration.member.property.signature.getter')(getter)).toBe(true);
+		expect(at('declaration.member.accessor.getter.signature')(getter)).toBe(true);
 		expect(at('declaration.member.method.signature')(getter)).toBe(false);
 		expect(at('declaration.member.method.signature')(method)).toBe(true);
-		expect(at('declaration.member.property.signature.abstract.setter')(setter)).toBe(true);
-		expect(at('declaration.member.property.signature')(setter)).toBe(true);
+		expect(at('declaration.member.accessor.setter.signature.abstract')(setter)).toBe(true);
+		expect(at('declaration.member.property.signature')(setter)).toBe(false);
+		expect(at('declaration.member.accessor.setter.signature')(setter)).toBe(true);
 		expect(at('declaration.member.method.signature.abstract')(setter)).toBe(false);
 		expect(at('declaration.member.method.signature.abstract')(abstractMethod)).toBe(true);
+	});
+
+	it('reads a static method and a static overload signature as static, the access level written after the receiver', () => {
+		const SOURCE = 'class C { static m() {} private static p() {} n() {} static s(): void; }\n';
+		const [m, p, n] = [0, 1, 2].map((nth) => find(SOURCE, 'method_definition_plain', undefined, nth));
+		const s = find(SOURCE, 'method_signature_plain');
+		expect(at('declaration.member.method.static')(m)).toBe(true);
+		expect(at('declaration.member.method.static.private')(m)).toBe(false);
+		expect(at('declaration.member.method.static.private')(p)).toBe(true);
+		expect(at('declaration.member.method.static')(n)).toBe(false);
+		expect(at('declaration.member.method')(n)).toBe(true);
+		expect(at('declaration.member.method.signature.static')(s)).toBe(true);
 	});
 
 	it('reads a negative literal type as a negative number', () => {
@@ -742,16 +764,10 @@ describe('portable is: typescript', async () => {
 		expect(at('type.primitive.unchecked')(unknown)).toBe(false);
 	});
 
-	it('reads a unique symbol, a kind id, as a symbol', () => {
+	it('reads a unique symbol, a kind id, as the unique type operator', () => {
 		const unique = find('declare const s: unique symbol;\n', 'unique');
-		expect(at('type.primitive.symbol')(unique)).toBe(true);
-	});
-
-	it.skip('reads a unique symbol by its flag (pending: `unique` is a flag of type.primitive.symbol, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
-		const unique = find('declare const s: unique symbol;\n', 'unique');
-		const plain = find('let s: symbol;\n', 'symbol_keyword');
-		expect(at('type.primitive.symbol.unique')(unique)).toBe(true);
-		expect(at('type.primitive.symbol.unique')(plain)).toBe(false);
+		expect(at('type.expression.unary.unique')(unique)).toBe(true);
+		expect(at('type.primitive.symbol')(unique)).toBe(false);
 	});
 });
 
@@ -847,7 +863,7 @@ describe('portable is: each kind under its neutral name', () => {
 			['class A:\n    def __add__(self, o): pass\n', 'method_declaration', 'declaration.member.method.special']
 		],
 		rust: [
-			['extern crate foo;\n', 'extern_crate_declaration', 'statement.import.package'],
+			['extern crate foo;\n', 'extern_crate_declaration', 'declaration.import.package'],
 			['fn f() { for x in y {} }\n', 'for_expression', 'statement.loop.for_each'],
 			['fn f() { a::b(); }\n', 'call_expression', 'expression.call.qualified'],
 			['fn f() -> Option<u8> { x?; None }\n', 'try_expression', 'expression.propagate'],

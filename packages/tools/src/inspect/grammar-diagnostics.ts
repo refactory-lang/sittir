@@ -10,8 +10,8 @@
  *              `raw` is the upstream base, `enriched` is that base after
  *              enrich, both with no wire config
  *
- * Without --stage it runs the gate generation runs (`diagnoseGrammar`), with
- * the grammar's generated id tables.
+ * Without --stage it runs the gate generation runs (`diagnosePackageGrammar`),
+ * with the grammar's generated id tables.
  *
  * Exit codes:
  *   0  the gate passes (--stage: no diagnostics)
@@ -20,6 +20,7 @@
  */
 
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { grammarPackage } from '@sittir/codegen/grammars';
 import { evaluateGrammar, invoke, type GeneratedIdTables, type RawGrammar } from '../codegen-surface.ts';
 import { formatGrammarDiagnostics } from '@sittir/model/grammar-diagnostics';
 
@@ -44,7 +45,7 @@ export async function run(opts: GrammarDiagnosticsOptions): Promise<number> {
 }
 
 export async function diagnoseEvaluated(grammar: string, evaluated: RawGrammar, generatedIdTables: GeneratedIdTables): Promise<number> {
-	const diagnosis = await invoke('compile', 'diagnoseGrammar', { grammar, evaluated, generatedIdTables });
+	const diagnosis = await invoke('compile', 'diagnosePackageGrammar', grammarPackage(grammar), { grammar, evaluated, generatedIdTables });
 	const { grammarDiagnostics, blocked } = await invoke('surfaceDiagnostics', 'surfaceDiagnosis', diagnosis);
 	process.stdout.write(formatGrammarDiagnostics(grammarDiagnostics) + '\n');
 	if (blocked.length === 0) return 0;

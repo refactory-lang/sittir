@@ -5,10 +5,10 @@ export namespace Statement {
 	export interface Delete<G extends GrammarMap, K extends Under<'statement.delete'> = 'statement.delete'> extends SubKindOf<V.Statement<G, K>> {
 		// claimed by p
 		readonly $path: K;
-		readonly expressions: Slot<
+		readonly targets: Slot<
 			G,
 			K,
-			'expressions',
+			'targets',
 			| V.Expression.Any<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>

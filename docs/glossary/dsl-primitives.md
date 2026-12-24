@@ -253,7 +253,14 @@ way round: Go's `~pkg.List[int]` reads upstream as an instantiation of
 `~pkg.List`, where the language applies `~` to `pkg.List[int]`, so the witness
 names `negated_type` as `kind` and `generic_type` as `read`, and the witness
 test asks which of the two each parser reads outermost, and that the two
-outermost nodes overlap in the text.
+outermost nodes overlap in the text. Where both readings nest one kind in
+itself, no kind tells them apart: python's `a ^ b & c` is a `binary_operator`
+in a `binary_operator` either way. The witness then names `nodeText` in place of
+`read`, the text of the node of `kind` that must stand, `b & c`, and the witness
+test asks that the grammar's own parser has a node of `kind` with exactly that
+text and upstream's has none. The text stands at one place in the witness, so
+the two parsers are asked about one occurrence. A witness gives one of the two,
+never both.
 
 `reauthored('accepts-invalid-syntax', witnesses, body)` is the fifth cause, the
 mirror of the fourth: the upstream parser accepts a form the language's grammar
@@ -309,6 +316,9 @@ upstream rule that derives that form, and `production` the grammar production
 that excludes it, cited from the language's own grammar (an ECMAScript or
 TypeScript spec section, Python's PEG grammar, the Rust Reference). The gate
 checks that upstream's `kind` derives the form and the authored `kind` does not.
+Where the authored `kind` still derives it and holds an arm that needs a sentinel,
+the lexer is what refuses the text, so the gate parses instead and the witness
+gives a `counterpart`, the text with its tokens kept apart, which still reads.
 A test checks the text against both parsers: upstream's accepts it, and
 sittir's reports an error that stays within the witness's text when it is
 parsed between two valid statements.
@@ -530,6 +540,8 @@ The options object of a refine form. `default` names the refine form the emitted
 
 ### `packages/codegen/src/dsl/primitives/role.ts::role`
 
+Declares what an external is for. A `sentinel` is a token the scanner never emits, read only for where it is valid. An arm that needs a sentinel is for the parser only: it makes the lexer take a token there and the parse fail, and the model never has it.
+
 #### body
 
 ```text
@@ -537,6 +549,14 @@ The options object of a refine form. `default` names the refine form the emitted
 // override files' @ts-nocheck imports, so a typo like 'indet' would
 // otherwise silently store a wrong binding.
 ```
+
+### `packages/codegen/src/dsl/primitives/role.ts::sentinelNamesOf`
+
+The externals declared `sentinel` among the given roles.
+
+### `packages/codegen/src/dsl/primitives/role.ts::needsSentinel`
+
+Whether no parse can reach this content, because it needs a token the scanner never emits. By structure: a symbol needs one when it is a sentinel, a sequence when one member does, a choice when every arm does; an optional or repeat never does; any other wrapper does what its content does. Enrich leaves such content as written and link drops it whole, so both read this one answer.
 
 ### `packages/codegen/src/dsl/primitives/arm.ts::arm`
 

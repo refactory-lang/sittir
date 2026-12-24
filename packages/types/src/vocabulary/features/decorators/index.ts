@@ -1,7 +1,8 @@
-export type * from './declaration.ts';
-export type * from './expression.ts';
+export type * from './attribute.ts';
 
-/** Decorators: a function applied to a declaration where it is declared. */
-export interface Decorators {
-	readonly decorators: true;
+import type { Attributes } from '../attributes/index.ts';
+
+/** Decorators: an attribute whose content is an expression that is no name. */
+export interface Decorators extends Attributes {
+	readonly 'decorators': true;
 }

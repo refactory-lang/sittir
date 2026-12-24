@@ -210,7 +210,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const rowsByKind = Object.entries(input.querySlots).map(([kind, rows]) => [Number(kind), rows] as const);
 	interface SetsEntry {
 		readonly kind: number;
-		readonly flags: readonly string[];
+		readonly modifiers: readonly string[];
 		readonly elements?: readonly number[];
 	}
 	let rootFacts: string[] | undefined;
@@ -599,7 +599,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const cases = [...new Set(sets.map((set) => set.kind))].sort((a, b) => a - b).map((kind) => {
 				const own = sets.filter((set) => set.kind === kind);
 				const body = own.reduceRight<Expression>(
-					(otherwise, set) => (set.elements === undefined ? strings(set.flags) : ternary(kindIn(dot(id('element'), '$type'), set.elements), strings(set.flags), otherwise)),
+					(otherwise, set) => (set.elements === undefined ? strings(set.modifiers) : ternary(kindIn(dot(id('element'), '$type'), set.elements), strings(set.modifiers), otherwise)),
 					id('undefined')
 				);
 				return t.switchCase({ labels: num(kind), statements: [ret(body)] });
@@ -800,13 +800,13 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 					return spread(paren(ternary(binary(paren(first), '===', id('undefined')), object(), object(pair(fact, first)))));
 				})
 			);
-			const flagged = [...new Set(facts.flatMap((fact) => (fact.flag === undefined ? [] : [fact.flag])))];
-			const lists = flagged.map((flag) => ternary(holding(facts.flatMap((fact, i) => (fact.flag === flag ? [i] : []))), strings([flag]), t.array()));
+			const flagged = [...new Set(facts.flatMap((fact) => (fact.modifier === undefined ? [] : [fact.modifier])))];
+			const lists = flagged.map((flag) => ternary(holding(facts.flatMap((fact, i) => (fact.modifier === flag ? [i] : []))), strings([flag]), t.array()));
 			const flags = lists.length === 1 ? lists[0]! : t.array(...lists.map((list) => spread(paren(list))));
 			const slots = [...new Set(facts.map((fact) => fact.slot))];
 			const taken = object(...slots.map((slot) => pair(slot, call(dot(t.array(...facts.flatMap((fact, i) => (fact.slot === slot ? [id(`index${i}`)] : []))), 'filter'), lambda(binary(id('index'), '>=', num(0)), 'index')))));
 			body.push(when(not(paren(holding(facts.map((_, i) => i)))), ret(id('undefined'))));
-			body.push(ret(object(pair('path', path), pair('at', at), pair('flags', flags), pair('taken', taken))));
+			body.push(ret(object(pair('path', path), pair('at', at), pair('modifiers', flags), pair('taken', taken))));
 		});
 		placedFunctions.push(constant(name, lambda(block(...body), 'node', 'container')));
 		return name;
@@ -1074,11 +1074,11 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			body.push(when(and(absent), scalarStructure));
 		}
 		const placedFlags = binary(id('placed'), '===', id('undefined'));
-		const spelledFlags = (flag: string) => call(dot(paren(ternary(placedFlags, t.array(), dot(id('placed'), 'flags'))), 'includes'), str(flag));
-		const flagNames = [...new Set([...Object.keys(arm.flags), ...arm.facts.flatMap((fact) => (fact.flag === undefined ? [] : [fact.flag]))])];
+		const spelledFlags = (flag: string) => call(dot(paren(ternary(placedFlags, t.array(), dot(id('placed'), 'modifiers'))), 'includes'), str(flag));
+		const flagNames = [...new Set([...Object.keys(arm.modifiers), ...arm.facts.flatMap((fact) => (fact.modifier === undefined ? [] : [fact.modifier]))])];
 		const setBy = (flag: string): Operand => {
-			const plan = arm.flags[flag];
-			return or([...(plan === undefined ? [] : [paren(planOf(plan, { node: 'node', kind: arm.kind }))]), ...(arm.facts.some((fact) => fact.flag === flag) ? [spelledFlags(flag)] : [])]);
+			const plan = arm.modifiers[flag];
+			return or([...(plan === undefined ? [] : [paren(planOf(plan, { node: 'node', kind: arm.kind }))]), ...(arm.facts.some((fact) => fact.modifier === flag) ? [spelledFlags(flag)] : [])]);
 		};
 		const flagList = (names: readonly string[], tail: readonly Expression[] = []): Expression => {
 			const items = [
@@ -1093,17 +1093,17 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			];
 			return items.length === 1 ? items[0]!.plain : t.array(...items.map((item) => item.element));
 		};
-		const unbuilt = flagNames.filter((flag) => !arm.readable.includes(flag) && !input.arms.some((other) => other.kind === arm.kind && other.arm.flags[flag]?.template !== undefined));
+		const unbuilt = flagNames.filter((flag) => !arm.readable.includes(flag) && !input.arms.some((other) => other.kind === arm.kind && other.arm.modifiers[flag]?.template !== undefined));
 		if (unbuilt.length > 0) {
 			body.push(constant('unreadable', flagList(unbuilt)));
-			body.push(when(binary(dot(id('unreadable'), 'length'), '>', num(0)), ret(keep(object(pair('reason', str('flags')), pair('flags', id('unreadable')))))));
+			body.push(when(binary(dot(id('unreadable'), 'length'), '>', num(0)), ret(keep(object(pair('reason', str('modifiers')), pair('modifiers', id('unreadable')))))));
 		}
 		const flagged = arm.readable.filter((flag) => flagNames.includes(flag));
 		const flagged_ = (flag: string) => flagged.includes(flag);
 		const settable = settableKinds.has(arm.kind);
 		if (flagged.length > 0 || settable) body.push(constant('flags', flagList(flagged, settable ? [binary(id('extra'), '??', t.array())] : [])));
 		const members: Parameters<B['object']> = [pair('$path', str(arm.path))];
-		if (flagged.length > 0 || settable) members.push(spread(paren(ternary(binary(dot(id('flags'), 'length'), '===', num(0)), object(), object(pair('$flags', id('flags')))))));
+		if (flagged.length > 0 || settable) members.push(spread(paren(ternary(binary(dot(id('flags'), 'length'), '===', num(0)), object(), object(pair('$modifiers', id('flags')))))));
 		if (arm.facts.length > 0) members.push(spread(paren(ternary(placedFlags, object(), object(pair('$at', dot(id('placed'), 'at')))))));
 		if (built.scalar !== undefined) members.push(pair('$value', id('scalar')));
 		for (const name of built.when.flatMap((test) => ('empty' in test ? test.empty : []))) members.push(pair(name, t.array()));
@@ -1114,7 +1114,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		}
 		for (const test of built.when) if ('spelled' in test) members.push(pair(test.spelled, test.list === true ? strings([test.value]) : str(test.value)));
 		body.push(constant('structure0', object(...members)));
-		const templates = arm.readable.flatMap((flag) => (built.flags[flag]?.template === undefined ? [] : [[flag, built.flags[flag]!.template!] as const]));
+		const templates = arm.readable.flatMap((flag) => (built.modifiers[flag]?.template === undefined ? [] : [[flag, built.modifiers[flag]!.template!] as const]));
 		templates.forEach(([flag, template], i) =>
 			body.push(
 				constant(
@@ -1131,7 +1131,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const candidates = (input.querySlots[arm.kind] ?? []).map(([accessor]) => accessor).filter((accessor) => !readKeys.has(accessor) && !arm.tested.base.includes(accessor));
 		if (candidates.length > 0) {
 			const lost = candidates.reduceRight<Expression>((otherwise, accessor) => {
-				const flagged = Object.entries(arm.tested.byFlag).flatMap(([flag, slots]) => (slots.includes(accessor) && flagNames.includes(flag) && flagged_(flag) ? [flag] : []));
+				const flagged = Object.entries(arm.tested.byModifier).flatMap(([flag, slots]) => (slots.includes(accessor) && flagNames.includes(flag) && flagged_(flag) ? [flag] : []));
 				const test = call(value('lostIn'), slotRead('node', arm.kind, accessor), arm.tested.others.includes(accessor) ? t.true : t.false, id('meaningFacets'));
 				return ternary(flagged.length === 0 ? test : and([test, ...flagged.map((flag) => not(call(dot(id('flags'), 'includes'), str(flag))))]), str(accessor), otherwise);
 			}, id('undefined'));
@@ -1210,7 +1210,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 							ternary(
 								and([call(value('isNode'), id('unwrapped')), call(value('erred'), id('unwrapped'))]),
 								call(value('kept'), id('unwrapped'), reason('error'), id('carried')),
-								ternary(call(value('isNode'), id('seated')), call(id('readNode'), id('seated'), id('node'), t.array(), id('carried'), num(modeOf(unwrapping)), foldOf(unwrapping)[0] ?? id('undefined'), ternary(binary(id('found'), 'instanceof', value('Carrying')), dot(id('found'), 'flags'), id('undefined'))), call(id('read'), id('seated'), id('carried'), num(modeOf(unwrapping)), ...foldOf(unwrapping)))
+								ternary(call(value('isNode'), id('seated')), call(id('readNode'), id('seated'), id('node'), t.array(), id('carried'), num(modeOf(unwrapping)), foldOf(unwrapping)[0] ?? id('undefined'), ternary(binary(id('found'), 'instanceof', value('Carrying')), dot(id('found'), 'modifiers'), id('undefined'))), call(id('read'), id('seated'), id('carried'), num(modeOf(unwrapping)), ...foldOf(unwrapping)))
 							),
 							Object.keys(container.tokens).length === 0 ? unclaimedNode : ternary(binary(spelled, '!==', element), spelled, unclaimedNode)
 						)
@@ -1329,9 +1329,9 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const through = (kind: number, accessor: string | undefined): void => {
 		if (accessor !== undefined) throughSlots.set(kind, (throughSlots.get(kind) ?? new Set()).add(accessor));
 	};
-	for (const { kind, arm, flags } of input.arms) {
+	for (const { kind, arm, modifiers } of input.arms) {
 		for (const preset of arm.presets) if (preset.steps.length > 1) through(kind, preset.steps[0]!.key);
-		for (const slots of Object.values(flags).flatMap(childSubjects))
+		for (const slots of Object.values(modifiers).flatMap(childSubjects))
 			for (const [owner, slot] of Object.entries(slots)) through(Number(owner), input.querySlots[Number(owner)]?.find(([, number]) => number === slot)?.[0]);
 	}
 	const readThrough = constant(
@@ -1382,7 +1382,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				call(dot(id('node'), 'map'), lambda(call(id('read'), id('item'), id('carried'), id('mode'), id('fold')), 'item')),
 				ternary(
 					binary(id('node'), 'instanceof', value('Carrying')),
-					ternary(call(value('erred'), dot(id('node'), 'element')), call(value('kept'), dot(id('node'), 'element'), reason('error'), id('carried')), call(id('readNode'), dot(id('node'), 'element'), id('undefined'), id('undefined'), id('carried'), id('mode'), id('fold'), dot(id('node'), 'flags'))),
+					ternary(call(value('erred'), dot(id('node'), 'element')), call(value('kept'), dot(id('node'), 'element'), reason('error'), id('carried')), call(id('readNode'), dot(id('node'), 'element'), id('undefined'), id('undefined'), id('carried'), id('mode'), id('fold'), dot(id('node'), 'modifiers'))),
 				ternary(
 					binary(t.unaryExpression({ operator: 'typeof', argument: id('node') }), '===', str('number')),
 					call(id('readId'), id('node')),

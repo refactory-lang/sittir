@@ -8,7 +8,7 @@
  * Run with: pnpm --filter @sittir/types type-check
  */
 
-import type { Admit, HoldsSource, LeafLiteral, RefuseUndeclared, RefusedWordsAt, RefusesWords } from '../src/index.ts';
+import type { Admit, HoldsSource, LeafLiteral, RefuseUndeclared, RefusedWordsAt, RefusesWords, ShadowsTexts } from '../src/index.ts';
 
 type Expect<T extends true> = T;
 type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
@@ -51,4 +51,14 @@ export type Assignable = [
 	Expect<Equal<Word<'class'> extends Declared['name'] ? true : false, true>>,
 	Expect<Equal<Word extends Declared['name'] ? true : false, true>>,
 	Expect<Equal<Declared['name'] extends Word ? true : false, true>>
+];
+
+type Narrower = { readonly $type?: 9; readonly name: string & ShadowsTexts<'_'> };
+type TwoForms = Narrower | { readonly $type?: 9; readonly name: string & RefusesWords<'for'> };
+
+export type ATextOneFormTakes = [
+	Expect<Equal<RefuseUndeclared<{ readonly $type: 9; name: '_' }, Narrower>, { readonly refused: "'_' is a word this slot refuses: name" }>>,
+	Expect<Equal<RefuseUndeclared<{ readonly $type: 9; name: '_' }, TwoForms>, unknown>>,
+	Expect<Equal<RefuseUndeclared<readonly [{ readonly $type: 9; name: '_' }], readonly TwoForms[]>, unknown>>,
+	Expect<Equal<RefuseUndeclared<'_', (string & ShadowsTexts<'_'>) | (string & ShadowsTexts<'_' | 'x'>)>, { readonly refused: "'_' is a word this slot refuses" }>>
 ];

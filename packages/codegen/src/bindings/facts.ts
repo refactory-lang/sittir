@@ -8,6 +8,7 @@ import type { LiteralSplit, SitedName } from '../dsl/bind.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { pathHasFacts } from '@sittir/model/path-facts';
 import { boundKindName } from './names.ts';
+import type { BoundNaming } from './vocabulary.ts';
 import { grammarPackageDir, PACKAGES_DIR, stableGrammars } from '../grammars.ts';
 import type { GrammarName } from '@sittir/model/grammars';
 import type { ListDelimiter } from '@sittir/model/node-model-members';
@@ -58,7 +59,7 @@ export interface ClaimFact {
 	readonly absent: readonly string[];
 	readonly tokens: readonly string[];
 	readonly children: readonly ChildFact[];
-	readonly flag?: string;
+	readonly modifier?: string;
 	readonly template?: TemplateFact;
 	readonly match?: LeadMatch;
 	readonly value?: boolean | number;
@@ -71,7 +72,7 @@ export interface UnclaimedFact {
 	readonly reason: string | null;
 }
 
-export type SlotFact = SlotRouteFact & { readonly claims?: readonly number[]; readonly leadMatch?: LeadLeadMatch; readonly flag?: boolean; readonly tested?: true };
+export type SlotFact = SlotRouteFact & { readonly claims?: readonly number[]; readonly leadMatch?: LeadLeadMatch; readonly modifier?: boolean; readonly tested?: true };
 
 type SlotRouteFact =
 	| ({ readonly route: 'rename'; readonly owner: string; readonly name: string; readonly token?: string } & SlotSelector)
@@ -155,7 +156,7 @@ export interface BindingFacts {
 	readonly containers: readonly ContainerFact[];
 	readonly templates: readonly TemplateFact[];
 	readonly unclaimed: readonly UnclaimedFact[];
-	readonly flagsByPath?: ReadonlyMap<string, ReadonlySet<string>>;
+	readonly modifiersByPath?: ReadonlyMap<string, ReadonlySet<string>>;
 }
 export interface ModelNode {
 	readonly kind: string;
@@ -430,7 +431,7 @@ interface SitedPlacement {
 	readonly aliased: boolean;
 }
 
-function sitedPlacement(claim: ClaimFact, nameAt: NameAt, shortened: ReadonlySet<string>): SitedPlacement {
+function sitedPlacement(claim: ClaimFact, nameAt: NameAt, naming: BoundNaming): SitedPlacement {
 	let scope: string | undefined;
 	const within = claim.within
 		.toReversed()
@@ -441,20 +442,20 @@ function sitedPlacement(claim: ClaimFact, nameAt: NameAt, shortened: ReadonlySet
 		})
 		.toReversed();
 	if (claim.kind === null || claim.kind === WILDCARD) return { kind: claim.kind, within, aliased: false };
-	const at = nameAt(claim.kind, scope, ownName(claim, shortened));
+	const at = nameAt(claim.kind, scope, ownName(claim, naming));
 	return { kind: at.name, within, aliased: at.scope !== claim.kind };
 }
 
-const ownName = (claim: ClaimFact, shortened: ReadonlySet<string>): string => boundKindName(claim.vocab, isParserHiddenName(claim.kind!), shortened);
+const ownName = (claim: ClaimFact, naming: BoundNaming): string => boundKindName(claim.vocab, isParserHiddenName(claim.kind!), naming);
 
 const readsAbove = (claim: ClaimFact): boolean =>
 	claim.predicates.some((p) => p.subject !== null && p.subject.up > 0) || claim.children.some((child) => child.subject.up > 0);
 
-const namesItsAlias = (claim: ClaimFact, placed: SitedPlacement, shortened: ReadonlySet<string>): boolean => placed.aliased && !readsAbove(claim) && placed.kind === ownName(claim, shortened);
+const namesItsAlias = (claim: ClaimFact, placed: SitedPlacement, naming: BoundNaming): boolean => placed.aliased && !readsAbove(claim) && placed.kind === ownName(claim, naming);
 
-function bindClaim(claim: ClaimFact, rename: (kind: string) => string, shortened: ReadonlySet<string>, fieldNameOf: FieldNameOf, nameAt: NameAt): ClaimFact {
-	const placed = sitedPlacement(claim, nameAt, shortened);
-	const unplaced = namesItsAlias(claim, placed, shortened);
+function bindClaim(claim: ClaimFact, rename: (kind: string) => string, naming: BoundNaming, fieldNameOf: FieldNameOf, nameAt: NameAt): ClaimFact {
+	const placed = sitedPlacement(claim, nameAt, naming);
+	const unplaced = namesItsAlias(claim, placed, naming);
 	return {
 		...claim,
 		...(claim.match === undefined ? {} : { match: bindMatch(claim.match, rename, fieldNameOf) }),
@@ -492,11 +493,11 @@ function bindClaim(claim: ClaimFact, rename: (kind: string) => string, shortened
 export function bindFacts(
 	facts: BindingFacts,
 	rename: (kind: string) => string,
-	shortened: ReadonlySet<string>,
+	naming: BoundNaming,
 	fieldNameOf: FieldNameOf = unchangedField,
 	nameAt: NameAt = unsited(rename)
 ): BindingFacts {
-	const claims = facts.claims.map((claim) => bindClaim(claim, rename, shortened, fieldNameOf, nameAt));
+	const claims = facts.claims.map((claim) => bindClaim(claim, rename, naming, fieldNameOf, nameAt));
 	const ownersOf = (m: SlotFact, owner: string): ReadonlyMap<string, readonly number[]> => {
 		const owners = new Map<string, number[]>();
 		for (const i of m.claims ?? []) {

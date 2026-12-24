@@ -183,12 +183,12 @@ describe('a lead entry', () => {
 		);
 	});
 
-	it('gives every field that held the list a choice of the plain list and the receiver form', () => {
+	it('gives every field that held the list a choice of the plain list, its default, and the receiver form', () => {
 		const { rules } = viaEdits(rust(), RUST);
 		expect(rules.parameters).toEqual(
 			seq(
 				str('('),
-				blankChoice(field('elements', choice(sym('parameters_elements'), alias(sym('_parameters_elements_receiver'), 'parameters_elements_receiver')))),
+				blankChoice(field('elements', choice({ ...sym('parameters_elements'), annotations: { default: true } }, alias(sym('_parameters_elements_receiver'), 'parameters_elements_receiver')))),
 				str(')')
 			)
 		);

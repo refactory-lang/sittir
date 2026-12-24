@@ -17,17 +17,17 @@ type Case = readonly [what: string, grammar: string, source: string, kind: strin
 const LISTS: readonly Case[] = [
 	['python type arguments', 'python', 'x: dict[\n    str,  # the key\n    int,\n] = {}\n', 'GenericType', 'typeParameter', 'dict[str, # the key\nint,]'],
 	['python with items', 'python', 'with (open(a) as b,  # first\n      open(c) as d):\n    pass\n', 'WithClauseParen', 'withItems', '(open(a) as b, # first\nopen(c) as d)'],
-	['typescript decorators', 'typescript', '@foo /* note */ class A {}\n', 'ClassDeclaration', 'decorators', '@foo /* note */\nclass A {}\n'],
-	['csharp collection elements', 'csharp', 'int[] x = [1, /* two */ 2, 3];\n', 'CollectionExpression', 'collectionElements', '[ 1 , /* two */ 2 , 3 ]'],
+	['typescript decorators', 'typescript', '@foo /* note */ class A {}\n', 'ClassDeclaration', 'attributes', '@foo /* note */\nclass A {}\n'],
+	['csharp collection elements', 'csharp', 'int[] x = [1, /* two */ 2, 3];\n', 'CollectionExpression', 'collectionElements', '[1, /* two */ 2, 3]'],
 	['rust attributes', 'rust', 'enum E {\n    // first\n    #[a]\n    B,\n}\n', 'AttributedEnumVariant', 'attributeItems', '// first\n#[a]\nB'],
 	['a java type list', 'java', 'class B implements /* a */ A {}\n', 'ClassDeclaration', 'implements', 'class B implements /* a */ A {}'],
-	['a java resource', 'java', 'class C { void m() { try (/* r */ A a = b) { } } }\n', 'TryWithResourcesStatement', 'resources', 'try ( /* r */ A a = b ) { }']
+	['a java resource', 'java', 'class C { void m() { try (/* r */ A a = b) { } } }\n', 'TryWithResourcesStatement', 'resources', 'try (/* r */ A a = b) { }']
 ];
 
 const HELD_LISTS: readonly Case[] = [
 	['a rust where clause that ends with its separator', 'rust', 'fn f<D>()\nwhere\n    D: A,\n{}\n', 'FunctionItem', 'whereClause', 'fn f<D>() where D: A, {}'],
 	['a rust where clause with a comment after it', 'rust', 'type Foo<T> where T: Copy/* 1 */ = Box<T>;\n', 'TypeItem', 'whereClause', 'type Foo<T> where T: Copy /* 1 */ = Box<T>;'],
-	['a csharp initializer with a comment before it', 'csharp', 'var x = new A /* 1 */ { a = 1, b = 2 };\n', 'ObjectCreationExpression', 'initializer', 'new A /* 1 */ { a = 1 , b = 2 }']
+	['a csharp initializer with a comment before it', 'csharp', 'var x = new A /* 1 */ { a = 1, b = 2 };\n', 'ObjectCreationExpression', 'initializer', 'new A /* 1 */ { a = 1, b = 2 }']
 ];
 
 type Nested = readonly [what: string, grammar: string, source: string, kind: string, slot: string, items: (node: any) => readonly unknown[], other: string];
@@ -216,6 +216,43 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			expect(String(node.$with.items(x, two))).toBe('x, true /* 2 */');
 		});
 
+		it('finds a keyword by the item before it, given in its wrapper', async () => {
+			using found = await call('true /* 1 */, x, true /* 2 */');
+			const { node } = found;
+			const [, x, two] = [...node];
+			const [first, whole] = node.items();
+			expect(whole).not.toBe(x);
+			expect(String(node.$with.items(whole, two))).toBe('x, true /* 2 */');
+			expect(String(node.$with.items(first, two))).toBe('true /* 1 */, true /* 2 */');
+			expect(String(node.$with.items(two, first))).toBe('true /* 2 */, true /* 1 */');
+		});
+
+		it('finds a keyword by the item before it, edited', async () => {
+			using found = await call('true /* 1 */, x.y /* 2 */, true /* 3 */');
+			const { node } = found;
+			const [one, x, two] = [...node];
+			const edited = x.$with.property('z');
+			expect(String(node.$with.items(edited, two))).toBe('x.z /* 2 */, true /* 3 */');
+			expect(String(node.$with.items(edited, x, two))).toBe('x.z /* 2 */, x.y /* 2 */, true /* 3 */');
+			expect(String(node.$with.items(one, edited, two))).toBe('true /* 1 */, x.z /* 2 */, true /* 3 */');
+			const [, whole] = node.items();
+			expect(String(node.$with.items(whole.$with.expression(edited), two))).toBe('x.z /* 2 */, true /* 3 */');
+		});
+
+		it('knows an edited item the list holds, and tells it from what it was before', async () => {
+			using found = await call('true /* 1 */, x.y /* 2 */, true /* 3 */');
+			const { node } = found;
+			const [one, x, two] = [...node];
+			const [, whole] = node.items();
+			const once = node.$with.items(one, whole.$with.expression(x.$with.property('z')), two);
+			const [, edited, last] = [...once];
+			expect(String(once.$with.items(...once))).toBe('true /* 1 */, x.z /* 2 */, true /* 3 */');
+			expect(String(once.$with.items(edited, last))).toBe('x.z /* 2 */, true /* 3 */');
+			expect(String(once.$with.items(edited.$with.property('w'), last))).toBe('x.w /* 2 */, true /* 3 */');
+			expect(String(once.$with.items(one, x, last))).toBe('true /* 1 */, x.y /* 2 */, true /* 3 */');
+			expect(String(once.$with.items(x, edited, last))).toBe('x.y /* 2 */, x.z /* 2 */, true /* 3 */');
+		});
+
 		const list = async (args: string): Promise<Found> => find('rust', `fn f() { g(${args}); }\n`, 'Arguments');
 		const GIVEN: Readonly<Record<string, readonly [args: string, given: (items: readonly any[], build: any) => readonly unknown[], printed: string]>> = {
 			'as they were': ['true /* 1 */, x /* 2 */', (items) => items, '(true /* 1 */, x /* 2 */)'],
@@ -224,6 +261,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			'without one': ['true /* 1 */, x /* 2 */, y /* 3 */', ([one, , y]) => [one, y], '(true /* 1 */, y /* 3 */)'],
 			'with a new one between them': ['true /* 1 */, x /* 2 */, y /* 3 */', ([one, x, y], build) => [one, build.identifier('z'), x, y], '(true /* 1 */, z, x /* 2 */, y /* 3 */)'],
 			'with another in place of one': ['true /* 1 */, x /* 2 */, y /* 3 */', ([one, , y], build) => [one, build.identifier('z'), y], '(true /* 1 */, z, y /* 3 */)'],
+			'with a new one before the later of two equal keywords': ['true /* 1 */, x, true /* 2 */', ([, x, two], build) => [x, build.identifier('z'), two], '(x, z, true /* 2 */)'],
 			reversed: ['true /* 1 */, x /* 2 */, y /* 3 */', (items) => [...items].reverse(), '(y /* 3 */, x /* 2 */, true /* 1 */)']
 		};
 
@@ -238,6 +276,72 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 				expect(String(node.$with.elements(...values))).toBe(printed);
 				expect(String(withDraft(node, (draft: any) => void (draft.elements = values)))).toBe(printed);
 			}
+		});
+
+		it('finds a keyword its list holds without a wrapper by the item before it', async () => {
+			using found = await find('typescript', '[true /* 1 */, x.y, true /* 2 */];\n', 'Array');
+			const { engine, node } = found;
+			const [, x, two] = node.elements();
+			expect(String(node.$with.elements([x, two]))).toBe('[x.y, true /* 2 */]');
+			expect(String(node.$with.elements([x, engine.build.identifier('z'), two]))).toBe('[x.y, z, true /* 2 */]');
+			const edited = x.$with.property('z');
+			expect(String(node.$with.elements([edited, two]))).toBe('[x.z, true /* 2 */]');
+			expect(String(node.$with.elements([edited, two, x]))).toBe('[x.z, true /* 1 */, x.y]');
+			const once = node.$with.elements([edited, two]);
+			expect(String(once.$with.elements([engine.build.identifier('w'), ...once.elements()]))).toBe('[w, x.z, true /* 2 */]');
+		});
+
+		describe('with items dropped, moved, edited and put in at random', () => {
+			const call = (items: string): string => `fn f() { g(${items}); }\n`;
+			const array = (items: string): string => `[${items}];\n`;
+			const itemsOf = (node: any): readonly any[] => [...node];
+			const elementsOf = (node: any): readonly any[] => node.elements();
+			const assigned = (node: any, items: readonly unknown[]): unknown => withDraft(node, (draft: any) => void (draft.elements = items));
+			const LISTS = {
+				'a list with wrappers': ['rust', call, 'ArgumentsElements', itemsOf, (node: any, items: readonly unknown[]) => node.$with.items(...items)],
+				'a list with wrappers, set in a draft,': ['rust', call, 'Arguments', itemsOf, assigned],
+				'a list without': ['typescript', array, 'Array', elementsOf, (node: any, items: readonly unknown[]) => node.$with.elements(items)],
+				'a list without, set in a draft,': ['typescript', array, 'Array', elementsOf, assigned]
+			} as const;
+			const notesOf = (list: string): readonly string[] => list.split(',').map((item) => /\/\* (\d+) \*\//.exec(item)?.[1] ?? '');
+
+			it.each(Object.entries(LISTS))('%s gives a keyword its own comment wherever what is around it tells which it is', async (_, [grammar, source, kind, read, write]) => {
+				const lang = GRAMMARS[grammar];
+				const engine = await lang.createEngine({ nodeStorage });
+				let seed = 7;
+				const below = (count: number): number => {
+					seed = (seed + 0x6d2b79f5) | 0;
+					const mixed = Math.imul(seed ^ (seed >>> 15), seed | 1);
+					const spread = (mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61)) ^ mixed;
+					return ((spread ^ (spread >>> 14)) >>> 0) % count;
+				};
+				const wrong: string[] = [];
+				for (let run = 0; run < 300; run++) {
+					const texts = Array.from({ length: 1 + below(6) }, (_, at) => (below(3) > 0 ? ['true', 'false'][below(2)]! : `x.p${at}`));
+					const isNode = (at: number): boolean => texts[at]!.startsWith('x');
+					const from: (number | undefined)[] = texts.map((_, at) => [below(3) === 0 ? below(9) : at, at] as const).filter(() => below(3) > 0).sort(([one], [other]) => one - other).map(([, at]) => at);
+					for (let count = below(3); count > 0; count--) from.splice(below(from.length + 1), 0, undefined);
+					if (from.length === 0) continue;
+					const text = source(texts.map((item, at) => `${item} /* ${at} */`).join(', '));
+					const node = engine.parse(text).$query().$descendants.ofType(lang.kinds[kind]).at(0);
+					const own = read(node);
+					const given = from.map((at) => (at === undefined ? engine.build.identifier('z') : isNode(at) && below(4) === 0 ? own[at].$with.property('e') : own[at]));
+					const made = String(write(node, given));
+					const notes = notesOf(made);
+					const nodeBefore = (at: number, isKept: (at: number) => boolean): number => (at < 0 || isKept(at) ? at : nodeBefore(at - 1, isKept));
+					const runOf = (at: number): number | undefined => from[nodeBefore(at, (before) => from[before] !== undefined && isNode(from[before]))];
+					const homeOf = (at: number): number | undefined => [nodeBefore(at, (before) => isNode(before) && from.includes(before))].find((before) => before >= 0);
+					const right = from.every((at, place) => {
+						if (at === undefined || isNode(at)) return notes[place] === (at === undefined ? '' : String(at));
+						const held = texts.flatMap((item, other) => (item === texts[at] && homeOf(other) === homeOf(at) ? [other] : []));
+						const kept = from.flatMap((other, there) => (other !== undefined && texts[other] === texts[at] && runOf(there) === runOf(place) ? [other] : []));
+						return runOf(place) === homeOf(at) && String(held) === String(kept) ? notes[place] === String(at) : texts[Number(notes[place])] === texts[at];
+					});
+					if (!right || new Set(notes.filter(Boolean)).size !== notes.filter(Boolean).length) wrong.push(`${text.trim()} set to items ${from.map((at) => at ?? 'new')} is ${made}`);
+				}
+				engine.dispose();
+				expect(wrong).toEqual([]);
+			});
 		});
 
 		it('leaves out an attribute that was left out of the item', async () => {

@@ -18,7 +18,7 @@
 (function_item (visibility_modifier (crate_visibility_modifier))) @declaration.function.public.crate
 (function_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.function.public.crate
 (function_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.function.public.parent
-(function_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.function.public.restricted
+(function_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.function.public.restricted
 (function_signature_item) @declaration.function.signature
 (function_signature_item "async" @async)
 (function_signature_item "const" @const)
@@ -30,29 +30,42 @@
 (function_signature_item (visibility_modifier (crate_visibility_modifier))) @declaration.function.signature.public.crate
 (function_signature_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.function.signature.public.crate
 (function_signature_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.function.signature.public.parent
-(function_signature_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.function.signature.public.restricted
+(function_signature_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.function.signature.public.restricted
 (trait_item (declaration_list (function_signature_item) @declaration.member.method.signature))
 (trait_item body: (trait_interface_declaration_body declarations: (_) @members))
-(impl_item_body body: (extension_declaration_body declarations: (_) @members))
+(impl_item body: (extension_declaration_body declarations: (_) @members))
 (enum_item body: (enum_variant_list elements: (_) @members))
 ((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.member.method.signature.private)
 ((signature_method_declaration (visibility_modifier (visibility_modifier_pub))) @declaration.member.method.signature.public)
 ((signature_method_declaration (visibility_modifier (crate_visibility_modifier))) @declaration.member.method.signature.public.crate)
 ((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.member.method.signature.public.crate)
 ((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.member.method.signature.public.parent)
-((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.member.method.signature.public.restricted)
-(impl_item_body (declaration_list (function_item (parameters (parameters_elements . (attributed_parameter (self_parameter)) @receiver))) @declaration.member.method))
+((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.member.method.signature.public.restricted)
+(impl_item (declaration_list (function_item (parameters (parameters_elements . (attributed_parameter (self_parameter)) @receiver))) @declaration.member.method))
 ((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.member.method.private)
 ((method_declaration (visibility_modifier (visibility_modifier_pub))) @declaration.member.method.public)
 ((method_declaration (visibility_modifier (crate_visibility_modifier))) @declaration.member.method.public.crate)
 ((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.member.method.public.crate)
 ((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.member.method.public.parent)
-((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.member.method.public.restricted)
+((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.member.method.public.restricted)
 ((method_declaration (parameters (_)? @_list)) @declaration.member.method.static (#not-kind-eq? @_list "parameters_elements_receiver"))
 ((signature_method_declaration (parameters (_)? @_list)) @declaration.member.method.signature.static (#not-kind-eq? @_list "parameters_elements_receiver"))
-(impl_item_body) @declaration.impl
-(impl_item_semi) @declaration.impl
-(impl_item_body trait_clause: (impl_item_positive_clause trait: (_) @implements)) @declaration.impl.conformance
+((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module)))) (parameters (_)? @_list)) @declaration.member.method.static.private (#not-kind-eq? @_list "parameters_elements_receiver"))
+((method_declaration (visibility_modifier (visibility_modifier_pub)) (parameters (_)? @_list)) @declaration.member.method.static.public (#not-kind-eq? @_list "parameters_elements_receiver"))
+((method_declaration (visibility_modifier (crate_visibility_modifier)) (parameters (_)? @_list)) @declaration.member.method.static.public.crate (#not-kind-eq? @_list "parameters_elements_receiver"))
+((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate)))) (parameters (_)? @_list)) @declaration.member.method.static.public.crate (#not-kind-eq? @_list "parameters_elements_receiver"))
+((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super)))) (parameters (_)? @_list)) @declaration.member.method.static.public.parent (#not-kind-eq? @_list "parameters_elements_receiver"))
+((method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path)))) (parameters (_)? @_list)) @declaration.member.method.static.public.restricted (#not-kind-eq? @_list "parameters_elements_receiver"))
+((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module)))) (parameters (_)? @_list)) @declaration.member.method.signature.static.private (#not-kind-eq? @_list "parameters_elements_receiver"))
+((signature_method_declaration (visibility_modifier (visibility_modifier_pub)) (parameters (_)? @_list)) @declaration.member.method.signature.static.public (#not-kind-eq? @_list "parameters_elements_receiver"))
+((signature_method_declaration (visibility_modifier (crate_visibility_modifier)) (parameters (_)? @_list)) @declaration.member.method.signature.static.public.crate (#not-kind-eq? @_list "parameters_elements_receiver"))
+((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate)))) (parameters (_)? @_list)) @declaration.member.method.signature.static.public.crate (#not-kind-eq? @_list "parameters_elements_receiver"))
+((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super)))) (parameters (_)? @_list)) @declaration.member.method.signature.static.public.parent (#not-kind-eq? @_list "parameters_elements_receiver"))
+((signature_method_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path)))) (parameters (_)? @_list)) @declaration.member.method.signature.static.public.restricted (#not-kind-eq? @_list "parameters_elements_receiver"))
+(impl_item) @declaration.impl
+(impl_item trait: (impl_item_positive_clause trait: (_) @implements))
+(impl_item trait: (impl_item_negative_clause) @negative)
+(impl_item trait: (impl_item_negative_clause trait: (_) @implements))
 (trait_item) @declaration.type.interface.trait
 (trait_item bounds: (trait_bounds bounds: (_) @extends))
 (trait_item (declaration_list (function_item) @declaration.member.method))
@@ -61,28 +74,28 @@
 (trait_item (visibility_modifier (crate_visibility_modifier))) @declaration.type.interface.trait.public.crate
 (trait_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.type.interface.trait.public.crate
 (trait_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.type.interface.trait.public.parent
-(trait_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.type.interface.trait.public.restricted
+(trait_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.type.interface.trait.public.restricted
 (struct_item) @declaration.type.struct
 (struct_item_brace (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.type.struct.private
 (struct_item_brace (visibility_modifier (visibility_modifier_pub))) @declaration.type.struct.public
 (struct_item_brace (visibility_modifier (crate_visibility_modifier))) @declaration.type.struct.public.crate
 (struct_item_brace (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.type.struct.public.crate
 (struct_item_brace (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.type.struct.public.parent
-(struct_item_brace (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.type.struct.public.restricted
+(struct_item_brace (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.type.struct.public.restricted
 (struct_item_tuple) @declaration.type.struct.tuple
 (struct_item_tuple (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.type.struct.tuple.private
 (struct_item_tuple (visibility_modifier (visibility_modifier_pub))) @declaration.type.struct.tuple.public
 (struct_item_tuple (visibility_modifier (crate_visibility_modifier))) @declaration.type.struct.tuple.public.crate
 (struct_item_tuple (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.type.struct.tuple.public.crate
 (struct_item_tuple (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.type.struct.tuple.public.parent
-(struct_item_tuple (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.type.struct.tuple.public.restricted
+(struct_item_tuple (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.type.struct.tuple.public.restricted
 (struct_item_unit) @declaration.type.struct.unit
 (struct_item_unit (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.type.struct.unit.private
 (struct_item_unit (visibility_modifier (visibility_modifier_pub))) @declaration.type.struct.unit.public
 (struct_item_unit (visibility_modifier (crate_visibility_modifier))) @declaration.type.struct.unit.public.crate
 (struct_item_unit (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.type.struct.unit.public.crate
 (struct_item_unit (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.type.struct.unit.public.parent
-(struct_item_unit (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.type.struct.unit.public.restricted
+(struct_item_unit (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.type.struct.unit.public.restricted
 (struct_item_brace body: (field_declaration_list elements: (_) @fields))
 (struct_item_tuple body: (ordered_field_declaration_list elements: (_) @fields))
 (enum_item) @declaration.type.enum
@@ -91,45 +104,46 @@
 (enum_item (visibility_modifier (crate_visibility_modifier))) @declaration.type.enum.public.crate
 (enum_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.type.enum.public.crate
 (enum_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.type.enum.public.parent
-(enum_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.type.enum.public.restricted
+(enum_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.type.enum.public.restricted
 (enum_variant) @declaration.member.variant
 (enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.member.variant.private
 (enum_variant (visibility_modifier (visibility_modifier_pub))) @declaration.member.variant.public
 (enum_variant (visibility_modifier (crate_visibility_modifier))) @declaration.member.variant.public.crate
 (enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.member.variant.public.crate
 (enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.member.variant.public.parent
-(enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.member.variant.public.restricted
+(enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.member.variant.public.restricted
 (enum_variant body: (ordered_field_declaration_list)) @declaration.member.variant.tuple
 (enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module)))) body: (ordered_field_declaration_list)) @declaration.member.variant.tuple.private
 (enum_variant (visibility_modifier (visibility_modifier_pub)) body: (ordered_field_declaration_list)) @declaration.member.variant.tuple.public
 (enum_variant (visibility_modifier (crate_visibility_modifier)) body: (ordered_field_declaration_list)) @declaration.member.variant.tuple.public.crate
 (enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate)))) body: (ordered_field_declaration_list)) @declaration.member.variant.tuple.public.crate
 (enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super)))) body: (ordered_field_declaration_list)) @declaration.member.variant.tuple.public.parent
-(enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope)))) body: (ordered_field_declaration_list)) @declaration.member.variant.tuple.public.restricted
+(enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path)))) body: (ordered_field_declaration_list)) @declaration.member.variant.tuple.public.restricted
 (enum_variant body: (field_declaration_list)) @declaration.member.variant.struct
 (enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module)))) body: (field_declaration_list)) @declaration.member.variant.struct.private
 (enum_variant (visibility_modifier (visibility_modifier_pub)) body: (field_declaration_list)) @declaration.member.variant.struct.public
 (enum_variant (visibility_modifier (crate_visibility_modifier)) body: (field_declaration_list)) @declaration.member.variant.struct.public.crate
 (enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate)))) body: (field_declaration_list)) @declaration.member.variant.struct.public.crate
 (enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super)))) body: (field_declaration_list)) @declaration.member.variant.struct.public.parent
-(enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope)))) body: (field_declaration_list)) @declaration.member.variant.struct.public.restricted
+(enum_variant (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path)))) body: (field_declaration_list)) @declaration.member.variant.struct.public.restricted
 (enum_variant body: (field_declaration_list elements: (_) @fields))
 (enum_variant body: (ordered_field_declaration_list elements: (_) @fields))
 (attributed_enum_variant (attribute_item)* @attributes (_) @element)
 (union_item) @declaration.type.union
+(union_item body: (field_declaration_list elements: (_) @fields))
 (union_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.type.union.private
 (union_item (visibility_modifier (visibility_modifier_pub))) @declaration.type.union.public
 (union_item (visibility_modifier (crate_visibility_modifier))) @declaration.type.union.public.crate
 (union_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.type.union.public.crate
 (union_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.type.union.public.parent
-(union_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.type.union.public.restricted
+(union_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.type.union.public.restricted
 (type_item type: (_) @value) @declaration.type.type_alias
 (type_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.type.type_alias.private
 (type_item (visibility_modifier (visibility_modifier_pub))) @declaration.type.type_alias.public
 (type_item (visibility_modifier (crate_visibility_modifier))) @declaration.type.type_alias.public.crate
 (type_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.type.type_alias.public.crate
 (type_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.type.type_alias.public.parent
-(type_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.type.type_alias.public.restricted
+(type_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.type.type_alias.public.restricted
 (associated_type) @declaration.type.type_alias.associated
 (associated_type bounds: (trait_bounds bounds: (_) @bounds))
 (mod_item) @declaration.mod
@@ -139,31 +153,24 @@
 (mod_item_external (visibility_modifier (crate_visibility_modifier))) @declaration.mod.public.crate
 (mod_item_external (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.mod.public.crate
 (mod_item_external (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.mod.public.parent
-(mod_item_external (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.mod.public.restricted
+(mod_item_external (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.mod.public.restricted
 (mod_item_inline (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.mod.private
 (mod_item_inline (visibility_modifier (visibility_modifier_pub))) @declaration.mod.public
 (mod_item_inline (visibility_modifier (crate_visibility_modifier))) @declaration.mod.public.crate
 (mod_item_inline (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.mod.public.crate
 (mod_item_inline (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.mod.public.parent
-(mod_item_inline (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.mod.public.restricted
+(mod_item_inline (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.mod.public.restricted
 (foreign_mod_item) @declaration.mod.foreign
 (foreign_mod_item_body body: (declaration_list declarations: (_) @statements))
 (foreign_mod_item_body "unsafe" @unsafe)
 (foreign_mod_item_semi "unsafe" @unsafe)
-(extern_crate_declaration) @statement.import.crate
-(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @statement.import.crate.private
-(extern_crate_declaration (visibility_modifier (visibility_modifier_pub))) @statement.import.crate.public
-(extern_crate_declaration (visibility_modifier (crate_visibility_modifier))) @statement.import.crate.public.internal
-(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @statement.import.crate.public.internal
-(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @statement.import.crate.public.parent
-(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @statement.import.crate.public.restricted
 (const_item) @declaration.constant
 (const_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.constant.private
 (const_item (visibility_modifier (visibility_modifier_pub))) @declaration.constant.public
 (const_item (visibility_modifier (crate_visibility_modifier))) @declaration.constant.public.crate
 (const_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.constant.public.crate
 (const_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.constant.public.parent
-(const_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.constant.public.restricted
+(const_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.constant.public.restricted
 (let_declaration pattern: (_) @name) @declaration.variable
 (static_item) @declaration.variable
 (static_item "static" @static)
@@ -173,21 +180,21 @@
 (static_item (visibility_modifier (crate_visibility_modifier))) @declaration.variable.public.crate
 (static_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.variable.public.crate
 (static_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.variable.public.parent
-(static_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.variable.public.restricted
+(static_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.variable.public.restricted
 (field_declaration) @declaration.member.field
 (field_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.member.field.private
 (field_declaration (visibility_modifier (visibility_modifier_pub))) @declaration.member.field.public
 (field_declaration (visibility_modifier (crate_visibility_modifier))) @declaration.member.field.public.crate
 (field_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.member.field.public.crate
 (field_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.member.field.public.parent
-(field_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.member.field.public.restricted
+(field_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.member.field.public.restricted
 (attributed_ordered_field (attribute_item)* @attributes) @declaration.member.field
 (attributed_ordered_field (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.member.field.private
 (attributed_ordered_field (visibility_modifier (visibility_modifier_pub))) @declaration.member.field.public
 (attributed_ordered_field (visibility_modifier (crate_visibility_modifier))) @declaration.member.field.public.crate
 (attributed_ordered_field (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.member.field.public.crate
 (attributed_ordered_field (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.member.field.public.parent
-(attributed_ordered_field (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @declaration.member.field.public.restricted
+(attributed_ordered_field (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.member.field.public.restricted
 (attributed_field_declaration (attribute_item)* @attributes (_) @element)
 (macro_definition name: (_) (_)? @rules) @declaration.macro
 (macro_definition_paren) @declaration.macro.paren
@@ -225,6 +232,15 @@
 (function_signature_item (parameters (parameters_elements . (attributed_parameter (parameter name: (self))) @receiver)))
 ((function_type_trait_form (parameters (parameters_elements . (attributed_parameter (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
 ((function_type_fn_form (parameters (parameters_elements . (attributed_parameter (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
+(extern_crate_declaration) @declaration.import.crate
+(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.import.crate.private
+(extern_crate_declaration (visibility_modifier (visibility_modifier_pub))) @declaration.import.crate.public
+(extern_crate_declaration (visibility_modifier (crate_visibility_modifier))) @declaration.import.crate.public.internal
+(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.import.crate.public.internal
+(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.import.crate.public.parent
+(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.import.crate.public.restricted
+(extern_crate_declaration name: (_) @module)
+(extern_crate_declaration alias: (_) @name)
 
 ; ── statement ──────────────────────────────────────────────────────────────────
 (block) @statement.block
@@ -249,7 +265,7 @@
 (use_declaration (visibility_modifier (crate_visibility_modifier))) @statement.use.public.internal
 (use_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @statement.use.public.internal
 (use_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @statement.use.public.parent
-(use_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))))) @statement.use.public.restricted
+(use_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @statement.use.public.restricted
 (expression_statement (_) @element)
 (expression_statement_with_semi expression: (_) @element)
 (expression_statement_with_semi expression: (macro_invocation) @element ";" @terminated)
@@ -258,9 +274,25 @@
 (continue_expression) @statement.continue
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
-(where_clause) @clause.where
-(where_predicate) @clause.where.predicate
-(where_predicate bounds: (trait_bounds bounds: (_) @bounds))
+(where_predicate_type_bound) @element.predicate
+(where_predicate_type_bound left: (_) @bounded)
+(where_predicate_type_bound bounds: (trait_bounds bounds: (_) @bounds))
+(where_predicate_lifetime) @element.predicate.lifetime
+(where_predicate_lifetime left: (_) @bounded)
+(where_predicate_lifetime bounds: (trait_bounds bounds: (_) @bounds))
+(function_item (where_clause (where_predicates item: (_) @bounds)))
+(function_signature_item (where_clause (where_predicates item: (_) @bounds)))
+(method_declaration (where_clause (where_predicates item: (_) @bounds)))
+(signature_method_declaration (where_clause (where_predicates item: (_) @bounds)))
+(struct_item_brace (where_clause (where_predicates item: (_) @bounds)))
+(struct_item_tuple (where_clause (where_predicates item: (_) @bounds)))
+(enum_item (where_clause (where_predicates item: (_) @bounds)))
+(union_item (where_clause (where_predicates item: (_) @bounds)))
+(trait_item (where_clause (where_predicates item: (_) @bounds)))
+(impl_item where_clause: (where_clause (where_predicates item: (_) @bounds)))
+(associated_type (where_clause (where_predicates item: (_) @bounds)))
+(type_item where_clause: (where_clause (where_predicates item: (_) @bounds)))
+(type_item trailing_where_clause: (where_clause (where_predicates item: (_) @bounds)))
 (let_condition) @clause.let
 (let_chain) @clause.let.chain
 (match_arm value: _ @body) @clause.case.match
@@ -270,18 +302,18 @@
 ((match_arm match: _ @dropped) (#set! reason "the arm's pattern and guard are read through its match pattern"))
 ((last_match_arm match: _ @dropped) (#set! reason "the arm's pattern and guard are read through its match pattern"))
 ((last_match_arm trailing_comma: _ @dropped) (#set! reason "the last arm's optional comma is a position, not a fact"))
-(use_as_clause) @clause.import.alias
-(use_as_clause alias: (_) @rename)
-(use_as_clause path: (_) @name)
+(use_as_clause) @declaration.import.specifier
+(use_as_clause alias: (_) @name)
 (use_list) @clause.import.list
+(use_list (use_clauses item: (_) @items))
 (scoped_use_list) @clause.import.list.scoped
 (use_wildcard) @clause.import.wildcard
 (use_wildcard (use_wildcard_group path: (_) @path))
-(macro_rule) @clause.macro.rule
+(macro_rule) @macro.clause.case.match
+(macro_rule left: (_) @matcher right: (_) @transcriber)
 (higher_ranked_trait_bound) @clause.bounds.higher_ranked
 (removed_trait_bound) @clause.bounds.removed
 (use_bounds) @clause.bounds.use
-(for_lifetimes (lifetimes) @element)
 
 ; ── argument (pieces of a call that are not expressions) ───────────────────────
 ((argument (attribute_item) (_) @value) @argument (#set! claim argument))
@@ -298,31 +330,56 @@
 (shorthand_field_initializer name: (_) @name)
 (base_field_initializer) @element.struct.base
 (type_binding) @element.type_binding
-(token_tree) @element.macro.token_tree
-(token_tree_paren) @element.macro.token_tree.paren
-(token_tree_bracket) @element.macro.token_tree.bracket
-(token_tree_brace) @element.macro.token_tree.brace
-(delim_token_tree (_)* @tokens) @element.macro.token_tree.delimited
-(delim_token_tree_paren) @element.macro.token_tree.delimited.paren
-(delim_token_tree_bracket) @element.macro.token_tree.delimited.bracket
-(delim_token_tree_brace) @element.macro.token_tree.delimited.brace
-(token_tree_pattern (_)* @tokens) @element.macro.token_tree.pattern
-(token_tree_pattern_paren) @element.macro.token_tree.pattern.paren
-(token_tree_pattern_bracket) @element.macro.token_tree.pattern.bracket
-(token_tree_pattern_brace) @element.macro.token_tree.pattern.brace
-(token_binding_pattern) @element.macro.token_binding
-(token_repetition) @element.macro.token_repetition
-(token_repetition_pattern) @element.macro.token_repetition.pattern
-(fragment_specifier) @element.macro.fragment
+(type_binding name: (_) @associatedType)
+(token_tree) @macro.token_tree
+(token_tree_paren) @macro.token_tree.paren
+(token_tree_bracket) @macro.token_tree.bracket
+(token_tree_brace) @macro.token_tree.brace
+(token_tree_pattern) @macro.token_tree
+(token_tree_pattern token_patterns: (_) @tokens)
+(token_tree_pattern_paren) @macro.token_tree.paren
+(token_tree_pattern_bracket) @macro.token_tree.bracket
+(token_tree_pattern_brace) @macro.token_tree.brace
+(delim_token_tree) @macro.group
+(delim_token_tree delim_tokens: (_) @tokens)
+(delim_token_tree_paren) @macro.group.paren
+(delim_token_tree_bracket) @macro.group.bracket
+(delim_token_tree_brace) @macro.group.brace
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.expression (#eq? @_f "expr"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.expression.edition_2021 (#eq? @_f "expr_2021"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.type (#eq? @_f "ty"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.pattern (#eq? @_f "pat"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.pattern.parameter (#eq? @_f "pat_param"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.identifier (#eq? @_f "ident"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.path (#eq? @_f "path"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.block (#eq? @_f "block"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.statement (#eq? @_f "stmt"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.item (#eq? @_f "item"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.lifetime (#eq? @_f "lifetime"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.literal (#eq? @_f "literal"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.meta (#eq? @_f "meta"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.token_tree (#eq? @_f "tt"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.visibility (#eq? @_f "vis"))
+((token_binding_pattern fragment: (_) @dropped) (#set! reason "the path tells a metavariable's fragment"))
+(token_repetition kleene: "*") @macro.repetition.zero_or_more
+(token_repetition kleene: "+") @macro.repetition.one_or_more
+(token_repetition kleene: "?") @macro.repetition.zero_or_one
+((token_repetition kleene: _ @dropped) (#set! reason "the path tells a repetition's kleene operator"))
+(token_repetition_pattern kleene: "*") @macro.repetition.zero_or_more
+(token_repetition_pattern kleene: "+") @macro.repetition.one_or_more
+(token_repetition_pattern kleene: "?") @macro.repetition.zero_or_one
+((token_repetition_pattern kleene: _ @dropped) (#set! reason "the path tells a repetition's kleene operator"))
+(token_repetition_pattern token_patterns: (_) @tokens)
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (call_expression) @expression.call
-(call_expression function: (generic_function function: (_) @function type_arguments: (_) @typeArguments))
-(call_expression function: (field_expression) @function) @expression.call.field
+(call_expression function: (_) @callee)
+(call_expression function: (generic_function function: (_) @callee type_arguments: (_) @typeArguments))
+(call_expression function: (field_expression) @callee) @expression.call.field
 (call_expression function: (generic_function function: (field_expression))) @expression.call.field
-(call_expression function: (scoped_identifier) @function) @expression.call.scoped
+(call_expression function: (scoped_identifier) @callee) @expression.call.scoped
 (call_expression function: (generic_function function: (qualified_identifier))) @expression.call.scoped
-(macro_invocation macro: (_) @function arguments: (delim_token_tree) @arguments) @expression.call.macro
+(macro_invocation macro: (_) @callee arguments: (delim_token_tree) @arguments) @expression.call.macro
 (binary_expression) @expression.binary
 (binary_expression operator: "+") @expression.binary.arithmetic.add
 (binary_expression operator: "-") @expression.binary.arithmetic.subtract
@@ -387,8 +444,9 @@
 (parenthesized_expression) @expression.parenthesized
 (tuple_expression) @expression.collection.tuple
 (array_expression) @expression.collection.array
-(array_expression_semi) @expression.collection.array.repeat
+(array_expression_repeat) @expression.collection.array.repeat
 (struct_expression) @expression.collection.struct
+(struct_expression name: (_) @type)
 (struct_expression body: (field_initializer_list initializers: (_) @fields))
 (unit_expression) @expression.unit
 (unsafe_block) @statement.block.unsafe
@@ -411,27 +469,40 @@
 (scoped_identifier path: (_) @qualifier)
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
-(tuple_pattern) @pattern.tuple
+(tuple_pattern) @pattern.expression.collection.tuple
+(parenthesized_pattern) @pattern.expression.parenthesized
 (struct_pattern) @pattern.expression.call.construct
 (tuple_struct_pattern (patterns)? @arguments) @pattern.expression.call.construct
-(field_pattern ref: _? @byReference) @pattern.struct.field
-(remaining_field_pattern) @pattern.struct.rest
-(slice_pattern (patterns)? @elements) @pattern.slice
-(or_pattern) @pattern.or
-(range_pattern) @pattern.range
-(range_pattern_upper_bounded "..=") @pattern.range.inclusive
-(range_pattern_upper_bounded "..") @pattern.range.exclusive
-(range_pattern_bounded "..=") @pattern.range.inclusive
-(range_pattern_bounded "...") @pattern.range.inclusive.legacy
-(range_pattern_bounded "..") @pattern.range.exclusive
-(range_pattern_lower_bounded !end) @pattern.range.exclusive
-(ref_pattern) @pattern.reference
-(reference_pattern) @pattern.reference.value
+(field_pattern ref: _? @byReference) @pattern.element.struct.field
+(field_pattern name: (_) @member)
+(remaining_field_pattern) @pattern.element.struct.base
+(slice_pattern (patterns)? @elements) @pattern.expression.collection.slice
+(or_pattern_list) @pattern.expression.binary.logical.or
+(or_pattern_list (or_pattern_elements item: (_) @patterns))
+((or_pattern_list leading_vert: _ @dropped) (#set! reason "a leading bar is a preference: rustc holds the same cases without it"))
+(or_pattern_prefix (_) @element)
+(range_pattern) @pattern.expression.range
+(range_pattern_upper_bounded "..=") @pattern.expression.range.inclusive
+(range_pattern_upper_bounded "..") @pattern.expression.range.exclusive
+(range_pattern_bounded "..=") @pattern.expression.range.inclusive
+(range_pattern_bounded "...") @pattern.expression.range.inclusive.legacy
+(range_pattern_bounded "..") @pattern.expression.range.exclusive
+(range_pattern_lower_bounded !end) @pattern.expression.range.exclusive
+(ref_pattern) @pattern.declaration.variable
+(ref_pattern "ref" @byReference)
+(ref_pattern (mutable_specifier) @exclusive)
+(reference_pattern) @pattern.expression.reference
 (reference_pattern (mutable_specifier) @exclusive)
-(mut_pattern) @pattern.mutable
-(captured_pattern) @pattern.as
-(generic_pattern) @pattern.generic
+(mut_pattern) @pattern.declaration.variable
+(mut_pattern (mutable_specifier) @mutable)
+(captured_pattern) @pattern.declaration.variable
+(generic_pattern) @pattern.expression.instantiation
+(generic_pattern name: (_) @type)
 (wildcard_pattern) @pattern.wildcard
+(macro_pattern) @pattern.expression.call.macro
+(const_pattern) @pattern.statement.block.const
+(const_pattern body: (block statements: (_) @statements))
+(const_pattern body: (block trailing_expression: (_) @trailingExpression))
 
 ; ── type ───────────────────────────────────────────────────────────────────────
 (primitive_type) @type.primitive
@@ -452,29 +523,36 @@
 ((primitive_type) @type.primitive.bool (#eq? @type.primitive.bool "bool"))
 ((primitive_type) @type.primitive.char (#eq? @type.primitive.char "char"))
 ((primitive_type) @type.primitive.str (#eq? @type.primitive.str "str"))
-(generic_type) @type.generic
-(generic_type_with_turbofish) @type.generic.turbofish
+(generic_type) @type.expression.instantiation
+(generic_type_with_turbofish) @type.expression.instantiation.turbofish
 (type_argument) @element.type_argument
 (type_argument . (_) @argument)
 (type_argument (trait_bounds bounds: (_) @bounds))
-(reference_type) @type.reference
+(reference_type) @type.expression.reference
 (reference_type (mutable_specifier) @exclusive)
-(pointer_type) @type.pointer
+(pointer_type) @type.expression.reference.raw
 (pointer_type_mut (mutable_specifier) @writable)
-(array_type) @type.array
-(tuple_type) @type.tuple
-(unit_type) @type.unit
+(array_type) @type.expression.collection.list.sized
+(slice_type) @type.expression.collection.list
+(tuple_type) @type.expression.collection.tuple
+(tuple_type (tuple_type_elements item: (_) @elements))
+(parenthesized_type) @type.expression.parenthesized
+(parenthesized_trait_bound) @type.expression.parenthesized
+(unit_type) @type.expression.unit
 (never_type) @type.primitive.never
-(function_type_trait_form) @type.function
-(function_type_fn_form) @type.function
+(function_type_trait_form) @type.expression.function
+(function_type_fn_form) @type.expression.function
 (function_type_trait_form trait: (_) @trait)
 (function_type_fn_form "unsafe" @unsafe)
 (function_type_fn_form (extern_modifier) @extern)
 (abstract_type) @type.abstract
+(abstract_type (abstract_type_elements item: (_) @bounds))
 (dynamic_type) @type.dynamic
-(bounded_type) @type.bounded
-(qualified_type) @type.qualified
-(bracketed_type) @type.bracketed
+(dynamic_type (dynamic_type_elements item: (_) @bounds))
+(bounded_type) @type.dynamic.bare
+(bounded_type (bounded_type_elements item: (_) @bounds))
+(macro_type) @type.expression.call.macro
+(bracketed_type) @type.qualified
 (scoped_type_identifier) @identifier.scoped
 (scoped_type_identifier path: (_) @qualifier)
 (scoped_type_identifier_in_expression_position) @identifier.scoped
@@ -504,7 +582,7 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier
-(metavariable) @identifier.metavariable
+(metavariable) @macro.identifier.metavariable
 (lifetime) @identifier.lifetime
 (label) @identifier.label
 (self) @identifier.self
@@ -521,15 +599,15 @@
 (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))) @modifier.visibility.private
 (visibility_modifier_pub (visibility_modifier_pub_scope (crate))) @modifier.visibility.public.crate
 (visibility_modifier_pub (visibility_modifier_pub_scope (super))) @modifier.visibility.public.parent
-(visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @scope))) @modifier.visibility.public.restricted
+(visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))) @modifier.visibility.public.restricted
 (extern_modifier) @modifier.extern
 
 ; ── attribute ──────────────────────────────────────────────────────────────────
 (attribute_item (attribute) @element)
 (inner_attribute_item "!" @inner (attribute) @element)
 (attribute) @attribute
-(attribute input: (attribute_input value: (_) @input))
-(attribute input: (attribute_input arguments: (_) @input))
+(attribute input: (attribute_input value: (_) @value))
+(attribute input: (attribute_input arguments: (_) @tokens))
 
 ; ── comment ────────────────────────────────────────────────────────────────────
 (line_comment) @comment.line

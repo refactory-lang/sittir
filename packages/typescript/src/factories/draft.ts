@@ -61,9 +61,9 @@ function _buildExportClause(value?: Admit<T.ExportSpecifiers>): T.ExportClause.B
 }
 
 export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.ExportSpecifier.Bound {
-	const { _type_keyword, _name, _alias } = D.buildExportSpecifier$data(config);
+	const { _type_only, _name, _alias } = D.buildExportSpecifier$data(config);
 	return stageNode(TSKindId.ExportSpecifier as const, {
-		_type_keyword,
+		_type_only,
 		_name,
 		_alias
 	}) as unknown as T.ExportSpecifier.Bound;
@@ -75,11 +75,11 @@ export function buildImportStatement(
 	config: T.ImportStatement.Config,
 	options?: T.ImportStatement.Options
 ): T.ImportStatement.Bound {
-	const { _type_keyword, _from_clause, _import_attribute, _terminator } = D.buildImportStatement$data(config, options);
+	const { _type_only, _module_specifier, _attributes, _terminator } = D.buildImportStatement$data(config, options);
 	return stageNode(TSKindId.ImportStatement as const, {
-		_type_keyword,
-		_from_clause,
-		_import_attribute,
+		_type_only,
+		_module_specifier,
+		_attributes,
 		_terminator
 	}) as unknown as T.ImportStatement.Bound;
 }
@@ -129,11 +129,8 @@ function _buildNamedImports(value?: Admit<T.ImportSpecifiers>): T.NamedImports.B
 }
 
 export function buildImportAttribute(config: T.ImportAttribute.Config): T.ImportAttribute.Bound {
-	const { _attribute_kind, _object } = D.buildImportAttribute$data(config, buildObject);
-	return stageNode(TSKindId.ImportAttribute as const, {
-		_attribute_kind,
-		_object
-	}) as unknown as T.ImportAttribute.Bound;
+	const { _operator, _elements } = D.buildImportAttribute$data(config, buildImportAttributeElements);
+	return stageNode(TSKindId.ImportAttribute as const, { _operator, _elements }) as unknown as T.ImportAttribute.Bound;
 }
 
 export function buildExpressionStatement(
@@ -402,34 +399,84 @@ export function buildYieldExpression(value?: Admit<T.YieldExpressionDelegate | T
 	return stageNode(TSKindId.YieldExpression as const, { _expression }) as unknown as T.YieldExpression.Bound;
 }
 
-export function buildObject(...args: unknown[]): T.Object.Bound {
-	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
-		((T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier) | null)[]
-	>;
-	const { _properties } = D.buildObject$data(children);
+export function buildObject(): T.EmptyObject;
+export function buildObject(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildObject(args[0] as Parameters<typeof _buildObject>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ObjectProperties as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.Object as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('Object: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildObject(args[0] as Parameters<typeof _buildObject>[0])
+		: _buildObject(
+				(buildObjectProperties as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildObject>[0]
+			);
+}
+function _buildObject(value?: Admit<T.ObjectProperties>): T.Object.Bound {
+	const { _properties } = D.buildObject$data(value);
 	return stageNode(TSKindId.Object as const, { _properties }) as unknown as T.Object.Bound;
 }
 
-export function buildObjectPattern(...args: unknown[]): T.ObjectPattern.Bound {
-	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
-		((T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier) | null)[]
-	>;
-	const { _properties } = D.buildObjectPattern$data(children);
+export function buildObjectPattern(): T.EmptyObjectPattern;
+export function buildObjectPattern(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildObjectPattern(args[0] as Parameters<typeof _buildObjectPattern>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ObjectPatternProperties as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ObjectPattern as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('ObjectPattern: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildObjectPattern(args[0] as Parameters<typeof _buildObjectPattern>[0])
+		: _buildObjectPattern(
+				(buildObjectPatternProperties as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildObjectPattern
+				>[0]
+			);
+}
+function _buildObjectPattern(value?: Admit<T.ObjectPatternProperties>): T.ObjectPattern.Bound {
+	const { _properties } = D.buildObjectPattern$data(value);
 	return stageNode(TSKindId.ObjectPattern as const, { _properties }) as unknown as T.ObjectPattern.Bound;
 }
 
 export function buildAssignmentPattern(config: T.AssignmentPattern.Config): T.AssignmentPattern.Bound {
-	const { _left, _right } = D.buildAssignmentPattern$data(config);
-	return stageNode(TSKindId.AssignmentPattern as const, { _left, _right }) as unknown as T.AssignmentPattern.Bound;
+	const { _name, _default } = D.buildAssignmentPattern$data(config);
+	return stageNode(TSKindId.AssignmentPattern as const, { _name, _default }) as unknown as T.AssignmentPattern.Bound;
 }
 
 export function buildObjectAssignmentPattern(
 	config: T.ObjectAssignmentPattern.Config
 ): T.ObjectAssignmentPattern.Bound {
-	const { _left, _right } = D.buildObjectAssignmentPattern$data(config);
+	const { _name, _default } = D.buildObjectAssignmentPattern$data(config);
 	return stageNode(TSKindId.ObjectAssignmentPattern as const, {
-		_left,
-		_right
+		_name,
+		_default
 	}) as unknown as T.ObjectAssignmentPattern.Bound;
 }
 
@@ -450,7 +497,7 @@ export function buildArrayPattern(...args: unknown[]): T.ArrayPattern.Bound {
 }
 
 export function buildClass(config: Partial<T.Class.Config> = {}): T.Class.Bound {
-	const { _decorator, _name, _type_parameters, _heritage, _body } = D.buildClass$data(
+	const { _attributes, _name, _type_parameters, _heritage, _body } = D.buildClass$data(
 		config,
 		buildDecorator,
 		buildTypeParameters,
@@ -459,7 +506,7 @@ export function buildClass(config: Partial<T.Class.Config> = {}): T.Class.Bound 
 		buildClassBody
 	);
 	return stageNode(TSKindId.Class as const, {
-		_decorator,
+		_attributes,
 		_name,
 		_type_parameters,
 		_heritage,
@@ -471,7 +518,7 @@ export function buildClassDeclaration(
 	config: T.ClassDeclaration.Config,
 	options?: T.ClassDeclaration.Options
 ): T.ClassDeclaration.Bound {
-	const { _decorator, _name, _type_parameters, _heritage, _body, _terminator } = D.buildClassDeclaration$data(
+	const { _attributes, _name, _type_parameters, _heritage, _body, _terminator } = D.buildClassDeclaration$data(
 		config,
 		options,
 		buildDecorator,
@@ -481,7 +528,7 @@ export function buildClassDeclaration(
 		buildClassBody
 	);
 	return stageNode(TSKindId.ClassDeclaration as const, {
-		_decorator,
+		_attributes,
 		_name,
 		_type_parameters,
 		_heritage,
@@ -589,9 +636,9 @@ export function buildArrowFunction(config: T.ArrowFunction.Config): T.ArrowFunct
 export const buildOptionalChain: TSKindId.OptionalChain = TSKindId.OptionalChain;
 
 export function buildNewExpression(config: T.NewExpression.Config): T.NewExpression.Bound {
-	const { _function, _type_arguments, _arguments } = D.buildNewExpression$data(config, buildTypeArguments, buildTypes);
+	const { _callee, _type_arguments, _arguments } = D.buildNewExpression$data(config, buildTypeArguments, buildTypes);
 	return stageNode(TSKindId.NewExpression as const, {
-		_function,
+		_callee,
 		_type_arguments,
 		_arguments
 	}) as unknown as T.NewExpression.Bound;
@@ -776,22 +823,10 @@ export function buildArguments(...args: unknown[]): T.Arguments.Bound {
 }
 
 export function buildDecorator(
-	value: Admit<
-		T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-	>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
 ): T.Decorator.Bound {
 	const { _expression } = D.buildDecorator$data(value);
 	return stageNode(TSKindId.Decorator as const, { _expression }) as unknown as T.Decorator.Bound;
-}
-
-export function buildDecoratorMemberExpression(
-	config: T.DecoratorMemberExpression.Config
-): T.DecoratorMemberExpression.Bound {
-	const { _object, _property } = D.buildDecoratorMemberExpression$data(config);
-	return stageNode(TSKindId.DecoratorMemberExpression as const, {
-		_object,
-		_property
-	}) as unknown as T.DecoratorMemberExpression.Bound;
 }
 
 export function buildDecoratorCallExpression(
@@ -920,7 +955,7 @@ export function buildFunctionSignature(
 }
 
 export function buildDecoratorParenthesizedExpression(
-	value: Admit<T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression>
+	value: Admit<T.Expression | T.SequenceExpression>
 ): T.DecoratorParenthesizedExpression.Bound {
 	const { _expression } = D.buildDecoratorParenthesizedExpression$data(value);
 	return stageNode(TSKindId.DecoratorParenthesizedExpression as const, {
@@ -929,11 +964,8 @@ export function buildDecoratorParenthesizedExpression(
 }
 
 export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssertion.Bound {
-	const { _type_arguments, _expression } = D.buildTypeAssertion$data(config, buildTypeArguments, buildTypes);
-	return stageNode(TSKindId.TypeAssertion as const, {
-		_type_arguments,
-		_expression
-	}) as unknown as T.TypeAssertion.Bound;
+	const { _type, _expression } = D.buildTypeAssertion$data(config);
+	return stageNode(TSKindId.TypeAssertion as const, { _type, _expression }) as unknown as T.TypeAssertion.Bound;
 }
 
 export function buildAsExpression(config: T.AsExpression.Config): T.AsExpression.Bound {
@@ -959,11 +991,6 @@ export function buildInstantiationExpression(
 	}) as unknown as T.InstantiationExpression.Bound;
 }
 
-export function buildImportRequireClause(config: T.ImportRequireClause.Config): T.ImportRequireClause.Bound {
-	const { _name, _source } = D.buildImportRequireClause$data(config);
-	return stageNode(TSKindId.ImportRequireClause as const, { _name, _source }) as unknown as T.ImportRequireClause.Bound;
-}
-
 export function buildExtendsClause(...args: unknown[]): T.ExtendsClause.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
 		Admit<T.ExtendsClauseSingle>
@@ -987,7 +1014,7 @@ export function buildImplementsClause(...args: unknown[]): T.ImplementsClause.Bo
 }
 
 export function buildAmbientDeclaration(
-	value: Admit<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal>
 ): T.AmbientDeclaration.Bound {
 	const { _content } = D.buildAmbientDeclaration$data(value);
 	return stageNode(TSKindId.AmbientDeclaration as const, { _content }) as unknown as T.AmbientDeclaration.Bound;
@@ -996,7 +1023,7 @@ export function buildAmbientDeclaration(
 export function buildAbstractClassDeclaration(
 	config: T.AbstractClassDeclaration.Config
 ): T.AbstractClassDeclaration.Bound {
-	const { _decorator, _name, _type_parameters, _heritage, _body } = D.buildAbstractClassDeclaration$data(
+	const { _attributes, _name, _type_parameters, _heritage, _body } = D.buildAbstractClassDeclaration$data(
 		config,
 		buildDecorator,
 		buildTypeParameters,
@@ -1005,7 +1032,7 @@ export function buildAbstractClassDeclaration(
 		buildClassBody
 	);
 	return stageNode(TSKindId.AbstractClassDeclaration as const, {
-		_decorator,
+		_attributes,
 		_name,
 		_type_parameters,
 		_heritage,
@@ -1021,11 +1048,6 @@ export function buildModule(config: T.Module.Config): T.Module.Bound {
 export function buildInternalModule(config: T.InternalModule.Config): T.InternalModule.Bound {
 	const { _name, _body } = D.buildInternalModule$data(config);
 	return stageNode(TSKindId.InternalModule as const, { _name, _body }) as unknown as T.InternalModule.Bound;
-}
-
-export function buildImportAlias(config: T.ImportAlias.Config, options?: T.ImportAlias.Options): T.ImportAlias.Bound {
-	const { _name, _value, _terminator } = D.buildImportAlias$data(config, options);
-	return stageNode(TSKindId.ImportAlias as const, { _name, _value, _terminator }) as unknown as T.ImportAlias.Bound;
 }
 
 export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config): T.InterfaceDeclaration.Bound {
@@ -1114,10 +1136,10 @@ export function buildTypeAliasDeclaration(
 export const buildOverrideModifier: TSKindId.OverrideModifier = TSKindId.OverrideModifier;
 
 export function buildRequiredParameter(config: T.RequiredParameter.Config): T.RequiredParameter.Bound {
-	const { _decorator, _accessibility_modifier, _override, _readonly, _name, _type, _value } =
+	const { _attributes, _accessibility_modifier, _override, _readonly, _name, _type, _value } =
 		D.buildRequiredParameter$data(config, buildDecorator, buildTypeAnnotation);
 	return stageNode(TSKindId.RequiredParameter as const, {
-		_decorator,
+		_attributes,
 		_accessibility_modifier,
 		_override,
 		_readonly,
@@ -1128,10 +1150,10 @@ export function buildRequiredParameter(config: T.RequiredParameter.Config): T.Re
 }
 
 export function buildOptionalParameter(config: T.OptionalParameter.Config): T.OptionalParameter.Bound {
-	const { _decorator, _accessibility_modifier, _override, _readonly, _name, _type, _value } =
+	const { _attributes, _accessibility_modifier, _override, _readonly, _name, _type, _value } =
 		D.buildOptionalParameter$data(config, buildDecorator, buildTypeAnnotation);
 	return stageNode(TSKindId.OptionalParameter as const, {
-		_decorator,
+		_attributes,
 		_accessibility_modifier,
 		_override,
 		_readonly,
@@ -1141,49 +1163,14 @@ export function buildOptionalParameter(config: T.OptionalParameter.Config): T.Op
 	}) as unknown as T.OptionalParameter.Bound;
 }
 
-export function buildOmittingTypeAnnotation(value: Admit<T.Type>): T.OmittingTypeAnnotation.Bound {
-	const { _type } = D.buildOmittingTypeAnnotation$data(value);
-	return stageNode(TSKindId.OmittingTypeAnnotation as const, { _type }) as unknown as T.OmittingTypeAnnotation.Bound;
-}
-
-export function buildAddingTypeAnnotation(value: Admit<T.Type>): T.AddingTypeAnnotation.Bound {
-	const { _type } = D.buildAddingTypeAnnotation$data(value);
-	return stageNode(TSKindId.AddingTypeAnnotation as const, { _type }) as unknown as T.AddingTypeAnnotation.Bound;
-}
-
-export function buildOptingTypeAnnotation(value: Admit<T.Type>): T.OptingTypeAnnotation.Bound {
-	const { _type } = D.buildOptingTypeAnnotation$data(value);
-	return stageNode(TSKindId.OptingTypeAnnotation as const, { _type }) as unknown as T.OptingTypeAnnotation.Bound;
-}
-
 export function buildTypeAnnotation(value: Admit<T.Type>): T.TypeAnnotation.Bound {
 	const { _type } = D.buildTypeAnnotation$data(value);
 	return stageNode(TSKindId.TypeAnnotation as const, { _type }) as unknown as T.TypeAnnotation.Bound;
 }
 
-export function buildTypeQueryMemberExpressionInTypeAnnotation(
-	config: T.TypeQueryMemberExpressionInTypeAnnotation.Config
-): T.TypeQueryMemberExpressionInTypeAnnotation.Bound {
-	const { _object, _property } = D.buildTypeQueryMemberExpressionInTypeAnnotation$data(config);
-	return stageNode(TSKindId.TypeQueryMemberExpressionInTypeAnnotation as const, {
-		_object,
-		_property
-	}) as unknown as T.TypeQueryMemberExpressionInTypeAnnotation.Bound;
-}
-
-export function buildTypeQueryCallExpressionInTypeAnnotation(
-	config: T.TypeQueryCallExpressionInTypeAnnotation.Config
-): T.TypeQueryCallExpressionInTypeAnnotation.Bound {
-	const { _function, _arguments } = D.buildTypeQueryCallExpressionInTypeAnnotation$data(config, buildArguments);
-	return stageNode(TSKindId.TypeQueryCallExpressionInTypeAnnotation as const, {
-		_function,
-		_arguments
-	}) as unknown as T.TypeQueryCallExpressionInTypeAnnotation.Bound;
-}
-
 export function buildAsserts(value: Admit<T.TypePredicate | T.Identifier | TSKindId.This>): T.Asserts.Bound {
-	const { _value } = D.buildAsserts$data(value);
-	return stageNode(TSKindId.Asserts as const, { _value }) as unknown as T.Asserts.Bound;
+	const { _content } = D.buildAsserts$data(value);
+	return stageNode(TSKindId.Asserts as const, { _content }) as unknown as T.Asserts.Bound;
 }
 
 export function buildAssertsAnnotation(...args: unknown[]) {
@@ -1255,7 +1242,7 @@ export function buildConstructorType(config: T.ConstructorType.Config): T.Constr
 	}) as unknown as T.ConstructorType.Bound;
 }
 
-export function buildTemplateType(value: Admit<T.PrimaryType | T.InferType>): T.TemplateType.Bound {
+export function buildTemplateType(value: Admit<T.Type>): T.TemplateType.Bound {
 	const { _type } = D.buildTemplateType$data(value);
 	return stageNode(TSKindId.TemplateType as const, { _type }) as unknown as T.TemplateType.Bound;
 }
@@ -1269,28 +1256,28 @@ export function buildTemplateLiteralType(...args: unknown[]): T.TemplateLiteralT
 }
 
 export function buildInferType(config: T.InferType.Config): T.InferType.Bound {
-	const { _name, _type } = D.buildInferType$data(config);
-	return stageNode(TSKindId.InferType as const, { _name, _type }) as unknown as T.InferType.Bound;
+	const { _name, _bounds } = D.buildInferType$data(config);
+	return stageNode(TSKindId.InferType as const, { _name, _bounds }) as unknown as T.InferType.Bound;
 }
 
 export function buildConditionalType(config: T.ConditionalType.Config): T.ConditionalType.Bound {
-	const { _left, _right, _consequence, _alternative } = D.buildConditionalType$data(config);
+	const { _check_type, _extends_type, _consequence, _alternative } = D.buildConditionalType$data(config);
 	return stageNode(TSKindId.ConditionalType as const, {
-		_left,
-		_right,
+		_check_type,
+		_extends_type,
 		_consequence,
 		_alternative
 	}) as unknown as T.ConditionalType.Bound;
 }
 
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
-	const { _name, _type_arguments } = D.buildGenericType$data(config, buildTypeArguments, buildTypes);
-	return stageNode(TSKindId.GenericType as const, { _name, _type_arguments }) as unknown as T.GenericType.Bound;
+	const { _type, _type_arguments } = D.buildGenericType$data(config, buildTypeArguments, buildTypes);
+	return stageNode(TSKindId.GenericType as const, { _type, _type_arguments }) as unknown as T.GenericType.Bound;
 }
 
 export function buildTypePredicate(config: T.TypePredicate.Config): T.TypePredicate.Bound {
-	const { _name, _type } = D.buildTypePredicate$data(config);
-	return stageNode(TSKindId.TypePredicate as const, { _name, _type }) as unknown as T.TypePredicate.Bound;
+	const { _parameter, _type } = D.buildTypePredicate$data(config);
+	return stageNode(TSKindId.TypePredicate as const, { _parameter, _type }) as unknown as T.TypePredicate.Bound;
 }
 
 export function buildTypePredicateAnnotation(...args: unknown[]) {
@@ -1352,48 +1339,6 @@ export function buildTypeQuerySubscriptExpression(
 	}) as unknown as T.TypeQuerySubscriptExpression.Bound;
 }
 
-export function buildTypeQueryCallExpression(...args: unknown[]) {
-	if (args.length === 0 || args[0] === undefined) {
-		return _buildTypeQueryCallExpression(
-			(buildArguments as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
-				typeof _buildTypeQueryCallExpression
-			>[0]
-		);
-	}
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeQueryCallExpression(args[0] as Parameters<typeof _buildTypeQueryCallExpression>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Arguments as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.TypeQueryCallExpression as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'TypeQueryCallExpression: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildTypeQueryCallExpression(args[0] as Parameters<typeof _buildTypeQueryCallExpression>[0])
-		: _buildTypeQueryCallExpression(
-				(buildArguments as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildTypeQueryCallExpression>[0]
-			);
-}
-function _buildTypeQueryCallExpression(value?: Admit<T.Arguments>): T.TypeQueryCallExpression.Bound {
-	const { _arguments } = D.buildTypeQueryCallExpression$data(value);
-	return stageNode(TSKindId.TypeQueryCallExpression as const, {
-		_arguments
-	}) as unknown as T.TypeQueryCallExpression.Bound;
-}
-
 export function buildTypeQueryInstantiationExpression(
 	config: T.TypeQueryInstantiationExpression.Config
 ): T.TypeQueryInstantiationExpression.Bound {
@@ -1412,7 +1357,7 @@ export function buildTypeQuery(
 	value: Admit<
 		| T.TypeQuerySubscriptExpression
 		| T.TypeQueryMemberExpression
-		| T.TypeQueryCallExpression
+		| T.ImportType
 		| T.TypeQueryInstantiationExpression
 		| T.Identifier
 		| TSKindId.This
@@ -1422,19 +1367,16 @@ export function buildTypeQuery(
 	return stageNode(TSKindId.TypeQuery as const, { _expression }) as unknown as T.TypeQuery.Bound;
 }
 
-export function buildIndexTypeQuery(value: Admit<T.PrimaryType>): T.IndexTypeQuery.Bound {
+export function buildIndexTypeQuery(
+	value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>
+): T.IndexTypeQuery.Bound {
 	const { _type } = D.buildIndexTypeQuery$data(value);
 	return stageNode(TSKindId.IndexTypeQuery as const, { _type }) as unknown as T.IndexTypeQuery.Bound;
 }
 
 export function buildLookupType(config: T.LookupType.Config): T.LookupType.Bound {
-	const { _type, _index_type } = D.buildLookupType$data(config);
-	return stageNode(TSKindId.LookupType as const, { _type, _index_type }) as unknown as T.LookupType.Bound;
-}
-
-export function buildMappedTypeClause(config: T.MappedTypeClause.Config): T.MappedTypeClause.Bound {
-	const { _name, _type, _alias } = D.buildMappedTypeClause$data(config);
-	return stageNode(TSKindId.MappedTypeClause as const, { _name, _type, _alias }) as unknown as T.MappedTypeClause.Bound;
+	const { _object_type, _index_type } = D.buildLookupType$data(config);
+	return stageNode(TSKindId.LookupType as const, { _object_type, _index_type }) as unknown as T.LookupType.Bound;
 }
 
 export function buildLiteralType(
@@ -1450,13 +1392,6 @@ export function buildLiteralType(
 ): T.LiteralType.Bound {
 	const { _content } = D.buildLiteralType$data(value);
 	return stageNode(TSKindId.LiteralType as const, { _content }) as unknown as T.LiteralType.Bound;
-}
-
-export const buildExistentialType: TSKindId.ExistentialType = TSKindId.ExistentialType;
-
-export function buildFlowMaybeType(value: Admit<T.PrimaryType>): T.FlowMaybeType.Bound {
-	const { _type } = D.buildFlowMaybeType$data(value);
-	return stageNode(TSKindId.FlowMaybeType as const, { _type }) as unknown as T.FlowMaybeType.Bound;
 }
 
 export function buildParenthesizedType(value: Admit<T.Type>): T.ParenthesizedType.Bound {
@@ -1601,9 +1536,19 @@ export function buildConstructSignature(config: Partial<T.ConstructSignature.Con
 	}) as unknown as T.ConstructSignature.Bound;
 }
 
+export function buildIndexSignature(config: T.IndexSignature.Config): T.IndexSignature.Bound {
+	const { _readonly, _name, _index_type, _type } = D.buildIndexSignature$data(config, buildTypeAnnotation);
+	return stageNode(TSKindId.IndexSignature as const, {
+		_readonly,
+		_name,
+		_index_type,
+		_type
+	}) as unknown as T.IndexSignature.Bound;
+}
+
 export function buildArrayType(value: Admit<T.PrimaryType>): T.ArrayType.Bound {
-	const { _type } = D.buildArrayType$data(value);
-	return stageNode(TSKindId.ArrayType as const, { _type }) as unknown as T.ArrayType.Bound;
+	const { _element } = D.buildArrayType$data(value);
+	return stageNode(TSKindId.ArrayType as const, { _element }) as unknown as T.ArrayType.Bound;
 }
 
 export function buildTupleType(): T.EmptyTupleType;
@@ -1638,19 +1583,9 @@ function _buildTupleType(value?: Admit<T.TupleTypeMembers>): T.TupleType.Bound {
 	return stageNode(TSKindId.TupleType as const, { _tuple_type_members }) as unknown as T.TupleType.Bound;
 }
 
-export function buildReadonlyType(value: Admit<T.Type>): T.ReadonlyType.Bound {
+export function buildReadonlyType(value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>): T.ReadonlyType.Bound {
 	const { _type } = D.buildReadonlyType$data(value);
 	return stageNode(TSKindId.ReadonlyType as const, { _type }) as unknown as T.ReadonlyType.Bound;
-}
-
-export function buildUnionType(config: T.UnionType.Config): T.UnionType.Bound {
-	const { _left, _right } = D.buildUnionType$data(config);
-	return stageNode(TSKindId.UnionType as const, { _left, _right }) as unknown as T.UnionType.Bound;
-}
-
-export function buildIntersectionType(config: T.IntersectionType.Config): T.IntersectionType.Bound {
-	const { _left, _right } = D.buildIntersectionType$data(config);
-	return stageNode(TSKindId.IntersectionType as const, { _left, _right }) as unknown as T.IntersectionType.Bound;
 }
 
 export function buildFunctionType(config: T.FunctionType.Config): T.FunctionType.Bound {
@@ -1861,6 +1796,125 @@ export function buildGetAccessorSignature(
 ): T.GetAccessorSignature.Bound {
 	const { _type } = D.buildGetAccessorSignature$data(config);
 	return stageNode(TSKindId.GetAccessorSignature as const, { _type }) as unknown as T.GetAccessorSignature.Bound;
+}
+
+export function buildImportAttributeElements(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>
+	>;
+	return _buildImportAttributeElements(elements, options);
+}
+function _buildImportAttributeElements(
+	elements: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ImportAttributeElements.Bound {
+	const { _item, _delimiter } = D.buildImportAttributeElements$data(elements, options);
+	return stageNode(TSKindId.ImportAttributeElements as const, {
+		_item,
+		_delimiter
+	}) as unknown as T.ImportAttributeElements.Bound;
+}
+
+export function buildImportTypeAttributes(): T.EmptyImportTypeAttributes;
+export function buildImportTypeAttributes(...args: unknown[]) {
+	if (args[0] === undefined) {
+		return _buildImportTypeAttributes(
+			args[0] as unknown as Parameters<typeof _buildImportTypeAttributes>[0],
+			args[1] as never
+		);
+	}
+	const prebuilt =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportAttributeElements as const);
+	if (
+		args.slice(1).some((arg) => arg !== undefined) &&
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportTypeAttributes as const)
+	) {
+		throw new TypeError('ImportTypeAttributes: a built node carries its own options; pass them when the node is built');
+	}
+	return prebuilt
+		? _buildImportTypeAttributes(args[0] as Parameters<typeof _buildImportTypeAttributes>[0], args[1] as never)
+		: _buildImportTypeAttributes(
+				(buildImportAttributeElements as (...a: unknown[]) => unknown)(args[0]) as Parameters<
+					typeof _buildImportTypeAttributes
+				>[0],
+				args[1] as never
+			);
+}
+function _buildImportTypeAttributes(
+	value?: Admit<T.ImportAttributeElements>,
+	options?: T.ImportTypeAttributes.Options
+): T.ImportTypeAttributes.Bound {
+	const { _elements, _trailing_comma } = D.buildImportTypeAttributes$data(value, options);
+	return stageNode(TSKindId.ImportTypeAttributes as const, {
+		_elements,
+		_trailing_comma
+	}) as unknown as T.ImportTypeAttributes.Bound;
+}
+
+export function buildImportType(config: T.ImportType.Config): T.ImportType.Bound {
+	const { _source, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
+		config,
+		buildTypeArguments,
+		buildTypes
+	);
+	return stageNode(TSKindId.ImportType as const, {
+		_source,
+		_attributes,
+		_qualifier,
+		_type_arguments
+	}) as unknown as T.ImportType.Bound;
+}
+
+export function buildMappedTypeTypeParameter(
+	config: T.MappedTypeTypeParameter.Config
+): T.MappedTypeTypeParameter.Bound {
+	const { _name, _bounds } = D.buildMappedTypeTypeParameter$data(config);
+	return stageNode(TSKindId.MappedTypeTypeParameter as const, {
+		_name,
+		_bounds
+	}) as unknown as T.MappedTypeTypeParameter.Bound;
+}
+
+export function buildMappedTypeReadonlyToken(
+	value?: Admit<TSKindId.Dash | TSKindId.Plus>
+): T.MappedTypeReadonlyToken.Bound {
+	const { _sign } = D.buildMappedTypeReadonlyToken$data(value);
+	return stageNode(TSKindId.MappedTypeReadonlyToken as const, { _sign }) as unknown as T.MappedTypeReadonlyToken.Bound;
+}
+
+export function buildMappedTypeQuestionToken(
+	value?: Admit<TSKindId.Dash | TSKindId.Plus>
+): T.MappedTypeQuestionToken.Bound {
+	const { _sign } = D.buildMappedTypeQuestionToken$data(value);
+	return stageNode(TSKindId.MappedTypeQuestionToken as const, { _sign }) as unknown as T.MappedTypeQuestionToken.Bound;
+}
+
+export function buildMappedType(config: T.MappedType.Config, options?: T.MappedType.Options): T.MappedType.Bound {
+	const { _readonly_token, _type_parameter, _name_type, _question_token, _type, _terminator, _members } =
+		D.buildMappedType$data(config, options, buildTypeAnnotation, buildObjectTypeContent);
+	return stageNode(TSKindId.MappedType as const, {
+		_readonly_token,
+		_type_parameter,
+		_name_type,
+		_question_token,
+		_type,
+		_terminator,
+		_members
+	}) as unknown as T.MappedType.Bound;
 }
 
 export function buildForBinding(value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>): T.ForBinding.Bound {
@@ -2145,41 +2199,6 @@ function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.Ambi
 	}) as unknown as T.AmbientDeclarationGlobal.Bound;
 }
 
-export function buildAmbientDeclarationModule(
-	config: T.AmbientDeclarationModule.Config,
-	options?: T.AmbientDeclarationModule.Options
-): T.AmbientDeclarationModule.Bound {
-	const { _name, _type, _terminator } = D.buildAmbientDeclarationModule$data(config, options);
-	return stageNode(TSKindId.AmbientDeclarationModule as const, {
-		_name,
-		_type,
-		_terminator
-	}) as unknown as T.AmbientDeclarationModule.Bound;
-}
-
-export function buildIndexSignatureColon(config: T.IndexSignatureColon.Config): T.IndexSignatureColon.Bound {
-	const { _sign, _readonly, _name, _index_type, _type } = D.buildIndexSignatureColon$data(config);
-	return stageNode(TSKindId.IndexSignatureColon as const, {
-		_sign,
-		_readonly,
-		_name,
-		_index_type,
-		_type
-	}) as unknown as T.IndexSignatureColon.Bound;
-}
-
-export function buildIndexSignatureMappedTypeClause(
-	config: T.IndexSignatureMappedTypeClause.Config
-): T.IndexSignatureMappedTypeClause.Bound {
-	const { _sign, _readonly, _mapped_type_clause, _type } = D.buildIndexSignatureMappedTypeClause$data(config);
-	return stageNode(TSKindId.IndexSignatureMappedTypeClause as const, {
-		_sign,
-		_readonly,
-		_mapped_type_clause,
-		_type
-	}) as unknown as T.IndexSignatureMappedTypeClause.Bound;
-}
-
 export function buildImportStatementClauseFrom(
 	config: T.ImportStatementClauseFrom.Config
 ): T.ImportStatementClauseFrom.Bound {
@@ -2200,19 +2219,19 @@ export function buildYieldExpressionDelegate(value: Admit<T.Expression>): T.Yiel
 export const buildOptionalChainMarker: TSKindId.OptionalChainMarker = TSKindId.OptionalChainMarker;
 
 export function buildImportSpecifierName(config: T.ImportSpecifierName.Config): T.ImportSpecifierName.Bound {
-	const { _type_keyword, _name } = D.buildImportSpecifierName$data(config);
+	const { _type_only, _name } = D.buildImportSpecifierName$data(config);
 	return stageNode(TSKindId.ImportSpecifierName as const, {
-		_type_keyword,
+		_type_only,
 		_name
 	}) as unknown as T.ImportSpecifierName.Bound;
 }
 
 export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.ImportSpecifierAs.Bound {
-	const { _type_keyword, _name, _alias } = D.buildImportSpecifierAs$data(config);
+	const { _type_only, _export, _name } = D.buildImportSpecifierAs$data(config);
 	return stageNode(TSKindId.ImportSpecifierAs as const, {
-		_type_keyword,
-		_name,
-		_alias
+		_type_only,
+		_export,
+		_name
 	}) as unknown as T.ImportSpecifierAs.Bound;
 }
 
@@ -2290,14 +2309,14 @@ export function buildExportStatementNamespaceExport(
 }
 
 export function buildCallExpressionCall(config: T.CallExpressionCall.Config): T.CallExpressionCall.Bound {
-	const { _function, _type_arguments, _arguments } = D.buildCallExpressionCall$data(
+	const { _callee, _type_arguments, _arguments } = D.buildCallExpressionCall$data(
 		config,
 		buildTypeArguments,
 		buildTypes,
 		buildArguments
 	);
 	return stageNode(TSKindId.CallExpressionCall as const, {
-		_function,
+		_callee,
 		_type_arguments,
 		_arguments
 	}) as unknown as T.CallExpressionCall.Bound;
@@ -2306,22 +2325,22 @@ export function buildCallExpressionCall(config: T.CallExpressionCall.Config): T.
 export function buildCallExpressionTemplateCall(
 	config: T.CallExpressionTemplateCall.Config
 ): T.CallExpressionTemplateCall.Bound {
-	const { _function, _arguments } = D.buildCallExpressionTemplateCall$data(config, buildTemplateString);
+	const { _callee, _arguments } = D.buildCallExpressionTemplateCall$data(config, buildTemplateString);
 	return stageNode(TSKindId.CallExpressionTemplateCall as const, {
-		_function,
+		_callee,
 		_arguments
 	}) as unknown as T.CallExpressionTemplateCall.Bound;
 }
 
 export function buildCallExpressionMember(config: T.CallExpressionMember.Config): T.CallExpressionMember.Bound {
-	const { _function, _type_arguments, _arguments } = D.buildCallExpressionMember$data(
+	const { _callee, _type_arguments, _arguments } = D.buildCallExpressionMember$data(
 		config,
 		buildTypeArguments,
 		buildTypes,
 		buildArguments
 	);
 	return stageNode(TSKindId.CallExpressionMember as const, {
-		_function,
+		_callee,
 		_type_arguments,
 		_arguments
 	}) as unknown as T.CallExpressionMember.Bound;
@@ -2407,9 +2426,9 @@ export function buildExportStatementDefaultFrom(
 export function buildExportStatementDefaultDeclaration(
 	config: T.ExportStatementDefaultDeclaration.Config
 ): T.ExportStatementDefaultDeclaration.Bound {
-	const { _decorator, _content } = D.buildExportStatementDefaultDeclaration$data(config, buildDecorator);
+	const { _attributes, _content } = D.buildExportStatementDefaultDeclaration$data(config, buildDecorator);
 	return stageNode(TSKindId.ExportStatementDefaultDeclaration as const, {
-		_decorator,
+		_attributes,
 		_content
 	}) as unknown as T.ExportStatementDefaultDeclaration.Bound;
 }
@@ -2448,7 +2467,21 @@ export function buildExportStatementDefaultFromClauseFrom(
 }
 
 export function buildExportStatementDefaultDeclarationDefaultKw(
-	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<
+		| Exclude<
+				T.Declaration,
+				| T.AmbientDeclaration
+				| T.EnumDeclaration
+				| T.ImportAlias
+				| T.InternalModule
+				| T.LexicalDeclaration
+				| T.Module
+				| T.TypeAliasDeclaration
+				| T.UsingDeclaration
+				| T.VariableDeclaration
+		  >
+		| T.ExportStatementDefaultDeclarationDefaultKwValue
+	>
 ): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
 	const { _content } = D.buildExportStatementDefaultDeclarationDefaultKw$data(value);
 	return stageNode(TSKindId.ExportStatementDefaultDeclarationDefaultKw as const, {
@@ -2753,6 +2786,31 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 	}) as unknown as T.MethodSignatureSetter.Bound;
 }
 
+export function buildImportAliasEntityName(
+	config: T.ImportAliasEntityName.Config,
+	options?: T.ImportAliasEntityName.Options
+): T.ImportAliasEntityName.Bound {
+	const { _name, _path, _terminator } = D.buildImportAliasEntityName$data(config, options);
+	return stageNode(TSKindId.ImportAliasEntityName as const, {
+		_name,
+		_path,
+		_terminator
+	}) as unknown as T.ImportAliasEntityName.Bound;
+}
+
+export function buildImportAliasExternalModuleReference(
+	config: T.ImportAliasExternalModuleReference.Config,
+	options?: T.ImportAliasExternalModuleReference.Options
+): T.ImportAliasExternalModuleReference.Bound {
+	const { _type_only, _name, _module, _terminator } = D.buildImportAliasExternalModuleReference$data(config, options);
+	return stageNode(TSKindId.ImportAliasExternalModuleReference as const, {
+		_type_only,
+		_name,
+		_module,
+		_terminator
+	}) as unknown as T.ImportAliasExternalModuleReference.Bound;
+}
+
 export function buildAbstractMethodSignaturePlain(
 	config: T.AbstractMethodSignaturePlain.Config
 ): T.AbstractMethodSignaturePlain.Bound {
@@ -2814,28 +2872,28 @@ export function buildPublicFieldDefinitionPlain(
 	config: T.PublicFieldDefinitionPlain.Config
 ): T.PublicFieldDefinitionPlain.Bound {
 	const {
-		_decorator,
-		_declare,
+		_attributes,
+		_ambient,
 		_accessibility_modifier,
 		_static,
 		_abstract,
 		_override,
 		_readonly,
 		_name,
-		_optionality,
+		_operator,
 		_type,
 		_value
 	} = D.buildPublicFieldDefinitionPlain$data(config, buildDecorator, buildTypeAnnotation);
 	return stageNode(TSKindId.PublicFieldDefinitionPlain as const, {
-		_decorator,
-		_declare,
+		_attributes,
+		_ambient,
 		_accessibility_modifier,
 		_static,
 		_abstract,
 		_override,
 		_readonly,
 		_name,
-		_optionality,
+		_operator,
 		_type,
 		_value
 	}) as unknown as T.PublicFieldDefinitionPlain.Bound;
@@ -2844,10 +2902,10 @@ export function buildPublicFieldDefinitionPlain(
 export function buildPublicFieldDefinitionAccessor(
 	config: T.PublicFieldDefinitionAccessor.Config
 ): T.PublicFieldDefinitionAccessor.Bound {
-	const { _decorator, _accessibility_modifier, _static, _abstract, _override, _name, _type, _value } =
+	const { _attributes, _accessibility_modifier, _static, _abstract, _override, _name, _type, _value } =
 		D.buildPublicFieldDefinitionAccessor$data(config, buildDecorator, buildTypeAnnotation);
 	return stageNode(TSKindId.PublicFieldDefinitionAccessor as const, {
-		_decorator,
+		_attributes,
 		_accessibility_modifier,
 		_static,
 		_abstract,
@@ -2856,6 +2914,71 @@ export function buildPublicFieldDefinitionAccessor(
 		_type,
 		_value
 	}) as unknown as T.PublicFieldDefinitionAccessor.Bound;
+}
+
+export function buildPublicFieldDefinitionAccessorDefinite(
+	config: T.PublicFieldDefinitionAccessorDefinite.Config
+): T.PublicFieldDefinitionAccessorDefinite.Bound {
+	const { _attributes, _accessibility_modifier, _override, _name, _type } =
+		D.buildPublicFieldDefinitionAccessorDefinite$data(config, buildDecorator, buildTypeAnnotation);
+	return stageNode(TSKindId.PublicFieldDefinitionAccessorDefinite as const, {
+		_attributes,
+		_accessibility_modifier,
+		_override,
+		_name,
+		_type
+	}) as unknown as T.PublicFieldDefinitionAccessorDefinite.Bound;
+}
+
+export function buildObjectProperties(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>
+	>;
+	return _buildObjectProperties(elements, options);
+}
+function _buildObjectProperties(
+	elements: NonEmptyArray<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ObjectProperties.Bound {
+	const { _item, _delimiter } = D.buildObjectProperties$data(elements, options);
+	return stageNode(TSKindId.ObjectProperties as const, { _item, _delimiter }) as unknown as T.ObjectProperties.Bound;
+}
+
+export function buildObjectPatternProperties(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>
+	>;
+	return _buildObjectPatternProperties(elements, options);
+}
+function _buildObjectPatternProperties(
+	elements: NonEmptyArray<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ObjectPatternProperties.Bound {
+	const { _item, _delimiter } = D.buildObjectPatternProperties$data(elements, options);
+	return stageNode(TSKindId.ObjectPatternProperties as const, {
+		_item,
+		_delimiter
+	}) as unknown as T.ObjectPatternProperties.Bound;
 }
 
 export function buildHtmlComment(text: string): LeafLiteral<T.HtmlComment.Bound['$type']> {
@@ -2915,10 +3038,10 @@ export function buildConstructorDeclaration(
 export function buildReceiverParameterDeclaration(
 	config: Partial<T.ReceiverParameterDeclaration.Config> = {}
 ): T.ReceiverParameterDeclaration.Bound {
-	const { _decorator, _accessibility_modifier, _override, _readonly, _type, _value } =
+	const { _attributes, _accessibility_modifier, _override, _readonly, _type, _value } =
 		D.buildReceiverParameterDeclaration$data(config, buildDecorator, buildTypeAnnotation);
 	return stageNode(TSKindId.ReceiverParameterDeclaration as const, {
-		_decorator,
+		_attributes,
 		_accessibility_modifier,
 		_override,
 		_readonly,
@@ -3021,43 +3144,51 @@ export function buildInterfaceBody(
 
 export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;
 
-const refusedWords0: ReadonlyMap<string, string> = new Map([
-	['break', 'is a reserved word'],
-	['case', 'is a reserved word'],
-	['catch', 'is a reserved word'],
-	['class', 'is a reserved word'],
-	['const', 'is a reserved word'],
-	['continue', 'is a reserved word'],
-	['debugger', 'is a reserved word'],
-	['default', "is this slot's keyword"],
-	['delete', 'is a reserved word'],
-	['do', 'is a reserved word'],
-	['else', 'is a reserved word'],
-	['export', 'is a reserved word'],
-	['extends', 'is a reserved word'],
-	['false', 'is a reserved word'],
-	['finally', 'is a reserved word'],
-	['for', 'is a reserved word'],
-	['function', 'is a reserved word'],
-	['if', 'is a reserved word'],
-	['import', 'is a reserved word'],
-	['in', 'is a reserved word'],
-	['instanceof', 'is a reserved word'],
-	['new', 'is a reserved word'],
-	['null', 'is a reserved word'],
-	['return', 'is a reserved word'],
-	['super', 'is a reserved word'],
-	['switch', 'is a reserved word'],
-	['this', 'is a reserved word'],
-	['throw', 'is a reserved word'],
-	['true', 'is a reserved word'],
-	['try', 'is a reserved word'],
-	['typeof', 'is a reserved word'],
-	['var', 'is a reserved word'],
-	['void', 'is a reserved word'],
-	['while', 'is a reserved word'],
-	['with', 'is a reserved word']
-]);
+export function buildOrTypeExpression(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>
+	>;
+	return _buildOrTypeExpression(elements, options);
+}
+function _buildOrTypeExpression(
+	elements: NonEmptyArray<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Leading }
+): T.OrTypeExpression.Bound {
+	const { _types, _delimiter } = D.buildOrTypeExpression$data(elements, options);
+	return stageNode(TSKindId.OrTypeExpression as const, { _types, _delimiter }) as unknown as T.OrTypeExpression.Bound;
+}
+
+export function buildAndTypeExpression(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.PrimaryType | T.ReadonlyType | T.InferType>
+	>;
+	return _buildAndTypeExpression(elements, options);
+}
+function _buildAndTypeExpression(
+	elements: NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Leading }
+): T.AndTypeExpression.Bound {
+	const { _types, _delimiter } = D.buildAndTypeExpression$data(elements, options);
+	return stageNode(TSKindId.AndTypeExpression as const, { _types, _delimiter }) as unknown as T.AndTypeExpression.Bound;
+}
+
+const refusedWords0: ReadonlyMap<string, string> = new Map([['default', "is this slot's keyword"]]);
 const refusedWords1: ReadonlyMap<string, string> = new Map([
 	['break', 'is a reserved word'],
 	['case', 'is a reserved word'],
@@ -3093,54 +3224,10 @@ const refusedWords1: ReadonlyMap<string, string> = new Map([
 	['var', 'is a reserved word'],
 	['void', 'is a reserved word'],
 	['while', 'is a reserved word'],
-	['with', 'is a reserved word']
+	['with', 'is a reserved word'],
+	['enum', 'is a reserved word']
 ]);
 const refusedWords2: ReadonlyMap<string, string> = new Map([
-	['break', 'is a reserved word'],
-	['case', 'is a reserved word'],
-	['catch', 'is a reserved word'],
-	['class', 'is a reserved word'],
-	['const', 'is a reserved word'],
-	['continue', 'is a reserved word'],
-	['debugger', 'is a reserved word'],
-	['default', 'is a reserved word'],
-	['delete', 'is a reserved word'],
-	['do', 'is a reserved word'],
-	['else', 'is a reserved word'],
-	['export', 'is a reserved word'],
-	['extends', 'is a reserved word'],
-	['false', 'is a reserved word'],
-	['finally', 'is a reserved word'],
-	['for', 'is a reserved word'],
-	['function', 'is a reserved word'],
-	['if', 'is a reserved word'],
-	['import', 'is a reserved word'],
-	['in', 'is a reserved word'],
-	['instanceof', 'is a reserved word'],
-	['new', 'is a reserved word'],
-	['null', 'is a reserved word'],
-	['return', 'is a reserved word'],
-	['super', 'is a reserved word'],
-	['switch', 'is a reserved word'],
-	['this', "is this slot's keyword"],
-	['throw', 'is a reserved word'],
-	['true', 'is a reserved word'],
-	['try', 'is a reserved word'],
-	['typeof', 'is a reserved word'],
-	['var', 'is a reserved word'],
-	['void', "is this slot's keyword"],
-	['while', 'is a reserved word'],
-	['with', 'is a reserved word'],
-	['any', "is this slot's keyword"],
-	['number', "is this slot's keyword"],
-	['boolean', "is this slot's keyword"],
-	['string', "is this slot's keyword"],
-	['symbol', "is this slot's keyword"],
-	['unknown', "is this slot's keyword"],
-	['never', "is this slot's keyword"],
-	['object', "is this slot's keyword"]
-]);
-const refusedWords3: ReadonlyMap<string, string> = new Map([
 	['break', 'is a reserved word'],
 	['case', 'is a reserved word'],
 	['catch', 'is a reserved word'],
@@ -3173,7 +3260,8 @@ const refusedWords3: ReadonlyMap<string, string> = new Map([
 	['var', 'is a reserved word'],
 	['void', 'is a reserved word'],
 	['while', 'is a reserved word'],
-	['with', 'is a reserved word']
+	['with', 'is a reserved word'],
+	['enum', 'is a reserved word']
 ]);
 
 export const draftKinds: DraftKinds = {
@@ -3194,7 +3282,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ExportSpecifier]: {
 		build: (slots) =>
-			R.buildExportSpecifier({ typeKeyword: slots._type_keyword, name: slots._name, alias: slots._alias } as never),
+			R.buildExportSpecifier({ typeOnly: slots._type_only, name: slots._name, alias: slots._alias } as never),
 		units: ['name', 'alias'],
 		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords0, 'ExportSpecifier.name')
 	},
@@ -3202,9 +3290,9 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildImportStatement(
 				{
-					typeKeyword: slots._type_keyword,
-					fromClause: slots._from_clause,
-					importAttribute: slots._import_attribute
+					typeOnly: slots._type_only,
+					moduleSpecifier: slots._module_specifier,
+					attributes: slots._attributes
 				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			)
@@ -3223,8 +3311,8 @@ export const draftKinds: DraftKinds = {
 		list: { items: 'importSpecifiers' }
 	},
 	[TSKindId.ImportAttribute]: {
-		build: (slots) => R.buildImportAttribute({ attributeKind: slots._attribute_kind, object: slots._object } as never),
-		properties: { object: { via: [[TSKindId.Object, 'properties']] } }
+		build: (slots) => R.buildImportAttribute({ operator: slots._operator, elements: slots._elements } as never),
+		properties: { elements: { via: [[TSKindId.ImportAttributeElements, 'items']] } }
 	},
 	[TSKindId.ExpressionStatement]: {
 		build: (slots, options) =>
@@ -3236,7 +3324,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildVariableDeclaration(
 				{ terminator: slots._terminator, ...options } as never,
-				...((slots._declarators ?? []) as never[])
+				(slots._declarators ?? []) as never
 			),
 		many: ['declarators']
 	},
@@ -3258,10 +3346,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.StatementBlock]: {
 		build: (slots, options) =>
-			R.buildStatementBlock(
-				{ terminator: slots._terminator, ...options } as never,
-				...((slots._statements ?? []) as never[])
-			),
+			R.buildStatementBlock({ terminator: slots._terminator, ...options } as never, (slots._statements ?? []) as never),
 		many: ['statements'],
 		units: ['statements']
 	},
@@ -3388,21 +3473,24 @@ export const draftKinds: DraftKinds = {
 		units: ['expression']
 	},
 	[TSKindId.Object]: {
-		build: (slots) => R.buildObject(...((slots._properties ?? []) as unknown as Parameters<typeof R.buildObject>)),
-		many: ['properties']
+		build: (slots) => R.buildObject(slots._properties as never),
+		properties: { properties: { via: [[TSKindId.ObjectProperties, 'items']] } },
+		list: { items: 'properties' }
 	},
 	[TSKindId.ObjectPattern]: {
-		build: (slots) =>
-			R.buildObjectPattern(...((slots._properties ?? []) as unknown as Parameters<typeof R.buildObjectPattern>)),
-		many: ['properties']
+		build: (slots) => R.buildObjectPattern(slots._properties as never),
+		properties: { properties: { via: [[TSKindId.ObjectPatternProperties, 'items']] } },
+		list: { items: 'properties' }
 	},
 	[TSKindId.AssignmentPattern]: {
-		build: (slots) => R.buildAssignmentPattern({ left: slots._left, right: slots._right } as never),
-		units: ['right']
+		build: (slots) => R.buildAssignmentPattern({ name: slots._name, default: slots._default } as never),
+		units: ['default']
 	},
 	[TSKindId.ObjectAssignmentPattern]: {
-		build: (slots) => R.buildObjectAssignmentPattern({ left: slots._left, right: slots._right } as never),
-		units: ['right']
+		build: (slots) => R.buildObjectAssignmentPattern({ name: slots._name, default: slots._default } as never),
+		units: ['default'],
+		name: (text) =>
+			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ObjectAssignmentPattern.name')
 	},
 	[TSKindId.Array]: {
 		build: (slots) => R.buildArray(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildArray>)),
@@ -3417,15 +3505,15 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.Class]: {
 		build: (slots) =>
 			R.buildClass({
-				decorators: slots._decorator,
+				attributes: slots._attributes,
 				name: slots._name,
 				typeParameters: slots._type_parameters,
 				heritage: slots._heritage,
 				body: slots._body
 			} as never),
-		many: ['decorators'],
+		many: ['attributes'],
 		properties: {
-			decorators: { each: [[TSKindId.Decorator, 'expression']] },
+			attributes: { each: [[TSKindId.Decorator, 'expression']] },
 			typeParameters: {
 				via: [
 					[TSKindId.TypeParameters, 'elements'],
@@ -3441,7 +3529,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildClassDeclaration(
 				{
-					decorators: slots._decorator,
+					attributes: slots._attributes,
 					name: slots._name,
 					typeParameters: slots._type_parameters,
 					heritage: slots._heritage,
@@ -3449,9 +3537,9 @@ export const draftKinds: DraftKinds = {
 				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			),
-		many: ['decorators'],
+		many: ['attributes'],
 		properties: {
-			decorators: { each: [[TSKindId.Decorator, 'expression']] },
+			attributes: { each: [[TSKindId.Decorator, 'expression']] },
 			typeParameters: {
 				via: [
 					[TSKindId.TypeParameters, 'elements'],
@@ -3574,11 +3662,11 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.NewExpression]: {
 		build: (slots) =>
 			R.buildNewExpression({
-				function: slots._function,
+				callee: slots._callee,
 				typeArguments: slots._type_arguments,
 				arguments: slots._arguments
 			} as never),
-		units: ['function'],
+		units: ['callee'],
 		properties: {
 			typeArguments: {
 				via: [
@@ -3669,10 +3757,6 @@ export const draftKinds: DraftKinds = {
 		units: ['elements']
 	},
 	[TSKindId.Decorator]: { build: (slots) => R.buildDecorator(slots._expression as never) },
-	[TSKindId.DecoratorMemberExpression]: {
-		build: (slots) => R.buildDecoratorMemberExpression({ object: slots._object, property: slots._property } as never),
-		units: ['object']
-	},
 	[TSKindId.DecoratorCallExpression]: {
 		build: (slots) =>
 			R.buildDecoratorCallExpression({
@@ -3746,20 +3830,13 @@ export const draftKinds: DraftKinds = {
 			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'FunctionSignature.name')
 	},
 	[TSKindId.DecoratorParenthesizedExpression]: {
-		build: (slots) => R.buildDecoratorParenthesizedExpression(slots._expression as never)
+		build: (slots) => R.buildDecoratorParenthesizedExpression(slots._expression as never),
+		units: ['expression'],
+		properties: { expression: { list: TSKindId.SequenceExpression } }
 	},
 	[TSKindId.TypeAssertion]: {
-		build: (slots) =>
-			R.buildTypeAssertion({ typeArguments: slots._type_arguments, expression: slots._expression } as never),
-		units: ['expression'],
-		properties: {
-			typeArguments: {
-				via: [
-					[TSKindId.TypeArguments, 'types'],
-					[TSKindId.Types, 'items']
-				]
-			}
-		}
+		build: (slots) => R.buildTypeAssertion({ type: slots._type, expression: slots._expression } as never),
+		units: ['type', 'expression']
 	},
 	[TSKindId.AsExpression]: {
 		build: (slots) => R.buildAsExpression({ expression: slots._expression, type: slots._type } as never),
@@ -3781,11 +3858,6 @@ export const draftKinds: DraftKinds = {
 				]
 			}
 		}
-	},
-	[TSKindId.ImportRequireClause]: {
-		build: (slots) => R.buildImportRequireClause({ name: slots._name, source: slots._source } as never),
-		name: (text) =>
-			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ImportRequireClause.name')
 	},
 	[TSKindId.ExtendsClause]: {
 		build: (slots) =>
@@ -3815,15 +3887,15 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.AbstractClassDeclaration]: {
 		build: (slots) =>
 			R.buildAbstractClassDeclaration({
-				decorators: slots._decorator,
+				attributes: slots._attributes,
 				name: slots._name,
 				typeParameters: slots._type_parameters,
 				heritage: slots._heritage,
 				body: slots._body
 			} as never),
-		many: ['decorators'],
+		many: ['attributes'],
 		properties: {
-			decorators: { each: [[TSKindId.Decorator, 'expression']] },
+			attributes: { each: [[TSKindId.Decorator, 'expression']] },
 			typeParameters: {
 				via: [
 					[TSKindId.TypeParameters, 'elements'],
@@ -3845,14 +3917,6 @@ export const draftKinds: DraftKinds = {
 		build: (slots) => R.buildInternalModule({ name: slots._name, body: slots._body } as never),
 		properties: { body: { list: TSKindId.StatementBlock } },
 		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'InternalModule.name')
-	},
-	[TSKindId.ImportAlias]: {
-		build: (slots, options) =>
-			R.buildImportAlias(
-				{ name: slots._name, value: slots._value } as never,
-				{ terminator: slots._terminator, ...options } as never
-			),
-		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ImportAlias.name')
 	},
 	[TSKindId.InterfaceDeclaration]: {
 		build: (slots) =>
@@ -3922,7 +3986,7 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.RequiredParameter]: {
 		build: (slots) =>
 			R.buildRequiredParameter({
-				decorators: slots._decorator,
+				attributes: slots._attributes,
 				accessibilityModifier: slots._accessibility_modifier,
 				override: slots._override,
 				readonly: slots._readonly,
@@ -3930,17 +3994,17 @@ export const draftKinds: DraftKinds = {
 				type: slots._type,
 				value: slots._value
 			} as never),
-		many: ['decorators'],
+		many: ['attributes'],
 		units: ['value'],
 		properties: {
-			decorators: { each: [[TSKindId.Decorator, 'expression']] },
+			attributes: { each: [[TSKindId.Decorator, 'expression']] },
 			type: { via: [[TSKindId.TypeAnnotation, 'type']] }
 		}
 	},
 	[TSKindId.OptionalParameter]: {
 		build: (slots) =>
 			R.buildOptionalParameter({
-				decorators: slots._decorator,
+				attributes: slots._attributes,
 				accessibilityModifier: slots._accessibility_modifier,
 				override: slots._override,
 				readonly: slots._readonly,
@@ -3948,45 +4012,16 @@ export const draftKinds: DraftKinds = {
 				type: slots._type,
 				value: slots._value
 			} as never),
-		many: ['decorators'],
+		many: ['attributes'],
 		units: ['name', 'value'],
 		properties: {
-			decorators: { each: [[TSKindId.Decorator, 'expression']] },
+			attributes: { each: [[TSKindId.Decorator, 'expression']] },
 			type: { via: [[TSKindId.TypeAnnotation, 'type']] }
 		}
 	},
-	[TSKindId.OmittingTypeAnnotation]: {
-		build: (slots) => R.buildOmittingTypeAnnotation(slots._type as never),
-		units: ['type']
-	},
-	[TSKindId.AddingTypeAnnotation]: {
-		build: (slots) => R.buildAddingTypeAnnotation(slots._type as never),
-		units: ['type']
-	},
-	[TSKindId.OptingTypeAnnotation]: {
-		build: (slots) => R.buildOptingTypeAnnotation(slots._type as never),
-		units: ['type']
-	},
 	[TSKindId.TypeAnnotation]: { build: (slots) => R.buildTypeAnnotation(slots._type as never), units: ['type'] },
-	[TSKindId.TypeQueryMemberExpressionInTypeAnnotation]: {
-		build: (slots) =>
-			R.buildTypeQueryMemberExpressionInTypeAnnotation({ object: slots._object, property: slots._property } as never),
-		units: ['object']
-	},
-	[TSKindId.TypeQueryCallExpressionInTypeAnnotation]: {
-		build: (slots) =>
-			R.buildTypeQueryCallExpressionInTypeAnnotation({
-				function: slots._function,
-				arguments: slots._arguments
-			} as never),
-		units: ['function'],
-		properties: { arguments: { via: [[TSKindId.Arguments, 'elements']] } }
-	},
-	[TSKindId.Asserts]: { build: (slots) => R.buildAsserts(slots._value as never), units: ['value'] },
-	[TSKindId.AssertsAnnotation]: {
-		build: (slots) => R.buildAssertsAnnotation(slots._asserts as never),
-		properties: { asserts: { via: [[TSKindId.Asserts, 'value']] } }
-	},
+	[TSKindId.Asserts]: { build: (slots) => R.buildAsserts(slots._content as never), units: ['content'] },
+	[TSKindId.AssertsAnnotation]: { build: (slots) => R.buildAssertsAnnotation(slots._asserts as never) },
 	[TSKindId.TupleParameter]: {
 		build: (slots) => R.buildTupleParameter({ name: slots._name, type: slots._type } as never),
 		properties: { type: { via: [[TSKindId.TypeAnnotation, 'type']] } },
@@ -4028,22 +4063,22 @@ export const draftKinds: DraftKinds = {
 		many: ['elements']
 	},
 	[TSKindId.InferType]: {
-		build: (slots) => R.buildInferType({ name: slots._name, type: slots._type } as never),
-		units: ['type'],
+		build: (slots) => R.buildInferType({ name: slots._name, bounds: slots._bounds } as never),
+		units: ['bounds'],
 		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'InferType.name')
 	},
 	[TSKindId.ConditionalType]: {
 		build: (slots) =>
 			R.buildConditionalType({
-				left: slots._left,
-				right: slots._right,
+				checkType: slots._check_type,
+				extendsType: slots._extends_type,
 				consequence: slots._consequence,
 				alternative: slots._alternative
 			} as never),
-		units: ['left', 'right', 'consequence', 'alternative']
+		units: ['checkType', 'extendsType', 'consequence', 'alternative']
 	},
 	[TSKindId.GenericType]: {
-		build: (slots) => R.buildGenericType({ name: slots._name, typeArguments: slots._type_arguments } as never),
+		build: (slots) => R.buildGenericType({ type: slots._type, typeArguments: slots._type_arguments } as never),
 		properties: {
 			typeArguments: {
 				via: [
@@ -4051,13 +4086,11 @@ export const draftKinds: DraftKinds = {
 					[TSKindId.Types, 'items']
 				]
 			}
-		},
-		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'GenericType.name')
+		}
 	},
 	[TSKindId.TypePredicate]: {
-		build: (slots) => R.buildTypePredicate({ name: slots._name, type: slots._type } as never),
-		units: ['name', 'type'],
-		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords2, 'TypePredicate.name')
+		build: (slots) => R.buildTypePredicate({ parameter: slots._parameter, type: slots._type } as never),
+		units: ['parameter', 'type']
 	},
 	[TSKindId.TypePredicateAnnotation]: {
 		build: (slots) => R.buildTypePredicateAnnotation(slots._type_predicate as never)
@@ -4080,17 +4113,12 @@ export const draftKinds: DraftKinds = {
 			} as never),
 		units: ['object', 'index']
 	},
-	[TSKindId.TypeQueryCallExpression]: {
-		build: (slots) => R.buildTypeQueryCallExpression(slots._arguments as never),
-		properties: { arguments: { via: [[TSKindId.Arguments, 'elements']] } }
-	},
 	[TSKindId.TypeQueryInstantiationExpression]: {
 		build: (slots) =>
 			R.buildTypeQueryInstantiationExpression({
 				function: slots._function,
 				typeArguments: slots._type_arguments
 			} as never),
-		units: ['function'],
 		properties: {
 			typeArguments: {
 				via: [
@@ -4103,16 +4131,10 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.TypeQuery]: { build: (slots) => R.buildTypeQuery(slots._expression as never), units: ['expression'] },
 	[TSKindId.IndexTypeQuery]: { build: (slots) => R.buildIndexTypeQuery(slots._type as never), units: ['type'] },
 	[TSKindId.LookupType]: {
-		build: (slots) => R.buildLookupType({ type: slots._type, indexType: slots._index_type } as never),
-		units: ['type', 'indexType']
-	},
-	[TSKindId.MappedTypeClause]: {
-		build: (slots) => R.buildMappedTypeClause({ name: slots._name, type: slots._type, alias: slots._alias } as never),
-		units: ['type', 'alias'],
-		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'MappedTypeClause.name')
+		build: (slots) => R.buildLookupType({ objectType: slots._object_type, indexType: slots._index_type } as never),
+		units: ['objectType', 'indexType']
 	},
 	[TSKindId.LiteralType]: { build: (slots) => R.buildLiteralType(slots._content as never), units: ['content'] },
-	[TSKindId.FlowMaybeType]: { build: (slots) => R.buildFlowMaybeType(slots._type as never), units: ['type'] },
 	[TSKindId.ParenthesizedType]: { build: (slots) => R.buildParenthesizedType(slots._type as never), units: ['type'] },
 	[TSKindId.TypeArguments]: {
 		build: (slots) => R.buildTypeArguments(slots._types as never),
@@ -4196,21 +4218,25 @@ export const draftKinds: DraftKinds = {
 			type: { via: [[TSKindId.TypeAnnotation, 'type']] }
 		}
 	},
-	[TSKindId.ArrayType]: { build: (slots) => R.buildArrayType(slots._type as never), units: ['type'] },
+	[TSKindId.IndexSignature]: {
+		build: (slots) =>
+			R.buildIndexSignature({
+				readonly: slots._readonly,
+				name: slots._name,
+				indexType: slots._index_type,
+				type: slots._type
+			} as never),
+		units: ['indexType'],
+		properties: { type: { via: [[TSKindId.TypeAnnotation, 'type']] } },
+		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords2, 'IndexSignature.name')
+	},
+	[TSKindId.ArrayType]: { build: (slots) => R.buildArrayType(slots._element as never), units: ['element'] },
 	[TSKindId.TupleType]: {
 		build: (slots) => R.buildTupleType(slots._tuple_type_members as never),
 		properties: { tupleTypeMembers: { via: [[TSKindId.TupleTypeMembers, 'items']] } },
 		list: { items: 'tupleTypeMembers' }
 	},
 	[TSKindId.ReadonlyType]: { build: (slots) => R.buildReadonlyType(slots._type as never), units: ['type'] },
-	[TSKindId.UnionType]: {
-		build: (slots) => R.buildUnionType({ left: slots._left, right: slots._right } as never),
-		units: ['left', 'right']
-	},
-	[TSKindId.IntersectionType]: {
-		build: (slots) => R.buildIntersectionType({ left: slots._left, right: slots._right } as never),
-		units: ['left', 'right']
-	},
 	[TSKindId.FunctionType]: {
 		build: (slots) =>
 			R.buildFunctionType({
@@ -4231,10 +4257,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ExportSpecifiers]: {
 		build: (slots, options) =>
-			R.buildExportSpecifiers(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildExportSpecifiers({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: {
@@ -4243,7 +4266,7 @@ export const draftKinds: DraftKinds = {
 				kind: TSKindId.ExportSpecifier,
 				content: 'name',
 				decorations: [
-					{ accessor: 'typeKeyword', storage: '_type_keyword', many: false },
+					{ accessor: 'typeOnly', storage: '_type_only', many: false },
 					{ accessor: 'alias', storage: '_alias', many: false }
 				]
 			}
@@ -4251,10 +4274,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ImportSpecifiers]: {
 		build: (slots, options) =>
-			R.buildImportSpecifiers(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildImportSpecifiers({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
@@ -4263,7 +4283,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildFormalParametersElements(
 				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
+				(slots._item ?? []) as never
 			),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
@@ -4275,17 +4295,14 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.EnumBodyElements]: {
 		build: (slots, options) =>
-			R.buildEnumBodyElements(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildEnumBodyElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
 	},
 	[TSKindId.Types]: {
 		build: (slots, options) =>
-			R.buildTypes({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+			R.buildTypes({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
@@ -4293,10 +4310,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.TypeParametersElements]: {
 		build: (slots, options) =>
-			R.buildTypeParametersElements(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildTypeParametersElements({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: {
@@ -4314,10 +4328,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.TupleTypeMembers]: {
 		build: (slots, options) =>
-			R.buildTupleTypeMembers(
-				{ delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
-			),
+			R.buildTupleTypeMembers({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
 		many: ['items'],
 		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
@@ -4332,6 +4343,70 @@ export const draftKinds: DraftKinds = {
 		properties: { type: { via: [[TSKindId.TypeAnnotation, 'type']] } }
 	},
 	[TSKindId.GetAccessorSignature]: { build: (slots) => R.buildGetAccessorSignature({ type: slots._type } as never) },
+	[TSKindId.ImportAttributeElements]: {
+		build: (slots, options) =>
+			R.buildImportAttributeElements(
+				{ delimiter: slots._delimiter, ...options } as never,
+				(slots._item ?? []) as never
+			),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'items' }
+	},
+	[TSKindId.ImportTypeAttributes]: {
+		build: (slots, options) =>
+			R.buildImportTypeAttributes(
+				slots._elements as never,
+				{ trailingComma: slots._trailing_comma, ...options } as never
+			),
+		properties: { elements: { via: [[TSKindId.ImportAttributeElements, 'items']] } },
+		list: { items: 'elements' }
+	},
+	[TSKindId.ImportType]: {
+		build: (slots) =>
+			R.buildImportType({
+				source: slots._source,
+				attributes: slots._attributes,
+				qualifier: slots._qualifier,
+				typeArguments: slots._type_arguments
+			} as never),
+		properties: {
+			attributes: { list: TSKindId.ImportTypeAttributes },
+			typeArguments: {
+				via: [
+					[TSKindId.TypeArguments, 'types'],
+					[TSKindId.Types, 'items']
+				]
+			}
+		}
+	},
+	[TSKindId.MappedTypeTypeParameter]: {
+		build: (slots) => R.buildMappedTypeTypeParameter({ name: slots._name, bounds: slots._bounds } as never),
+		units: ['bounds'],
+		name: (text) =>
+			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'MappedTypeTypeParameter.name')
+	},
+	[TSKindId.MappedTypeReadonlyToken]: { build: (slots) => R.buildMappedTypeReadonlyToken(slots._sign as never) },
+	[TSKindId.MappedTypeQuestionToken]: { build: (slots) => R.buildMappedTypeQuestionToken(slots._sign as never) },
+	[TSKindId.MappedType]: {
+		build: (slots, options) =>
+			R.buildMappedType(
+				{
+					readonlyToken: slots._readonly_token,
+					typeParameter: slots._type_parameter,
+					nameType: slots._name_type,
+					questionToken: slots._question_token,
+					type: slots._type,
+					members: slots._members
+				} as never,
+				{ terminator: slots._terminator, ...options } as never
+			),
+		units: ['nameType'],
+		properties: {
+			type: { via: [[TSKindId.TypeAnnotation, 'type']] },
+			members: { via: [[TSKindId.ObjectTypeContent, 'items']] }
+		}
+	},
 	[TSKindId.ForBinding]: {
 		build: (slots) => R.buildForBinding(slots._name as never),
 		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ForBinding.name')
@@ -4340,7 +4415,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildObjectTypeContent(
 				{ separator: slots._separator, delimiter: slots._delimiter, ...options } as never,
-				...((slots._item ?? []) as never[])
+				(slots._item ?? []) as never
 			),
 		many: ['items'],
 		settings: [
@@ -4452,38 +4527,6 @@ export const draftKinds: DraftKinds = {
 		build: (slots) => R.buildAmbientDeclarationGlobal(slots._body as never),
 		properties: { body: { list: TSKindId.StatementBlock } }
 	},
-	[TSKindId.AmbientDeclarationModule]: {
-		build: (slots, options) =>
-			R.buildAmbientDeclarationModule(
-				{ name: slots._name, type: slots._type } as never,
-				{ terminator: slots._terminator, ...options } as never
-			),
-		units: ['type'],
-		name: (text) =>
-			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'AmbientDeclarationModule.name')
-	},
-	[TSKindId.IndexSignatureColon]: {
-		build: (slots) =>
-			R.buildIndexSignatureColon({
-				sign: slots._sign,
-				readonly: slots._readonly,
-				name: slots._name,
-				indexType: slots._index_type,
-				type: slots._type
-			} as never),
-		units: ['indexType'],
-		name: (text) =>
-			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords3, 'IndexSignatureColon.name')
-	},
-	[TSKindId.IndexSignatureMappedTypeClause]: {
-		build: (slots) =>
-			R.buildIndexSignatureMappedTypeClause({
-				sign: slots._sign,
-				readonly: slots._readonly,
-				mappedTypeClause: slots._mapped_type_clause,
-				type: slots._type
-			} as never)
-	},
 	[TSKindId.ImportStatementClauseFrom]: {
 		build: (slots) =>
 			R.buildImportStatementClauseFrom({ importClause: slots._import_clause, source: slots._source } as never),
@@ -4494,16 +4537,16 @@ export const draftKinds: DraftKinds = {
 		units: ['expression']
 	},
 	[TSKindId.ImportSpecifierName]: {
-		build: (slots) => R.buildImportSpecifierName({ typeKeyword: slots._type_keyword, name: slots._name } as never),
+		build: (slots) => R.buildImportSpecifierName({ typeOnly: slots._type_only, name: slots._name } as never),
 		name: (text) =>
 			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ImportSpecifierName.name')
 	},
 	[TSKindId.ImportSpecifierAs]: {
 		build: (slots) =>
-			R.buildImportSpecifierAs({ typeKeyword: slots._type_keyword, name: slots._name, alias: slots._alias } as never),
-		units: ['name'],
+			R.buildImportSpecifierAs({ typeOnly: slots._type_only, export: slots._export, name: slots._name } as never),
+		units: ['export'],
 		name: (text) =>
-			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords0, 'ImportSpecifierAs.name')
+			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ImportSpecifierAs.name')
 	},
 	[TSKindId.ParenthesizedExpressionTyped]: {
 		build: (slots) =>
@@ -4532,11 +4575,11 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.CallExpressionCall]: {
 		build: (slots) =>
 			R.buildCallExpressionCall({
-				function: slots._function,
+				callee: slots._callee,
 				typeArguments: slots._type_arguments,
 				arguments: slots._arguments
 			} as never),
-		units: ['function'],
+		units: ['callee'],
 		properties: {
 			typeArguments: {
 				via: [
@@ -4549,18 +4592,18 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.CallExpressionTemplateCall]: {
 		build: (slots) =>
-			R.buildCallExpressionTemplateCall({ function: slots._function, arguments: slots._arguments } as never),
-		units: ['function'],
+			R.buildCallExpressionTemplateCall({ callee: slots._callee, arguments: slots._arguments } as never),
+		units: ['callee'],
 		properties: { arguments: { via: [[TSKindId.TemplateString, 'elements']] } }
 	},
 	[TSKindId.CallExpressionMember]: {
 		build: (slots) =>
 			R.buildCallExpressionMember({
-				function: slots._function,
+				callee: slots._callee,
 				typeArguments: slots._type_arguments,
 				arguments: slots._arguments
 			} as never),
-		units: ['function'],
+		units: ['callee'],
 		properties: {
 			typeArguments: {
 				via: [
@@ -4618,9 +4661,9 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ExportStatementDefaultDeclaration]: {
 		build: (slots) =>
-			R.buildExportStatementDefaultDeclaration({ decorators: slots._decorator, content: slots._content } as never),
-		many: ['decorators'],
-		properties: { decorators: { each: [[TSKindId.Decorator, 'expression']] } }
+			R.buildExportStatementDefaultDeclaration({ attributes: slots._attributes, content: slots._content } as never),
+		many: ['attributes'],
+		properties: { attributes: { each: [[TSKindId.Decorator, 'expression']] } }
 	},
 	[TSKindId.ExportStatementDefaultFromStarFrom]: {
 		build: (slots) => R.buildExportStatementDefaultFromStarFrom(slots._source as never)
@@ -4835,6 +4878,29 @@ export const draftKinds: DraftKinds = {
 		properties: { parameter: { via: [[TSKindId.SetterParameters, 'parameter']] } },
 		name: (text) => R.buildIdentifier(text as never)
 	},
+	[TSKindId.ImportAliasEntityName]: {
+		build: (slots, options) =>
+			R.buildImportAliasEntityName(
+				{ name: slots._name, path: slots._path } as never,
+				{ terminator: slots._terminator, ...options } as never
+			),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ImportAliasEntityName.name')
+	},
+	[TSKindId.ImportAliasExternalModuleReference]: {
+		build: (slots, options) =>
+			R.buildImportAliasExternalModuleReference(
+				{ typeOnly: slots._type_only, name: slots._name, module: slots._module } as never,
+				{ terminator: slots._terminator, ...options } as never
+			),
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier as (text: string) => unknown,
+				refusedWords1,
+				'ImportAliasExternalModuleReference.name'
+			)
+	},
 	[TSKindId.AbstractMethodSignaturePlain]: {
 		build: (slots) =>
 			R.buildAbstractMethodSignaturePlain({
@@ -4882,22 +4948,22 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.PublicFieldDefinitionPlain]: {
 		build: (slots) =>
 			R.buildPublicFieldDefinitionPlain({
-				decorators: slots._decorator,
-				declare: slots._declare,
+				attributes: slots._attributes,
+				ambient: slots._ambient,
 				accessibilityModifier: slots._accessibility_modifier,
 				static: slots._static,
 				abstract: slots._abstract,
 				override: slots._override,
 				readonly: slots._readonly,
 				name: slots._name,
-				optionality: slots._optionality,
+				operator: slots._operator,
 				type: slots._type,
 				value: slots._value
 			} as never),
-		many: ['decorators'],
+		many: ['attributes'],
 		units: ['value'],
 		properties: {
-			decorators: { each: [[TSKindId.Decorator, 'expression']] },
+			attributes: { each: [[TSKindId.Decorator, 'expression']] },
 			type: { via: [[TSKindId.TypeAnnotation, 'type']] }
 		},
 		name: (text) => R.buildIdentifier(text as never)
@@ -4905,7 +4971,7 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.PublicFieldDefinitionAccessor]: {
 		build: (slots) =>
 			R.buildPublicFieldDefinitionAccessor({
-				decorators: slots._decorator,
+				attributes: slots._attributes,
 				accessibilityModifier: slots._accessibility_modifier,
 				static: slots._static,
 				abstract: slots._abstract,
@@ -4914,13 +4980,46 @@ export const draftKinds: DraftKinds = {
 				type: slots._type,
 				value: slots._value
 			} as never),
-		many: ['decorators'],
+		many: ['attributes'],
 		units: ['value'],
 		properties: {
-			decorators: { each: [[TSKindId.Decorator, 'expression']] },
+			attributes: { each: [[TSKindId.Decorator, 'expression']] },
 			type: { via: [[TSKindId.TypeAnnotation, 'type']] }
 		},
 		name: (text) => R.buildIdentifier(text as never)
+	},
+	[TSKindId.PublicFieldDefinitionAccessorDefinite]: {
+		build: (slots) =>
+			R.buildPublicFieldDefinitionAccessorDefinite({
+				attributes: slots._attributes,
+				accessibilityModifier: slots._accessibility_modifier,
+				override: slots._override,
+				name: slots._name,
+				type: slots._type
+			} as never),
+		many: ['attributes'],
+		properties: {
+			attributes: { each: [[TSKindId.Decorator, 'expression']] },
+			type: { via: [[TSKindId.TypeAnnotation, 'type']] }
+		},
+		name: (text) => R.buildIdentifier(text as never)
+	},
+	[TSKindId.ObjectProperties]: {
+		build: (slots, options) =>
+			R.buildObjectProperties({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'items' }
+	},
+	[TSKindId.ObjectPatternProperties]: {
+		build: (slots, options) =>
+			R.buildObjectPatternProperties(
+				{ delimiter: slots._delimiter, ...options } as never,
+				(slots._item ?? []) as never
+			),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'items' }
 	},
 	[TSKindId.ConstructorDeclaration]: {
 		build: (slots) =>
@@ -4937,17 +5036,17 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.ReceiverParameterDeclaration]: {
 		build: (slots) =>
 			R.buildReceiverParameterDeclaration({
-				decorators: slots._decorator,
+				attributes: slots._attributes,
 				accessibilityModifier: slots._accessibility_modifier,
 				override: slots._override,
 				readonly: slots._readonly,
 				type: slots._type,
 				value: slots._value
 			} as never),
-		many: ['decorators'],
+		many: ['attributes'],
 		units: ['value'],
 		properties: {
-			decorators: { each: [[TSKindId.Decorator, 'expression']] },
+			attributes: { each: [[TSKindId.Decorator, 'expression']] },
 			type: { via: [[TSKindId.TypeAnnotation, 'type']] }
 		}
 	},
@@ -4966,13 +5065,28 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.QualifiedIdentifier]: {
 		build: (slots) => R.buildQualifiedIdentifier({ qualifier: slots._qualifier, name: slots._name } as never),
-		name: (text) =>
-			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'QualifiedIdentifier.name')
+		name: (text) => R.buildIdentifier(text as never)
 	},
 	[TSKindId.InterfaceBody]: {
 		build: (slots) =>
 			R.buildInterfaceBody({ opening: slots._opening, members: slots._members, closing: slots._closing } as never),
 		properties: { members: { via: [[TSKindId.ObjectTypeContent, 'items']] } }
+	},
+	[TSKindId.OrTypeExpression]: {
+		build: (slots, options) =>
+			R.buildOrTypeExpression({ delimiter: slots._delimiter, ...options } as never, (slots._types ?? []) as never),
+		many: ['types'],
+		units: ['types'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'types' }
+	},
+	[TSKindId.AndTypeExpression]: {
+		build: (slots, options) =>
+			R.buildAndTypeExpression({ delimiter: slots._delimiter, ...options } as never, (slots._types ?? []) as never),
+		many: ['types'],
+		units: ['types'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'types' }
 	}
 };
 

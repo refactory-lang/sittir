@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { REPO_ROOT } from '../../grammars.ts';
 
 const Q11 = [
-	{ lang: 'typescript', names: ['buildClassStaticBlock', 'buildFinallyClause', 'buildAmbientDeclarationGlobal', 'buildTypeQueryCallExpression'] },
+	{ lang: 'typescript', names: ['buildClassStaticBlock', 'buildFinallyClause', 'buildAmbientDeclarationGlobal'] },
 	{ lang: 'python', names: ['buildSuiteBlock', 'buildSuiteBlockClassDeclaration'] },
 	{ lang: 'rust', names: ['buildConstBlock', 'buildUnsafeBlock', 'buildTryBlock'] }
 ] as const;

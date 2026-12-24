@@ -1,5 +1,5 @@
 import type { IsBooleanKeyword } from './keyword-presence.ts';
-import type { FlagsHintOf, NarrowTo, SlotFlagsHintOf, SlotHint, SlotHintsOf } from './node-surface.ts';
+import type { ModifiersHintOf, NarrowTo, SlotModifiersHintOf, SlotHint, SlotHintsOf } from './node-surface.ts';
 import type { PortableKind, PortableNamespace } from './portable.ts';
 import type { QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './portable-build.ts';
 
@@ -20,25 +20,25 @@ export type NativeSlotReader = (this: object) => unknown;
 
 export type NativeSlots = Readonly<Record<number, Readonly<Record<string, NativeSlotReader>>>>;
 
-/** Each kind's flags, by stamped kind id: the plan that tests the flag on a node of the kind, or `null` for a flag that depends on the node's context. */
-export type QueryFlags = Readonly<Record<number, Readonly<Record<string, QueryPlan | null>>>>;
+/** Each kind's modifiers, by stamped kind id: the plan that tests the modifier on a node of the kind, or `null` for a modifier that depends on the node's context. */
+export type QueryModifiers = Readonly<Record<number, Readonly<Record<string, QueryPlan | null>>>>;
 
 /**
- * How a slot test reads one flag: the types of the kinds the slot can hold that always carry it, and the stamped ids of the
- * kinds that carry it by their own slots, each tested with its own flag plan.
+ * How a slot test reads one modifier: the types of the kinds the slot can hold that always carry it, and the stamped ids of the
+ * kinds that carry it by their own slots, each tested with its own modifier plan.
  */
-export interface SlotFlagTest {
+export interface SlotModifierTest {
 	readonly types: readonly number[];
 	readonly kinds: readonly number[];
 }
 
-/** A flag one kind the slot can hold declares through its context, which a slot test cannot read. */
-export interface SlotFlagRefusal {
+/** A modifier one kind the slot can hold declares through its context, which a slot test cannot read. */
+export interface SlotModifierRefusal {
 	readonly kind: number;
 }
 
-/** The flags the values of each kind's slots can carry, by stamped kind id and slot accessor. */
-export type QuerySlotFlags = Readonly<Record<number, Readonly<Record<string, Readonly<Record<string, SlotFlagTest | SlotFlagRefusal>>>>>>;
+/** The modifiers the values of each kind's slots can carry, by stamped kind id and slot accessor. */
+export type QuerySlotModifiers = Readonly<Record<number, Readonly<Record<string, Readonly<Record<string, SlotModifierTest | SlotModifierRefusal>>>>>>;
 
 declare const CONDITION: unique symbol;
 
@@ -53,7 +53,7 @@ export interface Cond {
 	not(): Cond;
 }
 
-/** One slot of a `where` recorder. A comparison holds when some value in the slot has the text or matches, or carries the flag. */
+/** One slot of a `where` recorder. A comparison holds when some value in the slot has the text or matches, or carries the modifier. */
 export interface SlotRef<F extends string = never> {
 	/** Holds when a value in the slot has exactly `text`. */
 	eq(text: string): Cond;
@@ -64,7 +64,7 @@ export interface SlotRef<F extends string = never> {
 	 */
 	match(pattern: RegExp): Cond;
 	/**
-	 * Holds when a value in the slot carries the vocabulary flag `flag`: it is of a kind that always carries it, such as an enum
+	 * Holds when a value in the slot carries the vocabulary modifier `flag`: it is of a kind that always carries it, such as an enum
 	 * member whose fixed text spells it, or of a kind that carries it by its own slots and its slots do (rust `move` on a
 	 * closure).
 	 *
@@ -93,29 +93,29 @@ type SlotRefOf<N, S> = N extends unknown
 		? SlotHintsOf<N>[S] extends SlotHint<infer I, boolean, boolean, unknown>
 			? IsBooleanKeyword<NonNullable<I>> extends true
 				? PresenceRef
-				: SlotRef<SlotFlagOf<N, S>>
-			: SlotRef<SlotFlagOf<N, S>>
+				: SlotRef<SlotModifierNameOf<N, S>>
+			: SlotRef<SlotModifierNameOf<N, S>>
 		: never
 	: never;
 
-type SlotFlagOf<N, S> = S extends keyof SlotFlagsHintOf<N> ? SlotFlagsHintOf<N>[S] & string : never;
+type SlotModifierNameOf<N, S> = S extends keyof SlotModifiersHintOf<N> ? SlotModifiersHintOf<N>[S] & string : never;
 
-type SharedFlags<N> = (N extends unknown ? (flags: FlagsHintOf<N>) => void : never) extends (flags: infer F) => void ? F : never;
+type SharedModifiers<N> = (N extends unknown ? (flags: ModifiersHintOf<N>) => void : never) extends (flags: infer F) => void ? F : never;
 
-/** The vocabulary flags a `where` condition can test on a node type: those its kind declares, and over a union only those every member declares. A flag that depends on the node's context is not one of them. */
-export type FlagOf<N> = [N] extends [never] ? never : SharedFlags<N> & string;
+/** The vocabulary modifiers a `where` condition can test on a node type: those its kind declares, and over a union only those every member declares. A modifier that depends on the node's context is not one of them. */
+export type ModifierNameOf<N> = [N] extends [never] ? never : SharedModifiers<N> & string;
 
 /**
  * What a `where` callback receives: one member per slot of the view's element type, a `PresenceRef` for a slot that holds a
- * keyword's presence and a `SlotRef` for any other, and `is`, which tests a vocabulary flag.
+ * keyword's presence and a `SlotRef` for any other, and `is`, which tests a vocabulary modifier.
  */
 export type Recorder<N> = { readonly [S in SlotNameOf<N>]: SlotRefOf<N, S> } & {
 	/**
-	 * Holds when the node carries the vocabulary flag `flag`, as its kind spells it.
+	 * Holds when the node carries the vocabulary modifier `flag`, as its kind spells it.
 	 *
 	 * @throws When the node's kind does not declare `flag`, or declares it only in a context a condition on the node cannot see.
 	 */
-	is(flag: FlagOf<N>): Cond;
+	is(flag: ModifierNameOf<N>): Cond;
 };
 
 type KindOf<T> = T extends number ? T : T extends { readonly $type: infer K extends number } ? K : never;
@@ -159,9 +159,9 @@ export interface View<T, Ids = {}, Members = {}> extends Iterable<T> {
 	 * The elements that read as the vocabulary path `kind` names or a path under it, as the portable guards read them, narrowed
 	 * to the kinds the language reads there. A path the language does not read yields nothing.
 	 *
-	 * A path its kinds do not decide is read per element, so the type is an upper bound. Until placement-dependent readings are
-	 * kinds of their own, an element reads by its first entry that does not depend on where it sits, as for the portable guards:
-	 * a method in an impl, trait or class body reads as a function, not a method.
+	 * A path its kinds do not decide is read per element, so the type is an upper bound. An element is read alone, as the portable
+	 * guards read it, without what is written around it: python's `@staticmethod` and `@classmethod` methods read as functions, and
+	 * its property getters and setters as methods.
 	 *
 	 * @param kind - A portable kind (`portable.kinds.…`).
 	 */

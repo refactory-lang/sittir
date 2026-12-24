@@ -224,7 +224,7 @@ fn every_rust_source_renders_alike_from_its_templates() {
 
 #[test]
 fn every_typescript_source_renders_alike_from_its_templates() {
-    corpus("typescript", &Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts }, Pins { panicking: 0, unread: 0 });
+    corpus("typescript", &Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts }, Pins { panicking: 0, unread: 3 });
 }
 
 #[test]

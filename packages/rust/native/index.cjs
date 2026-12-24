@@ -700,6 +700,7 @@ module.exports.ARENA_FIRST_CHUNK_WORDS = nativeBinding.ARENA_FIRST_CHUNK_WORDS
 module.exports.ARENA_LONG_RUN_WORDS = nativeBinding.ARENA_LONG_RUN_WORDS
 module.exports.arenaBump = nativeBinding.arenaBump
 module.exports.arenaBytes = nativeBinding.arenaBytes
+module.exports.arenaCopy = nativeBinding.arenaCopy
 module.exports.arenaDescendants = nativeBinding.arenaDescendants
 module.exports.arenaIsEmpty = nativeBinding.arenaIsEmpty
 module.exports.arenaMemory = nativeBinding.arenaMemory

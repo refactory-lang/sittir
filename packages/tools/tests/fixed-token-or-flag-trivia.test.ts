@@ -37,7 +37,7 @@ const CASES = {
 		['pub(self /*c*/) fn f() {}\n', 'self', '(self /*c*/)']
 	],
 	typescript: [
-		["let x: typeof import /*c*/ ('a');\n", 'import', "import /*c*/ ('a')"],
+		["let x = import /*c*/ ('a');\n", 'import', "import /*c*/('a')"],
 		['function f(this /*c*/: T) {}\n', 'this', 'this /*c*/ : T'],
 		['a?. /*c*/ [0];\n', '?.', 'a?. /*c*/[0]'],
 		['a /*c*/ ?.[0];\n', '?.', 'a /*c*/?.[0]'],

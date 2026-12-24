@@ -13,8 +13,8 @@ async function engineWithMemory() {
 }
 
 function keyword(engine: Engine<PythonAPI>) {
-	const holder = engine.build.keywordArgument({ name: engine.build.identifier('x'), value: engine.build.identifier('y') });
-	return { holder, leaf: holder.name() };
+	const holder = engine.build.keywordArgument({ parameter: engine.build.identifier('x'), value: engine.build.identifier('y') });
+	return { holder, leaf: holder.parameter() };
 }
 
 it('a comment written through a placed leaf is its holder\'s, which frees it', async () => {
@@ -29,10 +29,10 @@ it('a comment written through a placed leaf is its holder\'s, which frees it', a
 it('a leaf literal placed again after its first holder is released takes sides through its new holder only', async () => {
 	using engine = await python.createEngine();
 	const name = engine.build.identifier('x');
-	const old = engine.build.keywordArgument({ name, value: engine.build.identifier('y') });
+	const old = engine.build.keywordArgument({ parameter: name, value: engine.build.identifier('y') });
 	engine.release(old);
-	const current = engine.build.keywordArgument({ name, value: engine.build.identifier('y') });
-	current.name().$trivia.trailing(engine.build.comment('# c'));
+	const current = engine.build.keywordArgument({ parameter: name, value: engine.build.identifier('y') });
+	current.parameter().$trivia.trailing(engine.build.comment('# c'));
 	engine.release(current);
 	expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 });

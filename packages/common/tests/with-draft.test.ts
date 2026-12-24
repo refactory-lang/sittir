@@ -348,7 +348,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 	it('empties a list that may be empty with its wrapper, and refuses one that may not', () => {
 		expect(text(edit(read('fn foo<T>(a: A) {}'), (draft) => void ((draft.parameters.length = 0), draft.typeParameters.pop())))).toBe('fn foo() {}');
 		const bounded = read('impl<T> X where T: A + B {}', (impl) => impl.whereClause()[0]);
-		expect(() => edit(bounded, (draft) => void (draft.bounds.length = 0))).toThrow('where_predicate.bounds requires at least one item');
+		expect(() => edit(bounded, (draft) => void (draft.bounds.length = 0))).toThrow('where_predicate_type_bound.bounds requires at least one item');
 		expect(text(edit(bounded, (draft) => void (draft.bounds.length = 1)))).toBe('T: A');
 	});
 
@@ -921,9 +921,9 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				const root = ts.parse(source);
 				return placed(() => root);
 			};
-			const both = (draft: any): any[] => [...draft.statements[0].decorators];
-			const assigned = edit(program(), (draft) => void (draft.statements[1].decorators = both(draft)));
-			const built = edit(program(), (draft, build) => void (draft.statements[1] = build.classDeclaration({ decorators: both(draft), name: 'D', body: draft.statements[1].body })));
+			const both = (draft: any): any[] => [...draft.statements[0].attributes];
+			const assigned = edit(program(), (draft) => void (draft.statements[1].attributes = both(draft)));
+			const built = edit(program(), (draft, build) => void (draft.statements[1] = build.classDeclaration({ attributes: both(draft), name: 'D', body: draft.statements[1].body })));
 			expect(shown(built)).toBe(shown(assigned));
 			expect(shown(built)).toBe('@a/*one*/@b/*two*/classC{}@a/*one*/@b/*two*/classD{}');
 		});
@@ -972,8 +972,8 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 		it('refuses a wrapper whose comment would be lost with it, as the ordinary builder does', () => {
 			const pattern = (): any => readIn(py, 'match x:\n    case -1:\n        pass\n', (statement) => statement.body()[0].pattern());
-			const lost = /UnionPattern\.left: takes a simple_pattern's content, and this simple_pattern holds leading trivia of its own/;
-			const union = (left: unknown, build: any): unknown => build.unionPattern({ left, right: build.integerDecimal.plain('2') });
+			const lost = /UnionPattern\.patterns: takes a simple_pattern's content, and this simple_pattern holds leading trivia of its own/;
+			const union = (first: unknown, build: any): unknown => build.unionPattern(first, build.integerDecimal.plain('2'));
 			expect(() => union(pattern().content().$trivia.leading((py.build as any).comment('# c')), py.build)).toThrow(lost);
 			edit(pattern(), (draft, build) => {
 				expect(union(draft.content, build)).toBeDefined();
@@ -997,7 +997,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			const literals = vi.spyOn(DraftSession.prototype, 'literal');
 			try {
 				const edited = edit(array('f(1), b'), (draft, build) => {
-					draft.elements[0].function = build.identifier('g');
+					draft.elements[0].callee = build.identifier('g');
 					draft.elements = [build.array(draft.elements[0])];
 				});
 				expect(shown(edited)).toBe('[[g(1)]]');
@@ -1074,19 +1074,19 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 		it('reads a leaf given as a word by its text, as the ordinary builder does', () => {
 			const program = (): any => {
-				const root = ts.parse('type;\nimport typeof { A } from "a";');
+				const root = ts.parse('assert;\nimport a from "a" with { b: "c" };');
 				return placed(() => root);
 			};
-			const made = (word: unknown, clause: unknown, build: any): unknown => build.importStatement({ typeKeyword: word, fromClause: clause });
+			const made = (word: unknown, elements: unknown, build: any): unknown => build.importAttribute({ operator: word, elements });
 			const { build } = ts as any;
-			const ordinary = made(build.identifier('type'), program().statements()[1].fromClause(), build);
+			const ordinary = made(build.identifier('assert'), program().statements()[1].attributes().elements(), build);
 			const edited = edit(program(), (draft, build) => {
 				const word = draft.statements[0].expression;
-				expect(word.text).toBe('type');
-				draft.statements[1] = made(word, draft.statements[1].fromClause, build);
+				expect(word.text).toBe('assert');
+				draft.statements[1].attributes = made(word, draft.statements[1].attributes.elements, build);
 			});
-			expect(String(edited.statements()[1])).toBe(String(ordinary));
-			expect(String(ordinary)).toBe('import type { A } from "a";');
+			expect(String(edited.statements()[1].attributes())).toBe(String(ordinary));
+			expect(String(ordinary).replace(/\s+/g, ' ')).toBe('assert { b: "c" }');
 		});
 
 		it('refuses a node where a slot takes the kind id of an enum member, as the ordinary builder does', () => {
@@ -1118,7 +1118,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				for (const word of [draft.name, build.identifier('f')]) expect(() => build.identifier(word)).toThrow('identifier: text must be a string: "f"');
 				expect(() => (engine.build as any).identifier((engine.build as any).identifier('f'))).toThrow('identifier: text must be a string: "f"');
 				expect(() => build.identifier(draft.body)).toThrow('identifier: text must be a string: "block"');
-				expect(() => build.functionItem({ name: draft.parameters, body: build.block({}) })).toThrow('["parameter"]');
+				expect(() => build.parenthesizedExpression(draft.parameters)).toThrow('["parameter"]');
 			});
 		});
 

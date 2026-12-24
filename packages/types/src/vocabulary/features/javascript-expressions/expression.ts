@@ -13,18 +13,22 @@ export namespace Expression {
 				| V.Declaration.Member.Method<G>
 				| V.Element.Any<G>
 				| string
-				| V.Declaration.Member.Property.Getter<G>
-				| V.Declaration.Member.Property.Setter<G>
+				| V.Declaration.Member.Accessor.Getter<G>
+				| V.Declaration.Member.Accessor.Setter<G>
 				| V.Identifier.Any<G>
 				| V.Declaration.Member.Method.Private<G>
 				| V.Declaration.Member.Method.Protected<G>
 				| V.Declaration.Member.Method.Public<G>
-				| V.Declaration.Member.Property.Getter.Private<G>
-				| V.Declaration.Member.Property.Getter.Protected<G>
-				| V.Declaration.Member.Property.Getter.Public<G>
-				| V.Declaration.Member.Property.Setter.Private<G>
-				| V.Declaration.Member.Property.Setter.Protected<G>
-				| V.Declaration.Member.Property.Setter.Public<G>
+				| V.Declaration.Member.Method.Static<G>
+				| V.Declaration.Member.Method.Static.Private<G>
+				| V.Declaration.Member.Method.Static.Protected<G>
+				| V.Declaration.Member.Method.Static.Public<G>
+				| V.Declaration.Member.Accessor.Getter.Private<G>
+				| V.Declaration.Member.Accessor.Getter.Protected<G>
+				| V.Declaration.Member.Accessor.Getter.Public<G>
+				| V.Declaration.Member.Accessor.Setter.Private<G>
+				| V.Declaration.Member.Accessor.Setter.Protected<G>
+				| V.Declaration.Member.Accessor.Setter.Public<G>
 			>[];
 		}
 	}

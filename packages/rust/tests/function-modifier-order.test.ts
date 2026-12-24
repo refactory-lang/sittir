@@ -12,17 +12,17 @@ const runtimes = {
 };
 const extern = { $path: 'modifier.extern', abi: { $path: 'literal.string', elements: ['C'] } };
 const fn = { $path: 'declaration.function', name: 'f', parameters: [], statements: [] };
-const method = { $path: 'declaration.member.method', name: 'f', parameters: [], statements: [] };
+const method = { $path: 'declaration.member.method.static', name: 'f', parameters: [], statements: [] };
 
 const builds: readonly (readonly [string, Read, string])[] = [
-	['a function, unsafe before async', { ...fn, $flags: ['unsafe', 'async'] }, 'async unsafe fn f() {}'],
-	['a method, async before default', { ...method, $flags: ['async', 'default'] }, 'default async fn f() {}'],
-	['a function, const before unsafe', { ...fn, $flags: ['const', 'unsafe'] }, 'const unsafe fn f() {}'],
-	['a function, unsafe and extern', { ...fn, $flags: ['unsafe'], extern }, 'unsafe extern "C" fn f() {}'],
-	['an fn pointer type, unsafe and extern', { $path: 'type.function', $flags: ['unsafe'], extern, forLifetimes: [], parameters: [] }, 'unsafe extern "C" fn()']
+	['a function, unsafe before async', { ...fn, $modifiers: ['unsafe', 'async'] }, 'async unsafe fn f() {}'],
+	['a method, async before default', { ...method, $modifiers: ['async', 'default'] }, 'default async fn f() {}'],
+	['a function, const before unsafe', { ...fn, $modifiers: ['const', 'unsafe'] }, 'const unsafe fn f() {}'],
+	['a function, unsafe and extern', { ...fn, $modifiers: ['unsafe'], extern }, 'unsafe extern "C" fn f() {}'],
+	['an fn pointer type, unsafe and extern', { $path: 'type.expression.function', $modifiers: ['unsafe'], extern, typeParameters: [], parameters: [] }, 'unsafe extern "C" fn()']
 ];
 
-const flagsOf = (value: Read): readonly string[] => [...((value.$flags as readonly string[] | undefined) ?? [])].sort();
+const flagsOf = (value: Read): readonly string[] => [...((value.$modifiers as readonly string[] | undefined) ?? [])].sort();
 
 describe.each(Object.entries(runtimes))('function modifiers in %s storage', (_storage, runtime) => {
 	const render = (node: unknown): string => String(runtime.engine.render(node as never));

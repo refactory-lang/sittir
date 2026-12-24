@@ -448,13 +448,13 @@ export function buildArgumentList$data(children: Admit<T.Expression[]>): Pick<T.
 
 export function buildMethodReference$data(
 	config: T.MethodReference.Config
-): Pick<T.MethodReference, '_content' | '_type_arguments' | '_name'> {
+): Pick<T.MethodReference, '_content' | '_type_arguments' | '_method'> {
 	const _content = kindIdStorage<NonNullable<T.MethodReference['_content']>>(config.content);
 	const _type_arguments = config.typeArguments;
-	const _name = kindIdStorage<NonNullable<T.MethodReference['_name']>>(config.name);
-	return { _content, _type_arguments, _name } as unknown as Pick<
+	const _method = kindIdStorage<NonNullable<T.MethodReference['_method']>>(config.method);
+	return { _content, _type_arguments, _method } as unknown as Pick<
 		T.MethodReference,
-		'_content' | '_type_arguments' | '_name'
+		'_content' | '_type_arguments' | '_method'
 	>;
 }
 
@@ -853,16 +853,16 @@ export function buildEnhancedForStatement$data(
 
 export function buildMarkerAnnotation$data(
 	value: Admit<T.Identifier | T.ScopedIdentifier>
-): Pick<T.MarkerAnnotation, '_name'> {
-	const _name = value;
-	return { _name } as unknown as Pick<T.MarkerAnnotation, '_name'>;
+): Pick<T.MarkerAnnotation, '_path'> {
+	const _path = value;
+	return { _path } as unknown as Pick<T.MarkerAnnotation, '_path'>;
 }
 
 export function buildAnnotation$data(
 	config: T.Annotation.Config,
 	buildAnnotationArgumentList: (...args: any[]) => Admit<T.AnnotationArgumentList>
-): Pick<T.Annotation, '_name' | '_arguments'> {
-	const _name = config.name;
+): Pick<T.Annotation, '_path' | '_arguments'> {
+	const _path = config.path;
 	const _arguments = orDefault(
 		wrapHoisted(
 			config.arguments,
@@ -874,7 +874,7 @@ export function buildAnnotation$data(
 		),
 		() => buildAnnotationArgumentList()
 	);
-	return { _name, _arguments } as unknown as Pick<T.Annotation, '_name' | '_arguments'>;
+	return { _path, _arguments } as unknown as Pick<T.Annotation, '_path' | '_arguments'>;
 }
 
 export function buildAnnotationArgumentList$data(
@@ -892,10 +892,10 @@ export function buildAnnotationArgumentList$data(
 
 export function buildElementValuePair$data(
 	config: T.ElementValuePair.Config
-): Pick<T.ElementValuePair, '_key' | '_value'> {
-	const _key = config.key;
+): Pick<T.ElementValuePair, '_parameter' | '_value'> {
+	const _parameter = config.parameter;
 	const _value = kindIdStorage<NonNullable<T.ElementValuePair['_value']>>(config.value);
-	return { _key, _value } as unknown as Pick<T.ElementValuePair, '_key' | '_value'>;
+	return { _parameter, _value } as unknown as Pick<T.ElementValuePair, '_parameter' | '_value'>;
 }
 
 export function buildElementValueArrayInitializer$data(

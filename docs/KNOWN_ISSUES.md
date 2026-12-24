@@ -24,9 +24,7 @@ The generalization was verified safe for every CURRENT occurrence (`_suite`'s ow
 
 **Found during:** the per-code diagnostic ratchet work. Every grammar diagnostic at severity `error` today cannot proceed (`canProceed: false`), and regeneration continues past each one only because its grammar's `expectDiagnostics:` floor-lists the owner for that code. The validation report counts these rows apart as `blocking`; the ratchet does not count them, since the floor list is their gate:
 
-- `rule-reauthored-without-cause` — python 4, rust 3, typescript 1. `rules:` entries the rule re-authoring retirement converts to patches. A deletion probe of each shows every one is load-bearing, and each waits on a patch form for what it supplies:
-  - **Precedence:**
-    - python `primary_expression` sets `prec.dynamic(-1)` on its list_splat_pattern arm. Without it, `*bar` misparses: 6 validator error rows.
+- `rule-reauthored-without-cause` — python 2, rust 4, typescript 1. `rules:` entries the rule re-authoring retirement converts to patches. A deletion probe of each shows every one is load-bearing, and each waits on a patch form for what it supplies:
   - **Alias or arm references that tree-sitter needs:**
     - python `string_content` aliases `_string_content` to `string_fragment`. Without it: `hidden-terminal-nonliteral`.
     - python `print_statement` and `_simple_pattern` are the only references to vocabulary arms (`print_statement_chevron`, `case_list_pattern`). Without them, those kinds have no parser symbol.
@@ -43,6 +41,16 @@ The generalization was verified safe for every CURRENT occurrence (`_suite`'s ow
 **Found during:** closing the `rest_pattern` reparse rows — their wrapper (`let [${r}] = [];`) never reparsed because of this, not because of wrapper selection.
 
 The override parser resolves `let [`'s declaration-vs-subscript ambiguity to the EXPRESSION fork: `let [c] = [];` parses as `expression_statement > assignment_expression > subscript_expression(object: reserved_identifier, ERROR, …)` — even the simplest array-destructuring `let` fails, while `const [c] = [];` (unambiguous keyword) parses correctly, and upstream tree-sitter-typescript parses the `let` form as a `lexical_declaration`. A GLR tie-break in the override grammar diverges from upstream's here (`let` doubles as a reserved identifier, so `let [` genuinely forks). No corpus entry currently exercises statement-level `let`-destructuring, so no validator row pins this — but it corrupts any real-world source using the construct. Fix belongs at the grammar level (a dynamic-precedence tie-break restoring upstream's resolution, the `primary_expression`/`list_splat_pattern` treatment in python's grammar being the in-repo precedent), not in consumers.
+
+## `ki-looser-than-the-language` — two constructs sittir takes that the language refuses, and a tuple only the strict mode refuses
+
+**Found during:** the compiler names in the vocabulary, and C#'s base list. No code the language accepts is affected.
+
+- **python, `{**_}`.** `dictPattern({ $type: kinds.MapSpreadPattern, pattern: '_' })` builds and writes `{**_}`, which CPython and our parser refuse in a `case`. A parameter `**_` is valid, and both places hold the one kind, whose builder checks a word once.
+- **C#, arguments on a base after the first.** `class C(int a) : I, B(a) { }` parses and builds. C# allows arguments on the first base only (checked with Roslyn).
+- **python, a bare tuple pattern of `a` and `*_`.** `bareTuplePattern('a', spreadPattern('_'))` builds. The `case` and the `for` that hold it write valid Python (`case a, *_:`, `for a, *_ in x:`), but under `verifyStructure: 'runtime'` both refuse it, since its items are of the two kinds of tuple.
+
+**Status: accepted** (the user, 2026-12-23: "Accept all three"). A line goes when its grammar tells the places apart.
 
 ## `ki-from-string-composition` — Rust `from.string` / `from.comment` canonical factories are not emitted — composition needs a design decision
 

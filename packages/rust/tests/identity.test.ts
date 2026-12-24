@@ -272,13 +272,13 @@ describe('a built node over parsed storage', () => {
 		if (item === undefined || !objects.is.typeItem(item)) throw new Error('expected a type item');
 		const tuple = item.value();
 		if (!objects.is.tupleType(tuple)) throw new Error('expected a tuple type');
-		const parsed = tuple.$query().$descendants.ofType(objects.kinds.Types).at(0);
-		if (parsed === undefined) throw new Error('expected a types list');
+		const parsed = tuple.$query().$descendants.ofType(objects.kinds.TupleTypeElements).at(0);
+		if (parsed === undefined) throw new Error('expected a tuple type list');
 		const stored = storageOf(parsed)._item;
 		expect(stored).toBe(parsed.items());
 		const [first, ...rest] = stored;
 		if (first === undefined) throw new Error('expected items');
-		const built = objects.build.types(first, ...rest);
+		const built = objects.build.tupleTypeElements(first, ...rest);
 		const items = built.items();
 		expect(built.at(0)).toBe(items[0]);
 		expect(built[1]).toBe(items[1]);

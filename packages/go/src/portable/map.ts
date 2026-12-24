@@ -5,6 +5,11 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
+export type PointerType$269 = {
+	readonly $type: TSKindId.PointerType;
+	readonly type: () => T.Identifier | T.QualifiedType | T.GenericType;
+};
+
 export interface GoMap extends V.GrammarMap {
 	readonly features: V.GoFeatures;
 	readonly overrides: {
@@ -14,16 +19,9 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'clause.case.switch': {
 			readonly $forms: V.Form<never, 'types' | 'value'> | V.Form<'value', 'types'> | V.Form<'types', 'value'>;
 		};
-		readonly 'clause.import': {
-			readonly $forms: V.Form<'path'>;
-		};
-		readonly 'clause.import.alias': {
-			readonly name: V.Read<GoMap, 'identifier'>;
-			readonly $forms: V.Form<'name' | 'path'>;
-		};
 		readonly 'clause.import.wildcard': {
-			readonly path: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
-			readonly $forms: V.Form<'path'>;
+			readonly module: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
+			readonly $forms: V.Form<'module'>;
 		};
 		readonly 'comment.block': {
 			readonly $forms: V.Form<'$value'>;
@@ -57,12 +55,13 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter.variadic'>
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
@@ -76,12 +75,13 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter.variadic'>
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
@@ -95,12 +95,13 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter.variadic'>
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
@@ -114,16 +115,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter.variadic'>
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'parameters'>;
+		};
+		readonly 'declaration.import.namespace': {
+			readonly module: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
+			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'pattern.wildcard'> | '_';
+			readonly $forms: V.Form<'module'>;
 		};
 		readonly 'declaration.member.field': {
 			readonly name: never;
@@ -132,12 +139,13 @@ export interface GoMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 		};
@@ -148,12 +156,13 @@ export interface GoMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'names'>;
@@ -165,12 +174,13 @@ export interface GoMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'names'>;
@@ -184,12 +194,13 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter.variadic'>
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: never;
@@ -204,12 +215,13 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter.variadic'>
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: never;
@@ -224,12 +236,13 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter.variadic'>
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: never;
@@ -244,12 +257,13 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter.variadic'>
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: never;
@@ -261,12 +275,13 @@ export interface GoMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'type'>;
@@ -277,12 +292,13 @@ export interface GoMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'type'>;
@@ -4477,31 +4493,102 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.call': {
+			readonly callee:
+				| V.Read<GoMap, 'expression.binary'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<GoMap, 'expression.binary.bitwise.and'>
+				| V.Read<GoMap, 'expression.binary.bitwise.or'>
+				| V.Read<GoMap, 'expression.binary.bitwise.xor'>
+				| V.Read<GoMap, 'expression.binary.comparison.equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.greater'>
+				| V.Read<GoMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.less'>
+				| V.Read<GoMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<GoMap, 'expression.binary.logical.and'>
+				| V.Read<GoMap, 'expression.binary.logical.or'>
+				| V.Read<GoMap, 'expression.binary.shift.left'>
+				| V.Read<GoMap, 'expression.binary.shift.right'>
+				| V.Read<GoMap, 'expression.call'>
+				| V.Read<GoMap, 'expression.call.member'>
+				| V.Read<GoMap, 'expression.cast'>
+				| V.Read<GoMap, 'expression.cast.conversion'>
+				| V.Read<GoMap, 'expression.collection.list'>
+				| V.Read<GoMap, 'expression.collection.map'>
+				| V.Read<GoMap, 'expression.collection.struct'>
+				| V.Read<GoMap, 'expression.function'>
+				| V.Read<GoMap, 'expression.instantiation'>
+				| V.Read<GoMap, 'expression.member'>
+				| V.Read<GoMap, 'expression.parenthesized'>
+				| V.Read<GoMap, 'expression.reference'>
+				| V.Read<GoMap, 'expression.slice'>
+				| V.Read<GoMap, 'expression.subscript'>
+				| V.Read<GoMap, 'expression.unary'>
+				| V.Read<GoMap, 'expression.unary.bitwise_not'>
+				| V.Read<GoMap, 'expression.unary.deref'>
+				| V.Read<GoMap, 'expression.unary.negation'>
+				| V.Read<GoMap, 'expression.unary.not'>
+				| V.Read<GoMap, 'expression.unary.plus'>
+				| V.Read<GoMap, 'identifier'>
+				| V.Read<GoMap, 'literal.boolean.false'>
+				| V.Read<GoMap, 'literal.boolean.true'>
+				| V.Read<GoMap, 'literal.character'>
+				| V.Read<GoMap, 'literal.null'>
+				| V.Read<GoMap, 'literal.number.float'>
+				| V.Read<GoMap, 'literal.number.integer'>
+				| V.Read<GoMap, 'literal.number.integer.binary'>
+				| V.Read<GoMap, 'literal.number.integer.hex'>
+				| V.Read<GoMap, 'literal.number.integer.imaginary'>
+				| V.Read<GoMap, 'literal.number.integer.octal'>
+				| V.Read<GoMap, 'literal.string'>
+				| V.Read<GoMap, 'literal.string.raw'>
+				| 'iota'
+				| T.FloatLiteralArm1.Parsed
+				| T.FloatLiteralArm2.Parsed
+				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
+				| T.ImaginaryLiteralArm4.Parsed
+				| T.ImaginaryLiteralArm6.Parsed
+				| T.ImaginaryLiteralArm7.Parsed
+				| T.ImaginaryLiteralArm8.Parsed
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly typeArguments:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
-			readonly $forms: V.Form<'content'>;
 		};
 		readonly 'expression.call.member': {
+			readonly callee: V.Read<GoMap, 'expression.member'>;
 			readonly typeArguments:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
+			readonly $forms: V.Form<'callee'>;
 		};
 		readonly 'expression.cast': {
 			readonly $forms: V.Form<'operand' | 'type'>;
@@ -4510,18 +4597,21 @@ export interface GoMap extends V.GrammarMap {
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'operand' | 'type'>;
 		};
 		readonly 'expression.collection.list': {
-			readonly type: V.Read<GoMap, 'type.array'>;
+			readonly type:
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>;
 			readonly $forms: V.Form<'body' | 'type'>;
 		};
 		readonly 'expression.collection.map': {
@@ -4529,6 +4619,11 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'body' | 'type'>;
 		};
 		readonly 'expression.collection.struct': {
+			readonly type:
+				| V.Read<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.instantiation'>;
 			readonly $forms: V.Form<'body' | 'type'>;
 		};
 		readonly 'expression.function': {
@@ -4538,12 +4633,13 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter.variadic'>
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'body' | 'parameters'>;
@@ -5255,16 +5351,32 @@ export interface GoMap extends V.GrammarMap {
 				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<never, 'alias'> | V.Form<'value'>;
 		};
-		readonly 'type.array': {
+		readonly 'type.expression.collection.list': {
 			readonly element:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
+				| V.Unmapped<'go:interface_type_group'>
+				| V.Unmapped<'go:map_type'>;
+			readonly $forms: V.Form<'element'>;
+		};
+		readonly 'type.expression.collection.list.sized': {
+			readonly element:
+				| V.Read<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly length:
@@ -5335,51 +5447,54 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralArm9Arm2.Parsed
 				| T.ImaginaryLiteralArm9Arm3.Parsed
 				| T.IntLiteralArm4.Parsed;
-			readonly $forms: V.Form<'element', 'length'> | V.Form<'element' | 'length'>;
+			readonly $forms: V.Form<'element' | 'length'>;
 		};
-		readonly 'type.function': {
+		readonly 'type.expression.function': {
 			readonly parameters: V.Read<GoMap, 'declaration.parameter'> | V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly $forms: V.Form<'parameters'>;
 		};
-		readonly 'type.generic': {
+		readonly 'type.expression.instantiation': {
 			readonly type: V.Read<GoMap, 'identifier'> | V.Read<GoMap, 'identifier.qualified'>;
 			readonly typeArguments:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
-		readonly 'type.parenthesized': {
+		readonly 'type.expression.parenthesized': {
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'type'>;
 		};
-		readonly 'type.pointer': {
+		readonly 'type.expression.reference': {
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
-				| V.Read<GoMap, 'type.array'>
-				| V.Read<GoMap, 'type.function'>
-				| V.Read<GoMap, 'type.generic'>
-				| V.Read<GoMap, 'type.object'>
-				| V.Read<GoMap, 'type.parenthesized'>
-				| V.Read<GoMap, 'type.pointer'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>;
 			readonly $forms:
@@ -5390,7 +5505,7 @@ export interface GoMap extends V.GrammarMap {
 							readonly type:
 								| V.Read<GoMap, 'identifier'>
 								| V.Read<GoMap, 'identifier.qualified'>
-								| V.Read<GoMap, 'type.generic'>;
+								| V.Read<GoMap, 'type.expression.instantiation'>;
 						}
 				  >
 				| V.Form<
@@ -5400,12 +5515,13 @@ export interface GoMap extends V.GrammarMap {
 							readonly type:
 								| V.Read<GoMap, 'identifier'>
 								| V.Read<GoMap, 'identifier.qualified'>
-								| V.Read<GoMap, 'type.array'>
-								| V.Read<GoMap, 'type.function'>
-								| V.Read<GoMap, 'type.generic'>
-								| V.Read<GoMap, 'type.object'>
-								| V.Read<GoMap, 'type.parenthesized'>
-								| V.Read<GoMap, 'type.pointer'>
+								| V.Read<GoMap, 'type.expression.collection.list'>
+								| V.Read<GoMap, 'type.expression.collection.list.sized'>
+								| V.Read<GoMap, 'type.expression.collection.object'>
+								| V.Read<GoMap, 'type.expression.function'>
+								| V.Read<GoMap, 'type.expression.instantiation'>
+								| V.Read<GoMap, 'type.expression.parenthesized'>
+								| V.Read<GoMap, 'type.expression.reference'>
 								| V.Unmapped<'go:interface_type_group'>
 								| V.Unmapped<'go:map_type'>;
 						}
@@ -5426,8 +5542,6 @@ export interface GoMap extends V.GrammarMap {
 		{
 			readonly 'clause.bounds': TSKindId.TypeConstraint;
 			readonly 'clause.case.switch': TSKindId.DefaultCase | TSKindId.ExpressionCase | TSKindId.TypeCase;
-			readonly 'clause.import': TSKindId.ImportSpec;
-			readonly 'clause.import.alias': TSKindId.ImportSpec;
 			readonly 'clause.import.wildcard': TSKindId.ImportSpec;
 			readonly 'comment.block': TSKindId.CommentArm2;
 			readonly 'comment.line': TSKindId.CommentArm1;
@@ -5439,6 +5553,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'declaration.function.private': TSKindId.FunctionDeclaration;
 			readonly 'declaration.function.public': TSKindId.FunctionDeclaration;
 			readonly 'declaration.function.signature': TSKindId.FunctionDeclaration;
+			readonly 'declaration.import.namespace': TSKindId.ImportSpec;
 			readonly 'declaration.member.field': TSKindId.FieldDeclaration;
 			readonly 'declaration.member.field.private': TSKindId.FieldDeclaration;
 			readonly 'declaration.member.field.public': TSKindId.FieldDeclaration;
@@ -5571,21 +5686,20 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'statement.loop.for_each': TSKindId.ForStatement;
 			readonly 'statement.return': TSKindId.ReturnStatement;
 			readonly 'statement.switch': TSKindId.ExpressionSwitchStatement | TSKindId.TypeSwitchStatement;
-			readonly 'type.array': TSKindId.ArrayType | TSKindId.ImplicitLengthArrayType | TSKindId.SliceType;
-			readonly 'type.function': TSKindId.FunctionType;
-			readonly 'type.generic': TSKindId.GenericType;
-			readonly 'type.object': TSKindId.StructType;
-			readonly 'type.parenthesized': TSKindId.ParenthesizedType;
-			readonly 'type.pointer': 268 | TSKindId.PointerType;
+			readonly 'type.expression.collection.list': TSKindId.ImplicitLengthArrayType | TSKindId.SliceType;
+			readonly 'type.expression.collection.list.sized': TSKindId.ArrayType;
+			readonly 'type.expression.collection.object': TSKindId.StructType;
+			readonly 'type.expression.function': TSKindId.FunctionType;
+			readonly 'type.expression.instantiation': TSKindId.GenericType;
+			readonly 'type.expression.parenthesized': TSKindId.ParenthesizedType;
+			readonly 'type.expression.reference': TSKindId.PointerType;
 		},
 		T.BoundByKindId,
 		T.ParsedByKindId
 	>;
-	readonly flags: {
+	readonly modifiers: {
 		readonly 'clause.bounds': never;
 		readonly 'clause.case.switch': never;
-		readonly 'clause.import': never;
-		readonly 'clause.import.alias': never;
 		readonly 'clause.import.wildcard': never;
 		readonly 'comment.block': never;
 		readonly 'comment.line': never;
@@ -5597,6 +5711,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.function.private': never;
 		readonly 'declaration.function.public': never;
 		readonly 'declaration.function.signature': never;
+		readonly 'declaration.import.namespace': never;
 		readonly 'declaration.member.field': never;
 		readonly 'declaration.member.field.private': never;
 		readonly 'declaration.member.field.public': never;
@@ -5702,20 +5817,22 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'statement.loop.for_each': never;
 		readonly 'statement.return': never;
 		readonly 'statement.switch': never;
-		readonly 'type.array': never;
-		readonly 'type.function': never;
-		readonly 'type.generic': never;
-		readonly 'type.object': never;
-		readonly 'type.parenthesized': never;
-		readonly 'type.pointer': never;
+		readonly 'type.expression.collection.list': never;
+		readonly 'type.expression.collection.list.sized': never;
+		readonly 'type.expression.collection.object': never;
+		readonly 'type.expression.function': never;
+		readonly 'type.expression.instantiation': never;
+		readonly 'type.expression.parenthesized': never;
+		readonly 'type.expression.reference': never;
 	};
 	readonly facts: {};
 	readonly decided: {
-		readonly 'clause.import.wildcard': { readonly path: 'literal.string' };
+		readonly 'clause.import.wildcard': { readonly module: 'literal.string' };
 		readonly 'declaration.function': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.function.private': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.function.public': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.function.signature': { readonly typeParameters: 'declaration.type_parameter' };
+		readonly 'declaration.import.namespace': { readonly module: 'literal.string' };
 		readonly 'declaration.member.field': { readonly tag: 'literal.string' };
 		readonly 'declaration.member.field.private': { readonly tag: 'literal.string' };
 		readonly 'declaration.member.field.public': { readonly tag: 'literal.string' };
@@ -5727,13 +5844,13 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.type_alias.private': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.type_alias.public': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type_parameter': { readonly bounds: 'clause.bounds' };
-		readonly 'expression.collection.list': { readonly type: 'type.array' };
-		readonly 'type.generic': { readonly type: 'identifier.qualified' };
+		readonly 'expression.call.member': { readonly callee: 'expression.member' };
+		readonly 'type.expression.instantiation': { readonly type: 'identifier.qualified' };
 	};
 	readonly narrowings: {};
 	readonly tails: {
 		readonly 'clause.import.wildcard': {
-			readonly path: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
+			readonly module: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 		};
 		readonly 'declaration.function': {
 			readonly parameters: {
@@ -5744,12 +5861,13 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.function.private': {
@@ -5761,12 +5879,13 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.function.public': {
@@ -5778,12 +5897,13 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.function.signature': {
@@ -5795,48 +5915,56 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
+		};
+		readonly 'declaration.import.namespace': {
+			readonly module: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
+			readonly name: { readonly 'pattern.wildcard': 'wildcard' };
 		};
 		readonly 'declaration.member.field': {
 			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.member.field.private': {
 			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.member.field.public': {
 			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.member.method': {
@@ -5852,12 +5980,13 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.member.method.private': {
@@ -5873,12 +6002,13 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.member.method.public': {
@@ -5894,12 +6024,13 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.member.method.signature': {
@@ -5911,34 +6042,37 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.parameter': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'declaration.parameter.variadic': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'element.pair': {
@@ -9013,36 +9147,103 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.call': {
+			readonly callee: {
+				readonly 'expression.binary.arithmetic.add': 'add';
+				readonly 'expression.binary.arithmetic.divide': 'divide';
+				readonly 'expression.binary.arithmetic.modulo': 'modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.cast': 'cast';
+				readonly 'expression.cast.conversion': 'conversion';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.map': 'map';
+				readonly 'expression.collection.struct': 'struct';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.reference': 'reference';
+				readonly 'expression.slice': 'slice';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary': 'unary';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.deref': 'deref';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.raw': 'raw';
+			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'expression.call.member': {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'expression.cast.conversion': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+			};
+		};
+		readonly 'expression.collection.list': {
+			readonly type: {
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+			};
+		};
+		readonly 'expression.collection.struct': {
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'expression.function': {
@@ -9054,12 +9255,13 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 		readonly 'expression.parenthesized': {
@@ -9512,15 +9714,28 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'raw';
 			};
 		};
-		readonly 'type.array': {
+		readonly 'type.expression.collection.list': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+			};
+		};
+		readonly 'type.expression.collection.list.sized': {
+			readonly element: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 			readonly length: {
 				readonly 'expression.binary.arithmetic.add': 'add';
@@ -9574,44 +9789,47 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'raw';
 			};
 		};
-		readonly 'type.function': {
+		readonly 'type.expression.function': {
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 			};
 		};
-		readonly 'type.generic': {
+		readonly 'type.expression.instantiation': {
 			readonly type: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
-		readonly 'type.parenthesized': {
+		readonly 'type.expression.parenthesized': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
-		readonly 'type.pointer': {
+		readonly 'type.expression.reference': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.function': 'function';
-				readonly 'type.generic': 'generic';
-				readonly 'type.object': 'object';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.pointer': 'pointer';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
 			};
 		};
 	};

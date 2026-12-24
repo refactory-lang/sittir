@@ -4,15 +4,16 @@
 use crate::render::SourceTable;
 use crate::slot::{NodeIdOrCoordinate, NodeIdOrOwnedCoordinate};
 
-/// The levels a writer has open: how many; for each, how many further
-/// opens asked for it at the position it opened (an open while armed:
-/// depth is one fact per position, so those merge into it, and their
-/// closes unwind first); and whether the last open has had no text since
-/// (armed).
+/// The levels a writer has open: for each, how many further opens asked for
+/// it at the position it opened (an open while armed: depth is one fact per
+/// position, so those merge into it, and their closes unwind first); how
+/// many of them opened before the render wrote anything, which indent
+/// nothing, since what is rendered starts there; and whether the last open
+/// has had no text since (armed).
 #[derive(Debug, Default)]
 pub(super) struct Levels {
-    depth: usize,
     merged: Vec<usize>,
+    at_start: usize,
     armed: bool,
 }
 
@@ -25,7 +26,7 @@ pub(super) enum Closed {
 
 impl Levels {
     pub(super) fn depth(&self) -> usize {
-        self.depth
+        self.merged.len() - self.at_start
     }
 
     pub(super) fn armed(&self) -> bool {
@@ -37,16 +38,19 @@ impl Levels {
         std::mem::replace(&mut self.armed, armed)
     }
 
-    /// Opens a level, or merges into the innermost one while it is armed.
-    pub(super) fn open(&mut self) {
+    /// Opens a level, or merges into the innermost one while it is armed;
+    /// `written` tells whether the render has written anything before it.
+    pub(super) fn open(&mut self, written: bool) {
         if self.armed {
             if let Some(merged) = self.merged.last_mut() {
                 *merged += 1;
                 return;
             }
         }
-        self.depth += 1;
         self.merged.push(0);
+        if !written {
+            self.at_start = self.merged.len();
+        }
         self.armed = true;
     }
 
@@ -58,7 +62,7 @@ impl Levels {
             return Closed::Merged;
         }
         self.merged.pop();
-        self.depth = self.depth.saturating_sub(1);
+        self.at_start = self.at_start.min(self.merged.len());
         Closed::Level { armed: self.arm(false) }
     }
 }
@@ -93,7 +97,7 @@ impl Depth {
             let moved = sources.map_or(0, |sources| sources.depth_move(held.node.at()));
             for _ in 0..moved.unsigned_abs() {
                 if moved > 0 {
-                    self.levels.open();
+                    self.levels.open(true);
                 } else {
                     let _ = self.levels.close();
                 }

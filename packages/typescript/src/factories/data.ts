@@ -10,6 +10,7 @@ import {
 	wrapHoistedEach,
 	isNodeOfKind,
 	hydrateStored,
+	refuseLoneDelimiter,
 	describeValue,
 	blankArmStored,
 	toElement,
@@ -113,27 +114,27 @@ export function buildExportClause$data(
 
 export function buildExportSpecifier$data(
 	config: T.ExportSpecifier.Config
-): Pick<T.ExportSpecifier, '_type_keyword' | '_name' | '_alias'> {
-	const _type_keyword = kindIdStorage<NonNullable<T.ExportSpecifier['_type_keyword']>>(config.typeKeyword);
+): Pick<T.ExportSpecifier, '_type_only' | '_name' | '_alias'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = kindIdStorage<NonNullable<T.ExportSpecifier['_name']>>(config.name);
 	const _alias = kindIdStorage<NonNullable<T.ExportSpecifier['_alias']>>(config.alias);
-	return { _type_keyword, _name, _alias } as unknown as Pick<T.ExportSpecifier, '_type_keyword' | '_name' | '_alias'>;
+	return { _type_only, _name, _alias } as unknown as Pick<T.ExportSpecifier, '_type_only' | '_name' | '_alias'>;
 }
 
 export function buildImportStatement$data(
 	config: T.ImportStatement.Config,
 	options: T.ImportStatement.Options | undefined
-): Pick<T.ImportStatement, '_type_keyword' | '_from_clause' | '_import_attribute' | '_terminator'> {
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportStatement['_type_keyword']>>(config.typeKeyword);
-	const _from_clause = config.fromClause;
-	const _import_attribute = config.importAttribute;
+): Pick<T.ImportStatement, '_type_only' | '_module_specifier' | '_attributes' | '_terminator'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _module_specifier = config.moduleSpecifier;
+	const _attributes = config.attributes;
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
 	]);
-	return { _type_keyword, _from_clause, _import_attribute, _terminator } as unknown as Pick<
+	return { _type_only, _module_specifier, _attributes, _terminator } as unknown as Pick<
 		T.ImportStatement,
-		'_type_keyword' | '_from_clause' | '_import_attribute' | '_terminator'
+		'_type_only' | '_module_specifier' | '_attributes' | '_terminator'
 	>;
 }
 
@@ -158,19 +159,18 @@ export function buildNamedImports$data(
 
 export function buildImportAttribute$data(
 	config: T.ImportAttribute.Config,
-	buildObject: (...args: any[]) => Admit<T.Object>
-): Pick<T.ImportAttribute, '_attribute_kind' | '_object'> {
-	const _attribute_kind = kindIdStorage<NonNullable<T.ImportAttribute['_attribute_kind']>>(config.attributeKind);
-	const _object = orDefault(
-		wrapHoisted(
-			config.object,
-			(v: readonly never[]) =>
-				v.length === 0 ? buildObject() : (buildObject as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.Object
-		),
-		() => buildObject()
+	buildImportAttributeElements: (...args: any[]) => Admit<T.ImportAttributeElements>
+): Pick<T.ImportAttribute, '_operator' | '_elements'> {
+	const _operator = kindIdStorage<NonNullable<T.ImportAttribute['_operator']>>(config.operator);
+	const _elements = wrapHoisted(
+		config.elements,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildImportAttributeElements as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.ImportAttributeElements
 	);
-	return { _attribute_kind, _object } as unknown as Pick<T.ImportAttribute, '_attribute_kind' | '_object'>;
+	return { _operator, _elements } as unknown as Pick<T.ImportAttribute, '_operator' | '_elements'>;
 }
 
 export function buildExpressionStatement$data(
@@ -470,40 +470,32 @@ export function buildYieldExpression$data(
 	return { _expression } as unknown as Pick<T.YieldExpression, '_expression'>;
 }
 
-export function buildObject$data(
-	children: Admit<((T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier) | null)[]>
-): Pick<T.Object, '_properties'> {
-	const _properties = admitHoles(
-		rejectBareText(children, 'Object.properties', 'buildIdentifier(\u2026)'),
-		'Object.properties'
-	);
+export function buildObject$data(value: Admit<T.ObjectProperties> | undefined): Pick<T.Object, '_properties'> {
+	const _properties = hydrateStored(value);
 	return { _properties } as unknown as Pick<T.Object, '_properties'>;
 }
 
 export function buildObjectPattern$data(
-	children: Admit<((T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier) | null)[]>
+	value: Admit<T.ObjectPatternProperties> | undefined
 ): Pick<T.ObjectPattern, '_properties'> {
-	const _properties = admitHoles(
-		rejectBareText(children, 'ObjectPattern.properties', 'buildIdentifier(\u2026)'),
-		'ObjectPattern.properties'
-	);
+	const _properties = hydrateStored(value);
 	return { _properties } as unknown as Pick<T.ObjectPattern, '_properties'>;
 }
 
 export function buildAssignmentPattern$data(
 	config: T.AssignmentPattern.Config
-): Pick<T.AssignmentPattern, '_left' | '_right'> {
-	const _left = config.left;
-	const _right = kindIdStorage<NonNullable<T.AssignmentPattern['_right']>>(config.right);
-	return { _left, _right } as unknown as Pick<T.AssignmentPattern, '_left' | '_right'>;
+): Pick<T.AssignmentPattern, '_name' | '_default'> {
+	const _name = config.name;
+	const _default = kindIdStorage<NonNullable<T.AssignmentPattern['_default']>>(config.default);
+	return { _name, _default } as unknown as Pick<T.AssignmentPattern, '_name' | '_default'>;
 }
 
 export function buildObjectAssignmentPattern$data(
 	config: T.ObjectAssignmentPattern.Config
-): Pick<T.ObjectAssignmentPattern, '_left' | '_right'> {
-	const _left = config.left;
-	const _right = kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_right']>>(config.right);
-	return { _left, _right } as unknown as Pick<T.ObjectAssignmentPattern, '_left' | '_right'>;
+): Pick<T.ObjectAssignmentPattern, '_name' | '_default'> {
+	const _name = config.name;
+	const _default = kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_default']>>(config.default);
+	return { _name, _default } as unknown as Pick<T.ObjectAssignmentPattern, '_name' | '_default'>;
 }
 
 export function buildArray$data(
@@ -533,9 +525,9 @@ export function buildClass$data(
 	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
 	buildClassHeritage: (...args: any[]) => Admit<T.ClassHeritage>,
 	buildClassBody: (...args: any[]) => Admit<T.ClassBody>
-): Pick<T.Class, '_decorator' | '_name' | '_type_parameters' | '_heritage' | '_body'> {
-	const _decorator = listStorage<NonNullable<T.Class['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+): Pick<T.Class, '_attributes' | '_name' | '_type_parameters' | '_heritage' | '_body'> {
+	const _attributes = listStorage<NonNullable<T.Class['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -562,9 +554,9 @@ export function buildClass$data(
 		),
 		() => buildClassBody()
 	);
-	return { _decorator, _name, _type_parameters, _heritage, _body } as unknown as Pick<
+	return { _attributes, _name, _type_parameters, _heritage, _body } as unknown as Pick<
 		T.Class,
-		'_decorator' | '_name' | '_type_parameters' | '_heritage' | '_body'
+		'_attributes' | '_name' | '_type_parameters' | '_heritage' | '_body'
 	>;
 }
 
@@ -576,9 +568,9 @@ export function buildClassDeclaration$data(
 	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
 	buildClassHeritage: (...args: any[]) => Admit<T.ClassHeritage>,
 	buildClassBody: (...args: any[]) => Admit<T.ClassBody>
-): Pick<T.ClassDeclaration, '_decorator' | '_name' | '_type_parameters' | '_heritage' | '_body' | '_terminator'> {
-	const _decorator = listStorage<NonNullable<T.ClassDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+): Pick<T.ClassDeclaration, '_attributes' | '_name' | '_type_parameters' | '_heritage' | '_body' | '_terminator'> {
+	const _attributes = listStorage<NonNullable<T.ClassDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -609,9 +601,9 @@ export function buildClassDeclaration$data(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
-	return { _decorator, _name, _type_parameters, _heritage, _body, _terminator } as unknown as Pick<
+	return { _attributes, _name, _type_parameters, _heritage, _body, _terminator } as unknown as Pick<
 		T.ClassDeclaration,
-		'_decorator' | '_name' | '_type_parameters' | '_heritage' | '_body' | '_terminator'
+		'_attributes' | '_name' | '_type_parameters' | '_heritage' | '_body' | '_terminator'
 	>;
 }
 
@@ -783,8 +775,8 @@ export function buildNewExpression$data(
 	config: T.NewExpression.Config,
 	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
 	buildTypes: (...args: any[]) => Admit<T.Types>
-): Pick<T.NewExpression, '_function' | '_type_arguments' | '_arguments'> {
-	const _function = kindIdStorage<NonNullable<T.NewExpression['_function']>>(config.function);
+): Pick<T.NewExpression, '_callee' | '_type_arguments' | '_arguments'> {
+	const _callee = kindIdStorage<NonNullable<T.NewExpression['_callee']>>(config.callee);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -798,9 +790,9 @@ export function buildNewExpression$data(
 		TSKindId.TypeArguments
 	);
 	const _arguments = config.arguments;
-	return { _function, _type_arguments, _arguments } as unknown as Pick<
+	return { _callee, _type_arguments, _arguments } as unknown as Pick<
 		T.NewExpression,
-		'_function' | '_type_arguments' | '_arguments'
+		'_callee' | '_type_arguments' | '_arguments'
 	>;
 }
 
@@ -1015,20 +1007,10 @@ export function buildArguments$data(
 }
 
 export function buildDecorator$data(
-	value: Admit<
-		T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-	>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
 ): Pick<T.Decorator, '_expression'> {
 	const _expression = value;
 	return { _expression } as unknown as Pick<T.Decorator, '_expression'>;
-}
-
-export function buildDecoratorMemberExpression$data(
-	config: T.DecoratorMemberExpression.Config
-): Pick<T.DecoratorMemberExpression, '_object' | '_property'> {
-	const _object = kindIdStorage<NonNullable<T.DecoratorMemberExpression['_object']>>(config.object);
-	const _property = config.property;
-	return { _object, _property } as unknown as Pick<T.DecoratorMemberExpression, '_object' | '_property'>;
 }
 
 export function buildDecoratorCallExpression$data(
@@ -1175,29 +1157,18 @@ export function buildFunctionSignature$data(
 }
 
 export function buildDecoratorParenthesizedExpression$data(
-	value: Admit<T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression>
+	value: Admit<T.Expression | T.SequenceExpression>
 ): Pick<T.DecoratorParenthesizedExpression, '_expression'> {
-	const _expression = value;
+	const _expression = kindIdStorage<NonNullable<T.DecoratorParenthesizedExpression['_expression']>>(value);
 	return { _expression } as unknown as Pick<T.DecoratorParenthesizedExpression, '_expression'>;
 }
 
 export function buildTypeAssertion$data(
-	config: T.TypeAssertion.Config,
-	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
-	buildTypes: (...args: any[]) => Admit<T.Types>
-): Pick<T.TypeAssertion, '_type_arguments' | '_expression'> {
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.Types)
-					? (v as never)
-					: (buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
-	);
+	config: T.TypeAssertion.Config
+): Pick<T.TypeAssertion, '_type' | '_expression'> {
+	const _type = kindIdStorage<NonNullable<T.TypeAssertion['_type']>>(config.type);
 	const _expression = kindIdStorage<NonNullable<T.TypeAssertion['_expression']>>(config.expression);
-	return { _type_arguments, _expression } as unknown as Pick<T.TypeAssertion, '_type_arguments' | '_expression'>;
+	return { _type, _expression } as unknown as Pick<T.TypeAssertion, '_type' | '_expression'>;
 }
 
 export function buildAsExpression$data(config: T.AsExpression.Config): Pick<T.AsExpression, '_expression' | '_type'> {
@@ -1231,14 +1202,6 @@ export function buildInstantiationExpression$data(
 		TSKindId.TypeArguments
 	);
 	return { _function, _type_arguments } as unknown as Pick<T.InstantiationExpression, '_function' | '_type_arguments'>;
-}
-
-export function buildImportRequireClause$data(
-	config: T.ImportRequireClause.Config
-): Pick<T.ImportRequireClause, '_name' | '_source'> {
-	const _name = config.name;
-	const _source = config.source;
-	return { _name, _source } as unknown as Pick<T.ImportRequireClause, '_name' | '_source'>;
 }
 
 export function buildExtendsClause$data(
@@ -1275,7 +1238,7 @@ export function buildImplementsClause$data(children: NonEmptyArgs<Admit<T.Type>>
 }
 
 export function buildAmbientDeclaration$data(
-	value: Admit<T.Declaration | T.AmbientDeclarationGlobal | T.AmbientDeclarationModule>
+	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal>
 ): Pick<T.AmbientDeclaration, '_content'> {
 	const _content = value;
 	return { _content } as unknown as Pick<T.AmbientDeclaration, '_content'>;
@@ -1288,9 +1251,9 @@ export function buildAbstractClassDeclaration$data(
 	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
 	buildClassHeritage: (...args: any[]) => Admit<T.ClassHeritage>,
 	buildClassBody: (...args: any[]) => Admit<T.ClassBody>
-): Pick<T.AbstractClassDeclaration, '_decorator' | '_name' | '_type_parameters' | '_heritage' | '_body'> {
-	const _decorator = listStorage<NonNullable<T.AbstractClassDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+): Pick<T.AbstractClassDeclaration, '_attributes' | '_name' | '_type_parameters' | '_heritage' | '_body'> {
+	const _attributes = listStorage<NonNullable<T.AbstractClassDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -1317,9 +1280,9 @@ export function buildAbstractClassDeclaration$data(
 		),
 		() => buildClassBody()
 	);
-	return { _decorator, _name, _type_parameters, _heritage, _body } as unknown as Pick<
+	return { _attributes, _name, _type_parameters, _heritage, _body } as unknown as Pick<
 		T.AbstractClassDeclaration,
-		'_decorator' | '_name' | '_type_parameters' | '_heritage' | '_body'
+		'_attributes' | '_name' | '_type_parameters' | '_heritage' | '_body'
 	>;
 }
 
@@ -1333,19 +1296,6 @@ export function buildInternalModule$data(config: T.InternalModule.Config): Pick<
 	const _name = config.name;
 	const _body = config.body;
 	return { _name, _body } as unknown as Pick<T.InternalModule, '_name' | '_body'>;
-}
-
-export function buildImportAlias$data(
-	config: T.ImportAlias.Config,
-	options: T.ImportAlias.Options | undefined
-): Pick<T.ImportAlias, '_name' | '_value' | '_terminator'> {
-	const _name = config.name;
-	const _value = config.value;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAlias['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
-	return { _name, _value, _terminator } as unknown as Pick<T.ImportAlias, '_name' | '_value' | '_terminator'>;
 }
 
 export function buildInterfaceDeclaration$data(
@@ -1461,10 +1411,10 @@ export function buildRequiredParameter$data(
 	buildTypeAnnotation: (...args: any[]) => Admit<T.TypeAnnotation>
 ): Pick<
 	T.RequiredParameter,
-	'_decorator' | '_accessibility_modifier' | '_override' | '_readonly' | '_name' | '_type' | '_value'
+	'_attributes' | '_accessibility_modifier' | '_override' | '_readonly' | '_name' | '_type' | '_value'
 > {
-	const _decorator = listStorage<NonNullable<T.RequiredParameter['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.RequiredParameter['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.RequiredParameter['_accessibility_modifier']>>(
 		config.accessibilityModifier
@@ -1474,9 +1424,9 @@ export function buildRequiredParameter$data(
 	const _name = config.name;
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = kindIdStorage<NonNullable<T.RequiredParameter['_value']>>(config.value);
-	return { _decorator, _accessibility_modifier, _override, _readonly, _name, _type, _value } as unknown as Pick<
+	return { _attributes, _accessibility_modifier, _override, _readonly, _name, _type, _value } as unknown as Pick<
 		T.RequiredParameter,
-		'_decorator' | '_accessibility_modifier' | '_override' | '_readonly' | '_name' | '_type' | '_value'
+		'_attributes' | '_accessibility_modifier' | '_override' | '_readonly' | '_name' | '_type' | '_value'
 	>;
 }
 
@@ -1486,10 +1436,10 @@ export function buildOptionalParameter$data(
 	buildTypeAnnotation: (...args: any[]) => Admit<T.TypeAnnotation>
 ): Pick<
 	T.OptionalParameter,
-	'_decorator' | '_accessibility_modifier' | '_override' | '_readonly' | '_name' | '_type' | '_value'
+	'_attributes' | '_accessibility_modifier' | '_override' | '_readonly' | '_name' | '_type' | '_value'
 > {
-	const _decorator = listStorage<NonNullable<T.OptionalParameter['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.OptionalParameter['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.OptionalParameter['_accessibility_modifier']>>(
 		config.accessibilityModifier
@@ -1499,25 +1449,10 @@ export function buildOptionalParameter$data(
 	const _name = kindIdStorage<NonNullable<T.OptionalParameter['_name']>>(config.name);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = kindIdStorage<NonNullable<T.OptionalParameter['_value']>>(config.value);
-	return { _decorator, _accessibility_modifier, _override, _readonly, _name, _type, _value } as unknown as Pick<
+	return { _attributes, _accessibility_modifier, _override, _readonly, _name, _type, _value } as unknown as Pick<
 		T.OptionalParameter,
-		'_decorator' | '_accessibility_modifier' | '_override' | '_readonly' | '_name' | '_type' | '_value'
+		'_attributes' | '_accessibility_modifier' | '_override' | '_readonly' | '_name' | '_type' | '_value'
 	>;
-}
-
-export function buildOmittingTypeAnnotation$data(value: Admit<T.Type>): Pick<T.OmittingTypeAnnotation, '_type'> {
-	const _type = kindIdStorage<NonNullable<T.OmittingTypeAnnotation['_type']>>(value);
-	return { _type } as unknown as Pick<T.OmittingTypeAnnotation, '_type'>;
-}
-
-export function buildAddingTypeAnnotation$data(value: Admit<T.Type>): Pick<T.AddingTypeAnnotation, '_type'> {
-	const _type = kindIdStorage<NonNullable<T.AddingTypeAnnotation['_type']>>(value);
-	return { _type } as unknown as Pick<T.AddingTypeAnnotation, '_type'>;
-}
-
-export function buildOptingTypeAnnotation$data(value: Admit<T.Type>): Pick<T.OptingTypeAnnotation, '_type'> {
-	const _type = kindIdStorage<NonNullable<T.OptingTypeAnnotation['_type']>>(value);
-	return { _type } as unknown as Pick<T.OptingTypeAnnotation, '_type'>;
 }
 
 export function buildTypeAnnotation$data(value: Admit<T.Type>): Pick<T.TypeAnnotation, '_type'> {
@@ -1525,44 +1460,11 @@ export function buildTypeAnnotation$data(value: Admit<T.Type>): Pick<T.TypeAnnot
 	return { _type } as unknown as Pick<T.TypeAnnotation, '_type'>;
 }
 
-export function buildTypeQueryMemberExpressionInTypeAnnotation$data(
-	config: T.TypeQueryMemberExpressionInTypeAnnotation.Config
-): Pick<T.TypeQueryMemberExpressionInTypeAnnotation, '_object' | '_property'> {
-	const _object = kindIdStorage<NonNullable<T.TypeQueryMemberExpressionInTypeAnnotation['_object']>>(config.object);
-	const _property = config.property;
-	return { _object, _property } as unknown as Pick<
-		T.TypeQueryMemberExpressionInTypeAnnotation,
-		'_object' | '_property'
-	>;
-}
-
-export function buildTypeQueryCallExpressionInTypeAnnotation$data(
-	config: T.TypeQueryCallExpressionInTypeAnnotation.Config,
-	buildArguments: (...args: any[]) => Admit<T.Arguments>
-): Pick<T.TypeQueryCallExpressionInTypeAnnotation, '_function' | '_arguments'> {
-	const _function = kindIdStorage<NonNullable<T.TypeQueryCallExpressionInTypeAnnotation['_function']>>(config.function);
-	const _arguments = orDefault(
-		wrapHoisted(
-			config.arguments,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildArguments()
-					: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.Arguments
-		),
-		() => buildArguments()
-	);
-	return { _function, _arguments } as unknown as Pick<
-		T.TypeQueryCallExpressionInTypeAnnotation,
-		'_function' | '_arguments'
-	>;
-}
-
 export function buildAsserts$data(
 	value: Admit<T.TypePredicate | T.Identifier | TSKindId.This>
-): Pick<T.Asserts, '_value'> {
-	const _value = kindIdStorage<NonNullable<T.Asserts['_value']>>(value);
-	return { _value } as unknown as Pick<T.Asserts, '_value'>;
+): Pick<T.Asserts, '_content'> {
+	const _content = kindIdStorage<NonNullable<T.Asserts['_content']>>(value);
+	return { _content } as unknown as Pick<T.Asserts, '_content'>;
 }
 
 export function buildAssertsAnnotation$data(value: Admit<T.Asserts>): Pick<T.AssertsAnnotation, '_asserts'> {
@@ -1628,7 +1530,7 @@ export function buildConstructorType$data(
 	>;
 }
 
-export function buildTemplateType$data(value: Admit<T.PrimaryType | T.InferType>): Pick<T.TemplateType, '_type'> {
+export function buildTemplateType$data(value: Admit<T.Type>): Pick<T.TemplateType, '_type'> {
 	const _type = kindIdStorage<NonNullable<T.TemplateType['_type']>>(value);
 	return { _type } as unknown as Pick<T.TemplateType, '_type'>;
 }
@@ -1640,22 +1542,22 @@ export function buildTemplateLiteralType$data(
 	return { _elements } as unknown as Pick<T.TemplateLiteralType, '_elements'>;
 }
 
-export function buildInferType$data(config: T.InferType.Config): Pick<T.InferType, '_name' | '_type'> {
+export function buildInferType$data(config: T.InferType.Config): Pick<T.InferType, '_name' | '_bounds'> {
 	const _name = config.name;
-	const _type = kindIdStorage<NonNullable<T.InferType['_type']>>(config.type);
-	return { _name, _type } as unknown as Pick<T.InferType, '_name' | '_type'>;
+	const _bounds = kindIdStorage<NonNullable<T.InferType['_bounds']>>(config.bounds);
+	return { _name, _bounds } as unknown as Pick<T.InferType, '_name' | '_bounds'>;
 }
 
 export function buildConditionalType$data(
 	config: T.ConditionalType.Config
-): Pick<T.ConditionalType, '_left' | '_right' | '_consequence' | '_alternative'> {
-	const _left = kindIdStorage<NonNullable<T.ConditionalType['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.ConditionalType['_right']>>(config.right);
+): Pick<T.ConditionalType, '_check_type' | '_extends_type' | '_consequence' | '_alternative'> {
+	const _check_type = kindIdStorage<NonNullable<T.ConditionalType['_check_type']>>(config.checkType);
+	const _extends_type = kindIdStorage<NonNullable<T.ConditionalType['_extends_type']>>(config.extendsType);
 	const _consequence = kindIdStorage<NonNullable<T.ConditionalType['_consequence']>>(config.consequence);
 	const _alternative = kindIdStorage<NonNullable<T.ConditionalType['_alternative']>>(config.alternative);
-	return { _left, _right, _consequence, _alternative } as unknown as Pick<
+	return { _check_type, _extends_type, _consequence, _alternative } as unknown as Pick<
 		T.ConditionalType,
-		'_left' | '_right' | '_consequence' | '_alternative'
+		'_check_type' | '_extends_type' | '_consequence' | '_alternative'
 	>;
 }
 
@@ -1663,8 +1565,8 @@ export function buildGenericType$data(
 	config: T.GenericType.Config,
 	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
 	buildTypes: (...args: any[]) => Admit<T.Types>
-): Pick<T.GenericType, '_name' | '_type_arguments'> {
-	const _name = config.name;
+): Pick<T.GenericType, '_type' | '_type_arguments'> {
+	const _type = config.type;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -1675,13 +1577,13 @@ export function buildGenericType$data(
 			),
 		TSKindId.TypeArguments
 	);
-	return { _name, _type_arguments } as unknown as Pick<T.GenericType, '_name' | '_type_arguments'>;
+	return { _type, _type_arguments } as unknown as Pick<T.GenericType, '_type' | '_type_arguments'>;
 }
 
-export function buildTypePredicate$data(config: T.TypePredicate.Config): Pick<T.TypePredicate, '_name' | '_type'> {
-	const _name = kindIdStorage<NonNullable<T.TypePredicate['_name']>>(config.name);
+export function buildTypePredicate$data(config: T.TypePredicate.Config): Pick<T.TypePredicate, '_parameter' | '_type'> {
+	const _parameter = kindIdStorage<NonNullable<T.TypePredicate['_parameter']>>(config.parameter);
 	const _type = kindIdStorage<NonNullable<T.TypePredicate['_type']>>(config.type);
-	return { _name, _type } as unknown as Pick<T.TypePredicate, '_name' | '_type'>;
+	return { _parameter, _type } as unknown as Pick<T.TypePredicate, '_parameter' | '_type'>;
 }
 
 export function buildTypePredicateAnnotation$data(
@@ -1715,19 +1617,12 @@ export function buildTypeQuerySubscriptExpression$data(
 	>;
 }
 
-export function buildTypeQueryCallExpression$data(
-	value: Admit<T.Arguments> | undefined
-): Pick<T.TypeQueryCallExpression, '_arguments'> {
-	const _arguments = value;
-	return { _arguments } as unknown as Pick<T.TypeQueryCallExpression, '_arguments'>;
-}
-
 export function buildTypeQueryInstantiationExpression$data(
 	config: T.TypeQueryInstantiationExpression.Config,
 	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
 	buildTypes: (...args: any[]) => Admit<T.Types>
 ): Pick<T.TypeQueryInstantiationExpression, '_function' | '_type_arguments'> {
-	const _function = kindIdStorage<NonNullable<T.TypeQueryInstantiationExpression['_function']>>(config.function);
+	const _function = config.function;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -1748,7 +1643,7 @@ export function buildTypeQuery$data(
 	value: Admit<
 		| T.TypeQuerySubscriptExpression
 		| T.TypeQueryMemberExpression
-		| T.TypeQueryCallExpression
+		| T.ImportType
 		| T.TypeQueryInstantiationExpression
 		| T.Identifier
 		| TSKindId.This
@@ -1758,24 +1653,17 @@ export function buildTypeQuery$data(
 	return { _expression } as unknown as Pick<T.TypeQuery, '_expression'>;
 }
 
-export function buildIndexTypeQuery$data(value: Admit<T.PrimaryType>): Pick<T.IndexTypeQuery, '_type'> {
+export function buildIndexTypeQuery$data(
+	value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>
+): Pick<T.IndexTypeQuery, '_type'> {
 	const _type = kindIdStorage<NonNullable<T.IndexTypeQuery['_type']>>(value);
 	return { _type } as unknown as Pick<T.IndexTypeQuery, '_type'>;
 }
 
-export function buildLookupType$data(config: T.LookupType.Config): Pick<T.LookupType, '_type' | '_index_type'> {
-	const _type = kindIdStorage<NonNullable<T.LookupType['_type']>>(config.type);
+export function buildLookupType$data(config: T.LookupType.Config): Pick<T.LookupType, '_object_type' | '_index_type'> {
+	const _object_type = kindIdStorage<NonNullable<T.LookupType['_object_type']>>(config.objectType);
 	const _index_type = kindIdStorage<NonNullable<T.LookupType['_index_type']>>(config.indexType);
-	return { _type, _index_type } as unknown as Pick<T.LookupType, '_type' | '_index_type'>;
-}
-
-export function buildMappedTypeClause$data(
-	config: T.MappedTypeClause.Config
-): Pick<T.MappedTypeClause, '_name' | '_type' | '_alias'> {
-	const _name = config.name;
-	const _type = kindIdStorage<NonNullable<T.MappedTypeClause['_type']>>(config.type);
-	const _alias = kindIdStorage<NonNullable<T.MappedTypeClause['_alias']>>(config.alias);
-	return { _name, _type, _alias } as unknown as Pick<T.MappedTypeClause, '_name' | '_type' | '_alias'>;
+	return { _object_type, _index_type } as unknown as Pick<T.LookupType, '_object_type' | '_index_type'>;
 }
 
 export function buildLiteralType$data(
@@ -1791,11 +1679,6 @@ export function buildLiteralType$data(
 ): Pick<T.LiteralType, '_content'> {
 	const _content = kindIdStorage<NonNullable<T.LiteralType['_content']>>(value);
 	return { _content } as unknown as Pick<T.LiteralType, '_content'>;
-}
-
-export function buildFlowMaybeType$data(value: Admit<T.PrimaryType>): Pick<T.FlowMaybeType, '_type'> {
-	const _type = kindIdStorage<NonNullable<T.FlowMaybeType['_type']>>(value);
-	return { _type } as unknown as Pick<T.FlowMaybeType, '_type'>;
 }
 
 export function buildParenthesizedType$data(value: Admit<T.Type>): Pick<T.ParenthesizedType, '_type'> {
@@ -1957,9 +1840,23 @@ export function buildConstructSignature$data(
 	>;
 }
 
-export function buildArrayType$data(value: Admit<T.PrimaryType>): Pick<T.ArrayType, '_type'> {
-	const _type = kindIdStorage<NonNullable<T.ArrayType['_type']>>(value);
-	return { _type } as unknown as Pick<T.ArrayType, '_type'>;
+export function buildIndexSignature$data(
+	config: T.IndexSignature.Config,
+	buildTypeAnnotation: (...args: any[]) => Admit<T.TypeAnnotation>
+): Pick<T.IndexSignature, '_readonly' | '_name' | '_index_type' | '_type'> {
+	const _readonly = strictBooleanStorage(config.readonly);
+	const _name = config.name;
+	const _index_type = kindIdStorage<NonNullable<T.IndexSignature['_index_type']>>(config.indexType);
+	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
+	return { _readonly, _name, _index_type, _type } as unknown as Pick<
+		T.IndexSignature,
+		'_readonly' | '_name' | '_index_type' | '_type'
+	>;
+}
+
+export function buildArrayType$data(value: Admit<T.PrimaryType>): Pick<T.ArrayType, '_element'> {
+	const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(value);
+	return { _element } as unknown as Pick<T.ArrayType, '_element'>;
 }
 
 export function buildTupleType$data(
@@ -1969,23 +1866,11 @@ export function buildTupleType$data(
 	return { _tuple_type_members } as unknown as Pick<T.TupleType, '_tuple_type_members'>;
 }
 
-export function buildReadonlyType$data(value: Admit<T.Type>): Pick<T.ReadonlyType, '_type'> {
+export function buildReadonlyType$data(
+	value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>
+): Pick<T.ReadonlyType, '_type'> {
 	const _type = kindIdStorage<NonNullable<T.ReadonlyType['_type']>>(value);
 	return { _type } as unknown as Pick<T.ReadonlyType, '_type'>;
-}
-
-export function buildUnionType$data(config: T.UnionType.Config): Pick<T.UnionType, '_left' | '_right'> {
-	const _left = kindIdStorage<NonNullable<T.UnionType['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.UnionType['_right']>>(config.right);
-	return { _left, _right } as unknown as Pick<T.UnionType, '_left' | '_right'>;
-}
-
-export function buildIntersectionType$data(
-	config: T.IntersectionType.Config
-): Pick<T.IntersectionType, '_left' | '_right'> {
-	const _left = kindIdStorage<NonNullable<T.IntersectionType['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.IntersectionType['_right']>>(config.right);
-	return { _left, _right } as unknown as Pick<T.IntersectionType, '_left' | '_right'>;
 }
 
 export function buildFunctionType$data(
@@ -2132,6 +2017,115 @@ export function buildGetAccessorSignature$data(
 ): Pick<T.GetAccessorSignature, '_type'> {
 	const _type = config.type;
 	return { _type } as unknown as Pick<T.GetAccessorSignature, '_type'>;
+}
+
+export function buildImportAttributeElements$data(
+	elements: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): Pick<T.ImportAttributeElements, '_item' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'ImportAttributeElements.items', 'a built Pair');
+	const _delimiter = options.delimiter;
+	return { _item, _delimiter } as unknown as Pick<T.ImportAttributeElements, '_item' | '_delimiter'>;
+}
+
+export function buildImportTypeAttributes$data(
+	value: Admit<T.ImportAttributeElements> | undefined,
+	options: T.ImportTypeAttributes.Options | undefined
+): Pick<T.ImportTypeAttributes, '_elements' | '_trailing_comma'> {
+	const _elements = hydrateStored(value);
+	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.ImportTypeAttributes['_trailing_comma']>>(
+		blankArmStored(options?.trailingComma),
+		[[',', TSKindId.Comma] as const]
+	);
+	return { _elements, _trailing_comma } as unknown as Pick<T.ImportTypeAttributes, '_elements' | '_trailing_comma'>;
+}
+
+export function buildImportType$data(
+	config: T.ImportType.Config,
+	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
+	buildTypes: (...args: any[]) => Admit<T.Types>
+): Pick<T.ImportType, '_source' | '_attributes' | '_qualifier' | '_type_arguments'> {
+	const _source = config.source;
+	const _attributes = config.attributes;
+	const _qualifier = config.qualifier;
+	const _type_arguments = wrapHoisted(
+		config.typeArguments,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeArguments(
+						isNodeOfKind(v, TSKindId.Types)
+							? (v as never)
+							: (buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeArguments
+	);
+	return { _source, _attributes, _qualifier, _type_arguments } as unknown as Pick<
+		T.ImportType,
+		'_source' | '_attributes' | '_qualifier' | '_type_arguments'
+	>;
+}
+
+export function buildMappedTypeTypeParameter$data(
+	config: T.MappedTypeTypeParameter.Config
+): Pick<T.MappedTypeTypeParameter, '_name' | '_bounds'> {
+	const _name = config.name;
+	const _bounds = kindIdStorage<NonNullable<T.MappedTypeTypeParameter['_bounds']>>(config.bounds);
+	return { _name, _bounds } as unknown as Pick<T.MappedTypeTypeParameter, '_name' | '_bounds'>;
+}
+
+export function buildMappedTypeReadonlyToken$data(
+	value: Admit<TSKindId.Dash | TSKindId.Plus> | undefined
+): Pick<T.MappedTypeReadonlyToken, '_sign'> {
+	const _sign = kindIdStorage<NonNullable<T.MappedTypeReadonlyToken['_sign']>>(value);
+	return { _sign } as unknown as Pick<T.MappedTypeReadonlyToken, '_sign'>;
+}
+
+export function buildMappedTypeQuestionToken$data(
+	value: Admit<TSKindId.Dash | TSKindId.Plus> | undefined
+): Pick<T.MappedTypeQuestionToken, '_sign'> {
+	const _sign = kindIdStorage<NonNullable<T.MappedTypeQuestionToken['_sign']>>(value);
+	return { _sign } as unknown as Pick<T.MappedTypeQuestionToken, '_sign'>;
+}
+
+export function buildMappedType$data(
+	config: T.MappedType.Config,
+	options: T.MappedType.Options | undefined,
+	buildTypeAnnotation: (...args: any[]) => Admit<T.TypeAnnotation>,
+	buildObjectTypeContent: (...args: any[]) => Admit<T.ObjectTypeContent>
+): Pick<
+	T.MappedType,
+	'_readonly_token' | '_type_parameter' | '_name_type' | '_question_token' | '_type' | '_terminator' | '_members'
+> {
+	const _readonly_token = config.readonlyToken;
+	const _type_parameter = config.typeParameter;
+	const _name_type = kindIdStorage<NonNullable<T.MappedType['_name_type']>>(config.nameType);
+	const _question_token = config.questionToken;
+	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.MappedType['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
+	const _members = wrapHoisted(
+		config.members,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.ObjectTypeContent
+	);
+	return {
+		_readonly_token,
+		_type_parameter,
+		_name_type,
+		_question_token,
+		_type,
+		_terminator,
+		_members
+	} as unknown as Pick<
+		T.MappedType,
+		'_readonly_token' | '_type_parameter' | '_name_type' | '_question_token' | '_type' | '_terminator' | '_members'
+	>;
 }
 
 export function buildForBinding$data(
@@ -2533,49 +2527,6 @@ export function buildAmbientDeclarationGlobal$data(
 	return { _body } as unknown as Pick<T.AmbientDeclarationGlobal, '_body'>;
 }
 
-export function buildAmbientDeclarationModule$data(
-	config: T.AmbientDeclarationModule.Config,
-	options: T.AmbientDeclarationModule.Options | undefined
-): Pick<T.AmbientDeclarationModule, '_name' | '_type' | '_terminator'> {
-	const _name = config.name;
-	const _type = kindIdStorage<NonNullable<T.AmbientDeclarationModule['_type']>>(config.type);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.AmbientDeclarationModule['_terminator']>>(
-		options?.terminator,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	return { _name, _type, _terminator } as unknown as Pick<
-		T.AmbientDeclarationModule,
-		'_name' | '_type' | '_terminator'
-	>;
-}
-
-export function buildIndexSignatureColon$data(
-	config: T.IndexSignatureColon.Config
-): Pick<T.IndexSignatureColon, '_sign' | '_readonly' | '_name' | '_index_type' | '_type'> {
-	const _sign = kindIdStorage<NonNullable<T.IndexSignatureColon['_sign']>>(config.sign);
-	const _readonly = strictBooleanStorage(config.readonly);
-	const _name = config.name;
-	const _index_type = kindIdStorage<NonNullable<T.IndexSignatureColon['_index_type']>>(config.indexType);
-	const _type = config.type;
-	return { _sign, _readonly, _name, _index_type, _type } as unknown as Pick<
-		T.IndexSignatureColon,
-		'_sign' | '_readonly' | '_name' | '_index_type' | '_type'
-	>;
-}
-
-export function buildIndexSignatureMappedTypeClause$data(
-	config: T.IndexSignatureMappedTypeClause.Config
-): Pick<T.IndexSignatureMappedTypeClause, '_sign' | '_readonly' | '_mapped_type_clause' | '_type'> {
-	const _sign = kindIdStorage<NonNullable<T.IndexSignatureMappedTypeClause['_sign']>>(config.sign);
-	const _readonly = strictBooleanStorage(config.readonly);
-	const _mapped_type_clause = config.mappedTypeClause;
-	const _type = config.type;
-	return { _sign, _readonly, _mapped_type_clause, _type } as unknown as Pick<
-		T.IndexSignatureMappedTypeClause,
-		'_sign' | '_readonly' | '_mapped_type_clause' | '_type'
-	>;
-}
-
 export function buildImportStatementClauseFrom$data(
 	config: T.ImportStatementClauseFrom.Config,
 	buildImportClause: (...args: any[]) => Admit<T.ImportClause>
@@ -2594,19 +2545,19 @@ export function buildYieldExpressionDelegate$data(
 
 export function buildImportSpecifierName$data(
 	config: T.ImportSpecifierName.Config
-): Pick<T.ImportSpecifierName, '_type_keyword' | '_name'> {
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportSpecifierName['_type_keyword']>>(config.typeKeyword);
+): Pick<T.ImportSpecifierName, '_type_only' | '_name'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = config.name;
-	return { _type_keyword, _name } as unknown as Pick<T.ImportSpecifierName, '_type_keyword' | '_name'>;
+	return { _type_only, _name } as unknown as Pick<T.ImportSpecifierName, '_type_only' | '_name'>;
 }
 
 export function buildImportSpecifierAs$data(
 	config: T.ImportSpecifierAs.Config
-): Pick<T.ImportSpecifierAs, '_type_keyword' | '_name' | '_alias'> {
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportSpecifierAs['_type_keyword']>>(config.typeKeyword);
-	const _name = kindIdStorage<NonNullable<T.ImportSpecifierAs['_name']>>(config.name);
-	const _alias = config.alias;
-	return { _type_keyword, _name, _alias } as unknown as Pick<T.ImportSpecifierAs, '_type_keyword' | '_name' | '_alias'>;
+): Pick<T.ImportSpecifierAs, '_type_only' | '_export' | '_name'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _export = kindIdStorage<NonNullable<T.ImportSpecifierAs['_export']>>(config.export);
+	const _name = config.name;
+	return { _type_only, _export, _name } as unknown as Pick<T.ImportSpecifierAs, '_type_only' | '_export' | '_name'>;
 }
 
 export function buildParenthesizedExpressionTyped$data(
@@ -2654,8 +2605,8 @@ export function buildCallExpressionCall$data(
 	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
 	buildTypes: (...args: any[]) => Admit<T.Types>,
 	buildArguments: (...args: any[]) => Admit<T.Arguments>
-): Pick<T.CallExpressionCall, '_function' | '_type_arguments' | '_arguments'> {
-	const _function = kindIdStorage<NonNullable<T.CallExpressionCall['_function']>>(config.function);
+): Pick<T.CallExpressionCall, '_callee' | '_type_arguments' | '_arguments'> {
+	const _callee = kindIdStorage<NonNullable<T.CallExpressionCall['_callee']>>(config.callee);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -2679,17 +2630,17 @@ export function buildCallExpressionCall$data(
 		),
 		() => buildArguments()
 	);
-	return { _function, _type_arguments, _arguments } as unknown as Pick<
+	return { _callee, _type_arguments, _arguments } as unknown as Pick<
 		T.CallExpressionCall,
-		'_function' | '_type_arguments' | '_arguments'
+		'_callee' | '_type_arguments' | '_arguments'
 	>;
 }
 
 export function buildCallExpressionTemplateCall$data(
 	config: T.CallExpressionTemplateCall.Config,
 	buildTemplateString: (...args: any[]) => Admit<T.TemplateString>
-): Pick<T.CallExpressionTemplateCall, '_function' | '_arguments'> {
-	const _function = kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_function']>>(config.function);
+): Pick<T.CallExpressionTemplateCall, '_callee' | '_arguments'> {
+	const _callee = kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_callee']>>(config.callee);
 	const _arguments = orDefault(
 		wrapHoisted(
 			config.arguments,
@@ -2701,7 +2652,7 @@ export function buildCallExpressionTemplateCall$data(
 		),
 		() => buildTemplateString()
 	);
-	return { _function, _arguments } as unknown as Pick<T.CallExpressionTemplateCall, '_function' | '_arguments'>;
+	return { _callee, _arguments } as unknown as Pick<T.CallExpressionTemplateCall, '_callee' | '_arguments'>;
 }
 
 export function buildCallExpressionMember$data(
@@ -2709,8 +2660,8 @@ export function buildCallExpressionMember$data(
 	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
 	buildTypes: (...args: any[]) => Admit<T.Types>,
 	buildArguments: (...args: any[]) => Admit<T.Arguments>
-): Pick<T.CallExpressionMember, '_function' | '_type_arguments' | '_arguments'> {
-	const _function = kindIdStorage<NonNullable<T.CallExpressionMember['_function']>>(config.function);
+): Pick<T.CallExpressionMember, '_callee' | '_type_arguments' | '_arguments'> {
+	const _callee = kindIdStorage<NonNullable<T.CallExpressionMember['_callee']>>(config.callee);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -2734,9 +2685,9 @@ export function buildCallExpressionMember$data(
 		),
 		() => buildArguments()
 	);
-	return { _function, _type_arguments, _arguments } as unknown as Pick<
+	return { _callee, _type_arguments, _arguments } as unknown as Pick<
 		T.CallExpressionMember,
-		'_function' | '_type_arguments' | '_arguments'
+		'_callee' | '_type_arguments' | '_arguments'
 	>;
 }
 
@@ -2836,12 +2787,12 @@ export function buildExportStatementDefaultFrom$data(
 export function buildExportStatementDefaultDeclaration$data(
 	config: T.ExportStatementDefaultDeclaration.Config,
 	buildDecorator: (...args: any[]) => Admit<T.Decorator>
-): Pick<T.ExportStatementDefaultDeclaration, '_decorator' | '_content'> {
-	const _decorator = listStorage<NonNullable<T.ExportStatementDefaultDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+): Pick<T.ExportStatementDefaultDeclaration, '_attributes' | '_content'> {
+	const _attributes = listStorage<NonNullable<T.ExportStatementDefaultDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _content = config.content;
-	return { _decorator, _content } as unknown as Pick<T.ExportStatementDefaultDeclaration, '_decorator' | '_content'>;
+	return { _attributes, _content } as unknown as Pick<T.ExportStatementDefaultDeclaration, '_attributes' | '_content'>;
 }
 
 export function buildExportStatementDefaultFromStarFrom$data(
@@ -2890,7 +2841,21 @@ export function buildExportStatementDefaultFromClauseFrom$data(
 }
 
 export function buildExportStatementDefaultDeclarationDefaultKw$data(
-	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<
+		| Exclude<
+				T.Declaration,
+				| T.AmbientDeclaration
+				| T.EnumDeclaration
+				| T.ImportAlias
+				| T.InternalModule
+				| T.LexicalDeclaration
+				| T.Module
+				| T.TypeAliasDeclaration
+				| T.UsingDeclaration
+				| T.VariableDeclaration
+		  >
+		| T.ExportStatementDefaultDeclarationDefaultKwValue
+	>
 ): Pick<T.ExportStatementDefaultDeclarationDefaultKw, '_content'> {
 	const _content = value;
 	return { _content } as unknown as Pick<T.ExportStatementDefaultDeclarationDefaultKw, '_content'>;
@@ -3255,6 +3220,36 @@ export function buildMethodSignatureSetter$data(
 	>;
 }
 
+export function buildImportAliasEntityName$data(
+	config: T.ImportAliasEntityName.Config,
+	options: T.ImportAliasEntityName.Options | undefined
+): Pick<T.ImportAliasEntityName, '_name' | '_path' | '_terminator'> {
+	const _name = config.name;
+	const _path = config.path;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasEntityName['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
+	return { _name, _path, _terminator } as unknown as Pick<T.ImportAliasEntityName, '_name' | '_path' | '_terminator'>;
+}
+
+export function buildImportAliasExternalModuleReference$data(
+	config: T.ImportAliasExternalModuleReference.Config,
+	options: T.ImportAliasExternalModuleReference.Options | undefined
+): Pick<T.ImportAliasExternalModuleReference, '_type_only' | '_name' | '_module' | '_terminator'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _name = config.name;
+	const _module = config.module;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasExternalModuleReference['_terminator']>>(
+		options?.terminator,
+		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
+	);
+	return { _type_only, _name, _module, _terminator } as unknown as Pick<
+		T.ImportAliasExternalModuleReference,
+		'_type_only' | '_name' | '_module' | '_terminator'
+	>;
+}
+
 export function buildAbstractMethodSignaturePlain$data(
 	config: T.AbstractMethodSignaturePlain.Config,
 	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
@@ -3354,22 +3349,22 @@ export function buildPublicFieldDefinitionPlain$data(
 	buildTypeAnnotation: (...args: any[]) => Admit<T.TypeAnnotation>
 ): Pick<
 	T.PublicFieldDefinitionPlain,
-	| '_decorator'
-	| '_declare'
+	| '_attributes'
+	| '_ambient'
 	| '_accessibility_modifier'
 	| '_static'
 	| '_abstract'
 	| '_override'
 	| '_readonly'
 	| '_name'
-	| '_optionality'
+	| '_operator'
 	| '_type'
 	| '_value'
 > {
-	const _decorator = listStorage<NonNullable<T.PublicFieldDefinitionPlain['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.PublicFieldDefinitionPlain['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
-	const _declare = strictBooleanStorage(config.declare);
+	const _ambient = strictBooleanStorage(config.ambient);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_accessibility_modifier']>>(
 		config.accessibilityModifier
 	);
@@ -3378,32 +3373,32 @@ export function buildPublicFieldDefinitionPlain$data(
 	const _override = strictBooleanStorage(config.override);
 	const _readonly = strictBooleanStorage(config.readonly);
 	const _name = config.name;
-	const _optionality = kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_optionality']>>(config.optionality);
+	const _operator = kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_operator']>>(config.operator);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_value']>>(config.value);
 	return {
-		_decorator,
-		_declare,
+		_attributes,
+		_ambient,
 		_accessibility_modifier,
 		_static,
 		_abstract,
 		_override,
 		_readonly,
 		_name,
-		_optionality,
+		_operator,
 		_type,
 		_value
 	} as unknown as Pick<
 		T.PublicFieldDefinitionPlain,
-		| '_decorator'
-		| '_declare'
+		| '_attributes'
+		| '_ambient'
 		| '_accessibility_modifier'
 		| '_static'
 		| '_abstract'
 		| '_override'
 		| '_readonly'
 		| '_name'
-		| '_optionality'
+		| '_operator'
 		| '_type'
 		| '_value'
 	>;
@@ -3415,10 +3410,10 @@ export function buildPublicFieldDefinitionAccessor$data(
 	buildTypeAnnotation: (...args: any[]) => Admit<T.TypeAnnotation>
 ): Pick<
 	T.PublicFieldDefinitionAccessor,
-	'_decorator' | '_accessibility_modifier' | '_static' | '_abstract' | '_override' | '_name' | '_type' | '_value'
+	'_attributes' | '_accessibility_modifier' | '_static' | '_abstract' | '_override' | '_name' | '_type' | '_value'
 > {
-	const _decorator = listStorage<NonNullable<T.PublicFieldDefinitionAccessor['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.PublicFieldDefinitionAccessor['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _accessibility_modifier = kindIdStorage<
 		NonNullable<T.PublicFieldDefinitionAccessor['_accessibility_modifier']>
@@ -3430,7 +3425,7 @@ export function buildPublicFieldDefinitionAccessor$data(
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = kindIdStorage<NonNullable<T.PublicFieldDefinitionAccessor['_value']>>(config.value);
 	return {
-		_decorator,
+		_attributes,
 		_accessibility_modifier,
 		_static,
 		_abstract,
@@ -3440,8 +3435,49 @@ export function buildPublicFieldDefinitionAccessor$data(
 		_value
 	} as unknown as Pick<
 		T.PublicFieldDefinitionAccessor,
-		'_decorator' | '_accessibility_modifier' | '_static' | '_abstract' | '_override' | '_name' | '_type' | '_value'
+		'_attributes' | '_accessibility_modifier' | '_static' | '_abstract' | '_override' | '_name' | '_type' | '_value'
 	>;
+}
+
+export function buildPublicFieldDefinitionAccessorDefinite$data(
+	config: T.PublicFieldDefinitionAccessorDefinite.Config,
+	buildDecorator: (...args: any[]) => Admit<T.Decorator>,
+	buildTypeAnnotation: (...args: any[]) => Admit<T.TypeAnnotation>
+): Pick<
+	T.PublicFieldDefinitionAccessorDefinite,
+	'_attributes' | '_accessibility_modifier' | '_override' | '_name' | '_type'
+> {
+	const _attributes = listStorage<NonNullable<T.PublicFieldDefinitionAccessorDefinite['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _accessibility_modifier = kindIdStorage<
+		NonNullable<T.PublicFieldDefinitionAccessorDefinite['_accessibility_modifier']>
+	>(config.accessibilityModifier);
+	const _override = strictBooleanStorage(config.override);
+	const _name = config.name;
+	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
+	return { _attributes, _accessibility_modifier, _override, _name, _type } as unknown as Pick<
+		T.PublicFieldDefinitionAccessorDefinite,
+		'_attributes' | '_accessibility_modifier' | '_override' | '_name' | '_type'
+	>;
+}
+
+export function buildObjectProperties$data(
+	elements: NonEmptyArray<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): Pick<T.ObjectProperties, '_item' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'ObjectProperties.items', 'buildIdentifier(\u2026)');
+	const _delimiter = options.delimiter;
+	return { _item, _delimiter } as unknown as Pick<T.ObjectProperties, '_item' | '_delimiter'>;
+}
+
+export function buildObjectPatternProperties$data(
+	elements: NonEmptyArray<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): Pick<T.ObjectPatternProperties, '_item' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'ObjectPatternProperties.items', 'buildIdentifier(\u2026)');
+	const _delimiter = options.delimiter;
+	return { _item, _delimiter } as unknown as Pick<T.ObjectPatternProperties, '_item' | '_delimiter'>;
 }
 
 export function buildHtmlComment$text(text: string): string {
@@ -3493,10 +3529,10 @@ export function buildReceiverParameterDeclaration$data(
 	buildTypeAnnotation: (...args: any[]) => Admit<T.TypeAnnotation>
 ): Pick<
 	T.ReceiverParameterDeclaration,
-	'_decorator' | '_accessibility_modifier' | '_override' | '_readonly' | '_type' | '_value'
+	'_attributes' | '_accessibility_modifier' | '_override' | '_readonly' | '_type' | '_value'
 > {
-	const _decorator = listStorage<NonNullable<T.ReceiverParameterDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.ReceiverParameterDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.ReceiverParameterDeclaration['_accessibility_modifier']>>(
 		config.accessibilityModifier
@@ -3505,9 +3541,9 @@ export function buildReceiverParameterDeclaration$data(
 	const _readonly = strictBooleanStorage(config.readonly);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = kindIdStorage<NonNullable<T.ReceiverParameterDeclaration['_value']>>(config.value);
-	return { _decorator, _accessibility_modifier, _override, _readonly, _type, _value } as unknown as Pick<
+	return { _attributes, _accessibility_modifier, _override, _readonly, _type, _value } as unknown as Pick<
 		T.ReceiverParameterDeclaration,
-		'_decorator' | '_accessibility_modifier' | '_override' | '_readonly' | '_type' | '_value'
+		'_attributes' | '_accessibility_modifier' | '_override' | '_readonly' | '_type' | '_value'
 	>;
 }
 
@@ -3582,4 +3618,28 @@ export function buildInterfaceBody$data(
 			? (TSKindId.Rbrace as const)
 			: kindIdStorage<NonNullable<T.InterfaceBody['_closing']>>(_pinned.closing);
 	return { _opening, _members, _closing } as unknown as Pick<T.InterfaceBody, '_opening' | '_members' | '_closing'>;
+}
+
+export function buildOrTypeExpression$data(
+	elements: NonEmptyArray<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Leading }
+): Pick<T.OrTypeExpression, '_types' | '_delimiter'> {
+	const _types = rejectBareText(
+		elements,
+		'OrTypeExpression.types',
+		'a built IntersectionType / PrimaryType / ReadonlyType / InferType'
+	);
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('or_type_expression', 'leading');
+	return { _types, _delimiter } as unknown as Pick<T.OrTypeExpression, '_types' | '_delimiter'>;
+}
+
+export function buildAndTypeExpression$data(
+	elements: NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Leading }
+): Pick<T.AndTypeExpression, '_types' | '_delimiter'> {
+	const _types = rejectBareText(elements, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('and_type_expression', 'leading');
+	return { _types, _delimiter } as unknown as Pick<T.AndTypeExpression, '_types' | '_delimiter'>;
 }

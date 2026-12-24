@@ -676,30 +676,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.import.alias.path: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.import.name: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.import.path: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.constant.constSpecGroup: routed, but its interface does not declare it"
   },
   {
@@ -909,14 +885,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "expression.collection.struct.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.collection.struct.type: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1164,7 +1132,7 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.function.result: routed, but its interface does not declare it"
+    "message": "type.expression.collection.object.fieldDeclarationList: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1172,7 +1140,7 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.object.fieldDeclarationList: routed, but its interface does not declare it"
+    "message": "type.expression.function.result: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1292,7 +1260,7 @@
     "canProceed": true,
     "ownerKind": "composite_literal",
     "slotName": "type",
-    "message": "type.array: nothing picks among slice_type, implicit_length_array_type in composite_literal's slot type"
+    "message": "type.expression.collection.list: nothing picks among slice_type, implicit_length_array_type in composite_literal's slot type"
   },
   {
     "scope": "grammar",
@@ -1921,6 +1889,15 @@
     "code": "portable-value-undecided",
     "severity": "warning",
     "canProceed": true,
+    "slotName": "callee integer",
+    "message": "expression.call: a callee integer value builds as any of imaginary_literal_arm1, int_literal_arm1, int_literal_arm4, int_literal_arm5, and the grammar declares no default arm among them"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-value-undecided",
+    "severity": "warning",
+    "canProceed": true,
     "slotName": "operand integer",
     "message": "expression.cast: a operand integer value builds as any of imaginary_literal_arm1, int_literal_arm1, int_literal_arm4, int_literal_arm5, and the grammar declares no default arm among them"
   },
@@ -2210,7 +2187,7 @@
     "severity": "warning",
     "canProceed": true,
     "slotName": "length integer",
-    "message": "type.array: a length integer value builds as any of imaginary_literal_arm1, int_literal_arm1, int_literal_arm4, int_literal_arm5, and the grammar declares no default arm among them"
+    "message": "type.expression.collection.list.sized: a length integer value builds as any of imaginary_literal_arm1, int_literal_arm1, int_literal_arm4, int_literal_arm5, and the grammar declares no default arm among them"
   },
   {
     "scope": "grammar",
@@ -2220,7 +2197,7 @@
     "canProceed": false,
     "ownerKind": "call_expression_arm1",
     "slotName": "content",
-    "message": "expression.call.content: call_expression_arm1 is seated here, and no claim or container reads it, so a read of it carries the node"
+    "message": "expression.call.content: call_expression_arm1 is seated here and at 1 other routes, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -2260,7 +2237,7 @@
     "canProceed": false,
     "ownerKind": "field_declaration_list_group",
     "slotName": "fieldDeclarationList",
-    "message": "type.object.fieldDeclarationList: field_declaration_list_group is seated here, and no claim or container reads it, so a read of it carries the node"
+    "message": "type.expression.collection.object.fieldDeclarationList: field_declaration_list_group is seated here, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -2290,7 +2267,7 @@
     "canProceed": false,
     "ownerKind": "interface_type_group",
     "slotName": "types",
-    "message": "clause.bounds.types: interface_type_group is seated here and at 31 other routes, and no claim or container reads it, so a read of it carries the node"
+    "message": "clause.bounds.types: interface_type_group is seated here and at 34 other routes, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -2310,7 +2287,7 @@
     "canProceed": false,
     "ownerKind": "map_type",
     "slotName": "types",
-    "message": "clause.bounds.types: map_type is seated here and at 31 other routes, and no claim or container reads it, so a read of it carries the node"
+    "message": "clause.bounds.types: map_type is seated here and at 34 other routes, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -2397,22 +2374,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "clause.case.switch: statementList has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.import: name has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.import.alias: path has no exact set"
   },
   {
     "scope": "grammar",
@@ -2620,7 +2581,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.spread: 5 arms of literal.number.integer fit expression's seats, and nothing picks arm 83 among them"
+    "message": "element.spread: 5 arms of literal.number.integer fit expression's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2628,7 +2589,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2636,7 +2597,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment.compound.add: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment.compound.add: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2644,7 +2605,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment.compound.bitwise_and: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment.compound.bitwise_and: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2652,7 +2613,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment.compound.bitwise_or: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment.compound.bitwise_or: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2660,7 +2621,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment.compound.bitwise_xor: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment.compound.bitwise_xor: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2668,7 +2629,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment.compound.divide: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment.compound.divide: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2676,7 +2637,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment.compound.modulo: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment.compound.modulo: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2684,7 +2645,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment.compound.multiply: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment.compound.multiply: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2692,7 +2653,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment.compound.shift_left: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment.compound.shift_left: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2700,7 +2661,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment.compound.shift_right: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment.compound.shift_right: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2708,7 +2669,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.assignment.compound.subtract: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.assignment.compound.subtract: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2716,7 +2677,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2724,7 +2685,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.arithmetic.add: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.arithmetic.add: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2732,7 +2693,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.arithmetic.divide: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.arithmetic.divide: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2740,7 +2701,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.arithmetic.modulo: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.arithmetic.modulo: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2748,7 +2709,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.arithmetic.multiply: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.arithmetic.multiply: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2756,7 +2717,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.arithmetic.subtract: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.arithmetic.subtract: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2764,7 +2725,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.bitwise.and: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.bitwise.and: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2772,7 +2733,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.bitwise.or: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.bitwise.or: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2780,7 +2741,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.bitwise.xor: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.bitwise.xor: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2788,7 +2749,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.equal: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.comparison.equal: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2796,7 +2757,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.greater: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.comparison.greater: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2804,7 +2765,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.greater_equal: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.comparison.greater_equal: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2812,7 +2773,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.less: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.comparison.less: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2820,7 +2781,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.less_equal: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.comparison.less_equal: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2828,7 +2789,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.not_equal: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.comparison.not_equal: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2836,7 +2797,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.logical.and: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.logical.and: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2844,7 +2805,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.logical.or: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 83 among them"
+    "message": "expression.binary.logical.or: 5 arms of literal.number.integer fit left's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -2869,6 +2830,14 @@
     "severity": "warning",
     "canProceed": true,
     "message": "expression.call: content has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.call.member: content has no exact set"
   },
   {
     "scope": "grammar",
@@ -2908,7 +2877,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.collection.struct: type has no exact set"
+    "message": "expression.collection.struct: body has no exact set"
   },
   {
     "scope": "grammar",
@@ -2940,7 +2909,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.parenthesized: 5 arms of literal.number.integer fit expression's seats, and nothing picks arm 83 among them"
+    "message": "expression.parenthesized: 5 arms of literal.number.integer fit expression's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -3052,7 +3021,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.number.float: literal.number.float's number arm 86 has no slots that spell its value"
+    "message": "literal.number.float: literal.number.float's number arm 85 has no slots that spell its value"
   },
   {
     "scope": "grammar",
@@ -3076,7 +3045,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.if: 5 arms of literal.number.integer fit initializer's seats, and nothing picks arm 83 among them"
+    "message": "statement.if: 5 arms of literal.number.integer fit initializer's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -3132,7 +3101,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.function: result seats a text outside its list container"
+    "message": "type.expression.collection.list.sized: 5 arms of literal.number.integer fit length's seats, and nothing picks arm 82 among them"
   },
   {
     "scope": "grammar",
@@ -3140,6 +3109,14 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.object: fieldDeclarationList has no exact set"
+    "message": "type.expression.collection.object: fieldDeclarationList has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "type.expression.function: result seats a text outside its list container"
   }
 ]

@@ -184,7 +184,7 @@ export function augmentation(source: VocabularySource, p: Plan): string {
 		const feature = byName.get(qname)?.feature;
 		return feature === undefined ? type : `gate.In<G, features.${feature.name}, ${type}>`;
 	};
-	const flagged = [...p.flags].filter(([, flags]) => flags.size > 0).sort(([a], [b]) => byCodepoint(a, b));
+	const flagged = [...p.modifiers].filter(([, flags]) => flags.size > 0).sort(([a], [b]) => byCodepoint(a, b));
 	const flagRow = ([path, flags]: readonly [string, ReadonlyMap<string, Feature | undefined>]): string =>
 		`\t\treadonly '${path}': { ${[...flags]
 			.sort(([a], [b]) => byCodepoint(a, b))

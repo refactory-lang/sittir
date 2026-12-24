@@ -3,12 +3,9 @@
 // the root, a holder no accessor hands out among them. The two storages give
 // the same nodes the same routes. In each, the route is the one the node's
 // own accessors give it, and a filter, a later batch or a start below the
-// root changes none.
-//
-// `UNSTORED` names the kinds whose read stores no slot for some of what the
-// parser puts in them: C#'s `base_list` stores none of its types. Object
-// storage queries the parser's tree, so it finds those nodes, with no route;
-// the arena's records do not hold them.
+// root changes none. Every node the parser's tree holds is one a slot of its
+// holder stores: a node without a route is a node object storage finds in that
+// tree and the arena's records do not hold.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { isNode, nodeAddressOf } from '@sittir/common/utils';
@@ -24,7 +21,6 @@ vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/tra
 afterAll(releaseTrackedEngines);
 
 const STORAGES = ['object', 'arena'] as const;
-const UNSTORED: Readonly<Record<string, readonly string[]>> = { csharp: ['base_list'] };
 const NO_ROUTE = 'no route';
 
 type Node = { readonly $type: number; readonly $with?: object } & Readonly<Record<string, unknown>>;
@@ -123,7 +119,7 @@ describe.each(['rust', 'typescript', 'python', 'go', 'java', 'csharp', 'regex', 
 			expect(Object.fromEntries(differ)).toEqual({});
 			expect(Math.min(...Object.values(compared))).toBeGreaterThan(0);
 			expect(compared.byAccessors).toBeGreaterThan(compared.nodes * 1.5);
-			expect([...unstoredIn]).toEqual(UNSTORED[grammar] ?? []);
+			expect([...unstoredIn]).toEqual([]);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

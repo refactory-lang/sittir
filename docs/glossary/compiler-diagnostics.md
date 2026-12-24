@@ -714,9 +714,11 @@ The judgement of one cause of a `reauthored` entry (`diagnoseRuleCauses` judges 
 belong to the declared cause. A witnessed cause is judged by its witnesses
 instead: `judgeOtherKindWitnesses`, `judgeValidSyntaxWitnesses` or
 `judgeNarrowingWitnesses`. `judgeValidSyntaxWitnesses` judges the two causes
-about valid syntax: upstream's parser must read a `'rejects-valid-syntax'`
-witness's text with an error, and a `'misreads-valid-syntax'` witness must name
-`read`, a rule upstream declares other than `kind`. A misread's form may be one
+about valid syntax: either witness's `kind` must be a rule upstream declares;
+upstream's parser must read a `'rejects-valid-syntax'` witness's text with an
+error, and a `'misreads-valid-syntax'` witness must name
+`read`, a rule upstream declares other than `kind`, or `nodeText`, the text of a
+node of `kind` that its own text holds at one place, and never both. A misread's form may be one
 upstream derives, as it is when precedence alone picks the other tree, so the
 gate does not judge it. The witness test checks the text against both parsers:
 both parse it without error, and in a pre-order walk of each tree the
@@ -930,7 +932,7 @@ The cause code for a rule with a gap in its semantics.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RuleCausesInput`
 
-The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation, and the reserved sets' causes. `upstream` and `authored` are the two grammars the witnesses derive in (`WordGrammar`). `upstreamParser` is upstream's parser, built from `.sittir/upstream.wasm`, which reads each `'rejects-valid-syntax'` witness's text; the compile passes it when the grammar declares that cause (`declaresRejectedSyntax`).
+The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation, and the reserved sets' causes. `upstream` and `authored` are the two grammars the witnesses derive in (`WordGrammar`). `upstreamParser` is upstream's parser, built from `.sittir/upstream.wasm`, which reads each `'rejects-valid-syntax'` witness's text; the compile passes it when a witness is judged by text (`judgesWitnessText`).
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::ServingVerdict`
 
@@ -946,7 +948,11 @@ One `ServingVerdict` per `vocabulary` declaration that names the rule it serves.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeValidSyntaxWitnesses`
 
-The witness judgement of `'rejects-valid-syntax'` and `'misreads-valid-syntax'`. Each witness's `kind` must be a rule upstream declares. A rejected-syntax witness holds when upstream's own parser reads its text with an error (`upstreamRejects`, with `RuleCausesInput.upstreamParser`); a clean parse is a `rule-cause-mismatch`, which no `expectDiagnostics` entry may floor. The parse decides, not a derivation from upstream's rules: tree-sitter settles which keywords a word may be and which reserved set applies by parse state, and precedence by conflict, none of which a derivation from the rules sees. So upstream's rules may derive a witness's form, as they derive typescript's `a?.for`, and its parser still refuse the text. A misread witness names `read`, a rule upstream declares other than its `kind`, and its form is not judged.
+The witness judgement of `'rejects-valid-syntax'` and `'misreads-valid-syntax'`. Each witness's `kind` must be a rule upstream declares. A rejected-syntax witness holds when upstream's own parser reads its text with an error (`rejects`, with `RuleCausesInput.upstreamParser`); a clean parse is a `rule-cause-mismatch`, which no `expectDiagnostics` entry may floor. The parse decides, not a derivation from upstream's rules: tree-sitter settles which keywords a word may be and which reserved set applies by parse state, and precedence by conflict, none of which a derivation from the rules sees. So upstream's rules may derive a witness's form, as they derive typescript's `a?.for`, and its parser still refuse the text. A misread witness names `read`, a kind upstream shows other than its `kind`: a rule it declares, or the name of an alias (`showsByAlias`), as rust's `primitive_type` is. Where both readings nest one kind in itself it names `nodeText` instead, the text of a node of its `kind`, which its text must hold at one place, so that both parsers are asked about the same occurrence. One that names both, or neither, is refused. Its form is not judged.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::showsByAlias`
+
+Whether a rule shows a kind of this name by a named alias, at any depth. The parser's trees hold such a kind, though no rule declares it.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::restatesUpstreamSet`
 
@@ -955,13 +961,21 @@ empty and upstream declares no set of that name. Such a set changes nothing the 
 declaration; `diagnoseRuleCauses` reports any other bare set as `rule-cause-missing`, and a set that narrows what the
 word reads is declared `reauthored('accepts-invalid-syntax', witnesses, list)`.
 
-### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::upstreamRejects`
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::rejects`
 
-Whether upstream's parser reads a `'rejects-valid-syntax'` witness's text with an error, the claim the cause makes: any ERROR or MISSING node (`engine-loader.ts::errorNodesOf`, which the witness test also reads to locate the error on the claimed kind). The tree is disposed after the check. Called without a parser it throws: the compile loads one for every grammar that declares the cause (`declaresRejectedSyntax`), so a missing parser is a caller's error, not a verdict.
+Whether a parser reads a witness's text with an error: any ERROR or MISSING node (`engine-loader.ts::errorNodesOf`, which the witness test also reads to locate the error on the claimed kind). The tree is disposed after the check. Called without a parser it throws: the compile loads the ones `judgesWitnessText` asks for, so a missing parser is a caller's error, not a verdict.
 
-### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::declaresRejectedSyntax`
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::textJudgement`
 
-Whether any `reauthored` rule of the grammar declares `'rejects-valid-syntax'` among its causes. `compiler/compile.ts::compileGrammar` loads upstream's parser for the judge only then, so a grammar without that cause compiles without `.sittir/upstream.wasm`.
+The judge of a narrowing the derivation cannot see: the authored rule still derives the witness form and holds an arm that needs a sentinel, so only the lexer refuses the text. Upstream's parser reads `text` without an error and ours does not, and both read `counterpart`, the same tokens kept apart. The pair is what shows the narrowing is the lexer's.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::needsSentinelWithin`
+
+Whether any part of a rule needs a sentinel (`dsl/primitives/role.ts::needsSentinel`), which is what lets a narrowing witness be judged by its text.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgesWitnessText`
+
+Whether a witness of the grammar is judged by parsing: a `'rejects-valid-syntax'` cause, or a narrowing cause in a grammar that declares a sentinel. `compiler/compile.ts::compileGrammar` loads the parsers only then, so any other grammar compiles without `.sittir/upstream.wasm`.
 
 ### `packages/codegen/src/compiler/diagnostics/placement.ts::placementRecords`
 

@@ -67,7 +67,6 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'argument_list',
 	'array_rank_specifier',
 	'attribute_argument_list',
-	'base_list',
 	'block',
 	'bracketed_parameter_list',
 	'collection_expression',

@@ -65,7 +65,7 @@ fn render_tuple<N: TupleFields + ?Sized>(node: &N, w: &mut dyn RenderSink) -> Re
         token: ",",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: None, site: None },
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: if SlotItems::count(&node.items()) == 1 && !KindTest::kind_in(&SlotItems::item(&node.items(), 0), &*w, &[kind::REMAINING_FIELD_PATTERN]) { Trailing::Always } else { Trailing::of(node.delimiter()) },
         head: None,
         tail: None,

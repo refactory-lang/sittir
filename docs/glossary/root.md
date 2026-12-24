@@ -31,7 +31,7 @@ One wasm binding per web-tree-sitter instance, shared by every loader. `Parser.i
 
 ### `packages/codegen/src/engine-loader.ts::errorNodesOf`
 
-The ERROR and MISSING nodes of a parse, found by descending only into nodes that hold an error (`hasError`). It is the one derivation of upstream's errors for a rejected-syntax witness: the judge asks whether there are any (`compiler/diagnostics/rule-causes.ts::upstreamRejects`), and the witness test asks whether one overlaps a node of the claimed kind in the grammar's own parse.
+The ERROR and MISSING nodes of a parse, found by descending only into nodes that hold an error (`hasError`). A missing token the tree does not show (python's `_newline`) is no node's child, so a node that holds an error none of its children holds is itself the one named. It is the one derivation of upstream's errors for a rejected-syntax witness: the judge asks whether there are any (`compiler/diagnostics/rule-causes.ts::rejects`), and the witness test asks whether one overlaps a node of the claimed kind in the grammar's own parse.
 
 ### `packages/codegen/src/polymorph-variant.ts::assertNever`
 

@@ -16,10 +16,9 @@
 // always spells its separator, the direct setter of a node read into object
 // storage takes a choice against it that every builder refuses.
 //
-// `REPRINTED` names the kinds that print other tokens from their slots than
-// their source has: `base_list` reads none of its types, and a body always
-// prints its optional `;`. A draft's child with a new comment is a copy printed
-// from its slots, where the child the direct setter shares keeps its source.
+// A draft's child with a new comment is a copy printed from its slots, where
+// the child the direct setter shares keeps its source: no kind prints other
+// tokens from its slots than its source has.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { isNode, snapshotOf } from '@sittir/common/utils';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
@@ -54,11 +53,7 @@ const shape = (value: unknown, kindIds: 'as they are' | 'as objects' = 'as they 
 	return kind ?? (typeof value === 'number' && kindIds === 'as objects' ? `kind ${value}` : (JSON.stringify(value) ?? 'undefined'));
 };
 
-const REPRINTED: Readonly<Record<string, readonly string[]>> = { csharp: ['base_list', 'declaration_list_body_with_body'] };
-
 const COMMENTS: Readonly<Record<string, string>> = { rust: '/* c */', python: '# c', typescript: '/* c */', go: '/* c */', java: '/* c */', csharp: '/* c */' };
-
-const structureIn = (made: string): string => made.slice(0, made.indexOf('\n'));
 
 const sorted = (_: string, value: unknown): unknown =>
 	value !== null && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value;
@@ -79,7 +74,6 @@ const inCopy: Donor = (view, name, own) => {
 class Edits {
 	readonly differ = new Map<string, string>();
 	readonly #seen = new Map<string, number>();
-	readonly reprinted = new Set<string>();
 	readonly #render: (node: unknown) => string;
 	readonly #kindName: (kind: number) => string | undefined;
 	readonly #comment: string | undefined;
@@ -164,9 +158,7 @@ class Edits {
 			copy[name]!().$trivia.leading(comment);
 			return copy;
 		});
-		if (unspaced(sided) === unspaced(direct) || (sided.startsWith(REFUSED) && direct.startsWith(REFUSED))) return;
-		if (structureIn(sided) === structureIn(direct)) this.reprinted.add(this.#kindName((own as View).$type)!);
-		else this.#differs(`${slot} comment`, at, sided, direct);
+		if (unspaced(sided) !== unspaced(direct) && !(sided.startsWith(REFUSED) && direct.startsWith(REFUSED))) this.#differs(`${slot} comment`, at, sided, direct);
 	}
 
 	readBothWays(): string[] {
@@ -214,11 +206,10 @@ async function editsOf(grammar: string, engine: object, donor: Donor): Promise<E
 	return new Edits(rendering(engine as never), (kind) => names(kind), COMMENTS[grammar], donor);
 }
 
-function expectAgreement(edits: Edits, grammar: string): void {
+function expectAgreement(edits: Edits): void {
 	expect(edits.compared).toBeGreaterThan(0);
 	expect(Object.fromEntries(edits.differ)).toEqual({});
 	expect(edits.readBothWays()).toEqual([]);
-	expect([...edits.reprinted].filter((kind) => REPRINTED[grammar]?.includes(kind) !== true)).toEqual([]);
 }
 
 describe.each(['object', 'arena'] as const)('in %s storage', (storage) => {
@@ -232,8 +223,7 @@ describe.each(['object', 'arena'] as const)('in %s storage', (storage) => {
 				const engine = await loadNativeEngine(grammar);
 				const edits = await editsOf(grammar, engine, itself);
 				for (const { name, source } of await loadCorpusEntries(grammar)) edits.visit(engine.parse(source) as never, name);
-				expectAgreement(edits, grammar);
-				expect([...edits.reprinted].sort()).toEqual(REPRINTED[grammar] ?? []);
+				expectAgreement(edits);
 			},
 			FULL_PIPELINE_TIMEOUT
 		);
@@ -245,7 +235,7 @@ describe.each(['object', 'arena'] as const)('in %s storage', (storage) => {
 				const engine = await loadNativeEngine(grammar);
 				const edits = await editsOf(grammar, engine, inCopy);
 				await validateFactoryStorage(grammar, 'native', { onBuilt: (built, at) => edits.visit(built as never, at.entry) });
-				expectAgreement(edits, grammar);
+				expectAgreement(edits);
 			},
 			FULL_PIPELINE_TIMEOUT
 		);

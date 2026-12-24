@@ -8,6 +8,7 @@ export * from './expression.ts';
 export * from './file.ts';
 export * from './identifier.ts';
 export * from './literal.ts';
+export * from './macro.ts';
 export * from './modifier.ts';
 export * from './pattern.ts';
 export * from './statement.ts';

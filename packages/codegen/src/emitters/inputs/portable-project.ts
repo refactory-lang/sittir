@@ -13,16 +13,16 @@ export interface ProjectionArm {
 	readonly arm: PortableBuildArm;
 	readonly pick?: { readonly slot: string; readonly texts: readonly string[] };
 	readonly readable: readonly string[];
-	readonly flags: Readonly<Record<string, QueryPlan<QuerySubject>>>;
+	readonly modifiers: Readonly<Record<string, QueryPlan<QuerySubject>>>;
 	readonly facts: readonly PortableFact[];
 	readonly textBuilt: boolean;
-	readonly tested: { readonly base: readonly string[]; readonly byFlag: Readonly<Record<string, readonly string[]>>; readonly others: readonly string[] };
+	readonly tested: { readonly base: readonly string[]; readonly byModifier: Readonly<Record<string, readonly string[]>>; readonly others: readonly string[] };
 }
 
 export interface ProjectionUnwrap {
 	readonly admits: readonly PortableSeat[];
-	readonly pending: readonly { readonly seat: PortableSeat; readonly containers: readonly { readonly key: string; readonly sets?: { readonly kind: number; readonly flags: readonly string[]; readonly elements?: readonly number[] } }[] }[];
-	readonly keys: readonly (readonly [string, ProjectionUnwrap, readonly { readonly kind: number; readonly flags: readonly string[]; readonly elements?: readonly number[] }[]])[];
+	readonly pending: readonly { readonly seat: PortableSeat; readonly containers: readonly { readonly key: string; readonly sets?: { readonly kind: number; readonly modifiers: readonly string[]; readonly elements?: readonly number[] } }[] }[];
+	readonly keys: readonly (readonly [string, ProjectionUnwrap, readonly { readonly kind: number; readonly modifiers: readonly string[]; readonly elements?: readonly number[] }[]])[];
 }
 
 export interface ProjectionContainer {

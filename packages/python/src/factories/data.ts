@@ -3,12 +3,13 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
+import type { Admit, NonEmptyArgs, TwoOrMoreArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
 import {
 	wrapHoisted,
 	wrapHoistedEach,
 	isNodeOfKind,
 	hydrateStored,
+	refuseLoneDelimiter,
 	describeValue,
 	blankArmStored,
 	admitAliasContent,
@@ -146,10 +147,12 @@ export function buildImportPrefix$data(config: T.ImportPrefix.Config): Pick<T.Im
 	return { _dot } as unknown as Pick<T.ImportPrefix, '_dot'>;
 }
 
-export function buildRelativeImport$data(config: T.RelativeImport.Config): Pick<T.RelativeImport, '_level' | '_name'> {
+export function buildRelativeImport$data(
+	config: T.RelativeImport.Config
+): Pick<T.RelativeImport, '_level' | '_module'> {
 	const _level = config.level;
-	const _name = config.name;
-	return { _level, _name } as unknown as Pick<T.RelativeImport, '_level' | '_name'>;
+	const _module = config.module;
+	return { _level, _module } as unknown as Pick<T.RelativeImport, '_level' | '_module'>;
 }
 
 export function buildFutureImportStatement$data(
@@ -161,10 +164,10 @@ export function buildFutureImportStatement$data(
 
 export function buildImportFromStatement$data(
 	config: T.ImportFromStatement.Config
-): Pick<T.ImportFromStatement, '_module_name' | '_content'> {
-	const _module_name = config.moduleName;
+): Pick<T.ImportFromStatement, '_module' | '_content'> {
+	const _module = config.module;
 	const _content = kindIdStorage<NonNullable<T.ImportFromStatement['_content']>>(config.content);
-	return { _module_name, _content } as unknown as Pick<T.ImportFromStatement, '_module_name' | '_content'>;
+	return { _module, _content } as unknown as Pick<T.ImportFromStatement, '_module' | '_content'>;
 }
 
 export function buildImportList$data(
@@ -176,10 +179,10 @@ export function buildImportList$data(
 	return { _name, _delimiter } as unknown as Pick<T.ImportList, '_name' | '_delimiter'>;
 }
 
-export function buildAliasedImport$data(config: T.AliasedImport.Config): Pick<T.AliasedImport, '_name' | '_rename'> {
+export function buildAliasedImport$data(config: T.AliasedImport.Config): Pick<T.AliasedImport, '_export' | '_name'> {
+	const _export = config.export;
 	const _name = config.name;
-	const _rename = config.rename;
-	return { _name, _rename } as unknown as Pick<T.AliasedImport, '_name' | '_rename'>;
+	return { _export, _name } as unknown as Pick<T.AliasedImport, '_export' | '_name'>;
 }
 
 export function buildPrintStatement$data(
@@ -277,14 +280,9 @@ export function buildElseClause$data(value: Admit<T.Suite>): Pick<T.ElseClause, 
 
 export function buildMatchStatement$data(
 	config: T.MatchStatement.Config,
-	buildSubjects: (...args: any[]) => Admit<T.Subjects>,
 	buildMatchBlock: (...args: any[]) => Admit<T.MatchBlock>
 ): Pick<T.MatchStatement, '_subject' | '_body'> {
-	const _subject = wrapHoisted(
-		config.subject,
-		(v: readonly never[]) => (buildSubjects as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.Subjects
-	);
+	const _subject = kindIdStorage<NonNullable<T.MatchStatement['_subject']>>(config.subject);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -389,7 +387,9 @@ export function buildWithStatement$data(
 	return { _async, _resources, _body } as unknown as Pick<T.WithStatement, '_async' | '_resources' | '_body'>;
 }
 
-export function buildWithItem$data(value: Admit<T.Expression>): Pick<T.WithItem, '_value'> {
+export function buildWithItem$data(
+	value: Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>
+): Pick<T.WithItem, '_value'> {
 	const _value = kindIdStorage<NonNullable<T.WithItem['_value']>>(value);
 	return { _value } as unknown as Pick<T.WithItem, '_value'>;
 }
@@ -475,10 +475,13 @@ export function buildNonlocalStatement$data(
 	return { _names } as unknown as Pick<T.NonlocalStatement, '_names'>;
 }
 
-export function buildExecStatement$data(config: T.ExecStatement.Config): Pick<T.ExecStatement, '_code' | '_in_clause'> {
+export function buildExecStatement$data(
+	config: T.ExecStatement.Config
+): Pick<T.ExecStatement, '_code' | '_globals' | '_locals'> {
 	const _code = config.code;
-	const _in_clause = listStorage<NonNullable<T.ExecStatement['_in_clause']>>(config.inClauses ?? [], kindIdStorage);
-	return { _code, _in_clause } as unknown as Pick<T.ExecStatement, '_code' | '_in_clause'>;
+	const _globals = kindIdStorage<NonNullable<T.ExecStatement['_globals']>>(config.globals);
+	const _locals = kindIdStorage<NonNullable<T.ExecStatement['_locals']>>(config.locals);
+	return { _code, _globals, _locals } as unknown as Pick<T.ExecStatement, '_code' | '_globals' | '_locals'>;
 }
 
 export function buildTypeAliasStatement$data(
@@ -574,15 +577,12 @@ export function buildBlock$data(children: Admit<T.Statement[]>): Pick<T.Block, '
 }
 
 export function buildExpressionList$data(
-	elements: NonEmptyArray<Admit<T.Expression>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.ExpressionList, '_elements' | '_delimiter'> {
-	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression');
+	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression / ListSplat');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'expression_list: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('expression_list', 'trailing');
 	return { _elements, _delimiter } as unknown as Pick<T.ExpressionList, '_elements' | '_delimiter'>;
 }
 
@@ -602,7 +602,6 @@ export function buildCasePattern$data(
 export function buildSimplePattern$data(
 	value: Admit<
 		| T.ClassPattern
-		| T.SplatPattern
 		| T.UnionPattern
 		| T.CaseListPattern
 		| T.CaseTuplePattern
@@ -618,6 +617,7 @@ export function buildSimplePattern$data(
 		| T.ComplexPattern
 		| T.DottedName
 		| TSKindId.WildcardPattern
+		| T.CaseParenthesizedPattern
 	>
 ): Pick<T.SimplePattern, '_content'> {
 	const _content = kindIdStorage<NonNullable<T.SimplePattern['_content']>>(value);
@@ -634,19 +634,41 @@ export function buildCaseAsPattern$data(
 }
 
 export function buildUnionPattern$data(
-	config: WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>
-): Pick<T.UnionPattern, '_left' | '_right'> {
-	const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
+	children: TwoOrMoreArgs<
+		Admit<
+			| (
+					| T.ClassPattern
+					| T.UnionPattern
+					| T.CaseListPattern
+					| T.CaseTuplePattern
+					| T.DictPattern
+					| T.String
+					| T.ConcatenatedString
+					| TSKindId.True
+					| TSKindId.False
+					| TSKindId.None
+					| T.Integer
+					| T.Float
+					| T.SimplePatternNegative
+					| T.ComplexPattern
+					| T.DottedName
+					| TSKindId.WildcardPattern
+					| T.CaseParenthesizedPattern
+			  )
+			| Admit<T.SimplePattern>
+		>
+	>
+): Pick<T.UnionPattern, '_patterns'> {
+	const _patterns = admitSplicedEnvelope<NonNullable<T.UnionPattern['_patterns']>>(
+		rejectBareText(
+			children,
+			'UnionPattern.patterns',
+			'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName / CaseParenthesizedPattern'
+		),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.left'
+		'UnionPattern.patterns'
 	);
-	const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.right'
-	);
-	return { _left, _right } as unknown as Pick<T.UnionPattern, '_left' | '_right'>;
+	return { _patterns } as unknown as Pick<T.UnionPattern, '_patterns'>;
 }
 
 export function buildDictPattern$data(
@@ -657,7 +679,25 @@ export function buildDictPattern$data(
 }
 
 export function buildKeyValuePattern$data(
-	config: WidenSlots<T.KeyValuePattern.Config, { key: Admit<T.SimplePattern> }>,
+	config: WidenSlots<
+		T.KeyValuePattern.Config,
+		{
+			key: Admit<{
+				readonly $type: TSKindId.SimplePattern;
+				readonly content: () =>
+					| T.String
+					| T.ConcatenatedString
+					| TSKindId.True
+					| TSKindId.False
+					| TSKindId.None
+					| T.Integer
+					| T.Float
+					| T.SimplePatternNegative
+					| T.ComplexPattern
+					| { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
+			}>;
+		}
+	>,
 	buildCasePattern: (...args: any[]) => Admit<T.CasePattern>
 ): Pick<T.KeyValuePattern, '_key' | '_value'> {
 	const _key = admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
@@ -671,19 +711,19 @@ export function buildKeyValuePattern$data(
 
 export function buildKeywordPattern$data(
 	config: WidenSlots<T.KeywordPattern.Config, { pattern: Admit<T.SimplePattern> }>
-): Pick<T.KeywordPattern, '_name' | '_pattern'> {
-	const _name = config.name;
+): Pick<T.KeywordPattern, '_member' | '_pattern'> {
+	const _member = config.member;
 	const _pattern = admitSplicedEnvelope<NonNullable<T.KeywordPattern['_pattern']>>(
 		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'KeywordPattern.pattern'
 	);
-	return { _name, _pattern } as unknown as Pick<T.KeywordPattern, '_name' | '_pattern'>;
+	return { _member, _pattern } as unknown as Pick<T.KeywordPattern, '_member' | '_pattern'>;
 }
 
 export function buildClassPattern$data(
 	config: T.ClassPattern.Config,
-	buildListPatternCasePatterns: (...args: any[]) => Admit<T.ListPatternCasePatterns>,
+	buildClassPatternArguments: (...args: any[]) => Admit<T.ClassPatternArguments>,
 	buildCasePattern: (...args: any[]) => Admit<T.CasePattern>
 ): Pick<T.ClassPattern, '_type' | '_arguments'> {
 	const _type = config.type;
@@ -692,24 +732,24 @@ export function buildClassPattern$data(
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
+				: (buildClassPatternArguments as unknown as (...items: never[]) => never)(
 						...(v.map((item) => wrapHoisted(item, buildCasePattern, TSKindId.CasePattern)) as never[])
 					),
-		TSKindId.ListPatternCasePatterns
+		TSKindId.ClassPatternArguments
 	);
 	return { _type, _arguments } as unknown as Pick<T.ClassPattern, '_type' | '_arguments'>;
 }
 
 export function buildComplexPattern$data(
 	config: T.ComplexPattern.Config
-): Pick<T.ComplexPattern, '_sign' | '_real' | '_operator' | '_imaginary'> {
-	const _sign = strictBooleanStorage(config.sign);
+): Pick<T.ComplexPattern, '_negative' | '_real' | '_operator' | '_imaginary'> {
+	const _negative = strictBooleanStorage(config.negative);
 	const _real = config.real;
 	const _operator = kindIdStorage<NonNullable<T.ComplexPattern['_operator']>>(config.operator);
 	const _imaginary = config.imaginary;
-	return { _sign, _real, _operator, _imaginary } as unknown as Pick<
+	return { _negative, _real, _operator, _imaginary } as unknown as Pick<
 		T.ComplexPattern,
-		'_sign' | '_real' | '_operator' | '_imaginary'
+		'_negative' | '_real' | '_operator' | '_imaginary'
 	>;
 }
 
@@ -769,8 +809,8 @@ export function buildAsPattern$data(
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+				217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
+				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -859,10 +899,10 @@ export function buildSlice$data(config: Partial<T.Slice.Config>): Pick<T.Slice, 
 	return { _start, _stop, _step } as unknown as Pick<T.Slice, '_start' | '_stop' | '_step'>;
 }
 
-export function buildCall$data(config: T.Call.Config): Pick<T.Call, '_function' | '_arguments'> {
-	const _function = kindIdStorage<NonNullable<T.Call['_function']>>(config.function);
+export function buildCall$data(config: T.Call.Config): Pick<T.Call, '_callee' | '_arguments'> {
+	const _callee = kindIdStorage<NonNullable<T.Call['_callee']>>(config.callee);
 	const _arguments = config.arguments;
-	return { _function, _arguments } as unknown as Pick<T.Call, '_function' | '_arguments'>;
+	return { _callee, _arguments } as unknown as Pick<T.Call, '_callee' | '_arguments'>;
 }
 
 export function buildTypedParameter$data(
@@ -881,8 +921,10 @@ export function buildType$data(
 	return { _content } as unknown as Pick<T.Type, '_content'>;
 }
 
-export function buildSplatType$data(value: Admit<T.Identifier | T.GenericType>): Pick<T.SplatType, '_type'> {
-	const _type = value;
+export function buildSplatType$data(
+	value: Admit<T.PrimaryExpression | T.GenericType | T.MemberType>
+): Pick<T.SplatType, '_type'> {
+	const _type = kindIdStorage<NonNullable<T.SplatType['_type']>>(value);
 	return { _type } as unknown as Pick<T.SplatType, '_type'>;
 }
 
@@ -891,8 +933,8 @@ export function buildGenericType$data(
 	buildTypeParameter: (...args: any[]) => Admit<T.TypeParameter>,
 	buildTypes: (...args: any[]) => Admit<T.Types>,
 	buildType: (...args: any[]) => Admit<T.Type>
-): Pick<T.GenericType, '_name' | '_type_parameter'> {
-	const _name = config.name;
+): Pick<T.GenericType, '_type' | '_type_parameter'> {
+	const _type = config.type;
 	const _type_parameter = wrapHoisted(
 		config.typeParameter,
 		(v: readonly never[]) =>
@@ -905,16 +947,14 @@ export function buildGenericType$data(
 			),
 		TSKindId.TypeParameter
 	);
-	return { _name, _type_parameter } as unknown as Pick<T.GenericType, '_name' | '_type_parameter'>;
+	return { _type, _type_parameter } as unknown as Pick<T.GenericType, '_type' | '_type_parameter'>;
 }
 
 export function buildUnionType$data(
-	config: T.UnionType.Config,
-	buildType: (...args: any[]) => Admit<T.Type>
-): Pick<T.UnionType, '_left' | '_right'> {
-	const _left = wrapHoisted(config.left, (v: never) => buildType(v), TSKindId.Type);
-	const _right = wrapHoisted(config.right, (v: never) => buildType(v), TSKindId.Type);
-	return { _left, _right } as unknown as Pick<T.UnionType, '_left' | '_right'>;
+	children: TwoOrMoreArgs<Admit<T.PrimaryExpression | T.GenericType | T.MemberType>>
+): Pick<T.UnionType, '_types'> {
+	const _types = rejectBareText(children, 'UnionType.types', 'a built PrimaryExpression / GenericType / MemberType');
+	return { _types } as unknown as Pick<T.UnionType, '_types'>;
 }
 
 export function buildConstrainedType$data(
@@ -926,21 +966,18 @@ export function buildConstrainedType$data(
 	return { _base_type, _constraint } as unknown as Pick<T.ConstrainedType, '_base_type' | '_constraint'>;
 }
 
-export function buildMemberType$data(
-	config: T.MemberType.Config,
-	buildType: (...args: any[]) => Admit<T.Type>
-): Pick<T.MemberType, '_qualifier' | '_name'> {
-	const _qualifier = wrapHoisted(config.qualifier, (v: never) => buildType(v), TSKindId.Type);
+export function buildMemberType$data(config: T.MemberType.Config): Pick<T.MemberType, '_qualifier' | '_name'> {
+	const _qualifier = config.qualifier;
 	const _name = config.name;
 	return { _qualifier, _name } as unknown as Pick<T.MemberType, '_qualifier' | '_name'>;
 }
 
 export function buildKeywordArgument$data(
 	config: T.KeywordArgument.Config
-): Pick<T.KeywordArgument, '_name' | '_value'> {
-	const _name = config.name;
+): Pick<T.KeywordArgument, '_parameter' | '_value'> {
+	const _parameter = config.parameter;
 	const _value = kindIdStorage<NonNullable<T.KeywordArgument['_value']>>(config.value);
-	return { _name, _value } as unknown as Pick<T.KeywordArgument, '_name' | '_value'>;
+	return { _parameter, _value } as unknown as Pick<T.KeywordArgument, '_parameter' | '_value'>;
 }
 
 export function buildList$data(value: Admit<T.CollectionElements> | undefined): Pick<T.List, '_elements'> {
@@ -1115,14 +1152,14 @@ export function buildStringContent$data(
 
 export function buildInterpolation$data(
 	config: T.Interpolation.Config
-): Pick<T.Interpolation, '_expression' | '_debug' | '_type_conversion' | '_format_specifier'> {
+): Pick<T.Interpolation, '_expression' | '_debug' | '_conversion' | '_format_spec'> {
 	const _expression = kindIdStorage<NonNullable<T.Interpolation['_expression']>>(config.expression);
 	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
-	return { _expression, _debug, _type_conversion, _format_specifier } as unknown as Pick<
+	const _conversion = config.conversion;
+	const _format_spec = config.formatSpec;
+	return { _expression, _debug, _conversion, _format_spec } as unknown as Pick<
 		T.Interpolation,
-		'_expression' | '_debug' | '_type_conversion' | '_format_specifier'
+		'_expression' | '_debug' | '_conversion' | '_format_spec'
 	>;
 }
 
@@ -1194,15 +1231,6 @@ export function buildSimpleStatementsElements$data(
 	return { _item, _delimiter } as unknown as Pick<T.SimpleStatementsElements, '_item' | '_delimiter'>;
 }
 
-export function buildSubjects$data(
-	elements: NonEmptyArray<Admit<T.Expression>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-): Pick<T.Subjects, '_elements' | '_delimiter'> {
-	const _elements = rejectBareText(elements, 'Subjects.elements', 'a built Expression');
-	const _delimiter = options.delimiter;
-	return { _elements, _delimiter } as unknown as Pick<T.Subjects, '_elements' | '_delimiter'>;
-}
-
 export function buildWithClauseWithItems$data(
 	elements: NonEmptyArray<Admit<T.WithItem>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -1237,28 +1265,28 @@ export function buildArgumentListElements$data(
 }
 
 export function buildListPatternCasePatterns$data(
-	elements: NonEmptyArray<Admit<T.CasePattern>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.ListPatternCasePatterns, '_item' | '_delimiter'> {
-	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern');
+	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern / SpreadPattern');
 	const _delimiter = options.delimiter;
 	return { _item, _delimiter } as unknown as Pick<T.ListPatternCasePatterns, '_item' | '_delimiter'>;
 }
 
 export function buildDictPatternElements$data(
-	elements: NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>,
+	elements: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.DictPatternElements, '_item' | '_delimiter'> {
-	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / SplatPattern');
+	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / MapSpreadPattern');
 	const _delimiter = options.delimiter;
 	return { _item, _delimiter } as unknown as Pick<T.DictPatternElements, '_item' | '_delimiter'>;
 }
 
 export function buildSubscripts$data(
-	elements: NonEmptyArray<Admit<T.Expression | T.Slice>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.Subscripts, '_elements' | '_delimiter'> {
-	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice');
+	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice / ListSplat');
 	const _delimiter = options.delimiter;
 	return { _elements, _delimiter } as unknown as Pick<T.Subscripts, '_elements' | '_delimiter'>;
 }
@@ -1297,10 +1325,7 @@ export function buildTuplePatternElements$data(
 ): Pick<T.TuplePatternElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_pattern_elements', 'trailing');
 	return { _item, _delimiter } as unknown as Pick<T.TuplePatternElements, '_item' | '_delimiter'>;
 }
 
@@ -1314,23 +1339,19 @@ export function buildTupleElements$data(
 		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
 	);
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error('tuple_elements: one element always spells its trailing separator, so its delimiter is never None');
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_elements', 'trailing');
 	return { _item, _delimiter } as unknown as Pick<T.TupleElements, '_item' | '_delimiter'>;
 }
 
-export function buildCaseTuplePattern$data(
-	value: Admit<T.ListPatternCasePatterns> | undefined
-): Pick<T.CaseTuplePattern, '_elements'> {
-	const _elements = hydrateStored(value);
-	return { _elements } as unknown as Pick<T.CaseTuplePattern, '_elements'>;
-}
-
-export function buildCaseListPattern$data(
-	value: Admit<T.ListPatternCasePatterns> | undefined
-): Pick<T.CaseListPattern, '_elements'> {
-	const _elements = hydrateStored(value);
-	return { _elements } as unknown as Pick<T.CaseListPattern, '_elements'>;
+export function buildCaseTuplePatternElements$data(
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): Pick<T.CaseTuplePatternElements, '_item' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern');
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		refuseLoneDelimiter('case_tuple_pattern_elements', 'trailing');
+	return { _item, _delimiter } as unknown as Pick<T.CaseTuplePatternElements, '_item' | '_delimiter'>;
 }
 
 export function buildPrintArguments$data(
@@ -1373,6 +1394,15 @@ export function buildPrintStatementPlain$data(
 ): Pick<T.PrintStatementPlain, '_arguments'> {
 	const _arguments = hydrateStored(value);
 	return { _arguments } as unknown as Pick<T.PrintStatementPlain, '_arguments'>;
+}
+
+export function buildClassPatternArguments$data(
+	elements: NonEmptyArray<Admit<T.CasePattern>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): Pick<T.ClassPatternArguments, '_item' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'ClassPatternArguments.items', 'a built CasePattern');
+	const _delimiter = options.delimiter;
+	return { _item, _delimiter } as unknown as Pick<T.ClassPatternArguments, '_item' | '_delimiter'>;
 }
 
 export function buildComprehensionClauses$data(
@@ -1892,10 +1922,10 @@ export function buildAssignmentTyped$data(
 }
 
 export function buildExpressionStatementTuple$data(
-	elements: NonEmptyArray<Admit<T.Expression>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.ExpressionStatementTuple, '_elements' | '_delimiter'> {
-	const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression');
+	const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression / ListSplat');
 	const _delimiter = options.delimiter;
 	return { _elements, _delimiter } as unknown as Pick<T.ExpressionStatementTuple, '_elements' | '_delimiter'>;
 }
@@ -1939,6 +1969,14 @@ export function buildSuiteEmpty$data(value: Admit<TSKindId.Newline> | undefined)
 	return { _newline } as unknown as Pick<T.SuiteEmpty, '_newline'>;
 }
 
+export function buildNamespaceImportDeclaration$data(
+	config: T.NamespaceImportDeclaration.Config
+): Pick<T.NamespaceImportDeclaration, '_module' | '_name'> {
+	const _module = config.module;
+	const _name = config.name;
+	return { _module, _name } as unknown as Pick<T.NamespaceImportDeclaration, '_module' | '_name'>;
+}
+
 export function buildComparisonOperatorComparator$data(
 	config: T.ComparisonOperatorComparator.Config
 ): Pick<T.ComparisonOperatorComparator, '_operators' | '_primary_expression'> {
@@ -1955,6 +1993,27 @@ export function buildComparisonOperatorComparator$data(
 export function buildYieldFromClause$data(value: Admit<T.Expression>): Pick<T.YieldFromClause, '_expression'> {
 	const _expression = kindIdStorage<NonNullable<T.YieldFromClause['_expression']>>(value);
 	return { _expression } as unknown as Pick<T.YieldFromClause, '_expression'>;
+}
+
+export function buildCaseListPattern$data(
+	value: Admit<T.ListPatternCasePatterns> | undefined
+): Pick<T.CaseListPattern, '_elements'> {
+	const _elements = hydrateStored(value);
+	return { _elements } as unknown as Pick<T.CaseListPattern, '_elements'>;
+}
+
+export function buildCaseTuplePattern$data(
+	value: Admit<T.CaseTuplePatternElements> | undefined
+): Pick<T.CaseTuplePattern, '_elements'> {
+	const _elements = hydrateStored(value);
+	return { _elements } as unknown as Pick<T.CaseTuplePattern, '_elements'>;
+}
+
+export function buildCaseParenthesizedPattern$data(
+	value: Admit<T.CasePattern>
+): Pick<T.CaseParenthesizedPattern, '_pattern'> {
+	const _pattern = value;
+	return { _pattern } as unknown as Pick<T.CaseParenthesizedPattern, '_pattern'>;
 }
 
 export function buildTypeParamTypeVar$data(
@@ -1974,6 +2033,22 @@ export function buildTypeParamTypeVarTuple$data(value: Admit<T.Identifier>): Pic
 export function buildTypeParamParamSpec$data(value: Admit<T.Identifier>): Pick<T.TypeParamParamSpec, '_name'> {
 	const _name = value;
 	return { _name } as unknown as Pick<T.TypeParamParamSpec, '_name'>;
+}
+
+export function buildParenthesizedPattern$data(
+	value: Admit<Exclude<T.Pattern, T.ListSplatPattern>>
+): Pick<T.ParenthesizedPattern, '_pattern'> {
+	const _pattern = value;
+	return { _pattern } as unknown as Pick<T.ParenthesizedPattern, '_pattern'>;
+}
+
+export function buildNames$data(
+	elements: NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): Pick<T.Names, '_name' | '_delimiter'> {
+	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
+	const _delimiter = options.delimiter;
+	return { _name, _delimiter } as unknown as Pick<T.Names, '_name' | '_delimiter'>;
 }
 
 export function buildStringStart$data(
@@ -2108,40 +2183,32 @@ export function buildDecoratedDefinitionClassDeclaration$data(
 	>;
 }
 
-export function buildNames$data(
-	elements: NonEmptyArray<Admit<T.DottedName | T.AliasedImport>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-): Pick<T.Names, '_name' | '_delimiter'> {
-	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / AliasedImport');
-	const _delimiter = options.delimiter;
-	return { _name, _delimiter } as unknown as Pick<T.Names, '_name' | '_delimiter'>;
-}
-
 export function buildBareTuplePattern$data(
-	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.BareTuplePattern, '_elements' | '_delimiter'> {
-	const _elements = rejectBareText(elements, 'BareTuplePattern.elements', 'a built Pattern / CasePattern');
+	const _elements = rejectBareText(
+		elements,
+		'BareTuplePattern.elements',
+		'a built Pattern / CasePattern / SpreadPattern'
+	);
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'bare_tuple_pattern: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('bare_tuple_pattern', 'trailing');
 	return { _elements, _delimiter } as unknown as Pick<T.BareTuplePattern, '_elements' | '_delimiter'>;
 }
 
-export function buildRestPattern$data(
+export function buildSpreadPattern$data(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
-): Pick<T.RestPattern, '_pattern'> {
-	const _pattern = kindIdStorage<NonNullable<T.RestPattern['_pattern']>>(value);
-	return { _pattern } as unknown as Pick<T.RestPattern, '_pattern'>;
+): Pick<T.SpreadPattern, '_pattern'> {
+	const _pattern = kindIdStorage<NonNullable<T.SpreadPattern['_pattern']>>(value);
+	return { _pattern } as unknown as Pick<T.SpreadPattern, '_pattern'>;
 }
 
-export function buildMapRestPattern$data(
-	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
-): Pick<T.MapRestPattern, '_pattern'> {
-	const _pattern = kindIdStorage<NonNullable<T.MapRestPattern['_pattern']>>(value);
-	return { _pattern } as unknown as Pick<T.MapRestPattern, '_pattern'>;
+export function buildMapSpreadPattern$data(
+	value: Admit<T.Identifier | T.Subscript | T.Attribute>
+): Pick<T.MapSpreadPattern, '_pattern'> {
+	const _pattern = value;
+	return { _pattern } as unknown as Pick<T.MapSpreadPattern, '_pattern'>;
 }
 
 export function buildAsPatternTarget$data(value: Admit<T.Expression>): Pick<T.AsPatternTarget, '_content'> {
@@ -2172,14 +2239,14 @@ export function buildLambdaExpression$data(
 
 export function buildFormatExpression$data(
 	config: T.FormatExpression.Config
-): Pick<T.FormatExpression, '_expression' | '_debug' | '_type_conversion' | '_format_specifier'> {
+): Pick<T.FormatExpression, '_expression' | '_debug' | '_conversion' | '_format_spec'> {
 	const _expression = kindIdStorage<NonNullable<T.FormatExpression['_expression']>>(config.expression);
 	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
-	return { _expression, _debug, _type_conversion, _format_specifier } as unknown as Pick<
+	const _conversion = config.conversion;
+	const _format_spec = config.formatSpec;
+	return { _expression, _debug, _conversion, _format_spec } as unknown as Pick<
 		T.FormatExpression,
-		'_expression' | '_debug' | '_type_conversion' | '_format_specifier'
+		'_expression' | '_debug' | '_conversion' | '_format_spec'
 	>;
 }
 

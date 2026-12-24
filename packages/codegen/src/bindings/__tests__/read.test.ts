@@ -215,7 +215,7 @@ describe('readBindings', () => {
 		expect(facts.claims[0]?.children).toEqual([]);
 	});
 
-	it('reads no test from the path to a presence capture: the flag is a slot, not a condition of the claim', async () => {
+	it('reads no test from the path to a presence capture: the modifier is a slot, not a condition of the claim', async () => {
 		const facts = await readBindings('(function_definition (modifiers "async" @isAsync)) @declaration.function');
 		expect(facts.claims[0]?.children).toEqual([]);
 	});
@@ -540,7 +540,7 @@ describe('bindingPatterns', () => {
 
 describe('a directive the bindings do not read', () => {
 	it('refuses it by name', async () => {
-		await expect(readBindings('((token_tree_paren) @element.macro.token_tree (#set! default))')).rejects.toThrow(/#set! default is not a bindings directive; the bindings read claim, part, reason and value/);
+		await expect(readBindings('((token_tree_paren) @macro.token_tree (#set! default))')).rejects.toThrow(/#set! default is not a bindings directive; the bindings read claim, part, reason and value/);
 	});
 });
 

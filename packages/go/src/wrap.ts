@@ -297,7 +297,7 @@ export function wrapImportSpec(data: T.ImportSpec, tree: TreeHandle): T.ImportSp
 		$link: route,
 		$with: undefined as unknown as object,
 		name: O.objectImportSpec$name,
-		path: O.objectImportSpec$path,
+		module: O.objectImportSpec$module,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -316,7 +316,7 @@ export function wrapImportSpec(data: T.ImportSpec, tree: TreeHandle): T.ImportSp
 		[Symbol.dispose]: releaseNothing
 	};
 	node[SELF] = node;
-	node.$with = { name: O.objectImportSpec$with$name, path: O.objectImportSpec$with$path, [RECEIVER]: node };
+	node.$with = { name: O.objectImportSpec$with$name, module: O.objectImportSpec$with$module, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImportSpec.Parsed;
 }
@@ -331,10 +331,10 @@ function wrapImportSpec$with(node: Held, setter: string, args: readonly unknown[
 					wrapImportSpec({ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportSpec, 'name', v) }, tree)
 				)
 			);
-		case 'path':
-			return applySetter(args, (v: NonNullable<T.ImportSpec['_path']>) =>
+		case 'module':
+			return applySetter(args, (v: NonNullable<T.ImportSpec['_module']>) =>
 				rebuilt(node, handle, () =>
-					wrapImportSpec({ ...$edited(data), _path: admitSlot(handle, TSKindId.ImportSpec, 'path', v) }, tree)
+					wrapImportSpec({ ...$edited(data), _module: admitSlot(handle, TSKindId.ImportSpec, 'module', v) }, tree)
 				)
 			);
 	}
@@ -904,7 +904,7 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -951,7 +951,7 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1074,7 +1074,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1127,7 +1127,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1293,7 +1293,7 @@ function wrapTypeParameterList$with(node: Held, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1401,7 +1401,7 @@ function wrapTypeParameterDeclaration$with(node: Held, setter: string, args: rea
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1526,7 +1526,7 @@ function wrapParameterList$with(node: Held, setter: string, args: readonly unkno
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1756,7 +1756,7 @@ function wrapTypeAlias$with(node: Held, setter: string, args: readonly unknown[]
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -1913,7 +1913,7 @@ function wrapTypeSpec$with(node: Held, setter: string, args: readonly unknown[])
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2117,7 +2117,7 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -2246,7 +2246,7 @@ function wrapTypeArguments$with(node: Held, setter: string, args: readonly unkno
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3050,7 +3050,7 @@ function wrapMethodElem$with(node: Held, setter: string, args: readonly unknown[
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3252,7 +3252,7 @@ function wrapFunctionType$with(node: Held, setter: string, args: readonly unknow
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3745,7 +3745,7 @@ function wrapAssignmentStatement$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3792,7 +3792,7 @@ function wrapAssignmentStatement$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3885,7 +3885,7 @@ function wrapShortVarDeclaration$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -3923,7 +3923,7 @@ function wrapShortVarDeclaration$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4270,7 +4270,7 @@ function wrapReturnStatement$with(node: Held, setter: string, args: readonly unk
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -4864,7 +4864,7 @@ function wrapExpressionCase$with(node: Held, setter: string, args: readonly unkn
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5063,7 +5063,7 @@ function wrapTypeSwitchStatement$with(node: Held, setter: string, args: readonly
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -5742,7 +5742,7 @@ function wrapArgumentList$with(node: Held, setter: string, args: readonly unknow
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6208,7 +6208,7 @@ function wrapTypeInstantiationExpression$with(node: Held, setter: string, args: 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6296,7 +6296,7 @@ function wrapCompositeLiteral$with(node: Held, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6427,7 +6427,7 @@ function wrapLiteralValue$with(node: Held, setter: string, args: readonly unknow
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -6802,7 +6802,7 @@ function wrapFuncLiteral$with(node: Held, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -8539,7 +8539,7 @@ function wrapSourceFileArm2$with(node: Held, setter: string, args: readonly unkn
 
 const wrapImportSpecs$wrapper = {
 	kind: TSKindId.ImportSpec,
-	content: 'path',
+	content: 'module',
 	decorations: [{ accessor: 'name', storage: '_name', many: false }]
 };
 function wrapImportSpecs$listRead(this: object): readonly unknown[] {
@@ -8625,7 +8625,7 @@ function wrapImportSpecs$with(node: Held, setter: string, args: readonly unknown
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } },
+						{ slot: 'items', make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } },
 						(...v: NonEmptyArray<NonNullable<T.ImportSpecs['_item']>[number]>) =>
 							typeof v[0] === 'object' &&
 							v[0] !== null &&
@@ -9626,7 +9626,7 @@ function wrapCallExpressionArm2$with(node: Held, setter: string, args: readonly 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -9673,7 +9673,7 @@ function wrapCallExpressionArm2$with(node: Held, setter: string, args: readonly 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10126,7 +10126,7 @@ function wrapImportSpecListGroup$with(node: Held, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10139,7 +10139,7 @@ function wrapImportSpecListGroup$with(node: Held, setter: string, args: readonly
 									items: 'items',
 									optional: false,
 									make: RAW.buildImportSpecs,
-									element: { make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } }
+									element: { make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } }
 								},
 								(v: NonNullable<T.ImportSpecListGroup['_import_specs']>) =>
 									wrapImportSpecListGroup(
@@ -10351,7 +10351,7 @@ function wrapConstSpecGroup$with(node: Held, setter: string, args: readonly unkn
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10441,7 +10441,7 @@ function wrapVarSpecArm$with(node: Held, setter: string, args: readonly unknown[
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10531,7 +10531,7 @@ function wrapTypeDeclarationGroup$with(node: Held, setter: string, args: readonl
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10751,7 +10751,7 @@ function wrapFieldDeclarationListGroup$with(node: Held, setter: string, args: re
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -10903,7 +10903,7 @@ function wrapInterfaceTypeGroup$with(node: Held, setter: string, args: readonly 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11075,7 +11075,7 @@ function wrapStatementListArm$with(node: Held, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11178,7 +11178,7 @@ function wrapReceiveStatementGroup$with(node: Held, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
@@ -11930,7 +11930,7 @@ function viewImportDeclaration(data: RecordPosition, tree: TreeHandle): T.Import
 function viewImportSpec$name(this: RecordHandle) {
 	return viewSlot<TSKindId.Dot | TSKindId.BlankIdentifier | T.Identifier | undefined>(this, 2);
 }
-function viewImportSpec$path(this: RecordHandle) {
+function viewImportSpec$module(this: RecordHandle) {
 	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral>(this, 3);
 }
 function viewImportSpec(data: RecordPosition, tree: TreeHandle): T.ImportSpec.Parsed {
@@ -11945,7 +11945,7 @@ function viewImportSpec(data: RecordPosition, tree: TreeHandle): T.ImportSpec.Pa
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		name: viewImportSpec$name,
-		path: viewImportSpec$path,
+		module: viewImportSpec$module,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -11959,7 +11959,7 @@ function viewImportSpec(data: RecordPosition, tree: TreeHandle): T.ImportSpec.Pa
 		[Symbol.dispose]: handleDispose
 	};
 	node[SELF] = node;
-	node.$with = { name: $with$name, path: $with$path, [RECEIVER]: node };
+	node.$with = { name: $with$name, module: $with$module, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportSpec.Parsed;
 }
@@ -16493,7 +16493,7 @@ function viewImportSpecs$items(this: RecordHandle) {
 }
 const viewImportSpecs$wrapper = {
 	kind: TSKindId.ImportSpec,
-	content: 'path',
+	content: 'module',
 	decorations: [{ accessor: 'name', storage: '_name', many: false }]
 };
 function viewImportSpecs$listRead(this: object): readonly unknown[] {
@@ -18435,6 +18435,9 @@ function $with$left(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$length(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.length'), _wrap, 'length', args);
 }
+function $with$module(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.module'), _wrap, 'module', args);
+}
 function $with$name(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.name'), _wrap, 'name', args);
 }
@@ -18452,9 +18455,6 @@ function $with$package(this: Received<RecordPosition>, ...args: unknown[]): unkn
 }
 function $with$parameters(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.parameters'), _wrap, 'parameters', args);
-}
-function $with$path(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.path'), _wrap, 'path', args);
 }
 function $with$prefix(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.prefix'), _wrap, 'prefix', args);
@@ -18624,7 +18624,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.GenericType]: (d, t) => wrapGenericType(d as unknown as T.GenericType, t),
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.PointerType]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
-	[268]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
+	[269]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
 	[TSKindId.ArrayType]: (d, t) => wrapArrayType(d as unknown as T.ArrayType, t),
 	[TSKindId.ImplicitLengthArrayType]: (d, t) =>
 		wrapImplicitLengthArrayType(d as unknown as T.ImplicitLengthArrayType, t),
@@ -18804,7 +18804,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.GenericType]: viewGenericType,
 	[TSKindId.TypeArguments]: viewTypeArguments,
 	[TSKindId.PointerType]: viewPointerType,
-	[268]: viewPointerType,
+	[269]: viewPointerType,
 	[TSKindId.ArrayType]: viewArrayType,
 	[TSKindId.ImplicitLengthArrayType]: viewImplicitLengthArrayType,
 	[TSKindId.SliceType]: viewSliceType,

@@ -2,10 +2,10 @@
   "grammar": "go",
   "kinds": {
     "_pointer_type_field_declaration_arm": {
-      "vocab": "type.pointer",
+      "vocab": "type.expression.reference",
       "read": [
         {
-          "vocab": "type.pointer",
+          "vocab": "type.expression.reference",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -48,10 +48,10 @@
       }
     },
     "array_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list.sized",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list.sized",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -105,7 +105,7 @@
                 "op": "eq",
                 "text": "+=",
                 "slots": {
-                  "183": 1
+                  "184": 1
                 }
               }
             }
@@ -130,7 +130,7 @@
                 "op": "eq",
                 "text": "-=",
                 "slots": {
-                  "183": 1
+                  "184": 1
                 }
               }
             }
@@ -155,7 +155,7 @@
                 "op": "eq",
                 "text": "*=",
                 "slots": {
-                  "183": 1
+                  "184": 1
                 }
               }
             }
@@ -180,7 +180,7 @@
                 "op": "eq",
                 "text": "/=",
                 "slots": {
-                  "183": 1
+                  "184": 1
                 }
               }
             }
@@ -205,7 +205,7 @@
                 "op": "eq",
                 "text": "%=",
                 "slots": {
-                  "183": 1
+                  "184": 1
                 }
               }
             }
@@ -230,7 +230,7 @@
                 "op": "eq",
                 "text": "&=",
                 "slots": {
-                  "183": 1
+                  "184": 1
                 }
               }
             }
@@ -255,7 +255,7 @@
                 "op": "eq",
                 "text": "|=",
                 "slots": {
-                  "183": 1
+                  "184": 1
                 }
               }
             }
@@ -280,7 +280,7 @@
                 "op": "eq",
                 "text": "^=",
                 "slots": {
-                  "183": 1
+                  "184": 1
                 }
               }
             }
@@ -305,7 +305,7 @@
                 "op": "eq",
                 "text": "<<=",
                 "slots": {
-                  "183": 1
+                  "184": 1
                 }
               }
             }
@@ -330,7 +330,7 @@
                 "op": "eq",
                 "text": ">>=",
                 "slots": {
-                  "183": 1
+                  "184": 1
                 }
               }
             }
@@ -409,7 +409,7 @@
                 "op": "eq",
                 "text": "+",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -434,7 +434,7 @@
                 "op": "eq",
                 "text": "-",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -459,7 +459,7 @@
                 "op": "eq",
                 "text": "*",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -484,7 +484,7 @@
                 "op": "eq",
                 "text": "/",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -509,7 +509,7 @@
                 "op": "eq",
                 "text": "%",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -534,7 +534,7 @@
                 "op": "eq",
                 "text": "==",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -559,7 +559,7 @@
                 "op": "eq",
                 "text": "!=",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -584,7 +584,7 @@
                 "op": "eq",
                 "text": "<",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -609,7 +609,7 @@
                 "op": "eq",
                 "text": ">",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -634,7 +634,7 @@
                 "op": "eq",
                 "text": "<=",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -659,7 +659,7 @@
                 "op": "eq",
                 "text": ">=",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -684,7 +684,7 @@
                 "op": "eq",
                 "text": "&",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -709,7 +709,7 @@
                 "op": "eq",
                 "text": "|",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -734,7 +734,7 @@
                 "op": "eq",
                 "text": "^",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -759,7 +759,7 @@
                 "op": "eq",
                 "text": "<<",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -784,7 +784,7 @@
                 "op": "eq",
                 "text": ">>",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -809,7 +809,7 @@
                 "op": "eq",
                 "text": "&&",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -834,7 +834,7 @@
                 "op": "eq",
                 "text": "||",
                 "slots": {
-                  "224": 1
+                  "225": 1
                 }
               }
             }
@@ -1000,10 +1000,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  246
+                  247
                 ],
                 "slots": {
-                  "208": 0
+                  "209": 0
                 }
               }
             },
@@ -1012,17 +1012,17 @@
               "via": [
                 {
                   "slots": {
-                    "208": 0
+                    "209": 0
                   }
                 }
               ],
               "plan": {
                 "op": "is",
                 "types": [
-                  212
+                  213
                 ],
                 "slots": {
-                  "246": 0
+                  "247": 0
                 }
               }
             }
@@ -1041,6 +1041,31 @@
             {
               "owner": "call_expression",
               "slot": "content"
+            }
+          ]
+        },
+        {
+          "name": "callee",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "call_expression_arm2",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "call_expression_arm2",
+          "slot": "function",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "call_expression",
+              "slot": "content"
+            },
+            {
+              "owner": "call_expression_arm2",
+              "slot": "function"
             }
           ]
         },
@@ -1151,10 +1176,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  170
+                  171
                 ],
                 "slots": {
-                  "218": 0
+                  "219": 0
                 }
               }
             }
@@ -1172,31 +1197,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  162
+                  163
                 ],
                 "slots": {
-                  "218": 0
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.collection.list",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  160
-                ],
-                "slots": {
-                  "218": 0
+                  "219": 0
                 }
               }
             }
@@ -1217,7 +1221,28 @@
                   161
                 ],
                 "slots": {
-                  "218": 0
+                  "219": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.collection.list",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  162
+                ],
+                "slots": {
+                  "219": 0
                 }
               }
             }
@@ -1238,7 +1263,7 @@
                   1
                 ],
                 "slots": {
-                  "218": 0
+                  "219": 0
                 }
               }
             }
@@ -1256,10 +1281,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  225
+                  226
                 ],
                 "slots": {
-                  "218": 0
+                  "219": 0
                 }
               }
             }
@@ -1277,10 +1302,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  157
+                  158
                 ],
                 "slots": {
-                  "218": 0
+                  "219": 0
                 }
               }
             }
@@ -1298,10 +1323,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  163
+                  164
                 ],
                 "slots": {
-                  "218": 0
+                  "219": 0
                 }
               }
             }
@@ -1309,17 +1334,6 @@
         }
       ],
       "slots": [
-        {
-          "name": "type",
-          "route": "slot",
-          "slot": "type",
-          "path": [
-            {
-              "owner": "composite_literal",
-              "slot": "type"
-            }
-          ]
-        },
         {
           "name": "type",
           "route": "slot",
@@ -1381,7 +1395,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "140": 0
+                  "141": 0
                 }
               }
             }
@@ -1400,7 +1414,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "140": 0
+                  "141": 0
                 }
               }
             }
@@ -1768,7 +1782,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "166": 0
+                  "167": 0
                 }
               }
             },
@@ -1781,7 +1795,7 @@
                   1
                 ],
                 "slots": {
-                  "166": 0
+                  "167": 0
                 }
               }
             }
@@ -1800,7 +1814,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "166": 0
+                  "167": 0
                 }
               }
             },
@@ -1813,7 +1827,7 @@
                   1
                 ],
                 "slots": {
-                  "166": 0
+                  "167": 0
                 }
               }
             }
@@ -1987,10 +2001,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  196
+                  197
                 ],
                 "slots": {
-                  "195": 0
+                  "196": 0
                 }
               }
             }
@@ -2008,10 +2022,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  197
+                  198
                 ],
                 "slots": {
-                  "195": 0
+                  "196": 0
                 }
               }
             }
@@ -2113,7 +2127,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "144": 0
+                  "145": 0
                 }
               }
             }
@@ -2132,7 +2146,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "144": 0
+                  "145": 0
                 }
               }
             }
@@ -2159,7 +2173,7 @@
                 "of": {
                   "op": "present",
                   "slots": {
-                    "144": 4
+                    "145": 4
                   }
                 }
               }
@@ -2237,10 +2251,10 @@
       ]
     },
     "function_type": {
-      "vocab": "type.function",
+      "vocab": "type.expression.function",
       "read": [
         {
-          "vocab": "type.function",
+          "vocab": "type.expression.function",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2273,10 +2287,10 @@
       ]
     },
     "generic_type": {
-      "vocab": "type.generic",
+      "vocab": "type.expression.instantiation",
       "read": [
         {
-          "vocab": "type.generic",
+          "vocab": "type.expression.instantiation",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2543,10 +2557,10 @@
       "slots": []
     },
     "implicit_length_array_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2610,29 +2624,8 @@
       }
     },
     "import_spec": {
-      "vocab": "clause.import",
+      "vocab": "declaration.import.namespace",
       "read": [
-        {
-          "vocab": "clause.import.alias",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  1
-                ],
-                "slots": {
-                  "135": 0
-                }
-              }
-            }
-          ]
-        },
         {
           "vocab": "clause.import.wildcard",
           "toplevel": true,
@@ -2645,17 +2638,17 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  136
+                  137
                 ],
                 "slots": {
-                  "135": 0
+                  "136": 0
                 }
               }
             }
           ]
         },
         {
-          "vocab": "clause.import",
+          "vocab": "declaration.import.namespace",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2675,35 +2668,13 @@
           ]
         },
         {
-          "name": "path",
+          "name": "module",
           "route": "slot",
-          "slot": "path",
+          "slot": "module",
           "path": [
             {
               "owner": "import_spec",
-              "slot": "path"
-            }
-          ]
-        },
-        {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "import_spec",
-              "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "path",
-          "route": "slot",
-          "slot": "path",
-          "path": [
-            {
-              "owner": "import_spec",
-              "slot": "path"
+              "slot": "module"
             }
           ]
         }
@@ -3072,7 +3043,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "145": 1
+                  "146": 1
                 }
               }
             }
@@ -3091,7 +3062,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "145": 1
+                  "146": 1
                 }
               }
             }
@@ -3334,10 +3305,10 @@
       }
     },
     "parenthesized_type": {
-      "vocab": "type.parenthesized",
+      "vocab": "type.expression.parenthesized",
       "read": [
         {
-          "vocab": "type.parenthesized",
+          "vocab": "type.expression.parenthesized",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3367,10 +3338,10 @@
       }
     },
     "pointer_type": {
-      "vocab": "type.pointer",
+      "vocab": "type.expression.reference",
       "read": [
         {
-          "vocab": "type.pointer",
+          "vocab": "type.expression.reference",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3813,10 +3784,10 @@
       ]
     },
     "slice_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3913,10 +3884,10 @@
       }
     },
     "struct_type": {
-      "vocab": "type.object",
+      "vocab": "type.expression.collection.object",
       "read": [
         {
-          "vocab": "type.object",
+          "vocab": "type.expression.collection.object",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3974,7 +3945,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "151": 0
+                  "152": 0
                 }
               }
             }
@@ -3993,7 +3964,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "151": 0
+                  "152": 0
                 }
               }
             }
@@ -4366,7 +4337,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "153": 0
+                  "154": 0
                 }
               }
             },
@@ -4376,10 +4347,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  163
+                  164
                 ],
                 "slots": {
-                  "153": 2
+                  "154": 2
                 }
               }
             }
@@ -4398,7 +4369,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "153": 0
+                  "154": 0
                 }
               }
             },
@@ -4408,10 +4379,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  163
+                  164
                 ],
                 "slots": {
-                  "153": 2
+                  "154": 2
                 }
               }
             }
@@ -4429,10 +4400,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  163
+                  164
                 ],
                 "slots": {
-                  "153": 2
+                  "154": 2
                 }
               }
             }
@@ -4450,10 +4421,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  167
+                  168
                 ],
                 "slots": {
-                  "153": 2
+                  "154": 2
                 }
               }
             }
@@ -4622,7 +4593,7 @@
                 "op": "eq",
                 "text": "-",
                 "slots": {
-                  "223": 0
+                  "224": 0
                 }
               }
             }
@@ -4647,7 +4618,7 @@
                 "op": "eq",
                 "text": "+",
                 "slots": {
-                  "223": 0
+                  "224": 0
                 }
               }
             }
@@ -4672,7 +4643,7 @@
                 "op": "eq",
                 "text": "!",
                 "slots": {
-                  "223": 0
+                  "224": 0
                 }
               }
             }
@@ -4697,7 +4668,7 @@
                 "op": "eq",
                 "text": "^",
                 "slots": {
-                  "223": 0
+                  "224": 0
                 }
               }
             }
@@ -4722,7 +4693,7 @@
                 "op": "eq",
                 "text": "*",
                 "slots": {
-                  "223": 0
+                  "224": 0
                 }
               }
             }
@@ -4747,7 +4718,7 @@
                 "op": "eq",
                 "text": "&",
                 "slots": {
-                  "223": 0
+                  "224": 0
                 }
               }
             }
@@ -4806,7 +4777,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "142": 0
+                  "143": 0
                 }
               }
             }
@@ -4825,7 +4796,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "142": 0
+                  "143": 0
                 }
               }
             }
@@ -4954,21 +4925,27 @@
       },
       {
         "depth": 2,
-        "paths": 51,
-        "kinds": 53,
-        "refinements": 8
+        "paths": 47,
+        "kinds": 43,
+        "refinements": 9
       },
       {
         "depth": 3,
-        "paths": 44,
-        "kinds": 40,
-        "refinements": 29
+        "paths": 49,
+        "kinds": 45,
+        "refinements": 27
       },
       {
         "depth": 4,
-        "paths": 41,
-        "kinds": 21,
+        "paths": 43,
+        "kinds": 24,
         "refinements": 13
+      },
+      {
+        "depth": 5,
+        "paths": 1,
+        "kinds": 1,
+        "refinements": 1
       }
     ]
   }
