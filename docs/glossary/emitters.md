@@ -15038,3 +15038,27 @@ The emit input of `field_ids.rs`: the parser's fields in id order, each under it
 
 The sentence a file derived from `parser.c` opens with, without its comment marker, so a string writer and a comment builder share it.
 
+### `packages/codegen/src/emitters/inputs/id-tables.ts::FoldedDisplayInput`
+
+A display id that folds some grammar ids: a node with one of them under it stamps the display id.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::KindNameInput`
+
+One arm of `kind_name_from_id`: the id, the string the tree shows for it, and the grammar kind the arm's comment names.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::SurfaceKindsInput`
+
+The kind ids of each list `SURFACE_KINDS` holds, and whether the grammar has trivia that isn't whitespace.
+
+### `packages/codegen/src/emitters/inputs/id-tables.ts::KindIdsEmitInput`
+
+What `src/render/kind_ids.rs` is written from: every constant, the constant that must equal the error id, the surface and root kinds, the arms of `decided_kind` and the arms of `kind_name_from_id`.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::kindIdsEmitInput`
+
+Decides every fact of `kind_ids.rs` from the node map and the parser's tables, and refuses a kind id that doesn't fit a unit cell.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::kindIdsText`
+
+Writes `kind_ids.rs` from its emit input alone.
+

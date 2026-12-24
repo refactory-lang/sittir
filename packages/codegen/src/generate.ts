@@ -1,3 +1,4 @@
+import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { join, relative } from 'node:path';
 import { computeNodeSCC } from './compiler/scc.ts';
 import { tracePhaseRules, traceAssembleNodes } from './trace.ts';
@@ -320,7 +321,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...stalePortableExpectations, ...emitDiagnostics],
 			is,
 			kindIds: emitKindIdRust({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables }),
-			fieldIds: await moduleText('src/render/field_ids.rs', join('..', '..', '..', 'rust', 'crates', `sittir-${cfg.grammar}`, 'src', 'field_ids.rs'), fieldIdsEmitInput(cfg.grammar, generatedIdTables)),
+			fieldIds: await moduleText('src/render/field_ids.rs', join(renderModuleSrcDir(cfg.grammar), 'field_ids.rs'), fieldIdsEmitInput(cfg.grammar, generatedIdTables)),
 			nodeMap,
 			generatedIdTables,
 			renderModule: emitted.renderModule,
