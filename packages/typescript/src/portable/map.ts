@@ -39909,7 +39909,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'declaration.import.alias': TSKindId.ImportAliasEntityName | TSKindId.ImportAliasExternalModuleReference;
 			readonly 'declaration.import.clause': TSKindId.ImportClause;
 			readonly 'declaration.import.namespace': TSKindId.NamespaceImport;
-			readonly 'declaration.import.specifier': TSKindId.ImportSpecifierAs | TSKindId.ImportSpecifierName;
+			readonly 'declaration.import.specifier': TSKindId.ImportSpecifierName | TSKindId.ImportSpecifierRenamed;
 			readonly 'declaration.member.accessor.getter': TSKindId.MethodDefinitionGetter;
 			readonly 'declaration.member.accessor.getter.private': TSKindId.MethodDefinitionGetter;
 			readonly 'declaration.member.accessor.getter.protected': TSKindId.MethodDefinitionGetter;
@@ -40015,23 +40015,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'declaration.type_parameter': TSKindId.TypeParameter;
 			readonly 'declaration.variable':
 				| TSKindId.ForBinding
-				| TSKindId.ForDeclarationUsingKind
-				| TSKindId.ForInitializerUsingKind
+				| TSKindId.ForDeclarationDisposable
+				| TSKindId.ForInitializerDisposable
 				| TSKindId.UsingDeclaration
 				| TSKindId.VariableDeclaratorDefinite
 				| TSKindId.VariableDeclaratorPlain;
 			readonly 'declaration.variable.constant':
-				| TSKindId.ForDeclarationLetConstKind
-				| TSKindId.ForInitializerLetConstKind
+				| TSKindId.ForDeclarationBlockScoped
+				| TSKindId.ForInitializerBlockScoped
 				| TSKindId.LexicalDeclaration;
 			readonly 'declaration.variable.pattern': TSKindId.ForBinding | TSKindId.VariableDeclaratorPlain;
 			readonly 'declaration.variable.reassignable':
-				| TSKindId.ForDeclarationLetConstKind
-				| TSKindId.ForInitializerLetConstKind
+				| TSKindId.ForDeclarationBlockScoped
+				| TSKindId.ForInitializerBlockScoped
 				| TSKindId.LexicalDeclaration;
 			readonly 'declaration.variable.reassignable.function_scoped':
-				| TSKindId.ForDeclarationVarKind
-				| TSKindId.ForInitializerVarKind
+				| TSKindId.ForDeclarationFunctionScoped
+				| TSKindId.ForInitializerFunctionScoped
 				| TSKindId.VariableDeclaration;
 			readonly 'element.pair': TSKindId.Pair;
 			readonly 'element.spread': TSKindId.SpreadElement;
@@ -40161,9 +40161,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'statement.debugger': TSKindId.DebuggerStatement;
 			readonly 'statement.empty': TSKindId.EmptyStatement;
 			readonly 'statement.export':
+				| TSKindId.ExportStatementAssignment
 				| TSKindId.ExportStatementDefaultDeclaration
 				| TSKindId.ExportStatementDefaultFrom
-				| TSKindId.ExportStatementEqualsExport
 				| TSKindId.ExportStatementNamespaceExport;
 			readonly 'statement.export.all': TSKindId.ExportStatementDefaultFrom;
 			readonly 'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;

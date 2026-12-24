@@ -270,7 +270,7 @@ declare module Foo {
           (statement_block
             (automatic_semicolon)))
         (for_statement
-          (for_initializer_let_const_kind
+          (for_initializer_block_scoped
             (variable_declarator_plain
               (identifier)
               (number_decimal)))
@@ -376,7 +376,7 @@ export type * from './x.ts';
 
 (program
   (export_statement_default_from
-    (export_statement_default_from_star_from
+    (export_statement_default_from_all
       (string_single
         (string_fragment)))))
 
@@ -390,7 +390,7 @@ export type * as ns from './y.ts';
 
 (program
   (export_statement_default_from
-    (export_statement_default_from_ns_from
+    (export_statement_default_from_namespace
       (namespace_export
         (identifier))
       (string_single
@@ -406,7 +406,7 @@ export type { A } from './z.ts';
 
 (program
   (export_statement_default_from
-    (export_statement_default_from_clause_from
+    (export_statement_default_from_named
       (export_clause
         (export_specifiers
           (export_specifier
@@ -574,7 +574,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_as
+            (import_specifier_renamed
               (identifier)
               (identifier)))))
       (string_double
@@ -626,7 +626,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_as
+            (import_specifier_renamed
               (identifier)
               (identifier)))))
       (string_single
@@ -636,7 +636,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_as
+            (import_specifier_renamed
               (identifier)
               (identifier)))))
       (string_single

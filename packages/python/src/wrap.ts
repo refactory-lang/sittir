@@ -1936,7 +1936,7 @@ function wrapExceptClause$with(node: Held, setter: string, args: readonly unknow
 					items: 'values',
 					optional: true,
 					make: RAW.buildExceptClauseExceptionList,
-					forms: [TSKindId.ExceptClauseExceptionAs]
+					forms: [TSKindId.ExceptClauseExceptionNamed]
 				},
 				handle,
 				args,
@@ -3216,6 +3216,7 @@ function wrapClassDefinition$with(node: Held, setter: string, args: readonly unk
 							kind: TSKindId.ArgumentList as const,
 							items: 'arguments',
 							optional: true,
+							empty: () => RAW.buildArgumentList(),
 							make: RAW.buildArgumentList
 						},
 						(v: NonNullable<T.ClassDefinition['_bases']>) =>
@@ -11853,17 +11854,17 @@ function wrapSimplePatternNegative$with(node: Held, setter: string, args: readon
 	throw new Error(`simple_pattern_negative has no $with.${setter}`);
 }
 
-export function wrapExceptClauseExceptionAs(
-	data: T.ExceptClauseExceptionAs,
+export function wrapExceptClauseExceptionNamed(
+	data: T.ExceptClauseExceptionNamed,
 	tree: TreeHandle
-): T.ExceptClauseExceptionAs.Parsed {
+): T.ExceptClauseExceptionNamed.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ExceptClauseExceptionAs as const,
+		$type: TSKindId.ExceptClauseExceptionNamed as const,
 		$with: undefined as unknown as object,
-		value: O.objectExceptClauseExceptionAs$value,
-		alias: O.objectExceptClauseExceptionAs$alias,
+		value: O.objectExceptClauseExceptionNamed$value,
+		alias: O.objectExceptClauseExceptionNamed$alias,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11877,42 +11878,42 @@ export function wrapExceptClauseExceptionAs(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapExceptClauseExceptionAs$with,
+		[WITH]: wrapExceptClauseExceptionNamed$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		value: O.objectExceptClauseExceptionAs$with$value,
-		alias: O.objectExceptClauseExceptionAs$with$alias,
+		value: O.objectExceptClauseExceptionNamed$with$value,
+		alias: O.objectExceptClauseExceptionNamed$with$alias,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExceptClauseExceptionAs.Parsed;
+	return node as unknown as T.ExceptClauseExceptionNamed.Parsed;
 }
-function wrapExceptClauseExceptionAs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapExceptClauseExceptionNamed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ExceptClauseExceptionAs;
+	const data = node[INPUT] as T.ExceptClauseExceptionNamed;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (v: NonNullable<T.ExceptClauseExceptionAs['_value']>) =>
+			return applySetter(args, (v: NonNullable<T.ExceptClauseExceptionNamed['_value']>) =>
 				rebuilt(node, handle, () =>
-					wrapExceptClauseExceptionAs(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ExceptClauseExceptionAs, 'value', v) },
+					wrapExceptClauseExceptionNamed(
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ExceptClauseExceptionNamed, 'value', v) },
 						tree
 					)
 				)
 			);
 		case 'alias':
-			return applySetter(args, (v: NonNullable<T.ExceptClauseExceptionAs['_alias']>) =>
+			return applySetter(args, (v: NonNullable<T.ExceptClauseExceptionNamed['_alias']>) =>
 				rebuilt(node, handle, () =>
-					wrapExceptClauseExceptionAs(
-						{ ...$edited(data), _alias: admitSlot(handle, TSKindId.ExceptClauseExceptionAs, 'alias', v) },
+					wrapExceptClauseExceptionNamed(
+						{ ...$edited(data), _alias: admitSlot(handle, TSKindId.ExceptClauseExceptionNamed, 'alias', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`except_clause_exception_as has no $with.${setter}`);
+	throw new Error(`except_clause_exception_named has no $with.${setter}`);
 }
 
 export function wrapExceptClauseExceptionList(
@@ -12138,14 +12139,14 @@ function wrapParenthesizedImportList$importList$native(this: object) {
 	return hydrateSlot<T.ImportList>(this, '_import_list', tree);
 }
 
-export function wrapAssignmentEq(data: T.AssignmentEq, tree: TreeHandle): T.AssignmentEq.Parsed {
+export function wrapAssignmentUntyped(data: T.AssignmentUntyped, tree: TreeHandle): T.AssignmentUntyped.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.AssignmentEq as const,
+		$type: TSKindId.AssignmentUntyped as const,
 		$with: undefined as unknown as object,
-		name: O.objectAssignmentEq$name,
-		value: O.objectAssignmentEq$value,
+		name: O.objectAssignmentUntyped$name,
+		value: O.objectAssignmentUntyped$value,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -12159,42 +12160,55 @@ export function wrapAssignmentEq(data: T.AssignmentEq, tree: TreeHandle): T.Assi
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapAssignmentEq$with,
+		[WITH]: wrapAssignmentUntyped$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectAssignmentEq$with$name, value: O.objectAssignmentEq$with$value, [RECEIVER]: node };
+	node.$with = {
+		name: O.objectAssignmentUntyped$with$name,
+		value: O.objectAssignmentUntyped$with$value,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AssignmentEq.Parsed;
+	return node as unknown as T.AssignmentUntyped.Parsed;
 }
-function wrapAssignmentEq$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapAssignmentUntyped$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.AssignmentEq;
+	const data = node[INPUT] as T.AssignmentUntyped;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.AssignmentEq['_name']>) =>
+			return applySetter(args, (v: NonNullable<T.AssignmentUntyped['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapAssignmentEq({ ...$edited(data), _name: admitSlot(handle, TSKindId.AssignmentEq, 'name', v) }, tree)
+					wrapAssignmentUntyped(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.AssignmentUntyped, 'name', v) },
+						tree
+					)
 				)
 			);
 		case 'value':
-			return applySetter(args, (v: NonNullable<T.AssignmentEq['_value']>) =>
+			return applySetter(args, (v: NonNullable<T.AssignmentUntyped['_value']>) =>
 				rebuilt(node, handle, () =>
-					wrapAssignmentEq({ ...$edited(data), _value: admitSlot(handle, TSKindId.AssignmentEq, 'value', v) }, tree)
+					wrapAssignmentUntyped(
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.AssignmentUntyped, 'value', v) },
+						tree
+					)
 				)
 			);
 	}
-	throw new Error(`assignment_eq has no $with.${setter}`);
+	throw new Error(`assignment_untyped has no $with.${setter}`);
 }
 
-export function wrapAssignmentType(data: T.AssignmentType, tree: TreeHandle): T.AssignmentType.Parsed {
+export function wrapAssignmentUninitialized(
+	data: T.AssignmentUninitialized,
+	tree: TreeHandle
+): T.AssignmentUninitialized.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.AssignmentType as const,
+		$type: TSKindId.AssignmentUninitialized as const,
 		$with: undefined as unknown as object,
-		name: O.objectAssignmentType$name,
-		type: O.objectAssignmentType$type,
+		name: O.objectAssignmentUninitialized$name,
+		type: O.objectAssignmentUninitialized$type,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -12208,22 +12222,29 @@ export function wrapAssignmentType(data: T.AssignmentType, tree: TreeHandle): T.
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapAssignmentType$with,
+		[WITH]: wrapAssignmentUninitialized$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectAssignmentType$with$name, type: O.objectAssignmentType$with$type, [RECEIVER]: node };
+	node.$with = {
+		name: O.objectAssignmentUninitialized$with$name,
+		type: O.objectAssignmentUninitialized$with$type,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AssignmentType.Parsed;
+	return node as unknown as T.AssignmentUninitialized.Parsed;
 }
-function wrapAssignmentType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapAssignmentUninitialized$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.AssignmentType;
+	const data = node[INPUT] as T.AssignmentUninitialized;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.AssignmentType['_name']>) =>
+			return applySetter(args, (v: NonNullable<T.AssignmentUninitialized['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapAssignmentType({ ...$edited(data), _name: admitSlot(handle, TSKindId.AssignmentType, 'name', v) }, tree)
+					wrapAssignmentUninitialized(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.AssignmentUninitialized, 'name', v) },
+						tree
+					)
 				)
 			);
 		case 'type':
@@ -12293,28 +12314,28 @@ function wrapAssignmentType$with(node: Held, setter: string, args: readonly unkn
 				args,
 				(args) =>
 					args.length === 0
-						? applySetter(args, (v: NonNullable<T.AssignmentType['_type']>) =>
+						? applySetter(args, (v: NonNullable<T.AssignmentUninitialized['_type']>) =>
 								rebuilt(node, handle, () =>
-									wrapAssignmentType(
-										{ ...$edited(data), _type: admitSlot(handle, TSKindId.AssignmentType, 'type', v) },
+									wrapAssignmentUninitialized(
+										{ ...$edited(data), _type: admitSlot(handle, TSKindId.AssignmentUninitialized, 'type', v) },
 										tree
 									)
 								)
 							)
 						: applySetter(args, (list: never) =>
 								rebuilt(node, handle, () =>
-									((v: NonNullable<T.AssignmentType['_type']>) =>
-										wrapAssignmentType(
-											{ ...$edited(data), _type: admitSlot(handle, TSKindId.AssignmentType, 'type', v) },
+									((v: NonNullable<T.AssignmentUninitialized['_type']>) =>
+										wrapAssignmentUninitialized(
+											{ ...$edited(data), _type: admitSlot(handle, TSKindId.AssignmentUninitialized, 'type', v) },
 											tree
 										))((list === undefined ? undefined : RAW.buildType(list)) as never)
 								)
 							),
 				(value) =>
-					applySetter([value], (v: NonNullable<T.AssignmentType['_type']>) =>
+					applySetter([value], (v: NonNullable<T.AssignmentUninitialized['_type']>) =>
 						rebuilt(node, handle, () =>
-							wrapAssignmentType(
-								{ ...$edited(data), _type: admitSlot(handle, TSKindId.AssignmentType, 'type', v) },
+							wrapAssignmentUninitialized(
+								{ ...$edited(data), _type: admitSlot(handle, TSKindId.AssignmentUninitialized, 'type', v) },
 								tree
 							)
 						)
@@ -12323,10 +12344,10 @@ function wrapAssignmentType$with(node: Held, setter: string, args: readonly unkn
 				TSKindId.Type
 			);
 	}
-	throw new Error(`assignment_type has no $with.${setter}`);
+	throw new Error(`assignment_uninitialized has no $with.${setter}`);
 }
 
-function wrapAssignmentType$type$native(this: object) {
+function wrapAssignmentUninitialized$type$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.Type>(this, '_type', tree);
 }
@@ -12742,19 +12763,22 @@ function wrapWithClauseBare$items$native(this: object) {
 	return hydrateSlots<T.WithItem>(this, '_item', tree);
 }
 
-function wrapWithClauseParen$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
+function wrapWithClauseParenthesized$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.withItems(), 'items'), undefined);
 }
-export function wrapWithClauseParen(data: T.WithClauseParen, tree: TreeHandle): T.WithClauseParen.Parsed {
+export function wrapWithClauseParenthesized(
+	data: T.WithClauseParenthesized,
+	tree: TreeHandle
+): T.WithClauseParenthesized.Parsed {
 	const handle = currentHandle();
 	const listView = ownerView(data._with_items, '_item', (list) =>
 		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
 	);
 	const node = {
 		...data,
-		$type: TSKindId.WithClauseParen as const,
+		$type: TSKindId.WithClauseParenthesized as const,
 		$with: undefined as unknown as object,
-		withItems: O.objectWithClauseParen$withItems,
+		withItems: O.objectWithClauseParenthesized$withItems,
 		length: listView.length,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
@@ -12800,20 +12824,20 @@ export function wrapWithClauseParen(data: T.WithClauseParen, tree: TreeHandle): 
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapWithClauseParen$with,
+		[WITH]: wrapWithClauseParenthesized$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { withItems: O.objectWithClauseParen$with$withItems, [RECEIVER]: node };
+	node.$with = { withItems: O.objectWithClauseParenthesized$with$withItems, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapWithClauseParen$listRead)
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapWithClauseParenthesized$listRead)
 	);
-	return node as unknown as T.WithClauseParen.Parsed;
+	return node as unknown as T.WithClauseParenthesized.Parsed;
 }
-function wrapWithClauseParen$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapWithClauseParenthesized$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.WithClauseParen;
+	const data = node[INPUT] as T.WithClauseParenthesized;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'withItems':
@@ -12827,10 +12851,10 @@ function wrapWithClauseParen$with(node: Held, setter: string, args: readonly unk
 				handle,
 				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.WithClauseParen['_with_items']>) =>
+					applySetter(args, (v: NonNullable<T.WithClauseParenthesized['_with_items']>) =>
 						rebuilt(node, handle, () =>
-							wrapWithClauseParen(
-								{ ...$edited(data), _with_items: admitSlot(handle, TSKindId.WithClauseParen, 'withItems', v) },
+							wrapWithClauseParenthesized(
+								{ ...$edited(data), _with_items: admitSlot(handle, TSKindId.WithClauseParenthesized, 'withItems', v) },
 								tree
 							)
 						)
@@ -12845,10 +12869,10 @@ function wrapWithClauseParen$with(node: Held, setter: string, args: readonly unk
 				TSKindId.WithClauseWithItems
 			);
 	}
-	throw new Error(`with_clause_paren has no $with.${setter}`);
+	throw new Error(`with_clause_parenthesized has no $with.${setter}`);
 }
 
-function wrapWithClauseParen$withItems$native(this: object) {
+function wrapWithClauseParenthesized$withItems$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.WithClauseWithItems>(this, '_with_items', tree);
 }
@@ -16407,7 +16431,7 @@ function viewExceptClause$exception(this: RecordHandle) {
 		viewSlot<T.ExceptClauseException | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(this, 2);
+				return viewSlot<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>(this, 2);
 			}
 		],
 		false
@@ -21806,22 +21830,22 @@ function viewSimplePatternNegative(data: RecordPosition, tree: TreeHandle): T.Si
 	return node as unknown as T.SimplePatternNegative.Parsed;
 }
 
-function viewExceptClauseExceptionAs$value(this: RecordHandle) {
+function viewExceptClauseExceptionNamed$value(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
-function viewExceptClauseExceptionAs$alias(this: RecordHandle) {
+function viewExceptClauseExceptionNamed$alias(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 3);
 }
-function viewExceptClauseExceptionAs(data: RecordPosition, tree: TreeHandle): T.ExceptClauseExceptionAs.Parsed {
+function viewExceptClauseExceptionNamed(data: RecordPosition, tree: TreeHandle): T.ExceptClauseExceptionNamed.Parsed {
 	const node = {
-		$type: TSKindId.ExceptClauseExceptionAs as const,
+		$type: TSKindId.ExceptClauseExceptionNamed as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		value: viewExceptClauseExceptionAs$value,
-		alias: viewExceptClauseExceptionAs$alias,
+		value: viewExceptClauseExceptionNamed$value,
+		alias: viewExceptClauseExceptionNamed$alias,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -21835,7 +21859,7 @@ function viewExceptClauseExceptionAs(data: RecordPosition, tree: TreeHandle): T.
 	};
 	node.$with = { value: $with$value, alias: $with$alias, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ExceptClauseExceptionAs.Parsed;
+	return node as unknown as T.ExceptClauseExceptionNamed.Parsed;
 }
 
 function viewExceptClauseExceptionList$values(this: RecordHandle) {
@@ -21867,7 +21891,7 @@ function viewExceptClauseExceptionList(data: RecordPosition, tree: TreeHandle): 
 }
 
 function viewExceptClauseException$content(this: RecordHandle) {
-	return viewSlot<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(this, 2);
+	return viewSlot<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>(this, 2);
 }
 function viewExceptClauseException(data: RecordPosition, tree: TreeHandle): T.ExceptClauseException.Parsed {
 	const node = {
@@ -21964,22 +21988,22 @@ function viewParenthesizedImportList(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.ParenthesizedImportList.Parsed;
 }
 
-function viewAssignmentEq$name(this: RecordHandle) {
+function viewAssignmentUntyped$name(this: RecordHandle) {
 	return viewSlot<T.Pattern | T.PatternList>(this, 2);
 }
-function viewAssignmentEq$value(this: RecordHandle) {
+function viewAssignmentUntyped$value(this: RecordHandle) {
 	return viewSlot<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(this, 3);
 }
-function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentEq.Parsed {
+function viewAssignmentUntyped(data: RecordPosition, tree: TreeHandle): T.AssignmentUntyped.Parsed {
 	const node = {
-		$type: TSKindId.AssignmentEq as const,
+		$type: TSKindId.AssignmentUntyped as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewAssignmentEq$name,
-		value: viewAssignmentEq$value,
+		name: viewAssignmentUntyped$name,
+		value: viewAssignmentUntyped$value,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -21993,13 +22017,13 @@ function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentE
 	};
 	node.$with = { name: $with$name, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.AssignmentEq.Parsed;
+	return node as unknown as T.AssignmentUntyped.Parsed;
 }
 
-function viewAssignmentType$name(this: RecordHandle) {
+function viewAssignmentUninitialized$name(this: RecordHandle) {
 	return viewSlot<T.Pattern | T.PatternList>(this, 2);
 }
-function viewAssignmentType$type(this: RecordHandle) {
+function viewAssignmentUninitialized$type(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Type>(this, 3),
 		[
@@ -22013,19 +22037,19 @@ function viewAssignmentType$type(this: RecordHandle) {
 		false
 	);
 }
-function viewAssignmentType$type$native(this: RecordHandle) {
+function viewAssignmentUninitialized$type$native(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3);
 }
-function viewAssignmentType(data: RecordPosition, tree: TreeHandle): T.AssignmentType.Parsed {
+function viewAssignmentUninitialized(data: RecordPosition, tree: TreeHandle): T.AssignmentUninitialized.Parsed {
 	const node = {
-		$type: TSKindId.AssignmentType as const,
+		$type: TSKindId.AssignmentUninitialized as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewAssignmentType$name,
-		type: viewAssignmentType$type,
+		name: viewAssignmentUninitialized$name,
+		type: viewAssignmentUninitialized$type,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -22039,7 +22063,7 @@ function viewAssignmentType(data: RecordPosition, tree: TreeHandle): T.Assignmen
 	};
 	node.$with = { name: $with$name, type: $with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.AssignmentType.Parsed;
+	return node as unknown as T.AssignmentUninitialized.Parsed;
 }
 
 function viewAssignmentTyped$name(this: RecordHandle) {
@@ -22235,7 +22259,7 @@ function viewWithClauseBare(data: RecordPosition, tree: TreeHandle): T.WithClaus
 	return node as unknown as T.WithClauseBare.Parsed;
 }
 
-function viewWithClauseParen$withItems(this: RecordHandle) {
+function viewWithClauseParenthesized$withItems(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.WithClauseWithItems>(this, 2),
 		[
@@ -22249,21 +22273,21 @@ function viewWithClauseParen$withItems(this: RecordHandle) {
 		true
 	);
 }
-function viewWithClauseParen$withItems$native(this: RecordHandle) {
+function viewWithClauseParenthesized$withItems$native(this: RecordHandle) {
 	return viewSlot<T.WithClauseWithItems>(this, 2);
 }
-function viewWithClauseParen$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
+function viewWithClauseParenthesized$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.withItems(), 'items'), undefined);
 }
-function viewWithClauseParen(data: RecordPosition, tree: TreeHandle): T.WithClauseParen.Parsed {
+function viewWithClauseParenthesized(data: RecordPosition, tree: TreeHandle): T.WithClauseParenthesized.Parsed {
 	const node = {
-		$type: TSKindId.WithClauseParen as const,
+		$type: TSKindId.WithClauseParenthesized as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
-		withItems: viewWithClauseParen$withItems,
+		withItems: viewWithClauseParenthesized$withItems,
 		length: 0,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
@@ -22312,8 +22336,8 @@ function viewWithClauseParen(data: RecordPosition, tree: TreeHandle): T.WithClau
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
-	holdReadItems(node, viewWithClauseParen$listRead);
-	return node as unknown as T.WithClauseParen.Parsed;
+	holdReadItems(node, viewWithClauseParenthesized$listRead);
+	return node as unknown as T.WithClauseParenthesized.Parsed;
 }
 
 function viewSuiteInline$statements(this: RecordHandle) {
@@ -24107,20 +24131,22 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.EscapeSequenceSimple]: (d, t) => wrapEscapeSequenceSimple(d as unknown as T.EscapeSequenceSimple, t),
 	[TSKindId.EscapeSequenceNamed]: (d, t) => wrapEscapeSequenceNamed(d as unknown as T.EscapeSequenceNamed, t),
 	[TSKindId.SimplePatternNegative]: (d, t) => wrapSimplePatternNegative(d as unknown as T.SimplePatternNegative, t),
-	[TSKindId.ExceptClauseExceptionAs]: (d, t) =>
-		wrapExceptClauseExceptionAs(d as unknown as T.ExceptClauseExceptionAs, t),
+	[TSKindId.ExceptClauseExceptionNamed]: (d, t) =>
+		wrapExceptClauseExceptionNamed(d as unknown as T.ExceptClauseExceptionNamed, t),
 	[TSKindId.ExceptClauseExceptionList]: (d, t) =>
 		wrapExceptClauseExceptionList(d as unknown as T.ExceptClauseExceptionList, t),
 	[TSKindId.ExceptClauseException]: (d, t) => wrapExceptClauseException(d as unknown as T.ExceptClauseException, t),
 	[TSKindId.ParenthesizedImportList]: (d, t) =>
 		wrapParenthesizedImportList(d as unknown as T.ParenthesizedImportList, t),
-	[TSKindId.AssignmentEq]: (d, t) => wrapAssignmentEq(d as unknown as T.AssignmentEq, t),
-	[TSKindId.AssignmentType]: (d, t) => wrapAssignmentType(d as unknown as T.AssignmentType, t),
+	[TSKindId.AssignmentUntyped]: (d, t) => wrapAssignmentUntyped(d as unknown as T.AssignmentUntyped, t),
+	[TSKindId.AssignmentUninitialized]: (d, t) =>
+		wrapAssignmentUninitialized(d as unknown as T.AssignmentUninitialized, t),
 	[TSKindId.AssignmentTyped]: (d, t) => wrapAssignmentTyped(d as unknown as T.AssignmentTyped, t),
 	[TSKindId.ExpressionStatementTuple]: (d, t) =>
 		wrapExpressionStatementTuple(d as unknown as T.ExpressionStatementTuple, t),
 	[TSKindId.WithClauseBare]: (d, t) => wrapWithClauseBare(d as unknown as T.WithClauseBare, t),
-	[TSKindId.WithClauseParen]: (d, t) => wrapWithClauseParen(d as unknown as T.WithClauseParen, t),
+	[TSKindId.WithClauseParenthesized]: (d, t) =>
+		wrapWithClauseParenthesized(d as unknown as T.WithClauseParenthesized, t),
 	[TSKindId.SuiteInline]: (d, t) => wrapSuiteInline(d as unknown as T.SuiteInline, t),
 	[TSKindId.SuiteBlock]: (d, t) => wrapSuiteBlock(d as unknown as T.SuiteBlock, t),
 	[TSKindId.SuiteEmpty]: (d, t) => wrapSuiteEmpty(d as unknown as T.SuiteEmpty, t),
@@ -24317,16 +24343,16 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.EscapeSequenceSimple]: viewEscapeSequenceSimple,
 	[TSKindId.EscapeSequenceNamed]: viewEscapeSequenceNamed,
 	[TSKindId.SimplePatternNegative]: viewSimplePatternNegative,
-	[TSKindId.ExceptClauseExceptionAs]: viewExceptClauseExceptionAs,
+	[TSKindId.ExceptClauseExceptionNamed]: viewExceptClauseExceptionNamed,
 	[TSKindId.ExceptClauseExceptionList]: viewExceptClauseExceptionList,
 	[TSKindId.ExceptClauseException]: viewExceptClauseException,
 	[TSKindId.ParenthesizedImportList]: viewParenthesizedImportList,
-	[TSKindId.AssignmentEq]: viewAssignmentEq,
-	[TSKindId.AssignmentType]: viewAssignmentType,
+	[TSKindId.AssignmentUntyped]: viewAssignmentUntyped,
+	[TSKindId.AssignmentUninitialized]: viewAssignmentUninitialized,
 	[TSKindId.AssignmentTyped]: viewAssignmentTyped,
 	[TSKindId.ExpressionStatementTuple]: viewExpressionStatementTuple,
 	[TSKindId.WithClauseBare]: viewWithClauseBare,
-	[TSKindId.WithClauseParen]: viewWithClauseParen,
+	[TSKindId.WithClauseParenthesized]: viewWithClauseParenthesized,
 	[TSKindId.SuiteInline]: viewSuiteInline,
 	[TSKindId.SuiteBlock]: viewSuiteBlock,
 	[TSKindId.SuiteEmpty]: viewSuiteEmpty,
@@ -24678,11 +24704,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapParenthesizedImportList$importList$native.call(this);
 		}
 	}),
-	[TSKindId.AssignmentType]: Object.freeze({
+	[TSKindId.AssignmentUninitialized]: Object.freeze({
 		type(this: object) {
 			return isRecordPosition(this)
-				? viewAssignmentType$type$native.call(this as unknown as RecordHandle)
-				: wrapAssignmentType$type$native.call(this);
+				? viewAssignmentUninitialized$type$native.call(this as unknown as RecordHandle)
+				: wrapAssignmentUninitialized$type$native.call(this);
 		}
 	}),
 	[TSKindId.AssignmentTyped]: Object.freeze({
@@ -24699,11 +24725,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapWithClauseBare$items$native.call(this);
 		}
 	}),
-	[TSKindId.WithClauseParen]: Object.freeze({
+	[TSKindId.WithClauseParenthesized]: Object.freeze({
 		withItems(this: object) {
 			return isRecordPosition(this)
-				? viewWithClauseParen$withItems$native.call(this as unknown as RecordHandle)
-				: wrapWithClauseParen$withItems$native.call(this);
+				? viewWithClauseParenthesized$withItems$native.call(this as unknown as RecordHandle)
+				: wrapWithClauseParenthesized$withItems$native.call(this);
 		}
 	}),
 	[TSKindId.SuiteInline]: Object.freeze({

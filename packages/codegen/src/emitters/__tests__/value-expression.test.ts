@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { genericType, literalType, lookupType, printTypeExpression, replaceTypeIdentifiers, typeIdentifier, typeofType, unionType, verbatimType } from '../type-expression.ts';
-import { arrowValue, assertedValue, callValue, dottedValue, memberValue, nameValue, newValue, nullishValue, numberValue, objectValue, printValueExpression, stringValue, valueOfKindType, verbatimValue } from '../value-expression.ts';
+import { arrowValue, assertedValue, callValue, dottedValue, memberValue, nameValue, newValue, nullishValue, numberValue, objectValue, printValueExpression, stringValue, subscriptValue, valueOfKindType, verbatimValue } from '../value-expression.ts';
 import { qualifiedIdentifier } from '../type-expression.ts';
 
 describe('value expressions', () => {
@@ -49,5 +49,6 @@ describe('grouping a value that binds looser than its position', () => {
 		expect(printValueExpression(callValue(thunk))).toBe('(() => x)()');
 		expect(printValueExpression(memberValue(assertedValue(nameValue('ir'), 'any'), 'x'))).toBe('(ir as any).x');
 		expect(printValueExpression(newValue(either))).toBe('new (a ?? b)()');
+		expect(printValueExpression(subscriptValue(either, numberValue(0)))).toBe('(a ?? b)[0]');
 	});
 });

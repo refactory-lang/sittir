@@ -5,7 +5,8 @@ import type { ProjectionArm, ProjectionEmitInput, ProjectionEntry, ProjectionUnw
 import { holdsList, reachApart } from '@sittir/model/portable-seats';
 import type { EmitBuilt } from './index.ts';
 import type { EmitDiagnostic } from '../inputs/index.ts';
-import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement, type TypeNode } from './code.ts';
+import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement, type TypeNode, type UnionArm } from './code.ts';
+import type { PinnedKinds } from './engine.ts';
 
 const literalOf = (pattern: string): { readonly text: string; readonly start: boolean; readonly end: boolean } | undefined => {
 	const start = pattern.startsWith('^');
@@ -60,7 +61,7 @@ const contradicts = (clauses: readonly (readonly HoldTerm[])[]): boolean => {
 	return false;
 };
 
-export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string): EmitBuilt {
+export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const references = new WeakMap<object, ReadonlySet<string>>();
 	const declares = new WeakMap<object, readonly string[]>();
 	const namesIn = (...parts: readonly unknown[]): Set<string> => {
@@ -114,9 +115,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		return { kept: statements.filter((statement) => kept.has(statement)), live };
 	};
 	const t = tracked(pinnedGapsOf(builders, pin), '') as B;
-	const { id, dot, call, str, num, binary, paren: parenthesized, ternary: conditional, ret, block: plainBlock, when, constant, union } = codeKit(t);
-	const constantOf = (operand: unknown): boolean | undefined => (operand === t.true ? true : operand === t.false ? false : undefined);
-	const paren = (value: Expression) => (constantOf(value) === undefined ? parenthesized(value) : value);
+	const { id, dot, call, str, num, binary, paren: parenthesized, ternary: conditional, ret, block: plainBlock, when, constant, union, objectOf } = codeKit(t, kinds);
+	const isConstant = (operand: unknown): operand is typeof t.true | typeof t.false => operand === t.true || operand === t.false;
+	const constantOf = (operand: unknown): boolean | undefined => (isConstant(operand) ? operand === t.true : undefined);
+	const paren = (value: Expression) => (isConstant(value) ? value : parenthesized(value));
 	const ternary = (condition: Operand, consequence: Expression, alternative: Expression) => {
 		const known = constantOf(condition);
 		return known === undefined ? conditional(condition, consequence, alternative) : known ? consequence : alternative;
@@ -127,23 +129,23 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		blocks.add(built);
 		return built;
 	};
-	const typed = (name: string, type: string) => t.requiredParameter({ name, type: t.typeAnnotation(type) });
+	const typed = (name: string, type: TypeNode) => t.requiredParameter({ name, type: t.typeAnnotation(type) });
 	const functionOf = (parameters: readonly ReturnType<typeof typed>[], returns: TypeNode) =>
 		t.parenthesizedType(t.functionType({ parameters: t.formalParameters(t.formalParametersElements(...(parameters as [ReturnType<typeof typed>, ...ReturnType<typeof typed>[]]))), returnType: returns }));
-	const orUndefined = (type: TypeNode) => union([type, 'undefined']);
+	const orUndefined = (type: UnionArm) => union([type, t.literalType(t.undefined)]);
 	const PARAMETER_TYPES: Readonly<Record<string, () => TypeNode>> = {
-		kind: () => 'number',
-		mode: () => 'number',
-		position: () => 'number',
-		index: () => 'number',
-		flag: () => 'string',
-		text: () => orUndefined('string'),
-		carried: () => orUndefined(functionOf([typed('node', 'any'), typed('carry', 'any')], 'unknown')),
-		fold: () => orUndefined(functionOf([typed('kind', 'number')], orUndefined('number')))
+		kind: () => kinds.NumberKeyword,
+		mode: () => kinds.NumberKeyword,
+		position: () => kinds.NumberKeyword,
+		index: () => kinds.NumberKeyword,
+		flag: () => kinds.StringKeyword,
+		text: () => orUndefined(kinds.StringKeyword),
+		carried: () => orUndefined(functionOf([typed('node', kinds.AnyKeyword), typed('carry', kinds.AnyKeyword)], kinds.UnknownKeyword)),
+		fold: () => orUndefined(functionOf([typed('kind', kinds.NumberKeyword)], orUndefined(kinds.NumberKeyword)))
 	};
 	const OPTIONAL_PARAMETERS = new Set(['fold', 'extra']);
 	const parameterOf = (name: string, last = false, read = true) => {
-		const type = t.typeAnnotation(PARAMETER_TYPES[name]?.() ?? 'any');
+		const type = t.typeAnnotation(PARAMETER_TYPES[name]?.() ?? kinds.AnyKeyword);
 		const shown = read ? name : `_${name}`;
 		return OPTIONAL_PARAMETERS.has(name) || (last && name === 'carried') ? t.optionalParameter({ name: shown, type }) : t.requiredParameter({ name: shown, type });
 	};
@@ -152,7 +154,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const read = namesIn(body);
 		const built = t.arrowFunction.callSignature({
 			parameters: t.formalParameters(t.formalParametersElements(parameterOf(first, rest.length === 0, read.has(first)), ...rest.map((name, i) => parameterOf(name, i === rest.length - 1, read.has(name))))),
-			...((typeof body === 'object' && blocks.has(body)) || rest.includes('fold') ? { returnType: t.typeAnnotation('any') } : {}),
+			...((typeof body === 'object' && blocks.has(body)) || rest.includes('fold') ? { returnType: t.typeAnnotation(kinds.AnyKeyword) } : {}),
 			body
 		});
 		references.set(built, new Set([...read].filter((name) => !names.includes(name))));
@@ -334,7 +336,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const textOf = (item: Primary) => call(value('valueText'), item, id('fixedText'));
 	let depth = 0;
 	const fresh = (base: string) => `${base}${depth}`;
-	const anchored = (list: Primary, anchor: StepAnchor | undefined): Primary => (anchor === undefined ? list : call(value('anchoredValues'), list, str(anchor)));
+	const anchored = <L extends Expression>(list: L, anchor: StepAnchor | undefined): L | ReturnType<typeof call> => (anchor === undefined ? list : call(value('anchoredValues'), list, str(anchor)));
 
 	type Plan = QueryPlan<QuerySubject>;
 	const merged = (parts: readonly Plan[]): readonly Plan[] => {
@@ -508,7 +510,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const spread = (entries: Expression) => t.spreadElement(entries);
 	const strings = (texts: readonly string[]) => t.array(...texts.map(str));
 	const numbers = (values: readonly number[]) => t.array(...values.map(num));
-	const object = (...members: Parameters<B['object']>) => t.object(...members);
+	type Member = Parameters<typeof objectOf>[0][number];
+	const object = (...members: Member[]) => objectOf(members);
 	const pair = (name: string, held: Expression) => t.pair({ key: /^[A-Za-z_$][\w$]*$/.test(name) ? name : str(name), value: held });
 	const optional = (name: string, held: string, value_: Expression) => spread(paren(ternary(binary(id(held), '===', id('undefined')), object(), object(pair(name, value_)))));
 
@@ -611,7 +614,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	};
 
 	const spellingOf = (route: Seated, found: Expression): Expression => {
-		let spelled: Primary = id('held');
+		let spelled: Expression = id('held');
 		const tokens = new Map(route.seats.flatMap((seat) => Object.entries(seat.tokens ?? {}).map(([text, kind]) => [kind, text] as const)));
 		for (const [kind, text] of tokens) spelled = call(value('spelledToken'), spelled, num(kind), str(text));
 		const leaves = [...new Set(route.seats.flatMap((seat) => (seat.pattern === undefined || (seat.texts ?? []).length === 0 ? [] : [seat.texts!.join(',')])))];
@@ -1160,7 +1163,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const flagged_ = (flag: string) => flagged.includes(flag);
 		const settable = settableKinds.has(arm.kind);
 		if (flagged.length > 0 || settable) body.push(constant('flags', flagList(flagged, settable ? [binary(id('extra'), '??', t.array())] : [])));
-		const members: Parameters<B['object']> = [pair('$path', str(arm.path))];
+		const members: Member[] = [pair('$path', str(arm.path))];
 		if (flagged.length > 0 || settable) members.push(spread(paren(ternary(binary(dot(id('flags'), 'length'), '===', num(0)), object(), object(pair('$modifiers', id('flags')))))));
 		if (facts.length > 0) members.push(spread(paren(ternary(placedFlags, object(), object(pair('$at', dot(id('placed'), 'at')))))));
 		if (built.scalar !== undefined) members.push(pair('$value', id('scalar')));
@@ -1224,7 +1227,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 
 	const opaqueMessage = (named: Expression): Expression =>
 		binary(binary(binary(str(`portable read: ${input.grammar}'s `), '+', named), '+', str(' token ')), '+', binary(call(dot(id('JSON'), 'stringify'), dot(id('node'), '$verbatim')), '+', str(' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read')));
-	const opaqueError = (name: string | undefined) => t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(opaqueMessage(name === undefined ? binary(str('kind '), '+', dot(id('node'), '$type')) : str(name))) }));
+	const opaqueError = (name: string | undefined) => t.throwStatement(t.newExpression({ callee: 'Error', arguments: t.arguments(opaqueMessage(name === undefined ? binary(str('kind '), '+', dot(id('node'), '$type')) : str(name))) }));
 	const verbatim = () => binary(t.unaryExpression({ operator: 'typeof', argument: dot(id('node'), '$verbatim') }), '===', str('string'));
 	const containerFunctions: Statement[] = [];
 	const containerKinds = new Set(input.containers.map((container) => container.kind));

@@ -16,7 +16,7 @@
         "named": true
       },
       {
-        "type": "function_type_trait_form",
+        "type": "function_type_trait",
         "named": true
       },
       {
@@ -766,29 +766,15 @@
     ]
   },
   {
-    "type": "foreign_mod_item",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "foreign_mod_item_body",
-        "named": true
-      },
-      {
-        "type": "foreign_mod_item_semi",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "function_type",
     "named": true,
     "subtypes": [
       {
-        "type": "function_type_fn_form",
+        "type": "function_type_pointer",
         "named": true
       },
       {
-        "type": "function_type_trait_form",
+        "type": "function_type_trait",
         "named": true
       }
     ]
@@ -838,11 +824,11 @@
     "named": true,
     "subtypes": [
       {
-        "type": "match_arm_block_ending",
+        "type": "match_arm_block",
         "named": true
       },
       {
-        "type": "match_arm_with_comma",
+        "type": "match_arm_expression",
         "named": true
       }
     ]
@@ -880,11 +866,11 @@
     "named": true,
     "subtypes": [
       {
-        "type": "pointer_type_const",
+        "type": "pointer_type_immutable",
         "named": true
       },
       {
-        "type": "pointer_type_mut",
+        "type": "pointer_type_mutable",
         "named": true
       }
     ]
@@ -938,15 +924,15 @@
         "named": true
       },
       {
-        "type": "reference_expression_mut",
+        "type": "reference_expression_mutable",
         "named": true
       },
       {
-        "type": "reference_expression_raw_const",
+        "type": "reference_expression_raw",
         "named": true
       },
       {
-        "type": "reference_expression_raw_mut",
+        "type": "reference_expression_raw_mutable",
         "named": true
       }
     ]
@@ -956,7 +942,7 @@
     "named": true,
     "subtypes": [
       {
-        "type": "struct_item_brace",
+        "type": "struct_item_named",
         "named": true
       },
       {
@@ -1044,7 +1030,7 @@
         "required": true,
         "types": [
           {
-            "type": "function_type_trait_form",
+            "type": "function_type_trait",
             "named": true
           },
           {
@@ -1858,7 +1844,7 @@
         "required": true,
         "types": [
           {
-            "type": "function_type_trait_form",
+            "type": "function_type_trait",
             "named": true
           },
           {
@@ -2801,7 +2787,7 @@
         "required": true,
         "types": [
           {
-            "type": "function_type_trait_form",
+            "type": "function_type_trait",
             "named": true
           },
           {
@@ -3024,7 +3010,7 @@
           "named": true
         },
         {
-          "type": "expression_statement_with_semi",
+          "type": "expression_statement_terminated",
           "named": true
         },
         {
@@ -3063,7 +3049,7 @@
     }
   },
   {
-    "type": "expression_statement_with_semi",
+    "type": "expression_statement_terminated",
     "named": true,
     "fields": {
       "expression": {
@@ -3547,7 +3533,7 @@
     }
   },
   {
-    "type": "foreign_mod_item_body",
+    "type": "foreign_mod_item",
     "named": true,
     "fields": {
       "body": {
@@ -3560,32 +3546,6 @@
           }
         ]
       },
-      "extern_modifier": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "extern_modifier",
-            "named": true
-          }
-        ]
-      },
-      "unsafe": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "unsafe",
-            "named": false
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "foreign_mod_item_semi",
-    "named": true,
-    "fields": {
       "extern_modifier": {
         "multiple": false,
         "required": true,
@@ -3856,7 +3816,7 @@
     }
   },
   {
-    "type": "function_type_fn_form",
+    "type": "function_type_pointer",
     "named": true,
     "fields": {
       "extern": {
@@ -3912,7 +3872,7 @@
     }
   },
   {
-    "type": "function_type_trait_form",
+    "type": "function_type_trait",
     "named": true,
     "fields": {
       "parameters": {
@@ -4110,7 +4070,7 @@
         "required": true,
         "types": [
           {
-            "type": "function_type_trait_form",
+            "type": "function_type_trait",
             "named": true
           },
           {
@@ -4912,7 +4872,7 @@
     }
   },
   {
-    "type": "match_arm_block_ending",
+    "type": "match_arm_block",
     "named": true,
     "fields": {
       "attributes": {
@@ -4992,7 +4952,7 @@
     }
   },
   {
-    "type": "match_arm_with_comma",
+    "type": "match_arm_expression",
     "named": true,
     "fields": {
       "attributes": {
@@ -5708,7 +5668,7 @@
             "named": true
           },
           {
-            "type": "function_type_trait_form",
+            "type": "function_type_trait",
             "named": true
           },
           {
@@ -5760,7 +5720,7 @@
     }
   },
   {
-    "type": "pointer_type_const",
+    "type": "pointer_type_immutable",
     "named": true,
     "fields": {
       "type": {
@@ -5776,7 +5736,7 @@
     }
   },
   {
-    "type": "pointer_type_mut",
+    "type": "pointer_type_mutable",
     "named": true,
     "fields": {
       "type": {
@@ -6238,7 +6198,7 @@
     }
   },
   {
-    "type": "reference_expression_mut",
+    "type": "reference_expression_mutable",
     "named": true,
     "fields": {
       "argument": {
@@ -6264,7 +6224,7 @@
     }
   },
   {
-    "type": "reference_expression_raw_const",
+    "type": "reference_expression_raw",
     "named": true,
     "fields": {
       "argument": {
@@ -6290,7 +6250,7 @@
     }
   },
   {
-    "type": "reference_expression_raw_mut",
+    "type": "reference_expression_raw_mutable",
     "named": true,
     "fields": {
       "argument": {
@@ -6854,7 +6814,7 @@
     }
   },
   {
-    "type": "struct_item_brace",
+    "type": "struct_item_named",
     "named": true,
     "fields": {
       "body": {
@@ -8236,14 +8196,14 @@
           "named": true
         },
         {
-          "type": "visibility_modifier_pub",
+          "type": "visibility_modifier_public",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "visibility_modifier_pub",
+    "type": "visibility_modifier_public",
     "named": true,
     "fields": {},
     "children": {
@@ -8251,14 +8211,14 @@
       "required": false,
       "types": [
         {
-          "type": "visibility_modifier_pub_scope",
+          "type": "visibility_modifier_public_scope",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "visibility_modifier_pub_scope",
+    "type": "visibility_modifier_public_scope",
     "named": true,
     "fields": {},
     "children": {
@@ -8278,14 +8238,14 @@
           "named": true
         },
         {
-          "type": "visibility_modifier_pub_scope_in_path",
+          "type": "visibility_modifier_public_scope_path",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "visibility_modifier_pub_scope_in_path",
+    "type": "visibility_modifier_public_scope_path",
     "named": true,
     "fields": {
       "in": {

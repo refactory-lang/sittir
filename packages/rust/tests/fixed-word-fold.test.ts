@@ -3,7 +3,7 @@ import { nodeModelPath } from '../../codegen/src/grammars.ts';
 import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import type { Admit } from '@sittir/types';
-import type { DocComment, Identifier, LineComment, LineCommentDocOuter, VisibilityModifierPubScope, VisibilityModifierPubScopeInPath } from '../src/types.ts';
+import type { DocComment, Identifier, LineComment, LineCommentDocOuter, VisibilityModifierPublicScope, VisibilityModifierPublicScopePath } from '../src/types.ts';
 
 const model = JSON.parse(readFileSync(nodeModelPath('rust', NODE_MODEL_FILE), 'utf8')) as {
 	nodes: { kind: string; bareAccepts?: string[] }[];
@@ -26,7 +26,7 @@ describe('a kind whose fold carries a fixed word is taken bare only as itself', 
 		expectTypeOf<Admit<DocComment>>().toMatchTypeOf<LineCommentDocOuter.Loose>();
 		expectTypeOf<Admit<LineCommentDocOuter>>().toMatchTypeOf<LineComment.Loose>();
 		expectTypeOf<Admit<DocComment>>().not.toMatchTypeOf<LineComment.Loose>();
-		expectTypeOf<Admit<Identifier>>().toMatchTypeOf<VisibilityModifierPubScopeInPath.Loose>();
-		expectTypeOf<Admit<Identifier>>().not.toMatchTypeOf<VisibilityModifierPubScope.Loose>();
+		expectTypeOf<Admit<Identifier>>().toMatchTypeOf<VisibilityModifierPublicScopePath.Loose>();
+		expectTypeOf<Admit<Identifier>>().not.toMatchTypeOf<VisibilityModifierPublicScope.Loose>();
 	});
 });

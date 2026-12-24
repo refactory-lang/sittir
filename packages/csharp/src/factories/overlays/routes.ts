@@ -2357,14 +2357,14 @@ export interface Routes<Builders extends AnyBuilders> {
 		value: V &
 			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>>,
 		options?: OptionsArg<Builders['buildOrdering']>
-	) => ReturnType<Builders['buildOrdering']>;
+	) => T.Ordering.Ascending.Bound;
 	readonly ordering$descending: <
 		const V extends FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>
 	>(
 		value: V &
 			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>>,
 		options?: OptionsArg<Builders['buildOrdering']>
-	) => ReturnType<Builders['buildOrdering']>;
+	) => T.Ordering.Descending.Bound;
 	readonly ordering: Builders['buildOrdering'] & {
 		readonly ascending: Overlay.Routes<Builders>['ordering$ascending'];
 		readonly descending: Overlay.Routes<Builders>['ordering$descending'];
@@ -2590,7 +2590,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly localFunction: Overlay.Routes<Builders>['globalStatement$localFunction'];
 		readonly preprocIfInTopLevel: Overlay.Routes<Builders>['globalStatement$preprocIfInTopLevel'];
 	};
-	readonly pattern: {
+	readonly pattern: Builders['buildConstantPattern'] & {
 		readonly constant: Builders['buildConstantPattern'];
 		readonly declaration: Overlay.Routes<Builders>['declarationPattern'];
 		readonly discard: typeof F.buildDiscard;
@@ -2639,7 +2639,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly delegate: Builders['buildDelegateDeclaration'];
 		readonly record: Overlay.Routes<Builders>['recordDeclaration'];
 	};
-	readonly statement: {
+	readonly statement: Builders['buildExpressionStatement'] & {
 		readonly block: Builders['buildBlock'];
 		readonly break: typeof F.buildBreakStatement;
 		readonly checked: Overlay.Routes<Builders>['checkedStatement'];
@@ -2729,7 +2729,7 @@ export const forStatement$initializer = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['initializer'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), initializer: _c(child)(...seat) }, options);
 	};
 };
@@ -2829,7 +2829,7 @@ export const globalAttribute$attributes = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['attributes'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), attributes: _c(child)(...seat) }, options);
 	};
 };
@@ -2947,7 +2947,7 @@ export const attributeList$attributes = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['attributes'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), attributes: _c(child)(...seat) }, options);
 	};
 };
@@ -3359,7 +3359,7 @@ export const listPattern$elements = <PF extends (config: never) => unknown, CF e
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['elements'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), elements: _c(child)(...seat) }, options);
 	};
 };
@@ -4414,7 +4414,7 @@ export const switchExpression$switchExpressionArms = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['switchExpressionArms'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), switchExpressionArms: _c(child)(...seat) }, options);
 	};
 };
@@ -4540,7 +4540,7 @@ export const withExpression$withInitializers = <
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['withInitializers'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), withInitializers: _c(child)(...seat) }, options);
 	};
 };
@@ -4802,14 +4802,14 @@ export const realLiteralArm2$branch =
 		_s<R>(parent)(...args);
 
 export const ordering$ascending =
-	<PF extends (...args: never[]) => unknown>(
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
 		kind: number,
 		pins: Readonly<Record<string, unknown>>,
 		loose: boolean
 	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
 			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), direction: pins.direction }
 				: { expression: value, direction: pins.direction },
@@ -4817,14 +4817,14 @@ export const ordering$ascending =
 		);
 
 export const ordering$descending =
-	<PF extends (...args: never[]) => unknown>(
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
 		kind: number,
 		pins: Readonly<Record<string, unknown>>,
 		loose: boolean
 	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
 			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), direction: pins.direction }
 				: { expression: value, direction: pins.direction },

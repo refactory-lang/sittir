@@ -64,7 +64,7 @@ export const writesEdited: Pending = rs.write('a.rs', parsedRoot.$with.statement
 export const createsEdited: Pending = rs.create('a.rs', () => parsedRoot.$with.statements(...parsedRoot.statements()));
 export const createsBuiltEdited: Pending = rs.create('a.rs', (build) => build.sourceFile({}).$with.statements());
 // @ts-expect-error an edited node that isn't the root kind
-void rs.write('a.rs', rs.build.expressionStatement.withSemi(rs.build.identifier('a')).$with.expression(rs.build.identifier('b')));
+void rs.write('a.rs', rs.build.expressionStatement.terminated(rs.build.identifier('a')).$with.expression(rs.build.identifier('b')));
 // @ts-expect-error write takes the grammar's root kind, parsed or built, not any node
 void rs.write('a.rs', rs.build.identifier('a'));
 // @ts-expect-error create's builder returns the grammar's root kind
@@ -73,6 +73,6 @@ export const savesParsed: Pending = parsedRoot.$save('a.rs');
 export const savesBuilt: Pending = rs.build.sourceFile({}).$save('a.rs');
 export const savesEdited: Pending = parsedRoot.$with.statements(...parsedRoot.statements()).$save('a.rs');
 // @ts-expect-error only the grammar's root kind saves itself
-void rs.build.expressionStatement.withSemi(rs.build.identifier('a')).$save;
+void rs.build.expressionStatement.terminated(rs.build.identifier('a')).$save;
 // @ts-expect-error a parsed node of another kind has no $save
 void parsedRoot.statements()[0]?.$save;

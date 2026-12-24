@@ -2,6 +2,7 @@
 import type { NonEmptyArray } from '@sittir/types';
 import type {
 	ExpressionList,
+	DottedName,
 	CasePattern,
 	Yield,
 	Attribute,
@@ -82,7 +83,7 @@ export interface FoldFacts {
 		readonly [TSKindId.DottedName]: {
 			readonly qualifier: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: DottedName;
 			};
 			readonly name: {
 				readonly texts: {};
@@ -109,7 +110,8 @@ export interface FoldFacts {
 					| IntegerDecimalLong
 					| FloatPoint
 					| FloatLeadingPoint
-					| FloatScientific;
+					| FloatScientific
+					| DottedName;
 			};
 		};
 		readonly [TSKindId.BareTuplePattern]: {
@@ -167,9 +169,9 @@ export interface FoldFacts {
 }
 
 export interface SubBuilderRowKind {
-	'assignment.eq': TSKindId.AssignmentEq;
-	'assignment.type': TSKindId.AssignmentType;
 	'assignment.typed': TSKindId.AssignmentTyped;
+	'assignment.uninitialized': TSKindId.AssignmentUninitialized;
+	'assignment.untyped': TSKindId.AssignmentUntyped;
 	'compoundStatement.class': TSKindId.ClassDefinition;
 	'compoundStatement.decorated': TSKindId.DecoratedDefinition;
 	'compoundStatement.for': TSKindId.ForStatement;
@@ -361,5 +363,5 @@ export interface SubBuilderRowKind {
 	'typeParam.typeVarTuple': TSKindId.TypeParamTypeVarTuple;
 	withClause: TSKindId.WithClauseBare;
 	'withClause.bare': TSKindId.WithClauseBare;
-	'withClause.paren': TSKindId.WithClauseParen;
+	'withClause.parenthesized': TSKindId.WithClauseParenthesized;
 }

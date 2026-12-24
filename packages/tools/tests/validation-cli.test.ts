@@ -269,6 +269,24 @@ describe('@sittir/validator cli surface — runCountsCli behavior', () => {
 		expect(allOutput).toContain(`native engine for rust is ${build} — skipping validation-history record.`);
 		logSpy.mockRestore();
 	});
+
+	it.each(['rust', 'go'])('fails the run when %s, stable or not, could not be collected', async (grammar) => {
+		const exitCode = process.exitCode;
+		const [logSpy, errorSpy] = [vi.spyOn(console, 'log').mockImplementation(() => {}), vi.spyOn(console, 'error').mockImplementation(() => {})];
+		vi.mocked(runFrom).mockRejectedValueOnce(new Error('the native build is stale'));
+		try {
+			process.exitCode = undefined;
+			await runCountsCli([grammar]);
+			expect(process.exitCode).toBe(1);
+			expect(logSpy.mock.calls.flat().join('\n')).toContain(`${grammar}/native: ERROR the native build is stale`);
+			expect(errorSpy.mock.calls.flat().join('\n')).toContain(`${grammar} grammar-collection-failure has 1 report entry`);
+			expect(vi.mocked(appendHistory)).not.toHaveBeenCalled();
+		} finally {
+			process.exitCode = exitCode;
+			logSpy.mockRestore();
+			errorSpy.mockRestore();
+		}
+	});
 });
 
 describe('@sittir/validator cli surface — runProbeFactoryCli behavior', () => {

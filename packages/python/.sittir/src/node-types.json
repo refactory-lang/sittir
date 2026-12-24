@@ -198,15 +198,15 @@
     "named": true,
     "subtypes": [
       {
-        "type": "assignment_eq",
-        "named": true
-      },
-      {
-        "type": "assignment_type",
-        "named": true
-      },
-      {
         "type": "assignment_typed",
+        "named": true
+      },
+      {
+        "type": "assignment_uninitialized",
+        "named": true
+      },
+      {
+        "type": "assignment_untyped",
         "named": true
       }
     ]
@@ -602,7 +602,7 @@
         "named": true
       },
       {
-        "type": "with_clause_paren",
+        "type": "with_clause_parenthesized",
         "named": true
       }
     ]
@@ -773,82 +773,6 @@
     }
   },
   {
-    "type": "assignment_eq",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "bare_tuple_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "assignment",
-            "named": true
-          },
-          {
-            "type": "bare_tuple_pattern",
-            "named": true
-          },
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "expression_list",
-            "named": true
-          },
-          {
-            "type": "yield",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "assignment_type",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "bare_tuple_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern",
-            "named": true
-          }
-        ]
-      },
-      "type": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "type",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "assignment_typed",
     "named": true,
     "fields": {
@@ -880,6 +804,82 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "bare_tuple_pattern",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "expression_list",
+            "named": true
+          },
+          {
+            "type": "yield",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "assignment_uninitialized",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "bare_tuple_pattern",
+            "named": true
+          },
+          {
+            "type": "pattern",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "assignment_untyped",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "bare_tuple_pattern",
+            "named": true
+          },
+          {
+            "type": "pattern",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "assignment",
+            "named": true
+          },
           {
             "type": "bare_tuple_pattern",
             "named": true
@@ -2309,18 +2309,34 @@
       "required": true,
       "types": [
         {
-          "type": "except_clause_exception_as",
+          "type": "except_clause_exception_list",
           "named": true
         },
         {
-          "type": "except_clause_exception_list",
+          "type": "except_clause_exception_named",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "except_clause_exception_as",
+    "type": "except_clause_exception_list",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "except_clause_exception_named",
     "named": true,
     "fields": {
       "alias": {
@@ -2335,22 +2351,6 @@
       },
       "value": {
         "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "except_clause_exception_list",
-    "named": true,
-    "fields": {
-      "value": {
-        "multiple": true,
         "required": true,
         "types": [
           {
@@ -5182,7 +5182,7 @@
     }
   },
   {
-    "type": "with_clause_paren",
+    "type": "with_clause_parenthesized",
     "named": true,
     "fields": {
       "with_items": {

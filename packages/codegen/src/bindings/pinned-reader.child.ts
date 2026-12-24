@@ -5,7 +5,7 @@ import { rebuildFileInProcess } from './pinned-rebuild.ts';
 import { exportedStringsInProcess } from './pinned-typescript.ts';
 import { vocabularyDeclaredInProcess, vocabularyFeatureIndexInProcess } from './pinned-vocabulary.ts';
 import type { EmitOutput, EmitRequest } from '../emitters/inputs/index.ts';
-import { EMITTERS_ENTRY, PINNED_READER_MARKER, type PinnedInput, type PinnedOutput, type PinnedReaderMode, type PinnedReaderReply, type PinnedReaderRequest } from './read.ts';
+import { EMITTERS_ENTRY, PINNED_READER_MARKER, pinnedLine, type PinnedInput, type PinnedOutput, type PinnedReaderMode, type PinnedReaderReply, type PinnedReaderRequest } from './read.ts';
 
 interface Emitters {
 	readonly emitInProcess: (request: EmitRequest) => Promise<EmitOutput>;
@@ -39,7 +39,7 @@ createInterface({ input: process.stdin })
 	.on('line', (line) => {
 		const request = JSON.parse(line) as PinnedReaderRequest;
 		queue = queue.then(async () => {
-			process.stdout.write(`${PINNED_READER_MARKER}${JSON.stringify(await answer(request))}\n`);
+			process.stdout.write(`${PINNED_READER_MARKER}${pinnedLine(await answer(request))}`);
 		});
 	})
 	.on('close', () => {

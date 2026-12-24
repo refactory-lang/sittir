@@ -208,142 +208,6 @@
         }
       ]
     },
-    "assignment_eq": {
-      "vocab": "declaration.variable",
-      "read": [
-        {
-          "vocab": "declaration.constant",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "match",
-                "pattern": "^[A-Z][A-Z_0-9]*$",
-                "slots": {
-                  "302": 0
-                }
-              }
-            },
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  1
-                ],
-                "slots": {
-                  "302": 0
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "declaration.variable",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "assignment_eq",
-              "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "value",
-          "route": "slot",
-          "slot": "value",
-          "path": [
-            {
-              "owner": "assignment_eq",
-              "slot": "value"
-            }
-          ]
-        }
-      ]
-    },
-    "assignment_type": {
-      "vocab": "declaration.variable",
-      "read": [
-        {
-          "vocab": "declaration.constant",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "match",
-                "pattern": "^[A-Z][A-Z_0-9]*$",
-                "slots": {
-                  "303": 0
-                }
-              }
-            },
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  1
-                ],
-                "slots": {
-                  "303": 0
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "declaration.variable",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "assignment_type",
-              "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "type",
-          "route": "slot",
-          "slot": "type",
-          "path": [
-            {
-              "owner": "assignment_type",
-              "slot": "type"
-            }
-          ]
-        }
-      ]
-    },
     "assignment_typed": {
       "vocab": "declaration.variable",
       "read": [
@@ -417,6 +281,142 @@
           "path": [
             {
               "owner": "assignment_typed",
+              "slot": "value"
+            }
+          ]
+        }
+      ]
+    },
+    "assignment_uninitialized": {
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.constant",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[A-Z][A-Z_0-9]*$",
+                "slots": {
+                  "303": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "slots": {
+                  "303": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "assignment_uninitialized",
+              "slot": "name"
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "route": "slot",
+          "slot": "type",
+          "path": [
+            {
+              "owner": "assignment_uninitialized",
+              "slot": "type"
+            }
+          ]
+        }
+      ]
+    },
+    "assignment_untyped": {
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.constant",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[A-Z][A-Z_0-9]*$",
+                "slots": {
+                  "302": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "slots": {
+                  "302": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "assignment_untyped",
+              "slot": "name"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "route": "slot",
+          "slot": "value",
+          "path": [
+            {
+              "owner": "assignment_untyped",
               "slot": "value"
             }
           ]
@@ -4148,7 +4148,7 @@
           "via": [
             {
               "field": null,
-              "kind": "except_clause_exception_as",
+              "kind": "except_clause_exception_named",
               "after": null,
               "anchor": null
             },
@@ -4159,7 +4159,7 @@
               "anchor": null
             }
           ],
-          "parent": "except_clause_exception_as",
+          "parent": "except_clause_exception_named",
           "slot": "value",
           "multiple": false,
           "path": [
@@ -4172,7 +4172,7 @@
               "slot": "content"
             },
             {
-              "owner": "except_clause_exception_as",
+              "owner": "except_clause_exception_named",
               "slot": "value"
             }
           ]
@@ -4183,7 +4183,7 @@
           "via": [
             {
               "field": null,
-              "kind": "except_clause_exception_as",
+              "kind": "except_clause_exception_named",
               "after": null,
               "anchor": null
             },
@@ -4194,7 +4194,7 @@
               "anchor": null
             }
           ],
-          "parent": "except_clause_exception_as",
+          "parent": "except_clause_exception_named",
           "slot": "alias",
           "multiple": false,
           "path": [
@@ -4207,7 +4207,7 @@
               "slot": "content"
             },
             {
-              "owner": "except_clause_exception_as",
+              "owner": "except_clause_exception_named",
               "slot": "alias"
             }
           ]
@@ -4303,7 +4303,7 @@
       "container": {
         "slot": "content",
         "kinds": [
-          "except_clause_exception_as",
+          "except_clause_exception_named",
           "except_clause_exception_list"
         ],
         "terminals": [],
@@ -10068,7 +10068,7 @@
         "list": true
       }
     },
-    "with_clause_paren": {
+    "with_clause_parenthesized": {
       "container": {
         "slot": "with_items",
         "kinds": [

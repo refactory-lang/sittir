@@ -100,6 +100,7 @@ describe.each(engines)('a rest is no expression and no case pattern of its own (
 		expect(() => ir.assertStatement({ condition: ir.spreadPattern('a') })).toThrow(/AssertStatement\.condition: .*takes a built Expression, not a node of kind/);
 	});
 	it('is refused as the whole pattern of a case', () => {
+		// @ts-expect-error a rest is no case pattern
 		expect(() => ir.caseClause({ pattern: ir.spreadPattern('a'), body: ir.suiteEmpty() as never })).toThrow(/CaseClause\.pattern: .*takes a built CasePattern/);
 	});
 });

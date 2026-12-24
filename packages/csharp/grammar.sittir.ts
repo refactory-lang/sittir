@@ -9,7 +9,7 @@ import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import type { WitnessFormItem } from '../codegen/src/dsl/primitives/rule-cause.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
-import { alias, copy, edit, enrich, field, prec, preference, reauthored, refine, role, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, arm, copy, edit, enrich, field, prec, preference, reauthored, refine, role, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const flag = (word: string) => optional(field(word, word));
 const staticAsync = () => choice(seq(flag('static'), flag('async')), seq(flag('async'), flag('static')));
@@ -262,6 +262,8 @@ export default grammar(enrich(base), wire({
 			}
 		},
 		_bracketed_parameter_list_optional1: { '0/0/1': alias('parameter_array'), '1/0/1/0/1': alias('parameter_array') },
+		pattern: { '(constant_pattern)': arm.default },
+		statement: { '(expression_statement)': arm.default },
 		switch_statement: { '1/0': variant('parenthesized'), '1/1': variant('tuple') },
 		type_parameter_constraint: { 0: variant('class'), 1: variant('struct'), 2: variant('notnull'), 3: variant('unmanaged'), '*': variant('', { default: true }) },
 		real_literal: {

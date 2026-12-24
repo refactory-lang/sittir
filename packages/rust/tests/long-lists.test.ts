@@ -21,13 +21,13 @@ describe.each(['arena', 'object'] as const)('a list longer than an arena chunk, 
 		{ items: 3 * CHUNK_WORDS + 1, run: 'is several chunks long' }
 	])('built of $items items, whose run $run, renders and reads back every item', async ({ items }) => {
 		const rs = await engine;
-		const statements = Array.from({ length: items }, (_, at) => rs.build.expressionStatement.withSemi(rs.build.identifier(`x${at}`)));
+		const statements = Array.from({ length: items }, (_, at) => rs.build.expressionStatement.terminated(rs.build.identifier(`x${at}`)));
 		const root = rs.build.sourceFile({ statements });
 		expect(rs.render(root).toString()).toBe(textOf(items));
 		const read = root.statements();
 		expect(read.length).toBe(items);
 		expect([read[0], read[items - 1]].map((statement) => rs.render(statement!).toString())).toEqual(['x0;', `x${items - 1};`]);
-		const longer = root.$with.statements(...read, rs.build.expressionStatement.withSemi(rs.build.identifier('tail')));
+		const longer = root.$with.statements(...read, rs.build.expressionStatement.terminated(rs.build.identifier('tail')));
 		expect(rs.render(longer).toString()).toBe(`${textOf(items)}tail;\n`);
 	});
 
@@ -40,7 +40,7 @@ describe.each(['arena', 'object'] as const)('a list longer than an arena chunk, 
 		expect(read.length).toBe(items);
 		expect([read[0], read[items - 1]].map((statement) => rs.render(statement!).toString())).toEqual(['x0;', `x${items - 1};`]);
 		expect(rs.render(rs.build.sourceFile({ statements: [...read] })).toString()).toBe(text);
-		expect(rs.render(root.$with.statements(...read, rs.build.expressionStatement.withSemi(rs.build.identifier('tail')))).toString()).toBe(`${text}tail;\n`);
+		expect(rs.render(root.$with.statements(...read, rs.build.expressionStatement.terminated(rs.build.identifier('tail')))).toString()).toBe(`${text}tail;\n`);
 	});
 });
 

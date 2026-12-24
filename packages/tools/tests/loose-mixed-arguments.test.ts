@@ -65,7 +65,7 @@ describe('a routed builder builds from its full arguments', () => {
 
 	it('rust: a nested sub-factory route', () => {
 		const x = rust.build.identifier('x');
-		expect(rust.render(rust.build.expressionStatement.withSemi(x)).toString()).toBe('x;');
+		expect(rust.render(rust.build.expressionStatement.terminated(x)).toString()).toBe('x;');
 	});
 
 	it('rust: a flattened-variant route', () => {

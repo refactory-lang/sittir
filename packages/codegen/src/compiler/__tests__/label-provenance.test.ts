@@ -27,7 +27,7 @@ describe('label provenance', () => {
 
 	it('carries an authored variant label to the assembled refs as authored', () => {
 		const refs = labelledRefsOf(nodeMap, 'with_clause');
-		expect(refs.map((ref) => ref.variant).sort()).toEqual(['bare', 'paren']);
+		expect(refs.map((ref) => ref.variant).sort()).toEqual(['bare', 'parenthesized']);
 		expect(new Set(refs.map((ref) => ref.definedBy))).toEqual(new Set(['override']));
 	});
 

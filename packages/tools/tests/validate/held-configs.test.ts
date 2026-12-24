@@ -1,10 +1,7 @@
 import { createEngine } from '@sittir/common';
 import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
-import { calleeOf, GRAMMARS, isNode, refusals, slotsOf, typedSlot, type Builder, type Call, type Root } from './typed-calls.ts';
-
-/** A key only a config of another kind declares: the compiler checks a config in a union against the keys of every member. */
-const FOREIGN_KEY = /undeclared config key/;
+import { calleeOf, GRAMMARS, isNode, itemType, refusals, slotsOf, typedSlot, type Builder, type Call, type Root } from './typed-calls.ts';
 
 describe.each(GRAMMARS)('a config given for a node (%s)', (grammar) => {
 	it('type-checks with its tag and without it exactly where it builds', async () => {
@@ -34,7 +31,7 @@ describe.each(GRAMMARS)('a config given for a node (%s)', (grammar) => {
 							text: `build.${calleeOf(name)}(${alone ? text : `{ ${[...beside, `${key}: ${text}`].join(', ')} }`});`,
 							build: () => (alone ? build(input) : build({ ...Object.fromEntries(slots), [key]: input }))
 						});
-						const texts = given.map(([slot]) => typedSlot(kind, slot));
+						const texts = given.map(([slot, value]) => (Array.isArray(value) && value.length > 0 && value.every(isNode) ? `${slot}: [${value.map(({ $type }) => itemType(kind, slot, names.get($type)!)).join(', ')}]` : typedSlot(kind, slot)));
 						const config = Object.fromEntries(given);
 						cases.set(what, [
 							call(what, `null as never as T.${kind}.Bound`, item),
@@ -59,7 +56,7 @@ describe.each(GRAMMARS)('a config given for a node (%s)', (grammar) => {
 		expect(
 			compared.flatMap((config) => {
 				const thrown = failure(config);
-				if (refused.has(config) === (thrown !== undefined) || FOREIGN_KEY.test(thrown ?? '')) return [];
+				if (refused.has(config) === (thrown !== undefined)) return [];
 				return [`${config.what}: ${thrown === undefined ? 'is a type error and builds' : `type-checks and throws: ${thrown}`}`];
 			})
 		).toEqual([]);

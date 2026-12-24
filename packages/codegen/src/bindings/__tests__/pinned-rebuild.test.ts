@@ -36,8 +36,8 @@ describe('the pinned child rebuilds the items of a file through the pinned build
 		expect(item?.result).toEqual({ rendered: 'const a = "x\\n";' });
 	}, 120_000);
 
-	it('answers a refusal for an item whose text the pinned builder refuses', async () => {
-		const [item] = await runPinned('rebuildFile', { language: 'typescript', source: 'const a = `the $type tag`;\n' });
-		expect(item?.result).toEqual({ refused: expect.stringMatching(/^_template_chars: text does not match pattern/) });
+	it('rebuilds a source holding the line and paragraph separators, which JSON leaves unescaped', async () => {
+		const [item] = await runPinned('rebuildFile', { language: 'typescript', source: 'const a = "\u2028\u2029";\n' });
+		expect(item?.result).toEqual({ rendered: 'const a = "\u2028\u2029";' });
 	}, 120_000);
 });

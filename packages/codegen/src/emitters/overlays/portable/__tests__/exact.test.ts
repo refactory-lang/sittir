@@ -3,7 +3,7 @@ import { generate } from '../../../../generate.ts';
 import { exactSlotsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
 import type { PortableMapInput } from '../portable-map.ts';
 import { tmpdir } from 'node:os';
-import { SHARED_HOOK_MS } from './shared-generated.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
 const mapInputs = new Map<string, PortableMapInput>();
 
@@ -17,8 +17,11 @@ let python: ExactSlots;
 
 beforeAll(async () => {
 	exact = await exactOf('rust');
+}, FULL_PIPELINE_TIMEOUT);
+
+beforeAll(async () => {
 	python = await exactOf('python');
-}, SHARED_HOOK_MS);
+}, FULL_PIPELINE_TIMEOUT);
 
 const setIn = (slots: ExactSlots, path: string, slot: string) => {
 	const set = slots.get(path)?.get(slot);
@@ -94,7 +97,7 @@ describe('exactSlotsOf', () => {
 		const typescript = await exactOf('typescript');
 		expect(setIn(typescript, 'declaration.variable', 'name').kinds).toEqual(['identifier']);
 		expect(setIn(typescript, 'declaration.variable.pattern', 'name').kinds).toEqual(['pattern.expression.collection.list', 'pattern.expression.collection.object']);
-	}, 180_000);
+	}, FULL_PIPELINE_TIMEOUT);
 
 	it('puts a raw arm whose reasons are all decided per value in the per-value group', () => {
 		expect(rawGroupOf(['preset', 'scalar'])).toBe('value');
@@ -107,7 +110,7 @@ describe('exactSlotsOf, python', () => {
 
 	beforeAll(async () => {
 		python = await exactOf('python');
-	}, SHARED_HOOK_MS);
+	}, FULL_PIPELINE_TIMEOUT);
 
 	it("gives no preset reason to a name its read entry tests with eq: __init__ reads as a constructor", () => {
 		expect(setIn(python, 'statement.block', 'statements').raw.map((arm) => arm.kind)).not.toContain('method_declaration');
@@ -140,7 +143,7 @@ describe('exactSlotsOf, typescript', () => {
 
 	beforeAll(async () => {
 		typescript = await exactOf('typescript');
-	}, SHARED_HOOK_MS);
+	}, FULL_PIPELINE_TIMEOUT);
 
 	it('gives no preset reason to a keyword its read entry pins: let or const, export default', () => {
 		const kinds = setIn(typescript, 'clause.case.switch', 'statements').raw.map((arm) => arm.kind);

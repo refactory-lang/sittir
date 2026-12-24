@@ -19578,7 +19578,10 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'clause.import.relative': TSKindId.RelativeImport;
 			readonly 'clause.import.wildcard': TSKindId.WildcardImport;
 			readonly 'comment.line': TSKindId.Comment;
-			readonly 'declaration.constant': TSKindId.AssignmentEq | TSKindId.AssignmentType | TSKindId.AssignmentTyped;
+			readonly 'declaration.constant':
+				| TSKindId.AssignmentTyped
+				| TSKindId.AssignmentUninitialized
+				| TSKindId.AssignmentUntyped;
 			readonly 'declaration.function':
 				| TSKindId.ConstructorDeclaration
 				| TSKindId.FunctionDefinition
@@ -19601,7 +19604,10 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'declaration.type_parameter': TSKindId.TypeParamTypeVar;
 			readonly 'declaration.type_parameter.parameters': TSKindId.TypeParamParamSpec;
 			readonly 'declaration.type_parameter.variadic': TSKindId.TypeParamTypeVarTuple;
-			readonly 'declaration.variable': TSKindId.AssignmentEq | TSKindId.AssignmentType | TSKindId.AssignmentTyped;
+			readonly 'declaration.variable':
+				| TSKindId.AssignmentTyped
+				| TSKindId.AssignmentUninitialized
+				| TSKindId.AssignmentUntyped;
 			readonly 'element.comparator.comparison.equal': TSKindId.ComparisonOperatorComparator;
 			readonly 'element.comparator.comparison.greater': TSKindId.ComparisonOperatorComparator;
 			readonly 'element.comparator.comparison.greater_equal': TSKindId.ComparisonOperatorComparator;

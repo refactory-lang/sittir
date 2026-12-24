@@ -173,7 +173,9 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y19', 'impl X;\n'],
 	['Y19', 'impl Send for X;\n'],
 	['Y19', 'unsafe impl<T> !Send for X;\n'],
-	['Y19', 'impl<T> X where T: Copy;\n']
+	['Y19', 'impl<T> X where T: Copy;\n'],
+	['F2', 'extern "C";\n'],
+	['F2', 'unsafe extern "C";\n']
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [

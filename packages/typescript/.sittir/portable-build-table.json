@@ -62,27 +62,27 @@
 		"exportClause": "forwarded",
 		"exportSpecifier": "config",
 		"exportSpecifiers": "elements",
+		"exportStatementAssignment": "direct",
 		"exportStatementDefaultDeclaration": "config",
-		"exportStatementDefaultDeclaration.defaultKw": "config",
-		"exportStatementDefaultDeclaration.defaultKw.value": "config",
+		"exportStatementDefaultDeclaration.default": "config",
+		"exportStatementDefaultDeclaration.default.value": "config",
 		"exportStatementDefaultFrom": "config",
-		"exportStatementDefaultFrom.clauseFrom": "config",
-		"exportStatementDefaultFrom.nsFrom": "config",
-		"exportStatementDefaultFrom.starFrom": "config",
-		"exportStatementEqualsExport": "direct",
+		"exportStatementDefaultFrom.all": "config",
+		"exportStatementDefaultFrom.named": "config",
+		"exportStatementDefaultFrom.namespace": "config",
 		"exportStatementNamespaceExport": "forwarded",
 		"expressionStatement": "direct",
 		"extendsClause": "spread",
 		"extendsTypeClause": "spread",
 		"finallyClause": "forwarded",
 		"forBinding": "direct",
-		"forDeclarationLetConstKind": "config",
-		"forDeclarationUsingKind": "config",
-		"forDeclarationVarKind": "forwarded",
+		"forDeclarationBlockScoped": "config",
+		"forDeclarationDisposable": "config",
+		"forDeclarationFunctionScoped": "forwarded",
 		"forInStatement": "config",
-		"forInitializerLetConstKind": "config",
-		"forInitializerUsingKind": "config",
-		"forInitializerVarKind": "spread",
+		"forInitializerBlockScoped": "config",
+		"forInitializerDisposable": "config",
+		"forInitializerFunctionScoped": "spread",
 		"forStatement": "config",
 		"formalParameters": "direct",
 		"formalParametersElements": "elements",
@@ -106,8 +106,8 @@
 		"importClause": "direct",
 		"importClause.defaultImport": "config",
 		"importClause.defaultImport.importClauseGroup": "config",
-		"importSpecifierAs": "config",
 		"importSpecifierName": "config",
+		"importSpecifierRenamed": "config",
 		"importSpecifiers": "elements",
 		"importStatement": "config",
 		"importStatement.clauseFrom": "config",
@@ -269,10 +269,10 @@
 		"doStatement": [
 			"terminator"
 		],
-		"exportStatementDefaultFrom": [
+		"exportStatementAssignment": [
 			"terminator"
 		],
-		"exportStatementEqualsExport": [
+		"exportStatementDefaultFrom": [
 			"terminator"
 		],
 		"exportStatementNamespaceExport": [
@@ -281,10 +281,10 @@
 		"expressionStatement": [
 			"terminator"
 		],
-		"forDeclarationLetConstKind": [
+		"forDeclarationBlockScoped": [
 			"terminator"
 		],
-		"forDeclarationUsingKind": [
+		"forDeclarationDisposable": [
 			"terminator"
 		],
 		"functionDeclaration": [
@@ -5026,7 +5026,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 50,
+									"wordSite": 48,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -5066,7 +5066,7 @@
 				},
 				{
 					"kind": 416,
-					"builder": "importSpecifierAs",
+					"builder": "importSpecifierRenamed",
 					"slots": [
 						{
 							"name": "export",
@@ -5094,7 +5094,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 48,
+									"wordSite": 49,
 									"tokens": {
 										"default": 7
 									},
@@ -5127,7 +5127,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 49,
+									"wordSite": 50,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -54732,7 +54732,7 @@
 				},
 				{
 					"kind": 445,
-					"builder": "forDeclarationUsingKind",
+					"builder": "forDeclarationDisposable",
 					"slots": [
 						{
 							"name": "declarators",
@@ -54904,7 +54904,7 @@
 				},
 				{
 					"kind": 448,
-					"builder": "forInitializerUsingKind",
+					"builder": "forInitializerDisposable",
 					"slots": [
 						{
 							"name": "declarators",
@@ -55403,7 +55403,7 @@
 			"arms": [
 				{
 					"kind": 444,
-					"builder": "forDeclarationLetConstKind",
+					"builder": "forDeclarationBlockScoped",
 					"slots": [
 						{
 							"name": "declarators",
@@ -55529,7 +55529,7 @@
 				},
 				{
 					"kind": 446,
-					"builder": "forInitializerLetConstKind",
+					"builder": "forInitializerBlockScoped",
 					"slots": [
 						{
 							"name": "declarators",
@@ -55960,7 +55960,7 @@
 			"arms": [
 				{
 					"kind": 444,
-					"builder": "forDeclarationLetConstKind",
+					"builder": "forDeclarationBlockScoped",
 					"slots": [
 						{
 							"name": "declarators",
@@ -56086,7 +56086,7 @@
 				},
 				{
 					"kind": 446,
-					"builder": "forInitializerLetConstKind",
+					"builder": "forInitializerBlockScoped",
 					"slots": [
 						{
 							"name": "declarators",
@@ -56162,7 +56162,7 @@
 			"arms": [
 				{
 					"kind": 443,
-					"builder": "forDeclarationVarKind",
+					"builder": "forDeclarationFunctionScoped",
 					"slots": [
 						{
 							"name": "declarators",
@@ -56267,7 +56267,7 @@
 				},
 				{
 					"kind": 447,
-					"builder": "forInitializerVarKind",
+					"builder": "forInitializerFunctionScoped",
 					"slots": [
 						{
 							"name": "declarators",
@@ -79480,7 +79480,7 @@
 			"arms": [
 				{
 					"kind": 420,
-					"builder": "exportStatementEqualsExport",
+					"builder": "exportStatementAssignment",
 					"slots": [
 						{
 							"name": "value",
@@ -79567,7 +79567,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 40,
+									"wordSite": 39,
 									"tokens": {
 										"import.meta": 442,
 										"new.target": 441,
@@ -79810,7 +79810,7 @@
 							"steps": [
 								{
 									"key": "content",
-									"builder": "exportStatementDefaultFrom.clauseFrom",
+									"builder": "exportStatementDefaultFrom.named",
 									"mounted": {
 										"call": "merge",
 										"key": "content"
@@ -79843,7 +79843,7 @@
 							"steps": [
 								{
 									"key": "content",
-									"builder": "exportStatementDefaultFrom.nsFrom",
+									"builder": "exportStatementDefaultFrom.namespace",
 									"mounted": {
 										"call": "merge",
 										"key": "content"
@@ -79880,7 +79880,7 @@
 							"steps": [
 								{
 									"key": "content",
-									"builder": "exportStatementDefaultFrom.clauseFrom",
+									"builder": "exportStatementDefaultFrom.named",
 									"mounted": {
 										"call": "merge",
 										"key": "content"
@@ -79920,7 +79920,7 @@
 							"steps": [
 								{
 									"key": "content",
-									"builder": "exportStatementDefaultFrom.nsFrom",
+									"builder": "exportStatementDefaultFrom.namespace",
 									"mounted": {
 										"call": "merge",
 										"key": "content"
@@ -80017,7 +80017,7 @@
 							"steps": [
 								{
 									"key": "content",
-									"builder": "exportStatementDefaultFrom.starFrom",
+									"builder": "exportStatementDefaultFrom.all",
 									"mounted": {
 										"call": "keyed",
 										"key": "content",
@@ -80053,7 +80053,7 @@
 							"steps": [
 								{
 									"key": "content",
-									"builder": "exportStatementDefaultFrom.starFrom",
+									"builder": "exportStatementDefaultFrom.all",
 									"mounted": {
 										"call": "keyed",
 										"key": "content",
@@ -80133,7 +80133,7 @@
 							"steps": [
 								{
 									"key": "content",
-									"builder": "exportStatementDefaultDeclaration.defaultKw",
+									"builder": "exportStatementDefaultDeclaration.default",
 									"mounted": {
 										"call": "keyed",
 										"key": "content",
@@ -80180,7 +80180,7 @@
 							"steps": [
 								{
 									"key": "content",
-									"builder": "exportStatementDefaultDeclaration.defaultKw",
+									"builder": "exportStatementDefaultDeclaration.default",
 									"mounted": {
 										"call": "keyed",
 										"key": "content",
@@ -80192,7 +80192,7 @@
 								},
 								{
 									"key": "content",
-									"builder": "exportStatementDefaultDeclaration.defaultKw.value",
+									"builder": "exportStatementDefaultDeclaration.default.value",
 									"mounted": {
 										"call": "child",
 										"key": "content",
@@ -80288,7 +80288,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 39,
+									"wordSite": 40,
 									"tokens": {
 										"import.meta": 442,
 										"new.target": 441,
@@ -80325,7 +80325,7 @@
 							"steps": [
 								{
 									"key": "content",
-									"builder": "exportStatementDefaultDeclaration.defaultKw",
+									"builder": "exportStatementDefaultDeclaration.default",
 									"mounted": {
 										"call": "keyed",
 										"key": "content",
@@ -94009,11 +94009,11 @@
 			"words": 0
 		},
 		{
-			"site": "ExportStatementDefaultDeclarationDefaultKwValue.value",
+			"site": "ExportStatementAssignment.value",
 			"words": 0
 		},
 		{
-			"site": "ExportStatementEqualsExport.value",
+			"site": "ExportStatementDefaultDeclarationDefaultValue.value",
 			"words": 0
 		},
 		{
@@ -94045,15 +94045,15 @@
 			"words": 1
 		},
 		{
-			"site": "ImportSpecifierAs.export",
-			"words": 3
-		},
-		{
-			"site": "ImportSpecifierAs.name",
+			"site": "ImportSpecifierName.name",
 			"words": 1
 		},
 		{
-			"site": "ImportSpecifierName.name",
+			"site": "ImportSpecifierRenamed.export",
+			"words": 3
+		},
+		{
+			"site": "ImportSpecifierRenamed.name",
 			"words": 1
 		},
 		{

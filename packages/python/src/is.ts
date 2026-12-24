@@ -19,7 +19,7 @@ export interface KindMembers {
 		| TSKindId.ClassDefinition
 		| TSKindId.DecoratedDefinition
 		| TSKindId.MatchStatement;
-	[TSKindId.WithClause]: TSKindId.WithClauseBare | TSKindId.WithClauseParen;
+	[TSKindId.WithClause]: TSKindId.WithClauseBare | TSKindId.WithClauseParenthesized;
 	[TSKindId.Parameter]:
 		| TSKindId.SpreadPattern
 		| TSKindId.MapSpreadPattern
@@ -118,7 +118,7 @@ export interface KindMembers {
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.GeneratorExpression
 		| TSKindId.Ellipsis;
-	[TSKindId.Assignment]: TSKindId.AssignmentEq | TSKindId.AssignmentType | TSKindId.AssignmentTyped;
+	[TSKindId.Assignment]: TSKindId.AssignmentUntyped | TSKindId.AssignmentUninitialized | TSKindId.AssignmentTyped;
 	[TSKindId.EscapeSequence]:
 		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.EscapeSequenceUnicodeWide
@@ -826,7 +826,7 @@ export interface IsGuards {
 			): v is T & {
 				readonly $type: TSKindId.ExceptClause;
 			};
-			as<
+			named<
 				T extends {
 					readonly $type: number;
 				}
@@ -3111,7 +3111,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.SimplePatternNegative;
 	};
-	exceptClauseExceptionAs<
+	exceptClauseExceptionNamed<
 		T extends
 			| {
 					readonly $type: number;
@@ -3125,7 +3125,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ExceptClauseExceptionAs;
+		readonly $type: TSKindId.ExceptClauseExceptionNamed;
 	};
 	exceptClauseExceptionList<
 		T extends
@@ -3207,7 +3207,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.SplatPatternDictionary;
 	};
-	assignmentEq<
+	assignmentUntyped<
 		T extends
 			| {
 					readonly $type: number;
@@ -3221,9 +3221,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.AssignmentEq;
+		readonly $type: TSKindId.AssignmentUntyped;
 	};
-	assignmentType<
+	assignmentUninitialized<
 		T extends
 			| {
 					readonly $type: number;
@@ -3237,7 +3237,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.AssignmentType;
+		readonly $type: TSKindId.AssignmentUninitialized;
 	};
 	assignmentTyped<
 		T extends
@@ -3287,7 +3287,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.WithClauseBare;
 	};
-	withClauseParen<
+	withClauseParenthesized<
 		T extends
 			| {
 					readonly $type: number;
@@ -3301,7 +3301,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.WithClauseParen;
+		readonly $type: TSKindId.WithClauseParenthesized;
 	};
 	suiteInline<
 		T extends
@@ -4317,7 +4317,7 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.WithClauseBare;
 		};
-		paren<
+		parenthesized<
 			T extends
 				| {
 						readonly $type: number;
@@ -4331,7 +4331,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.WithClauseParen;
+			readonly $type: TSKindId.WithClauseParenthesized;
 		};
 	};
 	readonly suite: {
@@ -5155,7 +5155,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.Assignment]>;
-		eq<
+		untyped<
 			T extends
 				| {
 						readonly $type: number;
@@ -5169,9 +5169,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.AssignmentEq;
+			readonly $type: TSKindId.AssignmentUntyped;
 		};
-		type<
+		uninitialized<
 			T extends
 				| {
 						readonly $type: number;
@@ -5185,7 +5185,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.AssignmentType;
+			readonly $type: TSKindId.AssignmentUninitialized;
 		};
 		typed<
 			T extends
@@ -6119,7 +6119,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_DecoratedDefinition_guard = _g(TSKindId.DecoratedDefinition);
 	const _kind_MatchStatement_guard = _g(TSKindId.MatchStatement);
 	const _kind_WithClauseBare_guard = _g(TSKindId.WithClauseBare);
-	const _kind_WithClauseParen_guard = _g(TSKindId.WithClauseParen);
+	const _kind_WithClauseParenthesized_guard = _g(TSKindId.WithClauseParenthesized);
 	const _kind_SuiteInline_guard = _g(TSKindId.SuiteInline);
 	const _kind_SuiteBlock_guard = _g(TSKindId.SuiteBlock);
 	const _kind_SuiteEmpty_guard = _g(TSKindId.SuiteEmpty);
@@ -6161,8 +6161,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ParenthesizedExpression_guard = _g(TSKindId.ParenthesizedExpression);
 	const _kind_GeneratorExpression_guard = _g(TSKindId.GeneratorExpression);
 	const _kind_Ellipsis_guard = _mg(TSKindId.Ellipsis);
-	const _kind_AssignmentEq_guard = _g(TSKindId.AssignmentEq);
-	const _kind_AssignmentType_guard = _g(TSKindId.AssignmentType);
+	const _kind_AssignmentUntyped_guard = _g(TSKindId.AssignmentUntyped);
+	const _kind_AssignmentUninitialized_guard = _g(TSKindId.AssignmentUninitialized);
 	const _kind_AssignmentTyped_guard = _g(TSKindId.AssignmentTyped);
 	const _kind_EscapeSequenceUnicodeFixed_guard = _g(TSKindId.EscapeSequenceUnicodeFixed);
 	const _kind_EscapeSequenceUnicodeWide_guard = _g(TSKindId.EscapeSequenceUnicodeWide);
@@ -6201,7 +6201,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ElseClause_guard = _g(TSKindId.ElseClause);
 	const _kind_MatchBlock_guard = _g(TSKindId.MatchBlock);
 	const _kind_CaseClause_guard = _g(TSKindId.CaseClause);
-	const _kind_ExceptClauseExceptionAs_guard = _g(TSKindId.ExceptClauseExceptionAs);
+	const _kind_ExceptClauseExceptionNamed_guard = _g(TSKindId.ExceptClauseExceptionNamed);
 	const _kind_ExceptClauseException_guard = _g(TSKindId.ExceptClauseException);
 	const _kind_ExceptClauseExceptionList_guard = _g(TSKindId.ExceptClauseExceptionList);
 	const _kind_ExceptClause_guard = _g(TSKindId.ExceptClause);
@@ -6321,7 +6321,7 @@ export function guardsWith(test: KindTest): IsGuards {
 			_kind_ExceptClause_guard,
 			'exception',
 			_vg(_g(TSKindId.ExceptClauseException), {
-				as: _at(_kind_ExceptClauseException_guard, 'content', _kind_ExceptClauseExceptionAs_guard, true),
+				named: _at(_kind_ExceptClauseException_guard, 'content', _kind_ExceptClauseExceptionNamed_guard, true),
 				list: _at(_kind_ExceptClauseException_guard, 'content', _kind_ExceptClauseExceptionList_guard, true)
 			}),
 			false,
@@ -6412,7 +6412,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	});
 	const _supertype_withClause_guard = _vg(_mg(168), {
 		bare: _kind_WithClauseBare_guard,
-		paren: _kind_WithClauseParen_guard
+		parenthesized: _kind_WithClauseParenthesized_guard
 	});
 	const _supertype_suite_guard = _vg(_sg(_supertype_suite_ids), {
 		inline: _kind_SuiteInline_guard,
@@ -6444,8 +6444,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		parenthesized: _kind_ParenthesizedPattern_guard
 	});
 	const _supertype_assignment_guard = _vg(_mg(220), {
-		eq: _kind_AssignmentEq_guard,
-		type: _kind_AssignmentType_guard,
+		untyped: _kind_AssignmentUntyped_guard,
+		uninitialized: _kind_AssignmentUninitialized_guard,
 		typed: _kind_AssignmentTyped_guard
 	});
 	const _supertype_escapeSequence_guard = _vg(_mg(256), {
@@ -6682,18 +6682,18 @@ export function guardsWith(test: KindTest): IsGuards {
 		escapeSequenceSimple: _kind_EscapeSequenceSimple_guard,
 		escapeSequenceNamed: _kind_EscapeSequenceNamed_guard,
 		simplePatternNegative: _kind_SimplePatternNegative_guard,
-		exceptClauseExceptionAs: _kind_ExceptClauseExceptionAs_guard,
+		exceptClauseExceptionNamed: _kind_ExceptClauseExceptionNamed_guard,
 		exceptClauseExceptionList: _kind_ExceptClauseExceptionList_guard,
 		exceptClauseException: _kind_ExceptClauseException_guard,
 		parenthesizedImportList: _kind_ParenthesizedImportList_guard,
 		splatPatternList: _kind_SplatPatternList_guard,
 		splatPatternDictionary: _kind_SplatPatternDictionary_guard,
-		assignmentEq: _kind_AssignmentEq_guard,
-		assignmentType: _kind_AssignmentType_guard,
+		assignmentUntyped: _kind_AssignmentUntyped_guard,
+		assignmentUninitialized: _kind_AssignmentUninitialized_guard,
 		assignmentTyped: _kind_AssignmentTyped_guard,
 		expressionStatementTuple: _kind_ExpressionStatementTuple_guard,
 		withClauseBare: _kind_WithClauseBare_guard,
-		withClauseParen: _kind_WithClauseParen_guard,
+		withClauseParenthesized: _kind_WithClauseParenthesized_guard,
 		suiteInline: _kind_SuiteInline_guard,
 		suiteBlock: _kind_SuiteBlock_guard,
 		suiteEmpty: _kind_SuiteEmpty_guard,

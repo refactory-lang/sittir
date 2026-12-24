@@ -117,7 +117,7 @@ describe('an elements seat sets the element config objects its config surface ta
 		it(`${grammar}: every slot that holds a list carries its held kind's element config`, () => {
 			const nodeMap = nodeMaps[grammar]!;
 			const carried = [...nodeMap.nodes.values()]
-				.flatMap((node) => listSlotHints(node, nodeMap))
+				.flatMap((node) => listSlotHints(node, { nodeMap }))
 				.filter((hint) => itemsElementConfigOf(hint.kind, nodeMap) !== undefined);
 			for (const file of ['wrap.ts', 'factories/objects.ts']) {
 				const specs = [...read(grammar, file).matchAll(/element:\s*\{\s*keys:/g)];

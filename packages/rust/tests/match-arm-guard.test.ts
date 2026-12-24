@@ -8,8 +8,8 @@ const b = rs.build;
 const source = 'fn f() {\n    match x {\n        a if a > 0 => 1,\n        _ => 0,\n    }\n}\n';
 const firstArm = () => {
 	const parsed = rs.parse(source);
-	const arm = parsed.$query().$descendants.find((node) => typeof node === 'object' && rs.is.matchArmWithComma(node));
-	if (arm === undefined || typeof arm !== 'object' || !rs.is.matchArmWithComma(arm)) throw new Error('no guarded arm');
+	const arm = parsed.$query().$descendants.find((node) => typeof node === 'object' && rs.is.matchArmExpression(node));
+	if (arm === undefined || typeof arm !== 'object' || !rs.is.matchArmExpression(arm)) throw new Error('no guarded arm');
 	return { parsed, arm };
 };
 
@@ -23,7 +23,7 @@ describe('a match arm whose pattern has a guard', () => {
 
 	it('builds and renders the guard from the arm’s flat config', () => {
 		const { arm } = firstArm();
-		const built = b.matchArmWithComma({
+		const built = b.matchArmExpression({
 			pattern: arm.match().pattern(),
 			condition: arm.match().condition(),
 			body: arm.body()
@@ -34,6 +34,6 @@ describe('a match arm whose pattern has a guard', () => {
 
 	it('builds and renders the guard from the whole match', () => {
 		const { arm } = firstArm();
-		expect(b.matchArmWithComma({ match: arm.match(), body: arm.body() }).$render()).toBe('a if a > 0 => 1,');
+		expect(b.matchArmExpression({ match: arm.match(), body: arm.body() }).$render()).toBe('a if a > 0 => 1,');
 	});
 });

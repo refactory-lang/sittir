@@ -395,14 +395,14 @@ pub enum AnyNode {
     YieldExpressionDelegate(YieldExpressionDelegateNode),
     #[kind(kind::IMPORT_SPECIFIER_NAME)]
     ImportSpecifierName(ImportSpecifierNameNode),
-    #[kind(kind::IMPORT_SPECIFIER_AS)]
-    ImportSpecifierAs(ImportSpecifierAsNode),
+    #[kind(kind::IMPORT_SPECIFIER_RENAMED)]
+    ImportSpecifierRenamed(ImportSpecifierRenamedNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION_TYPED)]
     ParenthesizedExpressionTyped(ParenthesizedExpressionTypedNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION_SEQUENCE)]
     ParenthesizedExpressionSequence(ParenthesizedExpressionSequenceNode),
-    #[kind(kind::EXPORT_STATEMENT_EQUALS_EXPORT)]
-    ExportStatementEqualsExport(ExportStatementEqualsExportNode),
+    #[kind(kind::EXPORT_STATEMENT_ASSIGNMENT)]
+    ExportStatementAssignment(ExportStatementAssignmentNode),
     #[kind(kind::EXPORT_STATEMENT_NAMESPACE_EXPORT)]
     ExportStatementNamespaceExport(ExportStatementNamespaceExportNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
@@ -429,32 +429,32 @@ pub enum AnyNode {
     ExportStatementDefaultFrom(ExportStatementDefaultFromNode),
     #[kind(kind::EXPORT_STATEMENT_DEFAULT_DECLARATION)]
     ExportStatementDefaultDeclaration(Box<ExportStatementDefaultDeclarationNode>),
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM)]
-    ExportStatementDefaultFromStarFrom(ExportStatementDefaultFromStarFromNode),
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM)]
-    ExportStatementDefaultFromNsFrom(ExportStatementDefaultFromNsFromNode),
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM)]
-    ExportStatementDefaultFromClauseFrom(ExportStatementDefaultFromClauseFromNode),
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW)]
-    ExportStatementDefaultDeclarationDefaultKw(ExportStatementDefaultDeclarationDefaultKwNode),
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE)]
-    ExportStatementDefaultDeclarationDefaultKwValue(ExportStatementDefaultDeclarationDefaultKwValueNode),
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_ALL)]
+    ExportStatementDefaultFromAll(ExportStatementDefaultFromAllNode),
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE)]
+    ExportStatementDefaultFromNamespace(ExportStatementDefaultFromNamespaceNode),
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_NAMED)]
+    ExportStatementDefaultFromNamed(ExportStatementDefaultFromNamedNode),
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT)]
+    ExportStatementDefaultDeclarationDefault(ExportStatementDefaultDeclarationDefaultNode),
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE)]
+    ExportStatementDefaultDeclarationDefaultValue(ExportStatementDefaultDeclarationDefaultValueNode),
     #[kind(kind::VARIABLE_DECLARATOR_PLAIN)]
     VariableDeclaratorPlain(Box<VariableDeclaratorPlainNode>),
     #[kind(kind::VARIABLE_DECLARATOR_DEFINITE)]
     VariableDeclaratorDefinite(VariableDeclaratorDefiniteNode),
-    #[kind(kind::FOR_DECLARATION_VAR_KIND)]
-    ForDeclarationVarKind(ForDeclarationVarKindNode),
-    #[kind(kind::FOR_DECLARATION_LET_CONST_KIND)]
-    ForDeclarationLetConstKind(ForDeclarationLetConstKindNode),
-    #[kind(kind::FOR_DECLARATION_USING_KIND)]
-    ForDeclarationUsingKind(ForDeclarationUsingKindNode),
-    #[kind(kind::FOR_INITIALIZER_LET_CONST_KIND)]
-    ForInitializerLetConstKind(ForInitializerLetConstKindNode),
-    #[kind(kind::FOR_INITIALIZER_VAR_KIND)]
-    ForInitializerVarKind(ForInitializerVarKindNode),
-    #[kind(kind::FOR_INITIALIZER_USING_KIND)]
-    ForInitializerUsingKind(ForInitializerUsingKindNode),
+    #[kind(kind::FOR_DECLARATION_FUNCTION_SCOPED)]
+    ForDeclarationFunctionScoped(ForDeclarationFunctionScopedNode),
+    #[kind(kind::FOR_DECLARATION_BLOCK_SCOPED)]
+    ForDeclarationBlockScoped(ForDeclarationBlockScopedNode),
+    #[kind(kind::FOR_DECLARATION_DISPOSABLE)]
+    ForDeclarationDisposable(ForDeclarationDisposableNode),
+    #[kind(kind::FOR_INITIALIZER_BLOCK_SCOPED)]
+    ForInitializerBlockScoped(ForInitializerBlockScopedNode),
+    #[kind(kind::FOR_INITIALIZER_FUNCTION_SCOPED)]
+    ForInitializerFunctionScoped(ForInitializerFunctionScopedNode),
+    #[kind(kind::FOR_INITIALIZER_DISPOSABLE)]
+    ForInitializerDisposable(ForInitializerDisposableNode),
     #[kind(kind::_SETTER_PARAMETERS)]
     SetterParameters(SetterParametersNode),
     #[kind(kind::_SETTER_PARAMETER)]
@@ -1063,10 +1063,10 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ImportStatementClauseFrom(t) => t.prepare(ctx),
             AnyNode::YieldExpressionDelegate(t) => t.prepare(ctx),
             AnyNode::ImportSpecifierName(t) => t.prepare(ctx),
-            AnyNode::ImportSpecifierAs(t) => t.prepare(ctx),
+            AnyNode::ImportSpecifierRenamed(t) => t.prepare(ctx),
             AnyNode::ParenthesizedExpressionTyped(t) => t.prepare(ctx),
             AnyNode::ParenthesizedExpressionSequence(t) => t.prepare(ctx),
-            AnyNode::ExportStatementEqualsExport(t) => t.prepare(ctx),
+            AnyNode::ExportStatementAssignment(t) => t.prepare(ctx),
             AnyNode::ExportStatementNamespaceExport(t) => t.prepare(ctx),
             AnyNode::CallExpressionCall(t) => t.prepare(ctx),
             AnyNode::CallExpressionTemplateCall(t) => t.prepare(ctx),
@@ -1080,19 +1080,19 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ImportClauseDefaultImport(t) => t.prepare(ctx),
             AnyNode::ExportStatementDefaultFrom(t) => t.prepare(ctx),
             AnyNode::ExportStatementDefaultDeclaration(t) => t.prepare(ctx),
-            AnyNode::ExportStatementDefaultFromStarFrom(t) => t.prepare(ctx),
-            AnyNode::ExportStatementDefaultFromNsFrom(t) => t.prepare(ctx),
-            AnyNode::ExportStatementDefaultFromClauseFrom(t) => t.prepare(ctx),
-            AnyNode::ExportStatementDefaultDeclarationDefaultKw(t) => t.prepare(ctx),
-            AnyNode::ExportStatementDefaultDeclarationDefaultKwValue(t) => t.prepare(ctx),
+            AnyNode::ExportStatementDefaultFromAll(t) => t.prepare(ctx),
+            AnyNode::ExportStatementDefaultFromNamespace(t) => t.prepare(ctx),
+            AnyNode::ExportStatementDefaultFromNamed(t) => t.prepare(ctx),
+            AnyNode::ExportStatementDefaultDeclarationDefault(t) => t.prepare(ctx),
+            AnyNode::ExportStatementDefaultDeclarationDefaultValue(t) => t.prepare(ctx),
             AnyNode::VariableDeclaratorPlain(t) => t.prepare(ctx),
             AnyNode::VariableDeclaratorDefinite(t) => t.prepare(ctx),
-            AnyNode::ForDeclarationVarKind(t) => t.prepare(ctx),
-            AnyNode::ForDeclarationLetConstKind(t) => t.prepare(ctx),
-            AnyNode::ForDeclarationUsingKind(t) => t.prepare(ctx),
-            AnyNode::ForInitializerLetConstKind(t) => t.prepare(ctx),
-            AnyNode::ForInitializerVarKind(t) => t.prepare(ctx),
-            AnyNode::ForInitializerUsingKind(t) => t.prepare(ctx),
+            AnyNode::ForDeclarationFunctionScoped(t) => t.prepare(ctx),
+            AnyNode::ForDeclarationBlockScoped(t) => t.prepare(ctx),
+            AnyNode::ForDeclarationDisposable(t) => t.prepare(ctx),
+            AnyNode::ForInitializerBlockScoped(t) => t.prepare(ctx),
+            AnyNode::ForInitializerFunctionScoped(t) => t.prepare(ctx),
+            AnyNode::ForInitializerDisposable(t) => t.prepare(ctx),
             AnyNode::SetterParameters(t) => t.prepare(ctx),
             AnyNode::SetterParameter(t) => t.prepare(ctx),
             AnyNode::MethodDefinitionPlain(t) => t.prepare(ctx),
@@ -1486,10 +1486,10 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ImportStatementClauseFrom(t) => t.gap_edges(),
             AnyNode::YieldExpressionDelegate(t) => t.gap_edges(),
             AnyNode::ImportSpecifierName(t) => t.gap_edges(),
-            AnyNode::ImportSpecifierAs(t) => t.gap_edges(),
+            AnyNode::ImportSpecifierRenamed(t) => t.gap_edges(),
             AnyNode::ParenthesizedExpressionTyped(t) => t.gap_edges(),
             AnyNode::ParenthesizedExpressionSequence(t) => t.gap_edges(),
-            AnyNode::ExportStatementEqualsExport(t) => t.gap_edges(),
+            AnyNode::ExportStatementAssignment(t) => t.gap_edges(),
             AnyNode::ExportStatementNamespaceExport(t) => t.gap_edges(),
             AnyNode::CallExpressionCall(t) => t.gap_edges(),
             AnyNode::CallExpressionTemplateCall(t) => t.gap_edges(),
@@ -1503,19 +1503,19 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ImportClauseDefaultImport(t) => t.gap_edges(),
             AnyNode::ExportStatementDefaultFrom(t) => t.gap_edges(),
             AnyNode::ExportStatementDefaultDeclaration(t) => t.gap_edges(),
-            AnyNode::ExportStatementDefaultFromStarFrom(t) => t.gap_edges(),
-            AnyNode::ExportStatementDefaultFromNsFrom(t) => t.gap_edges(),
-            AnyNode::ExportStatementDefaultFromClauseFrom(t) => t.gap_edges(),
-            AnyNode::ExportStatementDefaultDeclarationDefaultKw(t) => t.gap_edges(),
-            AnyNode::ExportStatementDefaultDeclarationDefaultKwValue(t) => t.gap_edges(),
+            AnyNode::ExportStatementDefaultFromAll(t) => t.gap_edges(),
+            AnyNode::ExportStatementDefaultFromNamespace(t) => t.gap_edges(),
+            AnyNode::ExportStatementDefaultFromNamed(t) => t.gap_edges(),
+            AnyNode::ExportStatementDefaultDeclarationDefault(t) => t.gap_edges(),
+            AnyNode::ExportStatementDefaultDeclarationDefaultValue(t) => t.gap_edges(),
             AnyNode::VariableDeclaratorPlain(t) => t.gap_edges(),
             AnyNode::VariableDeclaratorDefinite(t) => t.gap_edges(),
-            AnyNode::ForDeclarationVarKind(t) => t.gap_edges(),
-            AnyNode::ForDeclarationLetConstKind(t) => t.gap_edges(),
-            AnyNode::ForDeclarationUsingKind(t) => t.gap_edges(),
-            AnyNode::ForInitializerLetConstKind(t) => t.gap_edges(),
-            AnyNode::ForInitializerVarKind(t) => t.gap_edges(),
-            AnyNode::ForInitializerUsingKind(t) => t.gap_edges(),
+            AnyNode::ForDeclarationFunctionScoped(t) => t.gap_edges(),
+            AnyNode::ForDeclarationBlockScoped(t) => t.gap_edges(),
+            AnyNode::ForDeclarationDisposable(t) => t.gap_edges(),
+            AnyNode::ForInitializerBlockScoped(t) => t.gap_edges(),
+            AnyNode::ForInitializerFunctionScoped(t) => t.gap_edges(),
+            AnyNode::ForInitializerDisposable(t) => t.gap_edges(),
             AnyNode::SetterParameters(t) => t.gap_edges(),
             AnyNode::SetterParameter(t) => t.gap_edges(),
             AnyNode::MethodDefinitionPlain(t) => t.gap_edges(),
@@ -1909,10 +1909,10 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ImportStatementClauseFrom(t) => t.snapshot_edge(),
             AnyNode::YieldExpressionDelegate(t) => t.snapshot_edge(),
             AnyNode::ImportSpecifierName(t) => t.snapshot_edge(),
-            AnyNode::ImportSpecifierAs(t) => t.snapshot_edge(),
+            AnyNode::ImportSpecifierRenamed(t) => t.snapshot_edge(),
             AnyNode::ParenthesizedExpressionTyped(t) => t.snapshot_edge(),
             AnyNode::ParenthesizedExpressionSequence(t) => t.snapshot_edge(),
-            AnyNode::ExportStatementEqualsExport(t) => t.snapshot_edge(),
+            AnyNode::ExportStatementAssignment(t) => t.snapshot_edge(),
             AnyNode::ExportStatementNamespaceExport(t) => t.snapshot_edge(),
             AnyNode::CallExpressionCall(t) => t.snapshot_edge(),
             AnyNode::CallExpressionTemplateCall(t) => t.snapshot_edge(),
@@ -1926,19 +1926,19 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ImportClauseDefaultImport(t) => t.snapshot_edge(),
             AnyNode::ExportStatementDefaultFrom(t) => t.snapshot_edge(),
             AnyNode::ExportStatementDefaultDeclaration(t) => t.snapshot_edge(),
-            AnyNode::ExportStatementDefaultFromStarFrom(t) => t.snapshot_edge(),
-            AnyNode::ExportStatementDefaultFromNsFrom(t) => t.snapshot_edge(),
-            AnyNode::ExportStatementDefaultFromClauseFrom(t) => t.snapshot_edge(),
-            AnyNode::ExportStatementDefaultDeclarationDefaultKw(t) => t.snapshot_edge(),
-            AnyNode::ExportStatementDefaultDeclarationDefaultKwValue(t) => t.snapshot_edge(),
+            AnyNode::ExportStatementDefaultFromAll(t) => t.snapshot_edge(),
+            AnyNode::ExportStatementDefaultFromNamespace(t) => t.snapshot_edge(),
+            AnyNode::ExportStatementDefaultFromNamed(t) => t.snapshot_edge(),
+            AnyNode::ExportStatementDefaultDeclarationDefault(t) => t.snapshot_edge(),
+            AnyNode::ExportStatementDefaultDeclarationDefaultValue(t) => t.snapshot_edge(),
             AnyNode::VariableDeclaratorPlain(t) => t.snapshot_edge(),
             AnyNode::VariableDeclaratorDefinite(t) => t.snapshot_edge(),
-            AnyNode::ForDeclarationVarKind(t) => t.snapshot_edge(),
-            AnyNode::ForDeclarationLetConstKind(t) => t.snapshot_edge(),
-            AnyNode::ForDeclarationUsingKind(t) => t.snapshot_edge(),
-            AnyNode::ForInitializerLetConstKind(t) => t.snapshot_edge(),
-            AnyNode::ForInitializerVarKind(t) => t.snapshot_edge(),
-            AnyNode::ForInitializerUsingKind(t) => t.snapshot_edge(),
+            AnyNode::ForDeclarationFunctionScoped(t) => t.snapshot_edge(),
+            AnyNode::ForDeclarationBlockScoped(t) => t.snapshot_edge(),
+            AnyNode::ForDeclarationDisposable(t) => t.snapshot_edge(),
+            AnyNode::ForInitializerBlockScoped(t) => t.snapshot_edge(),
+            AnyNode::ForInitializerFunctionScoped(t) => t.snapshot_edge(),
+            AnyNode::ForInitializerDisposable(t) => t.snapshot_edge(),
             AnyNode::SetterParameters(t) => t.snapshot_edge(),
             AnyNode::SetterParameter(t) => t.snapshot_edge(),
             AnyNode::MethodDefinitionPlain(t) => t.snapshot_edge(),
@@ -2332,10 +2332,10 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ImportStatementClauseFrom(t) => t.source_coordinate(),
             AnyNode::YieldExpressionDelegate(t) => t.source_coordinate(),
             AnyNode::ImportSpecifierName(t) => t.source_coordinate(),
-            AnyNode::ImportSpecifierAs(t) => t.source_coordinate(),
+            AnyNode::ImportSpecifierRenamed(t) => t.source_coordinate(),
             AnyNode::ParenthesizedExpressionTyped(t) => t.source_coordinate(),
             AnyNode::ParenthesizedExpressionSequence(t) => t.source_coordinate(),
-            AnyNode::ExportStatementEqualsExport(t) => t.source_coordinate(),
+            AnyNode::ExportStatementAssignment(t) => t.source_coordinate(),
             AnyNode::ExportStatementNamespaceExport(t) => t.source_coordinate(),
             AnyNode::CallExpressionCall(t) => t.source_coordinate(),
             AnyNode::CallExpressionTemplateCall(t) => t.source_coordinate(),
@@ -2349,19 +2349,19 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ImportClauseDefaultImport(t) => t.source_coordinate(),
             AnyNode::ExportStatementDefaultFrom(t) => t.source_coordinate(),
             AnyNode::ExportStatementDefaultDeclaration(t) => t.source_coordinate(),
-            AnyNode::ExportStatementDefaultFromStarFrom(t) => t.source_coordinate(),
-            AnyNode::ExportStatementDefaultFromNsFrom(t) => t.source_coordinate(),
-            AnyNode::ExportStatementDefaultFromClauseFrom(t) => t.source_coordinate(),
-            AnyNode::ExportStatementDefaultDeclarationDefaultKw(t) => t.source_coordinate(),
-            AnyNode::ExportStatementDefaultDeclarationDefaultKwValue(t) => t.source_coordinate(),
+            AnyNode::ExportStatementDefaultFromAll(t) => t.source_coordinate(),
+            AnyNode::ExportStatementDefaultFromNamespace(t) => t.source_coordinate(),
+            AnyNode::ExportStatementDefaultFromNamed(t) => t.source_coordinate(),
+            AnyNode::ExportStatementDefaultDeclarationDefault(t) => t.source_coordinate(),
+            AnyNode::ExportStatementDefaultDeclarationDefaultValue(t) => t.source_coordinate(),
             AnyNode::VariableDeclaratorPlain(t) => t.source_coordinate(),
             AnyNode::VariableDeclaratorDefinite(t) => t.source_coordinate(),
-            AnyNode::ForDeclarationVarKind(t) => t.source_coordinate(),
-            AnyNode::ForDeclarationLetConstKind(t) => t.source_coordinate(),
-            AnyNode::ForDeclarationUsingKind(t) => t.source_coordinate(),
-            AnyNode::ForInitializerLetConstKind(t) => t.source_coordinate(),
-            AnyNode::ForInitializerVarKind(t) => t.source_coordinate(),
-            AnyNode::ForInitializerUsingKind(t) => t.source_coordinate(),
+            AnyNode::ForDeclarationFunctionScoped(t) => t.source_coordinate(),
+            AnyNode::ForDeclarationBlockScoped(t) => t.source_coordinate(),
+            AnyNode::ForDeclarationDisposable(t) => t.source_coordinate(),
+            AnyNode::ForInitializerBlockScoped(t) => t.source_coordinate(),
+            AnyNode::ForInitializerFunctionScoped(t) => t.source_coordinate(),
+            AnyNode::ForInitializerDisposable(t) => t.source_coordinate(),
             AnyNode::SetterParameters(t) => t.source_coordinate(),
             AnyNode::SetterParameter(t) => t.source_coordinate(),
             AnyNode::MethodDefinitionPlain(t) => t.source_coordinate(),
@@ -2755,8 +2755,8 @@ pub type NodeLayout = ::sittir_core::layout::NodeLayout<TriviaNode>;
 pub enum ExportStatementNode {
     #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM, kind::EXPORT_STATEMENT_DEFAULT_DECLARATION, kind::EXPORT_STATEMENT_DEFAULT)]
     ExportStatementDefault(ExportStatementDefaultNode),
-    #[kind(kind::EXPORT_STATEMENT_EQUALS_EXPORT)]
-    ExportStatementEqualsExport(ExportStatementEqualsExportNode),
+    #[kind(kind::EXPORT_STATEMENT_ASSIGNMENT)]
+    ExportStatementAssignment(ExportStatementAssignmentNode),
     #[kind(kind::EXPORT_STATEMENT_NAMESPACE_EXPORT)]
     ExportStatementNamespaceExport(ExportStatementNamespaceExportNode),
 }
@@ -2765,28 +2765,28 @@ impl ::sittir_core::prepare::Prepare for ExportStatementNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
             ExportStatementNode::ExportStatementDefault(t) => t.prepare(ctx),
-            ExportStatementNode::ExportStatementEqualsExport(t) => t.prepare(ctx),
+            ExportStatementNode::ExportStatementAssignment(t) => t.prepare(ctx),
             ExportStatementNode::ExportStatementNamespaceExport(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             ExportStatementNode::ExportStatementDefault(t) => t.gap_edges(),
-            ExportStatementNode::ExportStatementEqualsExport(t) => t.gap_edges(),
+            ExportStatementNode::ExportStatementAssignment(t) => t.gap_edges(),
             ExportStatementNode::ExportStatementNamespaceExport(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
             ExportStatementNode::ExportStatementDefault(t) => t.snapshot_edge(),
-            ExportStatementNode::ExportStatementEqualsExport(t) => t.snapshot_edge(),
+            ExportStatementNode::ExportStatementAssignment(t) => t.snapshot_edge(),
             ExportStatementNode::ExportStatementNamespaceExport(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ExportStatementNode::ExportStatementDefault(t) => t.source_coordinate(),
-            ExportStatementNode::ExportStatementEqualsExport(t) => t.source_coordinate(),
+            ExportStatementNode::ExportStatementAssignment(t) => t.source_coordinate(),
             ExportStatementNode::ExportStatementNamespaceExport(t) => t.source_coordinate(),
         }
     }
@@ -2802,7 +2802,7 @@ impl ::sittir_core::view::KindOf for ExportStatementNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::ExportStatementDefault(inner) => inner.kind_in(kinds),
-            Self::ExportStatementEqualsExport(inner) => inner.kind_in(kinds),
+            Self::ExportStatementAssignment(inner) => inner.kind_in(kinds),
             Self::ExportStatementNamespaceExport(inner) => inner.kind_in(kinds),
         }
     }
@@ -2811,7 +2811,7 @@ impl ::sittir_core::view::KindOf for ExportStatementNode {
 fn export_statement_node_to_any(t: ExportStatementNode) -> AnyNode {
     match t {
         ExportStatementNode::ExportStatementDefault(inner) => export_statement_default_node_to_any(inner),
-        ExportStatementNode::ExportStatementEqualsExport(inner) => AnyNode::ExportStatementEqualsExport(inner),
+        ExportStatementNode::ExportStatementAssignment(inner) => AnyNode::ExportStatementAssignment(inner),
         ExportStatementNode::ExportStatementNamespaceExport(inner) => AnyNode::ExportStatementNamespaceExport(inner),
     }
 }
@@ -2827,7 +2827,7 @@ impl ::sittir_core::view::KindOf for ExportStatementNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::ExportStatementDefault(inner) => inner.kind_in(kinds),
-            Self::ExportStatementEqualsExport(inner) => inner.kind_in(kinds),
+            Self::ExportStatementAssignment(inner) => inner.kind_in(kinds),
             Self::ExportStatementNamespaceExport(inner) => inner.kind_in(kinds),
         }
     }
@@ -3045,33 +3045,33 @@ impl ::sittir_core::render::Render for DeclarationNodeRecord<'_> {
 pub enum ImportSpecifierNode {
     #[kind(kind::IMPORT_SPECIFIER_NAME)]
     ImportSpecifierName(ImportSpecifierNameNode),
-    #[kind(kind::IMPORT_SPECIFIER_AS)]
-    ImportSpecifierAs(ImportSpecifierAsNode),
+    #[kind(kind::IMPORT_SPECIFIER_RENAMED)]
+    ImportSpecifierRenamed(ImportSpecifierRenamedNode),
 }
 
 impl ::sittir_core::prepare::Prepare for ImportSpecifierNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
             ImportSpecifierNode::ImportSpecifierName(t) => t.prepare(ctx),
-            ImportSpecifierNode::ImportSpecifierAs(t) => t.prepare(ctx),
+            ImportSpecifierNode::ImportSpecifierRenamed(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             ImportSpecifierNode::ImportSpecifierName(t) => t.gap_edges(),
-            ImportSpecifierNode::ImportSpecifierAs(t) => t.gap_edges(),
+            ImportSpecifierNode::ImportSpecifierRenamed(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
             ImportSpecifierNode::ImportSpecifierName(t) => t.snapshot_edge(),
-            ImportSpecifierNode::ImportSpecifierAs(t) => t.snapshot_edge(),
+            ImportSpecifierNode::ImportSpecifierRenamed(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ImportSpecifierNode::ImportSpecifierName(t) => t.source_coordinate(),
-            ImportSpecifierNode::ImportSpecifierAs(t) => t.source_coordinate(),
+            ImportSpecifierNode::ImportSpecifierRenamed(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -3086,7 +3086,7 @@ impl ::sittir_core::view::KindOf for ImportSpecifierNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::ImportSpecifierName(inner) => inner.kind_in(kinds),
-            Self::ImportSpecifierAs(inner) => inner.kind_in(kinds),
+            Self::ImportSpecifierRenamed(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -3102,7 +3102,7 @@ impl ::sittir_core::view::KindOf for ImportSpecifierNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::ImportSpecifierName(inner) => inner.kind_in(kinds),
-            Self::ImportSpecifierAs(inner) => inner.kind_in(kinds),
+            Self::ImportSpecifierRenamed(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -3118,7 +3118,7 @@ impl ::sittir_core::render::Render for ImportSpecifierNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = StatementNodeRecord)]
 pub enum StatementNode {
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM, kind::EXPORT_STATEMENT_DEFAULT_DECLARATION, kind::EXPORT_STATEMENT_EQUALS_EXPORT, kind::EXPORT_STATEMENT_NAMESPACE_EXPORT, kind::EXPORT_STATEMENT, kind::EXPORT_STATEMENT_DEFAULT)]
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM, kind::EXPORT_STATEMENT_DEFAULT_DECLARATION, kind::EXPORT_STATEMENT_ASSIGNMENT, kind::EXPORT_STATEMENT_NAMESPACE_EXPORT, kind::EXPORT_STATEMENT, kind::EXPORT_STATEMENT_DEFAULT)]
     ExportStatement(ExportStatementNode),
     #[kind(kind::IMPORT_STATEMENT)]
     ImportStatement(Box<ImportStatementNode>),
@@ -7902,12 +7902,12 @@ impl ::sittir_core::render::Render for StatementBlockTerminatorNodeSlot {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ForStatementInitializerNodeSlotRecord)]
 pub enum ForStatementInitializerNodeSlot {
-    #[kind(kind::FOR_INITIALIZER_LET_CONST_KIND)]
-    ForInitializerLetConstKind(ForInitializerLetConstKindNode),
-    #[kind(kind::FOR_INITIALIZER_VAR_KIND)]
-    ForInitializerVarKind(ForInitializerVarKindNode),
-    #[kind(kind::FOR_INITIALIZER_USING_KIND)]
-    ForInitializerUsingKind(ForInitializerUsingKindNode),
+    #[kind(kind::FOR_INITIALIZER_BLOCK_SCOPED)]
+    ForInitializerBlockScoped(ForInitializerBlockScopedNode),
+    #[kind(kind::FOR_INITIALIZER_FUNCTION_SCOPED)]
+    ForInitializerFunctionScoped(ForInitializerFunctionScopedNode),
+    #[kind(kind::FOR_INITIALIZER_DISPOSABLE)]
+    ForInitializerDisposable(ForInitializerDisposableNode),
     #[kind(kind::AS_EXPRESSION)]
     AsExpression(AsExpressionNode),
     #[kind(kind::SATISFIES_EXPRESSION)]
@@ -8036,9 +8036,9 @@ pub enum ForStatementInitializerNodeSlot {
 impl ::sittir_core::prepare::Prepare for ForStatementInitializerNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            ForStatementInitializerNodeSlot::ForInitializerLetConstKind(t) => t.prepare(ctx),
-            ForStatementInitializerNodeSlot::ForInitializerVarKind(t) => t.prepare(ctx),
-            ForStatementInitializerNodeSlot::ForInitializerUsingKind(t) => t.prepare(ctx),
+            ForStatementInitializerNodeSlot::ForInitializerBlockScoped(t) => t.prepare(ctx),
+            ForStatementInitializerNodeSlot::ForInitializerFunctionScoped(t) => t.prepare(ctx),
+            ForStatementInitializerNodeSlot::ForInitializerDisposable(t) => t.prepare(ctx),
             ForStatementInitializerNodeSlot::AsExpression(t) => t.prepare(ctx),
             ForStatementInitializerNodeSlot::SatisfiesExpression(t) => t.prepare(ctx),
             ForStatementInitializerNodeSlot::InstantiationExpression(t) => t.prepare(ctx),
@@ -8100,9 +8100,9 @@ impl ::sittir_core::prepare::Prepare for ForStatementInitializerNodeSlot {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            ForStatementInitializerNodeSlot::ForInitializerLetConstKind(t) => t.gap_edges(),
-            ForStatementInitializerNodeSlot::ForInitializerVarKind(t) => t.gap_edges(),
-            ForStatementInitializerNodeSlot::ForInitializerUsingKind(t) => t.gap_edges(),
+            ForStatementInitializerNodeSlot::ForInitializerBlockScoped(t) => t.gap_edges(),
+            ForStatementInitializerNodeSlot::ForInitializerFunctionScoped(t) => t.gap_edges(),
+            ForStatementInitializerNodeSlot::ForInitializerDisposable(t) => t.gap_edges(),
             ForStatementInitializerNodeSlot::AsExpression(t) => t.gap_edges(),
             ForStatementInitializerNodeSlot::SatisfiesExpression(t) => t.gap_edges(),
             ForStatementInitializerNodeSlot::InstantiationExpression(t) => t.gap_edges(),
@@ -8164,9 +8164,9 @@ impl ::sittir_core::prepare::Prepare for ForStatementInitializerNodeSlot {
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            ForStatementInitializerNodeSlot::ForInitializerLetConstKind(t) => t.snapshot_edge(),
-            ForStatementInitializerNodeSlot::ForInitializerVarKind(t) => t.snapshot_edge(),
-            ForStatementInitializerNodeSlot::ForInitializerUsingKind(t) => t.snapshot_edge(),
+            ForStatementInitializerNodeSlot::ForInitializerBlockScoped(t) => t.snapshot_edge(),
+            ForStatementInitializerNodeSlot::ForInitializerFunctionScoped(t) => t.snapshot_edge(),
+            ForStatementInitializerNodeSlot::ForInitializerDisposable(t) => t.snapshot_edge(),
             ForStatementInitializerNodeSlot::AsExpression(t) => t.snapshot_edge(),
             ForStatementInitializerNodeSlot::SatisfiesExpression(t) => t.snapshot_edge(),
             ForStatementInitializerNodeSlot::InstantiationExpression(t) => t.snapshot_edge(),
@@ -8228,9 +8228,9 @@ impl ::sittir_core::prepare::Prepare for ForStatementInitializerNodeSlot {
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            ForStatementInitializerNodeSlot::ForInitializerLetConstKind(t) => t.source_coordinate(),
-            ForStatementInitializerNodeSlot::ForInitializerVarKind(t) => t.source_coordinate(),
-            ForStatementInitializerNodeSlot::ForInitializerUsingKind(t) => t.source_coordinate(),
+            ForStatementInitializerNodeSlot::ForInitializerBlockScoped(t) => t.source_coordinate(),
+            ForStatementInitializerNodeSlot::ForInitializerFunctionScoped(t) => t.source_coordinate(),
+            ForStatementInitializerNodeSlot::ForInitializerDisposable(t) => t.source_coordinate(),
             ForStatementInitializerNodeSlot::AsExpression(t) => t.source_coordinate(),
             ForStatementInitializerNodeSlot::SatisfiesExpression(t) => t.source_coordinate(),
             ForStatementInitializerNodeSlot::InstantiationExpression(t) => t.source_coordinate(),
@@ -8301,9 +8301,9 @@ impl ::sittir_core::prepare::Prepare for ForStatementInitializerNodeSlot {
 impl ::sittir_core::view::KindOf for ForStatementInitializerNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::ForInitializerLetConstKind(inner) => inner.kind_in(kinds),
-            Self::ForInitializerVarKind(inner) => inner.kind_in(kinds),
-            Self::ForInitializerUsingKind(inner) => inner.kind_in(kinds),
+            Self::ForInitializerBlockScoped(inner) => inner.kind_in(kinds),
+            Self::ForInitializerFunctionScoped(inner) => inner.kind_in(kinds),
+            Self::ForInitializerDisposable(inner) => inner.kind_in(kinds),
             Self::AsExpression(inner) => inner.kind_in(kinds),
             Self::SatisfiesExpression(inner) => inner.kind_in(kinds),
             Self::InstantiationExpression(inner) => inner.kind_in(kinds),
@@ -8368,9 +8368,9 @@ impl ::sittir_core::view::KindOf for ForStatementInitializerNodeSlot {
 impl ::sittir_core::render::Render for ForStatementInitializerNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ForStatementInitializerNodeSlot::ForInitializerLetConstKind(inner) => inner.render(w),
-            ForStatementInitializerNodeSlot::ForInitializerVarKind(inner) => inner.render(w),
-            ForStatementInitializerNodeSlot::ForInitializerUsingKind(inner) => inner.render(w),
+            ForStatementInitializerNodeSlot::ForInitializerBlockScoped(inner) => inner.render(w),
+            ForStatementInitializerNodeSlot::ForInitializerFunctionScoped(inner) => inner.render(w),
+            ForStatementInitializerNodeSlot::ForInitializerDisposable(inner) => inner.render(w),
             ForStatementInitializerNodeSlot::AsExpression(inner) => inner.render(w),
             ForStatementInitializerNodeSlot::SatisfiesExpression(inner) => inner.render(w),
             ForStatementInitializerNodeSlot::InstantiationExpression(inner) => inner.render(w),
@@ -8436,9 +8436,9 @@ impl ::sittir_core::render::Render for ForStatementInitializerNodeSlot {
 impl ::sittir_core::view::KindOf for ForStatementInitializerNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::ForInitializerLetConstKind(inner) => inner.kind_in(kinds),
-            Self::ForInitializerVarKind(inner) => inner.kind_in(kinds),
-            Self::ForInitializerUsingKind(inner) => inner.kind_in(kinds),
+            Self::ForInitializerBlockScoped(inner) => inner.kind_in(kinds),
+            Self::ForInitializerFunctionScoped(inner) => inner.kind_in(kinds),
+            Self::ForInitializerDisposable(inner) => inner.kind_in(kinds),
             Self::AsExpression(inner) => inner.kind_in(kinds),
             Self::SatisfiesExpression(inner) => inner.kind_in(kinds),
             Self::InstantiationExpression(inner) => inner.kind_in(kinds),
@@ -8503,9 +8503,9 @@ impl ::sittir_core::view::KindOf for ForStatementInitializerNodeSlotRecord<'_> {
 impl ::sittir_core::render::Render for ForStatementInitializerNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ForStatementInitializerNodeSlotRecord::ForInitializerLetConstKind(inner) => inner.render(w),
-            ForStatementInitializerNodeSlotRecord::ForInitializerVarKind(inner) => inner.render(w),
-            ForStatementInitializerNodeSlotRecord::ForInitializerUsingKind(inner) => inner.render(w),
+            ForStatementInitializerNodeSlotRecord::ForInitializerBlockScoped(inner) => inner.render(w),
+            ForStatementInitializerNodeSlotRecord::ForInitializerFunctionScoped(inner) => inner.render(w),
+            ForStatementInitializerNodeSlotRecord::ForInitializerDisposable(inner) => inner.render(w),
             ForStatementInitializerNodeSlotRecord::AsExpression(inner) => inner.render(w),
             ForStatementInitializerNodeSlotRecord::SatisfiesExpression(inner) => inner.render(w),
             ForStatementInitializerNodeSlotRecord::InstantiationExpression(inner) => inner.render(w),
@@ -9216,12 +9216,12 @@ pub enum ForInStatementTargetNodeSlot {
     ParenthesizedExpressionTyped(ParenthesizedExpressionTypedNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION_SEQUENCE)]
     ParenthesizedExpressionSequence(ParenthesizedExpressionSequenceNode),
-    #[kind(kind::FOR_DECLARATION_VAR_KIND)]
-    ForDeclarationVarKind(ForDeclarationVarKindNode),
-    #[kind(kind::FOR_DECLARATION_LET_CONST_KIND)]
-    ForDeclarationLetConstKind(ForDeclarationLetConstKindNode),
-    #[kind(kind::FOR_DECLARATION_USING_KIND)]
-    ForDeclarationUsingKind(ForDeclarationUsingKindNode),
+    #[kind(kind::FOR_DECLARATION_FUNCTION_SCOPED)]
+    ForDeclarationFunctionScoped(ForDeclarationFunctionScopedNode),
+    #[kind(kind::FOR_DECLARATION_BLOCK_SCOPED)]
+    ForDeclarationBlockScoped(ForDeclarationBlockScopedNode),
+    #[kind(kind::FOR_DECLARATION_DISPOSABLE)]
+    ForDeclarationDisposable(ForDeclarationDisposableNode),
 }
 
 impl ::sittir_core::prepare::Prepare for ForInStatementTargetNodeSlot {
@@ -9230,9 +9230,9 @@ impl ::sittir_core::prepare::Prepare for ForInStatementTargetNodeSlot {
             ForInStatementTargetNodeSlot::LhsExpression(t) => t.prepare(ctx),
             ForInStatementTargetNodeSlot::ParenthesizedExpressionTyped(t) => t.prepare(ctx),
             ForInStatementTargetNodeSlot::ParenthesizedExpressionSequence(t) => t.prepare(ctx),
-            ForInStatementTargetNodeSlot::ForDeclarationVarKind(t) => t.prepare(ctx),
-            ForInStatementTargetNodeSlot::ForDeclarationLetConstKind(t) => t.prepare(ctx),
-            ForInStatementTargetNodeSlot::ForDeclarationUsingKind(t) => t.prepare(ctx),
+            ForInStatementTargetNodeSlot::ForDeclarationFunctionScoped(t) => t.prepare(ctx),
+            ForInStatementTargetNodeSlot::ForDeclarationBlockScoped(t) => t.prepare(ctx),
+            ForInStatementTargetNodeSlot::ForDeclarationDisposable(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
@@ -9240,9 +9240,9 @@ impl ::sittir_core::prepare::Prepare for ForInStatementTargetNodeSlot {
             ForInStatementTargetNodeSlot::LhsExpression(t) => t.gap_edges(),
             ForInStatementTargetNodeSlot::ParenthesizedExpressionTyped(t) => t.gap_edges(),
             ForInStatementTargetNodeSlot::ParenthesizedExpressionSequence(t) => t.gap_edges(),
-            ForInStatementTargetNodeSlot::ForDeclarationVarKind(t) => t.gap_edges(),
-            ForInStatementTargetNodeSlot::ForDeclarationLetConstKind(t) => t.gap_edges(),
-            ForInStatementTargetNodeSlot::ForDeclarationUsingKind(t) => t.gap_edges(),
+            ForInStatementTargetNodeSlot::ForDeclarationFunctionScoped(t) => t.gap_edges(),
+            ForInStatementTargetNodeSlot::ForDeclarationBlockScoped(t) => t.gap_edges(),
+            ForInStatementTargetNodeSlot::ForDeclarationDisposable(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
@@ -9250,9 +9250,9 @@ impl ::sittir_core::prepare::Prepare for ForInStatementTargetNodeSlot {
             ForInStatementTargetNodeSlot::LhsExpression(t) => t.snapshot_edge(),
             ForInStatementTargetNodeSlot::ParenthesizedExpressionTyped(t) => t.snapshot_edge(),
             ForInStatementTargetNodeSlot::ParenthesizedExpressionSequence(t) => t.snapshot_edge(),
-            ForInStatementTargetNodeSlot::ForDeclarationVarKind(t) => t.snapshot_edge(),
-            ForInStatementTargetNodeSlot::ForDeclarationLetConstKind(t) => t.snapshot_edge(),
-            ForInStatementTargetNodeSlot::ForDeclarationUsingKind(t) => t.snapshot_edge(),
+            ForInStatementTargetNodeSlot::ForDeclarationFunctionScoped(t) => t.snapshot_edge(),
+            ForInStatementTargetNodeSlot::ForDeclarationBlockScoped(t) => t.snapshot_edge(),
+            ForInStatementTargetNodeSlot::ForDeclarationDisposable(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -9260,9 +9260,9 @@ impl ::sittir_core::prepare::Prepare for ForInStatementTargetNodeSlot {
             ForInStatementTargetNodeSlot::LhsExpression(t) => t.source_coordinate(),
             ForInStatementTargetNodeSlot::ParenthesizedExpressionTyped(t) => t.source_coordinate(),
             ForInStatementTargetNodeSlot::ParenthesizedExpressionSequence(t) => t.source_coordinate(),
-            ForInStatementTargetNodeSlot::ForDeclarationVarKind(t) => t.source_coordinate(),
-            ForInStatementTargetNodeSlot::ForDeclarationLetConstKind(t) => t.source_coordinate(),
-            ForInStatementTargetNodeSlot::ForDeclarationUsingKind(t) => t.source_coordinate(),
+            ForInStatementTargetNodeSlot::ForDeclarationFunctionScoped(t) => t.source_coordinate(),
+            ForInStatementTargetNodeSlot::ForDeclarationBlockScoped(t) => t.source_coordinate(),
+            ForInStatementTargetNodeSlot::ForDeclarationDisposable(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -9279,9 +9279,9 @@ impl ::sittir_core::view::KindOf for ForInStatementTargetNodeSlot {
             Self::LhsExpression(inner) => inner.kind_in(kinds),
             Self::ParenthesizedExpressionTyped(inner) => inner.kind_in(kinds),
             Self::ParenthesizedExpressionSequence(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationVarKind(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationLetConstKind(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationUsingKind(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationFunctionScoped(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationBlockScoped(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationDisposable(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -9292,9 +9292,9 @@ impl ::sittir_core::render::Render for ForInStatementTargetNodeSlot {
             ForInStatementTargetNodeSlot::LhsExpression(inner) => inner.render(w),
             ForInStatementTargetNodeSlot::ParenthesizedExpressionTyped(inner) => inner.render(w),
             ForInStatementTargetNodeSlot::ParenthesizedExpressionSequence(inner) => inner.render(w),
-            ForInStatementTargetNodeSlot::ForDeclarationVarKind(inner) => inner.render(w),
-            ForInStatementTargetNodeSlot::ForDeclarationLetConstKind(inner) => inner.render(w),
-            ForInStatementTargetNodeSlot::ForDeclarationUsingKind(inner) => inner.render(w),
+            ForInStatementTargetNodeSlot::ForDeclarationFunctionScoped(inner) => inner.render(w),
+            ForInStatementTargetNodeSlot::ForDeclarationBlockScoped(inner) => inner.render(w),
+            ForInStatementTargetNodeSlot::ForDeclarationDisposable(inner) => inner.render(w),
         }
     }
 }
@@ -9306,9 +9306,9 @@ impl ::sittir_core::view::KindOf for ForInStatementTargetNodeSlotRecord<'_> {
             Self::LhsExpression(inner) => inner.kind_in(kinds),
             Self::ParenthesizedExpressionTyped(inner) => inner.kind_in(kinds),
             Self::ParenthesizedExpressionSequence(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationVarKind(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationLetConstKind(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationUsingKind(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationFunctionScoped(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationBlockScoped(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationDisposable(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -9319,9 +9319,9 @@ impl ::sittir_core::render::Render for ForInStatementTargetNodeSlotRecord<'_> {
             ForInStatementTargetNodeSlotRecord::LhsExpression(inner) => inner.render(w),
             ForInStatementTargetNodeSlotRecord::ParenthesizedExpressionTyped(inner) => inner.render(w),
             ForInStatementTargetNodeSlotRecord::ParenthesizedExpressionSequence(inner) => inner.render(w),
-            ForInStatementTargetNodeSlotRecord::ForDeclarationVarKind(inner) => inner.render(w),
-            ForInStatementTargetNodeSlotRecord::ForDeclarationLetConstKind(inner) => inner.render(w),
-            ForInStatementTargetNodeSlotRecord::ForDeclarationUsingKind(inner) => inner.render(w),
+            ForInStatementTargetNodeSlotRecord::ForDeclarationFunctionScoped(inner) => inner.render(w),
+            ForInStatementTargetNodeSlotRecord::ForDeclarationBlockScoped(inner) => inner.render(w),
+            ForInStatementTargetNodeSlotRecord::ForDeclarationDisposable(inner) => inner.render(w),
         }
     }
 }
@@ -18160,8 +18160,8 @@ pub enum ObjectTypeContentItemNodeSlot {
     ExportStatementDefaultFrom(ExportStatementDefaultFromNode),
     #[kind(kind::EXPORT_STATEMENT_DEFAULT_DECLARATION)]
     ExportStatementDefaultDeclaration(Box<ExportStatementDefaultDeclarationNode>),
-    #[kind(kind::EXPORT_STATEMENT_EQUALS_EXPORT)]
-    ExportStatementEqualsExport(ExportStatementEqualsExportNode),
+    #[kind(kind::EXPORT_STATEMENT_ASSIGNMENT)]
+    ExportStatementAssignment(ExportStatementAssignmentNode),
     #[kind(kind::EXPORT_STATEMENT_NAMESPACE_EXPORT)]
     ExportStatementNamespaceExport(ExportStatementNamespaceExportNode),
     #[kind(kind::PROPERTY_SIGNATURE)]
@@ -18185,7 +18185,7 @@ impl ::sittir_core::prepare::Prepare for ObjectTypeContentItemNodeSlot {
         match self {
             ObjectTypeContentItemNodeSlot::ExportStatementDefaultFrom(t) => t.prepare(ctx),
             ObjectTypeContentItemNodeSlot::ExportStatementDefaultDeclaration(t) => t.prepare(ctx),
-            ObjectTypeContentItemNodeSlot::ExportStatementEqualsExport(t) => t.prepare(ctx),
+            ObjectTypeContentItemNodeSlot::ExportStatementAssignment(t) => t.prepare(ctx),
             ObjectTypeContentItemNodeSlot::ExportStatementNamespaceExport(t) => t.prepare(ctx),
             ObjectTypeContentItemNodeSlot::PropertySignature(t) => t.prepare(ctx),
             ObjectTypeContentItemNodeSlot::CallSignature(t) => t.prepare(ctx),
@@ -18200,7 +18200,7 @@ impl ::sittir_core::prepare::Prepare for ObjectTypeContentItemNodeSlot {
         match self {
             ObjectTypeContentItemNodeSlot::ExportStatementDefaultFrom(t) => t.gap_edges(),
             ObjectTypeContentItemNodeSlot::ExportStatementDefaultDeclaration(t) => t.gap_edges(),
-            ObjectTypeContentItemNodeSlot::ExportStatementEqualsExport(t) => t.gap_edges(),
+            ObjectTypeContentItemNodeSlot::ExportStatementAssignment(t) => t.gap_edges(),
             ObjectTypeContentItemNodeSlot::ExportStatementNamespaceExport(t) => t.gap_edges(),
             ObjectTypeContentItemNodeSlot::PropertySignature(t) => t.gap_edges(),
             ObjectTypeContentItemNodeSlot::CallSignature(t) => t.gap_edges(),
@@ -18215,7 +18215,7 @@ impl ::sittir_core::prepare::Prepare for ObjectTypeContentItemNodeSlot {
         match self {
             ObjectTypeContentItemNodeSlot::ExportStatementDefaultFrom(t) => t.snapshot_edge(),
             ObjectTypeContentItemNodeSlot::ExportStatementDefaultDeclaration(t) => t.snapshot_edge(),
-            ObjectTypeContentItemNodeSlot::ExportStatementEqualsExport(t) => t.snapshot_edge(),
+            ObjectTypeContentItemNodeSlot::ExportStatementAssignment(t) => t.snapshot_edge(),
             ObjectTypeContentItemNodeSlot::ExportStatementNamespaceExport(t) => t.snapshot_edge(),
             ObjectTypeContentItemNodeSlot::PropertySignature(t) => t.snapshot_edge(),
             ObjectTypeContentItemNodeSlot::CallSignature(t) => t.snapshot_edge(),
@@ -18230,7 +18230,7 @@ impl ::sittir_core::prepare::Prepare for ObjectTypeContentItemNodeSlot {
         match self {
             ObjectTypeContentItemNodeSlot::ExportStatementDefaultFrom(t) => t.source_coordinate(),
             ObjectTypeContentItemNodeSlot::ExportStatementDefaultDeclaration(t) => t.source_coordinate(),
-            ObjectTypeContentItemNodeSlot::ExportStatementEqualsExport(t) => t.source_coordinate(),
+            ObjectTypeContentItemNodeSlot::ExportStatementAssignment(t) => t.source_coordinate(),
             ObjectTypeContentItemNodeSlot::ExportStatementNamespaceExport(t) => t.source_coordinate(),
             ObjectTypeContentItemNodeSlot::PropertySignature(t) => t.source_coordinate(),
             ObjectTypeContentItemNodeSlot::CallSignature(t) => t.source_coordinate(),
@@ -18254,7 +18254,7 @@ impl ::sittir_core::view::KindOf for ObjectTypeContentItemNodeSlot {
         match self {
             Self::ExportStatementDefaultFrom(inner) => inner.kind_in(kinds),
             Self::ExportStatementDefaultDeclaration(inner) => inner.kind_in(kinds),
-            Self::ExportStatementEqualsExport(inner) => inner.kind_in(kinds),
+            Self::ExportStatementAssignment(inner) => inner.kind_in(kinds),
             Self::ExportStatementNamespaceExport(inner) => inner.kind_in(kinds),
             Self::PropertySignature(inner) => inner.kind_in(kinds),
             Self::CallSignature(inner) => inner.kind_in(kinds),
@@ -18272,7 +18272,7 @@ impl ::sittir_core::render::Render for ObjectTypeContentItemNodeSlot {
         match self {
             ObjectTypeContentItemNodeSlot::ExportStatementDefaultFrom(inner) => inner.render(w),
             ObjectTypeContentItemNodeSlot::ExportStatementDefaultDeclaration(inner) => inner.as_ref().render(w),
-            ObjectTypeContentItemNodeSlot::ExportStatementEqualsExport(inner) => inner.render(w),
+            ObjectTypeContentItemNodeSlot::ExportStatementAssignment(inner) => inner.render(w),
             ObjectTypeContentItemNodeSlot::ExportStatementNamespaceExport(inner) => inner.render(w),
             ObjectTypeContentItemNodeSlot::PropertySignature(inner) => inner.as_ref().render(w),
             ObjectTypeContentItemNodeSlot::CallSignature(inner) => inner.render(w),
@@ -18291,7 +18291,7 @@ impl ::sittir_core::view::KindOf for ObjectTypeContentItemNodeSlotRecord<'_> {
         match self {
             Self::ExportStatementDefaultFrom(inner) => inner.kind_in(kinds),
             Self::ExportStatementDefaultDeclaration(inner) => inner.kind_in(kinds),
-            Self::ExportStatementEqualsExport(inner) => inner.kind_in(kinds),
+            Self::ExportStatementAssignment(inner) => inner.kind_in(kinds),
             Self::ExportStatementNamespaceExport(inner) => inner.kind_in(kinds),
             Self::PropertySignature(inner) => inner.kind_in(kinds),
             Self::CallSignature(inner) => inner.kind_in(kinds),
@@ -18309,7 +18309,7 @@ impl ::sittir_core::render::Render for ObjectTypeContentItemNodeSlotRecord<'_> {
         match self {
             ObjectTypeContentItemNodeSlotRecord::ExportStatementDefaultFrom(inner) => inner.render(w),
             ObjectTypeContentItemNodeSlotRecord::ExportStatementDefaultDeclaration(inner) => inner.render(w),
-            ObjectTypeContentItemNodeSlotRecord::ExportStatementEqualsExport(inner) => inner.render(w),
+            ObjectTypeContentItemNodeSlotRecord::ExportStatementAssignment(inner) => inner.render(w),
             ObjectTypeContentItemNodeSlotRecord::ExportStatementNamespaceExport(inner) => inner.render(w),
             ObjectTypeContentItemNodeSlotRecord::PropertySignature(inner) => inner.render(w),
             ObjectTypeContentItemNodeSlotRecord::CallSignature(inner) => inner.render(w),
@@ -19577,41 +19577,41 @@ impl ::sittir_core::render::Render for UpdateExpressionPostfixOperatorNodeSlot {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ExportStatementDefaultFromContentNodeSlotRecord)]
 pub enum ExportStatementDefaultFromContentNodeSlot {
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM)]
-    ExportStatementDefaultFromStarFrom(ExportStatementDefaultFromStarFromNode),
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM)]
-    ExportStatementDefaultFromNsFrom(ExportStatementDefaultFromNsFromNode),
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM)]
-    ExportStatementDefaultFromClauseFrom(ExportStatementDefaultFromClauseFromNode),
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_ALL)]
+    ExportStatementDefaultFromAll(ExportStatementDefaultFromAllNode),
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE)]
+    ExportStatementDefaultFromNamespace(ExportStatementDefaultFromNamespaceNode),
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_FROM_NAMED)]
+    ExportStatementDefaultFromNamed(ExportStatementDefaultFromNamedNode),
 }
 
 impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromContentNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromStarFrom(t) => t.prepare(ctx),
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNsFrom(t) => t.prepare(ctx),
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromClauseFrom(t) => t.prepare(ctx),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromAll(t) => t.prepare(ctx),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNamespace(t) => t.prepare(ctx),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNamed(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromStarFrom(t) => t.gap_edges(),
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNsFrom(t) => t.gap_edges(),
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromClauseFrom(t) => t.gap_edges(),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromAll(t) => t.gap_edges(),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNamespace(t) => t.gap_edges(),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNamed(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromStarFrom(t) => t.snapshot_edge(),
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNsFrom(t) => t.snapshot_edge(),
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromClauseFrom(t) => t.snapshot_edge(),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromAll(t) => t.snapshot_edge(),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNamespace(t) => t.snapshot_edge(),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNamed(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromStarFrom(t) => t.source_coordinate(),
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNsFrom(t) => t.source_coordinate(),
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromClauseFrom(t) => t.source_coordinate(),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromAll(t) => t.source_coordinate(),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNamespace(t) => t.source_coordinate(),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNamed(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -19625,9 +19625,9 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromContentNodeSl
 impl ::sittir_core::view::KindOf for ExportStatementDefaultFromContentNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::ExportStatementDefaultFromStarFrom(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultFromNsFrom(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultFromClauseFrom(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromAll(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromNamespace(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromNamed(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -19635,9 +19635,9 @@ impl ::sittir_core::view::KindOf for ExportStatementDefaultFromContentNodeSlot {
 impl ::sittir_core::render::Render for ExportStatementDefaultFromContentNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromStarFrom(inner) => inner.render(w),
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNsFrom(inner) => inner.render(w),
-            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromClauseFrom(inner) => inner.render(w),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromAll(inner) => inner.render(w),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNamespace(inner) => inner.render(w),
+            ExportStatementDefaultFromContentNodeSlot::ExportStatementDefaultFromNamed(inner) => inner.render(w),
         }
     }
 }
@@ -19646,9 +19646,9 @@ impl ::sittir_core::render::Render for ExportStatementDefaultFromContentNodeSlot
 impl ::sittir_core::view::KindOf for ExportStatementDefaultFromContentNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::ExportStatementDefaultFromStarFrom(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultFromNsFrom(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultFromClauseFrom(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromAll(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromNamespace(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromNamed(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -19656,9 +19656,9 @@ impl ::sittir_core::view::KindOf for ExportStatementDefaultFromContentNodeSlotRe
 impl ::sittir_core::render::Render for ExportStatementDefaultFromContentNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ExportStatementDefaultFromContentNodeSlotRecord::ExportStatementDefaultFromStarFrom(inner) => inner.render(w),
-            ExportStatementDefaultFromContentNodeSlotRecord::ExportStatementDefaultFromNsFrom(inner) => inner.render(w),
-            ExportStatementDefaultFromContentNodeSlotRecord::ExportStatementDefaultFromClauseFrom(inner) => inner.render(w),
+            ExportStatementDefaultFromContentNodeSlotRecord::ExportStatementDefaultFromAll(inner) => inner.render(w),
+            ExportStatementDefaultFromContentNodeSlotRecord::ExportStatementDefaultFromNamespace(inner) => inner.render(w),
+            ExportStatementDefaultFromContentNodeSlotRecord::ExportStatementDefaultFromNamed(inner) => inner.render(w),
         }
     }
 }
@@ -19697,8 +19697,8 @@ pub enum ExportStatementDefaultDeclarationContentNodeSlot {
     ImportAliasExternalModuleReference(ImportAliasExternalModuleReferenceNode),
     #[kind(kind::AMBIENT_DECLARATION)]
     AmbientDeclaration(AmbientDeclarationNode),
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW)]
-    ExportStatementDefaultDeclarationDefaultKw(ExportStatementDefaultDeclarationDefaultKwNode),
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT)]
+    ExportStatementDefaultDeclarationDefault(ExportStatementDefaultDeclarationDefaultNode),
 }
 
 impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationContentNodeSlot {
@@ -19719,7 +19719,7 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationConten
             ExportStatementDefaultDeclarationContentNodeSlot::ImportAliasEntityName(t) => t.prepare(ctx),
             ExportStatementDefaultDeclarationContentNodeSlot::ImportAliasExternalModuleReference(t) => t.prepare(ctx),
             ExportStatementDefaultDeclarationContentNodeSlot::AmbientDeclaration(t) => t.prepare(ctx),
-            ExportStatementDefaultDeclarationContentNodeSlot::ExportStatementDefaultDeclarationDefaultKw(t) => t.prepare(ctx),
+            ExportStatementDefaultDeclarationContentNodeSlot::ExportStatementDefaultDeclarationDefault(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
@@ -19739,7 +19739,7 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationConten
             ExportStatementDefaultDeclarationContentNodeSlot::ImportAliasEntityName(t) => t.gap_edges(),
             ExportStatementDefaultDeclarationContentNodeSlot::ImportAliasExternalModuleReference(t) => t.gap_edges(),
             ExportStatementDefaultDeclarationContentNodeSlot::AmbientDeclaration(t) => t.gap_edges(),
-            ExportStatementDefaultDeclarationContentNodeSlot::ExportStatementDefaultDeclarationDefaultKw(t) => t.gap_edges(),
+            ExportStatementDefaultDeclarationContentNodeSlot::ExportStatementDefaultDeclarationDefault(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
@@ -19759,7 +19759,7 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationConten
             ExportStatementDefaultDeclarationContentNodeSlot::ImportAliasEntityName(t) => t.snapshot_edge(),
             ExportStatementDefaultDeclarationContentNodeSlot::ImportAliasExternalModuleReference(t) => t.snapshot_edge(),
             ExportStatementDefaultDeclarationContentNodeSlot::AmbientDeclaration(t) => t.snapshot_edge(),
-            ExportStatementDefaultDeclarationContentNodeSlot::ExportStatementDefaultDeclarationDefaultKw(t) => t.snapshot_edge(),
+            ExportStatementDefaultDeclarationContentNodeSlot::ExportStatementDefaultDeclarationDefault(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -19779,7 +19779,7 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationConten
             ExportStatementDefaultDeclarationContentNodeSlot::ImportAliasEntityName(t) => t.source_coordinate(),
             ExportStatementDefaultDeclarationContentNodeSlot::ImportAliasExternalModuleReference(t) => t.source_coordinate(),
             ExportStatementDefaultDeclarationContentNodeSlot::AmbientDeclaration(t) => t.source_coordinate(),
-            ExportStatementDefaultDeclarationContentNodeSlot::ExportStatementDefaultDeclarationDefaultKw(t) => t.source_coordinate(),
+            ExportStatementDefaultDeclarationContentNodeSlot::ExportStatementDefaultDeclarationDefault(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -19808,7 +19808,7 @@ impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationContentNod
             Self::ImportAliasEntityName(inner) => inner.kind_in(kinds),
             Self::ImportAliasExternalModuleReference(inner) => inner.kind_in(kinds),
             Self::AmbientDeclaration(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultDeclarationDefaultKw(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultDeclarationDefault(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -19831,7 +19831,7 @@ impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationContentN
             ExportStatementDefaultDeclarationContentNodeSlot::ImportAliasEntityName(inner) => inner.render(w),
             ExportStatementDefaultDeclarationContentNodeSlot::ImportAliasExternalModuleReference(inner) => inner.render(w),
             ExportStatementDefaultDeclarationContentNodeSlot::AmbientDeclaration(inner) => inner.render(w),
-            ExportStatementDefaultDeclarationContentNodeSlot::ExportStatementDefaultDeclarationDefaultKw(inner) => inner.render(w),
+            ExportStatementDefaultDeclarationContentNodeSlot::ExportStatementDefaultDeclarationDefault(inner) => inner.render(w),
         }
     }
 }
@@ -19855,7 +19855,7 @@ impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationContentNod
             Self::ImportAliasEntityName(inner) => inner.kind_in(kinds),
             Self::ImportAliasExternalModuleReference(inner) => inner.kind_in(kinds),
             Self::AmbientDeclaration(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultDeclarationDefaultKw(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultDeclarationDefault(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -19878,15 +19878,15 @@ impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationContentN
             ExportStatementDefaultDeclarationContentNodeSlotRecord::ImportAliasEntityName(inner) => inner.render(w),
             ExportStatementDefaultDeclarationContentNodeSlotRecord::ImportAliasExternalModuleReference(inner) => inner.render(w),
             ExportStatementDefaultDeclarationContentNodeSlotRecord::AmbientDeclaration(inner) => inner.render(w),
-            ExportStatementDefaultDeclarationContentNodeSlotRecord::ExportStatementDefaultDeclarationDefaultKw(inner) => inner.render(w),
+            ExportStatementDefaultDeclarationContentNodeSlotRecord::ExportStatementDefaultDeclarationDefault(inner) => inner.render(w),
         }
     }
 }
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = ExportStatementDefaultDeclarationDefaultKwContentNodeSlotRecord)]
-pub enum ExportStatementDefaultDeclarationDefaultKwContentNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = ExportStatementDefaultDeclarationDefaultContentNodeSlotRecord)]
+pub enum ExportStatementDefaultDeclarationDefaultContentNodeSlot {
     #[kind(kind::FUNCTION_DECLARATION)]
     FunctionDeclaration(Box<FunctionDeclarationNode>),
     #[kind(kind::GENERATOR_FUNCTION_DECLARATION)]
@@ -19899,53 +19899,53 @@ pub enum ExportStatementDefaultDeclarationDefaultKwContentNodeSlot {
     AbstractClassDeclaration(Box<AbstractClassDeclarationNode>),
     #[kind(kind::INTERFACE_DECLARATION)]
     InterfaceDeclaration(Box<InterfaceDeclarationNode>),
-    #[kind(kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE)]
-    ExportStatementDefaultDeclarationDefaultKwValue(ExportStatementDefaultDeclarationDefaultKwValueNode),
+    #[kind(kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE)]
+    ExportStatementDefaultDeclarationDefaultValue(ExportStatementDefaultDeclarationDefaultValueNode),
 }
 
-impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationDefaultKwContentNodeSlot {
+impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationDefaultContentNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::FunctionDeclaration(t) => t.prepare(ctx),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::GeneratorFunctionDeclaration(t) => t.prepare(ctx),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::ClassDeclaration(t) => t.prepare(ctx),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::FunctionSignature(t) => t.prepare(ctx),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::AbstractClassDeclaration(t) => t.prepare(ctx),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::InterfaceDeclaration(t) => t.prepare(ctx),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::ExportStatementDefaultDeclarationDefaultKwValue(t) => t.prepare(ctx),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::FunctionDeclaration(t) => t.prepare(ctx),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::GeneratorFunctionDeclaration(t) => t.prepare(ctx),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::ClassDeclaration(t) => t.prepare(ctx),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::FunctionSignature(t) => t.prepare(ctx),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::AbstractClassDeclaration(t) => t.prepare(ctx),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::InterfaceDeclaration(t) => t.prepare(ctx),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::ExportStatementDefaultDeclarationDefaultValue(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::FunctionDeclaration(t) => t.gap_edges(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::GeneratorFunctionDeclaration(t) => t.gap_edges(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::ClassDeclaration(t) => t.gap_edges(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::FunctionSignature(t) => t.gap_edges(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::AbstractClassDeclaration(t) => t.gap_edges(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::InterfaceDeclaration(t) => t.gap_edges(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::ExportStatementDefaultDeclarationDefaultKwValue(t) => t.gap_edges(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::FunctionDeclaration(t) => t.gap_edges(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::GeneratorFunctionDeclaration(t) => t.gap_edges(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::ClassDeclaration(t) => t.gap_edges(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::FunctionSignature(t) => t.gap_edges(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::AbstractClassDeclaration(t) => t.gap_edges(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::InterfaceDeclaration(t) => t.gap_edges(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::ExportStatementDefaultDeclarationDefaultValue(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::FunctionDeclaration(t) => t.snapshot_edge(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::GeneratorFunctionDeclaration(t) => t.snapshot_edge(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::ClassDeclaration(t) => t.snapshot_edge(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::FunctionSignature(t) => t.snapshot_edge(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::AbstractClassDeclaration(t) => t.snapshot_edge(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::InterfaceDeclaration(t) => t.snapshot_edge(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::ExportStatementDefaultDeclarationDefaultKwValue(t) => t.snapshot_edge(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::FunctionDeclaration(t) => t.snapshot_edge(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::GeneratorFunctionDeclaration(t) => t.snapshot_edge(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::ClassDeclaration(t) => t.snapshot_edge(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::FunctionSignature(t) => t.snapshot_edge(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::AbstractClassDeclaration(t) => t.snapshot_edge(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::InterfaceDeclaration(t) => t.snapshot_edge(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::ExportStatementDefaultDeclarationDefaultValue(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::FunctionDeclaration(t) => t.source_coordinate(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::GeneratorFunctionDeclaration(t) => t.source_coordinate(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::ClassDeclaration(t) => t.source_coordinate(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::FunctionSignature(t) => t.source_coordinate(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::AbstractClassDeclaration(t) => t.source_coordinate(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::InterfaceDeclaration(t) => t.source_coordinate(),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::ExportStatementDefaultDeclarationDefaultKwValue(t) => t.source_coordinate(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::FunctionDeclaration(t) => t.source_coordinate(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::GeneratorFunctionDeclaration(t) => t.source_coordinate(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::ClassDeclaration(t) => t.source_coordinate(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::FunctionSignature(t) => t.source_coordinate(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::AbstractClassDeclaration(t) => t.source_coordinate(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::InterfaceDeclaration(t) => t.source_coordinate(),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::ExportStatementDefaultDeclarationDefaultValue(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -19956,7 +19956,7 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationDefaul
     }
 }
 
-impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultKwContentNodeSlot {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultContentNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::FunctionDeclaration(inner) => inner.kind_in(kinds),
@@ -19965,27 +19965,27 @@ impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultKwC
             Self::FunctionSignature(inner) => inner.kind_in(kinds),
             Self::AbstractClassDeclaration(inner) => inner.kind_in(kinds),
             Self::InterfaceDeclaration(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultDeclarationDefaultKwValue(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultDeclarationDefaultValue(inner) => inner.kind_in(kinds),
         }
     }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultKwContentNodeSlot {
+impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultContentNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::FunctionDeclaration(inner) => inner.as_ref().render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::GeneratorFunctionDeclaration(inner) => inner.as_ref().render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::ClassDeclaration(inner) => inner.as_ref().render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::FunctionSignature(inner) => inner.as_ref().render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::AbstractClassDeclaration(inner) => inner.as_ref().render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::InterfaceDeclaration(inner) => inner.as_ref().render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlot::ExportStatementDefaultDeclarationDefaultKwValue(inner) => inner.render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::FunctionDeclaration(inner) => inner.as_ref().render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::GeneratorFunctionDeclaration(inner) => inner.as_ref().render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::ClassDeclaration(inner) => inner.as_ref().render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::FunctionSignature(inner) => inner.as_ref().render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::AbstractClassDeclaration(inner) => inner.as_ref().render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::InterfaceDeclaration(inner) => inner.as_ref().render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlot::ExportStatementDefaultDeclarationDefaultValue(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultKwContentNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultContentNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::FunctionDeclaration(inner) => inner.kind_in(kinds),
@@ -19994,21 +19994,21 @@ impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultKwC
             Self::FunctionSignature(inner) => inner.kind_in(kinds),
             Self::AbstractClassDeclaration(inner) => inner.kind_in(kinds),
             Self::InterfaceDeclaration(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultDeclarationDefaultKwValue(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultDeclarationDefaultValue(inner) => inner.kind_in(kinds),
         }
     }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultKwContentNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultContentNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlotRecord::FunctionDeclaration(inner) => inner.render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlotRecord::GeneratorFunctionDeclaration(inner) => inner.render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlotRecord::ClassDeclaration(inner) => inner.render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlotRecord::FunctionSignature(inner) => inner.render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlotRecord::AbstractClassDeclaration(inner) => inner.render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlotRecord::InterfaceDeclaration(inner) => inner.render(w),
-            ExportStatementDefaultDeclarationDefaultKwContentNodeSlotRecord::ExportStatementDefaultDeclarationDefaultKwValue(inner) => inner.render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlotRecord::FunctionDeclaration(inner) => inner.render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlotRecord::GeneratorFunctionDeclaration(inner) => inner.render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlotRecord::ClassDeclaration(inner) => inner.render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlotRecord::FunctionSignature(inner) => inner.render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlotRecord::AbstractClassDeclaration(inner) => inner.render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlotRecord::InterfaceDeclaration(inner) => inner.render(w),
+            ExportStatementDefaultDeclarationDefaultContentNodeSlotRecord::ExportStatementDefaultDeclarationDefaultValue(inner) => inner.render(w),
         }
     }
 }
@@ -36228,8 +36228,8 @@ fn prepare_import_specifier_name<N: ImportSpecifierNamePrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_SPECIFIER_AS, layout = [kind::AS_KEYWORD], words = 5, order = [type_only, export, name], edges = ([slot(type_only), slot(export)], [slot(name)]), fields = ImportSpecifierAsFields, prepare = ImportSpecifierAsPrepare, view = ImportSpecifierAsNodeRecord, prepare_fn = prepare_import_specifier_as)]
-pub struct ImportSpecifierAsNode {
+#[node(kind = kind::IMPORT_SPECIFIER_RENAMED, layout = [kind::AS_KEYWORD], words = 5, order = [type_only, export, name], edges = ([slot(type_only), slot(export)], [slot(name)]), fields = ImportSpecifierRenamedFields, prepare = ImportSpecifierRenamedPrepare, view = ImportSpecifierRenamedNodeRecord, prepare_fn = prepare_import_specifier_renamed)]
+pub struct ImportSpecifierRenamedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -36246,42 +36246,42 @@ pub struct ImportSpecifierAsNode {
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
-impl ::sittir_core::view::KindOf for ImportSpecifierAsNode {
+impl ::sittir_core::view::KindOf for ImportSpecifierRenamedNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(416)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ImportSpecifierAsNode {
+impl ::sittir_core::options::Edged for ImportSpecifierRenamedNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(416) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ImportSpecifierAsNode {
+impl ::sittir_core::render::Render for ImportSpecifierRenamedNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(416)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_import_specifier_as(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(416)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_import_specifier_renamed(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ImportSpecifierAsNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ImportSpecifierRenamedNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(416)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ImportSpecifierAsNodeRecord<'_> {
+impl ::sittir_core::render::Render for ImportSpecifierRenamedNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ImportSpecifierAsFields::layout(self), Some(::sittir_core::types::KindId(416)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_import_specifier_as(self, w))
+        ::sittir_core::arena::RecordLayout::render(ImportSpecifierRenamedFields::layout(self), Some(::sittir_core::types::KindId(416)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_import_specifier_renamed(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ImportSpecifierAsNode {
+impl ::sittir_core::prepare::Prepare for ImportSpecifierRenamedNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_import_specifier_as(self, &mut (), ctx)
+        prepare_import_specifier_renamed(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -36300,7 +36300,7 @@ impl ::sittir_core::prepare::Prepare for ImportSpecifierAsNode {
     }
 }
 
-fn prepare_import_specifier_as<N: ImportSpecifierAsPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_import_specifier_renamed<N: ImportSpecifierRenamedPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(416), (None, None), ctx);
@@ -36464,8 +36464,8 @@ fn prepare_parenthesized_expression_sequence<N: ParenthesizedExpressionSequenceP
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPORT_STATEMENT_EQUALS_EXPORT, layout = [kind::EXPORT_KEYWORD, kind::EQ], words = 4, order = [value, terminator], edges = ([token(kind::EXPORT_KEYWORD)], [slot(terminator), slot(value)]), fields = ExportStatementEqualsExportFields, prepare = ExportStatementEqualsExportPrepare, view = ExportStatementEqualsExportNodeRecord, prepare_fn = prepare_export_statement_equals_export)]
-pub struct ExportStatementEqualsExportNode {
+#[node(kind = kind::EXPORT_STATEMENT_ASSIGNMENT, layout = [kind::EXPORT_KEYWORD, kind::EQ], words = 4, order = [value, terminator], edges = ([token(kind::EXPORT_KEYWORD)], [slot(terminator), slot(value)]), fields = ExportStatementAssignmentFields, prepare = ExportStatementAssignmentPrepare, view = ExportStatementAssignmentNodeRecord, prepare_fn = prepare_export_statement_assignment)]
+pub struct ExportStatementAssignmentNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -36479,42 +36479,42 @@ pub struct ExportStatementEqualsExportNode {
     pub terminator: Option<::sittir_core::SlotValue<ImportStatementTerminatorNodeSlot>>,
 }
 
-impl ::sittir_core::view::KindOf for ExportStatementEqualsExportNode {
+impl ::sittir_core::view::KindOf for ExportStatementAssignmentNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(420)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ExportStatementEqualsExportNode {
+impl ::sittir_core::options::Edged for ExportStatementAssignmentNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(420) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ExportStatementEqualsExportNode {
+impl ::sittir_core::render::Render for ExportStatementAssignmentNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(420)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_equals_export(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(420)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_assignment(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ExportStatementEqualsExportNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ExportStatementAssignmentNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(420)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ExportStatementEqualsExportNodeRecord<'_> {
+impl ::sittir_core::render::Render for ExportStatementAssignmentNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ExportStatementEqualsExportFields::layout(self), Some(::sittir_core::types::KindId(420)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_equals_export(self, w))
+        ::sittir_core::arena::RecordLayout::render(ExportStatementAssignmentFields::layout(self), Some(::sittir_core::types::KindId(420)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_assignment(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ExportStatementEqualsExportNode {
+impl ::sittir_core::prepare::Prepare for ExportStatementAssignmentNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_export_statement_equals_export(self, &mut (), ctx)
+        prepare_export_statement_assignment(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -36533,11 +36533,11 @@ impl ::sittir_core::prepare::Prepare for ExportStatementEqualsExportNode {
     }
 }
 
-fn prepare_export_statement_equals_export<N: ExportStatementEqualsExportPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_export_statement_assignment<N: ExportStatementAssignmentPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(420), (None, None), ctx);
-    ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_EXPORT_STATEMENT_EQUALS_EXPORT_TERMINATOR).arm);
+    ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_EXPORT_STATEMENT_ASSIGNMENT_TERMINATOR).arm);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
     Ok(())
@@ -37578,8 +37578,8 @@ fn prepare_export_statement_default_declaration<N: ExportStatementDefaultDeclara
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM, layout = [kind::STAR, kind::FROM_KEYWORD], words = 3, order = [source], edges = ([token(kind::STAR)], [slot(source)]), fields = ExportStatementDefaultFromStarFromFields, prepare = ExportStatementDefaultFromStarFromPrepare, view = ExportStatementDefaultFromStarFromNodeRecord, prepare_fn = prepare_export_statement_default_from_star_from)]
-pub struct ExportStatementDefaultFromStarFromNode {
+#[node(kind = kind::EXPORT_STATEMENT_DEFAULT_FROM_ALL, layout = [kind::STAR, kind::FROM_KEYWORD], words = 3, order = [source], edges = ([token(kind::STAR)], [slot(source)]), fields = ExportStatementDefaultFromAllFields, prepare = ExportStatementDefaultFromAllPrepare, view = ExportStatementDefaultFromAllNodeRecord, prepare_fn = prepare_export_statement_default_from_all)]
+pub struct ExportStatementDefaultFromAllNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -37590,42 +37590,42 @@ pub struct ExportStatementDefaultFromStarFromNode {
     pub source: ::sittir_core::SlotValue<StringNode>,
 }
 
-impl ::sittir_core::view::KindOf for ExportStatementDefaultFromStarFromNode {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultFromAllNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(434)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ExportStatementDefaultFromStarFromNode {
+impl ::sittir_core::options::Edged for ExportStatementDefaultFromAllNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(434) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultFromStarFromNode {
+impl ::sittir_core::render::Render for ExportStatementDefaultFromAllNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(434)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_star_from(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(434)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_all(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ExportStatementDefaultFromStarFromNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultFromAllNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(434)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultFromStarFromNodeRecord<'_> {
+impl ::sittir_core::render::Render for ExportStatementDefaultFromAllNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ExportStatementDefaultFromStarFromFields::layout(self), Some(::sittir_core::types::KindId(434)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_star_from(self, w))
+        ::sittir_core::arena::RecordLayout::render(ExportStatementDefaultFromAllFields::layout(self), Some(::sittir_core::types::KindId(434)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_all(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromStarFromNode {
+impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromAllNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_export_statement_default_from_star_from(self, &mut (), ctx)
+        prepare_export_statement_default_from_all(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -37644,7 +37644,7 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromStarFromNode 
     }
 }
 
-fn prepare_export_statement_default_from_star_from<N: ExportStatementDefaultFromStarFromPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_export_statement_default_from_all<N: ExportStatementDefaultFromAllPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(434), (None, None), ctx);
@@ -37653,8 +37653,8 @@ fn prepare_export_statement_default_from_star_from<N: ExportStatementDefaultFrom
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM, layout = [kind::FROM_KEYWORD], words = 4, order = [namespace_export, source], edges = ([slot(namespace_export)], [slot(source)]), fields = ExportStatementDefaultFromNsFromFields, prepare = ExportStatementDefaultFromNsFromPrepare, view = ExportStatementDefaultFromNsFromNodeRecord, prepare_fn = prepare_export_statement_default_from_ns_from)]
-pub struct ExportStatementDefaultFromNsFromNode {
+#[node(kind = kind::EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE, layout = [kind::FROM_KEYWORD], words = 4, order = [namespace_export, source], edges = ([slot(namespace_export)], [slot(source)]), fields = ExportStatementDefaultFromNamespaceFields, prepare = ExportStatementDefaultFromNamespacePrepare, view = ExportStatementDefaultFromNamespaceNodeRecord, prepare_fn = prepare_export_statement_default_from_namespace)]
+pub struct ExportStatementDefaultFromNamespaceNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -37668,42 +37668,42 @@ pub struct ExportStatementDefaultFromNsFromNode {
     pub source: ::sittir_core::SlotValue<StringNode>,
 }
 
-impl ::sittir_core::view::KindOf for ExportStatementDefaultFromNsFromNode {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultFromNamespaceNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(435)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ExportStatementDefaultFromNsFromNode {
+impl ::sittir_core::options::Edged for ExportStatementDefaultFromNamespaceNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(435) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultFromNsFromNode {
+impl ::sittir_core::render::Render for ExportStatementDefaultFromNamespaceNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(435)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_ns_from(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(435)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_namespace(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ExportStatementDefaultFromNsFromNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultFromNamespaceNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(435)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultFromNsFromNodeRecord<'_> {
+impl ::sittir_core::render::Render for ExportStatementDefaultFromNamespaceNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ExportStatementDefaultFromNsFromFields::layout(self), Some(::sittir_core::types::KindId(435)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_ns_from(self, w))
+        ::sittir_core::arena::RecordLayout::render(ExportStatementDefaultFromNamespaceFields::layout(self), Some(::sittir_core::types::KindId(435)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_namespace(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromNsFromNode {
+impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromNamespaceNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_export_statement_default_from_ns_from(self, &mut (), ctx)
+        prepare_export_statement_default_from_namespace(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -37722,7 +37722,7 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromNsFromNode {
     }
 }
 
-fn prepare_export_statement_default_from_ns_from<N: ExportStatementDefaultFromNsFromPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_export_statement_default_from_namespace<N: ExportStatementDefaultFromNamespacePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(435), (None, None), ctx);
@@ -37732,8 +37732,8 @@ fn prepare_export_statement_default_from_ns_from<N: ExportStatementDefaultFromNs
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM, layout = [kind::FROM_KEYWORD], words = 4, order = [export_clause, source], edges = ([slot(export_clause)], [slot(source), slot(export_clause)]), fields = ExportStatementDefaultFromClauseFromFields, prepare = ExportStatementDefaultFromClauseFromPrepare, view = ExportStatementDefaultFromClauseFromNodeRecord, prepare_fn = prepare_export_statement_default_from_clause_from)]
-pub struct ExportStatementDefaultFromClauseFromNode {
+#[node(kind = kind::EXPORT_STATEMENT_DEFAULT_FROM_NAMED, layout = [kind::FROM_KEYWORD], words = 4, order = [export_clause, source], edges = ([slot(export_clause)], [slot(source), slot(export_clause)]), fields = ExportStatementDefaultFromNamedFields, prepare = ExportStatementDefaultFromNamedPrepare, view = ExportStatementDefaultFromNamedNodeRecord, prepare_fn = prepare_export_statement_default_from_named)]
+pub struct ExportStatementDefaultFromNamedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -37747,42 +37747,42 @@ pub struct ExportStatementDefaultFromClauseFromNode {
     pub source: Option<::sittir_core::SlotValue<StringNode>>,
 }
 
-impl ::sittir_core::view::KindOf for ExportStatementDefaultFromClauseFromNode {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultFromNamedNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(436)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ExportStatementDefaultFromClauseFromNode {
+impl ::sittir_core::options::Edged for ExportStatementDefaultFromNamedNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(436) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultFromClauseFromNode {
+impl ::sittir_core::render::Render for ExportStatementDefaultFromNamedNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(436)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_clause_from(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(436)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_named(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ExportStatementDefaultFromClauseFromNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultFromNamedNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(436)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultFromClauseFromNodeRecord<'_> {
+impl ::sittir_core::render::Render for ExportStatementDefaultFromNamedNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ExportStatementDefaultFromClauseFromFields::layout(self), Some(::sittir_core::types::KindId(436)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_clause_from(self, w))
+        ::sittir_core::arena::RecordLayout::render(ExportStatementDefaultFromNamedFields::layout(self), Some(::sittir_core::types::KindId(436)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_from_named(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromClauseFromNode {
+impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromNamedNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_export_statement_default_from_clause_from(self, &mut (), ctx)
+        prepare_export_statement_default_from_named(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -37801,7 +37801,7 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultFromClauseFromNod
     }
 }
 
-fn prepare_export_statement_default_from_clause_from<N: ExportStatementDefaultFromClauseFromPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_export_statement_default_from_named<N: ExportStatementDefaultFromNamedPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(436), (None, None), ctx);
@@ -37811,8 +37811,8 @@ fn prepare_export_statement_default_from_clause_from<N: ExportStatementDefaultFr
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW, layout = [kind::DEFAULT_KEYWORD], words = 3, order = [content], edges = ([token(kind::DEFAULT_KEYWORD)], [slot(content)]), fields = ExportStatementDefaultDeclarationDefaultKwFields, prepare = ExportStatementDefaultDeclarationDefaultKwPrepare, view = ExportStatementDefaultDeclarationDefaultKwNodeRecord, prepare_fn = prepare_export_statement_default_declaration_default_kw, seat_through = content)]
-pub struct ExportStatementDefaultDeclarationDefaultKwNode {
+#[node(kind = kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT, layout = [kind::DEFAULT_KEYWORD], words = 3, order = [content], edges = ([token(kind::DEFAULT_KEYWORD)], [slot(content)]), fields = ExportStatementDefaultDeclarationDefaultFields, prepare = ExportStatementDefaultDeclarationDefaultPrepare, view = ExportStatementDefaultDeclarationDefaultNodeRecord, prepare_fn = prepare_export_statement_default_declaration_default, seat_through = content)]
+pub struct ExportStatementDefaultDeclarationDefaultNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -37820,45 +37820,45 @@ pub struct ExportStatementDefaultDeclarationDefaultKwNode {
     height: u16,
     #[wire(key = "_content")]
     #[slot(word = 2)]
-    pub content: ::sittir_core::SlotValue<ExportStatementDefaultDeclarationDefaultKwContentNodeSlot>,
+    pub content: ::sittir_core::SlotValue<ExportStatementDefaultDeclarationDefaultContentNodeSlot>,
 }
 
-impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultKwNode {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(437)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ExportStatementDefaultDeclarationDefaultKwNode {
+impl ::sittir_core::options::Edged for ExportStatementDefaultDeclarationDefaultNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(437) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultKwNode {
+impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(437)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_declaration_default_kw(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(437)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_declaration_default(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultKwNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(437)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultKwNodeRecord<'_> {
+impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ExportStatementDefaultDeclarationDefaultKwFields::layout(self), Some(::sittir_core::types::KindId(437)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_declaration_default_kw(self, w))
+        ::sittir_core::arena::RecordLayout::render(ExportStatementDefaultDeclarationDefaultFields::layout(self), Some(::sittir_core::types::KindId(437)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_declaration_default(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationDefaultKwNode {
+impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationDefaultNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_export_statement_default_declaration_default_kw(self, &mut (), ctx)
+        prepare_export_statement_default_declaration_default(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -37877,7 +37877,7 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationDefaul
     }
 }
 
-fn prepare_export_statement_default_declaration_default_kw<N: ExportStatementDefaultDeclarationDefaultKwPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_export_statement_default_declaration_default<N: ExportStatementDefaultDeclarationDefaultPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(437), (None, None), ctx);
@@ -37886,8 +37886,8 @@ fn prepare_export_statement_default_declaration_default_kw<N: ExportStatementDef
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE, layout = [kind::_AUTOMATIC_SEMICOLON | kind::_TYPE_MEMBER_AUTOMATIC_SEMICOLON, kind::SEMI], words = 4, order = [value, automatic_semicolon], edges = ([slot(value)], [slot(automatic_semicolon), slot(value)]), fields = ExportStatementDefaultDeclarationDefaultKwValueFields, prepare = ExportStatementDefaultDeclarationDefaultKwValuePrepare, view = ExportStatementDefaultDeclarationDefaultKwValueNodeRecord, prepare_fn = prepare_export_statement_default_declaration_default_kw_value)]
-pub struct ExportStatementDefaultDeclarationDefaultKwValueNode {
+#[node(kind = kind::EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE, layout = [kind::_AUTOMATIC_SEMICOLON | kind::_TYPE_MEMBER_AUTOMATIC_SEMICOLON, kind::SEMI], words = 4, order = [value, automatic_semicolon], edges = ([slot(value)], [slot(automatic_semicolon), slot(value)]), fields = ExportStatementDefaultDeclarationDefaultValueFields, prepare = ExportStatementDefaultDeclarationDefaultValuePrepare, view = ExportStatementDefaultDeclarationDefaultValueNodeRecord, prepare_fn = prepare_export_statement_default_declaration_default_value)]
+pub struct ExportStatementDefaultDeclarationDefaultValueNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -37901,42 +37901,42 @@ pub struct ExportStatementDefaultDeclarationDefaultKwValueNode {
     pub automatic_semicolon: Option<::sittir_core::SlotValue<ImportStatementTerminatorNodeSlot>>,
 }
 
-impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultKwValueNode {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultValueNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(438)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ExportStatementDefaultDeclarationDefaultKwValueNode {
+impl ::sittir_core::options::Edged for ExportStatementDefaultDeclarationDefaultValueNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(438) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultKwValueNode {
+impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultValueNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(438)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_declaration_default_kw_value(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(438)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_declaration_default_value(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultKwValueNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ExportStatementDefaultDeclarationDefaultValueNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(438)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultKwValueNodeRecord<'_> {
+impl ::sittir_core::render::Render for ExportStatementDefaultDeclarationDefaultValueNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ExportStatementDefaultDeclarationDefaultKwValueFields::layout(self), Some(::sittir_core::types::KindId(438)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_declaration_default_kw_value(self, w))
+        ::sittir_core::arena::RecordLayout::render(ExportStatementDefaultDeclarationDefaultValueFields::layout(self), Some(::sittir_core::types::KindId(438)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_export_statement_default_declaration_default_value(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationDefaultKwValueNode {
+impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationDefaultValueNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_export_statement_default_declaration_default_kw_value(self, &mut (), ctx)
+        prepare_export_statement_default_declaration_default_value(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -37955,11 +37955,11 @@ impl ::sittir_core::prepare::Prepare for ExportStatementDefaultDeclarationDefaul
     }
 }
 
-fn prepare_export_statement_default_declaration_default_kw_value<N: ExportStatementDefaultDeclarationDefaultKwValuePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_export_statement_default_declaration_default_value<N: ExportStatementDefaultDeclarationDefaultValuePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(438), (None, None), ctx);
-    ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.automatic_semicolon, overlay, ctx.options.site_arm(options::SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_AUTOMATIC_SEMICOLON).arm);
+    ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.automatic_semicolon, overlay, ctx.options.site_arm(options::SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_AUTOMATIC_SEMICOLON).arm);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.automatic_semicolon, overlay, ctx)?;
     Ok(())
@@ -38230,8 +38230,8 @@ impl ::sittir_core::render::Render for MetaPropertyImportMetaNode {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_DECLARATION_VAR_KIND, layout = [kind::VAR_KEYWORD], words = 3, order = [declarators], edges = ([token(kind::VAR_KEYWORD)], [slot(declarators)]), fields = ForDeclarationVarKindFields, prepare = ForDeclarationVarKindPrepare, view = ForDeclarationVarKindNodeRecord, prepare_fn = prepare_for_declaration_var_kind)]
-pub struct ForDeclarationVarKindNode {
+#[node(kind = kind::FOR_DECLARATION_FUNCTION_SCOPED, layout = [kind::VAR_KEYWORD], words = 3, order = [declarators], edges = ([token(kind::VAR_KEYWORD)], [slot(declarators)]), fields = ForDeclarationFunctionScopedFields, prepare = ForDeclarationFunctionScopedPrepare, view = ForDeclarationFunctionScopedNodeRecord, prepare_fn = prepare_for_declaration_function_scoped)]
+pub struct ForDeclarationFunctionScopedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -38242,42 +38242,42 @@ pub struct ForDeclarationVarKindNode {
     pub declarators: ::sittir_core::SlotValue<ForBindingNode>,
 }
 
-impl ::sittir_core::view::KindOf for ForDeclarationVarKindNode {
+impl ::sittir_core::view::KindOf for ForDeclarationFunctionScopedNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(443)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ForDeclarationVarKindNode {
+impl ::sittir_core::options::Edged for ForDeclarationFunctionScopedNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(443) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ForDeclarationVarKindNode {
+impl ::sittir_core::render::Render for ForDeclarationFunctionScopedNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(443)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_var_kind(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(443)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_function_scoped(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ForDeclarationVarKindNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ForDeclarationFunctionScopedNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(443)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ForDeclarationVarKindNodeRecord<'_> {
+impl ::sittir_core::render::Render for ForDeclarationFunctionScopedNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ForDeclarationVarKindFields::layout(self), Some(::sittir_core::types::KindId(443)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_var_kind(self, w))
+        ::sittir_core::arena::RecordLayout::render(ForDeclarationFunctionScopedFields::layout(self), Some(::sittir_core::types::KindId(443)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_function_scoped(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ForDeclarationVarKindNode {
+impl ::sittir_core::prepare::Prepare for ForDeclarationFunctionScopedNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_for_declaration_var_kind(self, &mut (), ctx)
+        prepare_for_declaration_function_scoped(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -38296,7 +38296,7 @@ impl ::sittir_core::prepare::Prepare for ForDeclarationVarKindNode {
     }
 }
 
-fn prepare_for_declaration_var_kind<N: ForDeclarationVarKindPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_for_declaration_function_scoped<N: ForDeclarationFunctionScopedPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(443), (None, None), ctx);
@@ -38305,8 +38305,8 @@ fn prepare_for_declaration_var_kind<N: ForDeclarationVarKindPrepare + ?Sized>(no
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_DECLARATION_LET_CONST_KIND, words = 5, order = [kind, declarators, terminator], edges = ([slot(kind)], [slot(terminator), slot(declarators)]), fields = ForDeclarationLetConstKindFields, prepare = ForDeclarationLetConstKindPrepare, view = ForDeclarationLetConstKindNodeRecord, prepare_fn = prepare_for_declaration_let_const_kind)]
-pub struct ForDeclarationLetConstKindNode {
+#[node(kind = kind::FOR_DECLARATION_BLOCK_SCOPED, words = 5, order = [kind, declarators, terminator], edges = ([slot(kind)], [slot(terminator), slot(declarators)]), fields = ForDeclarationBlockScopedFields, prepare = ForDeclarationBlockScopedPrepare, view = ForDeclarationBlockScopedNodeRecord, prepare_fn = prepare_for_declaration_block_scoped)]
+pub struct ForDeclarationBlockScopedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -38323,42 +38323,42 @@ pub struct ForDeclarationLetConstKindNode {
     pub terminator: Option<::sittir_core::SlotValue<StatementBlockTerminatorNodeSlot>>,
 }
 
-impl ::sittir_core::view::KindOf for ForDeclarationLetConstKindNode {
+impl ::sittir_core::view::KindOf for ForDeclarationBlockScopedNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(444)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ForDeclarationLetConstKindNode {
+impl ::sittir_core::options::Edged for ForDeclarationBlockScopedNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(444) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ForDeclarationLetConstKindNode {
+impl ::sittir_core::render::Render for ForDeclarationBlockScopedNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(444)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_let_const_kind(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(444)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_block_scoped(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ForDeclarationLetConstKindNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ForDeclarationBlockScopedNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(444)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ForDeclarationLetConstKindNodeRecord<'_> {
+impl ::sittir_core::render::Render for ForDeclarationBlockScopedNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ForDeclarationLetConstKindFields::layout(self), Some(::sittir_core::types::KindId(444)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_let_const_kind(self, w))
+        ::sittir_core::arena::RecordLayout::render(ForDeclarationBlockScopedFields::layout(self), Some(::sittir_core::types::KindId(444)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_block_scoped(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ForDeclarationLetConstKindNode {
+impl ::sittir_core::prepare::Prepare for ForDeclarationBlockScopedNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_for_declaration_let_const_kind(self, &mut (), ctx)
+        prepare_for_declaration_block_scoped(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -38377,11 +38377,11 @@ impl ::sittir_core::prepare::Prepare for ForDeclarationLetConstKindNode {
     }
 }
 
-fn prepare_for_declaration_let_const_kind<N: ForDeclarationLetConstKindPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_for_declaration_block_scoped<N: ForDeclarationBlockScopedPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     { let arms = (::sittir_core::prepare::ArmOf::arm_among(&parts.kind, overlay, ctx, ctx.options.edge_arm_sites(::sittir_core::types::KindId(444), ::sittir_core::options::Side::Before)), None); ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(444), arms, ctx); }
-    ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_FOR_DECLARATION_LET_CONST_KIND_TERMINATOR).arm);
+    ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_FOR_DECLARATION_BLOCK_SCOPED_TERMINATOR).arm);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.kind, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.declarators, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
@@ -38389,8 +38389,8 @@ fn prepare_for_declaration_let_const_kind<N: ForDeclarationLetConstKindPrepare +
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_DECLARATION_USING_KIND, layout = [kind::USING_KEYWORD], words = 5, order = [async_, declarators, terminator], edges = ([slot(async_), token(kind::USING_KEYWORD)], [slot(terminator), slot(declarators)]), fields = ForDeclarationUsingKindFields, prepare = ForDeclarationUsingKindPrepare, view = ForDeclarationUsingKindNodeRecord, prepare_fn = prepare_for_declaration_using_kind)]
-pub struct ForDeclarationUsingKindNode {
+#[node(kind = kind::FOR_DECLARATION_DISPOSABLE, layout = [kind::USING_KEYWORD], words = 5, order = [async_, declarators, terminator], edges = ([slot(async_), token(kind::USING_KEYWORD)], [slot(terminator), slot(declarators)]), fields = ForDeclarationDisposableFields, prepare = ForDeclarationDisposablePrepare, view = ForDeclarationDisposableNodeRecord, prepare_fn = prepare_for_declaration_disposable)]
+pub struct ForDeclarationDisposableNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -38407,42 +38407,42 @@ pub struct ForDeclarationUsingKindNode {
     pub terminator: Option<::sittir_core::SlotValue<StatementBlockTerminatorNodeSlot>>,
 }
 
-impl ::sittir_core::view::KindOf for ForDeclarationUsingKindNode {
+impl ::sittir_core::view::KindOf for ForDeclarationDisposableNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(445)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ForDeclarationUsingKindNode {
+impl ::sittir_core::options::Edged for ForDeclarationDisposableNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(445) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ForDeclarationUsingKindNode {
+impl ::sittir_core::render::Render for ForDeclarationDisposableNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(445)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_using_kind(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(445)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_disposable(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ForDeclarationUsingKindNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ForDeclarationDisposableNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(445)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ForDeclarationUsingKindNodeRecord<'_> {
+impl ::sittir_core::render::Render for ForDeclarationDisposableNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ForDeclarationUsingKindFields::layout(self), Some(::sittir_core::types::KindId(445)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_using_kind(self, w))
+        ::sittir_core::arena::RecordLayout::render(ForDeclarationDisposableFields::layout(self), Some(::sittir_core::types::KindId(445)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_disposable(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ForDeclarationUsingKindNode {
+impl ::sittir_core::prepare::Prepare for ForDeclarationDisposableNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_for_declaration_using_kind(self, &mut (), ctx)
+        prepare_for_declaration_disposable(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -38461,19 +38461,19 @@ impl ::sittir_core::prepare::Prepare for ForDeclarationUsingKindNode {
     }
 }
 
-fn prepare_for_declaration_using_kind<N: ForDeclarationUsingKindPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_for_declaration_disposable<N: ForDeclarationDisposablePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(445), (None, None), ctx);
-    ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_FOR_DECLARATION_USING_KIND_TERMINATOR).arm);
+    ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_FOR_DECLARATION_DISPOSABLE_TERMINATOR).arm);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.declarators, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_INITIALIZER_LET_CONST_KIND, words = 4, order = [kind, declarators], edges = ([slot(kind)], [slot(declarators)]), fields = ForInitializerLetConstKindFields, prepare = ForInitializerLetConstKindPrepare, view = ForInitializerLetConstKindNodeRecord, prepare_fn = prepare_for_initializer_let_const_kind)]
-pub struct ForInitializerLetConstKindNode {
+#[node(kind = kind::FOR_INITIALIZER_BLOCK_SCOPED, words = 4, order = [kind, declarators], edges = ([slot(kind)], [slot(declarators)]), fields = ForInitializerBlockScopedFields, prepare = ForInitializerBlockScopedPrepare, view = ForInitializerBlockScopedNodeRecord, prepare_fn = prepare_for_initializer_block_scoped)]
+pub struct ForInitializerBlockScopedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -38486,49 +38486,49 @@ pub struct ForInitializerLetConstKindNode {
     #[slot(field = field::DECLARATORS, separator = kind::COMMA, word = 3, run, seated)]
     pub declarators: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<VariableDeclaratorNode>>,
     #[wire(key = "_declarators_separator_space_before")]
-    #[space(slot = 3, side = before, site = options::SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE)]
+    #[space(slot = 3, side = before, site = options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_SEPARATOR_SPACE_BEFORE)]
     pub declarators_separator_space_before: Option<KindId>,
     #[wire(key = "_declarators_separator_space_after")]
-    #[space(slot = 3, side = after, site = options::SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER)]
+    #[space(slot = 3, side = after, site = options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_SEPARATOR_SPACE_AFTER)]
     pub declarators_separator_space_after: Option<KindId>,
 }
 
-impl ::sittir_core::view::KindOf for ForInitializerLetConstKindNode {
+impl ::sittir_core::view::KindOf for ForInitializerBlockScopedNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(446)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ForInitializerLetConstKindNode {
+impl ::sittir_core::options::Edged for ForInitializerBlockScopedNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(446) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ForInitializerLetConstKindNode {
+impl ::sittir_core::render::Render for ForInitializerBlockScopedNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(446)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_let_const_kind(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(446)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_block_scoped(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ForInitializerLetConstKindNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ForInitializerBlockScopedNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(446)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ForInitializerLetConstKindNodeRecord<'_> {
+impl ::sittir_core::render::Render for ForInitializerBlockScopedNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ForInitializerLetConstKindFields::layout(self), Some(::sittir_core::types::KindId(446)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_let_const_kind(self, w))
+        ::sittir_core::arena::RecordLayout::render(ForInitializerBlockScopedFields::layout(self), Some(::sittir_core::types::KindId(446)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_block_scoped(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ForInitializerLetConstKindNode {
+impl ::sittir_core::prepare::Prepare for ForInitializerBlockScopedNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_for_initializer_let_const_kind(self, &mut (), ctx)
+        prepare_for_initializer_block_scoped(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -38547,20 +38547,20 @@ impl ::sittir_core::prepare::Prepare for ForInitializerLetConstKindNode {
     }
 }
 
-fn prepare_for_initializer_let_const_kind<N: ForInitializerLetConstKindPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_for_initializer_block_scoped<N: ForInitializerBlockScopedPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     { let arms = (::sittir_core::prepare::ArmOf::arm_among(&parts.kind, overlay, ctx, ctx.options.edge_arm_sites(::sittir_core::types::KindId(446), ::sittir_core::options::Side::Before)), None); ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(446), arms, ctx); }
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_declarators"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.declarators, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.declarators, overlay, options::SEATS_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS, ctx);
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.declarators, overlay, options::SEATS_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.kind, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.declarators, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_INITIALIZER_VAR_KIND, layout = [kind::VAR_KEYWORD], words = 3, order = [declarators], edges = ([token(kind::VAR_KEYWORD)], [slot(declarators)]), fields = ForInitializerVarKindFields, prepare = ForInitializerVarKindPrepare, view = ForInitializerVarKindNodeRecord, prepare_fn = prepare_for_initializer_var_kind)]
-pub struct ForInitializerVarKindNode {
+#[node(kind = kind::FOR_INITIALIZER_FUNCTION_SCOPED, layout = [kind::VAR_KEYWORD], words = 3, order = [declarators], edges = ([token(kind::VAR_KEYWORD)], [slot(declarators)]), fields = ForInitializerFunctionScopedFields, prepare = ForInitializerFunctionScopedPrepare, view = ForInitializerFunctionScopedNodeRecord, prepare_fn = prepare_for_initializer_function_scoped)]
+pub struct ForInitializerFunctionScopedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -38570,49 +38570,49 @@ pub struct ForInitializerVarKindNode {
     #[slot(field = field::DECLARATORS, separator = kind::COMMA, word = 2, run, seated)]
     pub declarators: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<VariableDeclaratorNode>>,
     #[wire(key = "_declarators_separator_space_before")]
-    #[space(slot = 2, side = before, site = options::SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE)]
+    #[space(slot = 2, side = before, site = options::SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_SEPARATOR_SPACE_BEFORE)]
     pub declarators_separator_space_before: Option<KindId>,
     #[wire(key = "_declarators_separator_space_after")]
-    #[space(slot = 2, side = after, site = options::SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER)]
+    #[space(slot = 2, side = after, site = options::SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_SEPARATOR_SPACE_AFTER)]
     pub declarators_separator_space_after: Option<KindId>,
 }
 
-impl ::sittir_core::view::KindOf for ForInitializerVarKindNode {
+impl ::sittir_core::view::KindOf for ForInitializerFunctionScopedNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(447)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ForInitializerVarKindNode {
+impl ::sittir_core::options::Edged for ForInitializerFunctionScopedNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(447) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ForInitializerVarKindNode {
+impl ::sittir_core::render::Render for ForInitializerFunctionScopedNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(447)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_var_kind(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(447)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_function_scoped(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ForInitializerVarKindNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ForInitializerFunctionScopedNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(447)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ForInitializerVarKindNodeRecord<'_> {
+impl ::sittir_core::render::Render for ForInitializerFunctionScopedNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ForInitializerVarKindFields::layout(self), Some(::sittir_core::types::KindId(447)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_var_kind(self, w))
+        ::sittir_core::arena::RecordLayout::render(ForInitializerFunctionScopedFields::layout(self), Some(::sittir_core::types::KindId(447)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_function_scoped(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ForInitializerVarKindNode {
+impl ::sittir_core::prepare::Prepare for ForInitializerFunctionScopedNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_for_initializer_var_kind(self, &mut (), ctx)
+        prepare_for_initializer_function_scoped(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -38631,19 +38631,19 @@ impl ::sittir_core::prepare::Prepare for ForInitializerVarKindNode {
     }
 }
 
-fn prepare_for_initializer_var_kind<N: ForInitializerVarKindPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_for_initializer_function_scoped<N: ForInitializerFunctionScopedPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(447), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_declarators"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.declarators, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.declarators, overlay, options::SEATS_FOR_INITIALIZER_VAR_KIND_DECLARATORS, ctx);
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.declarators, overlay, options::SEATS_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.declarators, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_INITIALIZER_USING_KIND, layout = [kind::USING_KEYWORD], words = 4, order = [async_, declarators], edges = ([slot(async_), token(kind::USING_KEYWORD)], [slot(declarators)]), fields = ForInitializerUsingKindFields, prepare = ForInitializerUsingKindPrepare, view = ForInitializerUsingKindNodeRecord, prepare_fn = prepare_for_initializer_using_kind)]
-pub struct ForInitializerUsingKindNode {
+#[node(kind = kind::FOR_INITIALIZER_DISPOSABLE, layout = [kind::USING_KEYWORD], words = 4, order = [async_, declarators], edges = ([slot(async_), token(kind::USING_KEYWORD)], [slot(declarators)]), fields = ForInitializerDisposableFields, prepare = ForInitializerDisposablePrepare, view = ForInitializerDisposableNodeRecord, prepare_fn = prepare_for_initializer_disposable)]
+pub struct ForInitializerDisposableNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -38656,49 +38656,49 @@ pub struct ForInitializerUsingKindNode {
     #[slot(field = field::DECLARATORS, separator = kind::COMMA, word = 3, run, seated)]
     pub declarators: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<VariableDeclaratorNode>>,
     #[wire(key = "_declarators_separator_space_before")]
-    #[space(slot = 3, side = before, site = options::SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE)]
+    #[space(slot = 3, side = before, site = options::SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_SEPARATOR_SPACE_BEFORE)]
     pub declarators_separator_space_before: Option<KindId>,
     #[wire(key = "_declarators_separator_space_after")]
-    #[space(slot = 3, side = after, site = options::SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER)]
+    #[space(slot = 3, side = after, site = options::SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_SEPARATOR_SPACE_AFTER)]
     pub declarators_separator_space_after: Option<KindId>,
 }
 
-impl ::sittir_core::view::KindOf for ForInitializerUsingKindNode {
+impl ::sittir_core::view::KindOf for ForInitializerDisposableNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(448)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for ForInitializerUsingKindNode {
+impl ::sittir_core::options::Edged for ForInitializerDisposableNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(448) }
     fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
     fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
 }
 
-impl ::sittir_core::render::Render for ForInitializerUsingKindNode {
+impl ::sittir_core::render::Render for ForInitializerDisposableNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(448)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_using_kind(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(448)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_disposable(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for ForInitializerUsingKindNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for ForInitializerDisposableNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(448)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for ForInitializerUsingKindNodeRecord<'_> {
+impl ::sittir_core::render::Render for ForInitializerDisposableNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(ForInitializerUsingKindFields::layout(self), Some(::sittir_core::types::KindId(448)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_using_kind(self, w))
+        ::sittir_core::arena::RecordLayout::render(ForInitializerDisposableFields::layout(self), Some(::sittir_core::types::KindId(448)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_disposable(self, w))
     }
 }
 
 }
 
-impl ::sittir_core::prepare::Prepare for ForInitializerUsingKindNode {
+impl ::sittir_core::prepare::Prepare for ForInitializerDisposableNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_for_initializer_using_kind(self, &mut (), ctx)
+        prepare_for_initializer_disposable(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -38717,12 +38717,12 @@ impl ::sittir_core::prepare::Prepare for ForInitializerUsingKindNode {
     }
 }
 
-fn prepare_for_initializer_using_kind<N: ForInitializerUsingKindPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_for_initializer_disposable<N: ForInitializerDisposablePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(448), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_declarators"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.declarators, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.declarators, overlay, options::SEATS_FOR_INITIALIZER_USING_KIND_DECLARATORS, ctx);
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.declarators, overlay, options::SEATS_FOR_INITIALIZER_DISPOSABLE_DECLARATORS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.declarators, overlay, ctx)?;
     Ok(())
 }
@@ -47211,7 +47211,7 @@ impl ::sittir_core::prepare::SeatTarget for ImportSpecifierNameNode {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for ImportSpecifierAsNode {
+impl ::sittir_core::prepare::SeatTarget for ImportSpecifierRenamedNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(416)) {
             return Some((self.layout.edges_mut(), site));
@@ -47238,7 +47238,7 @@ impl ::sittir_core::prepare::SeatTarget for ParenthesizedExpressionSequenceNode 
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for ExportStatementEqualsExportNode {
+impl ::sittir_core::prepare::SeatTarget for ExportStatementAssignmentNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(420)) {
             return Some((self.layout.edges_mut(), site));
@@ -47337,7 +47337,7 @@ impl ::sittir_core::prepare::SeatTarget for ExportStatementDefaultDeclarationNod
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for ExportStatementDefaultDeclarationDefaultKwNode {
+impl ::sittir_core::prepare::SeatTarget for ExportStatementDefaultDeclarationDefaultNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match Some(&mut self.content) {
             Some(::sittir_core::SlotValue::Node(inner)) => return inner.seat_target(table, ctx),
@@ -47489,7 +47489,7 @@ impl ::sittir_core::prepare::SeatTarget for ExportStatementNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::ExportStatementDefault(t) => t.seat_target(table, ctx),
-            Self::ExportStatementEqualsExport(t) => t.seat_target(table, ctx),
+            Self::ExportStatementAssignment(t) => t.seat_target(table, ctx),
             Self::ExportStatementNamespaceExport(t) => t.seat_target(table, ctx),
         }
     }
@@ -47521,7 +47521,7 @@ impl ::sittir_core::prepare::SeatTarget for ImportSpecifierNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::ImportSpecifierName(t) => t.seat_target(table, ctx),
-            Self::ImportSpecifierAs(t) => t.seat_target(table, ctx),
+            Self::ImportSpecifierRenamed(t) => t.seat_target(table, ctx),
         }
     }
 }
@@ -48036,7 +48036,7 @@ impl ::sittir_core::prepare::SeatTarget for ForStatementInitializerNodeSlot {
             Self::YieldExpression(t) => t.seat_target(table, ctx),
             Self::ArrowFunction(t) => t.seat_target(table, ctx),
             Self::EmptyStatement(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(225)).map(|site| (edges, site)),
-            Self::ForInitializerLetConstKind { .. } | Self::ForInitializerVarKind { .. } | Self::ForInitializerUsingKind { .. } | Self::Identifier { .. } | Self::NumberHex { .. } | Self::NumberFloatPoint { .. } | Self::NumberFloatLeadingPoint { .. } | Self::NumberFloatScientific { .. } | Self::NumberLegacyOctal { .. } | Self::NumberDecimal { .. } | Self::NumberBinary { .. } | Self::NumberOctal { .. } | Self::NumberBigintHex { .. } | Self::NumberBigintBinary { .. } | Self::NumberBigintOctal { .. } | Self::NumberBigintDecimal { .. } | Self::SequenceExpression { .. } | Self::Verbatim { .. } => None,
+            Self::ForInitializerBlockScoped { .. } | Self::ForInitializerFunctionScoped { .. } | Self::ForInitializerDisposable { .. } | Self::Identifier { .. } | Self::NumberHex { .. } | Self::NumberFloatPoint { .. } | Self::NumberFloatLeadingPoint { .. } | Self::NumberFloatScientific { .. } | Self::NumberLegacyOctal { .. } | Self::NumberDecimal { .. } | Self::NumberBinary { .. } | Self::NumberOctal { .. } | Self::NumberBigintHex { .. } | Self::NumberBigintBinary { .. } | Self::NumberBigintOctal { .. } | Self::NumberBigintDecimal { .. } | Self::SequenceExpression { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -48096,7 +48096,7 @@ impl ::sittir_core::prepare::SeatTarget for ForInStatementTargetNodeSlot {
         match self {
             Self::ParenthesizedExpressionTyped(t) => t.seat_target(table, ctx),
             Self::ParenthesizedExpressionSequence(t) => t.seat_target(table, ctx),
-            Self::LhsExpression { .. } | Self::ForDeclarationVarKind { .. } | Self::ForDeclarationLetConstKind { .. } | Self::ForDeclarationUsingKind { .. } => None,
+            Self::LhsExpression { .. } | Self::ForDeclarationFunctionScoped { .. } | Self::ForDeclarationBlockScoped { .. } | Self::ForDeclarationDisposable { .. } => None,
         }
     }
 }
@@ -48712,7 +48712,7 @@ impl ::sittir_core::prepare::SeatTarget for ObjectTypeContentItemNodeSlot {
         match self {
             Self::ExportStatementDefaultFrom(t) => t.seat_target(table, ctx),
             Self::ExportStatementDefaultDeclaration(t) => t.seat_target(table, ctx),
-            Self::ExportStatementEqualsExport(t) => t.seat_target(table, ctx),
+            Self::ExportStatementAssignment(t) => t.seat_target(table, ctx),
             Self::ExportStatementNamespaceExport(t) => t.seat_target(table, ctx),
             Self::PropertySignature(t) => t.seat_target(table, ctx),
             Self::CallSignature(t) => t.seat_target(table, ctx),
@@ -48804,12 +48804,12 @@ impl ::sittir_core::prepare::SeatTarget for ExportStatementDefaultDeclarationCon
             Self::ImportAliasEntityName(t) => t.seat_target(table, ctx),
             Self::ImportAliasExternalModuleReference(t) => t.seat_target(table, ctx),
             Self::AmbientDeclaration(t) => t.seat_target(table, ctx),
-            Self::ExportStatementDefaultDeclarationDefaultKw(t) => t.seat_target(table, ctx),
+            Self::ExportStatementDefaultDeclarationDefault(t) => t.seat_target(table, ctx),
         }
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for ExportStatementDefaultDeclarationDefaultKwContentNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for ExportStatementDefaultDeclarationDefaultContentNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::FunctionDeclaration(t) => t.seat_target(table, ctx),
@@ -48818,7 +48818,7 @@ impl ::sittir_core::prepare::SeatTarget for ExportStatementDefaultDeclarationDef
             Self::FunctionSignature(t) => t.seat_target(table, ctx),
             Self::AbstractClassDeclaration(t) => t.seat_target(table, ctx),
             Self::InterfaceDeclaration(t) => t.seat_target(table, ctx),
-            Self::ExportStatementDefaultDeclarationDefaultKwValue { .. } => None,
+            Self::ExportStatementDefaultDeclarationDefaultValue { .. } => None,
         }
     }
 }
@@ -49003,10 +49003,10 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::ClassBodyMemberMethodSig(t) => t.seat_target(table, ctx),
             Self::ClassBodyMemberDeclaration(t) => t.seat_target(table, ctx),
             Self::ImportSpecifierName(t) => t.seat_target(table, ctx),
-            Self::ImportSpecifierAs(t) => t.seat_target(table, ctx),
+            Self::ImportSpecifierRenamed(t) => t.seat_target(table, ctx),
             Self::ParenthesizedExpressionTyped(t) => t.seat_target(table, ctx),
             Self::ParenthesizedExpressionSequence(t) => t.seat_target(table, ctx),
-            Self::ExportStatementEqualsExport(t) => t.seat_target(table, ctx),
+            Self::ExportStatementAssignment(t) => t.seat_target(table, ctx),
             Self::ExportStatementNamespaceExport(t) => t.seat_target(table, ctx),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
@@ -49017,7 +49017,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::UpdateExpressionPrefix(t) => t.seat_target(table, ctx),
             Self::ExportStatementDefaultFrom(t) => t.seat_target(table, ctx),
             Self::ExportStatementDefaultDeclaration(t) => t.seat_target(table, ctx),
-            Self::ExportStatementDefaultDeclarationDefaultKw(t) => t.seat_target(table, ctx),
+            Self::ExportStatementDefaultDeclarationDefault(t) => t.seat_target(table, ctx),
             Self::VariableDeclaratorPlain(t) => t.seat_target(table, ctx),
             Self::VariableDeclaratorDefinite(t) => t.seat_target(table, ctx),
             Self::MetaPropertyNewTarget(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(441)).map(|site| (edges, site)),
@@ -49033,7 +49033,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::QualifiedIdentifier(t) => t.seat_target(table, ctx),
             Self::OrTypeExpression(t) => t.seat_target(table, ctx),
             Self::AndTypeExpression(t) => t.seat_target(table, ctx),
-            Self::Program { .. } | Self::HashBangLine { .. } | Self::ExportClause { .. } | Self::ImportClause { .. } | Self::NamespaceImport { .. } | Self::NamedImports { .. } | Self::ImportAttribute { .. } | Self::ElseClause { .. } | Self::SwitchBody { .. } | Self::CatchClause { .. } | Self::FinallyClause { .. } | Self::ObjectPattern { .. } | Self::ArrayPattern { .. } | Self::ClassHeritage { .. } | Self::LhsExpression { .. } | Self::SequenceExpression { .. } | Self::UnescapedDoubleStringFragment { .. } | Self::UnescapedSingleStringFragment { .. } | Self::EscapeSequence { .. } | Self::TemplateSubstitution { .. } | Self::RegexPattern { .. } | Self::RegexFlags { .. } | Self::Identifier { .. } | Self::PrivatePropertyIdentifier { .. } | Self::Arguments { .. } | Self::DecoratorCallExpression { .. } | Self::ClassBody { .. } | Self::FormalParameters { .. } | Self::ComputedPropertyName { .. } | Self::DecoratorParenthesizedExpression { .. } | Self::ExtendsClause { .. } | Self::ImplementsClause { .. } | Self::ExtendsTypeClause { .. } | Self::EnumBody { .. } | Self::AccessibilityModifier { .. } | Self::TypeAnnotation { .. } | Self::AssertsAnnotation { .. } | Self::TemplateType { .. } | Self::TypePredicate { .. } | Self::TypePredicateAnnotation { .. } | Self::TypeQueryMemberExpression { .. } | Self::TypeQuerySubscriptExpression { .. } | Self::TypeQueryInstantiationExpression { .. } | Self::PredefinedType { .. } | Self::TypeArguments { .. } | Self::TypeParameters { .. } | Self::DefaultType { .. } | Self::Constraint { .. } | Self::ExportSpecifiers { .. } | Self::ImportSpecifiers { .. } | Self::FormalParametersElements { .. } | Self::EnumBodyElementName { .. } | Self::EnumBodyElements { .. } | Self::Types { .. } | Self::TypeParametersElements { .. } | Self::TupleTypeMembers { .. } | Self::ImportClauseGroup { .. } | Self::CatchClauseGroup { .. } | Self::GetAccessorSignature { .. } | Self::ImportAttributeElements { .. } | Self::ImportTypeAttributes { .. } | Self::MappedTypeTypeParameter { .. } | Self::MappedTypeReadonlyToken { .. } | Self::MappedTypeQuestionToken { .. } | Self::ForBinding { .. } | Self::ObjectTypeContent { .. } | Self::CommentLine { .. } | Self::CommentBlock { .. } | Self::NumberHex { .. } | Self::NumberFloatPoint { .. } | Self::NumberFloatLeadingPoint { .. } | Self::NumberFloatScientific { .. } | Self::NumberLegacyOctal { .. } | Self::NumberDecimal { .. } | Self::NumberBinary { .. } | Self::NumberOctal { .. } | Self::NumberBigintHex { .. } | Self::NumberBigintBinary { .. } | Self::NumberBigintOctal { .. } | Self::NumberBigintDecimal { .. } | Self::AmbientDeclarationGlobal { .. } | Self::ImportStatementClauseFrom { .. } | Self::YieldExpressionDelegate { .. } | Self::ArrowFunctionParameter { .. } | Self::ClassHeritageExtendsClause { .. } | Self::ImportClauseDefaultImport { .. } | Self::ExportStatementDefaultFromStarFrom { .. } | Self::ExportStatementDefaultFromNsFrom { .. } | Self::ExportStatementDefaultFromClauseFrom { .. } | Self::ExportStatementDefaultDeclarationDefaultKwValue { .. } | Self::ForDeclarationVarKind { .. } | Self::ForDeclarationLetConstKind { .. } | Self::ForDeclarationUsingKind { .. } | Self::ForInitializerLetConstKind { .. } | Self::ForInitializerVarKind { .. } | Self::ForInitializerUsingKind { .. } | Self::SetterParameters { .. } | Self::SetterParameter { .. } | Self::AbstractMethodSignaturePlain { .. } | Self::AbstractMethodSignatureGetter { .. } | Self::AbstractMethodSignatureSetter { .. } | Self::PublicFieldDefinitionPlain { .. } | Self::PublicFieldDefinitionAccessor { .. } | Self::PublicFieldDefinitionAccessorDefinite { .. } | Self::ObjectProperties { .. } | Self::ObjectPatternProperties { .. } | Self::HtmlComment { .. } | Self::JsxText { .. } | Self::TemplateChars { .. } | Self::ConstructorDeclaration { .. } | Self::ReceiverParameterDeclaration { .. } | Self::FormalParametersElementsReceiver { .. } | Self::FormalParametersElementsReceiverGroup { .. } | Self::TernaryQmark { .. } | Self::ErrorRecovery { .. } | Self::InterfaceBody { .. } | Self::Import { .. } | Self::OptionalChain { .. } | Self::OverrideModifier { .. } | Self::DefaultCaseLabel { .. } | Self::OptionalChainMarker { .. } | Self::FormalParametersGetAccessorSignature { .. } | Self::AutomaticSemicolon { .. } | Self::FunctionSignatureAutomaticSemicolon { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::Star { .. } | Self::AsKeyword { .. } | Self::DefaultKeyword { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::TypeKeyword { .. } | Self::ImportKeyword { .. } | Self::Semi { .. } | Self::WithKeyword { .. } | Self::AssertKeyword { .. } | Self::VarKeyword { .. } | Self::LetKeyword { .. } | Self::ConstKeyword { .. } | Self::AwaitKeyword { .. } | Self::UsingKeyword { .. } | Self::ElseKeyword { .. } | Self::IfKeyword { .. } | Self::SwitchKeyword { .. } | Self::ForKeyword { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::InKeyword { .. } | Self::OfKeyword { .. } | Self::WhileKeyword { .. } | Self::DoKeyword { .. } | Self::TryKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::DebuggerKeyword { .. } | Self::ReturnKeyword { .. } | Self::ThrowKeyword { .. } | Self::Colon { .. } | Self::CaseKeyword { .. } | Self::CatchKeyword { .. } | Self::FinallyKeyword { .. } | Self::YieldKeyword { .. } | Self::Eq { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Dot { .. } | Self::ClassKeyword { .. } | Self::AsyncKeyword { .. } | Self::FunctionKeyword { .. } | Self::EqGt { .. } | Self::QmarkDot { .. } | Self::NewKeyword { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::PercentEq { .. } | Self::CaretEq { .. } | Self::AmpEq { .. } | Self::PipeEq { .. } | Self::GtGtEq { .. } | Self::GtGtGtEq { .. } | Self::LtLtEq { .. } | Self::StarStarEq { .. } | Self::AmpAmpEq { .. } | Self::PipePipeEq { .. } | Self::QmarkQmarkEq { .. } | Self::DotDotDot { .. } | Self::Qmark { .. } | Self::Bang { .. } | Self::Tilde { .. } | Self::Dash { .. } | Self::Plus { .. } | Self::TypeofKeyword { .. } | Self::VoidKeyword { .. } | Self::DeleteKeyword { .. } | Self::Bquote { .. } | Self::DollarLbrace { .. } | Self::Slash { .. } | Self::ThisKeyword { .. } | Self::SuperKeyword { .. } | Self::TrueKeyword { .. } | Self::FalseKeyword { .. } | Self::NullKeyword { .. } | Self::At { .. } | Self::StaticKeyword { .. } | Self::Lt { .. } | Self::Gt { .. } | Self::SatisfiesKeyword { .. } | Self::ExtendsKeyword { .. } | Self::ImplementsKeyword { .. } | Self::DeclareKeyword { .. } | Self::AbstractKeyword { .. } | Self::ModuleKeyword { .. } | Self::NamespaceKeyword { .. } | Self::InterfaceKeyword { .. } | Self::EnumKeyword { .. } | Self::PublicKeyword { .. } | Self::PrivateKeyword { .. } | Self::ProtectedKeyword { .. } | Self::OverrideKeyword { .. } | Self::ReadonlyKeyword { .. } | Self::AssertsKeyword { .. } | Self::InferKeyword { .. } | Self::IsKeyword { .. } | Self::KeyofKeyword { .. } | Self::AnyKeyword { .. } | Self::NumberKeyword { .. } | Self::BooleanKeyword { .. } | Self::StringKeyword { .. } | Self::SymbolKeyword { .. } | Self::Unique { .. } | Self::UnknownKeyword { .. } | Self::NeverKeyword { .. } | Self::ObjectKeyword { .. } | Self::LbracePipe { .. } | Self::PipeRbrace { .. } | Self::Comma { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::GtGt { .. } | Self::GtGtGt { .. } | Self::LtLt { .. } | Self::Amp { .. } | Self::Caret { .. } | Self::Pipe { .. } | Self::Percent { .. } | Self::StarStar { .. } | Self::LtEq { .. } | Self::EqEq { .. } | Self::EqEqEq { .. } | Self::BangEq { .. } | Self::BangEqEq { .. } | Self::GtEq { .. } | Self::QmarkQmark { .. } | Self::InstanceofKeyword { .. } | Self::GlobalKeyword { .. } | Self::FromKeyword { .. } | Self::ExportKeyword { .. } | Self::Dquote { .. } | Self::Squote { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::TargetKeyword { .. } | Self::MetaKeyword { .. } | Self::GetKeyword { .. } | Self::SetKeyword { .. } | Self::RequireKeyword { .. } | Self::AccessorKeyword { .. } | Self::ConstructorKeyword { .. } | Self::ThisType { .. } | Self::Verbatim { .. } => None,
+            Self::Program { .. } | Self::HashBangLine { .. } | Self::ExportClause { .. } | Self::ImportClause { .. } | Self::NamespaceImport { .. } | Self::NamedImports { .. } | Self::ImportAttribute { .. } | Self::ElseClause { .. } | Self::SwitchBody { .. } | Self::CatchClause { .. } | Self::FinallyClause { .. } | Self::ObjectPattern { .. } | Self::ArrayPattern { .. } | Self::ClassHeritage { .. } | Self::LhsExpression { .. } | Self::SequenceExpression { .. } | Self::UnescapedDoubleStringFragment { .. } | Self::UnescapedSingleStringFragment { .. } | Self::EscapeSequence { .. } | Self::TemplateSubstitution { .. } | Self::RegexPattern { .. } | Self::RegexFlags { .. } | Self::Identifier { .. } | Self::PrivatePropertyIdentifier { .. } | Self::Arguments { .. } | Self::DecoratorCallExpression { .. } | Self::ClassBody { .. } | Self::FormalParameters { .. } | Self::ComputedPropertyName { .. } | Self::DecoratorParenthesizedExpression { .. } | Self::ExtendsClause { .. } | Self::ImplementsClause { .. } | Self::ExtendsTypeClause { .. } | Self::EnumBody { .. } | Self::AccessibilityModifier { .. } | Self::TypeAnnotation { .. } | Self::AssertsAnnotation { .. } | Self::TemplateType { .. } | Self::TypePredicate { .. } | Self::TypePredicateAnnotation { .. } | Self::TypeQueryMemberExpression { .. } | Self::TypeQuerySubscriptExpression { .. } | Self::TypeQueryInstantiationExpression { .. } | Self::PredefinedType { .. } | Self::TypeArguments { .. } | Self::TypeParameters { .. } | Self::DefaultType { .. } | Self::Constraint { .. } | Self::ExportSpecifiers { .. } | Self::ImportSpecifiers { .. } | Self::FormalParametersElements { .. } | Self::EnumBodyElementName { .. } | Self::EnumBodyElements { .. } | Self::Types { .. } | Self::TypeParametersElements { .. } | Self::TupleTypeMembers { .. } | Self::ImportClauseGroup { .. } | Self::CatchClauseGroup { .. } | Self::GetAccessorSignature { .. } | Self::ImportAttributeElements { .. } | Self::ImportTypeAttributes { .. } | Self::MappedTypeTypeParameter { .. } | Self::MappedTypeReadonlyToken { .. } | Self::MappedTypeQuestionToken { .. } | Self::ForBinding { .. } | Self::ObjectTypeContent { .. } | Self::CommentLine { .. } | Self::CommentBlock { .. } | Self::NumberHex { .. } | Self::NumberFloatPoint { .. } | Self::NumberFloatLeadingPoint { .. } | Self::NumberFloatScientific { .. } | Self::NumberLegacyOctal { .. } | Self::NumberDecimal { .. } | Self::NumberBinary { .. } | Self::NumberOctal { .. } | Self::NumberBigintHex { .. } | Self::NumberBigintBinary { .. } | Self::NumberBigintOctal { .. } | Self::NumberBigintDecimal { .. } | Self::AmbientDeclarationGlobal { .. } | Self::ImportStatementClauseFrom { .. } | Self::YieldExpressionDelegate { .. } | Self::ArrowFunctionParameter { .. } | Self::ClassHeritageExtendsClause { .. } | Self::ImportClauseDefaultImport { .. } | Self::ExportStatementDefaultFromAll { .. } | Self::ExportStatementDefaultFromNamespace { .. } | Self::ExportStatementDefaultFromNamed { .. } | Self::ExportStatementDefaultDeclarationDefaultValue { .. } | Self::ForDeclarationFunctionScoped { .. } | Self::ForDeclarationBlockScoped { .. } | Self::ForDeclarationDisposable { .. } | Self::ForInitializerBlockScoped { .. } | Self::ForInitializerFunctionScoped { .. } | Self::ForInitializerDisposable { .. } | Self::SetterParameters { .. } | Self::SetterParameter { .. } | Self::AbstractMethodSignaturePlain { .. } | Self::AbstractMethodSignatureGetter { .. } | Self::AbstractMethodSignatureSetter { .. } | Self::PublicFieldDefinitionPlain { .. } | Self::PublicFieldDefinitionAccessor { .. } | Self::PublicFieldDefinitionAccessorDefinite { .. } | Self::ObjectProperties { .. } | Self::ObjectPatternProperties { .. } | Self::HtmlComment { .. } | Self::JsxText { .. } | Self::TemplateChars { .. } | Self::ConstructorDeclaration { .. } | Self::ReceiverParameterDeclaration { .. } | Self::FormalParametersElementsReceiver { .. } | Self::FormalParametersElementsReceiverGroup { .. } | Self::TernaryQmark { .. } | Self::ErrorRecovery { .. } | Self::InterfaceBody { .. } | Self::Import { .. } | Self::OptionalChain { .. } | Self::OverrideModifier { .. } | Self::DefaultCaseLabel { .. } | Self::OptionalChainMarker { .. } | Self::FormalParametersGetAccessorSignature { .. } | Self::AutomaticSemicolon { .. } | Self::FunctionSignatureAutomaticSemicolon { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::Star { .. } | Self::AsKeyword { .. } | Self::DefaultKeyword { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::TypeKeyword { .. } | Self::ImportKeyword { .. } | Self::Semi { .. } | Self::WithKeyword { .. } | Self::AssertKeyword { .. } | Self::VarKeyword { .. } | Self::LetKeyword { .. } | Self::ConstKeyword { .. } | Self::AwaitKeyword { .. } | Self::UsingKeyword { .. } | Self::ElseKeyword { .. } | Self::IfKeyword { .. } | Self::SwitchKeyword { .. } | Self::ForKeyword { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::InKeyword { .. } | Self::OfKeyword { .. } | Self::WhileKeyword { .. } | Self::DoKeyword { .. } | Self::TryKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::DebuggerKeyword { .. } | Self::ReturnKeyword { .. } | Self::ThrowKeyword { .. } | Self::Colon { .. } | Self::CaseKeyword { .. } | Self::CatchKeyword { .. } | Self::FinallyKeyword { .. } | Self::YieldKeyword { .. } | Self::Eq { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Dot { .. } | Self::ClassKeyword { .. } | Self::AsyncKeyword { .. } | Self::FunctionKeyword { .. } | Self::EqGt { .. } | Self::QmarkDot { .. } | Self::NewKeyword { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::PercentEq { .. } | Self::CaretEq { .. } | Self::AmpEq { .. } | Self::PipeEq { .. } | Self::GtGtEq { .. } | Self::GtGtGtEq { .. } | Self::LtLtEq { .. } | Self::StarStarEq { .. } | Self::AmpAmpEq { .. } | Self::PipePipeEq { .. } | Self::QmarkQmarkEq { .. } | Self::DotDotDot { .. } | Self::Qmark { .. } | Self::Bang { .. } | Self::Tilde { .. } | Self::Dash { .. } | Self::Plus { .. } | Self::TypeofKeyword { .. } | Self::VoidKeyword { .. } | Self::DeleteKeyword { .. } | Self::Bquote { .. } | Self::DollarLbrace { .. } | Self::Slash { .. } | Self::ThisKeyword { .. } | Self::SuperKeyword { .. } | Self::TrueKeyword { .. } | Self::FalseKeyword { .. } | Self::NullKeyword { .. } | Self::At { .. } | Self::StaticKeyword { .. } | Self::Lt { .. } | Self::Gt { .. } | Self::SatisfiesKeyword { .. } | Self::ExtendsKeyword { .. } | Self::ImplementsKeyword { .. } | Self::DeclareKeyword { .. } | Self::AbstractKeyword { .. } | Self::ModuleKeyword { .. } | Self::NamespaceKeyword { .. } | Self::InterfaceKeyword { .. } | Self::EnumKeyword { .. } | Self::PublicKeyword { .. } | Self::PrivateKeyword { .. } | Self::ProtectedKeyword { .. } | Self::OverrideKeyword { .. } | Self::ReadonlyKeyword { .. } | Self::AssertsKeyword { .. } | Self::InferKeyword { .. } | Self::IsKeyword { .. } | Self::KeyofKeyword { .. } | Self::AnyKeyword { .. } | Self::NumberKeyword { .. } | Self::BooleanKeyword { .. } | Self::StringKeyword { .. } | Self::SymbolKeyword { .. } | Self::Unique { .. } | Self::UnknownKeyword { .. } | Self::NeverKeyword { .. } | Self::ObjectKeyword { .. } | Self::LbracePipe { .. } | Self::PipeRbrace { .. } | Self::Comma { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::GtGt { .. } | Self::GtGtGt { .. } | Self::LtLt { .. } | Self::Amp { .. } | Self::Caret { .. } | Self::Pipe { .. } | Self::Percent { .. } | Self::StarStar { .. } | Self::LtEq { .. } | Self::EqEq { .. } | Self::EqEqEq { .. } | Self::BangEq { .. } | Self::BangEqEq { .. } | Self::GtEq { .. } | Self::QmarkQmark { .. } | Self::InstanceofKeyword { .. } | Self::GlobalKeyword { .. } | Self::FromKeyword { .. } | Self::ExportKeyword { .. } | Self::Dquote { .. } | Self::Squote { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::TargetKeyword { .. } | Self::MetaKeyword { .. } | Self::GetKeyword { .. } | Self::SetKeyword { .. } | Self::RequireKeyword { .. } | Self::AccessorKeyword { .. } | Self::ConstructorKeyword { .. } | Self::ThisType { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -52082,21 +52082,21 @@ fn render_import_specifier_name<N: ImportSpecifierNameFields + ?Sized>(node: &N,
     Ok(())
 }
 
-fn render_import_specifier_as<N: ImportSpecifierAsFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_import_specifier_renamed<N: ImportSpecifierRenamedFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let export = node.export();
     let name = node.name();
     let type_only = View::new(node.type_only(), "type");
     w.edge(::sittir_core::types::KindId(416), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if type_only.is_present() {
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_only", ::sittir_core::types::ItemIndex(0), w, |w| type_only.render(w))?;
-        w.site_at(options::SITE_IMPORT_SPECIFIER_AS_TYPE_ONLY_AFTER);
+        w.site_at(options::SITE_IMPORT_SPECIFIER_RENAMED_TYPE_ONLY_AFTER);
     }
-    if export.kind_in(&*w, &[::sittir_core::types::KindId(7)]) { w.site_at(options::SITE_IMPORT_SPECIFIER_AS_DEFAULT_KEYWORD_BEFORE); }
+    if export.kind_in(&*w, &[::sittir_core::types::KindId(7)]) { w.site_at(options::SITE_IMPORT_SPECIFIER_RENAMED_DEFAULT_KEYWORD_BEFORE); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_export", ::sittir_core::types::ItemIndex(0), w, |w| export.render(w))?;
-    if export.kind_in(&*w, &[::sittir_core::types::KindId(7)]) { w.site_at(options::SITE_IMPORT_SPECIFIER_AS_DEFAULT_KEYWORD_AFTER); }
-    w.site_at(options::SITE_IMPORT_SPECIFIER_AS_AS_KEYWORD_BEFORE);
+    if export.kind_in(&*w, &[::sittir_core::types::KindId(7)]) { w.site_at(options::SITE_IMPORT_SPECIFIER_RENAMED_DEFAULT_KEYWORD_AFTER); }
+    w.site_at(options::SITE_IMPORT_SPECIFIER_RENAMED_AS_KEYWORD_BEFORE);
     w.text("as")?;
-    w.site_at(options::SITE_IMPORT_SPECIFIER_AS_AS_KEYWORD_AFTER);
+    w.site_at(options::SITE_IMPORT_SPECIFIER_RENAMED_AS_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.edge(::sittir_core::types::KindId(416), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -52130,18 +52130,18 @@ fn render_parenthesized_expression_sequence<N: ParenthesizedExpressionSequenceFi
     Ok(())
 }
 
-fn render_export_statement_equals_export<N: ExportStatementEqualsExportFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_export_statement_assignment<N: ExportStatementAssignmentFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let terminator = View::new(node.terminator(), "{}");
     let value = node.value();
     w.edge(::sittir_core::types::KindId(420), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("export")?;
-    w.site_at(options::SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EXPORT_KEYWORD_AFTER);
-    w.site_at(options::SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EQ_BEFORE);
+    w.site_at(options::SITE_EXPORT_STATEMENT_ASSIGNMENT_EXPORT_KEYWORD_AFTER);
+    w.site_at(options::SITE_EXPORT_STATEMENT_ASSIGNMENT_EQ_BEFORE);
     w.text("=")?;
-    w.site_at(options::SITE_EXPORT_STATEMENT_EQUALS_EXPORT_EQ_AFTER);
+    w.site_at(options::SITE_EXPORT_STATEMENT_ASSIGNMENT_EQ_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
-    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) { w.site_at(options::SITE_EXPORT_STATEMENT_EQUALS_EXPORT_SEMI_BEFORE); }
+    if terminator.kind_in(&*w, &[::sittir_core::types::KindId(47)]) { w.site_at(options::SITE_EXPORT_STATEMENT_ASSIGNMENT_SEMI_BEFORE); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
     w.edge(::sittir_core::types::KindId(420), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -52347,64 +52347,64 @@ fn render_export_statement_default_declaration<N: ExportStatementDefaultDeclarat
     Ok(())
 }
 
-fn render_export_statement_default_from_star_from<N: ExportStatementDefaultFromStarFromFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_export_statement_default_from_all<N: ExportStatementDefaultFromAllFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let source = node.source();
     w.edge(::sittir_core::types::KindId(434), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("*")?;
-    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_STAR_AFTER);
-    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_FROM_KEYWORD_BEFORE);
+    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_STAR_AFTER);
+    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_FROM_KEYWORD_BEFORE);
     w.text("from")?;
-    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_STAR_FROM_FROM_KEYWORD_AFTER);
+    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_ALL_FROM_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_source", ::sittir_core::types::ItemIndex(0), w, |w| source.render(w))?;
     w.edge(::sittir_core::types::KindId(434), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
-fn render_export_statement_default_from_ns_from<N: ExportStatementDefaultFromNsFromFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_export_statement_default_from_namespace<N: ExportStatementDefaultFromNamespaceFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let namespace_export = node.namespace_export();
     let source = node.source();
     w.edge(::sittir_core::types::KindId(435), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_namespace_export", ::sittir_core::types::ItemIndex(0), w, |w| namespace_export.render(w))?;
-    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_FROM_KEYWORD_BEFORE);
+    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_FROM_KEYWORD_BEFORE);
     w.text("from")?;
-    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_NS_FROM_FROM_KEYWORD_AFTER);
+    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMESPACE_FROM_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_source", ::sittir_core::types::ItemIndex(0), w, |w| source.render(w))?;
     w.edge(::sittir_core::types::KindId(435), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
-fn render_export_statement_default_from_clause_from<N: ExportStatementDefaultFromClauseFromFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_export_statement_default_from_named<N: ExportStatementDefaultFromNamedFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let export_clause = node.export_clause();
     let source = View::new(node.source(), "{}");
     w.edge(::sittir_core::types::KindId(436), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_export_clause", ::sittir_core::types::ItemIndex(0), w, |w| export_clause.render(w))?;
     if source.is_present() {
-        w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_FROM_KEYWORD_BEFORE);
+        w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_FROM_KEYWORD_BEFORE);
         w.text("from")?;
-        w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_CLAUSE_FROM_FROM_KEYWORD_AFTER);
+        w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_FROM_NAMED_FROM_KEYWORD_AFTER);
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_source", ::sittir_core::types::ItemIndex(0), w, |w| source.render(w))?;
     }
     w.edge(::sittir_core::types::KindId(436), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
-fn render_export_statement_default_declaration_default_kw<N: ExportStatementDefaultDeclarationDefaultKwFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_export_statement_default_declaration_default<N: ExportStatementDefaultDeclarationDefaultFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let content = node.content();
     w.edge(::sittir_core::types::KindId(437), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("default")?;
-    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_DEFAULT_KEYWORD_AFTER);
+    w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_DEFAULT_KEYWORD_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.edge(::sittir_core::types::KindId(437), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
-fn render_export_statement_default_declaration_default_kw_value<N: ExportStatementDefaultDeclarationDefaultKwValueFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_export_statement_default_declaration_default_value<N: ExportStatementDefaultDeclarationDefaultValueFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let automatic_semicolon = View::new(node.automatic_semicolon(), "{}");
     let value = node.value();
     w.edge(::sittir_core::types::KindId(438), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
-    if automatic_semicolon.kind_in(&*w, &[::sittir_core::types::KindId(47)]) { w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_KW_VALUE_SEMI_BEFORE); }
+    if automatic_semicolon.kind_in(&*w, &[::sittir_core::types::KindId(47)]) { w.site_at(options::SITE_EXPORT_STATEMENT_DEFAULT_DECLARATION_DEFAULT_VALUE_SEMI_BEFORE); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_automatic_semicolon", ::sittir_core::types::ItemIndex(0), w, |w| automatic_semicolon.render(w))?;
     w.edge(::sittir_core::types::KindId(438), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -52441,119 +52441,119 @@ fn render_variable_declarator_definite<N: VariableDeclaratorDefiniteFields + ?Si
     Ok(())
 }
 
-fn render_for_declaration_var_kind<N: ForDeclarationVarKindFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_for_declaration_function_scoped<N: ForDeclarationFunctionScopedFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let declarators = node.declarators();
     w.edge(::sittir_core::types::KindId(443), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("var")?;
-    w.site_at(options::SITE_FOR_DECLARATION_VAR_KIND_KIND_AFTER);
+    w.site_at(options::SITE_FOR_DECLARATION_FUNCTION_SCOPED_KIND_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_declarators", ::sittir_core::types::ItemIndex(0), w, |w| declarators.render(w))?;
     w.edge(::sittir_core::types::KindId(443), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
-fn render_for_declaration_let_const_kind<N: ForDeclarationLetConstKindFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_for_declaration_block_scoped<N: ForDeclarationBlockScopedFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let declarators = node.declarators();
     let kind = node.kind();
     let terminator = View::new(node.terminator(), "{}");
     w.edge(::sittir_core::types::KindId(444), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    if kind.kind_in(&*w, &[::sittir_core::types::KindId(69)]) { w.site_at(options::SITE_FOR_DECLARATION_LET_CONST_KIND_LET_KEYWORD_BEFORE); }
-    if kind.kind_in(&*w, &[::sittir_core::types::KindId(12)]) { w.site_at(options::SITE_FOR_DECLARATION_LET_CONST_KIND_CONST_KEYWORD_BEFORE); }
+    if kind.kind_in(&*w, &[::sittir_core::types::KindId(69)]) { w.site_at(options::SITE_FOR_DECLARATION_BLOCK_SCOPED_LET_KEYWORD_BEFORE); }
+    if kind.kind_in(&*w, &[::sittir_core::types::KindId(12)]) { w.site_at(options::SITE_FOR_DECLARATION_BLOCK_SCOPED_CONST_KEYWORD_BEFORE); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_kind", ::sittir_core::types::ItemIndex(0), w, |w| kind.render(w))?;
-    w.site_at(options::SITE_FOR_DECLARATION_LET_CONST_KIND_KIND_AFTER);
+    w.site_at(options::SITE_FOR_DECLARATION_BLOCK_SCOPED_KIND_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_declarators", ::sittir_core::types::ItemIndex(0), w, |w| declarators.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
     w.edge(::sittir_core::types::KindId(444), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
-fn render_for_declaration_using_kind<N: ForDeclarationUsingKindFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_for_declaration_disposable<N: ForDeclarationDisposableFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let async_ = View::new(node.async_(), "await");
     let declarators = node.declarators();
     let terminator = View::new(node.terminator(), "{}");
     w.edge(::sittir_core::types::KindId(445), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
-        w.site_at(options::SITE_FOR_DECLARATION_USING_KIND_ASYNC_AFTER);
+        w.site_at(options::SITE_FOR_DECLARATION_DISPOSABLE_ASYNC_AFTER);
     }
-    w.site_at(options::SITE_FOR_DECLARATION_USING_KIND_DISPOSABLE_BEFORE);
+    w.site_at(options::SITE_FOR_DECLARATION_DISPOSABLE_DISPOSABLE_BEFORE);
     w.text("using")?;
-    w.site_at(options::SITE_FOR_DECLARATION_USING_KIND_DISPOSABLE_AFTER);
+    w.site_at(options::SITE_FOR_DECLARATION_DISPOSABLE_DISPOSABLE_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_declarators", ::sittir_core::types::ItemIndex(0), w, |w| declarators.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
     w.edge(::sittir_core::types::KindId(445), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
-fn render_for_initializer_let_const_kind<N: ForInitializerLetConstKindFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_for_initializer_block_scoped<N: ForInitializerBlockScopedFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let declarators = ListView {
         items: node.declarators(),
         template: "{}",
         token: ",",
-        before: SeparatorSpacing { stamped: node.declarators_separator_space_before(), site: Some(options::SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE) },
-        after: SeparatorSpacing { stamped: node.declarators_separator_space_after(), site: Some(options::SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER) },
+        before: SeparatorSpacing { stamped: node.declarators_separator_space_before(), site: Some(options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_SEPARATOR_SPACE_BEFORE) },
+        after: SeparatorSpacing { stamped: node.declarators_separator_space_after(), site: Some(options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_SEPARATOR_SPACE_AFTER) },
         leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_START),
-        tail: Some(options::SITE_FOR_INITIALIZER_LET_CONST_KIND_DECLARATORS_END),
+        head: Some(options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_START),
+        tail: Some(options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_DECLARATORS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_declarators"),
         join: ::sittir_core::render::JoinArm::NONE,
     };
     let kind = node.kind();
     w.edge(::sittir_core::types::KindId(446), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    if kind.kind_in(&*w, &[::sittir_core::types::KindId(69)]) { w.site_at(options::SITE_FOR_INITIALIZER_LET_CONST_KIND_LET_KEYWORD_BEFORE); }
-    if kind.kind_in(&*w, &[::sittir_core::types::KindId(12)]) { w.site_at(options::SITE_FOR_INITIALIZER_LET_CONST_KIND_CONST_KEYWORD_BEFORE); }
+    if kind.kind_in(&*w, &[::sittir_core::types::KindId(69)]) { w.site_at(options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_LET_KEYWORD_BEFORE); }
+    if kind.kind_in(&*w, &[::sittir_core::types::KindId(12)]) { w.site_at(options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_CONST_KEYWORD_BEFORE); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_kind", ::sittir_core::types::ItemIndex(0), w, |w| kind.render(w))?;
-    w.site_at(options::SITE_FOR_INITIALIZER_LET_CONST_KIND_KIND_AFTER);
+    w.site_at(options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_KIND_AFTER);
     declarators.render(w)?;
     w.edge(::sittir_core::types::KindId(446), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
-fn render_for_initializer_var_kind<N: ForInitializerVarKindFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_for_initializer_function_scoped<N: ForInitializerFunctionScopedFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let declarators = ListView {
         items: node.declarators(),
         template: "{}",
         token: ",",
-        before: SeparatorSpacing { stamped: node.declarators_separator_space_before(), site: Some(options::SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE) },
-        after: SeparatorSpacing { stamped: node.declarators_separator_space_after(), site: Some(options::SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER) },
+        before: SeparatorSpacing { stamped: node.declarators_separator_space_before(), site: Some(options::SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_SEPARATOR_SPACE_BEFORE) },
+        after: SeparatorSpacing { stamped: node.declarators_separator_space_after(), site: Some(options::SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_SEPARATOR_SPACE_AFTER) },
         leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_START),
-        tail: Some(options::SITE_FOR_INITIALIZER_VAR_KIND_DECLARATORS_END),
+        head: Some(options::SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_START),
+        tail: Some(options::SITE_FOR_INITIALIZER_FUNCTION_SCOPED_DECLARATORS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_declarators"),
         join: ::sittir_core::render::JoinArm::NONE,
     };
     w.edge(::sittir_core::types::KindId(447), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("var")?;
-    w.site_at(options::SITE_FOR_INITIALIZER_VAR_KIND_VAR_KEYWORD_AFTER);
+    w.site_at(options::SITE_FOR_INITIALIZER_FUNCTION_SCOPED_VAR_KEYWORD_AFTER);
     declarators.render(w)?;
     w.edge(::sittir_core::types::KindId(447), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
-fn render_for_initializer_using_kind<N: ForInitializerUsingKindFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_for_initializer_disposable<N: ForInitializerDisposableFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let async_ = View::new(node.async_(), "await");
     let declarators = ListView {
         items: node.declarators(),
         template: "{}",
         token: ",",
-        before: SeparatorSpacing { stamped: node.declarators_separator_space_before(), site: Some(options::SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_SEPARATOR_SPACE_BEFORE) },
-        after: SeparatorSpacing { stamped: node.declarators_separator_space_after(), site: Some(options::SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_SEPARATOR_SPACE_AFTER) },
+        before: SeparatorSpacing { stamped: node.declarators_separator_space_before(), site: Some(options::SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_SEPARATOR_SPACE_BEFORE) },
+        after: SeparatorSpacing { stamped: node.declarators_separator_space_after(), site: Some(options::SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_SEPARATOR_SPACE_AFTER) },
         leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_START),
-        tail: Some(options::SITE_FOR_INITIALIZER_USING_KIND_DECLARATORS_END),
+        head: Some(options::SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_START),
+        tail: Some(options::SITE_FOR_INITIALIZER_DISPOSABLE_DECLARATORS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_declarators"),
         join: ::sittir_core::render::JoinArm::NONE,
     };
     w.edge(::sittir_core::types::KindId(448), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::sittir_core::types::ItemIndex(0), w, |w| async_.render(w))?;
-        w.site_at(options::SITE_FOR_INITIALIZER_USING_KIND_ASYNC_AFTER);
+        w.site_at(options::SITE_FOR_INITIALIZER_DISPOSABLE_ASYNC_AFTER);
     }
-    w.site_at(options::SITE_FOR_INITIALIZER_USING_KIND_DISPOSABLE_BEFORE);
+    w.site_at(options::SITE_FOR_INITIALIZER_DISPOSABLE_DISPOSABLE_BEFORE);
     w.text("using")?;
-    w.site_at(options::SITE_FOR_INITIALIZER_USING_KIND_DISPOSABLE_AFTER);
+    w.site_at(options::SITE_FOR_INITIALIZER_DISPOSABLE_DISPOSABLE_AFTER);
     declarators.render(w)?;
     w.edge(::sittir_core::types::KindId(448), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -54066,7 +54066,7 @@ fn render_constructor_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> 
 fn render_export_statement(t: &ExportStatementNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
         ExportStatementNode::ExportStatementDefault(inner) => inner.render(w),
-        ExportStatementNode::ExportStatementEqualsExport(inner) => inner.render(w),
+        ExportStatementNode::ExportStatementAssignment(inner) => inner.render(w),
         ExportStatementNode::ExportStatementNamespaceExport(inner) => inner.render(w),
     }
 }
@@ -54075,7 +54075,7 @@ fn render_export_statement(t: &ExportStatementNode, w: &mut dyn ::sittir_core::r
 fn render_export_statement_record(t: &ExportStatementNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
         ExportStatementNodeRecord::ExportStatementDefault(inner) => inner.render(w),
-        ExportStatementNodeRecord::ExportStatementEqualsExport(inner) => inner.render(w),
+        ExportStatementNodeRecord::ExportStatementAssignment(inner) => inner.render(w),
         ExportStatementNodeRecord::ExportStatementNamespaceExport(inner) => inner.render(w),
     }
 }
@@ -54128,7 +54128,7 @@ fn render_declaration_record(t: &DeclarationNodeRecord<'_>, w: &mut dyn ::sittir
 fn render_import_specifier(t: &ImportSpecifierNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
         ImportSpecifierNode::ImportSpecifierName(inner) => inner.render(w),
-        ImportSpecifierNode::ImportSpecifierAs(inner) => inner.render(w),
+        ImportSpecifierNode::ImportSpecifierRenamed(inner) => inner.render(w),
     }
 }
 
@@ -54136,7 +54136,7 @@ fn render_import_specifier(t: &ImportSpecifierNode, w: &mut dyn ::sittir_core::r
 fn render_import_specifier_record(t: &ImportSpecifierNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
         ImportSpecifierNodeRecord::ImportSpecifierName(inner) => inner.render(w),
-        ImportSpecifierNodeRecord::ImportSpecifierAs(inner) => inner.render(w),
+        ImportSpecifierNodeRecord::ImportSpecifierRenamed(inner) => inner.render(w),
     }
 }
 
@@ -55257,10 +55257,10 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::ImportStatementClauseFrom(inner) => inner.kind_in(kinds),
             Self::YieldExpressionDelegate(inner) => inner.kind_in(kinds),
             Self::ImportSpecifierName(inner) => inner.kind_in(kinds),
-            Self::ImportSpecifierAs(inner) => inner.kind_in(kinds),
+            Self::ImportSpecifierRenamed(inner) => inner.kind_in(kinds),
             Self::ParenthesizedExpressionTyped(inner) => inner.kind_in(kinds),
             Self::ParenthesizedExpressionSequence(inner) => inner.kind_in(kinds),
-            Self::ExportStatementEqualsExport(inner) => inner.kind_in(kinds),
+            Self::ExportStatementAssignment(inner) => inner.kind_in(kinds),
             Self::ExportStatementNamespaceExport(inner) => inner.kind_in(kinds),
             Self::CallExpressionCall(inner) => inner.kind_in(kinds),
             Self::CallExpressionTemplateCall(inner) => inner.kind_in(kinds),
@@ -55274,19 +55274,19 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::ImportClauseDefaultImport(inner) => inner.kind_in(kinds),
             Self::ExportStatementDefaultFrom(inner) => inner.kind_in(kinds),
             Self::ExportStatementDefaultDeclaration(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultFromStarFrom(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultFromNsFrom(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultFromClauseFrom(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultDeclarationDefaultKw(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultDeclarationDefaultKwValue(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromAll(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromNamespace(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromNamed(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultDeclarationDefault(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultDeclarationDefaultValue(inner) => inner.kind_in(kinds),
             Self::VariableDeclaratorPlain(inner) => inner.kind_in(kinds),
             Self::VariableDeclaratorDefinite(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationVarKind(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationLetConstKind(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationUsingKind(inner) => inner.kind_in(kinds),
-            Self::ForInitializerLetConstKind(inner) => inner.kind_in(kinds),
-            Self::ForInitializerVarKind(inner) => inner.kind_in(kinds),
-            Self::ForInitializerUsingKind(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationFunctionScoped(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationBlockScoped(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationDisposable(inner) => inner.kind_in(kinds),
+            Self::ForInitializerBlockScoped(inner) => inner.kind_in(kinds),
+            Self::ForInitializerFunctionScoped(inner) => inner.kind_in(kinds),
+            Self::ForInitializerDisposable(inner) => inner.kind_in(kinds),
             Self::SetterParameters(inner) => inner.kind_in(kinds),
             Self::SetterParameter(inner) => inner.kind_in(kinds),
             Self::MethodDefinitionPlain(inner) => inner.kind_in(kinds),
@@ -55683,10 +55683,10 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::ImportStatementClauseFrom(t) => t.render(w),
             AnyNode::YieldExpressionDelegate(t) => t.render(w),
             AnyNode::ImportSpecifierName(t) => t.render(w),
-            AnyNode::ImportSpecifierAs(t) => t.render(w),
+            AnyNode::ImportSpecifierRenamed(t) => t.render(w),
             AnyNode::ParenthesizedExpressionTyped(t) => t.render(w),
             AnyNode::ParenthesizedExpressionSequence(t) => t.render(w),
-            AnyNode::ExportStatementEqualsExport(t) => t.render(w),
+            AnyNode::ExportStatementAssignment(t) => t.render(w),
             AnyNode::ExportStatementNamespaceExport(t) => t.render(w),
             AnyNode::CallExpressionCall(t) => t.render(w),
             AnyNode::CallExpressionTemplateCall(t) => t.render(w),
@@ -55700,19 +55700,19 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::ImportClauseDefaultImport(t) => t.render(w),
             AnyNode::ExportStatementDefaultFrom(t) => t.render(w),
             AnyNode::ExportStatementDefaultDeclaration(t) => t.render(w),
-            AnyNode::ExportStatementDefaultFromStarFrom(t) => t.render(w),
-            AnyNode::ExportStatementDefaultFromNsFrom(t) => t.render(w),
-            AnyNode::ExportStatementDefaultFromClauseFrom(t) => t.render(w),
-            AnyNode::ExportStatementDefaultDeclarationDefaultKw(t) => t.render(w),
-            AnyNode::ExportStatementDefaultDeclarationDefaultKwValue(t) => t.render(w),
+            AnyNode::ExportStatementDefaultFromAll(t) => t.render(w),
+            AnyNode::ExportStatementDefaultFromNamespace(t) => t.render(w),
+            AnyNode::ExportStatementDefaultFromNamed(t) => t.render(w),
+            AnyNode::ExportStatementDefaultDeclarationDefault(t) => t.render(w),
+            AnyNode::ExportStatementDefaultDeclarationDefaultValue(t) => t.render(w),
             AnyNode::VariableDeclaratorPlain(t) => t.render(w),
             AnyNode::VariableDeclaratorDefinite(t) => t.render(w),
-            AnyNode::ForDeclarationVarKind(t) => t.render(w),
-            AnyNode::ForDeclarationLetConstKind(t) => t.render(w),
-            AnyNode::ForDeclarationUsingKind(t) => t.render(w),
-            AnyNode::ForInitializerLetConstKind(t) => t.render(w),
-            AnyNode::ForInitializerVarKind(t) => t.render(w),
-            AnyNode::ForInitializerUsingKind(t) => t.render(w),
+            AnyNode::ForDeclarationFunctionScoped(t) => t.render(w),
+            AnyNode::ForDeclarationBlockScoped(t) => t.render(w),
+            AnyNode::ForDeclarationDisposable(t) => t.render(w),
+            AnyNode::ForInitializerBlockScoped(t) => t.render(w),
+            AnyNode::ForInitializerFunctionScoped(t) => t.render(w),
+            AnyNode::ForInitializerDisposable(t) => t.render(w),
             AnyNode::SetterParameters(t) => t.render(w),
             AnyNode::SetterParameter(t) => t.render(w),
             AnyNode::MethodDefinitionPlain(t) => t.render(w),
@@ -56110,10 +56110,10 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::ImportStatementClauseFrom(inner) => inner.kind_in(kinds),
             Self::YieldExpressionDelegate(inner) => inner.kind_in(kinds),
             Self::ImportSpecifierName(inner) => inner.kind_in(kinds),
-            Self::ImportSpecifierAs(inner) => inner.kind_in(kinds),
+            Self::ImportSpecifierRenamed(inner) => inner.kind_in(kinds),
             Self::ParenthesizedExpressionTyped(inner) => inner.kind_in(kinds),
             Self::ParenthesizedExpressionSequence(inner) => inner.kind_in(kinds),
-            Self::ExportStatementEqualsExport(inner) => inner.kind_in(kinds),
+            Self::ExportStatementAssignment(inner) => inner.kind_in(kinds),
             Self::ExportStatementNamespaceExport(inner) => inner.kind_in(kinds),
             Self::CallExpressionCall(inner) => inner.kind_in(kinds),
             Self::CallExpressionTemplateCall(inner) => inner.kind_in(kinds),
@@ -56127,19 +56127,19 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::ImportClauseDefaultImport(inner) => inner.kind_in(kinds),
             Self::ExportStatementDefaultFrom(inner) => inner.kind_in(kinds),
             Self::ExportStatementDefaultDeclaration(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultFromStarFrom(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultFromNsFrom(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultFromClauseFrom(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultDeclarationDefaultKw(inner) => inner.kind_in(kinds),
-            Self::ExportStatementDefaultDeclarationDefaultKwValue(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromAll(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromNamespace(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultFromNamed(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultDeclarationDefault(inner) => inner.kind_in(kinds),
+            Self::ExportStatementDefaultDeclarationDefaultValue(inner) => inner.kind_in(kinds),
             Self::VariableDeclaratorPlain(inner) => inner.kind_in(kinds),
             Self::VariableDeclaratorDefinite(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationVarKind(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationLetConstKind(inner) => inner.kind_in(kinds),
-            Self::ForDeclarationUsingKind(inner) => inner.kind_in(kinds),
-            Self::ForInitializerLetConstKind(inner) => inner.kind_in(kinds),
-            Self::ForInitializerVarKind(inner) => inner.kind_in(kinds),
-            Self::ForInitializerUsingKind(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationFunctionScoped(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationBlockScoped(inner) => inner.kind_in(kinds),
+            Self::ForDeclarationDisposable(inner) => inner.kind_in(kinds),
+            Self::ForInitializerBlockScoped(inner) => inner.kind_in(kinds),
+            Self::ForInitializerFunctionScoped(inner) => inner.kind_in(kinds),
+            Self::ForInitializerDisposable(inner) => inner.kind_in(kinds),
             Self::SetterParameters(inner) => inner.kind_in(kinds),
             Self::SetterParameter(inner) => inner.kind_in(kinds),
             Self::MethodDefinitionPlain(inner) => inner.kind_in(kinds),
@@ -56536,10 +56536,10 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::ImportStatementClauseFrom(t) => t.render(w),
             AnyNodeRecord::YieldExpressionDelegate(t) => t.render(w),
             AnyNodeRecord::ImportSpecifierName(t) => t.render(w),
-            AnyNodeRecord::ImportSpecifierAs(t) => t.render(w),
+            AnyNodeRecord::ImportSpecifierRenamed(t) => t.render(w),
             AnyNodeRecord::ParenthesizedExpressionTyped(t) => t.render(w),
             AnyNodeRecord::ParenthesizedExpressionSequence(t) => t.render(w),
-            AnyNodeRecord::ExportStatementEqualsExport(t) => t.render(w),
+            AnyNodeRecord::ExportStatementAssignment(t) => t.render(w),
             AnyNodeRecord::ExportStatementNamespaceExport(t) => t.render(w),
             AnyNodeRecord::CallExpressionCall(t) => t.render(w),
             AnyNodeRecord::CallExpressionTemplateCall(t) => t.render(w),
@@ -56553,19 +56553,19 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::ImportClauseDefaultImport(t) => t.render(w),
             AnyNodeRecord::ExportStatementDefaultFrom(t) => t.render(w),
             AnyNodeRecord::ExportStatementDefaultDeclaration(t) => t.render(w),
-            AnyNodeRecord::ExportStatementDefaultFromStarFrom(t) => t.render(w),
-            AnyNodeRecord::ExportStatementDefaultFromNsFrom(t) => t.render(w),
-            AnyNodeRecord::ExportStatementDefaultFromClauseFrom(t) => t.render(w),
-            AnyNodeRecord::ExportStatementDefaultDeclarationDefaultKw(t) => t.render(w),
-            AnyNodeRecord::ExportStatementDefaultDeclarationDefaultKwValue(t) => t.render(w),
+            AnyNodeRecord::ExportStatementDefaultFromAll(t) => t.render(w),
+            AnyNodeRecord::ExportStatementDefaultFromNamespace(t) => t.render(w),
+            AnyNodeRecord::ExportStatementDefaultFromNamed(t) => t.render(w),
+            AnyNodeRecord::ExportStatementDefaultDeclarationDefault(t) => t.render(w),
+            AnyNodeRecord::ExportStatementDefaultDeclarationDefaultValue(t) => t.render(w),
             AnyNodeRecord::VariableDeclaratorPlain(t) => t.render(w),
             AnyNodeRecord::VariableDeclaratorDefinite(t) => t.render(w),
-            AnyNodeRecord::ForDeclarationVarKind(t) => t.render(w),
-            AnyNodeRecord::ForDeclarationLetConstKind(t) => t.render(w),
-            AnyNodeRecord::ForDeclarationUsingKind(t) => t.render(w),
-            AnyNodeRecord::ForInitializerLetConstKind(t) => t.render(w),
-            AnyNodeRecord::ForInitializerVarKind(t) => t.render(w),
-            AnyNodeRecord::ForInitializerUsingKind(t) => t.render(w),
+            AnyNodeRecord::ForDeclarationFunctionScoped(t) => t.render(w),
+            AnyNodeRecord::ForDeclarationBlockScoped(t) => t.render(w),
+            AnyNodeRecord::ForDeclarationDisposable(t) => t.render(w),
+            AnyNodeRecord::ForInitializerBlockScoped(t) => t.render(w),
+            AnyNodeRecord::ForInitializerFunctionScoped(t) => t.render(w),
+            AnyNodeRecord::ForInitializerDisposable(t) => t.render(w),
             AnyNodeRecord::SetterParameters(t) => t.render(w),
             AnyNodeRecord::SetterParameter(t) => t.render(w),
             AnyNodeRecord::MethodDefinitionPlain(t) => t.render(w),
@@ -56864,15 +56864,15 @@ const _: () = assert!(::core::mem::size_of::<EscapeSequenceNode>() <= 256, "Esca
 const _: () = assert!(::core::mem::size_of::<ExportClauseNode>() <= 256, "ExportClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportSpecifierNode>() <= 256, "ExportSpecifierNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportSpecifiersNode>() <= 256, "ExportSpecifiersNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationDefaultKwNode>() <= 256, "ExportStatementDefaultDeclarationDefaultKwNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationDefaultKwValueNode>() <= 256, "ExportStatementDefaultDeclarationDefaultKwValueNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ExportStatementAssignmentNode>() <= 256, "ExportStatementAssignmentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationDefaultNode>() <= 256, "ExportStatementDefaultDeclarationDefaultNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationDefaultValueNode>() <= 256, "ExportStatementDefaultDeclarationDefaultValueNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationNode>() > 256, "ExportStatementDefaultDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromClauseFromNode>() <= 256, "ExportStatementDefaultFromClauseFromNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromAllNode>() <= 256, "ExportStatementDefaultFromAllNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromNamedNode>() <= 256, "ExportStatementDefaultFromNamedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromNamespaceNode>() <= 256, "ExportStatementDefaultFromNamespaceNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromNode>() <= 256, "ExportStatementDefaultFromNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromNsFromNode>() <= 256, "ExportStatementDefaultFromNsFromNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromStarFromNode>() <= 256, "ExportStatementDefaultFromStarFromNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultNode>() <= 256, "ExportStatementDefaultNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExportStatementEqualsExportNode>() <= 256, "ExportStatementEqualsExportNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportStatementNamespaceExportNode>() <= 256, "ExportStatementNamespaceExportNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportStatementNode>() <= 256, "ExportStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExpressionStatementNode>() <= 256, "ExpressionStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -56881,13 +56881,13 @@ const _: () = assert!(::core::mem::size_of::<ExtendsClauseSingleNode>() <= 256, 
 const _: () = assert!(::core::mem::size_of::<ExtendsTypeClauseNode>() <= 256, "ExtendsTypeClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FinallyClauseNode>() <= 256, "FinallyClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ForBindingNode>() <= 256, "ForBindingNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ForDeclarationLetConstKindNode>() <= 256, "ForDeclarationLetConstKindNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ForDeclarationUsingKindNode>() <= 256, "ForDeclarationUsingKindNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ForDeclarationVarKindNode>() <= 256, "ForDeclarationVarKindNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ForDeclarationBlockScopedNode>() <= 256, "ForDeclarationBlockScopedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ForDeclarationDisposableNode>() <= 256, "ForDeclarationDisposableNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ForDeclarationFunctionScopedNode>() <= 256, "ForDeclarationFunctionScopedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ForInStatementNode>() > 256, "ForInStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<ForInitializerLetConstKindNode>() <= 256, "ForInitializerLetConstKindNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ForInitializerUsingKindNode>() <= 256, "ForInitializerUsingKindNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ForInitializerVarKindNode>() <= 256, "ForInitializerVarKindNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ForInitializerBlockScopedNode>() <= 256, "ForInitializerBlockScopedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ForInitializerDisposableNode>() <= 256, "ForInitializerDisposableNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ForInitializerFunctionScopedNode>() <= 256, "ForInitializerFunctionScopedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ForStatementNode>() > 256, "ForStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<FormalParametersElementsNode>() <= 256, "FormalParametersElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FormalParametersElementsReceiverGroupNode>() <= 256, "FormalParametersElementsReceiverGroupNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -56914,8 +56914,8 @@ const _: () = assert!(::core::mem::size_of::<ImportAttributeNode>() <= 256, "Imp
 const _: () = assert!(::core::mem::size_of::<ImportClauseDefaultImportNode>() <= 256, "ImportClauseDefaultImportNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ImportClauseGroupNode>() <= 256, "ImportClauseGroupNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ImportClauseNode>() <= 256, "ImportClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ImportSpecifierAsNode>() <= 256, "ImportSpecifierAsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ImportSpecifierNameNode>() <= 256, "ImportSpecifierNameNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ImportSpecifierRenamedNode>() <= 256, "ImportSpecifierRenamedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ImportSpecifiersNode>() <= 256, "ImportSpecifiersNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ImportStatementClauseFromNode>() <= 256, "ImportStatementClauseFromNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ImportStatementNode>() > 256, "ImportStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
@@ -57060,7 +57060,7 @@ const _: () = assert!(::core::mem::size_of::<WithStatementNode>() <= 256, "WithS
 const _: () = assert!(::core::mem::size_of::<YieldExpressionDelegateNode>() <= 256, "YieldExpressionDelegateNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, ExportStatementNode, DeclarationNode, ImportSpecifierNode, StatementNode, VariableDeclaratorNode, ParenthesizedExpressionNode, ExpressionNode, PrimaryExpressionNode, CallExpressionNode, BinaryExpressionNode, UpdateExpressionNode, StringNode, NumberNode, MetaPropertyNode, PatternNode, MethodSignatureNode, ImportAliasNode, TypeNode, PrimaryTypeNode, UnionTypeNode, IntersectionTypeNode, ClassBodyMemberNode, EnumBodyElementNode, NumberBigintNode, ExportStatementDefaultNode, CaseClauseStatementNode, CaseClauseDeclarationNode, SingleStatementNode, IfConsequenceNode, SingleStatementDeclarationNode, StatementWithoutDeclarationNode, MethodDefinitionClassBodyMemberMethodNode, NamespaceExportModuleExportNameNodeSlot, ImportStatementModuleSpecifierNodeSlot, ImportStatementTerminatorNodeSlot, ImportClauseContentNodeSlot, ImportAttributeOperatorNodeSlot, ExpressionStatementExpressionNodeSlot, LexicalDeclarationKindNodeSlot, StatementBlockTerminatorNodeSlot, ForStatementInitializerNodeSlot, ForStatementConditionNodeSlot, ForInStatementTargetNodeSlot, ForInStatementOperatorNodeSlot, DoStatementTerminatorNodeSlot, SwitchBodyCasesNodeSlot, YieldExpressionExpressionNodeSlot, ObjectAssignmentPatternNameNodeSlot, ArrayElementsNodeSlot, ArrayPatternElementsNodeSlot, ClassHeritageContentNodeSlot, FunctionExpressionReturnTypeNodeSlot, ArrowFunctionBodyNodeSlot, ArrowFunctionContentNodeSlot, NewExpressionCalleeNodeSlot, MemberExpressionObjectNodeSlot, MemberExpressionOperatorNodeSlot, MemberExpressionPropertyNodeSlot, LhsExpressionContentNodeSlot, AssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionOperatorNodeSlot, UnaryExpressionOperatorNodeSlot, TemplateStringElementsNodeSlot, DecoratorExpressionNodeSlot, DecoratorCallExpressionFunctionNodeSlot, FormalParametersElementsNodeSlot, PairKeyNodeSlot, NonNullExpressionExpressionNodeSlot, FunctionSignatureTerminatorNodeSlot, AsExpressionTypeNodeSlot, AmbientDeclarationContentNodeSlot, ModuleNameNodeSlot, ExtendsTypeClauseTypeNodeSlot, OptionalParameterNameNodeSlot, AssertsContentNodeSlot, TupleParameterNameNodeSlot, TemplateLiteralTypeElementsNodeSlot, GenericTypeTypeNodeSlot, TypePredicateParameterNodeSlot, TypeQueryMemberExpressionObjectNodeSlot, TypeQueryMemberExpressionOperatorNodeSlot, TypeQuerySubscriptExpressionIndexNodeSlot, TypeQueryInstantiationExpressionFunctionNodeSlot, TypeQueryExpressionNodeSlot, IndexTypeQueryTypeNodeSlot, LiteralTypeContentNodeSlot, ObjectTypeOpeningNodeSlot, ObjectTypeClosingNodeSlot, ConstraintOperatorNodeSlot, FunctionTypeReturnTypeNodeSlot, FormalParametersElementsItemNodeSlot, TupleTypeMembersItemNodeSlot, ImportClauseGroupContentNodeSlot, ImportTypeAttributesTrailingCommaNodeSlot, ImportTypeQualifierNodeSlot, MappedTypeReadonlyTokenSignNodeSlot, ObjectTypeContentItemNodeSlot, BinaryExpressionInLeftNodeSlot, BinaryExpressionDefaultOperatorNodeSlot, ClassBodyMemberMethodSigTerminatorNodeSlot, ClassBodyMemberDeclarationMemberNodeSlot, ClassBodyMemberDeclarationTerminatorNodeSlot, StringDoubleElementsNodeSlot, StringSingleElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ExportStatementDefaultFromContentNodeSlot, ExportStatementDefaultDeclarationContentNodeSlot, ExportStatementDefaultDeclarationDefaultKwContentNodeSlot, SetterParameterPatternNodeSlot, ImportAliasEntityNamePathNodeSlot, PublicFieldDefinitionPlainOperatorNodeSlot, ObjectPropertiesItemNodeSlot, ObjectPatternPropertiesItemNodeSlot, OrTypeExpressionTypesNodeSlot, ProgramNode, HashBangLineNode, NamespaceExportNode, ExportClauseNode, ExportSpecifierNode, ImportNode, ImportStatementNode, ImportClauseNode, NamespaceImportNode, NamedImportsNode, ImportAttributeNode, ExpressionStatementNode, VariableDeclarationNode, LexicalDeclarationNode, UsingDeclarationNode, StatementBlockNode, ElseClauseNode, IfStatementNode, SwitchStatementNode, ForStatementNode, ForInStatementNode, WhileStatementNode, DoStatementNode, TryStatementNode, WithStatementNode, BreakStatementNode, ContinueStatementNode, DebuggerStatementNode, ReturnStatementNode, ThrowStatementNode, EmptyStatementNode, LabeledStatementNode, SwitchBodyNode, SwitchCaseNode, SwitchDefaultNode, CatchClauseNode, FinallyClauseNode, YieldExpressionNode, ObjectNode, ObjectPatternNode, AssignmentPatternNode, ObjectAssignmentPatternNode, ArrayNode, ArrayPatternNode, ClassNode, ClassDeclarationNode, ClassHeritageNode, FunctionExpressionNode, FunctionDeclarationNode, GeneratorFunctionNode, GeneratorFunctionDeclarationNode, ArrowFunctionNode, OptionalChainNode, NewExpressionNode, AwaitExpressionNode, MemberExpressionNode, SubscriptExpressionNode, LhsExpressionNode, AssignmentExpressionNode, AugmentedAssignmentExpressionNode, SpreadElementNode, TernaryExpressionNode, UnaryExpressionNode, SequenceExpressionNode, UnescapedDoubleStringFragmentNode, UnescapedSingleStringFragmentNode, EscapeSequenceNode, TemplateStringNode, TemplateSubstitutionNode, RegexNode, RegexPatternNode, RegexFlagsNode, IdentifierNode, PrivatePropertyIdentifierNode, ThisNode, SuperNode, TrueNode, FalseNode, NullNode, UndefinedNode, ArgumentsNode, DecoratorNode, DecoratorCallExpressionNode, ClassBodyNode, FormalParametersNode, ClassStaticBlockNode, RestPatternNode, PairNode, PairPatternNode, ComputedPropertyNameNode, NonNullExpressionNode, FunctionSignatureNode, DecoratorParenthesizedExpressionNode, TypeAssertionNode, AsExpressionNode, SatisfiesExpressionNode, InstantiationExpressionNode, ExtendsClauseNode, ExtendsClauseSingleNode, ImplementsClauseNode, AmbientDeclarationNode, AbstractClassDeclarationNode, ModuleNode, InternalModuleNode, InterfaceDeclarationNode, ExtendsTypeClauseNode, EnumDeclarationNode, EnumBodyNode, EnumAssignmentNode, TypeAliasDeclarationNode, AccessibilityModifierEnum, OverrideModifierNode, RequiredParameterNode, OptionalParameterNode, TypeAnnotationNode, AssertsNode, AssertsAnnotationNode, TupleParameterNode, OptionalTupleParameterNode, OptionalTypeNode, RestTypeNode, ConstructorTypeNode, TemplateTypeNode, TemplateLiteralTypeNode, InferTypeNode, ConditionalTypeNode, GenericTypeNode, TypePredicateNode, TypePredicateAnnotationNode, TypeQueryMemberExpressionNode, TypeQuerySubscriptExpressionNode, TypeQueryInstantiationExpressionNode, TypeQueryNode, IndexTypeQueryNode, LookupTypeNode, LiteralTypeNode, ParenthesizedTypeNode, PredefinedTypeEnum, TypeArgumentsNode, ObjectTypeNode, CallSignatureNode, PropertySignatureNode, TypeParametersNode, TypeParameterNode, DefaultTypeNode, ConstraintNode, ConstructSignatureNode, IndexSignatureNode, ArrayTypeNode, TupleTypeNode, ReadonlyTypeNode, FunctionTypeNode, ExportSpecifiersNode, ImportSpecifiersNode, FormalParametersElementsNode, EnumBodyElementNameNode, EnumBodyElementsNode, TypesNode, TypeParametersElementsNode, TupleTypeMembersNode, ImportClauseGroupNode, CatchClauseGroupNode, GetAccessorSignatureNode, ImportAttributeElementsNode, ImportTypeAttributesNode, ImportTypeNode, MappedTypeTypeParameterNode, MappedTypeReadonlyTokenNode, MappedTypeQuestionTokenNode, MappedTypeNode, ForBindingNode, ObjectTypeContentNode, CommentLineNode, CommentBlockNode, LiteralTypeNegativeNumberNode, NumberHexNode, NumberFloatPointNode, NumberFloatLeadingPointNode, NumberFloatScientificNode, NumberLegacyOctalNode, NumberDecimalNode, NumberBinaryNode, NumberOctalNode, NumberBigintHexNode, NumberBigintBinaryNode, NumberBigintOctalNode, NumberBigintDecimalNode, BinaryExpressionInNode, BinaryExpressionDefaultNode, DefaultCaseLabelNode, EmptyMemberNode, ClassBodyMemberMethodNode, ClassBodyMemberMethodSigNode, ClassBodyMemberDeclarationNode, AmbientDeclarationGlobalNode, ImportStatementClauseFromNode, YieldExpressionDelegateNode, OptionalChainMarkerNode, ImportSpecifierNameNode, ImportSpecifierAsNode, ParenthesizedExpressionTypedNode, ParenthesizedExpressionSequenceNode, ExportStatementEqualsExportNode, ExportStatementNamespaceExportNode, CallExpressionCallNode, CallExpressionTemplateCallNode, CallExpressionMemberNode, StringDoubleNode, StringSingleNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, ArrowFunctionParameterNode, ClassHeritageExtendsClauseNode, ImportClauseDefaultImportNode, ExportStatementDefaultFromNode, ExportStatementDefaultDeclarationNode, ExportStatementDefaultFromStarFromNode, ExportStatementDefaultFromNsFromNode, ExportStatementDefaultFromClauseFromNode, ExportStatementDefaultDeclarationDefaultKwNode, ExportStatementDefaultDeclarationDefaultKwValueNode, VariableDeclaratorPlainNode, VariableDeclaratorDefiniteNode, MetaPropertyNewTargetNode, MetaPropertyImportMetaNode, ForDeclarationVarKindNode, ForDeclarationLetConstKindNode, ForDeclarationUsingKindNode, ForInitializerLetConstKindNode, ForInitializerVarKindNode, ForInitializerUsingKindNode, FormalParametersGetAccessorSignatureNode, SetterParametersNode, SetterParameterNode, MethodDefinitionPlainNode, MethodDefinitionGetterNode, MethodDefinitionSetterNode, MethodSignaturePlainNode, MethodSignatureGetterNode, MethodSignatureSetterNode, ImportAliasEntityNameNode, ImportAliasExternalModuleReferenceNode, AbstractMethodSignaturePlainNode, AbstractMethodSignatureGetterNode, AbstractMethodSignatureSetterNode, PublicFieldDefinitionPlainNode, PublicFieldDefinitionAccessorNode, PublicFieldDefinitionAccessorDefiniteNode, ObjectPropertiesNode, ObjectPatternPropertiesNode, HtmlCommentNode, JsxTextNode, TemplateCharsNode, AutomaticSemicolonNode, FunctionSignatureAutomaticSemicolonNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ConstructorDeclarationNode, ReceiverParameterDeclarationNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, TernaryQmarkNode, ErrorRecoveryNode, QualifiedIdentifierNode, OrTypeExpressionNode, AndTypeExpressionNode, StarNode, AsKeywordNode, DefaultKeywordNode, LbraceNode, RbraceNode, TypeKeywordNode, ImportKeywordNode, SemiNode, WithKeywordNode, AssertKeywordNode, VarKeywordNode, LetKeywordNode, ConstKeywordNode, AwaitKeywordNode, UsingKeywordNode, ElseKeywordNode, IfKeywordNode, SwitchKeywordNode, ForKeywordNode, LparenNode, RparenNode, InKeywordNode, OfKeywordNode, WhileKeywordNode, DoKeywordNode, TryKeywordNode, BreakKeywordNode, ContinueKeywordNode, DebuggerKeywordNode, ReturnKeywordNode, ThrowKeywordNode, ColonNode, CaseKeywordNode, CatchKeywordNode, FinallyKeywordNode, YieldKeywordNode, EqNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, AsyncKeywordNode, FunctionKeywordNode, EqGtNode, QmarkDotNode, NewKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, CaretEqNode, AmpEqNode, PipeEqNode, GtGtEqNode, GtGtGtEqNode, LtLtEqNode, StarStarEqNode, AmpAmpEqNode, PipePipeEqNode, QmarkQmarkEqNode, DotDotDotNode, QmarkNode, BangNode, TildeNode, DashNode, PlusNode, TypeofKeywordNode, VoidKeywordNode, DeleteKeywordNode, BquoteNode, DollarLbraceNode, SlashNode, ThisKeywordNode, SuperKeywordNode, TrueKeywordNode, FalseKeywordNode, NullKeywordNode, AtNode, StaticKeywordNode, LtNode, GtNode, SatisfiesKeywordNode, ExtendsKeywordNode, ImplementsKeywordNode, DeclareKeywordNode, AbstractKeywordNode, ModuleKeywordNode, NamespaceKeywordNode, InterfaceKeywordNode, EnumKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, OverrideKeywordNode, ReadonlyKeywordNode, AssertsKeywordNode, InferKeywordNode, IsKeywordNode, KeyofKeywordNode, AnyKeywordNode, NumberKeywordNode, BooleanKeywordNode, StringKeywordNode, SymbolKeywordNode, UniqueNode, UnknownKeywordNode, NeverKeywordNode, ObjectKeywordNode, LbracePipeNode, PipeRbraceNode, CommaNode, AmpAmpNode, PipePipeNode, GtGtNode, GtGtGtNode, LtLtNode, AmpNode, CaretNode, PipeNode, PercentNode, StarStarNode, LtEqNode, EqEqNode, EqEqEqNode, BangEqNode, BangEqEqNode, GtEqNode, QmarkQmarkNode, InstanceofKeywordNode, GlobalKeywordNode, FromKeywordNode, ExportKeywordNode, DquoteNode, SquoteNode, PlusPlusNode, DashDashNode, TargetKeywordNode, MetaKeywordNode, GetKeywordNode, SetKeywordNode, RequireKeywordNode, AccessorKeywordNode, ConstructorKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, ExportStatementNode, DeclarationNode, ImportSpecifierNode, StatementNode, VariableDeclaratorNode, ParenthesizedExpressionNode, ExpressionNode, PrimaryExpressionNode, CallExpressionNode, BinaryExpressionNode, UpdateExpressionNode, StringNode, NumberNode, MetaPropertyNode, PatternNode, MethodSignatureNode, ImportAliasNode, TypeNode, PrimaryTypeNode, UnionTypeNode, IntersectionTypeNode, ClassBodyMemberNode, EnumBodyElementNode, NumberBigintNode, ExportStatementDefaultNode, CaseClauseStatementNode, CaseClauseDeclarationNode, SingleStatementNode, IfConsequenceNode, SingleStatementDeclarationNode, StatementWithoutDeclarationNode, MethodDefinitionClassBodyMemberMethodNode, NamespaceExportModuleExportNameNodeSlot, ImportStatementModuleSpecifierNodeSlot, ImportStatementTerminatorNodeSlot, ImportClauseContentNodeSlot, ImportAttributeOperatorNodeSlot, ExpressionStatementExpressionNodeSlot, LexicalDeclarationKindNodeSlot, StatementBlockTerminatorNodeSlot, ForStatementInitializerNodeSlot, ForStatementConditionNodeSlot, ForInStatementTargetNodeSlot, ForInStatementOperatorNodeSlot, DoStatementTerminatorNodeSlot, SwitchBodyCasesNodeSlot, YieldExpressionExpressionNodeSlot, ObjectAssignmentPatternNameNodeSlot, ArrayElementsNodeSlot, ArrayPatternElementsNodeSlot, ClassHeritageContentNodeSlot, FunctionExpressionReturnTypeNodeSlot, ArrowFunctionBodyNodeSlot, ArrowFunctionContentNodeSlot, NewExpressionCalleeNodeSlot, MemberExpressionObjectNodeSlot, MemberExpressionOperatorNodeSlot, MemberExpressionPropertyNodeSlot, LhsExpressionContentNodeSlot, AssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionOperatorNodeSlot, UnaryExpressionOperatorNodeSlot, TemplateStringElementsNodeSlot, DecoratorExpressionNodeSlot, DecoratorCallExpressionFunctionNodeSlot, FormalParametersElementsNodeSlot, PairKeyNodeSlot, NonNullExpressionExpressionNodeSlot, FunctionSignatureTerminatorNodeSlot, AsExpressionTypeNodeSlot, AmbientDeclarationContentNodeSlot, ModuleNameNodeSlot, ExtendsTypeClauseTypeNodeSlot, OptionalParameterNameNodeSlot, AssertsContentNodeSlot, TupleParameterNameNodeSlot, TemplateLiteralTypeElementsNodeSlot, GenericTypeTypeNodeSlot, TypePredicateParameterNodeSlot, TypeQueryMemberExpressionObjectNodeSlot, TypeQueryMemberExpressionOperatorNodeSlot, TypeQuerySubscriptExpressionIndexNodeSlot, TypeQueryInstantiationExpressionFunctionNodeSlot, TypeQueryExpressionNodeSlot, IndexTypeQueryTypeNodeSlot, LiteralTypeContentNodeSlot, ObjectTypeOpeningNodeSlot, ObjectTypeClosingNodeSlot, ConstraintOperatorNodeSlot, FunctionTypeReturnTypeNodeSlot, FormalParametersElementsItemNodeSlot, TupleTypeMembersItemNodeSlot, ImportClauseGroupContentNodeSlot, ImportTypeAttributesTrailingCommaNodeSlot, ImportTypeQualifierNodeSlot, MappedTypeReadonlyTokenSignNodeSlot, ObjectTypeContentItemNodeSlot, BinaryExpressionInLeftNodeSlot, BinaryExpressionDefaultOperatorNodeSlot, ClassBodyMemberMethodSigTerminatorNodeSlot, ClassBodyMemberDeclarationMemberNodeSlot, ClassBodyMemberDeclarationTerminatorNodeSlot, StringDoubleElementsNodeSlot, StringSingleElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ExportStatementDefaultFromContentNodeSlot, ExportStatementDefaultDeclarationContentNodeSlot, ExportStatementDefaultDeclarationDefaultContentNodeSlot, SetterParameterPatternNodeSlot, ImportAliasEntityNamePathNodeSlot, PublicFieldDefinitionPlainOperatorNodeSlot, ObjectPropertiesItemNodeSlot, ObjectPatternPropertiesItemNodeSlot, OrTypeExpressionTypesNodeSlot, ProgramNode, HashBangLineNode, NamespaceExportNode, ExportClauseNode, ExportSpecifierNode, ImportNode, ImportStatementNode, ImportClauseNode, NamespaceImportNode, NamedImportsNode, ImportAttributeNode, ExpressionStatementNode, VariableDeclarationNode, LexicalDeclarationNode, UsingDeclarationNode, StatementBlockNode, ElseClauseNode, IfStatementNode, SwitchStatementNode, ForStatementNode, ForInStatementNode, WhileStatementNode, DoStatementNode, TryStatementNode, WithStatementNode, BreakStatementNode, ContinueStatementNode, DebuggerStatementNode, ReturnStatementNode, ThrowStatementNode, EmptyStatementNode, LabeledStatementNode, SwitchBodyNode, SwitchCaseNode, SwitchDefaultNode, CatchClauseNode, FinallyClauseNode, YieldExpressionNode, ObjectNode, ObjectPatternNode, AssignmentPatternNode, ObjectAssignmentPatternNode, ArrayNode, ArrayPatternNode, ClassNode, ClassDeclarationNode, ClassHeritageNode, FunctionExpressionNode, FunctionDeclarationNode, GeneratorFunctionNode, GeneratorFunctionDeclarationNode, ArrowFunctionNode, OptionalChainNode, NewExpressionNode, AwaitExpressionNode, MemberExpressionNode, SubscriptExpressionNode, LhsExpressionNode, AssignmentExpressionNode, AugmentedAssignmentExpressionNode, SpreadElementNode, TernaryExpressionNode, UnaryExpressionNode, SequenceExpressionNode, UnescapedDoubleStringFragmentNode, UnescapedSingleStringFragmentNode, EscapeSequenceNode, TemplateStringNode, TemplateSubstitutionNode, RegexNode, RegexPatternNode, RegexFlagsNode, IdentifierNode, PrivatePropertyIdentifierNode, ThisNode, SuperNode, TrueNode, FalseNode, NullNode, UndefinedNode, ArgumentsNode, DecoratorNode, DecoratorCallExpressionNode, ClassBodyNode, FormalParametersNode, ClassStaticBlockNode, RestPatternNode, PairNode, PairPatternNode, ComputedPropertyNameNode, NonNullExpressionNode, FunctionSignatureNode, DecoratorParenthesizedExpressionNode, TypeAssertionNode, AsExpressionNode, SatisfiesExpressionNode, InstantiationExpressionNode, ExtendsClauseNode, ExtendsClauseSingleNode, ImplementsClauseNode, AmbientDeclarationNode, AbstractClassDeclarationNode, ModuleNode, InternalModuleNode, InterfaceDeclarationNode, ExtendsTypeClauseNode, EnumDeclarationNode, EnumBodyNode, EnumAssignmentNode, TypeAliasDeclarationNode, AccessibilityModifierEnum, OverrideModifierNode, RequiredParameterNode, OptionalParameterNode, TypeAnnotationNode, AssertsNode, AssertsAnnotationNode, TupleParameterNode, OptionalTupleParameterNode, OptionalTypeNode, RestTypeNode, ConstructorTypeNode, TemplateTypeNode, TemplateLiteralTypeNode, InferTypeNode, ConditionalTypeNode, GenericTypeNode, TypePredicateNode, TypePredicateAnnotationNode, TypeQueryMemberExpressionNode, TypeQuerySubscriptExpressionNode, TypeQueryInstantiationExpressionNode, TypeQueryNode, IndexTypeQueryNode, LookupTypeNode, LiteralTypeNode, ParenthesizedTypeNode, PredefinedTypeEnum, TypeArgumentsNode, ObjectTypeNode, CallSignatureNode, PropertySignatureNode, TypeParametersNode, TypeParameterNode, DefaultTypeNode, ConstraintNode, ConstructSignatureNode, IndexSignatureNode, ArrayTypeNode, TupleTypeNode, ReadonlyTypeNode, FunctionTypeNode, ExportSpecifiersNode, ImportSpecifiersNode, FormalParametersElementsNode, EnumBodyElementNameNode, EnumBodyElementsNode, TypesNode, TypeParametersElementsNode, TupleTypeMembersNode, ImportClauseGroupNode, CatchClauseGroupNode, GetAccessorSignatureNode, ImportAttributeElementsNode, ImportTypeAttributesNode, ImportTypeNode, MappedTypeTypeParameterNode, MappedTypeReadonlyTokenNode, MappedTypeQuestionTokenNode, MappedTypeNode, ForBindingNode, ObjectTypeContentNode, CommentLineNode, CommentBlockNode, LiteralTypeNegativeNumberNode, NumberHexNode, NumberFloatPointNode, NumberFloatLeadingPointNode, NumberFloatScientificNode, NumberLegacyOctalNode, NumberDecimalNode, NumberBinaryNode, NumberOctalNode, NumberBigintHexNode, NumberBigintBinaryNode, NumberBigintOctalNode, NumberBigintDecimalNode, BinaryExpressionInNode, BinaryExpressionDefaultNode, DefaultCaseLabelNode, EmptyMemberNode, ClassBodyMemberMethodNode, ClassBodyMemberMethodSigNode, ClassBodyMemberDeclarationNode, AmbientDeclarationGlobalNode, ImportStatementClauseFromNode, YieldExpressionDelegateNode, OptionalChainMarkerNode, ImportSpecifierNameNode, ImportSpecifierRenamedNode, ParenthesizedExpressionTypedNode, ParenthesizedExpressionSequenceNode, ExportStatementAssignmentNode, ExportStatementNamespaceExportNode, CallExpressionCallNode, CallExpressionTemplateCallNode, CallExpressionMemberNode, StringDoubleNode, StringSingleNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, ArrowFunctionParameterNode, ClassHeritageExtendsClauseNode, ImportClauseDefaultImportNode, ExportStatementDefaultFromNode, ExportStatementDefaultDeclarationNode, ExportStatementDefaultFromAllNode, ExportStatementDefaultFromNamespaceNode, ExportStatementDefaultFromNamedNode, ExportStatementDefaultDeclarationDefaultNode, ExportStatementDefaultDeclarationDefaultValueNode, VariableDeclaratorPlainNode, VariableDeclaratorDefiniteNode, MetaPropertyNewTargetNode, MetaPropertyImportMetaNode, ForDeclarationFunctionScopedNode, ForDeclarationBlockScopedNode, ForDeclarationDisposableNode, ForInitializerBlockScopedNode, ForInitializerFunctionScopedNode, ForInitializerDisposableNode, FormalParametersGetAccessorSignatureNode, SetterParametersNode, SetterParameterNode, MethodDefinitionPlainNode, MethodDefinitionGetterNode, MethodDefinitionSetterNode, MethodSignaturePlainNode, MethodSignatureGetterNode, MethodSignatureSetterNode, ImportAliasEntityNameNode, ImportAliasExternalModuleReferenceNode, AbstractMethodSignaturePlainNode, AbstractMethodSignatureGetterNode, AbstractMethodSignatureSetterNode, PublicFieldDefinitionPlainNode, PublicFieldDefinitionAccessorNode, PublicFieldDefinitionAccessorDefiniteNode, ObjectPropertiesNode, ObjectPatternPropertiesNode, HtmlCommentNode, JsxTextNode, TemplateCharsNode, AutomaticSemicolonNode, FunctionSignatureAutomaticSemicolonNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ConstructorDeclarationNode, ReceiverParameterDeclarationNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, TernaryQmarkNode, ErrorRecoveryNode, QualifiedIdentifierNode, OrTypeExpressionNode, AndTypeExpressionNode, StarNode, AsKeywordNode, DefaultKeywordNode, LbraceNode, RbraceNode, TypeKeywordNode, ImportKeywordNode, SemiNode, WithKeywordNode, AssertKeywordNode, VarKeywordNode, LetKeywordNode, ConstKeywordNode, AwaitKeywordNode, UsingKeywordNode, ElseKeywordNode, IfKeywordNode, SwitchKeywordNode, ForKeywordNode, LparenNode, RparenNode, InKeywordNode, OfKeywordNode, WhileKeywordNode, DoKeywordNode, TryKeywordNode, BreakKeywordNode, ContinueKeywordNode, DebuggerKeywordNode, ReturnKeywordNode, ThrowKeywordNode, ColonNode, CaseKeywordNode, CatchKeywordNode, FinallyKeywordNode, YieldKeywordNode, EqNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, AsyncKeywordNode, FunctionKeywordNode, EqGtNode, QmarkDotNode, NewKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, CaretEqNode, AmpEqNode, PipeEqNode, GtGtEqNode, GtGtGtEqNode, LtLtEqNode, StarStarEqNode, AmpAmpEqNode, PipePipeEqNode, QmarkQmarkEqNode, DotDotDotNode, QmarkNode, BangNode, TildeNode, DashNode, PlusNode, TypeofKeywordNode, VoidKeywordNode, DeleteKeywordNode, BquoteNode, DollarLbraceNode, SlashNode, ThisKeywordNode, SuperKeywordNode, TrueKeywordNode, FalseKeywordNode, NullKeywordNode, AtNode, StaticKeywordNode, LtNode, GtNode, SatisfiesKeywordNode, ExtendsKeywordNode, ImplementsKeywordNode, DeclareKeywordNode, AbstractKeywordNode, ModuleKeywordNode, NamespaceKeywordNode, InterfaceKeywordNode, EnumKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, OverrideKeywordNode, ReadonlyKeywordNode, AssertsKeywordNode, InferKeywordNode, IsKeywordNode, KeyofKeywordNode, AnyKeywordNode, NumberKeywordNode, BooleanKeywordNode, StringKeywordNode, SymbolKeywordNode, UniqueNode, UnknownKeywordNode, NeverKeywordNode, ObjectKeywordNode, LbracePipeNode, PipeRbraceNode, CommaNode, AmpAmpNode, PipePipeNode, GtGtNode, GtGtGtNode, LtLtNode, AmpNode, CaretNode, PipeNode, PercentNode, StarStarNode, LtEqNode, EqEqNode, EqEqEqNode, BangEqNode, BangEqEqNode, GtEqNode, QmarkQmarkNode, InstanceofKeywordNode, GlobalKeywordNode, FromKeywordNode, ExportKeywordNode, DquoteNode, SquoteNode, PlusPlusNode, DashDashNode, TargetKeywordNode, MetaKeywordNode, GetKeywordNode, SetKeywordNode, RequireKeywordNode, AccessorKeywordNode, ConstructorKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractClassDeclarationNode>() == 320, "AbstractClassDeclarationNode is not the 320 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57358,29 +57358,29 @@ const _: () = assert!(::core::mem::size_of::<ExportSpecifierNode>() == 112, "Exp
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportSpecifiersNode>() == 48, "ExportSpecifiersNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ExportStatementAssignmentNode>() == 232, "ExportStatementAssignmentNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationContentNodeSlot>() == 248, "ExportStatementDefaultDeclarationContentNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationDefaultKwContentNodeSlot>() == 232, "ExportStatementDefaultDeclarationDefaultKwContentNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationDefaultContentNodeSlot>() == 232, "ExportStatementDefaultDeclarationDefaultContentNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationDefaultKwNode>() == 248, "ExportStatementDefaultDeclarationDefaultKwNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationDefaultNode>() == 248, "ExportStatementDefaultDeclarationDefaultNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationDefaultKwValueNode>() == 232, "ExportStatementDefaultDeclarationDefaultKwValueNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationDefaultValueNode>() == 232, "ExportStatementDefaultDeclarationDefaultValueNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultDeclarationNode>() == 288, "ExportStatementDefaultDeclarationNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromClauseFromNode>() == 128, "ExportStatementDefaultFromClauseFromNode is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromAllNode>() == 64, "ExportStatementDefaultFromAllNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromContentNodeSlot>() == 136, "ExportStatementDefaultFromContentNodeSlot is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromNamedNode>() == 128, "ExportStatementDefaultFromNamedNode is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromNamespaceNode>() == 128, "ExportStatementDefaultFromNamespaceNode is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromNode>() == 192, "ExportStatementDefaultFromNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromNsFromNode>() == 128, "ExportStatementDefaultFromNsFromNode is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultFromStarFromNode>() == 64, "ExportStatementDefaultFromStarFromNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportStatementDefaultNode>() == 192, "ExportStatementDefaultNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportStatementEqualsExportNode>() == 232, "ExportStatementEqualsExportNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportStatementNamespaceExportNode>() == 96, "ExportStatementNamespaceExportNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57412,11 +57412,11 @@ const _: () = assert!(::core::mem::size_of::<FinallyKeywordNode>() == 0, "Finall
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForBindingNode>() == 80, "ForBindingNode is not the 80 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForDeclarationLetConstKindNode>() == 176, "ForDeclarationLetConstKindNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForDeclarationBlockScopedNode>() == 176, "ForDeclarationBlockScopedNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForDeclarationUsingKindNode>() == 136, "ForDeclarationUsingKindNode is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForDeclarationDisposableNode>() == 136, "ForDeclarationDisposableNode is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForDeclarationVarKindNode>() == 96, "ForDeclarationVarKindNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForDeclarationFunctionScopedNode>() == 96, "ForDeclarationFunctionScopedNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForInStatementNode>() == 448, "ForInStatementNode is not the 448 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57424,11 +57424,11 @@ const _: () = assert!(::core::mem::size_of::<ForInStatementOperatorNodeSlot>() =
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForInStatementTargetNodeSlot>() == 176, "ForInStatementTargetNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForInitializerLetConstKindNode>() == 88, "ForInitializerLetConstKindNode is not the 88 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForInitializerBlockScopedNode>() == 88, "ForInitializerBlockScopedNode is not the 88 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForInitializerUsingKindNode>() == 48, "ForInitializerUsingKindNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForInitializerDisposableNode>() == 48, "ForInitializerDisposableNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForInitializerVarKindNode>() == 48, "ForInitializerVarKindNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForInitializerFunctionScopedNode>() == 48, "ForInitializerFunctionScopedNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForKeywordNode>() == 0, "ForKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57542,11 +57542,11 @@ const _: () = assert!(::core::mem::size_of::<ImportKeywordNode>() == 0, "ImportK
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportNode>() == 0, "ImportNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportSpecifierAsNode>() == 104, "ImportSpecifierAsNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecifierNameNode>() == 56, "ImportSpecifierNameNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecifierNode>() == 104, "ImportSpecifierNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ImportSpecifierRenamedNode>() == 104, "ImportSpecifierRenamedNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecifiersNode>() == 48, "ImportSpecifiersNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

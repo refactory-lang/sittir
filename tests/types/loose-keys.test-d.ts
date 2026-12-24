@@ -12,10 +12,14 @@
 import type { Engine } from '@sittir/types';
 import type { RustAPI } from '@sittir/rust';
 import type { PythonAPI } from '@sittir/python';
+import type { TypescriptAPI } from '@sittir/typescript';
+import type { CsharpAPI } from '@sittir/csharp';
 
 declare const rs: Engine<RustAPI>;
 declare const rsStrict: Engine<RustAPI, 'strict'>;
 declare const py: Engine<PythonAPI>;
+declare const ts: Engine<TypescriptAPI>;
+declare const cs: Engine<CsharpAPI>;
 
 // @ts-expect-error a misspelled key refuses the call
 rs.build.block({ statements: [], statments: [] });
@@ -39,7 +43,7 @@ rsStrict.build.integerLiteralDecimal({ content: 1, sufix: 'u8' });
 rs.build.attribute.input({ path: 'x', valu: 'y' });
 declare const misspelled: { readonly $type: typeof rs.kinds.Block; readonly statments: readonly [] };
 // @ts-expect-error a polymorph form builder refuses a misspelled key inside a declared value
-rs.build.expressionStatement.withSemi(misspelled);
+rs.build.expressionStatement.terminated(misspelled);
 
 // @ts-expect-error a numeric key refuses the call
 rs.build.block({ statements: [], 123: 'dropped' });
@@ -73,9 +77,9 @@ export const strictNumericKeys = rsStrict.build.integerLiteralDecimal({ content:
 export const pythonKeys = py.build.ifStatement({ condition: 'x', consequence: py.build.block() });
 
 // The two shapes whose keys stay unchecked, each admitted:
-// an untagged config where the place declares several untagged configs (a kind's own and its bare slot's) is checked
-// against the keys of all of them together, so `bounded`, a where predicate's key, passes in a where clause's config;
-export const uncheckedSeveralConfigs = rs.build.whereClause({ wherePredicates: [], bounded: 'T' });
+// an untagged config where the place declares several untagged configs (a list's own and that of its one item kind) is
+// checked against the keys of both together, so `value`, a with item's key, passes in the list's config;
+export const uncheckedSeveralConfigs = py.build.withClauseBare({ items: ['a'], value: 'b' });
 // a value typed `any` proves nothing;
 declare const anything: any;
 export const uncheckedAny = rs.build.block({ trailingExpression: anything });
@@ -92,3 +96,20 @@ rs.build.callExpression({ function: { $type: rs.kinds.Block, length: 1 }, argume
 export const wordSlotKeys = rs.build.callExpression({ function: { $type: rs.kinds.Block, statements: [] }, arguments: [] });
 // @ts-expect-error a config without its tag, where the slot takes several kinds
 rs.build.callExpression({ function: { statements: [] }, arguments: [] });
+
+// A builder of one slot takes that slot's configs too, told apart by their `$type`. A config without one is the
+// builder's own, so a key that only the slot's kinds declare refuses it.
+// @ts-expect-error `operator` is a unary expression's key
+ts.build.awaitExpression({ expression: 'x', operator: '-' });
+// @ts-expect-error the same in C#
+cs.build.awaitExpression({ expression: 'x', operator: '-' });
+// @ts-expect-error `left` is a binary expression's key
+rs.build.returnExpression({ expression: 'x', left: 'y' });
+// @ts-expect-error a slice type has no length
+rs.build.sliceType({ element: 'T', length: '3' });
+// @ts-expect-error `!a` has no left side
+cs.build.prefixUnaryExpression.bang({ expression: 'x', left: 'y' });
+// @ts-expect-error `bounded` is a where predicate's key, and predicates are of several kinds
+rs.build.whereClause({ wherePredicates: [], bounded: 'T' });
+export const ownKeys = [ts.build.awaitExpression({ expression: 'x' }), rs.build.returnExpression({ expression: 'x' }), rs.build.sliceType({ element: 'T' }), rs.build.arrayType({ element: 'T', length: '3' }), cs.build.prefixUnaryExpression.bang({ expression: 'x' })];
+export const heldKeys = ts.build.awaitExpression({ $type: ts.kinds.UnaryExpression, operator: '-', argument: 'x' });

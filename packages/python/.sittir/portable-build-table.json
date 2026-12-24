@@ -5,9 +5,9 @@
 		"argumentListElements": "elements",
 		"asPattern": "config",
 		"assertStatement": "config",
-		"assignmentEq": "config",
-		"assignmentType": "config",
 		"assignmentTyped": "config",
+		"assignmentUninitialized": "config",
+		"assignmentUntyped": "config",
 		"attribute": "config",
 		"augmentedAssignment": "config",
 		"await": "direct",
@@ -61,8 +61,8 @@
 		"escapeSequenceUnicodeWide": "direct",
 		"exceptClause": "config",
 		"exceptClause.exception": "config",
-		"exceptClause.exception.as": "config",
 		"exceptClause.exception.list": "config",
+		"exceptClause.exception.named": "config",
 		"execStatement": "config",
 		"expressionList": "elements",
 		"expressionStatement": "direct",
@@ -180,7 +180,7 @@
 		"unionType": "spread",
 		"whileStatement": "config",
 		"withClauseBare": "elements",
-		"withClauseParen": "forwarded",
+		"withClauseParenthesized": "forwarded",
 		"withClauseWithItems": "elements",
 		"withItem": "direct",
 		"withStatement": "config",
@@ -1146,7 +1146,7 @@
 								},
 								{
 									"key": "content",
-									"builder": "exceptClause.exception.as",
+									"builder": "exceptClause.exception.named",
 									"mounted": {
 										"call": "child",
 										"key": "content",
@@ -1259,7 +1259,7 @@
 								},
 								{
 									"key": "content",
-									"builder": "exceptClause.exception.as",
+									"builder": "exceptClause.exception.named",
 									"mounted": {
 										"call": "child",
 										"key": "content",
@@ -2449,7 +2449,7 @@
 			"arms": [
 				{
 					"kind": 302,
-					"builder": "assignmentEq",
+					"builder": "assignmentUntyped",
 					"slots": [
 						{
 							"name": "name",
@@ -2619,7 +2619,7 @@
 				},
 				{
 					"kind": 303,
-					"builder": "assignmentType",
+					"builder": "assignmentUninitialized",
 					"slots": [
 						{
 							"name": "name",
@@ -15481,7 +15481,7 @@
 			"arms": [
 				{
 					"kind": 302,
-					"builder": "assignmentEq",
+					"builder": "assignmentUntyped",
 					"slots": [
 						{
 							"name": "name",
@@ -15644,7 +15644,7 @@
 				},
 				{
 					"kind": 303,
-					"builder": "assignmentType",
+					"builder": "assignmentUninitialized",
 					"slots": [
 						{
 							"name": "name",
@@ -43403,7 +43403,7 @@
 									],
 									"within": [
 										{
-											"builder": "withClauseParen",
+											"builder": "withClauseParenthesized",
 											"key": "withItems"
 										},
 										{
@@ -46848,11 +46848,11 @@
 			"words": 0
 		},
 		{
-			"site": "AssignmentEq.name",
+			"site": "AssignmentUntyped.name",
 			"words": 0
 		},
 		{
-			"site": "AssignmentEq.value",
+			"site": "AssignmentUntyped.value",
 			"words": 0
 		},
 		{
@@ -46864,7 +46864,7 @@
 			"words": 0
 		},
 		{
-			"site": "AssignmentType.name",
+			"site": "AssignmentUninitialized.name",
 			"words": 0
 		},
 		{
@@ -46956,11 +46956,11 @@
 			"words": 0
 		},
 		{
-			"site": "ExceptClauseExceptionAs.value",
+			"site": "ExceptClauseExceptionNamed.value",
 			"words": 0
 		},
 		{
-			"site": "ExceptClauseExceptionAs.alias",
+			"site": "ExceptClauseExceptionNamed.alias",
 			"words": 0
 		},
 		{

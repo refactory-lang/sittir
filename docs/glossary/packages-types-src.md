@@ -270,7 +270,7 @@ Marks a kind that reads as a list, a separated list or a list owner: the item ty
 
 ### `packages/types/src/node-surface.ts::ListSlotHint`
 
-Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. The whole node and, on an optional slot, no argument stay separate setter forms.
+Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. An empty array is among `Args` where it builds something. Where it leaves an optional slot out, `Cleared` is true instead, and the slot of the result reads as `undefined`. The whole node and, on an optional slot, no argument stay separate setter forms.
 
 ### `packages/types/src/node-surface.ts::FlatShapesOf`
 
@@ -356,7 +356,7 @@ A list's options bag where a caller passes it: a list slot's setter and a genera
 
 ### `packages/types/src/node-surface.ts::SlotSetterOf`
 
-A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`.
+A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an empty array leaves the slot out (`ListSlotHint`'s `Cleared`), `ClearingSetter` takes it. It stands between the two, because a value typed `any` picks the first signature and `SetterResults` reads the last.
 
 ### `packages/types/src/node-surface.ts::WithNode`
 
@@ -455,7 +455,11 @@ A list's or a config's refusals. It stops at a value identical to a member of it
 
 ### `packages/types/src/node-surface.ts::ConfigShapes`
 
-The declared configs a config can be: the config members of its declared shape (`Configs`), narrowed by its `$type` when it carries one (`Tagged`), as TypeScript narrows a union by its discriminant.
+The declared configs a config can be: the config members of its declared shape (`Configs`), narrowed by its `$type` when it carries one (`Tagged`), as TypeScript narrows a union by its discriminant, and to those that need no `$type` when it carries none (`Untagged`). So a one-slot builder, whose declared shape also holds the configs of its slot's kinds, holds an untagged config to its own keys: `awaitExpression({ expression, operator })` names a key only a unary expression has.
+
+### `packages/types/src/node-surface.ts::Untagged`
+
+The declared configs a config without a `$type` can be: those that declare no `$type`, or an optional one.
 
 ### `packages/types/src/node-surface.ts::Configs`
 
@@ -467,7 +471,7 @@ The declared configs whose `$type` admits a tag. A config that declares no `$typ
 
 ### `packages/types/src/node-surface.ts::KeyRefusals`
 
-The keys of a config that none of its declared configs names, each as `an unknown key: <path><key>`, a numeric or symbol key included (`KeyText`). `$type` is the tag, which the declared configs narrow by, not a key to check. A config with no declared config at its place, as on a strict builder's value, has no key check. With several declared configs a key is checked against the keys of all of them together (type-fest's `KeysOfUnion`), as TypeScript's own excess-property check does against a union: an untagged config whose place declares both the kind's own config and its bare slot's config can name a key of either.
+The keys of a config that none of its declared configs names, each as `an unknown key: <path><key>`, a numeric or symbol key included (`KeyText`). `$type` is the tag, which the declared configs narrow by, not a key to check. A config with no declared config at its place, as on a strict builder's value, has no key check. With several declared configs a key is checked against the keys of all of them together (type-fest's `KeysOfUnion`), as TypeScript's own excess-property check does against a union: an untagged config can name a key of any declared config that needs no `$type`, as where a list's own config and that of its one item kind stand at the same place.
 
 ### `packages/types/src/node-surface.ts::FieldRefusals`
 
@@ -3464,6 +3468,10 @@ The kinds a slot holds only in a narrower form than the kind's own. They are the
 
 The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: `_resolveOne` reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
 
+### `packages/types/src/index.ts::BareNodesAt`
+
+The generated types carry the ids per slot (`__bareNodes__`), because the type system can't count which of a slot's kinds take a node. The loose value of a slot keeps only the nodes and tagged configs with these ids among what its kinds take bare, and among the items of its arrays.
+
 ### `packages/types/src/index.ts::BareArray`
 
 Says that a slot of several kinds takes the arrays of one of them, the kind the grammar names its default. The types can't find that kind by themselves: a default is a fact of the slot, and an interface names only the kinds the slot holds. So the generator writes it, in `__looseHints__` and in the slot type of a list's arguments. It is a marker with one phantom field, and `WidenBareArrays` replaces it, so no value ever has it.
@@ -3474,7 +3482,7 @@ The arrays a slot takes for its default kind: what that kind's own bare slot tak
 
 ### `packages/types/src/index.ts::HeldBareLoose`
 
-What the slot that a holder reaches bare through a kind takes, one hop further on. `BareArm` asks it for the kinds it has not been through, and `WidenBareArrays` for any.
+What the slot that a holder reaches bare through a kind takes, one hop further on. `BareArm` asks it for the kinds it has not been through, and `WidenBareArrays` for any. When the kind's own builder takes nothing bare (`Bare` is `never`), a bag or an array there is the kind's own config, so only nodes, tagged bags, texts and scalars pass.
 
 ### `packages/types/src/index.ts::OmittableKeys`
 

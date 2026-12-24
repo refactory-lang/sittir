@@ -17531,7 +17531,7 @@ const read302 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: python's " +
-				'assignment_eq' +
+				'assignment_untyped' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
@@ -17560,7 +17560,7 @@ const read303 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: python's " +
-				'assignment_type' +
+				'assignment_uninitialized' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'

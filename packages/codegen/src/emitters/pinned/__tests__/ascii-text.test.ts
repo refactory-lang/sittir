@@ -18,7 +18,7 @@ const printing = {
 	escapeSequence: (body: string) => `\\${body}`,
 	regex: ({ pattern, flags }: { readonly pattern: string; readonly flags?: string }) => `/${pattern}/${flags ?? ''}`,
 	arguments: (...args: string[]) => args.join(', '),
-	newExpression: ({ function: callee, arguments: args }: { readonly function: string; readonly arguments: string }) => `new ${callee}(${args})`,
+	newExpression: ({ callee, arguments: args }: { readonly callee: string; readonly arguments: string }) => `new ${callee}(${args})`,
 	parenthesizedExpression: { sequence: (value: string) => `(${value})` }
 } as unknown as Builders;
 

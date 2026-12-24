@@ -32,9 +32,9 @@ export function aOneSlotUsePathTakesOnlyTheFoldMemberItsReadGives(): void {
 	const group: T.UseWildcardGroup.BuildArgs = [usePath];
 	// @ts-expect-error a path qualified by a generic type is a type path, which no use path is
 	const typeGroup: T.UseWildcardGroup.BuildArgs = [typePath];
-	const scope: T.VisibilityModifierPubScopeInPath.BuildArgs = [usePath];
+	const scope: T.VisibilityModifierPublicScopePath.BuildArgs = [usePath];
 	// @ts-expect-error a visibility scope is a module path, which no type path is
-	const typeScope: T.VisibilityModifierPubScopeInPath.BuildArgs = [typePath];
+	const typeScope: T.VisibilityModifierPublicScopePath.BuildArgs = [typePath];
 	const bound: T.RangePatternLowerBounded.BuildArgs = [usePath];
 	// @ts-expect-error a range pattern's bound is a value path, which no type path is
 	const typeBound: T.RangePatternLowerBounded.BuildArgs = [typePath];

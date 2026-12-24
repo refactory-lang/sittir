@@ -586,7 +586,7 @@ The recipe, for `src/wrap.ts` (`emitters/wrap.ts`, `node-members.ts`, `node-proj
 The recipe, for `tests/nodes.test.ts` (`emitters/test.ts::emitTests`).
 - **Facts from text, replaced:** each test block's emit input carries `knownFailure?: string`.
 - When it is set, the emitter writes the `// known-failing:` comment and `describe.skip`. The line rewrite is deleted.
-- **Drop the wrapper at the bump that brings the fix.** `pinned/tests.ts` wraps the destructured `build` parameter in `t.lhsExpression(…)`: the parameter builder refuses a bare object pattern at render.
+- **Drop the wrapper at the bump that brings the fix.** `pinned/tests.ts` wraps the destructured `build` parameter in `t.lhsExpression(…)`: the parameter builder refuses a bare object pattern at render. `master` places it since 2026-12-24, so with a pin that has that change the form is `t.requiredParameter({ name: t.objectPattern(t.pairPattern({ key: 'build', value: 'ir' })) })`.
 
 **Status:** done, in its PR. The eight generated test files are byte-identical.
 

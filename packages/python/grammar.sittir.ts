@@ -527,7 +527,7 @@ export default grammar(enrich(base), wire({
 
 		except_clause: [
 			{ '1/0': field('group') },
-			{ '2/0/0': variant('as'), '2/0/1': variant('list') },
+			{ '2/0/0': variant('named'), '2/0/1': variant('list') },
 			{ '2/0': variant('exception') },
 			{ 2: field('exception'), 4: field('body') }
 		],
@@ -599,7 +599,7 @@ export default grammar(enrich(base), wire({
 		],
 		if_clause: { 1: field('condition') },
 
-		assignment: { '1/0': variant('eq'), '1/1': variant('type'), '1/2': variant('typed') },
+		assignment: { '1/0': variant('untyped'), '1/1': variant('uninitialized'), '1/2': variant('typed') },
 
 		expression_statement: {
 			1: variant('tuple')
@@ -612,7 +612,7 @@ export default grammar(enrich(base), wire({
 			{ '1/0': () => prec.dynamic(1, '(') },
 			{
 				0: variant('bare', { default: true }),
-				1: variant('paren')
+				1: variant('parenthesized')
 			}
 		],
 

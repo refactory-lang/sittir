@@ -42,7 +42,7 @@ import rust from '@sittir/rust';
 using strict = await rust.createEngine({ api: 'strict' });
 
 const fn = strict.build.statement.function({
-	visibilityModifier: strict.build.visibilityModifier.pub(),
+	visibilityModifier: strict.build.visibilityModifier.public(),
 	name: strict.build.identifier('main'),
 	parameters: undefined,
 	body: strict.build.block()

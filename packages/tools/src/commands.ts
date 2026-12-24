@@ -617,6 +617,8 @@ export function enforceCodeCeilings(grammars: readonly GrammarName[], report: Va
 	return violations.length === 0;
 }
 
+const collectionFailure = (grammar: GrammarName, message: string): ValidatorDiagnostic => ({ stage: 'collect', code: 'grammar-collection-failure', severity: 'fail', label: grammar, message });
+
 /** Exported entry: counts subcommand — prints raw pass/total for all four validators. */
 export async function runCountsCli(
 	args: string[],
@@ -639,7 +641,6 @@ export async function runCountsCli(
 	// Isolation mode: spawn one child process per grammar (native backend only).
 	// Non-native backends are still run in-process (no segfault risk).
 	if (isolate && backendMode === 'native') {
-		let anyCrashed = false;
 		// Each worker validates exactly one grammar and (per the ISOLATE_REPORT_JSON_PREFIX
 		// seam below) reports its ValidatorDiagnostic[] back to this parent instead of
 		// writing validation-report.json itself — every spawned worker previously called
@@ -657,33 +658,16 @@ export async function runCountsCli(
 				// (isolateWorker); record it so the parent commits once below.
 				recorded.push(`${grammar}/${formatBackendLabel('native')}`);
 			} else if (result.status === 'crashed') {
-				anyCrashed = true;
 				const lastKind = parseLastIsolateProgress(result.stderr);
 				const msg = formatIsolateGrammarSummary(grammar, 'crashed', '', lastKind, result.exitCode, result.signal);
 				console.log(msg);
-				validatorFailuresByGrammar[grammar] = [
-					{
-						stage: 'collect',
-						code: 'grammar-collection-failure',
-						severity: 'error',
-						label: grammar,
-						message: `native engine SIGSEGV — last kind attempted: '${lastKind ?? '<unknown>'}'`
-					}
-				];
+				validatorFailuresByGrammar[grammar] = [collectionFailure(grammar, `native engine SIGSEGV — last kind attempted: '${lastKind ?? '<unknown>'}'`)];
 			} else {
 				// Non-zero, non-crash exit.
 				const msg = formatIsolateGrammarSummary(grammar, 'error', '', null, result.exitCode, result.signal);
 				console.log(msg);
 				if (result.stdout) process.stdout.write(result.stdout);
-				validatorFailuresByGrammar[grammar] = [
-					{
-						stage: 'collect',
-						code: 'grammar-collection-failure',
-						severity: 'error',
-						label: grammar,
-						message: `isolation worker child process failed (exit ${result.exitCode ?? '?'}, signal ${result.signal ?? 'none'})`
-					}
-				];
+				validatorFailuresByGrammar[grammar] = [collectionFailure(grammar, `isolation worker child process failed (exit ${result.exitCode ?? '?'}, signal ${result.signal ?? 'none'})`)];
 			}
 		}
 		// Single commit in the parent covering every worker that appended a row —
@@ -696,9 +680,6 @@ export async function runCountsCli(
 		// error alike) — mirrors the non-isolate path's write-on-attempt policy.
 		const freshReport = writeMergedValidationReport(grammars, validatorFailuresByGrammar);
 		if (!enforceCodeCeilings(grammars, freshReport)) {
-			process.exitCode = 1;
-		}
-		if (anyCrashed) {
 			process.exitCode = 1;
 		}
 		return;
@@ -726,16 +707,7 @@ export async function runCountsCli(
 				// report (validatorFailuresByGrammar) even though we deliberately skip
 				// appendHistory/recorded.push — history is meant to record successful
 				// validation runs, not failures.
-				validatorFailuresByGrammar[grammar] = [
-					...(validatorFailuresByGrammar[grammar] ?? []),
-					{
-						stage: 'collect',
-						code: 'grammar-collection-failure',
-						severity: 'error',
-						label: grammar,
-						message: (e as Error).message
-					}
-				];
+				validatorFailuresByGrammar[grammar] = [...(validatorFailuresByGrammar[grammar] ?? []), collectionFailure(grammar, (e as Error).message)];
 			}
 		}
 	}

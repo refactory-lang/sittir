@@ -616,7 +616,7 @@
         "symbolSequence": [
           "'impl'",
           "'('",
-          "function_type_trait_form"
+          "function_type_trait"
         ],
         "lookahead": "')'",
         "interpretations": [
@@ -631,19 +631,19 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between function_type_fn_form on ':' resolved by AddConflict (default)",
+    "message": "conflict between function_type_pointer on ':' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "function_type_fn_form"
+          "function_type_pointer"
         ]
       },
       "step": "default",
       "sourceChains": [
         [
-          "function_type_fn_form",
+          "function_type_pointer",
           "function_type"
         ]
       ],
@@ -652,14 +652,14 @@
           "'union'",
           "identifier",
           "'where'",
-          "_function_type_fn_form_optional1",
+          "_function_type_pointer_optional1",
           "'fn'",
           "parameters"
         ],
         "lookahead": "':'",
         "interpretations": [
-          "function_type_fn_form",
-          "function_type_fn_form"
+          "function_type_pointer",
+          "function_type_pointer"
         ]
       }
     }
@@ -669,14 +669,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between higher_ranked_trait_bound, _function_type_fn_form_optional1 on 'union' resolved by AddConflict (default)",
+    "message": "conflict between higher_ranked_trait_bound, _function_type_pointer_optional1 on 'union' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "higher_ranked_trait_bound",
-          "_function_type_fn_form_optional1"
+          "_function_type_pointer_optional1"
         ]
       },
       "step": "default",
@@ -685,7 +685,7 @@
           "higher_ranked_trait_bound"
         ],
         [
-          "_function_type_fn_form_optional1"
+          "_function_type_pointer_optional1"
         ]
       ],
       "conflict": {
@@ -701,7 +701,7 @@
           "higher_ranked_trait_bound",
           "higher_ranked_trait_bound",
           "higher_ranked_trait_bound",
-          "_function_type_fn_form_optional1"
+          "_function_type_pointer_optional1"
         ]
       }
     }
@@ -879,19 +879,19 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between visibility_modifier_pub on '(' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between visibility_modifier_public on '(' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "visibility_modifier_pub"
+          "visibility_modifier_public"
         ]
       },
       "step": "upstream-declared",
       "sourceChains": [
         [
-          "visibility_modifier_pub",
+          "visibility_modifier_public",
           "visibility_modifier"
         ]
       ],
@@ -904,8 +904,8 @@
         ],
         "lookahead": "'('",
         "interpretations": [
-          "visibility_modifier_pub",
-          "visibility_modifier_pub"
+          "visibility_modifier_public",
+          "visibility_modifier_public"
         ]
       }
     }

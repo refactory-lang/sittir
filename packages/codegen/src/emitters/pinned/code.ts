@@ -1,14 +1,15 @@
 import { GENERATED_HEADER_TEXT, isAscii, unicodeEscape } from '../../util/generated-source.ts';
+import type * as T from '@sittir/typescript';
 import type { PinnedBuilders, PinnedKinds } from './engine.ts';
 
 export type B = PinnedBuilders;
 export type Built<F> = F extends (...args: never[]) => infer R ? R : never;
 type ConfigOf<F> = F extends (config: infer C, ...rest: never[]) => unknown ? Extract<C, object> : never;
 type SlotOf<F, K extends string> = ConfigOf<F> extends infer C ? (C extends { readonly [P in K]?: infer V } ? Exclude<V, undefined> : never) : never;
-export type Expression = SlotOf<B['pair'], 'value'>;
-export type Primary = SlotOf<B['memberExpression'], 'object'>;
+export type Expression = T.Expression.Bound | Built<B['identifier']> | Built<B['number']['decimal']> | Built<B['true']> | Built<B['false']>;
+export type Primary = T.PrimaryExpression.Bound | Built<B['identifier']>;
 export type Argument = Expression | Built<B['spreadElement']>;
-export type Operand = SlotOf<B['binaryExpression'], 'left'>;
+export type Operand = Expression;
 type Operator = SlotOf<B['binaryExpression'], 'operator'>;
 export type Statement =
 	| Built<B['returnStatement']>
@@ -22,10 +23,10 @@ export type Statement =
 	| Built<B['tryStatement']>
 	| Built<B['forInStatement']>;
 export type Consequence = Exclude<Statement, Built<B['lexicalDeclaration']> | Built<B['typeAliasDeclaration']>>;
-export type TypeNode = string | Built<B['functionType']> | Built<B['arrayType']> | Built<B['tupleType']> | Built<B['restType']> | Built<B['genericType']> | Built<B['literalType']> | Built<B['unionType']> | Built<B['lookupType']> | Built<B['typeQuery']> | Built<B['objectType']> | Built<B['readonlyType']> | Built<B['indexTypeQuery']> | Built<B['parenthesizedType']> | Built<B['qualifiedIdentifier']>;
-export type TypeArgument = TypeNode | Built<B['intersectionType']>;
-
-export type Annotated = TypeArgument | Built<B['constructorType']> | Built<B['objectType']['curly']> | PinnedKinds['VoidKeyword'];
+export type TypeNode = string | T.Type.Bound | T.RestType.Bound;
+export type TypeArgument = TypeNode;
+export type UnionArm = string | T.PrimaryType.Bound | T.ReadonlyType.Bound;
+export type Annotated = TypeNode | PinnedKinds['VoidKeyword'];
 
 const docText = (lines: readonly string[]): string => (lines.length === 1 ? `* ${lines[0]} ` : `*\n${lines.map((line) => (line === '' ? ' *' : ` * ${line}`)).join('\n')}\n `);
 
@@ -55,7 +56,7 @@ export function stringOf(t: B, text: string): Built<B['stringSingle']> {
 
 export function regexOf(t: B, pattern: { readonly source: string; readonly flags: string }): Built<B['regex']> | Built<B['parenthesizedExpression']['sequence']> {
 	if (isAscii(pattern.source)) return t.regex({ pattern: new RegExp(pattern.source, pattern.flags).source, ...(pattern.flags === '' ? {} : { flags: pattern.flags }) });
-	return t.parenthesizedExpression.sequence(t.newExpression({ function: 'RegExp', arguments: t.arguments(stringOf(t, pattern.source), stringOf(t, pattern.flags)) }));
+	return t.parenthesizedExpression.sequence(t.newExpression({ callee: 'RegExp', arguments: t.arguments(stringOf(t, pattern.source), stringOf(t, pattern.flags)) }));
 }
 
 export const pinnedGapsOf = <T extends object>(builders: T, pin: string): T => {
@@ -79,15 +80,19 @@ export const pinnedGapsOf = <T extends object>(builders: T, pin: string): T => {
 	return wrap(builders, 'b') as T;
 };
 
-export function codeKit(t: B) {
+export function codeKit(t: B, kinds: PinnedKinds) {
 	const id = (name: string) => t.identifier(name);
 	const dot = (object: Primary, property: string) => t.memberExpression({ object, operator: '.', property });
-	const call = (callee: Primary, ...args: Argument[]) => t.callExpressionCall({ function: callee, arguments: t.arguments(...args) });
+	const call = (callee: Primary | PinnedKinds['Import'], ...args: Argument[]) => t.callExpressionCall({ callee: callee, arguments: t.arguments(...args) });
 	const builderRef = (builder: string) => builder.split('.').reduce<Built<B['identifier']> | Built<B['memberExpression']>>((object, property) => dot(object, property), id('b'));
 	const str = (text: string) => stringOf(t, text);
 	const num = (value: number) => t.number.decimal(String(value));
 	const key = (name: string) => (/^[A-Za-z_$][\w$]*$/.test(name) ? name : str(name));
-	const obj = (entries: readonly (readonly [string, Expression])[]) => t.object(...entries.map(([name, value]) => t.pair({ key: key(name), value })));
+	const objectOf = (members: readonly (Built<B['pair']> | Built<B['spreadElement']>)[]) => {
+		const [first, ...rest] = members;
+		return first === undefined ? t.object() : t.object(first, ...rest);
+	};
+	const obj = (entries: readonly (readonly [string, Expression])[]) => objectOf(entries.map(([name, value]) => t.pair({ key: key(name), value })));
 	const binary = (left: Operand, operator: Operator, right: Operand) => t.binaryExpression({ left, operator, right });
 	const and = (parts: readonly Operand[]): Operand | undefined => (parts.length === 0 ? undefined : parts.reduce((left, right) => binary(left, '&&', right)));
 	const paren = (value: Expression) => t.parenthesizedExpression.sequence(value);
@@ -97,19 +102,15 @@ export function codeKit(t: B) {
 	const block = (...statements: Statement[]) => t.statementBlock(...statements);
 	const when = (condition: Expression, consequence: Consequence) => t.ifStatement({ condition: paren(condition), consequence });
 	const constant = (name: string, value: Expression) => t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, value })] });
-	const typeRef = (name: string, first: TypeArgument, ...rest: TypeArgument[]) => t.genericType({ name, typeArguments: t.typeArguments(first, ...rest) });
-	const queried = (segments: readonly string[]): SlotOf<B['typeQueryMemberExpression'], 'object'> => {
-		if (segments.length === 1) return segments[0]!;
-		const [object, property] = [queried(segments.slice(0, -1)), segments.at(-1)!];
-		try {
-			return t.typeQueryMemberExpression({ object, operator: '.', property });
-		} catch (error) {
-			if (!(error instanceof PinnedGap)) throw error;
-			return t.typeQuerySubscriptExpression({ object, index: str(property) });
-		}
-	};
+	const typeRef = (name: string, first: TypeArgument, ...rest: TypeArgument[]) => t.genericType({ type: name, typeArguments: t.typeArguments(first, ...rest) });
+	const queried = (segments: readonly string[]): SlotOf<B['typeQueryMemberExpression'], 'object'> =>
+		segments.length === 1 ? segments[0]! : t.typeQueryMemberExpression({ object: queried(segments.slice(0, -1)), operator: '.', property: segments.at(-1)! });
 	const builtType = (builder: string) => typeRef('ReturnType', t.typeQuery({ expression: queried(['b', ...builder.split('.')]) }));
-	const union = (types: readonly TypeNode[]): TypeNode => types.reduce((left, right) => t.unionType({ left, right }));
+	const armsOf = (type: TypeNode): readonly TypeNode[] => (typeof type === 'object' && type.$type === kinds.OrTypeExpression ? type.types() : [type]);
+	const union = (types: readonly TypeNode[]): TypeNode => {
+		const [first, second, ...rest] = types.flatMap(armsOf) as UnionArm[];
+		return second === undefined ? first! : t.orTypeExpression(first!, second, ...rest);
+	};
 	const arrow = (name: string, type: TypeNode, body: Built<B['statementBlock']>, returns?: TypeNode, more: readonly (readonly [string, TypeNode])[] = []) =>
 		t.arrowFunction.callSignature({
 			parameters: t.formalParameters(
@@ -125,20 +126,19 @@ export function codeKit(t: B) {
 	const flagged = (value: Primary, flag: string) => call(dot(listOf(dot(value, '$modifiers')), 'includes'), str(flag));
 	const shaped = (property: string, type: TypeNode, optional = false) =>
 		t.objectType({ opening: '{', members: [t.propertySignature({ readonly: true, name: property, ...(optional ? { optional } : {}), type: t.typeAnnotation(type) })], closing: '}' });
-	const raise = (message: Expression) => t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(message) }));
+	const raise = (message: Expression) => t.throwStatement(t.newExpression({ callee: 'Error', arguments: t.arguments(message) }));
 	const kindOf = (value: Primary) => ternary(typeIs(value, 'number'), value, dot(value, '$type'));
-	const kinded = union(['number', shaped('$type', 'number')]);
 	const header = () => t.comment.line(` ${GENERATED_HEADER_TEXT}`);
 	const doc = (...lines: string[]) => t.comment.block(docText(lines));
 	const specifier = (name: string) => t.importSpecifier.name({ name });
-	const typeSpecifier = (name: string) => t.importSpecifier.name({ typeKeyword: 'type', name });
-	const renamed = (name: string, alias: string, typeOnly?: boolean) => t.importSpecifier.as({ ...(typeOnly === true ? { typeKeyword: 'type' as const } : {}), name, alias });
+	const typeSpecifier = (name: string) => t.importSpecifier.name({ typeOnly: true, name });
+	const renamed = (name: string, alias: string, typeOnly?: boolean) => t.importSpecifier.as({ ...(typeOnly === true ? { typeOnly: true } : {}), export: name, name: alias });
 	const clause = (specifiers: readonly (Built<B['importSpecifier']['name']> | Built<B['importSpecifier']['as']>)[]) => {
 		const [first, ...rest] = specifiers;
 		return t.importClause(t.namedImports(first!, ...rest));
 	};
 	const imported = (source: string, ...specifiers: Parameters<typeof clause>[0]) => t.importStatement.clauseFrom({ importClause: clause(specifiers), source: str(source) });
-	const typeImported = (source: string, ...specifiers: Parameters<typeof clause>[0]) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: clause(specifiers), source: str(source) });
+	const typeImported = (source: string, ...specifiers: Parameters<typeof clause>[0]) => t.importStatement.clauseFrom({ typeOnly: true, importClause: clause(specifiers), source: str(source) });
 	const values = (source: string, ...names: string[]) => imported(source, ...names.map(specifier));
 	const types = (source: string, ...names: string[]) => typeImported(source, ...names.map(specifier));
 	const literal = (text: string) => t.literalType(str(text));
@@ -148,5 +148,5 @@ export function codeKit(t: B) {
 		return t.arrowFunction.callSignature({ parameters: first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...rest)), body });
 	};
 	const freeze = (value: Expression) => call(dot(id('Object'), 'freeze'), value);
-	return { header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, queried, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, kinded };
+	return { header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, objectOf, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, queried, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf };
 }

@@ -1,11 +1,12 @@
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
 import type { ConfigEmitInput, DescriptorEmitInput, IndexEmitInput, ReparseHostsEmitInput } from '../inputs/small-modules.ts';
 import { codeKit, pinnedGapsOf, type B, type Built, type Expression, type TypeNode } from './code.ts';
+import type { PinnedKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 
-export function emitConfig(builders: B, input: ConfigEmitInput, pin: string): EmitBuilt {
+export function emitConfig(builders: B, input: ConfigEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, call, str, obj, key } = codeKit(t);
+	const { id, call, str, obj, key } = codeKit(t, kinds);
 	const imported = (name: string, source: string) =>
 		t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.name({ name }))), source: str(source) });
 	const config = obj([
@@ -31,9 +32,9 @@ export function emitConfig(builders: B, input: ConfigEmitInput, pin: string): Em
 	return { root, diagnostics: [] };
 }
 
-export function emitIndex(builders: B, _input: IndexEmitInput, pin: string): EmitBuilt {
+export function emitIndex(builders: B, _input: IndexEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { str } = codeKit(t);
+	const { str } = codeKit(t, kinds);
 	const source = './descriptor.js';
 	const root = t.program({
 		statements: [
@@ -44,12 +45,12 @@ export function emitIndex(builders: B, _input: IndexEmitInput, pin: string): Emi
 	return { root, diagnostics: [] };
 }
 
-export function emitReparseHosts(builders: B, input: ReparseHostsEmitInput, pin: string): EmitBuilt {
+export function emitReparseHosts(builders: B, input: ReparseHostsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { str, obj, key } = codeKit(t);
+	const { str, obj } = codeKit(t, kinds);
 	const strings = (values: readonly string[]) => t.array(...values.map(str));
 	const hosts = obj([
-		['hosts', t.object(...Object.entries(input.hosts).map(([kind, template]) => t.pair({ key: key(kind), value: str(template) })))],
+		['hosts', obj(Object.entries(input.hosts).map(([kind, template]) => [kind, str(template)] as const))],
 		['priority', strings(input.priority)],
 		['gated', strings(input.gated)]
 	]);
@@ -60,9 +61,9 @@ export function emitReparseHosts(builders: B, input: ReparseHostsEmitInput, pin:
 	return { root, diagnostics: [] };
 }
 
-export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: string): EmitBuilt {
+export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, str, obj, binary, ternary, block, ret, union, typeRef, header, specifier, typeImported, values, types, literal, freeze } = codeKit(t);
+	const { id, dot, call, str, obj, binary, ternary, block, ret, union, typeRef, header, specifier, typeImported, values, types, literal, freeze } = codeKit(t, kinds);
 	const { api, grammar: self, portableSurface } = input;
 	const exportedTypes = (names: readonly string[], source: string) => {
 		const [first, ...rest] = names.map((name) => t.exportSpecifier({ name }));
@@ -73,9 +74,9 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 	const constant = (name: string, value: Expression, type?: TypeNode | Built<B['intersectionType']>) =>
 		exported(t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }), value })] }));
 	const language = typeRef(portableSurface === undefined ? 'Language' : 'PortableLanguage', api);
-	const hook = (name: string) => t.lookupType({ type: language, indexType: literal(name) });
+	const hook = (name: string) => t.lookupType({ objectType: language, indexType: literal(name) });
 	const imports = [
-		typeImported('@sittir/types', specifier('ApiSurface'), specifier('BuilderMode'), specifier('CreateEngineOptions'), t.importSpecifier.as({ name: 'Engine', alias: 'EngineOf' }), ...(portableSurface === undefined ? ['Language'] : ['PortableEngine', 'PortableEngineOptions', 'PortableLanguage']).map(specifier)),
+		typeImported('@sittir/types', specifier('ApiSurface'), specifier('BuilderMode'), specifier('CreateEngineOptions'), t.importSpecifier.as({ export: 'Engine', name: 'EngineOf' }), ...(portableSurface === undefined ? ['Language'] : ['PortableEngine', 'PortableEngineOptions', 'PortableLanguage']).map(specifier)),
 		types('./api.js', api),
 		values('@sittir/common/language', 'languageGuards'),
 		t.importStatement.clauseFrom({ importClause: t.importClause(t.namespaceImport(id(self))), source: str('./descriptor.js') }),
@@ -88,13 +89,13 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 		typeParameters: t.typeParameters(t.typeParameter({ name: 'M', constraint: t.constraint.extends('ApiSurface'), default: t.defaultType(literal('default')) })),
 		value: typeRef('EngineOf', api, 'M')
 	});
-	const kinds =
+	const kindsConstant =
 		portableSurface === undefined
 			? constant('kinds', id('TSKindId'))
 			: constant(
 					'kinds',
 					call(dot(id('Object'), 'freeze'), t.object(t.spreadElement(id('TSKindId')), t.pair({ key: 'portable', value: t.asExpression({ expression: dot(id('portable'), 'kinds'), type: 'PortableKinds' }) }))),
-					t.intersectionType({ left: t.typeQuery({ expression: id('TSKindId') }), right: t.objectType.curly({ members: [t.propertySignature({ readonly: true, name: 'portable', type: t.typeAnnotation('PortableKinds') })] }) })
+					t.andTypeExpression(t.typeQuery({ expression: id('TSKindId') }), t.objectType.curly({ members: [t.propertySignature({ readonly: true, name: 'portable', type: t.typeAnnotation('PortableKinds') })] }))
 				);
 	const shared =
 		portableSurface === undefined
@@ -105,7 +106,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 						body: t.parenthesizedExpression.sequence(obj([['portable', t.asExpression({ expression: call(id('portableGuardsOf'), id('language')), type: 'PortableIs' })]]))
 					})
 				];
-	const optionsOfApi = t.lookupType({ type: api, indexType: literal('options') });
+	const optionsOfApi = t.lookupType({ objectType: api, indexType: literal('options') });
 	const parameterOf = (name: string, constraint: TypeNode, otherwise?: TypeNode) =>
 		t.typeParameter({ const: true, name, constraint: t.constraint.extends(constraint), ...(otherwise === undefined ? {} : { default: t.defaultType(otherwise) }) });
 	const given = (type: TypeNode) => t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'options', type: t.typeAnnotation(type) })));
@@ -113,7 +114,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 	const promised = (type: TypeNode) => t.typeAnnotation(typeRef('Promise', type));
 	const throughCommon = (made: Expression, result?: TypeNode) =>
 		t.callExpressionCall({
-			function: dot(call(t.import, str('@sittir/common')), 'then'),
+			callee: dot(call(t.import, str('@sittir/common')), 'then'),
 			...(result === undefined ? {} : { typeArguments: t.typeArguments(result) }),
 			arguments: t.arguments(t.arrowFunction.parameter({ content: id('m'), body: made }))
 		});
@@ -127,7 +128,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 						t.arrowFunction.callSignature({
 							typeParameters: t.typeParameters(parameterOf('R', optionsOfApi), parameterOf('M', 'BuilderMode')),
 							parameters: maybe(typeRef('CreateEngineOptions', api, 'R', 'M')),
-							body: throughCommon(t.callExpressionCall({ function: dot(id('m'), 'createEngine'), typeArguments: t.typeArguments(api, 'R', 'M'), arguments: t.arguments(id(self), id('options')) }))
+							body: throughCommon(t.callExpressionCall({ callee: dot(id('m'), 'createEngine'), typeArguments: t.typeArguments(api, 'R', 'M'), arguments: t.arguments(id(self), id('options')) }))
 						}),
 						hook('createEngine')
 					)
@@ -171,8 +172,8 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 			exportedTypes(['CSTNode'], '@sittir/types'),
 			exported(engineType),
 			constant('name', str(self)),
-			constant('fileTypes', freeze(t.array(...input.fileTypes.map(str))), t.readonlyType(t.arrayType('string'))),
-			kinds,
+			constant('fileTypes', freeze(t.array(...input.fileTypes.map(str))), t.readonlyType(t.arrayType(kinds.StringKeyword))),
+			kindsConstant,
 			constant('is', call(id('languageGuards'), id('guardsWith'), id(self), ...shared)),
 			constant('load', t.arrowFunction.callSignature({ parameters: t.formalParameters(), body: call(dot(call(t.import, str('./api.js')), 'then'), t.arrowFunction.parameter({ content: id('m'), body: dot(id('m'), 'hooks') })) }), hook('load')),
 			...create,

@@ -188,14 +188,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between _lhs_expression, export_statement_equals_export on '=' resolved by AddConflict (default)",
+    "message": "conflict between _lhs_expression, export_statement_assignment on '=' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "_lhs_expression",
-          "export_statement_equals_export"
+          "export_statement_assignment"
         ]
       },
       "step": "default",
@@ -204,7 +204,7 @@
           "_lhs_expression"
         ],
         [
-          "export_statement_equals_export",
+          "export_statement_assignment",
           "export_statement"
         ]
       ],
@@ -215,7 +215,7 @@
         "lookahead": "'='",
         "interpretations": [
           "_lhs_expression",
-          "export_statement_equals_export"
+          "export_statement_assignment"
         ]
       }
     }
@@ -1863,14 +1863,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_expression, for_initializer_using_kind, _for_header_arm3_for_declaration on '[' resolved by AddConflict (default)",
+    "message": "conflict between primary_expression, for_initializer_disposable, _for_header_arm3_for_declaration on '[' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "primary_expression",
-          "for_initializer_using_kind",
+          "for_initializer_disposable",
           "_for_header_arm3_for_declaration"
         ]
       },
@@ -1880,7 +1880,7 @@
           "primary_expression"
         ],
         [
-          "for_initializer_using_kind",
+          "for_initializer_disposable",
           "_for_initializer"
         ],
         [
@@ -1896,8 +1896,8 @@
         "lookahead": "'['",
         "interpretations": [
           "primary_expression",
-          "for_initializer_using_kind",
-          "for_initializer_using_kind",
+          "for_initializer_disposable",
+          "for_initializer_disposable",
           "_for_header_arm3_for_declaration",
           "_for_header_arm3_for_declaration"
         ]
@@ -3217,7 +3217,7 @@
     "code": "accessor-class-clash",
     "severity": "warning",
     "canProceed": true,
-    "message": "accessor 'declarators' holds list (variable_declaration, lexical_declaration, using_declaration, for_initializer_let_const_kind, for_initializer_var_kind, for_initializer_using_kind); single (for_declaration_var_kind, for_declaration_let_const_kind, for_declaration_using_kind); rename the choice side, or name the slot for what it holds",
+    "message": "accessor 'declarators' holds list (variable_declaration, lexical_declaration, using_declaration, for_initializer_block_scoped, for_initializer_function_scoped, for_initializer_disposable); single (for_declaration_function_scoped, for_declaration_block_scoped, for_declaration_disposable); rename the choice side, or name the slot for what it holds",
     "details": {
       "name": "declarators",
       "classes": {
@@ -3225,14 +3225,14 @@
           "variable_declaration",
           "lexical_declaration",
           "using_declaration",
-          "for_initializer_let_const_kind",
-          "for_initializer_var_kind",
-          "for_initializer_using_kind"
+          "for_initializer_block_scoped",
+          "for_initializer_function_scoped",
+          "for_initializer_disposable"
         ],
         "single": [
-          "for_declaration_var_kind",
-          "for_declaration_let_const_kind",
-          "for_declaration_using_kind"
+          "for_declaration_function_scoped",
+          "for_declaration_block_scoped",
+          "for_declaration_disposable"
         ]
       }
     }

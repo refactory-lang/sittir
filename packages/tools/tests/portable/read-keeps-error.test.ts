@@ -26,7 +26,7 @@ const ROWS: readonly (readonly [Grammar, string, number])[] = [
 	['rust', 'fn f() {\n    let y = &mut @ x;\n}\n', rust.kinds.Identifier],
 	['rust', 'fn f() {\n    let y = &raw mut @ x;\n}\n', rust.kinds.Identifier],
 	['rust', 'extern crate @ foo;\n', rust.kinds.Identifier],
-	['rust', 'fn f(x: *mut @ u8) {}\n', rust.kinds.PointerTypeMut],
+	['rust', 'fn f(x: *mut @ u8) {}\n', rust.kinds.PointerTypeMutable],
 	['rust', 'pub(@ crate) fn f() {}\n', rust.kinds.FunctionItem],
 	['typescript', "let x = import @ ('a');\n", typescript.kinds.CallExpressionCall],
 	['typescript', 'let x = a ?. @ b;\n', typescript.kinds.MemberExpression],

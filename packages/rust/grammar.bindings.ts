@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "d815b941d24f333b72fe629e50ef74782883f752bcbcbe3fb2a97d8c9bc428f2";
+export const hash = "1578654000f3ae0333ad7aea18a8d1a1a15c52a8626fca241ee65c4a47a84868";
 
 export const renames = {
 	source_file: "file",
@@ -94,7 +94,7 @@ export const renames = {
 	parenthesized_type: "parenthesized_type_expression",
 	unit_type: "unit_type_expression",
 	never_type: "never_primitive_type",
-	function_type_trait_form: "function_type_expression",
+	function_type_trait: "function_type_expression",
 	bounded_type: "bare_dynamic_type",
 	char_literal: "character_literal",
 	escape_sequence: "escape_string_literal",
@@ -109,7 +109,7 @@ export const renames = {
 	lifetime: "lifetime_identifier",
 	label: "label_identifier",
 	self: "receiver_identifier",
-	visibility_modifier_pub: "public_visibility_modifier",
+	visibility_modifier_public: "public_visibility_modifier",
 	line_comment_regular: "text_comment"
 };
 
@@ -134,16 +134,16 @@ export default grammar(
 			let_declaration: { "2": field("name") },
 			macro_invocation: { "0": field("callee") },
 			macro_rule: { "0": field("matcher"), "2": field("transcriber") },
-			match_arm_block_ending: { "3": field("body") },
-			match_arm_with_comma: { "3/0": field("body") },
+			match_arm_block: { "3": field("body") },
+			match_arm_expression: { "3/0": field("body") },
 			match_expression: { "1": field("subject") },
 			mut_pattern: { "0": field("mutable") },
-			pointer_type_mut: { "1": field("writable") },
+			pointer_type_mutable: { "1": field("writable") },
 			ref_pattern: { "0": field("by_reference"), "1/0/0": field("exclusive") },
 			reference_expression_bare: { "1": field("argument") },
-			reference_expression_mut: { "1": field("exclusive"), "2": field("argument") },
-			reference_expression_raw_const: { "1/0": field("raw"), "2": field("argument") },
-			reference_expression_raw_mut: { "1/0": field("raw"), "1/1": field("writable"), "2": field("argument") },
+			reference_expression_mutable: { "1": field("exclusive"), "2": field("argument") },
+			reference_expression_raw: { "1/0": field("raw"), "2": field("argument") },
+			reference_expression_raw_mutable: { "1/0": field("raw"), "1/1": field("writable"), "2": field("argument") },
 			reference_pattern: { "1/0": field("exclusive") },
 			reference_type: { "2/0": field("exclusive") },
 			scoped_identifier: [{ "0": field("qualifier") }, { ".": merge("qualified_identifier", ["scoped_identifier", "scoped_type_identifier", "scoped_type_identifier_in_expression_position"]) }],

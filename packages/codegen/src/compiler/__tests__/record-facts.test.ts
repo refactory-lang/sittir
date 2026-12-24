@@ -26,7 +26,7 @@ describe("the record's facts, on the compiled python model", () => {
 	it('says a text builds the wrapper that takes it, not the leaf the wrapper holds', () => {
 		const [content] = storageNodeOf(python.nodeMap.nodes.get('case_pattern')!).slots;
 		expect(python.nodeMap.nodes.get('_simple_pattern')!.textLeavesThrough).toContain('wildcard_pattern');
-		expect(slotTextKinds(content!, new Set(['wildcard_pattern']), python.nodeMap)).toEqual({ leaves: ['_simple_pattern'], keywords: [], arm: undefined });
+		expect(slotTextKinds(content!, new Set(['wildcard_pattern']), python.nodeMap)).toEqual({ leaves: ['_simple_pattern'], keywords: [], arm: undefined, leafArms: [] });
 	});
 
 	it('holds a list\'s default delimiter on the list', () => {

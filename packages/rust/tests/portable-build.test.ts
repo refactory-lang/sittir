@@ -74,7 +74,7 @@ describe('the portable build through the strict table', () => {
 	});
 
 	it('builds a struct with fields as the brace form, and one without as the unit form', () => {
-		expect((runtime.build({ $path: 'declaration.type.struct', name: 'S', fields: [] }) as Node).$type).toBe(rust.kinds.StructItemBrace);
+		expect((runtime.build({ $path: 'declaration.type.struct', name: 'S', fields: [] }) as Node).$type).toBe(rust.kinds.StructItemNamed);
 		expect((runtime.build({ $path: 'declaration.type.struct', name: 'S' }) as Node).$type).toBe(rust.kinds.StructItemUnit);
 	});
 

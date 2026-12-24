@@ -104,6 +104,14 @@ function configOf(value: PinnedNode, rows: readonly SlotRow[], surface: Surface)
 	return config;
 }
 
+export function rebuiltItem(source: string, rendered: () => string): RebuiltFileItem {
+	try {
+		return { source, result: { rendered: rendered() } };
+	} catch (error) {
+		return { source, result: { refused: error instanceof Error ? error.message.split('\n', 1).join('') : String(error) } };
+	}
+}
+
 export async function rebuildFileInProcess({ language, source }: RebuildFileInput): Promise<RebuiltFileItem[]> {
 	const surface = await surfaceOf(language, source);
 	const root = surface.engine.parse(source, { depth: Infinity, errors: 'throw' });
@@ -113,10 +121,6 @@ export async function rebuildFileInProcess({ language, source }: RebuildFileInpu
 	});
 	return items.map((item) => {
 		const text = isNode(item) ? surface.slice(surface.spanOf(item) ?? { start: 0, end: 0 }) : String(item);
-		try {
-			return { source: text, result: { rendered: String(surface.engine.render(rebuild(item, surface))) } };
-		} catch (error) {
-			return { source: text, result: { refused: error instanceof Error ? error.message.split('\n', 1).join('') : String(error) } };
-		}
+		return rebuiltItem(text, () => String(surface.engine.render(rebuild(item, surface))));
 	});
 }

@@ -124,7 +124,7 @@ export async function extractParityFixtures(grammar: string): Promise<ExtractRes
 	// counts as covered when ANY of the following is in the corpus:
 	//   - the parent kind itself (`visibility_modifier`)
 	//   - a variant-child synthesized via variant() adoption
-	//     (`_visibility_modifier_pub`, `_visibility_modifier_pub_in_path`, …)
+	//     (`_visibility_modifier_public`, `_visibility_modifier_public_scope_path`, …)
 	// Spec 013's variant() work means FR-011 exception parents often
 	// never render standalone post-adoption — their render path is
 	// always through a variant child. Accepting either satisfies the

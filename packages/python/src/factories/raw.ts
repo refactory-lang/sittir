@@ -171,16 +171,16 @@ export const buildEscapeSequenceSimple = dispatched(() => backend().buildEscapeS
 export const buildEscapeSequenceNamed = dispatched(() => backend().buildEscapeSequenceNamed);
 export const buildLineContinuationNewline = dispatched(() => backend().buildLineContinuationNewline);
 export const buildSimplePatternNegative = dispatched(() => backend().buildSimplePatternNegative);
-export const buildExceptClauseExceptionAs = dispatched(() => backend().buildExceptClauseExceptionAs);
+export const buildExceptClauseExceptionNamed = dispatched(() => backend().buildExceptClauseExceptionNamed);
 export const buildExceptClauseExceptionList = dispatched(() => backend().buildExceptClauseExceptionList);
 export const buildExceptClauseException = dispatched(() => backend().buildExceptClauseException);
 export const buildParenthesizedImportList = dispatched(() => backend().buildParenthesizedImportList);
-export const buildAssignmentEq = dispatched(() => backend().buildAssignmentEq);
-export const buildAssignmentType = dispatched(() => backend().buildAssignmentType);
+export const buildAssignmentUntyped = dispatched(() => backend().buildAssignmentUntyped);
+export const buildAssignmentUninitialized = dispatched(() => backend().buildAssignmentUninitialized);
 export const buildAssignmentTyped = dispatched(() => backend().buildAssignmentTyped);
 export const buildExpressionStatementTuple = dispatched(() => backend().buildExpressionStatementTuple);
 export const buildWithClauseBare = dispatched(() => backend().buildWithClauseBare);
-export const buildWithClauseParen = dispatched(() => backend().buildWithClauseParen);
+export const buildWithClauseParenthesized = dispatched(() => backend().buildWithClauseParenthesized);
 export const buildSuiteInline = dispatched(() => backend().buildSuiteInline);
 export const buildSuiteBlock = dispatched(() => backend().buildSuiteBlock);
 export const buildSuiteEmpty = dispatched(() => backend().buildSuiteEmpty);
@@ -385,16 +385,16 @@ export const _factoryMap = {
 	escape_sequence_named: buildEscapeSequenceNamed,
 	line_continuation_newline: buildLineContinuationNewline,
 	simple_pattern_negative: buildSimplePatternNegative,
-	except_clause_exception_as: buildExceptClauseExceptionAs,
+	except_clause_exception_named: buildExceptClauseExceptionNamed,
 	except_clause_exception_list: buildExceptClauseExceptionList,
 	except_clause_exception: buildExceptClauseException,
 	parenthesized_import_list: buildParenthesizedImportList,
-	assignment_eq: buildAssignmentEq,
-	assignment_type: buildAssignmentType,
+	assignment_untyped: buildAssignmentUntyped,
+	assignment_uninitialized: buildAssignmentUninitialized,
 	assignment_typed: buildAssignmentTyped,
 	expression_statement_tuple: buildExpressionStatementTuple,
 	with_clause_bare: buildWithClauseBare,
-	with_clause_paren: buildWithClauseParen,
+	with_clause_parenthesized: buildWithClauseParenthesized,
 	suite_inline: buildSuiteInline,
 	suite_block: buildSuiteBlock,
 	suite_empty: buildSuiteEmpty,
