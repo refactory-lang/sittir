@@ -14,6 +14,12 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		expect(String(build.parametersElementsReceiver({ content: build.selfParameter(), parametersElementsReceiverGroup: parameter }))).toBe('self, x: T');
 	});
 
+	it('reads a text as its leaf, and puts it where a node of that leaf goes', () => {
+		const made = build.typeParameters('T');
+		expect(String(made)).toBe('<T>');
+		expect(made.$render().toString()).toBe(build.typeParameters(build.typeParameter({ name: 'T' })).$render().toString());
+	});
+
 	it('takes no list node inside an array of its items', () => {
 		const items = build.tupleExpressionElements('a', 'b');
 		// @ts-expect-error an array holds the items themselves
