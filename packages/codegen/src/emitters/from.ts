@@ -1633,7 +1633,27 @@ function emitArmHelpers(lines: string[], nodeMap: NodeMap, kindEntries: readonly
 	lines.push('}', '');
 }
 
+function emitPlaceKindHelper(lines: string[]): void {
+	lines.push('function _placeKind(v: unknown, kindId: number, leafKinds: readonly string[], branchKinds: readonly string[], defaultArm: string | undefined): unknown {');
+	lines.push('  const kindName = KIND_NAMES.get(kindId);');
+	lines.push(
+		'  if (kindName !== undefined && (leafKinds.includes(kindName) || branchKinds.includes(kindName) || (_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))) return v;'
+	);
+	lines.push('  const alone = branchKinds.filter((b) => _takesAlone(b, kindName));');
+	lines.push('  const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);');
+	lines.push('  const arm = arms.length <= 1 ? arms[0] : (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ?? (defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));');
+	lines.push('  if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);');
+	lines.push('  if (arms.length > 1 && !isNodeValue(v)) {');
+	lines.push(
+		'    throw new Error(`_resolveOne: a bare ${kindName ?? kindId} fits more than one arm: [${arms.join(", ")}]; name the arm explicitly`);'
+	);
+	lines.push('  }');
+	lines.push('  return undefined;');
+	lines.push('}', '');
+}
+
 function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
+	emitPlaceKindHelper(lines);
 	lines.push('function _resolveOne<T>(');
 	lines.push('  v: _LooseFieldInput,');
 	lines.push('  leafKinds: readonly string[],');
@@ -1647,27 +1667,16 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push(
 		'  const kindId = isNodeValue(v) ? v.$type : typeof v === "number" && _KIND_ID_STORED.has(v) ? v : undefined;'
 	);
-	// A value that already names its own kind (UntypedNode, or a stored kind-id)
-	// goes in as it is where the slot admits that kind. Otherwise one arm is
-	// chosen for it: the only one that writes nothing around it, else the
-	// only one that takes it, else the declared default.
 	lines.push('  if (typeof kindId === "number") {');
-	lines.push('    const kindName = KIND_NAMES.get(kindId);');
-	lines.push(
-		'    if (kindName !== undefined && (leafKinds.includes(kindName) || branchKinds.includes(kindName) || (_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))) return v as Admit<T>;'
-	);
-	lines.push('    const alone = branchKinds.filter((b) => _takesAlone(b, kindName));');
-	lines.push('    const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);');
-	lines.push('    const arm = arms.length <= 1 ? arms[0] : (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ?? (defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));');
-	lines.push('    if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v) as Admit<T>;');
-	lines.push('    if (isNodeValue(v)) return v as Admit<T>;');
-	lines.push('    if (arms.length > 1) {');
-	lines.push(
-		'      throw new Error(`_resolveOne: a bare ${kindName ?? kindId} fits more than one arm: [${arms.join(", ")}]; name the arm explicitly`);'
-	);
-	lines.push('    }');
+	lines.push('    const placed = _placeKind(v, kindId, leafKinds, branchKinds, defaultArm);');
+	lines.push('    if (placed !== undefined || isNodeValue(v)) return (placed ?? v) as Admit<T>;');
 	lines.push('  }');
-	if (resolvesScalars) emitScalarFallthrough(lines);
+	if (resolvesScalars) {
+		lines.push('  if (typeof v === "boolean" || typeof v === "number" || typeof v === "bigint") {');
+		lines.push('    const scalar = _resolveScalar(v);');
+		lines.push('    if (scalar !== undefined) return (_placeKind(scalar, isNodeValue(scalar) ? scalar.$type : scalar, leafKinds, branchKinds, defaultArm) ?? scalar) as Admit<T>;');
+		lines.push('  }');
+	}
 	lines.push('  if (typeof v === "string") {');
 	lines.push('    const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);');
 	lines.push('    if (leaf !== undefined) return leaf as Admit<T>;');

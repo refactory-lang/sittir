@@ -44,6 +44,8 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 	it('reads a name in a pattern as a constant, as the parser does', () => {
 		const test = build.isPatternExpression({ expression: 'x', pattern: build.identifier('A') });
 		expect(structure(test)).toEqual(structure(build.isPatternExpression({ expression: 'x', pattern: build.constantPattern('A') })));
+		expect(structure(build.isPatternExpression({ expression: 'x', pattern: 1 }))).toEqual(structure(build.isPatternExpression({ expression: 'x', pattern: '1' })));
+		expect(String(build.isPatternExpression({ expression: 'x', pattern: true }))).toBe('x is true');
 	});
 
 	it('gives the only kind a slot holds whatever its own slot takes', () => {

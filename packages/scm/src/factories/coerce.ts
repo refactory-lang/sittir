@@ -330,6 +330,37 @@ function _armOfText(
 	return undefined;
 }
 
+function _placeKind(
+	v: unknown,
+	kindId: number,
+	leafKinds: readonly string[],
+	branchKinds: readonly string[],
+	defaultArm: string | undefined
+): unknown {
+	const kindName = KIND_NAMES.get(kindId);
+	if (
+		kindName !== undefined &&
+		(leafKinds.includes(kindName) ||
+			branchKinds.includes(kindName) ||
+			(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))
+	)
+		return v;
+	const alone = branchKinds.filter((b) => _takesAlone(b, kindName));
+	const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
+	const arm =
+		arms.length <= 1
+			? arms[0]
+			: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
+				(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
+	if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);
+	if (arms.length > 1 && !isNodeValue(v)) {
+		throw new Error(
+			`_resolveOne: a bare ${kindName ?? kindId} fits more than one arm: [${arms.join(', ')}]; name the arm explicitly`
+		);
+	}
+	return undefined;
+}
+
 function _resolveOne<T>(
 	v: _LooseFieldInput,
 	leafKinds: readonly string[],
@@ -342,28 +373,8 @@ function _resolveOne<T>(
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
 	if (typeof kindId === 'number') {
-		const kindName = KIND_NAMES.get(kindId);
-		if (
-			kindName !== undefined &&
-			(leafKinds.includes(kindName) ||
-				branchKinds.includes(kindName) ||
-				(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))
-		)
-			return v as Admit<T>;
-		const alone = branchKinds.filter((b) => _takesAlone(b, kindName));
-		const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
-		const arm =
-			arms.length <= 1
-				? arms[0]
-				: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
-					(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
-		if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v) as Admit<T>;
-		if (isNodeValue(v)) return v as Admit<T>;
-		if (arms.length > 1) {
-			throw new Error(
-				`_resolveOne: a bare ${kindName ?? kindId} fits more than one arm: [${arms.join(', ')}]; name the arm explicitly`
-			);
-		}
+		const placed = _placeKind(v, kindId, leafKinds, branchKinds, defaultArm);
+		if (placed !== undefined || isNodeValue(v)) return (placed ?? v) as Admit<T>;
 	}
 	if (typeof v === 'string') {
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);

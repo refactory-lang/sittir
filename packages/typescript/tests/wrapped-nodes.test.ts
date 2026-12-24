@@ -40,7 +40,7 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		expect(String(build.classBody(method)).replace(/\s+/g, ' ')).toBe('{ m() {} }');
 	});
 
-	it('makes a statement of an expression, and of a text', () => {
+	it('makes a statement of an expression, of a text, and of a number or boolean', () => {
 		const call = build.callExpression.call({ callee: 'f', arguments: [] });
 		const statement = build.expressionStatement(call);
 		const condition = build.parenthesizedExpression.typed({ expression: 'c' });
@@ -52,6 +52,7 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		void (() => branch.$with.consequence(call));
 		expect(structure(build.statementBlock(call))).toEqual(structure(build.statementBlock(statement)));
 		expect(structure(build.statementBlock('x'))).toEqual(structure(build.statementBlock(build.expressionStatement('x'))));
+		expect(structure(build.statementBlock(1, true))).toEqual(structure(build.statementBlock(build.expressionStatement(1), build.expressionStatement(true))));
 		// @ts-expect-error a statement is no list, so an array is not one
 		expect(() => build.ifStatement({ condition, consequence: [call] })).toThrow();
 	});
