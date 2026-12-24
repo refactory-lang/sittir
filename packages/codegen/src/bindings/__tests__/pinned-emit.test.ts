@@ -1153,7 +1153,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain("if (input.body === undefined) return b.functionDefinition({ body: b.suiteBlock(b.expressionStatement(input.doc === undefined ? missing('declaration.function.doc') : declaration_function$1_doc(input.doc))) });");
 		expect(text).toContain('return literal_string$5(value);');
 		expect(text).toContain('if (seated(value, [5])) return value;');
-		expect(text).toContain("throw noFormBuildsError('g', 'declaration.function', input, []);");
+		expect(text).toContain("throw noFormBuildsError('python', 'declaration.function', input, []);");
 	}, 60_000);
 
 	it.each([

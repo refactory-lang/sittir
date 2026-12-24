@@ -720,7 +720,7 @@ describe('a required list slot that holds one item', () => {
 		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
 		const render = (node: unknown): string => engine.render(node as never).toString();
 		expect(() => render(runtime.build(emptied))).toThrow('portable build: clause.case.switch: labels requires at least one element');
-		expect(() => render((functionAt(generated, 'clause.case.switch') as PathFunction)(emptied))).toThrow(/^clause\.case\.switch: /);
+		expect(() => render((functionAt(generated, 'clause.case.switch') as PathFunction)(emptied))).toThrow('no typescript form of clause.case.switch builds this structure (slots labels, statements)');
 	});
 });
 
