@@ -384,7 +384,7 @@ const IMPLEMENTATION_PRODUCTION =
 
 const FOREIGN_MOD_BODY_WITNESSES = [
 	{
-		text: 'extern "C";\n',
+		text: 'mod m { extern "C"; }\n',
 		form: [{ symbol: 'extern_modifier' }, ';'],
 		kind: 'foreign_mod_item',
 		production: 'Rust Reference ExternBlock: `unsafe? extern Abi? { … }`, whose braces are required (rustc: expected `{}`, found `;`)'
