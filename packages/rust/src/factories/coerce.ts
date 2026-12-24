@@ -266,6 +266,9 @@ const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 		'wildcard_pattern'
 	]
 };
+const _isTextOf = (entry: _LeafEntry, v: string): boolean =>
+	entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true;
+
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
@@ -280,7 +283,7 @@ function _resolveBareText(
 			: kinds.find((k) => _ENVELOPE_TEXT_LEAVES[k]?.includes(kind) === true && _isFromKind(k));
 		if (!direct && envelope === undefined) continue;
 		const entry = _leafRegistry[kind]!;
-		if (!(entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true)) continue;
+		if (!_isTextOf(entry, v)) continue;
 		if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);
 		return refused === undefined || entry.word === undefined
 			? entry.factory(v)
@@ -293,12 +296,19 @@ function _isFromKind(k: string): k is keyof _FromMap {
 	return k in _fromMap;
 }
 
+const _buildsFrom = (kind: string): boolean => _isFromKind(kind) || kind in _fromOptioned;
+
 function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 	const name = typeof tag === 'number' ? KIND_NAMES.get(tag) : undefined;
 	if (
 		name !== undefined &&
-		(_isFromKind(name) || name in _fromOptioned) &&
-		candidates.some((c) => c === name || _BARE_ACCEPTS[c]?.has(tag as number))
+		_buildsFrom(name) &&
+		candidates.some(
+			(c) =>
+				c === name ||
+				_BARE_ACCEPTS[c]?.has(tag as number) ||
+				(candidates.length === 1 ? _takesBare(c, name) : _takesAlone(c, name))
+		)
 	)
 		return name;
 	throw new Error(`the $type tag ${JSON.stringify(tag)} is not a kind id of [${candidates.join(', ')}]`);
@@ -333,8 +343,9 @@ function _isConfigBag(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
-	if (!_isConfigBag(rest) || !('$type' in rest)) return rest;
+function _builderInput(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
+	if (!_isConfigBag(rest)) return _asContent(kind, rest);
+	if (!('$type' in rest)) return rest;
 	const { $type: _tag, ...slots } = rest;
 	for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];
 	return slots;
@@ -344,7 +355,7 @@ function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object
 	const optioned = _fromOptioned[kind];
 	if (optioned === undefined)
 		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
-	return optioned(_untagged(kind, rest), options);
+	return optioned(_builderInput(kind, rest), options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -360,10 +371,10 @@ function _resolveByKind<K extends keyof _FromMap>(
 	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
 		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
+	if (!(kind in _leafRegistry) || !config) return fn(_builderInput(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "\u2026" }`);
-	return fn(_untagged(kind, rest));
+	return fn(_builderInput(kind, rest));
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -826,6 +837,585 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	139: ['_token_keywords'],
 	140: ['_token_keywords']
 };
+function _takesAlone(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'expression_statement':
+			switch (kind) {
+				case 'async_block':
+				case 'block':
+				case 'const_block':
+				case 'expression_statement_with_semi':
+				case 'for_expression':
+				case 'gen_block':
+				case 'if_expression':
+				case 'loop_expression':
+				case 'match_expression':
+				case 'try_block':
+				case 'unsafe_block':
+				case 'while_expression':
+					return true;
+			}
+			return false;
+		case 'non_special_token':
+			switch (kind) {
+				case '_token_keywords':
+				case 'amp':
+				case 'amp_amp':
+				case 'amp_eq':
+				case 'as_keyword':
+				case 'async_keyword':
+				case 'at':
+				case 'await_keyword':
+				case 'bang':
+				case 'bang_eq':
+				case 'boolean_literal':
+				case 'break_keyword':
+				case 'caret':
+				case 'caret_eq':
+				case 'char_literal_empty':
+				case 'char_literal_escaped_hex':
+				case 'char_literal_escaped_simple':
+				case 'char_literal_escaped_unicode_braced':
+				case 'char_literal_escaped_unicode_fixed':
+				case 'char_literal_plain':
+				case 'colon':
+				case 'colon_colon':
+				case 'comma':
+				case 'const_keyword':
+				case 'continue_keyword':
+				case 'crate':
+				case 'dash':
+				case 'dash_eq':
+				case 'dash_gt':
+				case 'default_keyword':
+				case 'dot':
+				case 'dot_dot':
+				case 'dot_dot_dot':
+				case 'dot_dot_eq':
+				case 'enum_keyword':
+				case 'eq':
+				case 'eq_eq':
+				case 'eq_gt':
+				case 'false_keyword':
+				case 'float_literal':
+				case 'fn_keyword':
+				case 'for_keyword':
+				case 'gen_keyword':
+				case 'gt':
+				case 'gt_eq':
+				case 'gt_gt':
+				case 'gt_gt_eq':
+				case 'identifier':
+				case 'if_keyword':
+				case 'impl_keyword':
+				case 'integer_literal_binary':
+				case 'integer_literal_decimal':
+				case 'integer_literal_hex':
+				case 'integer_literal_octal':
+				case 'let_keyword':
+				case 'loop_keyword':
+				case 'lt':
+				case 'lt_eq':
+				case 'lt_lt':
+				case 'lt_lt_eq':
+				case 'match_keyword':
+				case 'mod_keyword':
+				case 'mutable_specifier':
+				case 'percent':
+				case 'percent_eq':
+				case 'pipe':
+				case 'pipe_eq':
+				case 'pipe_pipe':
+				case 'plus':
+				case 'plus_eq':
+				case 'pound':
+				case 'pub_keyword':
+				case 'qmark':
+				case 'raw_string_literal':
+				case 'return_keyword':
+				case 'self':
+				case 'semi':
+				case 'slash':
+				case 'slash_eq':
+				case 'squote':
+				case 'star':
+				case 'star_eq':
+				case 'static_keyword':
+				case 'string_literal':
+				case 'struct_keyword':
+				case 'super':
+				case 'token_tree_punctuation':
+				case 'trait_keyword':
+				case 'true_keyword':
+				case 'type_keyword':
+				case 'underscore':
+				case 'union_keyword':
+				case 'unsafe_keyword':
+				case 'use_keyword':
+				case 'where_keyword':
+				case 'while_keyword':
+					return true;
+			}
+			return false;
+		case 'attribute':
+			switch (kind) {
+				case 'crate':
+				case 'identifier':
+				case 'qualified_identifier':
+				case 'self_module':
+				case 'super':
+					return true;
+			}
+			return false;
+		case 'enum_variant':
+		case 'type_parameter':
+		case 'shorthand_field_initializer':
+		case 'field_pattern_shorthand':
+			switch (kind) {
+				case 'identifier':
+					return true;
+			}
+			return false;
+		case 'lifetime_parameter':
+			switch (kind) {
+				case 'lifetime':
+					return true;
+			}
+			return false;
+		case 'bounded_type':
+			switch (kind) {
+				case 'bounded_type_elements':
+					return true;
+			}
+			return false;
+		case 'match_pattern':
+		case 'closure_parameter':
+			switch (kind) {
+				case 'boolean_literal':
+				case 'captured_pattern':
+				case 'char_literal_empty':
+				case 'char_literal_escaped_hex':
+				case 'char_literal_escaped_simple':
+				case 'char_literal_escaped_unicode_braced':
+				case 'char_literal_escaped_unicode_fixed':
+				case 'char_literal_plain':
+				case 'const_pattern':
+				case 'false_keyword':
+				case 'float_literal':
+				case 'generic_pattern':
+				case 'identifier':
+				case 'integer_literal_binary':
+				case 'integer_literal_decimal':
+				case 'integer_literal_hex':
+				case 'integer_literal_octal':
+				case 'macro_pattern':
+				case 'mut_pattern':
+				case 'negative_literal':
+				case 'or_pattern_elements':
+				case 'or_pattern_list':
+				case 'or_pattern_prefix':
+				case 'parenthesized_pattern':
+				case 'qualified_identifier':
+				case 'range_pattern_bounded':
+				case 'range_pattern_lower_bounded':
+				case 'range_pattern_upper_bounded':
+				case 'raw_string_literal':
+				case 'ref_pattern':
+				case 'reference_pattern':
+				case 'remaining_field_pattern':
+				case 'slice_pattern':
+				case 'string_literal':
+				case 'struct_pattern':
+				case 'true_keyword':
+				case 'tuple_pattern':
+				case 'tuple_struct_pattern':
+				case 'wildcard_pattern':
+					return true;
+			}
+			return false;
+		case 'parameters_elements':
+			switch (kind) {
+				case 'abstract_type':
+				case 'array_type':
+				case 'attributed_parameter':
+				case 'bool_keyword':
+				case 'bounded_type':
+				case 'bounded_type_elements':
+				case 'char_keyword':
+				case 'dynamic_type':
+				case 'f32_keyword':
+				case 'f64_keyword':
+				case 'function_type_fn_form':
+				case 'function_type_trait_form':
+				case 'generic_type':
+				case 'i128_keyword':
+				case 'i16_keyword':
+				case 'i32_keyword':
+				case 'i64_keyword':
+				case 'i8_keyword':
+				case 'identifier':
+				case 'isize_keyword':
+				case 'macro_type':
+				case 'never_type':
+				case 'parameter':
+				case 'parenthesized_type':
+				case 'pointer_type_const':
+				case 'pointer_type_mut':
+				case 'primitive_type':
+				case 'qualified_identifier':
+				case 'reference_type':
+				case 'slice_type':
+				case 'str_keyword':
+				case 'tuple_type':
+				case 'u128_keyword':
+				case 'u16_keyword':
+				case 'u32_keyword':
+				case 'u64_keyword':
+				case 'u8_keyword':
+				case 'unit_type':
+				case 'usize_keyword':
+				case 'variadic_parameter':
+					return true;
+			}
+			return false;
+		case 'attributed_field_declaration':
+			switch (kind) {
+				case 'field_declaration':
+					return true;
+			}
+			return false;
+		case 'attributed_enum_variant':
+			switch (kind) {
+				case 'enum_variant':
+				case 'identifier':
+					return true;
+			}
+			return false;
+		case 'attributed_parameter':
+			switch (kind) {
+				case 'abstract_type':
+				case 'array_type':
+				case 'bool_keyword':
+				case 'bounded_type':
+				case 'bounded_type_elements':
+				case 'char_keyword':
+				case 'dynamic_type':
+				case 'f32_keyword':
+				case 'f64_keyword':
+				case 'function_type_fn_form':
+				case 'function_type_trait_form':
+				case 'generic_type':
+				case 'i128_keyword':
+				case 'i16_keyword':
+				case 'i32_keyword':
+				case 'i64_keyword':
+				case 'i8_keyword':
+				case 'identifier':
+				case 'isize_keyword':
+				case 'macro_type':
+				case 'never_type':
+				case 'parameter':
+				case 'parenthesized_type':
+				case 'pointer_type_const':
+				case 'pointer_type_mut':
+				case 'primitive_type':
+				case 'qualified_identifier':
+				case 'reference_type':
+				case 'slice_type':
+				case 'str_keyword':
+				case 'tuple_type':
+				case 'u128_keyword':
+				case 'u16_keyword':
+				case 'u32_keyword':
+				case 'u64_keyword':
+				case 'u8_keyword':
+				case 'unit_type':
+				case 'usize_keyword':
+				case 'variadic_parameter':
+					return true;
+			}
+			return false;
+		case 'argument':
+			switch (kind) {
+				case 'array_expression_list':
+				case 'array_expression_repeat':
+				case 'assignment_expression':
+				case 'async_block':
+				case 'await_expression':
+				case 'binary_expression':
+				case 'block':
+				case 'boolean_literal':
+				case 'break_expression':
+				case 'call_expression':
+				case 'char_literal_empty':
+				case 'char_literal_escaped_hex':
+				case 'char_literal_escaped_simple':
+				case 'char_literal_escaped_unicode_braced':
+				case 'char_literal_escaped_unicode_fixed':
+				case 'char_literal_plain':
+				case 'closure_expression_block':
+				case 'closure_expression_expr':
+				case 'compound_assignment_expr':
+				case 'const_block':
+				case 'continue_expression':
+				case 'false_keyword':
+				case 'field_expression':
+				case 'float_literal':
+				case 'for_expression':
+				case 'gen_block':
+				case 'generic_function':
+				case 'identifier':
+				case 'if_expression':
+				case 'index_expression':
+				case 'integer_literal_binary':
+				case 'integer_literal_decimal':
+				case 'integer_literal_hex':
+				case 'integer_literal_octal':
+				case 'loop_expression':
+				case 'macro_invocation':
+				case 'match_expression':
+				case 'parenthesized_expression':
+				case 'qualified_identifier':
+				case 'range_expression_bounded':
+				case 'range_expression_lower_bounded':
+				case 'range_expression_unbounded':
+				case 'range_expression_upper_bounded':
+				case 'raw_string_literal':
+				case 'reference_expression_bare':
+				case 'reference_expression_mut':
+				case 'reference_expression_raw_const':
+				case 'reference_expression_raw_mut':
+				case 'return_expression':
+				case 'self':
+				case 'string_literal':
+				case 'struct_expression':
+				case 'true_keyword':
+				case 'try_block':
+				case 'try_expression':
+				case 'tuple_expression':
+				case 'type_cast_expression':
+				case 'unary_expression':
+				case 'unit_expression':
+				case 'unsafe_block':
+				case 'while_expression':
+				case 'yield_expression':
+					return true;
+			}
+			return false;
+		case 'attributed_ordered_field':
+			switch (kind) {
+				case 'abstract_type':
+				case 'array_type':
+				case 'bool_keyword':
+				case 'bounded_type':
+				case 'bounded_type_elements':
+				case 'char_keyword':
+				case 'dynamic_type':
+				case 'f32_keyword':
+				case 'f64_keyword':
+				case 'function_type_fn_form':
+				case 'function_type_trait_form':
+				case 'generic_type':
+				case 'i128_keyword':
+				case 'i16_keyword':
+				case 'i32_keyword':
+				case 'i64_keyword':
+				case 'i8_keyword':
+				case 'identifier':
+				case 'isize_keyword':
+				case 'macro_type':
+				case 'never_type':
+				case 'parenthesized_type':
+				case 'pointer_type_const':
+				case 'pointer_type_mut':
+				case 'primitive_type':
+				case 'qualified_identifier':
+				case 'reference_type':
+				case 'slice_type':
+				case 'str_keyword':
+				case 'tuple_type':
+				case 'u128_keyword':
+				case 'u16_keyword':
+				case 'u32_keyword':
+				case 'u64_keyword':
+				case 'u8_keyword':
+				case 'unit_type':
+				case 'usize_keyword':
+					return true;
+			}
+			return false;
+		case 'type_argument':
+			switch (kind) {
+				case 'abstract_type':
+				case 'array_type':
+				case 'block':
+				case 'bool_keyword':
+				case 'boolean_literal':
+				case 'bounded_type':
+				case 'bounded_type_elements':
+				case 'char_keyword':
+				case 'char_literal_empty':
+				case 'char_literal_escaped_hex':
+				case 'char_literal_escaped_simple':
+				case 'char_literal_escaped_unicode_braced':
+				case 'char_literal_escaped_unicode_fixed':
+				case 'char_literal_plain':
+				case 'dynamic_type':
+				case 'f32_keyword':
+				case 'f64_keyword':
+				case 'false_keyword':
+				case 'float_literal':
+				case 'function_type_fn_form':
+				case 'function_type_trait_form':
+				case 'generic_type':
+				case 'i128_keyword':
+				case 'i16_keyword':
+				case 'i32_keyword':
+				case 'i64_keyword':
+				case 'i8_keyword':
+				case 'identifier':
+				case 'integer_literal_binary':
+				case 'integer_literal_decimal':
+				case 'integer_literal_hex':
+				case 'integer_literal_octal':
+				case 'isize_keyword':
+				case 'lifetime':
+				case 'macro_type':
+				case 'never_type':
+				case 'parenthesized_type':
+				case 'pointer_type_const':
+				case 'pointer_type_mut':
+				case 'primitive_type':
+				case 'qualified_identifier':
+				case 'raw_string_literal':
+				case 'reference_type':
+				case 'slice_type':
+				case 'str_keyword':
+				case 'string_literal':
+				case 'true_keyword':
+				case 'tuple_type':
+				case 'type_binding':
+				case 'u128_keyword':
+				case 'u16_keyword':
+				case 'u32_keyword':
+				case 'u64_keyword':
+				case 'u8_keyword':
+				case 'unit_type':
+				case 'usize_keyword':
+					return true;
+			}
+			return false;
+		case 'or_pattern_list':
+			switch (kind) {
+				case 'or_pattern_elements':
+					return true;
+			}
+			return false;
+		case 'attributed_type_parameter':
+			switch (kind) {
+				case 'const_parameter':
+				case 'identifier':
+				case 'lifetime':
+				case 'lifetime_parameter':
+				case 'type_parameter':
+					return true;
+			}
+			return false;
+		case 'attributed_parameter_receiver':
+			switch (kind) {
+				case 'receiver_parameter_declaration':
+				case 'self_parameter':
+					return true;
+			}
+			return false;
+		case 'parameters_elements_receiver':
+			switch (kind) {
+				case 'attributed_parameter_receiver':
+				case 'receiver_parameter_declaration':
+				case 'self_parameter':
+					return true;
+			}
+			return false;
+		default:
+			return false;
+	}
+}
+
+function _takesBare(holder: string, kind: string | undefined): boolean {
+	return _takesAlone(holder, kind);
+}
+
+function _takesByDefault(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'impl_item_positive_clause':
+			switch (kind) {
+				case 'generic_type':
+				case 'identifier':
+				case 'qualified_identifier':
+					return true;
+			}
+			return false;
+		default:
+			return false;
+	}
+}
+
+function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
+	if (v === undefined || v === null || Array.isArray(v)) return v;
+	switch (holder) {
+		case 'attribute':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { path: v };
+		case 'enum_variant':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'type_parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'lifetime_parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'shorthand_field_initializer':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'match_pattern':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { pattern: v };
+		case 'field_pattern_shorthand':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { member: v };
+		case 'attributed_field_declaration':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { fieldDeclaration: v };
+		case 'attributed_enum_variant':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { enumVariant: v };
+		case 'attributed_parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { content: v };
+		case 'argument':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { expression: v };
+		case 'attributed_ordered_field':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { type: v };
+		case 'type_argument':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { content: v };
+		case 'attributed_type_parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { content: v };
+		case 'attributed_parameter_receiver':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { content: v };
+		case 'parameters_elements_receiver':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { receiver: v };
+		default:
+			return v;
+	}
+}
+
+function _armOfText(
+	v: string,
+	leafKinds: readonly string[],
+	branchKinds: readonly string[],
+	defaultArm: string | undefined
+): string | undefined {
+	if (leafKinds.includes('identifier')) return undefined;
+	for (const kind of _TEXT_KINDS_BY_RANK) {
+		const arms = branchKinds.filter((b) => _takesAlone(b, kind));
+		const byDefault = defaultArm !== undefined && _takesByDefault(defaultArm, kind);
+		if ((arms.length === 0 && !byDefault) || !_isTextOf(_leafRegistry[kind]!, v)) continue;
+		return arms.length === 1 ? arms[0] : byDefault ? defaultArm : undefined;
+	}
+	return undefined;
+}
+
 function _resolveOne<T>(
 	v: _LooseFieldInput,
 	leafKinds: readonly string[],
@@ -846,9 +1436,14 @@ function _resolveOne<T>(
 				(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))
 		)
 			return v as Admit<T>;
-		const arms = branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
-		const arm = arms.length <= 1 ? arms[0] : arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b);
-		if (arm !== undefined && _isFromKind(arm)) return _resolveByKind(arm, v) as Admit<T>;
+		const alone = branchKinds.filter((b) => _takesAlone(b, kindName));
+		const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
+		const arm =
+			arms.length <= 1
+				? arms[0]
+				: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
+					(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
+		if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v) as Admit<T>;
 		if (isNodeValue(v)) return v as Admit<T>;
 		if (arms.length > 1) {
 			throw new Error(
@@ -902,11 +1497,13 @@ function _resolveOne<T>(
 				? candidates[0]
 				: defaultArm !== undefined && candidates.includes(defaultArm)
 					? defaultArm
-					: undefined;
+					: typeof v === 'string'
+						? _armOfText(v, leafKinds, branchKinds, defaultArm)
+						: undefined;
 		if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) {
 			return _wrapArray(target, v) as Admit<T>;
 		}
-		if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;
+		if (target !== undefined && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
 			_refuseMember(v, members, where);
 			throw new Error(
@@ -1663,7 +2260,7 @@ function _resolveOneBranch<T>(
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
-		if (kn !== kind && kind in _wrapKindIds)
+		if (kn !== kind && (kind in _wrapKindIds || _takesBare(kind, kn)))
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
 	if (isNodeValue(v)) {
@@ -1672,13 +2269,20 @@ function _resolveOneBranch<T>(
 			if (altKinds !== undefined && altKinds.some((k) => k === v.$type)) return v as Admit<T>;
 			return _wrapWithChildren(kind, [v]) as Admit<T>;
 		}
+		if (
+			wrapId === undefined &&
+			_buildsFrom(kind) &&
+			_takesBare(kind, KIND_NAMES.get(v.$type)) &&
+			altKinds?.some((k) => k === v.$type) !== true
+		)
+			return _resolveByName(kind, v, options) as Admit<T>;
 		return v as Admit<T>;
 	}
 	if (Array.isArray(v) && kind in _wrapKindIds) {
 		return _wrapArray(kind, v) as Admit<T>;
 	}
-	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _isFromKind(kind)) {
-		return _resolveByKind(kind, v, options) as Admit<T>;
+	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _buildsFrom(kind)) {
+		return _resolveByName(kind, v, options) as Admit<T>;
 	}
 	if (typeof v === 'object' && !Array.isArray(v)) {
 		const tagged = _splitTag(v);
@@ -5620,7 +6224,10 @@ export function resolveParameters_elements(
 export function coerceToParameters(): T.EmptyParameters;
 
 export function coerceToParameters<const I extends T.Parameters.Loose | undefined>(
-	input: RefusingInput<I, T.Parameters.Loose>
+	input: RefusingInput<
+		I,
+		T.Parameters.Loose | RefusedWordsAt<T.Parameters, 'elements'> | ShadowedTextsAt<T.Parameters, 'elements'>
+	>
 ): ReturnType<typeof F.buildParameters>;
 
 export function coerceToParameters(input?: undefined): ReturnType<typeof F.buildParameters>;
@@ -12154,7 +12761,7 @@ export function coerceToBlockCommentRegular(
 export function coerceToDelimTokenTreeParen(): T.EmptyDelimTokenTreeParen;
 
 export function coerceToDelimTokenTreeParen<const A extends T.DelimTokenTreeParen.LooseArgs>(
-	...args: RefusingInput<A, T.DelimTokenTreeParen.LooseArgs>
+	...args: RefusingInput<A, T.DelimTokenTreeParen.LooseArgs | ShadowedTextsAt<T.DelimTokenTreeParen, 'tokens'>>
 ): ReturnType<typeof F.buildDelimTokenTreeParen>;
 
 export function coerceToDelimTokenTreeParen(
@@ -12179,7 +12786,7 @@ export function coerceToDelimTokenTreeParen(
 export function coerceToDelimTokenTreeBracket(): T.EmptyDelimTokenTreeBracket;
 
 export function coerceToDelimTokenTreeBracket<const A extends T.DelimTokenTreeBracket.LooseArgs>(
-	...args: RefusingInput<A, T.DelimTokenTreeBracket.LooseArgs>
+	...args: RefusingInput<A, T.DelimTokenTreeBracket.LooseArgs | ShadowedTextsAt<T.DelimTokenTreeBracket, 'tokens'>>
 ): ReturnType<typeof F.buildDelimTokenTreeBracket>;
 
 export function coerceToDelimTokenTreeBracket(
@@ -12204,7 +12811,7 @@ export function coerceToDelimTokenTreeBracket(
 export function coerceToDelimTokenTreeBrace(): T.EmptyDelimTokenTreeBrace;
 
 export function coerceToDelimTokenTreeBrace<const A extends T.DelimTokenTreeBrace.LooseArgs>(
-	...args: RefusingInput<A, T.DelimTokenTreeBrace.LooseArgs>
+	...args: RefusingInput<A, T.DelimTokenTreeBrace.LooseArgs | ShadowedTextsAt<T.DelimTokenTreeBrace, 'tokens'>>
 ): ReturnType<typeof F.buildDelimTokenTreeBrace>;
 
 export function coerceToDelimTokenTreeBrace(
@@ -13740,7 +14347,7 @@ export function coerceToParametersElementsReceiverGroup(
 export function coerceToParenTokenTreeMacro(): T.EmptyParenTokenTreeMacro;
 
 export function coerceToParenTokenTreeMacro<const A extends T.ParenTokenTreeMacro.LooseArgs>(
-	...args: RefusingInput<A, T.ParenTokenTreeMacro.LooseArgs>
+	...args: RefusingInput<A, T.ParenTokenTreeMacro.LooseArgs | ShadowedTextsAt<T.ParenTokenTreeMacro, 'tokens'>>
 ): ReturnType<typeof F.buildParenTokenTreeMacro>;
 
 export function coerceToParenTokenTreeMacro(
@@ -13768,7 +14375,7 @@ export function coerceToParenTokenTreeMacro(
 export function coerceToBracketTokenTreeMacro(): T.EmptyBracketTokenTreeMacro;
 
 export function coerceToBracketTokenTreeMacro<const A extends T.BracketTokenTreeMacro.LooseArgs>(
-	...args: RefusingInput<A, T.BracketTokenTreeMacro.LooseArgs>
+	...args: RefusingInput<A, T.BracketTokenTreeMacro.LooseArgs | ShadowedTextsAt<T.BracketTokenTreeMacro, 'tokens'>>
 ): ReturnType<typeof F.buildBracketTokenTreeMacro>;
 
 export function coerceToBracketTokenTreeMacro(
@@ -13796,7 +14403,7 @@ export function coerceToBracketTokenTreeMacro(
 export function coerceToBraceTokenTreeMacro(): T.EmptyBraceTokenTreeMacro;
 
 export function coerceToBraceTokenTreeMacro<const A extends T.BraceTokenTreeMacro.LooseArgs>(
-	...args: RefusingInput<A, T.BraceTokenTreeMacro.LooseArgs>
+	...args: RefusingInput<A, T.BraceTokenTreeMacro.LooseArgs | ShadowedTextsAt<T.BraceTokenTreeMacro, 'tokens'>>
 ): ReturnType<typeof F.buildBraceTokenTreeMacro>;
 
 export function coerceToBraceTokenTreeMacro(

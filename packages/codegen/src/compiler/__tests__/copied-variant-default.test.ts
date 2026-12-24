@@ -3,7 +3,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { compileGrammar } from '../compile.ts';
-import { defaultArmKindOf } from '../model/bare-text.ts';
+import { defaultArmKindOf } from '../model/from.ts';
 import { AssembledSupertype, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { withoutSourceKeys } from '../../dsl/annotations.ts';

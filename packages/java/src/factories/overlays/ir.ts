@@ -781,29 +781,31 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			switch: assertStatement$switch
 		} as const)
 	);
-	const statement: Overlay.Routes<Builders>['statement'] = Object.freeze({
-		declaration: declaration,
-		expression: $at('buildExpressionStatement'),
-		labeled: $at('buildLabeledStatement'),
-		if: $at('buildIfStatement'),
-		while: $at('buildWhileStatement'),
-		for: forStatement,
-		enhancedFor: $at('buildEnhancedForStatement'),
-		block: $at('buildBlock'),
-		semi: TSKindId.Semi,
-		assert: assertStatement,
-		do: $at('buildDoStatement'),
-		break: $at('buildBreakStatement'),
-		continue: $at('buildContinueStatement'),
-		return: $at('buildReturnStatement'),
-		yield: $at('buildYieldStatement'),
-		switch: $at('buildSwitchExpression'),
-		synchronized: $at('buildSynchronizedStatement'),
-		localVariable: $at('buildLocalVariableDeclaration'),
-		throw: $at('buildThrowStatement'),
-		try: tryStatement,
-		tryWithResources: $at('buildTryWithResourcesStatement')
-	} as const);
+	const statement: Overlay.Routes<Builders>['statement'] = Object.freeze(
+		Object.assign(delegate($at('buildExpressionStatement')), {
+			declaration: declaration,
+			expression: $at('buildExpressionStatement'),
+			labeled: $at('buildLabeledStatement'),
+			if: $at('buildIfStatement'),
+			while: $at('buildWhileStatement'),
+			for: forStatement,
+			enhancedFor: $at('buildEnhancedForStatement'),
+			block: $at('buildBlock'),
+			semi: TSKindId.Semi,
+			assert: assertStatement,
+			do: $at('buildDoStatement'),
+			break: $at('buildBreakStatement'),
+			continue: $at('buildContinueStatement'),
+			return: $at('buildReturnStatement'),
+			yield: $at('buildYieldStatement'),
+			switch: $at('buildSwitchExpression'),
+			synchronized: $at('buildSynchronizedStatement'),
+			localVariable: $at('buildLocalVariableDeclaration'),
+			throw: $at('buildThrowStatement'),
+			try: tryStatement,
+			tryWithResources: $at('buildTryWithResourcesStatement')
+		} as const)
+	);
 	const expression: Overlay.Routes<Builders>['expression'] = Object.freeze({
 		assignment: $at('buildAssignmentExpression'),
 		binary: $at('buildBinaryExpression'),

@@ -990,7 +990,8 @@
           "annotations": {
             "variant": "expression",
             "variantOf": "statement",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         },
         {
@@ -17334,6 +17335,7 @@
           "type": "SYMBOL",
           "name": "expression_statement",
           "annotations": {
+            "default": true,
             "variant": "expression",
             "variantOf": "statement",
             "definedBy": "enrich"
@@ -17967,6 +17969,7 @@
           "type": "SYMBOL",
           "name": "expression_statement",
           "annotations": {
+            "default": true,
             "variant": "expression",
             "variantOf": "statement",
             "definedBy": "enrich"
@@ -18134,6 +18137,7 @@
           "type": "SYMBOL",
           "name": "expression_statement",
           "annotations": {
+            "default": true,
             "variant": "expression",
             "variantOf": "statement",
             "definedBy": "enrich"
@@ -18365,6 +18369,7 @@
           "type": "SYMBOL",
           "name": "expression_statement",
           "annotations": {
+            "default": true,
             "variant": "expression",
             "variantOf": "statement",
             "definedBy": "enrich"

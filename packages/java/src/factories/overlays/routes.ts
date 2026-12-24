@@ -1098,7 +1098,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		};
 		readonly switch: Overlay.Routes<Builders>['assertStatement$switch'];
 	};
-	readonly statement: {
+	readonly statement: Builders['buildExpressionStatement'] & {
 		readonly declaration: Overlay.Routes<Builders>['declaration'];
 		readonly expression: Builders['buildExpressionStatement'];
 		readonly labeled: Builders['buildLabeledStatement'];

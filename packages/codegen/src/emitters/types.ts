@@ -55,6 +55,7 @@ import {
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
 import { LIST_ROW_TYPES, bareNodesType, soleWrappedKindOf, defaultArrayKind, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
+import { heldContentSlot } from '../compiler/model/from.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
@@ -812,7 +813,7 @@ function assertNoCamelCaseCollisions(nodeKinds: string[]): void {
 interface CoercerRowArgs {
 	readonly bare: TypeExpression | undefined;
 	readonly kind: TypeExpression;
-	readonly heldBare: boolean;
+	readonly held: TypeExpression | undefined;
 }
 
 function coercerRowArgs(
@@ -832,8 +833,9 @@ function coercerRowArgs(
 				return undefined;
 		}
 	})();
-	const heldBare = !(storageNodeOf(node) instanceof AbstractAssembledCompound && storageNodeOf(node).foldsFixedWord) && !isAffixedLeaf(node);
-	return { bare, kind: kindIdOrNeverType(kind, nodeMap, kindEntries), heldBare };
+	const takenAsItself = (storageNodeOf(node) instanceof AbstractAssembledCompound && storageNodeOf(node).foldsFixedWord) || isAffixedLeaf(node);
+	const content = bare === undefined ? heldContentSlot(node, nodeMap) : undefined;
+	return { bare, kind: kindIdOrNeverType(kind, nodeMap, kindEntries), held: takenAsItself ? undefined : content === undefined ? bare : literalType(content.storageName) };
 }
 
 function namespaceInterface(typeName: string, base: TypeExpression, members: readonly PropertySignature[]): InterfaceItem {
@@ -870,7 +872,7 @@ function emitNamespaceInterfaceLine(
 				coercer?.kind ?? never,
 				qualifiedIdentifier(typeName, 'Parsed'),
 				empty,
-				...(coercer?.bare !== undefined && !coercer.heldBare ? [never] : [])
+				...(coercer === undefined || coercer.held === coercer.bare ? [] : [coercer.held ?? never])
 			),
 			[
 				{ name: 'BuildArgs', readonly: true, type: qualifiedIdentifier(typeName, 'BuildArgs') },
@@ -1112,12 +1114,12 @@ function textIdsType(entries: readonly Pick<KindEnumTextEntry, 'text' | 'discrim
 
 function foldSlotType(fold: AssembledNode, slot: AssembledNonterminal, textKinds: ReadonlySet<string>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
 	const read = wrapperChainFor(nodeMap, fold.kind, slot.name)?.slots.at(-1) ?? slot;
-	const { leaves, keywords, arm } = slotTextKinds(read, textKinds, nodeMap);
+	const { leaves, keywords, arm, leafArms } = slotTextKinds(read, textKinds, nodeMap);
 	const nodes = leaves.flatMap((kind) => nodeMap.nodes.get(kind) ?? []);
 	const texts = [...nodes.filter(isKindIdStored).flatMap((leaf) => storedLeafTextEntries(leaf, nodeMap, kindEntries)), ...kindEnumTextEntries(read, nodeMap, kindEntries)];
 	return objectType([
 		{ name: 'texts', readonly: true, type: textIdsType(texts, kindEntries, keywords.map(({ kind, text }) => [text, typeIdentifier(nodeMap.nodes.get(kind)!.typeName)])) },
-		{ name: 'leaf', readonly: true, type: arm === undefined ? unionType(nodes.filter((leaf) => !isKindIdStored(leaf)).map((leaf) => typeIdentifier(leaf.typeName))) : predefinedType('never') }
+		{ name: 'leaf', readonly: true, type: arm === undefined ? unionType([...nodes.filter((leaf) => !isKindIdStored(leaf)), ...leafArms.flatMap((kind) => nodeMap.nodes.get(kind) ?? [])].map((node) => typeIdentifier(node.typeName))) : predefinedType('never') }
 	]);
 }
 

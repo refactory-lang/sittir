@@ -3079,7 +3079,8 @@
               "annotations": {
                 "variant": "expression_statement",
                 "variantOf": "switch_rule",
-                "definedBy": "enrich"
+                "definedBy": "enrich",
+                "default": true
               }
             },
             {
@@ -3357,7 +3358,8 @@
           "annotations": {
             "variant": "expression",
             "variantOf": "statement",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         },
         {

@@ -260,7 +260,9 @@ export default grammar(enrich(base), wire({
 		method_invocation_arm: { '0/0': orQualifiedSuper, 2: blank() },
 		method_reference: { 0: orQualifiedSuper, 3: field('name') },
 		scoped_type_identifier: { 0: field('qualifier'), 3: field('name') },
+		statement: { '(expression_statement)': arm.default },
 		string_literal: { 0: variant('line', { default: true }), 1: variant('text_block') },
+		switch_rule: { '2/(expression_statement)': arm.default },
 		try_statement: { '2/0': variant('catches'), '2/1': variant('finally') },
 		update_expression: [
 			{ '0/1': field('operator'), '1/1': field('operator'), '2/0': field('operator'), '3/0': field('operator') },

@@ -1793,7 +1793,8 @@ export interface UnicodePropertyValueExpressionNs extends NodeNs<
 	never,
 	TSKindId.UnicodePropertyValueExpression,
 	UnicodePropertyValueExpression.Parsed,
-	never
+	never,
+	'unicode_property_value'
 > {
 	readonly BuildArgs: UnicodePropertyValueExpression.BuildArgs;
 	readonly LooseArgs: UnicodePropertyValueExpression.LooseArgs;
@@ -1824,7 +1825,8 @@ export interface TermGroupNs extends NodeNs<
 	never,
 	TSKindId.TermGroup,
 	TermGroup.Parsed,
-	never
+	never,
+	'content'
 > {
 	readonly BuildArgs: TermGroup.BuildArgs;
 	readonly LooseArgs: TermGroup.LooseArgs;
@@ -1854,7 +1856,8 @@ export interface CountQuantifierArmNs extends NodeNs<
 	never,
 	TSKindId.CountQuantifierArm,
 	CountQuantifierArm.Parsed,
-	never
+	never,
+	'decimal_digits'
 > {
 	readonly BuildArgs: CountQuantifierArm.BuildArgs;
 	readonly LooseArgs: CountQuantifierArm.LooseArgs;

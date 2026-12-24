@@ -2574,21 +2574,23 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			default: switchSection$default
 		} as const)
 	);
-	const pattern: Overlay.Routes<Builders>['pattern'] = Object.freeze({
-		constant: constantPattern,
-		declaration: declarationPattern,
-		discard: F.buildDiscard,
-		recursive: recursivePattern,
-		var: varPattern,
-		negated: $at('buildNegatedPattern'),
-		parenthesizedWithDesignation: parenthesizedPatternWithDesignation,
-		parenthesized: $at('buildParenthesizedPattern'),
-		relational: $at('buildRelationalPattern'),
-		or: $at('buildOrPattern'),
-		and: $at('buildAndPattern'),
-		list: listPattern,
-		type: $at('buildTypePattern')
-	} as const);
+	const pattern: Overlay.Routes<Builders>['pattern'] = Object.freeze(
+		Object.assign(delegate(constantPattern), {
+			constant: constantPattern,
+			declaration: declarationPattern,
+			discard: F.buildDiscard,
+			recursive: recursivePattern,
+			var: varPattern,
+			negated: $at('buildNegatedPattern'),
+			parenthesizedWithDesignation: parenthesizedPatternWithDesignation,
+			parenthesized: $at('buildParenthesizedPattern'),
+			relational: $at('buildRelationalPattern'),
+			or: $at('buildOrPattern'),
+			and: $at('buildAndPattern'),
+			list: listPattern,
+			type: $at('buildTypePattern')
+		} as const)
+	);
 	const escapeSequence: Overlay.Routes<Builders>['escapeSequence'] = Object.freeze(
 		Object.assign(delegate(F.buildEscapeSequenceArm1), {
 			arm1: F.buildEscapeSequenceArm1,
@@ -2613,33 +2615,35 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		delegate: $at('buildDelegateDeclaration'),
 		record: recordDeclaration
 	} as const);
-	const statement: Overlay.Routes<Builders>['statement'] = Object.freeze({
-		block: $at('buildBlock'),
-		break: F.buildBreakStatement,
-		checked: checkedStatement,
-		continue: F.buildContinueStatement,
-		do: $at('buildDoStatement'),
-		empty: F.buildEmptyStatement,
-		expression: $at('buildExpressionStatement'),
-		fixed: $at('buildFixedStatement'),
-		for: forStatement,
-		return: $at('buildReturnStatement'),
-		lock: $at('buildLockStatement'),
-		yield: yieldStatement,
-		switch: switchStatement,
-		throw: $at('buildThrowStatement'),
-		try: $at('buildTryStatement'),
-		unsafe: $at('buildUnsafeStatement'),
-		using: usingStatement,
-		foreach: foreachStatement,
-		goto: gotoStatement,
-		labeled: $at('buildLabeledStatement'),
-		if: $at('buildIfStatement'),
-		while: $at('buildWhileStatement'),
-		localDeclaration: $at('buildLocalDeclarationStatement'),
-		localFunction: localFunctionStatement,
-		preprocIfInTopLevel: $at('buildPreprocIfInTopLevel')
-	} as const);
+	const statement: Overlay.Routes<Builders>['statement'] = Object.freeze(
+		Object.assign(delegate($at('buildExpressionStatement')), {
+			block: $at('buildBlock'),
+			break: F.buildBreakStatement,
+			checked: checkedStatement,
+			continue: F.buildContinueStatement,
+			do: $at('buildDoStatement'),
+			empty: F.buildEmptyStatement,
+			expression: $at('buildExpressionStatement'),
+			fixed: $at('buildFixedStatement'),
+			for: forStatement,
+			return: $at('buildReturnStatement'),
+			lock: $at('buildLockStatement'),
+			yield: yieldStatement,
+			switch: switchStatement,
+			throw: $at('buildThrowStatement'),
+			try: $at('buildTryStatement'),
+			unsafe: $at('buildUnsafeStatement'),
+			using: usingStatement,
+			foreach: foreachStatement,
+			goto: gotoStatement,
+			labeled: $at('buildLabeledStatement'),
+			if: $at('buildIfStatement'),
+			while: $at('buildWhileStatement'),
+			localDeclaration: $at('buildLocalDeclarationStatement'),
+			localFunction: localFunctionStatement,
+			preprocIfInTopLevel: $at('buildPreprocIfInTopLevel')
+		} as const)
+	);
 	return Object.freeze({
 		compilationUnit: $at('buildCompilationUnit'),
 		globalStatement: globalStatement,

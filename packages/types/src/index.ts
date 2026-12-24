@@ -1354,8 +1354,10 @@ type BareArm<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends
 type HeldBareLoose<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = T extends {
 	readonly $type: infer K extends keyof NsMap & number;
 }
-	? NsMap[K] extends { readonly HeldBare: infer Key }
-		? BareLoose<T, Key, Scalars, Strings, Depth, NsMap, [...Visited, K]>
+	? NsMap[K] extends { readonly HeldBare: infer Key; readonly Bare: infer Own }
+		? [Own] extends [never]
+			? ExceptBagsAndArrays<BareLoose<T, Key, Scalars, Strings, Depth, NsMap, [...Visited, K]>>
+			: BareLoose<T, Key, Scalars, Strings, Depth, NsMap, [...Visited, K]>
 		: never
 	: never;
 
@@ -1398,8 +1400,10 @@ type HeldBareLoose<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
  *   config bag carries (`TagEachArm`), because the runtime dispatches such a
  *   bag through the from map by kind id — a kind with no coercer cannot be
  *   built from a bag, so its row carries no id and its arm offers no bag. * @param HeldBare - The slot a HOLDER of the kind reaches bare through it
- *   ({@link BareArm}): `Bare`, or `never` when the kind's fold carries a
- *   fixed word, which a holder takes only as itself.
+ *   ({@link BareArm}): `Bare`; the kind's one required slot, when `Bare` is
+ *   `never` and the kind writes nothing with only that slot filled; or `never`
+ *   when the kind's fold carries a fixed word, which a holder takes only as
+ *   itself.
  */
 export interface NodeNs<
 	T extends { readonly $type: number },

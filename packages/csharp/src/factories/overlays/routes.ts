@@ -4678,7 +4678,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		};
 		readonly default: Overlay.Routes<Builders>['switchSection$default'];
 	};
-	readonly pattern: {
+	readonly pattern: Overlay.Routes<Builders>['constantPattern'] & {
 		readonly constant: Overlay.Routes<Builders>['constantPattern'];
 		readonly declaration: Overlay.Routes<Builders>['declarationPattern'];
 		readonly discard: typeof F.buildDiscard;
@@ -4716,7 +4716,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly delegate: Builders['buildDelegateDeclaration'];
 		readonly record: Overlay.Routes<Builders>['recordDeclaration'];
 	};
-	readonly statement: {
+	readonly statement: Builders['buildExpressionStatement'] & {
 		readonly block: Builders['buildBlock'];
 		readonly break: typeof F.buildBreakStatement;
 		readonly checked: Overlay.Routes<Builders>['checkedStatement'];

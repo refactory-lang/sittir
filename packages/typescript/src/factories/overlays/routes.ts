@@ -1608,7 +1608,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly importAlias: Overlay.Routes<Builders>['importAlias'];
 		readonly ambient: Overlay.Routes<Builders>['ambientDeclaration'];
 	};
-	readonly statement: {
+	readonly statement: Builders['buildExpressionStatement'] & {
 		readonly export: Overlay.Routes<Builders>['exportStatement'];
 		readonly import: Overlay.Routes<Builders>['importStatement'];
 		readonly debugger: Builders['buildDebuggerStatement'];

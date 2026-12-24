@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
+import { snapshotOf } from '@sittir/common/utils';
+import { structureOf } from '../../../examples/helpers.ts';
 import python from '../src/index.ts';
 import type * as T from '../src/types.ts';
 
+const structure = (node: object): unknown => structureOf(snapshotOf(node));
 const STORAGES = ['object', 'arena'] as const;
 const engines = await Promise.all(STORAGES.map(async (nodeStorage) => ({ nodeStorage, engine: await sharedEngine(() => createEngine(python, { nodeStorage })) })));
 
@@ -30,5 +33,28 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		// @ts-expect-error an expression list is no argument, and no array of arguments
 		void (() => build.call({ callee: 'f', arguments: pair }));
 		expect(String(build.call({ callee: 'f', arguments: pair.elements() }))).toBe('f(a, b)');
+	});
+
+	it('puts a name into the dotted name around it, alone and in a list', () => {
+		const name = build.identifier('x');
+		const dotted = build.dottedName({ name: 'x' });
+		expect(String(build.caseClause({ pattern: name, body: 'pass' }))).toBe('case x: pass\n');
+		expect(structure(build.caseClause({ pattern: name, body: 'pass' }))).toEqual(structure(build.caseClause({ pattern: dotted, body: 'pass' })));
+		expect(structure(build.importStatement(name))).toEqual(structure(build.importStatement(dotted)));
+		expect(structure(build.caseListPattern(name))).toEqual(structure(build.caseListPattern(dotted)));
+		// @ts-expect-error the builder of a dotted name takes its config
+		void (() => build.dottedName(name));
+	});
+
+	it('reads a text as its leaf, and puts it where a node of that leaf goes', () => {
+		expect(String(build.functionDefinition({ name: 'f', parameters: [], body: 'x' }))).toBe('def f(): x\n');
+		expect(structure(build.block('x'))).toEqual(structure(build.block(build.identifier('x'))));
+		expect(structure(build.block('pass'))).toEqual(structure(build.block(build.passStatement)));
+		expect(structure(build.unionPattern('x', '1'))).toEqual(structure(build.unionPattern(build.identifier('x'), '1')));
+	});
+
+	it('leaves the texts of a slot that holds a name to that name', () => {
+		expect(build.bareTuplePattern('a').elements()).toMatchObject([{ $type: kinds.Identifier }]);
+		expect(() => build.bareTuplePattern('1')).toThrow('matches none of [identifier]');
 	});
 });

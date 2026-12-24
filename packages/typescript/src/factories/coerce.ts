@@ -264,6 +264,9 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 	_lhs_expression: ['undefined', 'identifier']
 };
+const _isTextOf = (entry: _LeafEntry, v: string): boolean =>
+	entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true;
+
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
@@ -278,7 +281,7 @@ function _resolveBareText(
 			: kinds.find((k) => _ENVELOPE_TEXT_LEAVES[k]?.includes(kind) === true && _isFromKind(k));
 		if (!direct && envelope === undefined) continue;
 		const entry = _leafRegistry[kind]!;
-		if (!(entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true)) continue;
+		if (!_isTextOf(entry, v)) continue;
 		if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);
 		return refused === undefined || entry.word === undefined
 			? entry.factory(v)
@@ -291,12 +294,19 @@ function _isFromKind(k: string): k is keyof _FromMap {
 	return k in _fromMap;
 }
 
+const _buildsFrom = (kind: string): boolean => _isFromKind(kind) || kind in _fromOptioned;
+
 function _fromOfTag(tag: unknown, candidates: readonly string[]): string {
 	const name = typeof tag === 'number' ? KIND_NAMES.get(tag) : undefined;
 	if (
 		name !== undefined &&
-		(_isFromKind(name) || name in _fromOptioned) &&
-		candidates.some((c) => c === name || _BARE_ACCEPTS[c]?.has(tag as number))
+		_buildsFrom(name) &&
+		candidates.some(
+			(c) =>
+				c === name ||
+				_BARE_ACCEPTS[c]?.has(tag as number) ||
+				(candidates.length === 1 ? _takesBare(c, name) : _takesAlone(c, name))
+		)
 	)
 		return name;
 	throw new Error(`the $type tag ${JSON.stringify(tag)} is not a kind id of [${candidates.join(', ')}]`);
@@ -331,8 +341,9 @@ function _isConfigBag(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
-function _untagged(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
-	if (!_isConfigBag(rest) || !('$type' in rest)) return rest;
+function _builderInput(kind: string, rest: _LooseFieldInput): _LooseFieldInput {
+	if (!_isConfigBag(rest)) return _asContent(kind, rest);
+	if (!('$type' in rest)) return rest;
 	const { $type: _tag, ...slots } = rest;
 	for (const key of _slotKeys[kind] ?? []) if (!Object.hasOwn(slots, key) && key in rest) slots[key] = rest[key];
 	return slots;
@@ -342,7 +353,7 @@ function _buildWithOptions(kind: string, rest: _LooseFieldInput, options: object
 	const optioned = _fromOptioned[kind];
 	if (optioned === undefined)
 		throw new TypeError(`${kind} takes no options: ${Object.keys(_defined(options)).join(', ')}`);
-	return optioned(_untagged(kind, rest), options);
+	return optioned(_builderInput(kind, rest), options);
 }
 
 function _resolveByKind<K extends keyof _FromMap>(
@@ -358,10 +369,10 @@ function _resolveByKind<K extends keyof _FromMap>(
 	if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0))
 		return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;
 	const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;
-	if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));
+	if (!(kind in _leafRegistry) || !config) return fn(_builderInput(kind, rest));
 	if (_SLOTLESS_TEXT_KINDS.has(kind) || 'text' in (rest as object))
 		throw new Error(`the ${kind} tag takes its text: { $type: <kind id>, text: "\u2026" }`);
-	return fn(_untagged(kind, rest));
+	return fn(_builderInput(kind, rest));
 }
 
 function _keywordOf(v: _LooseFieldInput, keywords: readonly (readonly [string, number])[]): number | undefined {
@@ -722,6 +733,427 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	124: ['predefined_type'],
 	125: ['predefined_type']
 };
+function _takesAlone(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'export_specifier':
+			switch (kind) {
+				case 'identifier':
+				case 'string_double':
+				case 'string_single':
+					return true;
+			}
+			return false;
+		case '_lhs_expression':
+			switch (kind) {
+				case 'array_pattern':
+				case 'identifier':
+				case 'member_expression':
+				case 'non_null_expression':
+				case 'object_pattern':
+				case 'subscript_expression':
+				case 'undefined':
+					return true;
+			}
+			return false;
+		case 'extends_clause_single':
+			switch (kind) {
+				case 'array':
+				case 'arrow_function':
+				case 'as_expression':
+				case 'assignment_expression':
+				case 'augmented_assignment_expression':
+				case 'await_expression':
+				case 'binary_expression_default':
+				case 'binary_expression_in':
+				case 'call_expression_call':
+				case 'call_expression_member':
+				case 'call_expression_template_call':
+				case 'class':
+				case 'false':
+				case 'function_expression':
+				case 'generator_function':
+				case 'identifier':
+				case 'instantiation_expression':
+				case 'member_expression':
+				case 'meta_property_import_meta':
+				case 'meta_property_new_target':
+				case 'new_expression':
+				case 'non_null_expression':
+				case 'null':
+				case 'number_bigint_binary':
+				case 'number_bigint_decimal':
+				case 'number_bigint_hex':
+				case 'number_bigint_octal':
+				case 'number_binary':
+				case 'number_decimal':
+				case 'number_float_leading_point':
+				case 'number_float_point':
+				case 'number_float_scientific':
+				case 'number_hex':
+				case 'number_legacy_octal':
+				case 'number_octal':
+				case 'object':
+				case 'parenthesized_expression_sequence':
+				case 'parenthesized_expression_typed':
+				case 'regex':
+				case 'satisfies_expression':
+				case 'string_double':
+				case 'string_single':
+				case 'subscript_expression':
+				case 'super':
+				case 'template_string':
+				case 'ternary_expression':
+				case 'this':
+				case 'true':
+				case 'type_assertion':
+				case 'unary_expression':
+				case 'undefined':
+				case 'update_expression_postfix':
+				case 'update_expression_prefix':
+				case 'yield_expression':
+					return true;
+			}
+			return false;
+		case 'required_parameter':
+			switch (kind) {
+				case '_lhs_expression':
+				case 'array_pattern':
+				case 'identifier':
+				case 'member_expression':
+				case 'non_null_expression':
+				case 'object_pattern':
+				case 'rest_pattern':
+				case 'subscript_expression':
+				case 'undefined':
+					return true;
+			}
+			return false;
+		case 'literal_type':
+			switch (kind) {
+				case 'false':
+				case 'literal_type_negative_number':
+				case 'null':
+				case 'number_bigint_binary':
+				case 'number_bigint_decimal':
+				case 'number_bigint_hex':
+				case 'number_bigint_octal':
+				case 'number_binary':
+				case 'number_decimal':
+				case 'number_float_leading_point':
+				case 'number_float_point':
+				case 'number_float_scientific':
+				case 'number_hex':
+				case 'number_legacy_octal':
+				case 'number_octal':
+				case 'string_double':
+				case 'string_single':
+				case 'true':
+				case 'undefined':
+					return true;
+			}
+			return false;
+		case 'call_signature':
+			switch (kind) {
+				case 'formal_parameters':
+					return true;
+			}
+			return false;
+		case 'property_signature':
+		case 'enum_body_element_name':
+		case 'public_field_definition_plain':
+			switch (kind) {
+				case 'computed_property_name':
+				case 'identifier':
+				case 'number_bigint_binary':
+				case 'number_bigint_decimal':
+				case 'number_bigint_hex':
+				case 'number_bigint_octal':
+				case 'number_binary':
+				case 'number_decimal':
+				case 'number_float_leading_point':
+				case 'number_float_point':
+				case 'number_float_scientific':
+				case 'number_hex':
+				case 'number_legacy_octal':
+				case 'number_octal':
+				case 'private_property_identifier':
+				case 'string_double':
+				case 'string_single':
+					return true;
+			}
+			return false;
+		case 'type_parameter':
+		case 'import_specifier_name':
+		case 'arrow_function_parameter':
+		case 'import_clause_default_import':
+			switch (kind) {
+				case 'identifier':
+					return true;
+			}
+			return false;
+		case 'formal_parameters_elements':
+			switch (kind) {
+				case '_lhs_expression':
+				case 'array_pattern':
+				case 'identifier':
+				case 'member_expression':
+				case 'non_null_expression':
+				case 'object_pattern':
+				case 'optional_parameter':
+				case 'required_parameter':
+				case 'rest_pattern':
+				case 'subscript_expression':
+				case 'undefined':
+					return true;
+			}
+			return false;
+		case 'class_body_member_method':
+			switch (kind) {
+				case 'constructor_declaration':
+				case 'method_definition_getter':
+				case 'method_definition_plain':
+				case 'method_definition_setter':
+					return true;
+			}
+			return false;
+		case 'class_heritage_extends_clause':
+			switch (kind) {
+				case 'extends_clause':
+					return true;
+			}
+			return false;
+		case 'export_statement_default_from_clause_from':
+			switch (kind) {
+				case 'export_clause':
+					return true;
+			}
+			return false;
+		case 'variable_declarator_plain':
+			switch (kind) {
+				case 'array_pattern':
+				case 'identifier':
+				case 'object_pattern':
+					return true;
+			}
+			return false;
+		case 'setter_parameter':
+			switch (kind) {
+				case '_lhs_expression':
+				case 'array_pattern':
+				case 'identifier':
+				case 'member_expression':
+				case 'non_null_expression':
+				case 'object_pattern':
+				case 'subscript_expression':
+				case 'this':
+				case 'undefined':
+					return true;
+			}
+			return false;
+		case 'formal_parameters_elements_receiver':
+			switch (kind) {
+				case 'receiver_parameter_declaration':
+					return true;
+			}
+			return false;
+		default:
+			return false;
+	}
+}
+
+function _takesBare(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'property_signature':
+		case 'public_field_definition_plain':
+			switch (kind) {
+				case 'array':
+				case 'arrow_function':
+				case 'as_expression':
+				case 'assignment_expression':
+				case 'augmented_assignment_expression':
+				case 'await_expression':
+				case 'binary_expression_default':
+				case 'binary_expression_in':
+				case 'call_expression_call':
+				case 'call_expression_member':
+				case 'call_expression_template_call':
+				case 'class':
+				case 'function_expression':
+				case 'generator_function':
+				case 'instantiation_expression':
+				case 'member_expression':
+				case 'new_expression':
+				case 'non_null_expression':
+				case 'object':
+				case 'parenthesized_expression_sequence':
+				case 'parenthesized_expression_typed':
+				case 'regex':
+				case 'satisfies_expression':
+				case 'subscript_expression':
+				case 'template_string':
+				case 'ternary_expression':
+				case 'type_assertion':
+				case 'unary_expression':
+				case 'update_expression_postfix':
+				case 'update_expression_prefix':
+				case 'yield_expression':
+					return true;
+			}
+			return _takesAlone(holder, kind);
+		case 'variable_declarator_plain':
+			switch (kind) {
+				case 'member_expression':
+				case 'non_null_expression':
+				case 'object_assignment_pattern':
+				case 'object_pattern_properties':
+				case 'pair_pattern':
+				case 'rest_pattern':
+				case 'subscript_expression':
+					return true;
+			}
+			return _takesAlone(holder, kind);
+		case 'setter_parameter':
+			switch (kind) {
+				case 'object_assignment_pattern':
+				case 'object_pattern_properties':
+				case 'pair_pattern':
+				case 'rest_pattern':
+					return true;
+			}
+			return _takesAlone(holder, kind);
+		default:
+			return _takesAlone(holder, kind);
+	}
+}
+
+function _takesByDefault(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'expression_statement':
+			switch (kind) {
+				case 'array':
+				case 'arrow_function':
+				case 'as_expression':
+				case 'assignment_expression':
+				case 'augmented_assignment_expression':
+				case 'await_expression':
+				case 'binary_expression_default':
+				case 'binary_expression_in':
+				case 'call_expression_call':
+				case 'call_expression_member':
+				case 'call_expression_template_call':
+				case 'class':
+				case 'false':
+				case 'function_expression':
+				case 'generator_function':
+				case 'identifier':
+				case 'instantiation_expression':
+				case 'member_expression':
+				case 'meta_property_import_meta':
+				case 'meta_property_new_target':
+				case 'method_definition_getter':
+				case 'method_definition_plain':
+				case 'method_definition_setter':
+				case 'new_expression':
+				case 'non_null_expression':
+				case 'null':
+				case 'number_bigint_binary':
+				case 'number_bigint_decimal':
+				case 'number_bigint_hex':
+				case 'number_bigint_octal':
+				case 'number_binary':
+				case 'number_decimal':
+				case 'number_float_leading_point':
+				case 'number_float_point':
+				case 'number_float_scientific':
+				case 'number_hex':
+				case 'number_legacy_octal':
+				case 'number_octal':
+				case 'object':
+				case 'object_properties':
+				case 'pair':
+				case 'parenthesized_expression_sequence':
+				case 'parenthesized_expression_typed':
+				case 'regex':
+				case 'satisfies_expression':
+				case 'sequence_expression':
+				case 'spread_element':
+				case 'string_double':
+				case 'string_single':
+				case 'subscript_expression':
+				case 'super':
+				case 'template_string':
+				case 'ternary_expression':
+				case 'this':
+				case 'true':
+				case 'type_assertion':
+				case 'unary_expression':
+				case 'undefined':
+				case 'update_expression_postfix':
+				case 'update_expression_prefix':
+				case 'yield_expression':
+				case 'yield_expression_delegate':
+					return true;
+			}
+			return false;
+		default:
+			return false;
+	}
+}
+
+function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
+	if (v === undefined || v === null || Array.isArray(v)) return v;
+	switch (holder) {
+		case 'export_specifier':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'extends_clause_single':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { value: v };
+		case 'required_parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'call_signature':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { parameters: v };
+		case 'property_signature':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'type_parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'class_body_member_method':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { methodDefinition: v };
+		case 'import_specifier_name':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'class_heritage_extends_clause':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { extendsClause: v };
+		case 'import_clause_default_import':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { identifier: v };
+		case 'export_statement_default_from_clause_from':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { exportClause: v };
+		case 'variable_declarator_plain':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'setter_parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { pattern: v };
+		case 'public_field_definition_plain':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { name: v };
+		case 'formal_parameters_elements_receiver':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { receiver: v };
+		default:
+			return v;
+	}
+}
+
+function _armOfText(
+	v: string,
+	leafKinds: readonly string[],
+	branchKinds: readonly string[],
+	defaultArm: string | undefined
+): string | undefined {
+	if (leafKinds.includes('identifier')) return undefined;
+	for (const kind of _TEXT_KINDS_BY_RANK) {
+		const arms = branchKinds.filter((b) => _takesAlone(b, kind));
+		const byDefault = defaultArm !== undefined && _takesByDefault(defaultArm, kind);
+		if ((arms.length === 0 && !byDefault) || !_isTextOf(_leafRegistry[kind]!, v)) continue;
+		return arms.length === 1 ? arms[0] : byDefault ? defaultArm : undefined;
+	}
+	return undefined;
+}
+
 function _resolveOne<T>(
 	v: _LooseFieldInput,
 	leafKinds: readonly string[],
@@ -742,9 +1174,14 @@ function _resolveOne<T>(
 				(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e)))
 		)
 			return v as Admit<T>;
-		const arms = branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
-		const arm = arms.length <= 1 ? arms[0] : arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b);
-		if (arm !== undefined && _isFromKind(arm)) return _resolveByKind(arm, v) as Admit<T>;
+		const alone = branchKinds.filter((b) => _takesAlone(b, kindName));
+		const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
+		const arm =
+			arms.length <= 1
+				? arms[0]
+				: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
+					(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
+		if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v) as Admit<T>;
 		if (isNodeValue(v)) return v as Admit<T>;
 		if (arms.length > 1) {
 			throw new Error(
@@ -798,11 +1235,13 @@ function _resolveOne<T>(
 				? candidates[0]
 				: defaultArm !== undefined && candidates.includes(defaultArm)
 					? defaultArm
-					: undefined;
+					: typeof v === 'string'
+						? _armOfText(v, leafKinds, branchKinds, defaultArm)
+						: undefined;
 		if (target !== undefined && Array.isArray(v) && target in _wrapKindIds) {
 			return _wrapArray(target, v) as Admit<T>;
 		}
-		if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;
+		if (target !== undefined && _buildsFrom(target)) return _resolveByName(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
 			_refuseMember(v, members, where);
 			throw new Error(
@@ -1576,7 +2015,7 @@ function _resolveOneBranch<T>(
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind, ...(_wrapItemKinds[kind] ?? [])]);
-		if (kn !== kind && kind in _wrapKindIds)
+		if (kn !== kind && (kind in _wrapKindIds || _takesBare(kind, kn)))
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
 	if (isNodeValue(v)) {
@@ -1585,13 +2024,20 @@ function _resolveOneBranch<T>(
 			if (altKinds !== undefined && altKinds.some((k) => k === v.$type)) return v as Admit<T>;
 			return _wrapWithChildren(kind, [v]) as Admit<T>;
 		}
+		if (
+			wrapId === undefined &&
+			_buildsFrom(kind) &&
+			_takesBare(kind, KIND_NAMES.get(v.$type)) &&
+			altKinds?.some((k) => k === v.$type) !== true
+		)
+			return _resolveByName(kind, v, options) as Admit<T>;
 		return v as Admit<T>;
 	}
 	if (Array.isArray(v) && kind in _wrapKindIds) {
 		return _wrapArray(kind, v) as Admit<T>;
 	}
-	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _isFromKind(kind)) {
-		return _resolveByKind(kind, v, options) as Admit<T>;
+	if ((typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') && _buildsFrom(kind)) {
+		return _resolveByName(kind, v, options) as Admit<T>;
 	}
 	if (typeof v === 'object' && !Array.isArray(v)) {
 		const tagged = _splitTag(v);
@@ -2800,7 +3246,7 @@ export function resolveProgram_shebang(value: T.Program.LooseConfig['shebang']):
 
 export function resolveProgram_statements(value: T.Program.LooseConfig['statements']): Admit<T.Program['_statements']> {
 	return listStorage(
-		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.Statement>(_v, _K0, _K1)),
+		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.Statement>(_v, _K0, _K1, 'expression_statement')),
 		(item) => coerceMixedEnumStorage(item, [])
 	);
 }
@@ -3415,7 +3861,9 @@ export function coerceToStatementBlock(...input: T.StatementBlock.LooseArgs): Re
 	return (F.buildStatementBlock as (...args: unknown[]) => ReturnType<typeof F.buildStatementBlock>)(
 		options,
 		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.Statement | TSKindId.AutomaticSemicolon>(_v, _K0, _K1)),
+			_resolveKindEnumItems(_elems, [], (_v) =>
+				_resolveMany<T.Statement | TSKindId.AutomaticSemicolon>(_v, _K0, _K1, 'expression_statement')
+			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as readonly unknown[])
 	);
@@ -3438,7 +3886,7 @@ export function resolveElseClause_body(value: T.ElseClause.LooseConfig['body']):
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9)
+			>(value, _K0, _K9, 'expression_statement')
 		),
 		[]
 	);
@@ -3475,7 +3923,8 @@ export function coerceToElseClause(input: T.ElseClause.Loose): ReturnType<typeof
 					>(
 						configFieldOr(input, 'body', () => input, TSKindId.ElseClause),
 						_K0,
-						_K9
+						_K9,
+						'expression_statement'
 					)
 			),
 			[]
@@ -3507,7 +3956,7 @@ export function resolveIfStatement_consequence(
 			| T.TypeAliasDeclaration
 			| T.UsingDeclaration
 		>
-	>(value, _K2, _K9);
+	>(value, _K2, _K9, 'expression_statement');
 }
 
 export function resolveIfStatement_alternative(
@@ -3628,7 +4077,7 @@ export function resolveForStatement_body(value: T.ForStatement.LooseConfig['body
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9)
+			>(value, _K0, _K9, 'expression_statement')
 		),
 		[]
 	);
@@ -3701,7 +4150,7 @@ export function resolveForInStatement_body(
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9)
+			>(value, _K0, _K9, 'expression_statement')
 		),
 		[]
 	);
@@ -3749,7 +4198,7 @@ export function resolveWhileStatement_body(
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9)
+			>(value, _K0, _K9, 'expression_statement')
 		),
 		[]
 	);
@@ -3786,7 +4235,7 @@ export function resolveDoStatement_body(value: T.DoStatement.LooseConfig['body']
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9)
+			>(value, _K0, _K9, 'expression_statement')
 		),
 		[]
 	);
@@ -3890,7 +4339,7 @@ export function resolveWithStatement_body(value: T.WithStatement.LooseConfig['bo
 					| T.TypeAliasDeclaration
 					| T.UsingDeclaration
 				>
-			>(value, _K0, _K9)
+			>(value, _K0, _K9, 'expression_statement')
 		),
 		[]
 	);
@@ -4147,7 +4596,12 @@ export function resolveLabeledStatement_body(
 ): Admit<T.LabeledStatement['_body']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<Exclude<T.Statement, T.Declaration | T.ExportStatement | T.ImportStatement>>(value, _K0, _K13)
+			_resolveOne<Exclude<T.Statement, T.Declaration | T.ExportStatement | T.ImportStatement>>(
+				value,
+				_K0,
+				_K13,
+				'expression_statement'
+			)
 		),
 		[]
 	);
@@ -4206,7 +4660,8 @@ export function resolveSwitchCase_statements(
 			_resolveMany<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>>(
 				_v,
 				_K0,
-				_K15
+				_K15,
+				'expression_statement'
 			)
 		),
 		(item) => coerceMixedEnumStorage(item, [])
@@ -4245,7 +4700,8 @@ export function coerceToSwitchDefault(...input: T.SwitchDefault.LooseArgs): Retu
 				_resolveMany<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>>(
 					_v,
 					_K0,
-					_K15
+					_K15,
+					'expression_statement'
 				)
 			),
 			(item) => coerceMixedEnumStorage(item, [])

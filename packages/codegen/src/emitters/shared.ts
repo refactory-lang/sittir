@@ -1,6 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
-import { canBeEmpty, onlyNodeKind, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
+import { canBeEmpty, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { constructorHolderOf, listSpreadTarget } from '../compiler/model/factories.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { TaggedLiteral, StorageNode } from '../compiler/model/node-map.ts';
@@ -105,8 +105,8 @@ import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
-import { bareContentSlot, bareTextTables, defaultArmKindOf, isAffixedLeaf } from '../compiler/model/bare-text.ts';
-import { bareNodeKindsOf, slotResolverKinds } from '../compiler/model/from.ts';
+import { bareTextTables, isAffixedLeaf } from '../compiler/model/bare-text.ts';
+import { bareContentSlot, bareNodeKindsOf, defaultArmKindOf, holdsList, slotResolverKinds, soleKindOf } from '../compiler/model/from.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
@@ -841,21 +841,6 @@ export function standsEmpty(kind: AssembledNode, ctx: InnerSideCtx, within: Read
 		const only = soleKindOf(slot, ctx.nodeMap);
 		return only !== undefined && standsEmpty(only, ctx, new Set([...within, kind]));
 	});
-}
-
-function holdsList(kind: AssembledNode, nodeMap: NodeMap, within: ReadonlySet<AssembledNode> = new Set()): boolean {
-	const storage = storageNodeOf(kind);
-	if (storage instanceof AssembledList) return true;
-	if (!isSlotBearingCompound(storage) || within.has(kind)) return false;
-	return storage.slots.some((slot) => {
-		const only = isMultiple(slot) ? undefined : soleKindOf(slot, nodeMap);
-		return isMultiple(slot) || (only !== undefined && holdsList(only, nodeMap, new Set([...within, kind])));
-	});
-}
-
-function soleKindOf(slot: AssembledNonterminal, nodeMap: NodeMap): AssembledNode | undefined {
-	const kind = onlyNodeKind(slot);
-	return kind === undefined ? undefined : nodeMap.nodes.get(kind);
 }
 
 export type WrapEmission = 'emit' | Exclude<ParserSymbolEmission, 'emit'> | 'skip-folded-kind';

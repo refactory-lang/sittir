@@ -1889,7 +1889,7 @@ number scalar) still resolves to the kind.
 An affixed leaf (`isAffixedLeaf`: a lexed kind with a required fixed member) has a content row and no pattern: its text
 differs from its content, so a bare string is never matched against it. A slot never takes a bare string as an affixed kind,
 even as its only candidate: the kind is supplied built (`ir.charLiteral('a')`). Its namespace row gives its holders no
-bare slot (`coercerRowArgs`' `heldBare`), so a slot's type admits a string only through an unaffixed candidate. Where an
+bare slot (`coercerRowArgs`' `held`), so a slot's type admits a string only through an unaffixed candidate. Where an
 affixed kind is a slot's only candidate, the run time still hands a string to the kind's coercer; the type keeps typed
 callers off that path. The emitted `_AFFIXED_KINDS` set names
 them; `_resolveOne` throws when a choice consists only of affixed leaves. An unaffixed lexed kind (rust `integer_literal`)
@@ -5328,7 +5328,7 @@ kept, and any other pair fails at codegen.
  *  when the slot's union reaches the kind itself (TS2310 / TS4110). */
 ```
 
-`heldBare` is false, so the row's `HeldBare` is `never`, for a kind a holder takes only as itself: one whose fold carries a fixed word, and an affixed leaf (`isAffixedLeaf`). A bare string at a slot never resolves to an affixed kind, even as the slot's only candidate, so a slot's type admits a string only through an unaffixed candidate. The kind's own `Loose` still takes its content, through `Bare`.
+`held` is the slot a holder reaches through the kind, the row's `HeldBare`: the same as `bare`, or the content slot of a kind whose own coercer takes nothing bare (`heldContentSlot`). It is `undefined`, so `HeldBare` is `never`, for a kind a holder takes only as itself: one whose fold carries a fixed word, and an affixed leaf (`isAffixedLeaf`). A bare string at a slot never resolves to an affixed kind, even as the slot's only candidate, so a slot's type admits a string only through an unaffixed candidate. The kind's own `Loose` still takes its content, through `Bare`.
 
 #### token interior
 
@@ -6781,7 +6781,7 @@ there, not by the hoisted flag here.
 
 ### `packages/codegen/src/emitters/shared.ts::defaultArrayKind`
 
-The kind an array at the slot builds, where the slot's default (`bare-text.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default. A default with no bare slot (rust's token trees, a quoted string) is left out: its coercer takes an array, and the types refuse it.
+The kind an array at the slot builds, where the slot's default (`from.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default. A default with no bare slot (rust's token trees, a quoted string) is left out: its coercer takes an array, and the types refuse it.
 
 ### `packages/codegen/src/emitters/shared.ts::soleWrappedKindOf`
 
@@ -9979,7 +9979,9 @@ The scalar branch of `_resolveOne` and `_resolveOneLeaf`: a boolean, number or b
 
 ### `packages/codegen/src/emitters/from.ts::emitResolverHelpers`
 
-In `_resolveOne`, a value that is neither a config object nor kinded data hoists into a branch arm only when that arm is the slot's sole branch kind or its declared default arm; a string additionally needs the arm to be string-capable. A bare string never picks an arm by elimination among several — which kind it names is not decided by its text — so a string no leaf accepts throws when any arm could take it.
+In `_resolveOne`, a node that no kind of the slot holds goes into the one kind that takes it and writes nothing of its own (`_takesAlone`, from `kindsTakenAlone`), else into the only kind that takes it bare (`_BARE_ACCEPTS`), else into the slot's default when that takes it and is no list (`_takesByDefault`, from `kindsTakenByDefault`). `_asContent`, on the way into any builder (`_builderInput`), puts it under the content slot's key where that kind's builder takes no bare value (`heldContentSlot`). `_resolveOneBranch` does the same at a slot of one such kind, which takes whatever its content slot takes (`_takesBare`, `_takesAlone` with `kindsTakenByContent`). These functions are written as `switch` statements over the kind names, not as tables.
+
+A value that is neither a config object nor kinded data hoists into a branch arm only when that arm is the slot's sole branch kind or its declared default arm; a string additionally needs the arm to be string-capable. Any other string goes where a node of the leaf it reads as would go (`_armOfText`), and only through kinds that write nothing: `string_fragment` reads almost any text, and the string around it would add its quotes. The first leaf in rank order that any kind takes decides: the one kind that takes it and writes nothing, else the default, else the string is refused, as a node of it is. At a slot that holds the grammar's word, no other kind takes a string.
 
 `_resolveBareText` tests the slot's text leaves in lexical-rank order, counting an envelope arm's leaves (`_ENVELOPE_TEXT_LEAVES`, from `transparentEnvelopeTextLeaves`) as the slot's own. A text reached through an envelope is passed as text to the envelope's coercer, which runs its own keyword extraction and rank, so `left: 'result'` builds the same `_lhs_expression` envelope the strict surface spells and `left: 'async'` builds the envelope around the keyword arm.
 
@@ -13478,7 +13480,7 @@ Writes `FoldFacts` in the grammar's internal types module when the grammar has f
 
 ### `packages/codegen/src/emitters/types.ts::foldSlotType`
 
-What text builds at one slot of a fold, as the generated resolver decides it (`compiler/model/bare-text.ts::slotTextKinds`). `texts` maps each keyword or enum member's text to its kind id, and a text a keyword branch claims to that branch's kind. `leaf` is the union of the leaves other text builds, or `never` where other text goes to a compound kind's coercer. A slot that reads through its wrapper is described by the last slot of the chain, the one its accessor returns.
+What text builds at one slot of a fold, as the generated resolver decides it (`compiler/model/bare-text.ts::slotTextKinds`). `texts` maps each keyword or enum member's text to its kind id, and a text a keyword branch claims to that branch's kind. `leaf` is the union of the leaves other text builds and the kinds it goes into as a leaf (`leafArms`), or `never` where other text goes to a compound kind's coercer. A slot that reads through its wrapper is described by the last slot of the chain, the one its accessor returns.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundarySide`
 

@@ -242,6 +242,7 @@ export interface SubBuilderRowKind {
 	'integerLiteral.arm1': TSKindId.IntegerLiteralArm1;
 	'integerLiteral.arm2': TSKindId.IntegerLiteralArm2;
 	'integerLiteral.arm3': TSKindId.IntegerLiteralArm3;
+	pattern: TSKindId.ConstantPattern;
 	'pattern.and': TSKindId.AndPattern;
 	'pattern.constant': TSKindId.ConstantPattern;
 	'pattern.declaration': TSKindId.DeclarationPattern;
@@ -262,6 +263,7 @@ export interface SubBuilderRowKind {
 	'realLiteral.arm4': TSKindId.RealLiteralArm4;
 	'recordBase.names': TSKindId.RecordBaseNames;
 	'recordBase.primaryConstructor': TSKindId.RecordBasePrimaryConstructor;
+	statement: TSKindId.ExpressionStatement;
 	'statement.block': TSKindId.Block;
 	'statement.break': TSKindId.BreakStatement;
 	'statement.checked': TSKindId.CheckedStatement;

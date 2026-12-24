@@ -180,6 +180,7 @@ export interface SubBuilderRowKind {
 	'primaryExpression.qualifiedThis': TSKindId.QualifiedThis;
 	'primaryExpression.template': TSKindId.TemplateExpression;
 	'primaryExpression.this': TSKindId.This;
+	statement: TSKindId.ExpressionStatement;
 	'statement.assert': TSKindId.AssertStatement;
 	'statement.block': TSKindId.Block;
 	'statement.break': TSKindId.BreakStatement;

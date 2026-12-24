@@ -821,6 +821,8 @@ export default grammar(enrich(base), wire({
 		yield_expression: [{ '1/0': variant('delegate') }, { 1: field('expression') }],
 		_type_query_subscript_expression: [{ '1/0': alias('optional_chain_marker') }, { '1/0': field('optional_chain') }],
 
+		statement: { '(expression_statement)': arm.default },
+
 		expression_statement: {
 			0: field('expression'),
 			1: field('terminator')

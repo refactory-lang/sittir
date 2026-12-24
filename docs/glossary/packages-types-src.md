@@ -3952,7 +3952,7 @@ The arrays a slot takes for its default kind: what that kind's own bare slot tak
 
 ### `packages/types/src/index.ts::HeldBareLoose`
 
-What the slot that a holder reaches bare through a kind takes, one hop further on. `BareArm` asks it for the kinds it has not been through, and `WidenBareArrays` for any.
+What the slot that a holder reaches bare through a kind takes, one hop further on. `BareArm` asks it for the kinds it has not been through, and `WidenBareArrays` for any. When the kind's own builder takes nothing bare (`Bare` is `never`), a bag or an array there is the kind's own config, so only nodes, tagged bags, texts and scalars pass.
 
 ### `packages/types/src/index.ts::OmittableKeys`
 

@@ -9,7 +9,6 @@ import {
 	AssembledLexedPattern,
 	AssembledList,
 	AssembledPattern,
-	AssembledSupertype,
 	isAuthoredCompound,
 	isBuilderTextLeaf,
 	isDelimiterToken,
@@ -21,15 +20,14 @@ import {
 	storageNodeOf,
 	type AssembledNode,
 	type AssembledNonterminal,
-	type NodeBackedRef,
-	type NodeOrTerminal
+	type NodeBackedRef
 } from './node-map.ts';
 import { anchoredLeafRegex } from './leaf-pattern.ts';
 import { interiorOf, type NodeInterior } from './interior.ts';
 import { enumArmsOf } from './field-storage.ts';
 import { findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
-import { bareSlotKinds, bareSlotOf, slotResolverKinds } from './from.ts';
-import { classifyFactoryEmission, forwardedTargetKind, lexedContentSlot, soleSlotFacts, transparentWrapperContentSlot } from './shared.ts';
+import { bareContentSlot, bareSlotKinds, defaultArmKindOf, kindsTakenAlone, kindsTakenByDefault, slotResolverKinds } from './from.ts';
+import { classifyFactoryEmission, forwardedTargetKind, lexedContentSlot, soleSlotFacts } from './shared.ts';
 import { slotKindNames } from './slot-kinds.ts';
 
 export function isAffixedLeaf(node: AssembledNode | undefined): boolean {
@@ -105,45 +103,6 @@ export function itemsSlotOf(kind: AssembledNode, nodeMap: NodeMap): { readonly h
 
 export function isListKind(kind: AssembledNode, nodeMap: NodeMap): boolean {
 	return kind.rawFactoryName !== undefined && listViewTarget(kind, nodeMap) !== undefined;
-}
-
-function heldGroupDefaults(
-	field: { readonly values: readonly NodeOrTerminal[] },
-	nodeMap: NodeMap,
-	defaultOf: (group: AssembledSupertype) => NodeBackedRef | undefined
-): readonly string[] {
-	return field.values.flatMap((v) => {
-		const node = isNodeRef(v) ? nodeMap.nodes.get(storageKindOfRef(v.node)) : undefined;
-		const group = node === undefined ? undefined : storageNodeOf(node);
-		const chosen = group instanceof AssembledSupertype ? defaultOf(group) : undefined;
-		return chosen === undefined ? [] : [storageKindOfRef(chosen.node)];
-	});
-}
-
-export function defaultArmKindOf(
-	field: { values: readonly NodeOrTerminal[]; optionDefaultArm?: string },
-	nodeMap: NodeMap
-): string | undefined {
-	const declared = field.optionDefaultArm;
-	if (declared !== undefined) {
-		const chosen = field.values.find((v) => isNodeRef(v) && (v.variant ?? v.resolvedKind) === declared);
-		if (chosen !== undefined && isNodeRef(chosen)) return storageKindOfRef(chosen.node);
-	}
-	const preferred = heldGroupDefaults(field, nodeMap, (group) => group.optionDefaultSubtype);
-	if (preferred.length === 1) return preferred[0];
-	const flagged = field.values.filter((v) => v.default === true && isNodeRef(v));
-	if (flagged.length > 1) {
-		const names = flagged.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
-		throw emitShapeFailure({
-			code: 'arm-default-conflict',
-			message: `${flagged.length} arms are declared the default (${names.join(', ')}); pick one`,
-			details: { arms: names }
-		});
-	}
-	const first = flagged[0];
-	if (first !== undefined && isNodeRef(first)) return storageKindOfRef(first.node);
-	const flaggedInGroups = preferred.length > 0 ? [] : heldGroupDefaults(field, nodeMap, (group) => group.defaultVariantSubtype);
-	return flaggedInGroups.length === 1 ? flaggedInGroups[0] : undefined;
 }
 
 function isLeafRegistryKind(kind: string, node: AssembledNode): boolean {
@@ -241,14 +200,11 @@ export function bareTextTables(nodeMap: NodeMap): BareTextTables {
 interface RouteCtx {
 	readonly nodeMap: NodeMap;
 	readonly ranked: readonly TextKindCheck[];
+	readonly textKinds: ReadonlySet<string>;
 	readonly accepting: Map<string, readonly string[]>;
 	readonly keywordByText: ReadonlyMap<string, string>;
 	readonly stringCapable: ReadonlySet<string>;
 	readonly deep: Map<string, ReadonlySet<string>>;
-}
-
-export function bareContentSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
-	return bareSlotOf(node, nodeMap) ?? transparentWrapperContentSlot(node.kind, nodeMap);
 }
 
 function takesFrom(kind: string, nodeMap: NodeMap): boolean {
@@ -259,11 +215,11 @@ function takesTextThrough(kind: string, nodeMap: NodeMap): boolean {
 	return (nodeMap.nodes.get(kind)?.textLeavesThrough.length ?? 0) > 0 && takesFrom(kind, nodeMap);
 }
 
-function viaKindsAt(leafKinds: readonly string[], branchKinds: readonly string[], ctx: RouteCtx): readonly string[] {
+function viaKindsAt(leafKinds: readonly string[], branchKinds: readonly string[], defaultArm: string | undefined, ctx: RouteCtx): readonly string[] {
 	const kinds = [...leafKinds, ...branchKinds];
 	if (kinds.length === 1) return branchKinds.length === 1 && takesFrom(branchKinds[0]!, ctx.nodeMap) ? branchKinds : [];
 	const envelopes = kinds.filter((kind) => takesTextThrough(kind, ctx.nodeMap));
-	return [...new Set([...envelopes, ...branchKinds.filter((kind) => ctx.stringCapable.has(kind))])];
+	return [...new Set([...envelopes, ...branchKinds.filter((kind) => ctx.stringCapable.has(kind)), ...leafArmsAt(leafKinds, branchKinds, defaultArm, ctx.textKinds, ctx.nodeMap)])];
 }
 
 function deepMemberTexts(kind: string, ctx: RouteCtx, seen: ReadonlySet<string> = new Set()): ReadonlySet<string> {
@@ -276,7 +232,7 @@ function deepMemberTexts(kind: string, ctx: RouteCtx, seen: ReadonlySet<string> 
 	if (slot !== undefined) {
 		for (const text of enumArmsOf(slot, ctx.nodeMap).memberTexts) texts.add(text);
 		const { leafKinds, branchKinds } = slotResolverKinds(slot, ctx.nodeMap);
-		for (const via of viaKindsAt(leafKinds, branchKinds, ctx)) for (const text of deepMemberTexts(via, ctx, new Set([...seen, kind]))) texts.add(text);
+		for (const via of viaKindsAt(leafKinds, branchKinds, defaultArmKindOf(slot, ctx.nodeMap), ctx)) for (const text of deepMemberTexts(via, ctx, new Set([...seen, kind]))) texts.add(text);
 	}
 	if (seen.size === 0) ctx.deep.set(kind, texts);
 	return texts;
@@ -301,7 +257,31 @@ function routeOfText(text: string, leafKinds: readonly string[], branchKinds: re
 	}
 	const keyword = ctx.keywordByText.get(text);
 	if (keyword !== undefined && branchKinds.includes(keyword)) return undefined;
-	return textArmOf(branchKinds, defaultArm, ctx.stringCapable, ctx.nodeMap);
+	return textArmOf(branchKinds, defaultArm, ctx.stringCapable, ctx.nodeMap) ?? leafArmOf(text, leafKinds, branchKinds, defaultArm, ctx);
+}
+
+function holdsWord(leafKinds: readonly string[], nodeMap: NodeMap): boolean {
+	return nodeMap.word != null && leafKinds.includes(nodeMap.word);
+}
+
+function leafArmOf(text: string, leafKinds: readonly string[], branchKinds: readonly string[], defaultArm: string | undefined, ctx: RouteCtx): string | undefined {
+	if (holdsWord(leafKinds, ctx.nodeMap)) return undefined;
+	const alone = kindsTakenAlone(ctx.nodeMap);
+	const byDefault = defaultArm === undefined || !takesFrom(defaultArm, ctx.nodeMap) ? undefined : kindsTakenByDefault(defaultArm, ctx.nodeMap);
+	for (const leaf of acceptingLeaves(text, ctx)) {
+		const arms = branchKinds.filter((kind) => alone.get(kind)?.has(leaf) === true && takesFrom(kind, ctx.nodeMap));
+		if (arms.length === 1) return arms[0];
+		if (byDefault?.has(leaf) === true) return defaultArm;
+		if (arms.length > 1) return undefined;
+	}
+	return undefined;
+}
+
+function leafArmsAt(leafKinds: readonly string[], branchKinds: readonly string[], defaultArm: string | undefined, textKinds: ReadonlySet<string>, nodeMap: NodeMap): readonly string[] {
+	if (holdsWord(leafKinds, nodeMap)) return [];
+	const alone = kindsTakenAlone(nodeMap);
+	const taken = (kind: string): Iterable<string> => [...(alone.get(kind) ?? []), ...(kind === defaultArm ? kindsTakenByDefault(kind, nodeMap) : [])];
+	return branchKinds.filter((kind) => takesFrom(kind, nodeMap) && [...taken(kind)].some((leaf) => textKinds.has(leaf)));
 }
 
 function textArmOf(branchKinds: readonly string[], defaultArm: string | undefined, stringCapable: ReadonlySet<string>, nodeMap: NodeMap): string | undefined {
@@ -314,15 +294,18 @@ export interface SlotTextKinds {
 	readonly leaves: readonly string[];
 	readonly keywords: BareTextTables['keywordBranches'];
 	readonly arm: string | undefined;
+	readonly leafArms: readonly string[];
 }
 
 export function slotTextKinds(slot: AssembledNonterminal, textKinds: ReadonlySet<string>, nodeMap: NodeMap): SlotTextKinds {
 	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
 	const { keywordBranches, stringCapable } = bareTextTables(nodeMap);
+	const defaultArm = defaultArmKindOf(slot, nodeMap);
 	return {
 		leaves: [...leafKinds, ...branchKinds.filter((kind) => textKinds.has(kind) || takesTextThrough(kind, nodeMap))],
 		keywords: keywordBranches.filter(({ kind, text }) => branchKinds.includes(kind) && slot.reservedWords?.includes(text) !== true),
-		arm: textArmOf(branchKinds, defaultArmKindOf(slot, nodeMap), new Set(stringCapable), nodeMap)
+		arm: textArmOf(branchKinds, defaultArm, new Set(stringCapable), nodeMap),
+		leafArms: leafArmsAt(leafKinds, branchKinds, defaultArm, textKinds, nodeMap)
 	};
 }
 
@@ -331,9 +314,11 @@ export function stampBareRoutes(slots: Iterable<AssembledNonterminal>, nodeMap: 
 	const context = (): RouteCtx => {
 		if (held === undefined) {
 			const tables = bareTextTables(nodeMap);
+			const ranked = rankedTextChecks(nodeMap, kindEntries);
 			held = {
 				nodeMap,
-				ranked: rankedTextChecks(nodeMap, kindEntries),
+				ranked,
+				textKinds: new Set(ranked.map((check) => check.kind)),
 				accepting: new Map(),
 				keywordByText: new Map(tables.keywordBranches.map(({ kind, text }) => [text, kind])),
 				stringCapable: new Set(tables.stringCapable),
@@ -346,10 +331,10 @@ export function stampBareRoutes(slots: Iterable<AssembledNonterminal>, nodeMap: 
 		slot.stampBareRoutes(() => {
 			const ctx = context();
 			const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
-			const vias = viaKindsAt(leafKinds, branchKinds, ctx);
+			const defaultArm = defaultArmKindOf(slot, nodeMap);
+			const vias = viaKindsAt(leafKinds, branchKinds, defaultArm, ctx);
 			const routes = new Map<string, string>();
 			if (vias.length === 0) return routes;
-			const defaultArm = defaultArmKindOf(slot, nodeMap);
 			for (const text of new Set(vias.flatMap((via) => [...deepMemberTexts(via, ctx)]))) {
 				const via = routeOfText(text, leafKinds, branchKinds, defaultArm, ctx);
 				if (via !== undefined) routes.set(text, via);
