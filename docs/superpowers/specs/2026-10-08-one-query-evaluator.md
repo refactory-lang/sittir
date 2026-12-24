@@ -1,6 +1,6 @@
 # One QueryPlan contract for native selection and portable guards
 
-**Revision approved 2026-12-22.** The [query API](2026-10-02-node-query-traversal-modification-api-design.md) describes calls. The [native query plan](../plans/2026-12-22-native-queries.md) sequences implementation and verification after the TextRef switch. The measurements below describe the October prototypes.
+**Revision approved 2026-12-22.** The [query API](2026-10-02-node-query-traversal-modification-api-design.md) describes calls. The [native query plan](../plans/2026-12-22-native-queries.md) sequences implementation and verification, most of it after the TextRef switch. The measurements below describe the October prototypes.
 
 **Decision being replaced.** The October 8 design proposed retiring the native evaluator, returning every candidate's subject spans to JavaScript, leaving self tests internal and ruling out a native plan cache. This revision replaces those execution and migration decisions. The native walk can already reject candidates. Returning their spans requires JavaScript access to input text, defeats the [native file path](2026-11-10-native-file-io-and-format-batch-design.md), and cannot deliver a count as a single number. The October Unicode, flag and exact export decisions stand.
 
