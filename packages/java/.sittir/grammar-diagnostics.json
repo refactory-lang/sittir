@@ -2507,6 +2507,22 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "declaration.variable: modifiers has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.variable.constant: modifiers has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "expression.assignment: operator has no exact set"
   },
   {
@@ -2539,6 +2555,14 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "expression.call.construct: content has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "expression.call.template: templateProcessor has no exact set"
   },
   {
@@ -2555,7 +2579,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.lambda: parameters seats a text outside its list container"
+    "message": "expression.collection.list: annotations has no exact set"
   },
   {
     "scope": "grammar",
@@ -2620,6 +2644,30 @@
     "severity": "warning",
     "canProceed": true,
     "message": "file: toplevelStatements has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "identifier.qualified: scope has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "identifier.qualified: annotations has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "literal.number.float: literal.number.float's number arm 122 has no slots that spell its value"
   },
   {
     "scope": "grammar",

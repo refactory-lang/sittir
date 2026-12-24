@@ -5,7 +5,7 @@ import { recordOf } from '@sittir/common/utils';
 import type { PortableSlotRoute, PortableStructure } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../languages.ts';
-import { loadCorpusEntries, parseHoldsError } from '../validate/common.ts';
+import { loadCorpusEntries } from '../validate/common.ts';
 
 const GRAMMARS = ['python', 'rust', 'typescript'] as const;
 
@@ -18,10 +18,6 @@ const INTERPRETER_REFUSES: Readonly<Record<string, Readonly<Record<string, strin
 		'declaration.member.method.static': "static is spelled in its container's decorators"
 	}
 };
-
-const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 348, rust: 593, typescript: 511 };
-
-const NOT_GENERATED = /: (\S+) is not generated$/;
 
 type PathFunction = (structure: PortableStructure) => unknown;
 
@@ -168,7 +164,7 @@ describe.each(GRAMMARS)('the portable builds of %s, given an absent list slot', 
 		const render = (node: unknown): string => engine.render(node as never).toString();
 		const outcome = (run: () => unknown): string => {
 			const result = outcomeOf(() => render(run()));
-			return 'text' in result ? result.text : NOT_GENERATED.test(result.error) ? 'not generated' : 'refused';
+			return 'text' in result ? result.text : 'refused';
 		};
 		const seen = new Set<string>();
 		const stamped = new Set<string>();
@@ -194,8 +190,7 @@ describe.each(GRAMMARS)('the portable builds of %s, given an absent list slot', 
 						...(typeof run === 'function' ? [['generated', run as PathFunction] as const] : [])
 					];
 					const outcomes = builds
-						.map(([build, of]) => [build, outcome(() => of(absent as PortableStructure)), outcome(() => of(emptied))] as const)
-						.filter(([, whenAbsent, whenEmpty]) => whenAbsent !== 'not generated' && whenEmpty !== 'not generated');
+						.map(([build, of]) => [build, outcome(() => of(absent as PortableStructure)), outcome(() => of(emptied))] as const);
 					for (const [build, whenAbsent, whenEmpty] of outcomes)
 						if ((asEmpty && whenAbsent !== whenEmpty) || (stamping !== 0 && whenAbsent !== 'refused' && whenAbsent === whenEmpty))
 							differences.push(`${slot}: ${build} builds absent as ${JSON.stringify(whenAbsent)}, empty as ${JSON.stringify(whenEmpty)}`);
@@ -276,7 +271,6 @@ describe('an index signature, whose brackets hold its name and its index type', 
 
 describe('a lambda, whose block body holds statements and whose expression body stays body', () => {
 	const LAMBDA_SLOTS = ['body', 'statements', 'trailingExpression'] as const;
-	const LAMBDA_UNGENERATED: ReadonlySet<string> = new Set(['typescript']);
 	const inSource: Readonly<Record<(typeof GRAMMARS)[number], (lambda: string) => string>> = {
 		python: (lambda) => `a = ${lambda}\n`,
 		rust: (lambda) => `let a = ${lambda};\n`,
@@ -307,11 +301,7 @@ describe('a lambda, whose block body holds statements and whose expression body 
 		const run = functionAt(generated, 'expression.lambda') as PathFunction | undefined;
 		expect(shapeOf(lambda)).toEqual(shape);
 		expect(engine.render(runtime.build(lambda) as never).toString()).toBe(rendered);
-		expect(typeof run).toBe(LAMBDA_UNGENERATED.has(grammar) ? 'undefined' : 'function');
-		if (run !== undefined) {
-			const generatedText = outcomeOf(() => engine.render(run(lambda) as never).toString());
-			if (!('error' in generatedText && NOT_GENERATED.test(generatedText.error))) expect(generatedText).toEqual({ text: rendered });
-		}
+		expect(outcomeOf(() => engine.render(run!(lambda) as never).toString())).toEqual({ text: rendered });
 		expect(lambdaIn(runtime, engine, inSource[grammar](rendered))).toEqual(lambda);
 	});
 
@@ -418,14 +408,10 @@ describe("a construction pattern, whose braces and parentheses are two kinds of 
 			expectBuilt({ $path: path, type: 'S', ...Object.fromEntries(Object.keys(lists).map((list) => [list, read[list]])) } as PortableStructure, text, kind);
 		});
 
-		it.each(['S::<i32> { a }', 'S::<i32> { .. }'])('rust: %s builds back through the interpreter, and the generated build picks its braces and stops at the type arguments it does not generate', async (text) => {
-			const { engine, readAt, builds } = await constructIn(nodeStorage);
+		it.each(['S::<i32> { a }', 'S::<i32> { .. }'])('rust: %s builds back through both builds, in braces, with its type arguments', async (text) => {
+			const { engine, expectBuilt, readAt } = await constructIn(nodeStorage);
 			using _ = engine;
-			const [interpreted, generated] = builds(readAt(text));
-			const built = interpreted!() as { readonly $type: number };
-			expect(built.$type).toBe((engine.kinds as unknown as Readonly<Record<string, number>>).StructPattern);
-			expect(engine.render(built as never).toString()).toBe(text);
-			expect(generated!).toThrow('type.expression.instantiation.turbofish.typeArguments: element.type_argument is not generated');
+			expectBuilt(readAt(text) as PortableStructure, text, 'StructPattern');
 		});
 
 		it.each([
@@ -601,18 +587,28 @@ describe('a fixed-text arm builds as its kind id', () => {
 	});
 });
 
-describe('a path the generated build leaves out names the cause it meets', () => {
-	const unfitCauseOf = (grammar: string, path: string): string | undefined =>
+describe('a path the generated build leaves out', () => {
+	const reported = (grammar: string): readonly string[] =>
 		(JSON.parse(readFileSync(new URL(`../../../${grammar}/.sittir/grammar-diagnostics.json`, import.meta.url), 'utf8')) as readonly { readonly code: string; readonly message: string }[])
-			.find(({ code, message }) => code === 'portable-emit-unfit-slot' && message.startsWith(`${path}: `))
-			?.message.slice(path.length + 2);
+			.filter(({ code }) => code === 'portable-emit-unfit-slot' || code === 'emit-pinned-gap')
+			.map(({ message }) => message);
 
-	it.each([
-		['python', 'clause.catch', 'arm ExceptClause builds type through more than one form'],
-		['typescript', 'expression.lambda', 'arm ArrowFunction builds parameters through more than one form']
-	] as const)('%s: %s', async (grammar, path, cause) => {
-		const { kinds } = await languageByName(grammar);
-		expect(unfitCauseOf(grammar, path)).toBe(cause.replace(/^arm (\w+)/, (_, kind: string) => `arm ${(kinds as Readonly<Record<string, unknown>>)[kind]}`));
+	it.each(GRAMMARS)('is reported with its cause, and %s has none', (grammar) => {
+		expect(reported(grammar)).toEqual([]);
+	});
+
+	it('is, with no report, one that builds only as the input of its holder', async () => {
+		const unreported = await Promise.all(
+			(['python', 'rust', 'typescript'] as const).map(async (grammar) => {
+				const { build } = (await import(`../../../${grammar}/src/portable/table.ts`)) as { readonly build: { readonly paths: Readonly<Record<string, { readonly root: boolean; readonly arms: readonly { readonly holders?: unknown; readonly builder?: string; readonly seated?: string }[] }>> } };
+				const generated = (await generatedBuild(grammar)) as object;
+				return Object.entries(build.paths).flatMap(([path, { root, arms }]) =>
+					root && arms.some((arm) => arm.holders === undefined) && typeof functionAt(generated, path) !== 'function' ? [[path, arms.every((arm) => arm.builder === undefined && arm.seated !== undefined)] as const] : []
+				);
+			})
+		);
+		expect(unreported.flat().filter(([, seated]) => !seated)).toEqual([]);
+		expect(unreported.map((paths) => paths.length)).toEqual([11, 2, 0]);
 	});
 });
 
@@ -887,10 +883,8 @@ describe.each(GRAMMARS)('the generated portable build of %s', (grammar) => {
 		const render = (node: unknown): string => engine.render(node as never).toString();
 		const differences: string[] = [];
 		const rows: string[] = [];
-		const ungenerated = new Map<string, number>();
 		for (const { name, source } of loadCorpusEntries(grammar)) {
 			const root = engine.parse(source);
-			const counts = !parseHoldsError(root);
 			for (const structure of structuresIn(runtime.read(root))) {
 				const path = structure.$path;
 				const run = functionOf(path);
@@ -898,17 +892,30 @@ describe.each(GRAMMARS)('the generated portable build of %s', (grammar) => {
 				const built: Outcome = typeof run === 'function' ? outcomeOf(() => render(run(structure))) : { error: `${path}: ${path} is not generated` };
 				if ('text' in interpreted && 'text' in built && interpreted.text === built.text) continue;
 				if ('error' in interpreted && 'error' in built) continue;
-				const missing = 'error' in built ? NOT_GENERATED.exec(built.error)?.[1] : undefined;
-				if ('text' in interpreted && missing !== undefined) {
-					if (counts) ungenerated.set(missing, (ungenerated.get(missing) ?? 0) + 1);
-				} else if ('error' in interpreted && interpreted.error.includes(INTERPRETER_REFUSES[grammar]?.[path] ?? '\0')) rows.push(`${name}: ${path}`);
+				if ('error' in interpreted && interpreted.error.includes(INTERPRETER_REFUSES[grammar]?.[path] ?? '\0')) rows.push(`${name}: ${path}`);
 				else differences.push(`${name}: ${path}: interpreter ${JSON.stringify(interpreted)}, generated ${JSON.stringify(built)}`);
 			}
 		}
 		expect(differences.slice(0, 20)).toEqual([]);
 		expect(differences.length).toBe(0);
-		expect([...ungenerated.values()].reduce((sum, count) => sum + count, 0)).toBeLessThanOrEqual(UNGENERATED_CEILINGS[grammar]);
 	}, 600_000);
+});
+
+const UNSEEN_SOURCES: Readonly<Record<(typeof GRAMMARS)[number], readonly string[]>> = {
+	python: ['match x:\n    case {-1: a}:\n        pass\n', 'match x:\n    case A(k=-1):\n        pass\n', 'class A:\n    @cache\n    @property\n    def x(self):\n        pass\n    @x.setter\n    def x(self, v):\n        pass\n    @staticmethod\n    def y():\n        pass\n    @classmethod\n    def z(cls):\n        pass\n', 'try:\n    pass\nexcept (a, b) as e:\n    pass\nexcept c:\n    pass\nexcept:\n    pass\n', 'try:\n    pass\nexcept* a:\n    pass\n', 'from a import *\n', 'print(a, end="")\nprint a,\n'],
+	rust: ['type A<T> where T: B = C where T: D;\n', 'trait I { type A<T>: B + C where T: D; }\n', 'fn f(x: impl I<A: B, C = D, E>) {}\n', 'impl !Send for A {}\nunsafe impl<T> Send for A<T> {}\n', '#[doc = "a"]\n#[derive(Debug)]\n#[test]\nfn f() {}\n', '// a\nfn f() {}\n', 'fn f() { match x { 1 => a, 2 => { b } 3 => c } }\n', 'fn f() { let v = vec![1, 2]; m! { a => (b); } }\n'],
+	typescript: ['a?.b;\na?.[0];\na?.(1);\na?.b.c;\n', 'const f = (x) => x;\nconst g = x => x;\nconst h = (x, y = 1, ...z) => { return x; };\nconst i = () => 1;\n', "export * from 'a';\nexport * as b from 'a';\nexport { c, d as e } from 'a';\nexport default f;\nexport { g };\n", "import 'a';\nimport b from 'a';\nimport * as c from 'a';\nimport d, { e, type f as g } from 'a';\nimport h = require('a');\n", 'try { a; } catch { b; } finally { c; }\ntry { a; } catch (e) { b; }\n', 'let a!: string, b?: number;\n']
+};
+
+describe.each(GRAMMARS)('the generated portable build of %s, on a source no corpus entry holds', (grammar) => {
+	it.each(UNSEEN_SOURCES[grammar].flatMap((source) => STORAGES.map((nodeStorage) => [source, nodeStorage] as const)))('builds %j whole as the interpreter does, in %s storage', async (source, nodeStorage) => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		const file = runtime.read(engine.parse(source)) as PortableStructure;
+		const built = (functionAt(generated, 'file') as PathFunction)(file);
+		expect(engine.render(built as never).toString()).toBe(engine.render(runtime.build(file) as never).toString());
+	});
 });
 
 type LiteralTable = { readonly build: { readonly paths: Readonly<Record<string, { readonly root: boolean; readonly arms: readonly { readonly literal?: object }[] }>> } };
@@ -1285,9 +1292,7 @@ describe.each(STORAGES)("a slot's own keyword stated as a name, in %s storage", 
 							: value;
 			const changed = swap(runtime.read(engine.parse(source))) as PortableStructure;
 			expect(engine.render(runtime.build(changed) as never).toString()).toContain(written);
-			const built = outcomeOf(() => engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString());
-			if ('text' in built) expect(built.text).toContain(written);
-			else expect(built.error).toMatch(NOT_GENERATED);
+			expect(engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString()).toContain(written);
 		}
 	);
 });

@@ -1350,6 +1350,7 @@ type expression_call_construct_bare$Slots = {
 };
 type expression_call_member$Slots = {
 	readonly arguments: expression_call_member$422_arguments$Item | expression_call_member$422_arguments$item$Item;
+	readonly callee: expression_call_member$422_callee$Item;
 	readonly typeArguments: expression_call_member$422_typeArguments$item$Item;
 };
 type expression_call_template$Slots = {
@@ -1411,6 +1412,16 @@ type expression_instantiation$347$Slots = {
 };
 type expression_interpolation$Slots = {
 	readonly expression: expression_interpolation$273_expression$Item;
+};
+type expression_lambda$Slots = {
+	readonly body: expression_lambda$250_body$Item;
+	readonly parameters: expression_lambda$250_parameters$Item | expression_lambda$250_parameters$1$Item;
+	readonly returnType: expression_lambda$250_returnType$Item;
+	readonly statements: expression_lambda$250_statements$Item;
+	readonly typeParameters: expression_lambda$250_typeParameters$item$Item;
+};
+type expression_member$Slots = {
+	readonly object: expression_member$257_object$Item;
 };
 type expression_parenthesized$Slots = {
 	readonly expression:
@@ -2045,10 +2056,10 @@ type attribute$283_arguments$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -2385,9 +2396,9 @@ const attribute$283_arguments = (value: attribute$Slots['arguments']) => {
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('attribute.arguments', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('attribute.arguments', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -2879,10 +2890,10 @@ type attribute$283_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -3219,9 +3230,9 @@ const attribute$283_expression = (value: attribute$Slots['expression']) => {
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('attribute.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('attribute.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -4220,10 +4231,10 @@ type clause_case_switch$228_labels$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -4560,9 +4571,9 @@ const clause_case_switch$228_labels = (value: clause_case_switch$Slots['labels']
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('clause.case.switch.labels', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('clause.case.switch.labels', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -5115,10 +5126,10 @@ type clause_case_switch$228_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -5633,9 +5644,9 @@ const clause_case_switch$228_statements = (value: clause_case_switch$Slots['stat
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('clause.case.switch.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('clause.case.switch.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -6275,10 +6286,10 @@ type clause_case_switch$229_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -6793,9 +6804,9 @@ const clause_case_switch$229_statements = (value: clause_case_switch$Slots['stat
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('clause.case.switch.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('clause.case.switch.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -7487,10 +7498,10 @@ type clause_catch$230_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -8034,9 +8045,9 @@ const clause_catch$230_statements = (value: clause_catch$Slots['statements']) =>
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('clause.catch.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('clause.catch.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -10507,10 +10518,10 @@ type declaration_function$247_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -11054,9 +11065,9 @@ const declaration_function$247_statements = (value: declaration_function$Slots['
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.function.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.function.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -12429,10 +12440,10 @@ type declaration_function$249_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -12976,9 +12987,9 @@ const declaration_function$249_statements = (value: declaration_function$Slots['
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.function.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.function.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -14088,6 +14099,35 @@ const declaration_import_clause$197_name = (value: declaration_import_clause$197
 			return unbuilt('declaration.import.clause.name', value);
 	}
 };
+type declaration_import_clause$197_specifiers$Item =
+	| BuildInput<TypeScriptMap, 'declaration.import.namespace'>
+	| TailInput<TypeScriptMap, 'declaration.import.namespace', 'namespace'>
+	| TypeScriptMap['nodes']['declaration.import.namespace']
+	| BuildInput<TypeScriptMap, 'declaration.import.specifier'>
+	| TailInput<TypeScriptMap, 'declaration.import.specifier', 'specifier'>
+	| TypeScriptMap['nodes']['declaration.import.specifier'];
+const declaration_import_clause$197_specifiers = (value: declaration_import_clause$197_specifiers$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.import.clause.specifiers', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.clause.specifiers', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [199])) return value;
+		return unseated('declaration.import.clause.specifiers', value);
+	}
+	switch (value.$path) {
+		case 'namespace':
+		case 'declaration.import.namespace':
+			return declaration_import_namespace$199(value);
+		case 'specifier':
+		case 'declaration.import.specifier':
+			return unbuilt('declaration.import.clause.specifiers', value);
+		default:
+			return unbuilt('declaration.import.clause.specifiers', value);
+	}
+};
 type declaration_import_clause$197_specifiers$1$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.import.namespace'>
 	| TailInput<TypeScriptMap, 'declaration.import.namespace', 'namespace'>
@@ -14670,10 +14710,10 @@ type declaration_member_accessor_getter$473_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -15020,9 +15060,9 @@ const declaration_member_accessor_getter$473_name = (value: declaration_member_a
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -15587,10 +15627,10 @@ type declaration_member_accessor_getter$473_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -16136,9 +16176,9 @@ const declaration_member_accessor_getter$473_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -17233,10 +17273,10 @@ type declaration_member_accessor_getter_private$473_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -17585,9 +17625,9 @@ const declaration_member_accessor_getter_private$473_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -18152,10 +18192,10 @@ type declaration_member_accessor_getter_private$473_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -18701,9 +18741,9 @@ const declaration_member_accessor_getter_private$473_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.private.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.private.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -19800,10 +19840,10 @@ type declaration_member_accessor_getter_protected$473_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -20152,9 +20192,9 @@ const declaration_member_accessor_getter_protected$473_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -20719,10 +20759,10 @@ type declaration_member_accessor_getter_protected$473_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -21268,9 +21308,9 @@ const declaration_member_accessor_getter_protected$473_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.protected.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.protected.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -22367,10 +22407,10 @@ type declaration_member_accessor_getter_public$473_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -22719,9 +22759,9 @@ const declaration_member_accessor_getter_public$473_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -23286,10 +23326,10 @@ type declaration_member_accessor_getter_public$473_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -23835,9 +23875,9 @@ const declaration_member_accessor_getter_public$473_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.public.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.public.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -24913,10 +24953,10 @@ type declaration_member_accessor_getter_signature$476_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -25265,9 +25305,9 @@ const declaration_member_accessor_getter_signature$476_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.signature.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.signature.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -26227,10 +26267,10 @@ type declaration_member_accessor_getter_signature_abstract$481_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -26579,9 +26619,9 @@ const declaration_member_accessor_getter_signature_abstract$481_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.signature.abstract.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.signature.abstract.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -27541,10 +27581,10 @@ type declaration_member_accessor_getter_signature_abstract_private$481_name$Item
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -27893,9 +27933,9 @@ const declaration_member_accessor_getter_signature_abstract_private$481_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.signature.abstract.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.signature.abstract.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -28855,10 +28895,10 @@ type declaration_member_accessor_getter_signature_abstract_protected$481_name$It
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -29207,9 +29247,9 @@ const declaration_member_accessor_getter_signature_abstract_protected$481_name =
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.signature.abstract.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.signature.abstract.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -30171,10 +30211,10 @@ type declaration_member_accessor_getter_signature_abstract_public$481_name$Item 
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -30523,9 +30563,9 @@ const declaration_member_accessor_getter_signature_abstract_public$481_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.signature.abstract.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.signature.abstract.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -31485,10 +31525,10 @@ type declaration_member_accessor_getter_signature_private$476_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -31837,9 +31877,9 @@ const declaration_member_accessor_getter_signature_private$476_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.signature.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.signature.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -32799,10 +32839,10 @@ type declaration_member_accessor_getter_signature_protected$476_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -33151,9 +33191,9 @@ const declaration_member_accessor_getter_signature_protected$476_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.signature.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.signature.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -34113,10 +34153,10 @@ type declaration_member_accessor_getter_signature_public$476_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -34465,9 +34505,9 @@ const declaration_member_accessor_getter_signature_public$476_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.getter.signature.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.getter.signature.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -35448,10 +35488,10 @@ type declaration_member_accessor_setter$474_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -35798,9 +35838,9 @@ const declaration_member_accessor_setter$474_name = (value: declaration_member_a
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -36433,10 +36473,10 @@ type declaration_member_accessor_setter$474_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -36982,9 +37022,9 @@ const declaration_member_accessor_setter$474_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -37633,10 +37673,10 @@ type declaration_member_accessor_setter_private$474_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -37985,9 +38025,9 @@ const declaration_member_accessor_setter_private$474_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -38620,10 +38660,10 @@ type declaration_member_accessor_setter_private$474_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -39169,9 +39209,9 @@ const declaration_member_accessor_setter_private$474_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.private.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.private.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -39820,10 +39860,10 @@ type declaration_member_accessor_setter_protected$474_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -40172,9 +40212,9 @@ const declaration_member_accessor_setter_protected$474_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -40807,10 +40847,10 @@ type declaration_member_accessor_setter_protected$474_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -41356,9 +41396,9 @@ const declaration_member_accessor_setter_protected$474_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.protected.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.protected.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -42007,10 +42047,10 @@ type declaration_member_accessor_setter_public$474_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -42359,9 +42399,9 @@ const declaration_member_accessor_setter_public$474_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -42994,10 +43034,10 @@ type declaration_member_accessor_setter_public$474_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -43543,9 +43583,9 @@ const declaration_member_accessor_setter_public$474_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.public.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.public.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -44173,10 +44213,10 @@ type declaration_member_accessor_setter_signature$477_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -44525,9 +44565,9 @@ const declaration_member_accessor_setter_signature$477_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.signature.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.signature.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -45107,10 +45147,10 @@ type declaration_member_accessor_setter_signature_abstract$482_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -45459,9 +45499,9 @@ const declaration_member_accessor_setter_signature_abstract$482_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -46041,10 +46081,10 @@ type declaration_member_accessor_setter_signature_abstract_private$482_name$Item
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -46393,9 +46433,9 @@ const declaration_member_accessor_setter_signature_abstract_private$482_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -46975,10 +47015,10 @@ type declaration_member_accessor_setter_signature_abstract_protected$482_name$It
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -47327,9 +47367,9 @@ const declaration_member_accessor_setter_signature_abstract_protected$482_name =
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -47911,10 +47951,10 @@ type declaration_member_accessor_setter_signature_abstract_public$482_name$Item 
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -48263,9 +48303,9 @@ const declaration_member_accessor_setter_signature_abstract_public$482_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -48845,10 +48885,10 @@ type declaration_member_accessor_setter_signature_private$477_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -49197,9 +49237,9 @@ const declaration_member_accessor_setter_signature_private$477_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.signature.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.signature.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -49779,10 +49819,10 @@ type declaration_member_accessor_setter_signature_protected$477_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -50131,9 +50171,9 @@ const declaration_member_accessor_setter_signature_protected$477_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.signature.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.signature.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -50713,10 +50753,10 @@ type declaration_member_accessor_setter_signature_public$477_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -51065,9 +51105,9 @@ const declaration_member_accessor_setter_signature_public$477_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.accessor.setter.signature.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.accessor.setter.signature.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -51801,10 +51841,10 @@ type declaration_member_constructor$492_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -52348,9 +52388,9 @@ const declaration_member_constructor$492_statements = (value: declaration_member
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.constructor.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.constructor.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -53142,10 +53182,10 @@ type declaration_member_constructor_private$492_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -53691,9 +53731,9 @@ const declaration_member_constructor_private$492_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.constructor.private.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.constructor.private.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -54485,10 +54525,10 @@ type declaration_member_constructor_protected$492_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -55034,9 +55074,9 @@ const declaration_member_constructor_protected$492_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.constructor.protected.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.constructor.protected.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -55828,10 +55868,10 @@ type declaration_member_constructor_public$492_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -56377,9 +56417,9 @@ const declaration_member_constructor_public$492_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.constructor.public.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.constructor.public.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -57007,10 +57047,10 @@ type declaration_member_enum_member$320_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -57357,9 +57397,9 @@ const declaration_member_enum_member$320_name = (value: declaration_member_enum_
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.enum_member.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.enum_member.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -57851,10 +57891,10 @@ type declaration_member_enum_member$320_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -58188,9 +58228,9 @@ const declaration_member_enum_member$320_value = (value: declaration_member_enum
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.enum_member.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.enum_member.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -58682,10 +58722,10 @@ type declaration_member_enum_member$375_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -59032,9 +59072,9 @@ const declaration_member_enum_member$375_name = (value: declaration_member_enum_
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.enum_member.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.enum_member.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -59542,10 +59582,10 @@ type declaration_member_field$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -59892,9 +59932,9 @@ const declaration_member_field$483_name = (value: declaration_member_field$Slots
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -60842,10 +60882,10 @@ type declaration_member_field$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -61179,9 +61219,9 @@ const declaration_member_field$483_value = (value: declaration_member_field$Slot
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -61694,10 +61734,10 @@ type declaration_member_field_definite$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -62044,9 +62084,9 @@ const declaration_member_field_definite$483_name = (value: declaration_member_fi
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.definite.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.definite.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -62994,10 +63034,10 @@ type declaration_member_field_definite$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -63331,9 +63371,9 @@ const declaration_member_field_definite$483_value = (value: declaration_member_f
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.definite.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.definite.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -63846,10 +63886,10 @@ type declaration_member_field_definite_private$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -64198,9 +64238,9 @@ const declaration_member_field_definite_private$483_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.definite.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.definite.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -65150,10 +65190,10 @@ type declaration_member_field_definite_private$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -65489,9 +65529,9 @@ const declaration_member_field_definite_private$483_value = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.definite.private.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.definite.private.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -66004,10 +66044,10 @@ type declaration_member_field_definite_protected$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -66356,9 +66396,9 @@ const declaration_member_field_definite_protected$483_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.definite.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.definite.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -67308,10 +67348,10 @@ type declaration_member_field_definite_protected$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -67647,9 +67687,9 @@ const declaration_member_field_definite_protected$483_value = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.definite.protected.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.definite.protected.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -68162,10 +68202,10 @@ type declaration_member_field_definite_public$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -68514,9 +68554,9 @@ const declaration_member_field_definite_public$483_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.definite.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.definite.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -69466,10 +69506,10 @@ type declaration_member_field_definite_public$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -69805,9 +69845,9 @@ const declaration_member_field_definite_public$483_value = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.definite.public.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.definite.public.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -70320,10 +70360,10 @@ type declaration_member_field_optional$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -70670,9 +70710,9 @@ const declaration_member_field_optional$483_name = (value: declaration_member_fi
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.optional.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.optional.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -71620,10 +71660,10 @@ type declaration_member_field_optional$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -71957,9 +71997,9 @@ const declaration_member_field_optional$483_value = (value: declaration_member_f
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.optional.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.optional.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -72472,10 +72512,10 @@ type declaration_member_field_optional_private$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -72824,9 +72864,9 @@ const declaration_member_field_optional_private$483_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.optional.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.optional.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -73776,10 +73816,10 @@ type declaration_member_field_optional_private$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -74115,9 +74155,9 @@ const declaration_member_field_optional_private$483_value = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.optional.private.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.optional.private.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -74630,10 +74670,10 @@ type declaration_member_field_optional_protected$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -74982,9 +75022,9 @@ const declaration_member_field_optional_protected$483_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.optional.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.optional.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -75934,10 +75974,10 @@ type declaration_member_field_optional_protected$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -76273,9 +76313,9 @@ const declaration_member_field_optional_protected$483_value = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.optional.protected.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.optional.protected.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -76788,10 +76828,10 @@ type declaration_member_field_optional_public$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -77140,9 +77180,9 @@ const declaration_member_field_optional_public$483_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.optional.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.optional.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -78092,10 +78132,10 @@ type declaration_member_field_optional_public$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -78431,9 +78471,9 @@ const declaration_member_field_optional_public$483_value = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.optional.public.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.optional.public.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -78943,10 +78983,10 @@ type declaration_member_field_private$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -79293,9 +79333,9 @@ const declaration_member_field_private$483_name = (value: declaration_member_fie
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -80243,10 +80283,10 @@ type declaration_member_field_private$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -80580,9 +80620,9 @@ const declaration_member_field_private$483_value = (value: declaration_member_fi
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.private.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.private.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -81095,10 +81135,10 @@ type declaration_member_field_protected$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -81445,9 +81485,9 @@ const declaration_member_field_protected$483_name = (value: declaration_member_f
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -82395,10 +82435,10 @@ type declaration_member_field_protected$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -82732,9 +82772,9 @@ const declaration_member_field_protected$483_value = (value: declaration_member_
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.protected.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.protected.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -83242,10 +83282,10 @@ type declaration_member_field_public$483_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -83592,9 +83632,9 @@ const declaration_member_field_public$483_name = (value: declaration_member_fiel
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -84542,10 +84582,10 @@ type declaration_member_field_public$483_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -84879,9 +84919,9 @@ const declaration_member_field_public$483_value = (value: declaration_member_fie
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.public.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.field.public.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -85373,10 +85413,10 @@ type declaration_member_field_signature$358_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -85723,9 +85763,9 @@ const declaration_member_field_signature$358_name = (value: declaration_member_f
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.signature.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.signature.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -86673,10 +86713,10 @@ type declaration_member_field_signature_private$358_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -87025,9 +87065,9 @@ const declaration_member_field_signature_private$358_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.signature.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.signature.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -87977,10 +88017,10 @@ type declaration_member_field_signature_protected$358_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -88329,9 +88369,9 @@ const declaration_member_field_signature_protected$358_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.signature.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.signature.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -89281,10 +89321,10 @@ type declaration_member_field_signature_public$358_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -89633,9 +89673,9 @@ const declaration_member_field_signature_public$358_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.field.signature.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.field.signature.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -90601,10 +90641,10 @@ type declaration_member_method$472_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -90951,9 +90991,9 @@ const declaration_member_method$472_name = (value: declaration_member_method$Slo
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -92150,10 +92190,10 @@ type declaration_member_method$472_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -92697,9 +92737,9 @@ const declaration_member_method$472_statements = (value: declaration_member_meth
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -93382,10 +93422,10 @@ type declaration_member_method_private$472_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -93732,9 +93772,9 @@ const declaration_member_method_private$472_name = (value: declaration_member_me
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -94943,10 +94983,10 @@ type declaration_member_method_private$472_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -95492,9 +95532,9 @@ const declaration_member_method_private$472_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.private.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.private.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -96185,10 +96225,10 @@ type declaration_member_method_protected$472_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -96535,9 +96575,9 @@ const declaration_member_method_protected$472_name = (value: declaration_member_
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -97751,10 +97791,10 @@ type declaration_member_method_protected$472_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -98300,9 +98340,9 @@ const declaration_member_method_protected$472_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.protected.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.protected.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -98990,10 +99030,10 @@ type declaration_member_method_public$472_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -99340,9 +99380,9 @@ const declaration_member_method_public$472_name = (value: declaration_member_met
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -100545,10 +100585,10 @@ type declaration_member_method_public$472_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -101094,9 +101134,9 @@ const declaration_member_method_public$472_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.public.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.public.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -101766,10 +101806,10 @@ type declaration_member_method_signature$475_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -102116,9 +102156,9 @@ const declaration_member_method_signature$475_name = (value: declaration_member_
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -103300,10 +103340,10 @@ type declaration_member_method_signature_abstract$480_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -103652,9 +103692,9 @@ const declaration_member_method_signature_abstract$480_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.abstract.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.abstract.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -104836,10 +104876,10 @@ type declaration_member_method_signature_abstract_private$480_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -105188,9 +105228,9 @@ const declaration_member_method_signature_abstract_private$480_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.abstract.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.abstract.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -106372,10 +106412,10 @@ type declaration_member_method_signature_abstract_protected$480_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -106724,9 +106764,9 @@ const declaration_member_method_signature_abstract_protected$480_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.abstract.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.abstract.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -107908,10 +107948,10 @@ type declaration_member_method_signature_abstract_public$480_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -108260,9 +108300,9 @@ const declaration_member_method_signature_abstract_public$480_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.abstract.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.abstract.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -109444,10 +109484,10 @@ type declaration_member_method_signature_private$475_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -109796,9 +109836,9 @@ const declaration_member_method_signature_private$475_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -110980,10 +111020,10 @@ type declaration_member_method_signature_protected$475_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -111332,9 +111372,9 @@ const declaration_member_method_signature_protected$475_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -112516,10 +112556,10 @@ type declaration_member_method_signature_public$475_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -112868,9 +112908,9 @@ const declaration_member_method_signature_public$475_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -114052,10 +114092,10 @@ type declaration_member_method_signature_static$475_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -114404,9 +114444,9 @@ const declaration_member_method_signature_static$475_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.static.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.static.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -115588,10 +115628,10 @@ type declaration_member_method_signature_static_private$475_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -115940,9 +115980,9 @@ const declaration_member_method_signature_static_private$475_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.static.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.static.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -117124,10 +117164,10 @@ type declaration_member_method_signature_static_protected$475_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -117476,9 +117516,9 @@ const declaration_member_method_signature_static_protected$475_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.static.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.static.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -118660,10 +118700,10 @@ type declaration_member_method_signature_static_public$475_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -119012,9 +119052,9 @@ const declaration_member_method_signature_static_public$475_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.signature.static.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.signature.static.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -120214,10 +120254,10 @@ type declaration_member_method_static$472_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -120564,9 +120604,9 @@ const declaration_member_method_static$472_name = (value: declaration_member_met
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.static.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.static.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -121769,10 +121809,10 @@ type declaration_member_method_static$472_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -122318,9 +122358,9 @@ const declaration_member_method_static$472_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.static.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.static.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -123011,10 +123051,10 @@ type declaration_member_method_static_private$472_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -123363,9 +123403,9 @@ const declaration_member_method_static_private$472_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.static.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.static.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -124579,10 +124619,10 @@ type declaration_member_method_static_private$472_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -125128,9 +125168,9 @@ const declaration_member_method_static_private$472_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.static.private.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.static.private.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -125821,10 +125861,10 @@ type declaration_member_method_static_protected$472_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -126173,9 +126213,9 @@ const declaration_member_method_static_protected$472_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.static.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.static.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -127389,10 +127429,10 @@ type declaration_member_method_static_protected$472_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -127938,9 +127978,9 @@ const declaration_member_method_static_protected$472_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.static.protected.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.static.protected.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -128631,10 +128671,10 @@ type declaration_member_method_static_public$472_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -128983,9 +129023,9 @@ const declaration_member_method_static_public$472_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.static.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.static.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -130199,10 +130239,10 @@ type declaration_member_method_static_public$472_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -130748,9 +130788,9 @@ const declaration_member_method_static_public$472_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.method.static.public.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.method.static.public.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -131436,10 +131476,10 @@ type declaration_member_property$484_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -131786,9 +131826,9 @@ const declaration_member_property$484_name = (value: declaration_member_property
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.property.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -132736,10 +132776,10 @@ type declaration_member_property$484_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -133073,9 +133113,9 @@ const declaration_member_property$484_value = (value: declaration_member_propert
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.property.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -133588,10 +133628,10 @@ type declaration_member_property_definite$485_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -133938,9 +133978,9 @@ const declaration_member_property_definite$485_name = (value: declaration_member
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.definite.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.property.definite.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -134909,10 +134949,10 @@ type declaration_member_property_definite_private$485_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -135261,9 +135301,9 @@ const declaration_member_property_definite_private$485_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.definite.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.property.definite.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -136234,10 +136274,10 @@ type declaration_member_property_definite_protected$485_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -136586,9 +136626,9 @@ const declaration_member_property_definite_protected$485_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.definite.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.property.definite.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -137559,10 +137599,10 @@ type declaration_member_property_definite_public$485_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -137911,9 +137951,9 @@ const declaration_member_property_definite_public$485_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.definite.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.property.definite.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -138884,10 +138924,10 @@ type declaration_member_property_private$484_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -139234,9 +139274,9 @@ const declaration_member_property_private$484_name = (value: declaration_member_
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.private.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.property.private.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -140184,10 +140224,10 @@ type declaration_member_property_private$484_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -140521,9 +140561,9 @@ const declaration_member_property_private$484_value = (value: declaration_member
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.private.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.property.private.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -141036,10 +141076,10 @@ type declaration_member_property_protected$484_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -141386,9 +141426,9 @@ const declaration_member_property_protected$484_name = (value: declaration_membe
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.protected.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.property.protected.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -142336,10 +142376,10 @@ type declaration_member_property_protected$484_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -142675,9 +142715,9 @@ const declaration_member_property_protected$484_value = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.protected.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.property.protected.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -143190,10 +143230,10 @@ type declaration_member_property_public$484_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -143540,9 +143580,9 @@ const declaration_member_property_public$484_name = (value: declaration_member_p
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.public.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.property.public.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -144490,10 +144530,10 @@ type declaration_member_property_public$484_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -144827,9 +144867,9 @@ const declaration_member_property_public$484_value = (value: declaration_member_
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.public.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.property.public.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -145342,10 +145382,10 @@ type declaration_member_property_signature_abstract$484_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -145694,9 +145734,9 @@ const declaration_member_property_signature_abstract$484_name = (
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.signature.abstract.name', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.property.signature.abstract.name', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -146646,10 +146686,10 @@ type declaration_member_property_signature_abstract$484_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -146985,9 +147025,9 @@ const declaration_member_property_signature_abstract$484_value = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.property.signature.abstract.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.member.property.signature.abstract.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -149644,10 +149684,10 @@ type declaration_member_static_block$287_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -150191,9 +150231,9 @@ const declaration_member_static_block$287_statements = (value: declaration_membe
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.member.static_block.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.member.static_block.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -150916,10 +150956,10 @@ type declaration_module$312_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -151463,9 +151503,9 @@ const declaration_module$312_statements = (value: declaration_module$Slots['stat
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.module.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.module.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -152188,10 +152228,10 @@ type declaration_module_external$311_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -152735,9 +152775,9 @@ const declaration_module_external$311_statements = (value: declaration_module_ex
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.module.external.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.module.external.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -153418,10 +153458,10 @@ type declaration_module_global$411$309_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -153965,9 +154005,9 @@ const declaration_module_global$411$309_statements = (value: declaration_module_
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.module.global.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('declaration.module.global.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -154611,10 +154651,10 @@ type declaration_parameter$324_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -154948,9 +154988,9 @@ const declaration_parameter$324_default = (value: declaration_parameter$325_324$
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.parameter.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.parameter.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -155081,8 +155121,8 @@ type declaration_parameter$324_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -155137,7 +155177,7 @@ const declaration_parameter$324_name = (value: declaration_parameter$325_324$Slo
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -155983,10 +156023,10 @@ type declaration_parameter$325_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -156320,9 +156360,9 @@ const declaration_parameter$325_default = (value: declaration_parameter$325_324$
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.parameter.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.parameter.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -156453,8 +156493,8 @@ type declaration_parameter$325_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -156514,7 +156554,7 @@ const declaration_parameter$325_name = (value: declaration_parameter$325_324$Slo
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -156999,8 +157039,8 @@ type declaration_parameter$456_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -157057,7 +157097,7 @@ const declaration_parameter$456_name = (value: declaration_parameter$456$Slots['
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -157902,10 +157942,10 @@ type declaration_parameter_private$324_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -158239,9 +158279,9 @@ const declaration_parameter_private$324_default = (value: declaration_parameter_
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.parameter.private.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.parameter.private.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -158372,8 +158412,8 @@ type declaration_parameter_private$324_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -158428,7 +158468,7 @@ const declaration_parameter_private$324_name = (value: declaration_parameter_pri
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.private.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -159276,10 +159316,10 @@ type declaration_parameter_private$325_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -159613,9 +159653,9 @@ const declaration_parameter_private$325_default = (value: declaration_parameter_
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.parameter.private.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.parameter.private.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -159746,8 +159786,8 @@ type declaration_parameter_private$325_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -159807,7 +159847,7 @@ const declaration_parameter_private$325_name = (value: declaration_parameter_pri
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.private.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -160292,8 +160332,8 @@ type declaration_parameter_private$456_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -160350,7 +160390,7 @@ const declaration_parameter_private$456_name = (value: declaration_parameter_pri
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.private.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -161195,10 +161235,10 @@ type declaration_parameter_protected$324_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -161534,9 +161574,9 @@ const declaration_parameter_protected$324_default = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.parameter.protected.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.parameter.protected.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -161667,8 +161707,8 @@ type declaration_parameter_protected$324_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -161723,7 +161763,7 @@ const declaration_parameter_protected$324_name = (value: declaration_parameter_p
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.protected.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -162571,10 +162611,10 @@ type declaration_parameter_protected$325_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -162910,9 +162950,9 @@ const declaration_parameter_protected$325_default = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.parameter.protected.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.parameter.protected.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -163043,8 +163083,8 @@ type declaration_parameter_protected$325_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -163104,7 +163144,7 @@ const declaration_parameter_protected$325_name = (value: declaration_parameter_p
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.protected.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -163591,8 +163631,8 @@ type declaration_parameter_protected$456_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -163649,7 +163689,7 @@ const declaration_parameter_protected$456_name = (value: declaration_parameter_p
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.protected.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -164494,10 +164534,10 @@ type declaration_parameter_public$324_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -164831,9 +164871,9 @@ const declaration_parameter_public$324_default = (value: declaration_parameter_p
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.parameter.public.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.parameter.public.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -164964,8 +165004,8 @@ type declaration_parameter_public$324_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -165020,7 +165060,7 @@ const declaration_parameter_public$324_name = (value: declaration_parameter_publ
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.public.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -165868,10 +165908,10 @@ type declaration_parameter_public$325_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -166205,9 +166245,9 @@ const declaration_parameter_public$325_default = (value: declaration_parameter_p
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.parameter.public.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.parameter.public.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -166338,8 +166378,8 @@ type declaration_parameter_public$325_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -166399,7 +166439,7 @@ const declaration_parameter_public$325_name = (value: declaration_parameter_publ
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.public.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -166884,8 +166924,8 @@ type declaration_parameter_public$456_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -166942,7 +166982,7 @@ const declaration_parameter_public$456_name = (value: declaration_parameter_publ
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('declaration.parameter.public.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -167785,10 +167825,10 @@ type declaration_parameter_receiver$496_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -168122,9 +168162,9 @@ const declaration_parameter_receiver$496_default = (value: declaration_parameter
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.parameter.receiver.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.parameter.receiver.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -175198,10 +175238,10 @@ type declaration_variable$439_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -175535,9 +175575,9 @@ const declaration_variable$439_value = (value: declaration_variable$440_439$Slot
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.variable.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.variable.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -177275,10 +177315,10 @@ type declaration_variable_pattern$439_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -177612,9 +177652,9 @@ const declaration_variable_pattern$439_value = (value: declaration_variable_patt
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('declaration.variable.pattern.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('declaration.variable.pattern.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -178378,10 +178418,10 @@ type element_pair$291_key$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -178728,9 +178768,9 @@ const element_pair$291_key = (value: element_pair$291$Slots['key']) => {
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('element.pair.key', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('element.pair.key', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -179242,10 +179282,10 @@ type element_pair$291_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -179579,9 +179619,9 @@ const element_pair$291_value = (value: element_pair$291$Slots['value']) => {
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('element.pair.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('element.pair.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -180147,10 +180187,10 @@ type element_pair$468_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -180484,9 +180524,9 @@ const element_pair$468_value = (value: element_pair$468$Slots['value']) => {
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('element.pair.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('element.pair.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -180978,10 +181018,10 @@ type element_spread$265_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -181315,9 +181355,9 @@ const element_spread$265_expression = (value: element_spread$Slots['expression']
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('element.spread.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('element.spread.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -182813,8 +182853,8 @@ type expression_assignment$260_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -182869,7 +182909,7 @@ const expression_assignment$260_left = (value: expression_assignment$Slots['left
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.left', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -183270,10 +183310,10 @@ type expression_assignment$260_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -183607,9 +183647,9 @@ const expression_assignment$260_right = (value: expression_assignment$Slots['rig
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -183738,8 +183778,8 @@ type expression_assignment_compound_add$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -183772,7 +183812,7 @@ const expression_assignment_compound_add$262_left = (value: expression_assignmen
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.add.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -184160,10 +184200,10 @@ type expression_assignment_compound_add$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -184497,9 +184537,9 @@ const expression_assignment_compound_add$262_right = (value: expression_assignme
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -184628,8 +184668,8 @@ type expression_assignment_compound_and$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -184662,7 +184702,7 @@ const expression_assignment_compound_and$262_left = (value: expression_assignmen
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.and.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -185050,10 +185090,10 @@ type expression_assignment_compound_and$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -185387,9 +185427,9 @@ const expression_assignment_compound_and$262_right = (value: expression_assignme
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.and.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.and.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -185518,8 +185558,8 @@ type expression_assignment_compound_bitwise_and$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -185557,7 +185597,7 @@ const expression_assignment_compound_bitwise_and$262_left = (
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -185945,10 +185985,10 @@ type expression_assignment_compound_bitwise_and$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -186284,9 +186324,9 @@ const expression_assignment_compound_bitwise_and$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -186415,8 +186455,8 @@ type expression_assignment_compound_bitwise_or$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -186454,7 +186494,7 @@ const expression_assignment_compound_bitwise_or$262_left = (
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -186842,10 +186882,10 @@ type expression_assignment_compound_bitwise_or$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -187181,9 +187221,9 @@ const expression_assignment_compound_bitwise_or$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -187312,8 +187352,8 @@ type expression_assignment_compound_bitwise_xor$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -187351,7 +187391,7 @@ const expression_assignment_compound_bitwise_xor$262_left = (
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -187739,10 +187779,10 @@ type expression_assignment_compound_bitwise_xor$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -188078,9 +188118,9 @@ const expression_assignment_compound_bitwise_xor$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -188209,8 +188249,8 @@ type expression_assignment_compound_coalesce$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -188248,7 +188288,7 @@ const expression_assignment_compound_coalesce$262_left = (
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.coalesce.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -188636,10 +188676,10 @@ type expression_assignment_compound_coalesce$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -188975,9 +189015,9 @@ const expression_assignment_compound_coalesce$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.coalesce.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.coalesce.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -189106,8 +189146,8 @@ type expression_assignment_compound_divide$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -189140,7 +189180,7 @@ const expression_assignment_compound_divide$262_left = (value: expression_assign
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.divide.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -189528,10 +189568,10 @@ type expression_assignment_compound_divide$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -189867,9 +189907,9 @@ const expression_assignment_compound_divide$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -189998,8 +190038,8 @@ type expression_assignment_compound_exponent$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -190037,7 +190077,7 @@ const expression_assignment_compound_exponent$262_left = (
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.exponent.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -190425,10 +190465,10 @@ type expression_assignment_compound_exponent$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -190764,9 +190804,9 @@ const expression_assignment_compound_exponent$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.exponent.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.exponent.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -190895,8 +190935,8 @@ type expression_assignment_compound_modulo$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -190929,7 +190969,7 @@ const expression_assignment_compound_modulo$262_left = (value: expression_assign
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.modulo.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -191317,10 +191357,10 @@ type expression_assignment_compound_modulo$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -191656,9 +191696,9 @@ const expression_assignment_compound_modulo$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -191787,8 +191827,8 @@ type expression_assignment_compound_multiply$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -191826,7 +191866,7 @@ const expression_assignment_compound_multiply$262_left = (
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.multiply.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -192214,10 +192254,10 @@ type expression_assignment_compound_multiply$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -192553,9 +192593,9 @@ const expression_assignment_compound_multiply$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -192684,8 +192724,8 @@ type expression_assignment_compound_or$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -192718,7 +192758,7 @@ const expression_assignment_compound_or$262_left = (value: expression_assignment
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.or.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -193106,10 +193146,10 @@ type expression_assignment_compound_or$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -193443,9 +193483,9 @@ const expression_assignment_compound_or$262_right = (value: expression_assignmen
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.or.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.or.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -193574,8 +193614,8 @@ type expression_assignment_compound_shift_left$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -193613,7 +193653,7 @@ const expression_assignment_compound_shift_left$262_left = (
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_left.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -194001,10 +194041,10 @@ type expression_assignment_compound_shift_left$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -194340,9 +194380,9 @@ const expression_assignment_compound_shift_left$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -194471,8 +194511,8 @@ type expression_assignment_compound_shift_right$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -194510,7 +194550,7 @@ const expression_assignment_compound_shift_right$262_left = (
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_right.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -194898,10 +194938,10 @@ type expression_assignment_compound_shift_right$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -195237,9 +195277,9 @@ const expression_assignment_compound_shift_right$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -195368,8 +195408,8 @@ type expression_assignment_compound_shift_right_unsigned$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -195407,7 +195447,7 @@ const expression_assignment_compound_shift_right_unsigned$262_left = (
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -195795,10 +195835,10 @@ type expression_assignment_compound_shift_right_unsigned$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -196134,9 +196174,9 @@ const expression_assignment_compound_shift_right_unsigned$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -196265,8 +196305,8 @@ type expression_assignment_compound_subtract$262_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -196304,7 +196344,7 @@ const expression_assignment_compound_subtract$262_left = (
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.subtract.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -196692,10 +196732,10 @@ type expression_assignment_compound_subtract$262_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -197031,9 +197071,9 @@ const expression_assignment_compound_subtract$262_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -197525,10 +197565,10 @@ type expression_await$256_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -197862,9 +197902,9 @@ const expression_await$256_expression = (value: expression_await$Slots['expressi
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.await.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.await.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -198356,10 +198396,10 @@ type expression_binary_arithmetic_add$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -198693,9 +198733,9 @@ const expression_binary_arithmetic_add$405_left = (value: expression_binary_arit
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -199187,10 +199227,10 @@ type expression_binary_arithmetic_add$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -199524,9 +199564,9 @@ const expression_binary_arithmetic_add$405_right = (value: expression_binary_ari
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -200018,10 +200058,10 @@ type expression_binary_arithmetic_divide$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -200355,9 +200395,9 @@ const expression_binary_arithmetic_divide$405_left = (value: expression_binary_a
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -200849,10 +200889,10 @@ type expression_binary_arithmetic_divide$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -201186,9 +201226,9 @@ const expression_binary_arithmetic_divide$405_right = (value: expression_binary_
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -201680,10 +201720,10 @@ type expression_binary_arithmetic_exponent$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -202017,9 +202057,9 @@ const expression_binary_arithmetic_exponent$405_left = (value: expression_binary
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.exponent.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.exponent.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -202511,10 +202551,10 @@ type expression_binary_arithmetic_exponent$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -202850,9 +202890,9 @@ const expression_binary_arithmetic_exponent$405_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.exponent.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.exponent.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -203344,10 +203384,10 @@ type expression_binary_arithmetic_modulo$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -203681,9 +203721,9 @@ const expression_binary_arithmetic_modulo$405_left = (value: expression_binary_a
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -204175,10 +204215,10 @@ type expression_binary_arithmetic_modulo$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -204512,9 +204552,9 @@ const expression_binary_arithmetic_modulo$405_right = (value: expression_binary_
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -205006,10 +205046,10 @@ type expression_binary_arithmetic_multiply$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -205343,9 +205383,9 @@ const expression_binary_arithmetic_multiply$405_left = (value: expression_binary
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -205837,10 +205877,10 @@ type expression_binary_arithmetic_multiply$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -206176,9 +206216,9 @@ const expression_binary_arithmetic_multiply$405_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -206670,10 +206710,10 @@ type expression_binary_arithmetic_subtract$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -207007,9 +207047,9 @@ const expression_binary_arithmetic_subtract$405_left = (value: expression_binary
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -207501,10 +207541,10 @@ type expression_binary_arithmetic_subtract$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -207840,9 +207880,9 @@ const expression_binary_arithmetic_subtract$405_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -208334,10 +208374,10 @@ type expression_binary_bitwise_and$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -208671,9 +208711,9 @@ const expression_binary_bitwise_and$405_left = (value: expression_binary_bitwise
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -209165,10 +209205,10 @@ type expression_binary_bitwise_and$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -209502,9 +209542,9 @@ const expression_binary_bitwise_and$405_right = (value: expression_binary_bitwis
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -209996,10 +210036,10 @@ type expression_binary_bitwise_or$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -210333,9 +210373,9 @@ const expression_binary_bitwise_or$405_left = (value: expression_binary_bitwise_
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -210827,10 +210867,10 @@ type expression_binary_bitwise_or$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -211164,9 +211204,9 @@ const expression_binary_bitwise_or$405_right = (value: expression_binary_bitwise
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -211658,10 +211698,10 @@ type expression_binary_bitwise_xor$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -211995,9 +212035,9 @@ const expression_binary_bitwise_xor$405_left = (value: expression_binary_bitwise
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -212489,10 +212529,10 @@ type expression_binary_bitwise_xor$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -212826,9 +212866,9 @@ const expression_binary_bitwise_xor$405_right = (value: expression_binary_bitwis
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -213320,10 +213360,10 @@ type expression_binary_coalesce$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -213657,9 +213697,9 @@ const expression_binary_coalesce$405_left = (value: expression_binary_coalesce$S
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.coalesce.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.coalesce.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -214151,10 +214191,10 @@ type expression_binary_coalesce$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -214488,9 +214528,9 @@ const expression_binary_coalesce$405_right = (value: expression_binary_coalesce$
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.coalesce.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.coalesce.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -214982,10 +215022,10 @@ type expression_binary_comparison_equal$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -215319,9 +215359,9 @@ const expression_binary_comparison_equal$405_left = (value: expression_binary_co
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -215813,10 +215853,10 @@ type expression_binary_comparison_equal$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -216150,9 +216190,9 @@ const expression_binary_comparison_equal$405_right = (value: expression_binary_c
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -216644,10 +216684,10 @@ type expression_binary_comparison_greater$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -216981,9 +217021,9 @@ const expression_binary_comparison_greater$405_left = (value: expression_binary_
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -217475,10 +217515,10 @@ type expression_binary_comparison_greater$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -217812,9 +217852,9 @@ const expression_binary_comparison_greater$405_right = (value: expression_binary
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -218306,10 +218346,10 @@ type expression_binary_comparison_greater_equal$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -218645,9 +218685,9 @@ const expression_binary_comparison_greater_equal$405_left = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -219139,10 +219179,10 @@ type expression_binary_comparison_greater_equal$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -219478,9 +219518,9 @@ const expression_binary_comparison_greater_equal$405_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -219972,10 +220012,10 @@ type expression_binary_comparison_less$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -220309,9 +220349,9 @@ const expression_binary_comparison_less$405_left = (value: expression_binary_com
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -220803,10 +220843,10 @@ type expression_binary_comparison_less$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -221140,9 +221180,9 @@ const expression_binary_comparison_less$405_right = (value: expression_binary_co
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -221634,10 +221674,10 @@ type expression_binary_comparison_less_equal$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -221973,9 +222013,9 @@ const expression_binary_comparison_less_equal$405_left = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -222467,10 +222507,10 @@ type expression_binary_comparison_less_equal$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -222806,9 +222846,9 @@ const expression_binary_comparison_less_equal$405_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -223300,10 +223340,10 @@ type expression_binary_comparison_loose_equal$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -223639,9 +223679,9 @@ const expression_binary_comparison_loose_equal$405_left = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.loose_equal.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.loose_equal.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -224133,10 +224173,10 @@ type expression_binary_comparison_loose_equal$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -224472,9 +224512,9 @@ const expression_binary_comparison_loose_equal$405_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.loose_equal.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.loose_equal.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -224966,10 +225006,10 @@ type expression_binary_comparison_loose_not_equal$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -225305,9 +225345,9 @@ const expression_binary_comparison_loose_not_equal$405_left = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.loose_not_equal.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.loose_not_equal.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -225799,10 +225839,10 @@ type expression_binary_comparison_loose_not_equal$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -226138,9 +226178,9 @@ const expression_binary_comparison_loose_not_equal$405_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.loose_not_equal.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.loose_not_equal.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -226632,10 +226672,10 @@ type expression_binary_comparison_not_equal$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -226971,9 +227011,9 @@ const expression_binary_comparison_not_equal$405_left = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -227465,10 +227505,10 @@ type expression_binary_comparison_not_equal$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -227804,9 +227844,9 @@ const expression_binary_comparison_not_equal$405_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -228298,10 +228338,10 @@ type expression_binary_logical_and$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -228635,9 +228675,9 @@ const expression_binary_logical_and$405_left = (value: expression_binary_logical
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -229129,10 +229169,10 @@ type expression_binary_logical_and$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -229466,9 +229506,9 @@ const expression_binary_logical_and$405_right = (value: expression_binary_logica
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -229960,10 +230000,10 @@ type expression_binary_logical_or$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -230297,9 +230337,9 @@ const expression_binary_logical_or$405_left = (value: expression_binary_logical_
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -230791,10 +230831,10 @@ type expression_binary_logical_or$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -231128,9 +231168,9 @@ const expression_binary_logical_or$405_right = (value: expression_binary_logical
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -231622,10 +231662,10 @@ type expression_binary_membership_in$404_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -231959,9 +231999,9 @@ const expression_binary_membership_in$404_left = (value: expression_binary_membe
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.membership.in.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.membership.in.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -232453,10 +232493,10 @@ type expression_binary_membership_in$404_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -232790,9 +232830,9 @@ const expression_binary_membership_in$404_right = (value: expression_binary_memb
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.membership.in.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.membership.in.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -233284,10 +233324,10 @@ type expression_binary_membership_instanceof$405_left$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -233623,9 +233663,9 @@ const expression_binary_membership_instanceof$405_left = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -234117,10 +234157,10 @@ type expression_binary_membership_instanceof$405_right$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -234456,9 +234496,9 @@ const expression_binary_membership_instanceof$405_right = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.membership.instanceof.right', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.membership.instanceof.right', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -234950,10 +234990,10 @@ type expression_binary_shift_left$405_count$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -235287,9 +235327,9 @@ const expression_binary_shift_left$405_count = (value: expression_binary_shift_l
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -235781,10 +235821,10 @@ type expression_binary_shift_left$405_operand$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -236118,9 +236158,9 @@ const expression_binary_shift_left$405_operand = (value: expression_binary_shift
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -236612,10 +236652,10 @@ type expression_binary_shift_right$405_count$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -236949,9 +236989,9 @@ const expression_binary_shift_right$405_count = (value: expression_binary_shift_
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -237443,10 +237483,10 @@ type expression_binary_shift_right$405_operand$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -237780,9 +237820,9 @@ const expression_binary_shift_right$405_operand = (value: expression_binary_shif
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -238274,10 +238314,10 @@ type expression_binary_shift_right_unsigned$405_count$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -238613,9 +238653,9 @@ const expression_binary_shift_right_unsigned$405_count = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.shift.right_unsigned.count', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.shift.right_unsigned.count', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -239107,10 +239147,10 @@ type expression_binary_shift_right_unsigned$405_operand$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -239446,9 +239486,9 @@ const expression_binary_shift_right_unsigned$405_operand = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.shift.right_unsigned.operand', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.binary.shift.right_unsigned.operand', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -239943,10 +239983,10 @@ type expression_call$422_arguments$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -240285,9 +240325,9 @@ const expression_call$422_arguments = (value: expression_call$Slots['arguments']
 			return b.arguments(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.arguments', value);
+			return b.arguments(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('expression.call.arguments', value);
+			return b.arguments(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -240782,10 +240822,10 @@ type expression_call$422_arguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -241123,9 +241163,9 @@ const expression_call$422_arguments$item = (value: expression_call$Slots['argume
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.arguments', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.call.arguments', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -241619,8 +241659,8 @@ type expression_call$422_callee$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -241959,7 +241999,7 @@ const expression_call$422_callee = (value: expression_call$Slots['callee']) => {
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.callee', value);
+			return expression_lambda$250(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -242888,10 +242928,10 @@ type expression_call$424_arguments$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -243230,9 +243270,9 @@ const expression_call$424_arguments = (value: expression_call$Slots['arguments']
 			return b.arguments(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.arguments', value);
+			return b.arguments(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('expression.call.arguments', value);
+			return b.arguments(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -243727,10 +243767,10 @@ type expression_call$424_arguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -244068,9 +244108,9 @@ const expression_call$424_arguments$item = (value: expression_call$Slots['argume
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.arguments', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.call.arguments', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -244234,10 +244274,10 @@ type expression_call$424_callee$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
 	| TypeScriptMap['nodes']['expression.function']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -244387,9 +244427,9 @@ const expression_call$424_callee = (value: expression_call$Slots['callee']) => {
 			return expression_function$246(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.callee', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.call.callee', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -245279,10 +245319,10 @@ type expression_call_construct$255_arguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -245620,9 +245660,9 @@ const expression_call_construct$255_arguments$item = (value: expression_call_con
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.construct.arguments', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.call.construct.arguments', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -245784,10 +245824,10 @@ type expression_call_construct$255_callee$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
 	| TypeScriptMap['nodes']['expression.function']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -245937,9 +245977,9 @@ const expression_call_construct$255_callee = (value: expression_call_construct$S
 			return expression_function$246(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.construct.callee', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.call.construct.callee', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -246496,10 +246536,10 @@ type expression_call_construct_bare$255_callee$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
 	| TypeScriptMap['nodes']['expression.function']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -246649,9 +246689,9 @@ const expression_call_construct_bare$255_callee = (value: expression_call_constr
 			return expression_function$246(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.construct.bare.callee', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.call.construct.bare.callee', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -247543,10 +247583,10 @@ type expression_call_member$422_arguments$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -247885,9 +247925,9 @@ const expression_call_member$422_arguments = (value: expression_call_member$Slot
 			return b.arguments(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.member.arguments', value);
+			return b.arguments(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('expression.call.member.arguments', value);
+			return b.arguments(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -248382,10 +248422,10 @@ type expression_call_member$422_arguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -248723,9 +248763,9 @@ const expression_call_member$422_arguments$item = (value: expression_call_member
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.member.arguments', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.call.member.arguments', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -248850,9 +248890,9 @@ const expression_call_member$422_arguments$item = (value: expression_call_member
 	}
 };
 type expression_call_member$422_callee$Item =
-	| PathInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<PathInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member'];
-const expression_call_member$422_callee = (value: expression_call_member$422_callee$Item) => {
+const expression_call_member$422_callee = (value: expression_call_member$Slots['callee']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.member.callee', value);
 	}
@@ -248863,7 +248903,7 @@ const expression_call_member$422_callee = (value: expression_call_member$422_cal
 		if (seated(value, [233, 234, 257])) return value;
 		return unseated('expression.call.member.callee', value);
 	}
-	return unbuilt('expression.call.member.callee', value);
+	return expression_member$257(value);
 };
 type expression_call_member$422_typeArguments$item$Item =
 	| 'any'
@@ -249357,10 +249397,10 @@ type expression_call_template$423_callee$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
 	| TypeScriptMap['nodes']['expression.function']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -249517,9 +249557,9 @@ const expression_call_template$423_callee = (value: expression_call_template$Slo
 			return expression_function$246(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.template.callee', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.call.template.callee', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -249974,10 +250014,10 @@ type expression_cast_assertion$303_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -250311,9 +250351,9 @@ const expression_cast_assertion$303_expression = (value: expression_cast_asserti
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.cast.assertion.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.cast.assertion.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -251240,10 +251280,10 @@ type expression_cast_assertion_angle_bracket$302_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -251579,9 +251619,9 @@ const expression_cast_assertion_angle_bracket$302_expression = (
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.cast.assertion.angle_bracket.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.cast.assertion.angle_bracket.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -252507,10 +252547,10 @@ type expression_cast_non_null$297_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -252844,9 +252884,9 @@ const expression_cast_non_null$297_expression = (value: expression_cast_non_null
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.cast.non_null.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.cast.non_null.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -253338,10 +253378,10 @@ type expression_cast_satisfies$304_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -253675,9 +253715,9 @@ const expression_cast_satisfies$304_expression = (value: expression_cast_satisfi
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.cast.satisfies.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.cast.satisfies.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -256458,10 +256498,10 @@ type expression_collection_list$240_elements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -256799,9 +256839,9 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.collection.list.elements', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.collection.list.elements', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -257536,10 +257576,10 @@ type expression_conditional$266_alternative$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -257873,9 +257913,9 @@ const expression_conditional$266_alternative = (value: expression_conditional$Sl
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.conditional.alternative', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.conditional.alternative', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -258367,10 +258407,10 @@ type expression_conditional$266_condition$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -258704,9 +258744,9 @@ const expression_conditional$266_condition = (value: expression_conditional$Slot
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.conditional.condition', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.conditional.condition', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -259198,10 +259238,10 @@ type expression_conditional$266_consequence$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -259535,9 +259575,9 @@ const expression_conditional$266_consequence = (value: expression_conditional$Sl
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.conditional.consequence', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.conditional.consequence', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -260742,10 +260782,10 @@ type expression_function$246_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -261289,9 +261329,9 @@ const expression_function$246_statements = (value: expression_function$Slots['st
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.function.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('expression.function.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -262648,10 +262688,10 @@ type expression_function$248_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -263195,9 +263235,9 @@ const expression_function$248_statements = (value: expression_function$Slots['st
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.function.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('expression.function.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -263841,10 +263881,10 @@ type expression_instantiation$305_function$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -264179,9 +264219,9 @@ const expression_instantiation$305_function = (value: expression_instantiation$S
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.instantiation.function', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.instantiation.function', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -265612,10 +265652,10 @@ type expression_interpolation$273_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -265952,9 +265992,9 @@ const expression_interpolation$273_expression = (value: expression_interpolation
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.interpolation.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.interpolation.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -266079,6 +266119,3559 @@ const expression_interpolation$273_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 		default:
 			return unbuilt('expression.interpolation.expression', value);
+	}
+};
+type expression_lambda$250_body$Item =
+	| 'import.meta'
+	| 'new.target'
+	| 'super'
+	| 'this'
+	| Text<TypeScriptMap, 'expression.meta'>
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'identifier.receiver'>
+	| Text<TypeScriptMap, 'identifier.super'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| bigint
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| TypeScriptMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
+			expression_assignment_compound_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
+			expression_assignment_compound_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
+			expression_assignment_compound_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
+	| TypeScriptMap['nodes']['expression.await']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+			expression_binary_arithmetic_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
+			expression_binary_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
+			expression_binary_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
+			expression_binary_comparison_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
+			expression_binary_comparison_less$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
+			expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
+	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
+	| TypeScriptMap['nodes']['expression.call']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| TypeScriptMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
+	| TypeScriptMap['nodes']['expression.call.template']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
+	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
+	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
+	| TypeScriptMap['nodes']['expression.class']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
+	| TypeScriptMap['nodes']['expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| TypeScriptMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
+	| TypeScriptMap['nodes']['expression.function']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
+	| TypeScriptMap['nodes']['expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| TypeScriptMap['nodes']['expression.lambda']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| TypeScriptMap['nodes']['expression.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| TypeScriptMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
+			expression_unary_bitwise_not$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
+	| TypeScriptMap['nodes']['expression.unary.delete']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| TypeScriptMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| TypeScriptMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| TypeScriptMap['nodes']['expression.unary.plus']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
+	| TypeScriptMap['nodes']['expression.unary.void']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
+	| TypeScriptMap['nodes']['expression.update.decrement']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
+	| TypeScriptMap['nodes']['expression.update.increment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
+	| TypeScriptMap['nodes']['expression.yield']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
+	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.regex'>
+	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
+	| TypeScriptMap['nodes']['literal.regex']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const expression_lambda$250_body = (value: expression_lambda$Slots['body']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'import.meta':
+				return 442;
+			case 'new.target':
+				return 441;
+			case 'super':
+				return 278;
+			case 'this':
+				return 277;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(admittedWord(value, slotWords0, 'ArrowFunction.body'));
+				return b.identifier(admittedWord(value, slotWords0, 'ArrowFunction.body'));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return literal_number$142({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number$136({ $path: 'literal.number', $value: value });
+		}
+		return literal_number$132({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 235, 236, 240, 243, 246, 248, 250, 255,
+					256, 257, 258, 260, 262, 266, 268, 272, 274, 277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 404, 405, 417,
+					418, 422, 423, 424, 425, 426, 427, 428, 441, 442
+				]
+			)
+		)
+			return value;
+		return unseated('expression.lambda.body', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$260(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$262(value);
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return expression_assignment_compound_and$262(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$262(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$262(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$262(value);
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return expression_assignment_compound_coalesce$262(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$262(value);
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return expression_assignment_compound_exponent$262(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$262(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$262(value);
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return expression_assignment_compound_or$262(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$262(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$262(value);
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return expression_assignment_compound_shift_right_unsigned$262(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$262(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$256(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$405(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$405(value);
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return expression_binary_arithmetic_exponent$405(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$405(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$405(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$405(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$405(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$405(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$405(value);
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return expression_binary_coalesce$405(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$405(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$405(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$405(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$405(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$405(value);
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return expression_binary_comparison_loose_equal$405(value);
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return expression_binary_comparison_loose_not_equal$405(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$405(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$405(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$405(value);
+		case 'in':
+		case 'expression.binary.membership.in':
+			return expression_binary_membership_in$404(value);
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return expression_binary_membership_instanceof$405(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$405(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$405(value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return expression_binary_shift_right_unsigned$405(value);
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return expression_call$424(value);
+			return expression_call$422(value);
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined) return expression_call_construct$255(value);
+			return unbuilt('expression.lambda.body', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return expression_call_construct_bare$255(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$422(value);
+		case 'template':
+		case 'expression.call.template':
+			return expression_call_template$423(value);
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return expression_cast_assertion$303(value);
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return expression_cast_assertion_angle_bracket$302(value);
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return expression_cast_non_null$297(value);
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return expression_cast_satisfies$304(value);
+		case 'class':
+		case 'expression.class':
+			return expression_class$243(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$240(value);
+		case 'object':
+		case 'expression.collection.object':
+			return expression_collection_object$236(value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$266(value);
+		case 'function':
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return expression_function$248(value);
+			return expression_function$246(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$305(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return expression_lambda$250(value);
+		case 'expression.member':
+			return expression_member$257(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			if (
+				(value.expression === undefined ||
+					[270].includes(expression_parenthesized$418_expression$kind(value.expression) ?? -1)) &&
+				value.expression !== undefined &&
+				value.type === undefined
+			)
+				return expression_parenthesized$418(value);
+			return expression_parenthesized$417(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$258(value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return expression_unary_bitwise_not$268(value);
+		case 'delete':
+		case 'expression.unary.delete':
+			return expression_unary_delete$268(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$268(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$268(value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return expression_unary_plus$268(value);
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return expression_unary_typeof$268(value);
+		case 'void':
+		case 'expression.unary.void':
+			return expression_unary_void$268(value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_decrement$428(value);
+			return expression_update_decrement$427(value);
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_increment$428(value);
+			return expression_update_increment$427(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$235(value);
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return expression_yield_delegate$235(value);
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords0, 'ArrowFunction.body'));
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$280(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$279(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$281(value);
+		case 'undefined':
+		case 'literal.null.undefined':
+			return literal_null_undefined$112(value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$132(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$133(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$134(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$136(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$142(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$140(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$139(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$141(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$137(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$131(value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$138(value);
+		case 'regex':
+		case 'literal.regex':
+			return literal_regex$274(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$425(value);
+			return literal_string$426(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return literal_string_interpolated$272(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return literal_number$142({ $path: 'literal.number', $value: value.$value });
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return literal_number$136({ $path: 'literal.number', $value: value.$value });
+				}
+				return literal_number$132({ $path: 'literal.number', $value: value.$value });
+			}
+			return unbuilt('expression.lambda.body', value);
+		default:
+			return unbuilt('expression.lambda.body', value);
+	}
+};
+type expression_lambda$250_parameters$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$325$Slots>
+	| TypeScriptMap['nodes']['declaration.parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.private'>, declaration_parameter_private$324$Slots>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.private'>, declaration_parameter_private$325$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.parameter.private', 'private'>,
+			declaration_parameter_private$324$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.parameter.private', 'private'>,
+			declaration_parameter_private$325$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.parameter.private']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.protected'>, declaration_parameter_protected$324$Slots>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.protected'>, declaration_parameter_protected$325$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.parameter.protected', 'protected'>,
+			declaration_parameter_protected$324$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.parameter.protected', 'protected'>,
+			declaration_parameter_protected$325$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.parameter.protected']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.public'>, declaration_parameter_public$324$Slots>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.public'>, declaration_parameter_public$325$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
+	| TypeScriptMap['nodes']['declaration.parameter.public']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
+const expression_lambda$250_parameters = (value: expression_lambda$Slots['parameters']) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(admittedWord(value, slotWords0, 'ArrowFunctionParameter.parameter'));
+		return b.identifier(admittedWord(value, slotWords0, 'ArrowFunctionParameter.parameter'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('expression.lambda.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return unbuilt('expression.lambda.parameters', value);
+		case 'private':
+		case 'declaration.parameter.private':
+			return unbuilt('expression.lambda.parameters', value);
+		case 'protected':
+		case 'declaration.parameter.protected':
+			return unbuilt('expression.lambda.parameters', value);
+		case 'public':
+		case 'declaration.parameter.public':
+			return unbuilt('expression.lambda.parameters', value);
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords0, 'ArrowFunctionParameter.parameter'));
+		default:
+			return unbuilt('expression.lambda.parameters', value);
+	}
+};
+type expression_lambda$250_parameters$1$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$325$Slots>
+	| TypeScriptMap['nodes']['declaration.parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.private'>, declaration_parameter_private$324$Slots>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.private'>, declaration_parameter_private$325$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.parameter.private', 'private'>,
+			declaration_parameter_private$324$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.parameter.private', 'private'>,
+			declaration_parameter_private$325$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.parameter.private']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.protected'>, declaration_parameter_protected$324$Slots>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.protected'>, declaration_parameter_protected$325$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.parameter.protected', 'protected'>,
+			declaration_parameter_protected$324$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.parameter.protected', 'protected'>,
+			declaration_parameter_protected$325$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.parameter.protected']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.public'>, declaration_parameter_public$324$Slots>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter.public'>, declaration_parameter_public$325$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
+	| TypeScriptMap['nodes']['declaration.parameter.public']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
+const expression_lambda$250_parameters$1 = (value: expression_lambda$Slots['parameters']) => {
+	if (typeof value === 'string') {
+		return untexted('expression.lambda.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [324, 325])) return value;
+		return unseated('expression.lambda.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			if (spelledValueIs(value.name, 'this', false))
+				throw new Error(
+					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
+				);
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
+				return declaration_parameter$325(value);
+			return declaration_parameter$324(value);
+		case 'private':
+		case 'declaration.parameter.private':
+			if (spelledValueIs(value.name, 'this', false))
+				throw new Error(
+					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
+				);
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
+				return declaration_parameter_private$325(value);
+			return declaration_parameter_private$324(value);
+		case 'protected':
+		case 'declaration.parameter.protected':
+			if (spelledValueIs(value.name, 'this', false))
+				throw new Error(
+					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
+				);
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
+				return declaration_parameter_protected$325(value);
+			return declaration_parameter_protected$324(value);
+		case 'public':
+		case 'declaration.parameter.public':
+			if (spelledValueIs(value.name, 'this', false))
+				throw new Error(
+					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
+				);
+			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
+				return declaration_parameter_public$325(value);
+			return declaration_parameter_public$324(value);
+		case 'identifier':
+			return unbuilt('expression.lambda.parameters', value);
+		default:
+			return unbuilt('expression.lambda.parameters', value);
+	}
+};
+type expression_lambda$250_returnType$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.function'>, type_expression_function$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'type.expression.function.constructor'>,
+			type_expression_function_constructor$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>,
+			type_expression_function_constructor$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.predicate'>, type_predicate$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.predicate', 'predicate'>, type_predicate$Slots>
+	| TypeScriptMap['nodes']['type.predicate']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const expression_lambda$250_returnType = (value: expression_lambda$Slots['returnType']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return b.typeAnnotation(58);
+			case 'boolean':
+				return b.typeAnnotation(60);
+			case 'const':
+				return b.typeAnnotation(12);
+			case 'never':
+				return b.typeAnnotation(125);
+			case 'number':
+				return b.typeAnnotation(59);
+			case 'object':
+				return b.typeAnnotation(63);
+			case 'string':
+				return b.typeAnnotation(61);
+			case 'symbol':
+				return b.typeAnnotation(62);
+			case 'this':
+				return b.typeAnnotation(532);
+			case 'unique symbol':
+				return b.typeAnnotation(123);
+			case 'unknown':
+				return b.typeAnnotation(124);
+			case 'void':
+				return b.typeAnnotation(39);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 392, 397, 449, 451, 532
+				]
+			)
+		)
+			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [328])) return b.assertsAnnotation(value);
+		if (seated(value, [343])) return b.typePredicateAnnotation(value);
+		return unseated('expression.lambda.returnType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return b.typeAnnotation(identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type')));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.typeAnnotation(identifier_qualified$315(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$132(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$133(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$134(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$136(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$142(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$140(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$139(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$141(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$137(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$131(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$138(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$402$351(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$425(value)));
+			return b.typeAnnotation(b.literalType(literal_string$426(value)));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$451(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$449(value));
+		case 'import':
+		case 'type.expression.call.import':
+			return b.typeAnnotation(type_expression_call_import$392(value));
+		case 'list':
+		case 'type.expression.collection.list':
+			return b.typeAnnotation(type_expression_collection_list$365(value));
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return b.typeAnnotation(type_expression_collection_object$356(value));
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+		case 'conditional':
+		case 'type.expression.conditional':
+			return b.typeAnnotation(type_expression_conditional$341(value));
+		case 'function':
+		case 'type.expression.function':
+			return b.typeAnnotation(type_expression_function$370(value));
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return b.typeAnnotation(type_expression_function_constructor$336(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.typeAnnotation(type_expression_instantiation$342(value));
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return b.typeAnnotation(type_expression_parenthesized$353(value));
+		case 'subscript':
+		case 'type.expression.subscript':
+			return b.typeAnnotation(type_expression_subscript$350(value));
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+		case 'mapped':
+		case 'type.mapped':
+			return b.typeAnnotation(type_mapped$397(value));
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return b.typeAnnotation(type_mapped_mutable$397(value));
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return b.typeAnnotation(type_mapped_mutable_optional$397(value));
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return b.typeAnnotation(type_mapped_mutable_required$397(value));
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return b.typeAnnotation(type_mapped_optional$397(value));
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return b.typeAnnotation(type_mapped_readonly$397(value));
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return b.typeAnnotation(type_mapped_readonly_optional$397(value));
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return b.typeAnnotation(type_mapped_readonly_required$397(value));
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return b.typeAnnotation(type_mapped_required$397(value));
+		case 'predicate':
+		case 'type.predicate':
+			if ((value.$modifiers ?? []).includes('asserts') && value.parameter !== undefined)
+				return b.assertsAnnotation(type_predicate$328(value));
+			return b.typePredicateAnnotation(type_predicate$343(value));
+		case 'template':
+		case 'type.template':
+			return b.typeAnnotation(type_template$339(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('expression.lambda.returnType', value);
+		default:
+			return unbuilt('expression.lambda.returnType', value);
+	}
+};
+type expression_lambda$250_statements$Item =
+	| ';'
+	| 'import.meta'
+	| 'new.target'
+	| 'super'
+	| 'this'
+	| Text<TypeScriptMap, 'expression.meta'>
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'identifier.receiver'>
+	| Text<TypeScriptMap, 'identifier.super'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'statement.empty'>
+	| bigint
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
+	| TypeScriptMap['nodes']['declaration.function']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>,
+			declaration_function_signature$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.function.signature']
+	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
+	| TypeScriptMap['nodes']['declaration.import.alias']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
+	| TypeScriptMap['nodes']['declaration.module']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.external', 'external'>, declaration_module_external$Slots>
+	| TypeScriptMap['nodes']['declaration.module.external']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.global', 'global'>, declaration_module_global$Slots>
+	| TypeScriptMap['nodes']['declaration.module.global']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.class', 'type.class'>, declaration_type_class$Slots>
+	| TypeScriptMap['nodes']['declaration.type.class']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
+	| TypeScriptMap['nodes']['declaration.type.enum']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
+	| TypeScriptMap['nodes']['declaration.type.interface']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
+	| TypeScriptMap['nodes']['declaration.type.type_alias']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable'>, declaration_variable$207$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$207$Slots>
+	| TypeScriptMap['nodes']['declaration.variable']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant'>, declaration_variable_constant$Slots>
+	| TypeScriptMap['nodes']['declaration.variable.constant']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable.reassignable'>, declaration_variable_reassignable$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.variable.reassignable', 'reassignable'>,
+			declaration_variable_reassignable$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.variable.reassignable']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
+			declaration_variable_reassignable_function_scoped$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'function_scoped'>,
+			declaration_variable_reassignable_function_scoped$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| TypeScriptMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
+			expression_assignment_compound_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
+			expression_assignment_compound_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
+			expression_assignment_compound_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
+	| TypeScriptMap['nodes']['expression.await']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+			expression_binary_arithmetic_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
+			expression_binary_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
+			expression_binary_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
+			expression_binary_comparison_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
+			expression_binary_comparison_less$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
+			expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
+	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
+	| TypeScriptMap['nodes']['expression.call']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| TypeScriptMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
+	| TypeScriptMap['nodes']['expression.call.template']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
+	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
+	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
+	| TypeScriptMap['nodes']['expression.class']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
+	| TypeScriptMap['nodes']['expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| TypeScriptMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
+	| TypeScriptMap['nodes']['expression.function']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
+	| TypeScriptMap['nodes']['expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| TypeScriptMap['nodes']['expression.lambda']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| TypeScriptMap['nodes']['expression.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| TypeScriptMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
+	| TypeScriptMap['nodes']['expression.sequence']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
+			expression_unary_bitwise_not$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
+	| TypeScriptMap['nodes']['expression.unary.delete']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| TypeScriptMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| TypeScriptMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| TypeScriptMap['nodes']['expression.unary.plus']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
+	| TypeScriptMap['nodes']['expression.unary.void']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
+	| TypeScriptMap['nodes']['expression.update.decrement']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
+	| TypeScriptMap['nodes']['expression.update.increment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
+	| TypeScriptMap['nodes']['expression.yield']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
+	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.regex'>
+	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
+	| TypeScriptMap['nodes']['literal.regex']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
+	| TypeScriptMap['nodes']['statement.block']
+	| BuildInput<TypeScriptMap, 'statement.break'>
+	| TailInput<TypeScriptMap, 'statement.break', 'break'>
+	| TypeScriptMap['nodes']['statement.break']
+	| BuildInput<TypeScriptMap, 'statement.continue'>
+	| TailInput<TypeScriptMap, 'statement.continue', 'continue'>
+	| TypeScriptMap['nodes']['statement.continue']
+	| BuildInput<TypeScriptMap, 'statement.debugger'>
+	| TailInput<TypeScriptMap, 'statement.debugger', 'debugger'>
+	| TypeScriptMap['nodes']['statement.debugger']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.export'>, statement_export$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
+	| TypeScriptMap['nodes']['statement.export']
+	| BuildInput<TypeScriptMap, 'statement.export.all'>
+	| TailInput<TypeScriptMap, 'statement.export.all', 'all'>
+	| TypeScriptMap['nodes']['statement.export.all']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.export.default'>, statement_export_default$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.export.default', 'default'>, statement_export_default$Slots>
+	| TypeScriptMap['nodes']['statement.export.default']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.if'>, statement_if$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
+	| TypeScriptMap['nodes']['statement.if']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.import'>, statement_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.import', 'import'>, statement_import$Slots>
+	| TypeScriptMap['nodes']['statement.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
+	| TypeScriptMap['nodes']['statement.labeled']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
+	| TypeScriptMap['nodes']['statement.loop.counted']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
+	| TypeScriptMap['nodes']['statement.loop.do_while']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
+	| TypeScriptMap['nodes']['statement.loop.for_each']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'statement.loop.for_each.enumerate', 'enumerate'>,
+			statement_loop_for_each_enumerate$Slots
+	  >
+	| TypeScriptMap['nodes']['statement.loop.for_each.enumerate']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
+	| TypeScriptMap['nodes']['statement.loop.while']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
+	| TypeScriptMap['nodes']['statement.return']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.scope'>, statement_scope$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.scope', 'scope'>, statement_scope$Slots>
+	| TypeScriptMap['nodes']['statement.scope']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.switch'>, statement_switch$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
+	| TypeScriptMap['nodes']['statement.switch']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.throw'>, statement_throw$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.throw', 'throw'>, statement_throw$Slots>
+	| TypeScriptMap['nodes']['statement.throw']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.try'>, statement_try$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
+	| TypeScriptMap['nodes']['statement.try']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const expression_lambda$250_statements = (value: expression_lambda$Slots['statements']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case ';':
+				return 225;
+			case 'import.meta':
+				return b.expressionStatement(442);
+			case 'new.target':
+				return b.expressionStatement(441);
+			case 'super':
+				return b.expressionStatement(278);
+			case 'this':
+				return b.expressionStatement(277);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.expression')));
+				return b.expressionStatement(b.identifier(admittedWord(value, slotWords0, 'ExpressionStatement.expression')));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.expressionStatement(literal_number$142({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.expressionStatement(literal_number$136({ $path: 'literal.number', $value: value }));
+		}
+		return b.expressionStatement(literal_number$132({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.expressionStatement(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.expressionStatement(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
+					226, 244, 247, 249, 300, 310, 311, 312, 314, 316, 318, 321, 419, 420, 421, 432, 433, 478, 479
+				]
+			)
+		)
+			return value;
+		if (
+			seated(
+				value,
+				[
+					1, 112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 232, 233, 234, 235, 236, 240, 243, 246,
+					248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 270, 271, 272, 274, 275, 276, 277, 278, 279,
+					280, 281, 297, 302, 303, 304, 305, 403, 404, 405, 417, 418, 422, 423, 424, 425, 426, 427, 428, 441, 442
+				]
+			)
+		)
+			return b.expressionStatement(value);
+		if (seated(value, [411])) return b.ambientDeclaration(value);
+		return unseated('expression.lambda.statements', value);
+	}
+	switch (value.$path) {
+		case 'declaration.function':
+			if ((value.$modifiers ?? []).includes('generator') && value.name !== undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_function$249(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_function$249(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.function: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_function$247(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_function$247(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.function: no seat of statements's seats sets the modifiers it states");
+			}
+		case 'signature':
+		case 'declaration.function.signature': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_function_signature$300(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_function_signature$300(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
+		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$478(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$478(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$479(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$479(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+		case 'module':
+		case 'declaration.module': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$312(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_module$312(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.module: no seat of statements's seats sets the modifiers it states");
+		}
+		case 'external':
+		case 'declaration.module.external': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module_external$311(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_module_external$311(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
+		}
+		case 'global':
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$411$309(withoutFlags(value, ['ambient']));
+		}
+		case 'type.class':
+		case 'declaration.type.class':
+			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_class$310(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_type_class$310(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.type.class: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_class$244(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_type_class$244(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.type.class: no seat of statements's seats sets the modifiers it states");
+			}
+		case 'enum':
+		case 'declaration.type.enum': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_enum$318(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_enum$318(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
+		}
+		case 'interface':
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
+		case 'type_alias':
+		case 'declaration.type.type_alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_type_alias$321(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
+		}
+		case 'variable':
+		case 'declaration.variable':
+			if (
+				!(value.$modifiers ?? []).includes('definite') &&
+				(value.$modifiers ?? []).includes('disposable') &&
+				(value.declarators ?? []).every((item) =>
+					[208, 439, 440].includes(declaration_variable$207_declarators$kind(item) ?? -1)
+				) &&
+				value.declarators !== undefined &&
+				value.name === undefined &&
+				value.type === undefined &&
+				value.value === undefined
+			)
+				return declaration_variable$207(value);
+			return unbuilt('expression.lambda.statements', value);
+		case 'constant':
+		case 'declaration.variable.constant': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.variable.constant: no seat of statements's seats sets the modifiers it states");
+		}
+		case 'reassignable':
+		case 'declaration.variable.reassignable': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.variable.reassignable: no seat of statements's seats sets the modifiers it states");
+		}
+		case 'function_scoped':
+		case 'declaration.variable.reassignable.function_scoped': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				return declaration_variable_reassignable_function_scoped$205(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(
+					declaration_variable_reassignable_function_scoped$205(withoutFlags(value, ['ambient']))
+				);
+			throw new Error(
+				"declaration.variable.reassignable.function_scoped: no seat of statements's seats sets the modifiers it states"
+			);
+		}
+		case 'assignment':
+		case 'expression.assignment':
+			return b.expressionStatement(expression_assignment$260(value));
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return b.expressionStatement(expression_assignment_compound_add$262(value));
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return b.expressionStatement(expression_assignment_compound_and$262(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.expressionStatement(expression_assignment_compound_bitwise_and$262(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.expressionStatement(expression_assignment_compound_bitwise_or$262(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.expressionStatement(expression_assignment_compound_bitwise_xor$262(value));
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return b.expressionStatement(expression_assignment_compound_coalesce$262(value));
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return b.expressionStatement(expression_assignment_compound_divide$262(value));
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return b.expressionStatement(expression_assignment_compound_exponent$262(value));
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.expressionStatement(expression_assignment_compound_modulo$262(value));
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.expressionStatement(expression_assignment_compound_multiply$262(value));
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return b.expressionStatement(expression_assignment_compound_or$262(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.expressionStatement(expression_assignment_compound_shift_left$262(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.expressionStatement(expression_assignment_compound_shift_right$262(value));
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return b.expressionStatement(expression_assignment_compound_shift_right_unsigned$262(value));
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.expressionStatement(expression_assignment_compound_subtract$262(value));
+		case 'await':
+		case 'expression.await':
+			return b.expressionStatement(expression_await$256(value));
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return b.expressionStatement(expression_binary_arithmetic_add$405(value));
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.expressionStatement(expression_binary_arithmetic_divide$405(value));
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.expressionStatement(expression_binary_arithmetic_exponent$405(value));
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.expressionStatement(expression_binary_arithmetic_modulo$405(value));
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.expressionStatement(expression_binary_arithmetic_multiply$405(value));
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.expressionStatement(expression_binary_arithmetic_subtract$405(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.expressionStatement(expression_binary_bitwise_and$405(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.expressionStatement(expression_binary_bitwise_or$405(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.expressionStatement(expression_binary_bitwise_xor$405(value));
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return b.expressionStatement(expression_binary_coalesce$405(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.expressionStatement(expression_binary_comparison_equal$405(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.expressionStatement(expression_binary_comparison_greater$405(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.expressionStatement(expression_binary_comparison_greater_equal$405(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.expressionStatement(expression_binary_comparison_less$405(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.expressionStatement(expression_binary_comparison_less_equal$405(value));
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return b.expressionStatement(expression_binary_comparison_loose_equal$405(value));
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return b.expressionStatement(expression_binary_comparison_loose_not_equal$405(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.expressionStatement(expression_binary_comparison_not_equal$405(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.expressionStatement(expression_binary_logical_and$405(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.expressionStatement(expression_binary_logical_or$405(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return b.expressionStatement(expression_binary_membership_in$404(value));
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return b.expressionStatement(expression_binary_membership_instanceof$405(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.expressionStatement(expression_binary_shift_left$405(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.expressionStatement(expression_binary_shift_right$405(value));
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return b.expressionStatement(expression_call$424(value));
+			return b.expressionStatement(expression_call$422(value));
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined)
+				return b.expressionStatement(expression_call_construct$255(value));
+			return unbuilt('expression.lambda.statements', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return b.expressionStatement(expression_call_construct_bare$255(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return b.expressionStatement(expression_call_member$422(value));
+		case 'template':
+		case 'expression.call.template':
+			return b.expressionStatement(expression_call_template$423(value));
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return b.expressionStatement(expression_cast_assertion$303(value));
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return b.expressionStatement(expression_cast_assertion_angle_bracket$302(value));
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return b.expressionStatement(expression_cast_non_null$297(value));
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return b.expressionStatement(expression_cast_satisfies$304(value));
+		case 'expression.class':
+			return b.expressionStatement(expression_class$243(value));
+		case 'list':
+		case 'expression.collection.list':
+			return b.expressionStatement(expression_collection_list$240(value));
+		case 'object':
+		case 'expression.collection.object':
+			return b.expressionStatement(expression_collection_object$236(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.expressionStatement(expression_conditional$266(value));
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return b.expressionStatement(expression_function$248(value));
+			return b.expressionStatement(expression_function$246(value));
+		case 'instantiation':
+		case 'expression.instantiation':
+			return b.expressionStatement(expression_instantiation$305(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.expressionStatement(expression_lambda$250(value));
+		case 'expression.member':
+			return b.expressionStatement(expression_member$257(value));
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			if (
+				(value.expression === undefined ||
+					[270].includes(expression_parenthesized$418_expression$kind(value.expression) ?? -1)) &&
+				value.expression !== undefined &&
+				value.type === undefined
+			)
+				return b.expressionStatement(expression_parenthesized$418(value));
+			return b.expressionStatement(expression_parenthesized$417(value));
+		case 'sequence':
+		case 'expression.sequence':
+			return b.expressionStatement(expression_sequence$270(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.expressionStatement(expression_subscript$258(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.expressionStatement(expression_unary_bitwise_not$268(value));
+		case 'delete':
+		case 'expression.unary.delete':
+			return b.expressionStatement(expression_unary_delete$268(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.expressionStatement(expression_unary_negation$268(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.expressionStatement(expression_unary_not$268(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.expressionStatement(expression_unary_plus$268(value));
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return b.expressionStatement(expression_unary_typeof$268(value));
+		case 'void':
+		case 'expression.unary.void':
+			return b.expressionStatement(expression_unary_void$268(value));
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.expressionStatement(expression_update_decrement$428(value));
+			return b.expressionStatement(expression_update_decrement$427(value));
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.expressionStatement(expression_update_increment$428(value));
+			return b.expressionStatement(expression_update_increment$427(value));
+		case 'yield':
+		case 'expression.yield':
+			return b.expressionStatement(expression_yield$235(value));
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return b.expressionStatement(expression_yield_delegate$235(value));
+		case 'identifier':
+			return b.expressionStatement(
+				identifier$1(admittedStructure(value, slotWords0, 'ExpressionStatement.expression'))
+			);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.expressionStatement(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.expressionStatement(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.expressionStatement(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.expressionStatement(literal_null_undefined$112(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.expressionStatement(literal_number_float$132(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.expressionStatement(literal_number_float_leading_point$133(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.expressionStatement(literal_number_float_scientific$134(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.expressionStatement(literal_number_integer$136(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.expressionStatement(literal_number_integer_big$142(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.expressionStatement(literal_number_integer_big_binary$140(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.expressionStatement(literal_number_integer_big_hex$139(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.expressionStatement(literal_number_integer_big_octal$141(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.expressionStatement(literal_number_integer_binary$137(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.expressionStatement(literal_number_integer_hex$131(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.expressionStatement(literal_number_integer_octal$138(value));
+		case 'regex':
+		case 'literal.regex':
+			return b.expressionStatement(literal_regex$274(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.expressionStatement(literal_string$425(value));
+			return b.expressionStatement(literal_string$426(value));
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.expressionStatement(literal_string_interpolated$272(value));
+		case 'block':
+		case 'statement.block': {
+			if (value.label === undefined) return statement_block$209(value);
+			return b.labeledStatement({
+				body: statement_block$209(value),
+				label: value.label === undefined ? missing('statement.block.label') : statement_block$209_label(value.label)
+			});
+		}
+		case 'break':
+		case 'statement.break':
+			return statement_break$220(value);
+		case 'continue':
+		case 'statement.continue':
+			return statement_continue$221(value);
+		case 'debugger':
+		case 'statement.debugger':
+			return statement_debugger$222(value);
+		case 'export':
+		case 'statement.export':
+			if (
+				value.value !== undefined &&
+				value.attributes === undefined &&
+				value.declaration === undefined &&
+				value.exportClause === undefined &&
+				value.module === undefined &&
+				value.name === undefined
+			)
+				return statement_export$420(value);
+			if (
+				value.name !== undefined &&
+				value.attributes === undefined &&
+				value.declaration === undefined &&
+				value.exportClause === undefined &&
+				value.module === undefined &&
+				value.value === undefined
+			)
+				return statement_export$421(value);
+			if (
+				value.declaration !== undefined &&
+				value.exportClause === undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.value === undefined
+			)
+				return statement_export$433(value);
+			return statement_export$432(value);
+		case 'all':
+		case 'statement.export.all':
+			return statement_export_all$432(value);
+		case 'default':
+		case 'statement.export.default':
+			return statement_export_default$433(value);
+		case 'if':
+		case 'statement.if':
+			return statement_if$211(value);
+		case 'import':
+		case 'statement.import':
+			return statement_import$196(value);
+		case 'labeled':
+		case 'statement.labeled':
+			return statement_labeled$226(value);
+		case 'counted':
+		case 'statement.loop.counted': {
+			if (value.label === undefined) return statement_loop_counted$213(value);
+			return b.labeledStatement({
+				body: statement_loop_counted$213(value),
+				label:
+					value.label === undefined
+						? missing('statement.loop.counted.label')
+						: statement_loop_counted$213_label(value.label)
+			});
+		}
+		case 'do_while':
+		case 'statement.loop.do_while': {
+			if (value.label === undefined) return statement_loop_do_while$217(value);
+			return b.labeledStatement({
+				body: statement_loop_do_while$217(value),
+				label:
+					value.label === undefined
+						? missing('statement.loop.do_while.label')
+						: statement_loop_do_while$217_label(value.label)
+			});
+		}
+		case 'for_each':
+		case 'statement.loop.for_each': {
+			if (value.label === undefined) return statement_loop_for_each$214(value);
+			return b.labeledStatement({
+				body: statement_loop_for_each$214(value),
+				label:
+					value.label === undefined
+						? missing('statement.loop.for_each.label')
+						: statement_loop_for_each$214_label(value.label)
+			});
+		}
+		case 'enumerate':
+		case 'statement.loop.for_each.enumerate': {
+			if (value.label === undefined) return statement_loop_for_each_enumerate$214(value);
+			return b.labeledStatement({
+				body: statement_loop_for_each_enumerate$214(value),
+				label:
+					value.label === undefined
+						? missing('statement.loop.for_each.enumerate.label')
+						: statement_loop_for_each_enumerate$214_label(value.label)
+			});
+		}
+		case 'while':
+		case 'statement.loop.while': {
+			if (value.label === undefined) return statement_loop_while$216(value);
+			return b.labeledStatement({
+				body: statement_loop_while$216(value),
+				label:
+					value.label === undefined
+						? missing('statement.loop.while.label')
+						: statement_loop_while$216_label(value.label)
+			});
+		}
+		case 'return':
+		case 'statement.return':
+			return statement_return$223(value);
+		case 'scope':
+		case 'statement.scope':
+			return statement_scope$219(value);
+		case 'switch':
+		case 'statement.switch':
+			return statement_switch$212(value);
+		case 'throw':
+		case 'statement.throw':
+			return statement_throw$224(value);
+		case 'try':
+		case 'statement.try':
+			return statement_try$218(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.expressionStatement(literal_number$142({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.expressionStatement(literal_number$136({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.expressionStatement(literal_number$132({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.lambda.statements', value);
+		default:
+			return unbuilt('expression.lambda.statements', value);
+	}
+};
+type expression_lambda$250_typeParameters$item$Item =
+	| ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
+	| TypeScriptMap['nodes']['declaration.type_parameter'];
+const expression_lambda$250_typeParameters$item = (value: expression_lambda$Slots['typeParameters']) => {
+	if (typeof value === 'string') {
+		return untexted('expression.lambda.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.lambda.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [360])) return value;
+		return unseated('expression.lambda.typeParameters', value);
+	}
+	return declaration_type_parameter$360(value);
+};
+type expression_member$257_object$Item =
+	| 'import'
+	| 'import.meta'
+	| 'new.target'
+	| 'super'
+	| 'this'
+	| Text<TypeScriptMap, 'expression.call.import'>
+	| Text<TypeScriptMap, 'expression.meta'>
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'identifier.receiver'>
+	| Text<TypeScriptMap, 'identifier.super'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| bigint
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| TypeScriptMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
+			expression_assignment_compound_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
+			expression_assignment_compound_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
+			expression_assignment_compound_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
+	| TypeScriptMap['nodes']['expression.await']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+			expression_binary_arithmetic_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
+			expression_binary_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
+			expression_binary_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
+			expression_binary_comparison_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
+			expression_binary_comparison_less$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
+			expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
+	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
+	| TypeScriptMap['nodes']['expression.call']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| TypeScriptMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
+	| TypeScriptMap['nodes']['expression.call.template']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
+	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
+	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
+	| TypeScriptMap['nodes']['expression.class']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
+	| TypeScriptMap['nodes']['expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| TypeScriptMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
+	| TypeScriptMap['nodes']['expression.function']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
+	| TypeScriptMap['nodes']['expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| TypeScriptMap['nodes']['expression.lambda']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| TypeScriptMap['nodes']['expression.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| TypeScriptMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
+			expression_unary_bitwise_not$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
+	| TypeScriptMap['nodes']['expression.unary.delete']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| TypeScriptMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| TypeScriptMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| TypeScriptMap['nodes']['expression.unary.plus']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
+	| TypeScriptMap['nodes']['expression.unary.void']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
+	| TypeScriptMap['nodes']['expression.update.decrement']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
+	| TypeScriptMap['nodes']['expression.update.increment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
+	| TypeScriptMap['nodes']['expression.yield']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
+	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.regex'>
+	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
+	| TypeScriptMap['nodes']['literal.regex']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const expression_member$257_object = (value: expression_member$Slots['object']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'import':
+				return 195;
+			case 'import.meta':
+				return 442;
+			case 'new.target':
+				return 441;
+			case 'super':
+				return 278;
+			case 'this':
+				return 277;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				) {
+					if (value === 'import') return 195;
+					return b.identifier(admittedWord(value, slotWords4, 'MemberExpression.object'));
+				}
+				if (value === 'import') return 195;
+				return b.identifier(admittedWord(value, slotWords4, 'MemberExpression.object'));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return literal_number$142({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number$136({ $path: 'literal.number', $value: value });
+		}
+		return literal_number$132({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 195, 232, 233, 234, 235, 236, 240, 243,
+					246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276, 277, 278, 279,
+					280, 281, 297, 302, 303, 304, 305, 403, 404, 405, 417, 418, 422, 423, 424, 425, 426, 427, 428, 441, 442
+				]
+			)
+		)
+			return value;
+		return unseated('expression.member.object', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$260(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$262(value);
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return expression_assignment_compound_and$262(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$262(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$262(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$262(value);
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return expression_assignment_compound_coalesce$262(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$262(value);
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return expression_assignment_compound_exponent$262(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$262(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$262(value);
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return expression_assignment_compound_or$262(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$262(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$262(value);
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return expression_assignment_compound_shift_right_unsigned$262(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$262(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$256(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$405(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$405(value);
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return expression_binary_arithmetic_exponent$405(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$405(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$405(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$405(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$405(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$405(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$405(value);
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return expression_binary_coalesce$405(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$405(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$405(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$405(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$405(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$405(value);
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return expression_binary_comparison_loose_equal$405(value);
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return expression_binary_comparison_loose_not_equal$405(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$405(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$405(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$405(value);
+		case 'in':
+		case 'expression.binary.membership.in':
+			return expression_binary_membership_in$404(value);
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return expression_binary_membership_instanceof$405(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$405(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$405(value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return expression_binary_shift_right_unsigned$405(value);
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return expression_call$424(value);
+			return expression_call$422(value);
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined) return expression_call_construct$255(value);
+			return unbuilt('expression.member.object', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return expression_call_construct_bare$255(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$422(value);
+		case 'template':
+		case 'expression.call.template':
+			return expression_call_template$423(value);
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return expression_cast_assertion$303(value);
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return expression_cast_assertion_angle_bracket$302(value);
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return expression_cast_non_null$297(value);
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return expression_cast_satisfies$304(value);
+		case 'class':
+		case 'expression.class':
+			return expression_class$243(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$240(value);
+		case 'object':
+		case 'expression.collection.object':
+			return expression_collection_object$236(value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$266(value);
+		case 'function':
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return expression_function$248(value);
+			return expression_function$246(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$305(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return expression_lambda$250(value);
+		case 'expression.member':
+			return expression_member$257(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			if (
+				(value.expression === undefined ||
+					[270].includes(expression_parenthesized$418_expression$kind(value.expression) ?? -1)) &&
+				value.expression !== undefined &&
+				value.type === undefined
+			)
+				return expression_parenthesized$418(value);
+			return expression_parenthesized$417(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$258(value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return expression_unary_bitwise_not$268(value);
+		case 'delete':
+		case 'expression.unary.delete':
+			return expression_unary_delete$268(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$268(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$268(value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return expression_unary_plus$268(value);
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return expression_unary_typeof$268(value);
+		case 'void':
+		case 'expression.unary.void':
+			return expression_unary_void$268(value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_decrement$428(value);
+			return expression_update_decrement$427(value);
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_increment$428(value);
+			return expression_update_increment$427(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$235(value);
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return expression_yield_delegate$235(value);
+		case 'identifier':
+			return statesOnly(value, 'import')
+				? 195
+				: identifier$1(admittedStructure(value, slotWords4, 'MemberExpression.object'));
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$280(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$279(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$281(value);
+		case 'undefined':
+		case 'literal.null.undefined':
+			return literal_null_undefined$112(value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$132(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$133(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$134(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$136(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$142(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$140(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$139(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$141(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$137(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$131(value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$138(value);
+		case 'regex':
+		case 'literal.regex':
+			return literal_regex$274(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$425(value);
+			return literal_string$426(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return literal_string_interpolated$272(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return literal_number$142({ $path: 'literal.number', $value: value.$value });
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return literal_number$136({ $path: 'literal.number', $value: value.$value });
+				}
+				return literal_number$132({ $path: 'literal.number', $value: value.$value });
+			}
+			return unbuilt('expression.member.object', value);
+		default:
+			return unbuilt('expression.member.object', value);
+	}
+};
+type expression_member$257_property$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
+const expression_member$257_property = (value: expression_member$257_property$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 111])) return value;
+		return unseated('expression.member.property', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('expression.member.property', value);
 	}
 };
 type expression_parenthesized$417_expression$Item =
@@ -266449,10 +270042,10 @@ type expression_parenthesized$417_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -266786,9 +270379,9 @@ const expression_parenthesized$417_expression = (value: expression_parenthesized
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.parenthesized.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.parenthesized.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -267839,10 +271432,10 @@ type expression_sequence$270_expressions$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -268176,9 +271769,9 @@ const expression_sequence$270_expressions = (value: expression_sequence$Slots['e
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.sequence.expressions', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.sequence.expressions', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -268670,10 +272263,10 @@ type expression_subscript$258_index$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -269010,9 +272603,9 @@ const expression_subscript$258_index = (value: expression_subscript$Slots['index
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.subscript.index', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.subscript.index', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -269507,10 +273100,10 @@ type expression_subscript$258_object$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -269844,9 +273437,9 @@ const expression_subscript$258_object = (value: expression_subscript$Slots['obje
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.subscript.object', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.subscript.object', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -270338,10 +273931,10 @@ type expression_unary_bitwise_not$268_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -270675,9 +274268,9 @@ const expression_unary_bitwise_not$268_argument = (value: expression_unary_bitwi
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.unary.bitwise_not.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.unary.bitwise_not.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -271169,10 +274762,10 @@ type expression_unary_delete$268_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -271506,9 +275099,9 @@ const expression_unary_delete$268_argument = (value: expression_unary_delete$Slo
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.unary.delete.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.unary.delete.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -272000,10 +275593,10 @@ type expression_unary_negation$268_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -272337,9 +275930,9 @@ const expression_unary_negation$268_argument = (value: expression_unary_negation
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.unary.negation.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.unary.negation.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -272831,10 +276424,10 @@ type expression_unary_not$268_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -273168,9 +276761,9 @@ const expression_unary_not$268_argument = (value: expression_unary_not$Slots['ar
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.unary.not.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.unary.not.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -273662,10 +277255,10 @@ type expression_unary_plus$268_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -273999,9 +277592,9 @@ const expression_unary_plus$268_argument = (value: expression_unary_plus$Slots['
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.unary.plus.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.unary.plus.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -274493,10 +278086,10 @@ type expression_unary_typeof$268_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -274830,9 +278423,9 @@ const expression_unary_typeof$268_argument = (value: expression_unary_typeof$Slo
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.unary.typeof.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.unary.typeof.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -275324,10 +278917,10 @@ type expression_unary_void$268_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -275661,9 +279254,9 @@ const expression_unary_void$268_argument = (value: expression_unary_void$Slots['
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.unary.void.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.unary.void.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -276155,10 +279748,10 @@ type expression_update_decrement$427_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -276492,9 +280085,9 @@ const expression_update_decrement$427_argument = (value: expression_update_decre
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.update.decrement.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.update.decrement.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -276986,10 +280579,10 @@ type expression_update_decrement$428_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -277323,9 +280916,9 @@ const expression_update_decrement$428_argument = (value: expression_update_decre
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.update.decrement.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.update.decrement.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -277817,10 +281410,10 @@ type expression_update_increment$427_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -278154,9 +281747,9 @@ const expression_update_increment$427_argument = (value: expression_update_incre
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.update.increment.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.update.increment.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -278648,10 +282241,10 @@ type expression_update_increment$428_argument$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -278985,9 +282578,9 @@ const expression_update_increment$428_argument = (value: expression_update_incre
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.update.increment.argument', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.update.increment.argument', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -279479,10 +283072,10 @@ type expression_yield$235_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -279816,9 +283409,9 @@ const expression_yield$235_expression = (value: expression_yield$Slots['expressi
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.yield.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.yield.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -280310,10 +283903,10 @@ type expression_yield_delegate$235_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -280647,9 +284240,9 @@ const expression_yield_delegate$235_expression = (value: expression_yield_delega
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.yield.delegate.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('expression.yield.delegate.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -281207,10 +284800,10 @@ type file$188_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -281754,9 +285347,9 @@ const file$188_statements = (value: file$Slots['statements']) => {
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('file.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('file.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -282978,10 +286571,10 @@ type pattern_element_pair$292_key$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -283328,9 +286921,9 @@ const pattern_element_pair$292_key = (value: pattern_element_pair$Slots['key']) 
 			return b.computedPropertyName(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('pattern.element.pair.key', value);
+			return b.computedPropertyName(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('pattern.element.pair.key', value);
+			return b.computedPropertyName(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -283479,8 +287072,8 @@ type pattern_element_pair$292_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -283541,7 +287134,7 @@ const pattern_element_pair$292_value = (value: pattern_element_pair$Slots['value
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('pattern.element.pair.value', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -283575,8 +287168,8 @@ type pattern_element_spread$289_pattern$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -283627,7 +287220,7 @@ const pattern_element_spread$289_pattern = (value: pattern_element_spread$Slots[
 			return expression_cast_non_null$297(value);
 		case 'member':
 		case 'expression.member':
-			return unbuilt('pattern.element.spread.pattern', value);
+			return expression_member$257(value);
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$258(value);
@@ -284016,10 +287609,10 @@ type pattern_expression_assignment$238_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -284353,9 +287946,9 @@ const pattern_expression_assignment$238_default = (value: pattern_expression_ass
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('pattern.expression.assignment.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('pattern.expression.assignment.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -284484,8 +288077,8 @@ type pattern_expression_assignment$238_name$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -284540,7 +288133,7 @@ const pattern_expression_assignment$238_name = (value: pattern_expression_assign
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('pattern.expression.assignment.name', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -284934,10 +288527,10 @@ type pattern_expression_assignment$239_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -285271,9 +288864,9 @@ const pattern_expression_assignment$239_default = (value: pattern_expression_ass
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('pattern.expression.assignment.default', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('pattern.expression.assignment.default', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -285451,8 +289044,8 @@ type pattern_expression_collection_list$241_elements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -285516,7 +289109,7 @@ const pattern_expression_collection_list$241_elements = (
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('pattern.expression.collection.list.elements', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'subscript':
 		case 'expression.subscript':
 			return b.lhsExpression(expression_subscript$258(value));
@@ -286048,10 +289641,10 @@ type statement_block$209_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -286595,9 +290188,9 @@ const statement_block$209_statements = (value: statement_block$Slots['statements
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -287281,10 +290874,10 @@ type statement_export$420_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -287618,9 +291211,9 @@ const statement_export$420_value = (value: statement_export$Slots['value']) => {
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.export.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('statement.export.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -288517,10 +292110,10 @@ type statement_export_default$433_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -288854,9 +292447,9 @@ const statement_export_default$433_value = (value: statement_export_default$Slot
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.export.default.value', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('statement.export.default.value', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -289403,10 +292996,10 @@ type statement_if$211_alternative$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -289950,9 +293543,9 @@ const statement_if$211_alternative = (value: statement_if$Slots['alternative']) 
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.if.alternative', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.if.alternative', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -290674,10 +294267,10 @@ type statement_if$211_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -291221,9 +294814,9 @@ const statement_if$211_statements = (value: statement_if$Slots['statements']) =>
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.if.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.if.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -291937,10 +295530,10 @@ type statement_labeled$226_body$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -292334,9 +295927,9 @@ const statement_labeled$226_body = (value: statement_labeled$Slots['body']) => {
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.labeled.body', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.labeled.body', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -292956,10 +296549,10 @@ type statement_loop_counted$213_condition$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -293298,9 +296891,9 @@ const statement_loop_counted$213_condition = (value: statement_loop_counted$Slot
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.loop.counted.condition', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('statement.loop.counted.condition', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -293795,10 +297388,10 @@ type statement_loop_counted$213_increment$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -294135,9 +297728,9 @@ const statement_loop_counted$213_increment = (value: statement_loop_counted$Slot
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.loop.counted.increment', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('statement.loop.counted.increment', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -294661,10 +298254,10 @@ type statement_loop_counted$213_initializer$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -295028,9 +298621,9 @@ const statement_loop_counted$213_initializer = (value: statement_loop_counted$Sl
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.loop.counted.initializer', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('statement.loop.counted.initializer', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -295606,10 +299199,10 @@ type statement_loop_counted$213_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -296153,9 +299746,9 @@ const statement_loop_counted$213_statements = (value: statement_loop_counted$Slo
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.loop.counted.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.loop.counted.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -296887,10 +300480,10 @@ type statement_loop_do_while$217_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -297434,9 +301027,9 @@ const statement_loop_do_while$217_statements = (value: statement_loop_do_while$S
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.loop.do_while.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.loop.do_while.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -298064,10 +301657,10 @@ type statement_loop_for_each$214_iterable$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -298404,9 +301997,9 @@ const statement_loop_for_each$214_iterable = (value: statement_loop_for_each$Slo
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.loop.for_each.iterable', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('statement.loop.for_each.iterable', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -298982,10 +302575,10 @@ type statement_loop_for_each$214_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -299529,9 +303122,9 @@ const statement_loop_for_each$214_statements = (value: statement_loop_for_each$S
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -299823,8 +303416,8 @@ type statement_loop_for_each$214_target$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -299903,7 +303496,7 @@ const statement_loop_for_each$214_target = (value: statement_loop_for_each$Slots
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('statement.loop.for_each.target', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -300304,10 +303897,10 @@ type statement_loop_for_each_enumerate$214_iterable$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -300644,9 +304237,9 @@ const statement_loop_for_each_enumerate$214_iterable = (value: statement_loop_fo
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.loop.for_each.enumerate.iterable', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('statement.loop.for_each.enumerate.iterable', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -301222,10 +304815,10 @@ type statement_loop_for_each_enumerate$214_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -301771,9 +305364,9 @@ const statement_loop_for_each_enumerate$214_statements = (
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.loop.for_each.enumerate.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.loop.for_each.enumerate.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -302065,8 +305658,8 @@ type statement_loop_for_each_enumerate$214_target$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| BuildInput<TypeScriptMap, 'expression.member'>
-	| TailInput<TypeScriptMap, 'expression.member', 'member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -302145,7 +305738,7 @@ const statement_loop_for_each_enumerate$214_target = (value: statement_loop_for_
 			return b.lhsExpression(expression_cast_non_null$297(value));
 		case 'member':
 		case 'expression.member':
-			return unbuilt('statement.loop.for_each.enumerate.target', value);
+			return b.lhsExpression(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -302650,10 +306243,10 @@ type statement_loop_while$216_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -303197,9 +306790,9 @@ const statement_loop_while$216_statements = (value: statement_loop_while$Slots['
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -303827,10 +307420,10 @@ type statement_return$223_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -304167,9 +307760,9 @@ const statement_return$223_expression = (value: statement_return$Slots['expressi
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.return.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('statement.return.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -304687,10 +308280,10 @@ type statement_scope$219_body$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -305109,9 +308702,9 @@ const statement_scope$219_body = (value: statement_scope$Slots['body']) => {
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.scope.body', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.scope.body', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -305764,10 +309357,10 @@ type statement_throw$224_expression$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -306104,9 +309697,9 @@ const statement_throw$224_expression = (value: statement_throw$Slots['expression
 			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.throw.expression', value);
+			return expression_lambda$250(value);
 		case 'expression.member':
-			return unbuilt('statement.throw.expression', value);
+			return expression_member$257(value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -306654,10 +310247,10 @@ type statement_try$218_finalizer$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -307201,9 +310794,9 @@ const statement_try$218_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.try.finalizer', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.try.finalizer', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -307908,10 +311501,10 @@ type statement_try$218_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| BuildInput<TypeScriptMap, 'expression.lambda'>
-	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| TypeScriptMap['nodes']['expression.lambda']
-	| BuildInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -308455,9 +312048,9 @@ const statement_try$218_statements = (value: statement_try$Slots['statements']) 
 			return b.expressionStatement(expression_instantiation$305(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.try.statements', value);
+			return b.expressionStatement(expression_lambda$250(value));
 		case 'expression.member':
-			return unbuilt('statement.try.statements', value);
+			return b.expressionStatement(expression_member$257(value));
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -328229,14 +331822,18 @@ const declaration_import_clause$197 = (
 	const specifiers$rest = (input.specifiers ?? []).slice(1);
 	if (input.name === undefined)
 		return b.importClause(
-			b.namedImports(
-				specifiers$first === undefined
-					? undefined
-					: b.importSpecifiers(
-							declaration_import_clause$197_specifiers$item(specifiers$first),
-							...specifiers$rest.map(declaration_import_clause$197_specifiers$item)
-						)
-			)
+			!(specifiers$first === undefined) &&
+				specifiers$rest.length === 0 &&
+				sitsIn(specifiers$first, ['declaration.import.namespace', 'namespace'], [199])
+				? declaration_import_clause$197_specifiers(specifiers$first)
+				: b.namedImports(
+						specifiers$first === undefined
+							? undefined
+							: b.importSpecifiers(
+									declaration_import_clause$197_specifiers$item(specifiers$first),
+									...specifiers$rest.map(declaration_import_clause$197_specifiers$item)
+								)
+					)
 		);
 	if ((input.specifiers ?? []).length === 0 || input.name !== undefined)
 		return specifiers$first === undefined
@@ -328251,12 +331848,17 @@ const declaration_import_clause$197 = (
 						input.name === undefined
 							? missing('declaration.import.clause.name')
 							: declaration_import_clause$197_name(input.name),
-					importClauseGroup: b.namedImports(
-						b.importSpecifiers(
-							declaration_import_clause$197_specifiers$1$item(specifiers$first),
-							...specifiers$rest.map(declaration_import_clause$197_specifiers$1$item)
-						)
-					)
+					importClauseGroup:
+						!(specifiers$first === undefined) &&
+						specifiers$rest.length === 0 &&
+						sitsIn(specifiers$first, ['declaration.import.namespace', 'namespace'], [199])
+							? declaration_import_clause$197_specifiers(specifiers$first)
+							: b.namedImports(
+									b.importSpecifiers(
+										declaration_import_clause$197_specifiers$1$item(specifiers$first),
+										...specifiers$rest.map(declaration_import_clause$197_specifiers$1$item)
+									)
+								)
 				});
 	throw new Error('declaration.import.clause: no form of arm 197 takes the slots it states together');
 };
@@ -334326,6 +337928,135 @@ const expression_interpolation$273 = (
 			: expression_interpolation$273_expression(input.expression)
 	);
 };
+const expression_lambda$250 = (
+	input: ArmInput<PathInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+): ReturnType<typeof b.arrowFunction> => {
+	const unroutedSlot = unroutedIn(input, ['body', 'parameters', 'returnType', 'statements', 'typeParameters']);
+	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
+	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
+	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	if (
+		(input.typeParameters ?? []).length === 0 &&
+		input.returnType === undefined &&
+		input.statements === undefined &&
+		(input.parameters === undefined || !listed(input.parameters))
+	)
+		return b.arrowFunction.parameter({
+			body: input.body === undefined ? missing('expression.lambda.body') : expression_lambda$250_body(input.body),
+			content:
+				input.parameters === undefined
+					? missing('expression.lambda.parameters')
+					: listed(input.parameters)
+						? unlisted('expression.lambda.parameters')
+						: expression_lambda$250_parameters(input.parameters),
+			async: (input.$modifiers ?? []).includes('async')
+		});
+	if (
+		input.statements === undefined &&
+		(input.parameters === undefined ||
+			(listed(input.parameters) && input.parameters.length === 0) ||
+			listed(input.parameters)) &&
+		((input.typeParameters ?? []).length === 0 || input.parameters !== undefined) &&
+		(input.returnType === undefined || input.parameters !== undefined)
+	)
+		return b.arrowFunction({
+			body: input.body === undefined ? missing('expression.lambda.body') : expression_lambda$250_body(input.body),
+			content: b.callSignature({
+				parameters: b.formalParameters(
+					parameters$first === undefined
+						? undefined
+						: b.formalParametersElements(
+								expression_lambda$250_parameters$1(parameters$first),
+								...parameters$rest.map(expression_lambda$250_parameters$1)
+							)
+				),
+				typeParameters:
+					typeParameters$first === undefined
+						? undefined
+						: b.typeParameters(
+								b.typeParametersElements(
+									expression_lambda$250_typeParameters$item(typeParameters$first),
+									...typeParameters$rest.map(expression_lambda$250_typeParameters$item)
+								)
+							),
+				returnType: input.returnType === undefined ? undefined : expression_lambda$250_returnType(input.returnType)
+			}),
+			async: (input.$modifiers ?? []).includes('async')
+		});
+	if (
+		input.body === undefined &&
+		(input.typeParameters ?? []).length === 0 &&
+		input.returnType === undefined &&
+		(input.parameters === undefined || !listed(input.parameters))
+	)
+		return b.arrowFunction.parameter({
+			content:
+				input.parameters === undefined
+					? missing('expression.lambda.parameters')
+					: listed(input.parameters)
+						? unlisted('expression.lambda.parameters')
+						: expression_lambda$250_parameters(input.parameters),
+			body:
+				input.statements === undefined
+					? b.statementBlock()
+					: b.statementBlock(...(input.statements ?? []).map(expression_lambda$250_statements)),
+			async: (input.$modifiers ?? []).includes('async')
+		});
+	if (
+		input.body === undefined &&
+		(input.parameters === undefined ||
+			(listed(input.parameters) && input.parameters.length === 0) ||
+			listed(input.parameters)) &&
+		((input.typeParameters ?? []).length === 0 || input.parameters !== undefined) &&
+		(input.returnType === undefined || input.parameters !== undefined)
+	)
+		return b.arrowFunction({
+			content: b.callSignature({
+				parameters: b.formalParameters(
+					parameters$first === undefined
+						? undefined
+						: b.formalParametersElements(
+								expression_lambda$250_parameters$1(parameters$first),
+								...parameters$rest.map(expression_lambda$250_parameters$1)
+							)
+				),
+				typeParameters:
+					typeParameters$first === undefined
+						? undefined
+						: b.typeParameters(
+								b.typeParametersElements(
+									expression_lambda$250_typeParameters$item(typeParameters$first),
+									...typeParameters$rest.map(expression_lambda$250_typeParameters$item)
+								)
+							),
+				returnType: input.returnType === undefined ? undefined : expression_lambda$250_returnType(input.returnType)
+			}),
+			body:
+				input.statements === undefined
+					? b.statementBlock()
+					: b.statementBlock(...(input.statements ?? []).map(expression_lambda$250_statements)),
+			async: (input.$modifiers ?? []).includes('async')
+		});
+	throw new Error('expression.lambda: no form of arm 250 takes the slots it states together');
+};
+const expression_member$257 = (
+	input: ArmInput<PathInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
+): ReturnType<typeof b.memberExpression> => {
+	const unroutedSlot = unroutedIn(input, ['object', 'property']);
+	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
+	return b.memberExpression({
+		object: expression_member$257_object(input.object),
+		property:
+			typeof input.property === 'string'
+				? (input.$modifiers ?? []).includes('privateName')
+					? b.privatePropertyIdentifier(input.property)
+					: expression_member$257_property(input.property)
+				: expression_member$257_property(input.property),
+		operator: (input.$modifiers ?? []).includes('optionalChain') ? 253 : 79
+	});
+};
 const expression_meta$441 = (input: PathInput<TypeScriptMap, 'expression.meta', 'meta'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('expression.meta', unroutedSlot);
@@ -337242,6 +340973,12 @@ const expression_interpolation = (
 ) => {
 	return expression_interpolation$273(input);
 };
+const expression_lambda = (input: ArmInput<PathInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>) => {
+	return expression_lambda$250(input);
+};
+const expression_member = (input: ArmInput<PathInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>) => {
+	return expression_member$257(input);
+};
 const expression_meta = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
 	if (input === 'import.meta') return expression_meta$442(input);
 	if (input === 'new.target') return expression_meta$441(input);
@@ -337981,6 +341718,8 @@ export const portableBuild = {
 		function: expression_function,
 		instantiation: expression_instantiation,
 		interpolation: expression_interpolation,
+		lambda: expression_lambda,
+		member: expression_member,
 		meta: expression_meta,
 		parenthesized: expression_parenthesized,
 		sequence: expression_sequence,

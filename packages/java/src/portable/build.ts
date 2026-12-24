@@ -33,6 +33,14 @@ const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | und
 				(entry) => entry[1] !== undefined && !entry[0].startsWith('$') && !routed.includes(entry[0])
 			)?.[0]
 		: undefined;
+const sitsIn = (value: unknown, paths: ReadonlyArray<unknown>, kinds: ReadonlyArray<unknown>): boolean => {
+	if (typeof value !== 'object' || value === null) return kinds.includes(value);
+	const held: {
+		readonly $path?: unknown;
+		readonly $type?: unknown;
+	} = value;
+	return held.$type === undefined ? paths.includes(held.$path) : kinds.includes(held.$type);
+};
 const seated = <
 	V extends
 		| number
@@ -435,6 +443,9 @@ type expression_conditional$Slots = {
 type expression_interpolation$Slots = {
 	readonly expression: expression_interpolation$169_expression$Item;
 };
+type expression_lambda$Slots = {
+	readonly body: expression_lambda$177_body$Item;
+};
 type expression_member$Slots = {
 	readonly object: expression_member$189_object$Item;
 };
@@ -729,8 +740,8 @@ type argument_named$238_value$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -959,7 +970,7 @@ const argument_named$238_value = (value: argument_named$Slots['value']) => {
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('argument.named.value', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -1307,8 +1318,8 @@ type attribute$236_arguments$item$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -1540,7 +1551,7 @@ const attribute$236_arguments$item = (value: attribute$Slots['arguments']) => {
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('attribute.arguments', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -2538,8 +2549,8 @@ type expression_assignment_compound_add$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -2763,7 +2774,7 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -3122,8 +3133,8 @@ type expression_assignment_compound_bitwise_and$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -3349,7 +3360,7 @@ const expression_assignment_compound_bitwise_and$174_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -3708,8 +3719,8 @@ type expression_assignment_compound_bitwise_or$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -3935,7 +3946,7 @@ const expression_assignment_compound_bitwise_or$174_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -4294,8 +4305,8 @@ type expression_assignment_compound_bitwise_xor$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -4521,7 +4532,7 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -4875,8 +4886,8 @@ type expression_assignment_compound_divide$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -5102,7 +5113,7 @@ const expression_assignment_compound_divide$174_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -5456,8 +5467,8 @@ type expression_assignment_compound_modulo$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -5683,7 +5694,7 @@ const expression_assignment_compound_modulo$174_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -6042,8 +6053,8 @@ type expression_assignment_compound_multiply$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -6269,7 +6280,7 @@ const expression_assignment_compound_multiply$174_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -6628,8 +6639,8 @@ type expression_assignment_compound_shift_left$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -6855,7 +6866,7 @@ const expression_assignment_compound_shift_left$174_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -7214,8 +7225,8 @@ type expression_assignment_compound_shift_right$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -7441,7 +7452,7 @@ const expression_assignment_compound_shift_right$174_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -7800,8 +7811,8 @@ type expression_assignment_compound_shift_right_unsigned$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -8027,7 +8038,7 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -8386,8 +8397,8 @@ type expression_assignment_compound_subtract$174_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -8613,7 +8624,7 @@ const expression_assignment_compound_subtract$174_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -8923,8 +8934,8 @@ type expression_binary_arithmetic_add$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -9148,7 +9159,7 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -9458,8 +9469,8 @@ type expression_binary_arithmetic_add$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -9683,7 +9694,7 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -9993,8 +10004,8 @@ type expression_binary_arithmetic_divide$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -10218,7 +10229,7 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -10528,8 +10539,8 @@ type expression_binary_arithmetic_divide$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -10753,7 +10764,7 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -11063,8 +11074,8 @@ type expression_binary_arithmetic_modulo$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -11288,7 +11299,7 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -11598,8 +11609,8 @@ type expression_binary_arithmetic_modulo$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -11823,7 +11834,7 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -12133,8 +12144,8 @@ type expression_binary_arithmetic_multiply$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -12358,7 +12369,7 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -12668,8 +12679,8 @@ type expression_binary_arithmetic_multiply$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -12895,7 +12906,7 @@ const expression_binary_arithmetic_multiply$175_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -13205,8 +13216,8 @@ type expression_binary_arithmetic_subtract$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -13430,7 +13441,7 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -13740,8 +13751,8 @@ type expression_binary_arithmetic_subtract$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -13967,7 +13978,7 @@ const expression_binary_arithmetic_subtract$175_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -14277,8 +14288,8 @@ type expression_binary_bitwise_and$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -14502,7 +14513,7 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -14812,8 +14823,8 @@ type expression_binary_bitwise_and$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -15037,7 +15048,7 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -15347,8 +15358,8 @@ type expression_binary_bitwise_or$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -15572,7 +15583,7 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -15882,8 +15893,8 @@ type expression_binary_bitwise_or$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -16107,7 +16118,7 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -16417,8 +16428,8 @@ type expression_binary_bitwise_xor$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -16642,7 +16653,7 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -16952,8 +16963,8 @@ type expression_binary_bitwise_xor$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -17177,7 +17188,7 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -17487,8 +17498,8 @@ type expression_binary_comparison_equal$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -17712,7 +17723,7 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -18022,8 +18033,8 @@ type expression_binary_comparison_equal$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -18247,7 +18258,7 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -18557,8 +18568,8 @@ type expression_binary_comparison_greater$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -18782,7 +18793,7 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -19092,8 +19103,8 @@ type expression_binary_comparison_greater$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -19317,7 +19328,7 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -19627,8 +19638,8 @@ type expression_binary_comparison_greater_equal$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -19854,7 +19865,7 @@ const expression_binary_comparison_greater_equal$175_left = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -20164,8 +20175,8 @@ type expression_binary_comparison_greater_equal$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -20391,7 +20402,7 @@ const expression_binary_comparison_greater_equal$175_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -20701,8 +20712,8 @@ type expression_binary_comparison_less$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -20926,7 +20937,7 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -21236,8 +21247,8 @@ type expression_binary_comparison_less$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -21461,7 +21472,7 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -21771,8 +21782,8 @@ type expression_binary_comparison_less_equal$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -21998,7 +22009,7 @@ const expression_binary_comparison_less_equal$175_left = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -22308,8 +22319,8 @@ type expression_binary_comparison_less_equal$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -22535,7 +22546,7 @@ const expression_binary_comparison_less_equal$175_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -22845,8 +22856,8 @@ type expression_binary_comparison_not_equal$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -23072,7 +23083,7 @@ const expression_binary_comparison_not_equal$175_left = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -23382,8 +23393,8 @@ type expression_binary_comparison_not_equal$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -23609,7 +23620,7 @@ const expression_binary_comparison_not_equal$175_right = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -23919,8 +23930,8 @@ type expression_binary_logical_and$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -24144,7 +24155,7 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -24454,8 +24465,8 @@ type expression_binary_logical_and$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -24679,7 +24690,7 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -24989,8 +25000,8 @@ type expression_binary_logical_or$175_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -25214,7 +25225,7 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -25524,8 +25535,8 @@ type expression_binary_logical_or$175_right$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -25749,7 +25760,7 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -26059,8 +26070,8 @@ type expression_binary_membership_instanceof$176_left$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -26286,7 +26297,7 @@ const expression_binary_membership_instanceof$176_left = (
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -26698,8 +26709,8 @@ type expression_call$192_arguments$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -26923,7 +26934,7 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 			return b.argumentList(expression_conditional$179(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.arguments', value);
+			return b.argumentList(expression_lambda$177(value));
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -27233,8 +27244,8 @@ type expression_call$192_arguments$item$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -27458,7 +27469,7 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.arguments', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -27792,8 +27803,8 @@ type expression_call_member$192_arguments$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -28017,7 +28028,7 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 			return b.argumentList(expression_conditional$179(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.member.arguments', value);
+			return b.argumentList(expression_lambda$177(value));
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -28327,8 +28338,8 @@ type expression_call_member$192_arguments$item$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -28552,7 +28563,7 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.member.arguments', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -28968,8 +28979,8 @@ type expression_collection_list$240_elements$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -29198,7 +29209,7 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.collection.list.elements', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -29508,8 +29519,8 @@ type expression_conditional$179_alternative$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -29733,7 +29744,7 @@ const expression_conditional$179_alternative = (value: expression_conditional$Sl
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.conditional.alternative', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -30043,8 +30054,8 @@ type expression_conditional$179_condition$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -30268,7 +30279,7 @@ const expression_conditional$179_condition = (value: expression_conditional$Slot
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.conditional.condition', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -30578,8 +30589,8 @@ type expression_conditional$179_consequence$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -30803,7 +30814,7 @@ const expression_conditional$179_consequence = (value: expression_conditional$Sl
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.conditional.consequence', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -31113,8 +31124,8 @@ type expression_interpolation$169_expression$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -31338,7 +31349,7 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.interpolation.expression', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -31419,6 +31430,614 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 		default:
 			return unbuilt('expression.interpolation.expression', value);
+	}
+};
+type expression_lambda$177_body$Item =
+	| 'this'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
+	| Text<JavaMap, 'literal.number.integer'>
+	| Text<JavaMap, 'literal.number.integer.hex'>
+	| number
+	| BuildInput<JavaMap, 'expression.assignment'>
+	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
+	| JavaMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>,
+			expression_assignment_compound_add$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.add']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+			expression_binary_arithmetic_add$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>,
+			expression_binary_comparison_equal$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
+	| JavaMap['nodes']['expression.binary.comparison.less']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
+	| JavaMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| JavaMap['nodes']['expression.binary.logical.or']
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.binary.membership.instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| BuildInput<JavaMap, 'expression.binary.shift.left'>
+	| TailInput<JavaMap, 'expression.binary.shift.left', 'left'>
+	| JavaMap['nodes']['expression.binary.shift.left']
+	| BuildInput<JavaMap, 'expression.binary.shift.right'>
+	| TailInput<JavaMap, 'expression.binary.shift.right', 'right'>
+	| JavaMap['nodes']['expression.binary.shift.right']
+	| BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>
+	| TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>
+	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| ArmInput<BuildInput<JavaMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.call', 'call'>, expression_call$Slots>
+	| JavaMap['nodes']['expression.call']
+	| BuildInput<JavaMap, 'expression.call.construct'>
+	| TailInput<JavaMap, 'expression.call.construct', 'construct'>
+	| JavaMap['nodes']['expression.call.construct']
+	| ArmInput<BuildInput<JavaMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| JavaMap['nodes']['expression.call.member']
+	| BuildInput<JavaMap, 'expression.call.template'>
+	| TailInput<JavaMap, 'expression.call.template', 'template'>
+	| JavaMap['nodes']['expression.call.template']
+	| BuildInput<JavaMap, 'expression.cast'>
+	| TailInput<JavaMap, 'expression.cast', 'cast'>
+	| JavaMap['nodes']['expression.cast']
+	| BuildInput<JavaMap, 'expression.collection.list'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| JavaMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| JavaMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| JavaMap['nodes']['expression.lambda']
+	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
+	| JavaMap['nodes']['expression.member']
+	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
+	| JavaMap['nodes']['expression.member_reference']
+	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| JavaMap['nodes']['expression.parenthesized']
+	| BuildInput<JavaMap, 'expression.subscript'>
+	| TailInput<JavaMap, 'expression.subscript', 'subscript'>
+	| JavaMap['nodes']['expression.subscript']
+	| BuildInput<JavaMap, 'expression.unary.bitwise_not'>
+	| TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>
+	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| BuildInput<JavaMap, 'expression.unary.negation'>
+	| TailInput<JavaMap, 'expression.unary.negation', 'negation'>
+	| JavaMap['nodes']['expression.unary.negation']
+	| BuildInput<JavaMap, 'expression.unary.not'>
+	| TailInput<JavaMap, 'expression.unary.not', 'not'>
+	| JavaMap['nodes']['expression.unary.not']
+	| BuildInput<JavaMap, 'expression.unary.plus'>
+	| TailInput<JavaMap, 'expression.unary.plus', 'plus'>
+	| JavaMap['nodes']['expression.unary.plus']
+	| BuildInput<JavaMap, 'expression.update.decrement'>
+	| TailInput<JavaMap, 'expression.update.decrement', 'decrement'>
+	| JavaMap['nodes']['expression.update.decrement']
+	| BuildInput<JavaMap, 'expression.update.increment'>
+	| TailInput<JavaMap, 'expression.update.increment', 'increment'>
+	| JavaMap['nodes']['expression.update.increment']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'literal.boolean.false'>
+	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
+	| JavaMap['nodes']['literal.boolean.false']
+	| BuildInput<JavaMap, 'literal.boolean.true'>
+	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
+	| JavaMap['nodes']['literal.boolean.true']
+	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
+	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
+	| BuildInput<JavaMap, 'literal.null'>
+	| TailInput<JavaMap, 'literal.null', 'null'>
+	| JavaMap['nodes']['literal.null']
+	| BuildInput<JavaMap, 'literal.number.float'>
+	| TailInput<JavaMap, 'literal.number.float', 'float'>
+	| JavaMap['nodes']['literal.number.float']
+	| BuildInput<JavaMap, 'literal.number.integer'>
+	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
+	| JavaMap['nodes']['literal.number.integer']
+	| BuildInput<JavaMap, 'literal.number.integer.binary'>
+	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
+	| JavaMap['nodes']['literal.number.integer.binary']
+	| BuildInput<JavaMap, 'literal.number.integer.hex'>
+	| TailInput<JavaMap, 'literal.number.integer.hex', 'hex'>
+	| JavaMap['nodes']['literal.number.integer.hex']
+	| BuildInput<JavaMap, 'literal.number.integer.octal'>
+	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
+	| JavaMap['nodes']['literal.number.integer.octal']
+	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
+	| JavaMap['nodes']['literal.string']
+	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
+	| JavaMap['nodes']['literal.string.multiline']
+	| ArmInput<BuildInput<JavaMap, 'statement.block'>, statement_block$Slots>
+	| ArmInput<TailInput<JavaMap, 'statement.block', 'block'>, statement_block$Slots>
+	| JavaMap['nodes']['statement.block']
+	| BuildInput<JavaMap, 'statement.switch'>
+	| TailInput<JavaMap, 'statement.switch', 'switch'>
+	| JavaMap['nodes']['statement.switch'];
+const expression_lambda$177_body = (value: expression_lambda$Slots['body']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'this':
+				return 115;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, slotWords0, 'LambdaExpression.body'));
+				return b.identifier(admittedWord(value, slotWords0, 'LambdaExpression.body'));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.lambda.body', 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 211, 307, 308,
+					327, 330, 331, 334, 335
+				]
+			)
+		)
+			return value;
+		return unseated('expression.lambda.body', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return unbuilt('expression.lambda.body', value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$174(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$174(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$174(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$174(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$174(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$174(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$174(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$174(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$174(value);
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return expression_assignment_compound_shift_right_unsigned$174(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$174(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$175(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$175(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$175(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$175(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$175(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$175(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$175(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$175(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$175(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$175(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$175(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$175(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$175(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$175(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$175(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$175(value);
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return expression_binary_membership_instanceof$176(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return unbuilt('expression.lambda.body', value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return unbuilt('expression.lambda.body', value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return unbuilt('expression.lambda.body', value);
+		case 'call':
+		case 'expression.call':
+			return expression_call$192(value);
+		case 'construct':
+		case 'expression.call.construct':
+			return unbuilt('expression.lambda.body', value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$192(value);
+		case 'template':
+		case 'expression.call.template':
+			return unbuilt('expression.lambda.body', value);
+		case 'cast':
+		case 'expression.cast':
+			return unbuilt('expression.lambda.body', value);
+		case 'list':
+		case 'expression.collection.list':
+			return unbuilt('expression.lambda.body', value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$179(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return expression_lambda$177(value);
+		case 'expression.member':
+			if (spelledValueIs(value.property, 'super', false))
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
+			if (spelledValueIs(value.property, 'this', false) && value.object !== undefined)
+				return expression_member$327(value);
+			return expression_member$189(value);
+		case 'member_reference':
+		case 'expression.member_reference':
+			return expression_member_reference$194(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$185(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return unbuilt('expression.lambda.body', value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return unbuilt('expression.lambda.body', value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return unbuilt('expression.lambda.body', value);
+		case 'not':
+		case 'expression.unary.not':
+			return unbuilt('expression.lambda.body', value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return unbuilt('expression.lambda.body', value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			return unbuilt('expression.lambda.body', value);
+		case 'increment':
+		case 'expression.update.increment':
+			return unbuilt('expression.lambda.body', value);
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords0, 'LambdaExpression.body'));
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$6(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$5(value);
+		case 'character':
+		case 'literal.character':
+			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$16(value);
+		case 'float':
+		case 'literal.number.float':
+			return unbuilt('expression.lambda.body', value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$121(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$4(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$2(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$3(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+				return literal_string$330(value);
+			return literal_string$331(value);
+		case 'multiline':
+		case 'literal.string.multiline':
+			return literal_string_multiline$331(value);
+		case 'block':
+		case 'statement.block':
+			return statement_block$211(value);
+		case 'switch':
+		case 'statement.switch':
+			return unbuilt('expression.lambda.body', value);
+		default:
+			return unbuilt('expression.lambda.body', value);
+	}
+};
+type expression_lambda$177_parameters$Item =
+	| Text<JavaMap, 'identifier'>
+	| PathInput<JavaMap, 'declaration.parameter.receiver'>
+	| TailInput<JavaMap, 'declaration.parameter.receiver', 'receiver'>
+	| JavaMap['nodes']['declaration.parameter.receiver']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| Unmapped<'java:formal_parameters_list'>;
+const expression_lambda$177_parameters = (value: expression_lambda$177_parameters$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'LambdaExpression.parameters'));
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.inferredParameters(b.identifier(admittedWord(value, slotWords0, 'InferredParameters.elements')));
+		return b.identifier(admittedWord(value, slotWords0, 'LambdaExpression.parameters'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 298, 329])) return value;
+		if (seated(value, [300])) return b.formalParametersReceiver(value);
+		return unseated('expression.lambda.parameters', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'receiver':
+		case 'declaration.parameter.receiver':
+			return unbuilt('expression.lambda.parameters', value);
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords0, 'LambdaExpression.parameters'));
+		default:
+			return unbuilt('expression.lambda.parameters', value);
+	}
+};
+type expression_lambda$177_parameters$item$Item =
+	| Text<JavaMap, 'identifier'>
+	| PathInput<JavaMap, 'declaration.parameter.receiver'>
+	| TailInput<JavaMap, 'declaration.parameter.receiver', 'receiver'>
+	| JavaMap['nodes']['declaration.parameter.receiver']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| Unmapped<'java:formal_parameters_list'>;
+const expression_lambda$177_parameters$item = (value: expression_lambda$177_parameters$item$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'InferredParameters.elements'));
+		return b.identifier(admittedWord(value, slotWords0, 'InferredParameters.elements'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('expression.lambda.parameters', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'receiver':
+		case 'declaration.parameter.receiver':
+			return unbuilt('expression.lambda.parameters', value);
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords0, 'InferredParameters.elements'));
+		default:
+			return unbuilt('expression.lambda.parameters', value);
 	}
 };
 type expression_member$189_object$Item =
@@ -32523,8 +33142,8 @@ type expression_parenthesized$185_expression$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -32748,7 +33367,7 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.parenthesized.expression', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -33378,8 +33997,8 @@ type statement_block$211_statements$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -33688,7 +34307,7 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 			return b.expressionStatement(expression_conditional$179(value));
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement(expression_lambda$177(value));
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -34128,8 +34747,8 @@ type statement_return$218_expression$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -34353,7 +34972,7 @@ const statement_return$218_expression = (value: statement_return$Slots['expressi
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.return.expression', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -34663,8 +35282,8 @@ type statement_throw$221_expression$Item =
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 	| JavaMap['nodes']['expression.conditional']
-	| BuildInput<JavaMap, 'expression.lambda'>
-	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 	| JavaMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member'>, expression_member$327$Slots>
@@ -34888,7 +35507,7 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 			return expression_conditional$179(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('statement.throw.expression', value);
+			return expression_lambda$177(value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -35780,22 +36399,7 @@ const expression_call_member$192 = (
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	const callee$given = input.callee;
-	if (callee$given === undefined || typeof callee$given !== 'object' || isNode(callee$given)) {
-		if (!(input.typeArguments === undefined))
-			throw new Error('expression.call.member: no form of arm 192 takes the slots it states together');
-		return b.methodInvocation({
-			content: expression_call_member$192_callee(input.callee),
-			arguments: listed(input.arguments)
-				? arguments$first === undefined
-					? b.argumentList()
-					: b.argumentList(
-							expression_call_member$192_arguments$item(arguments$first),
-							...arguments$rest.map(expression_call_member$192_arguments$item)
-						)
-				: expression_call_member$192_arguments(input.arguments)
-		});
-	}
-	{
+	if (typeof callee$given === 'object' && !isNode(callee$given)) {
 		const unroutedSlot = unroutedIn(callee$given, ['object', 'property']);
 		if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
 		return b.methodInvocation.arm({
@@ -35815,6 +36419,19 @@ const expression_call_member$192 = (
 					: b.typeArguments(...(input.typeArguments ?? []).map(expression_call_member$192_typeArguments$item))
 		});
 	}
+	if (!(input.typeArguments === undefined))
+		throw new Error('expression.call.member: no form of arm 192 takes the slots it states together');
+	return b.methodInvocation({
+		content: expression_call_member$192_callee(input.callee),
+		arguments: listed(input.arguments)
+			? arguments$first === undefined
+				? b.argumentList()
+				: b.argumentList(
+						expression_call_member$192_arguments$item(arguments$first),
+						...arguments$rest.map(expression_call_member$192_arguments$item)
+					)
+			: expression_call_member$192_arguments(input.arguments)
+	});
 };
 const expression_collection_list$240 = (
 	input: ArmInput<
@@ -35856,6 +36473,28 @@ const expression_interpolation$169 = (
 			? missing('expression.interpolation.expression')
 			: expression_interpolation$169_expression(input.expression)
 	);
+};
+const expression_lambda$177 = (
+	input: ArmInput<PathInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+): ReturnType<typeof b.lambdaExpression> => {
+	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
+	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
+	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
+	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
+	return b.lambdaExpression({
+		parameters: listed(input.parameters)
+			? !(parameters$first === undefined) &&
+				parameters$rest.length === 0 &&
+				sitsIn(parameters$first, ['declaration.parameter.receiver', 'receiver', undefined], [298, 300, 329])
+				? expression_lambda$177_parameters(parameters$first)
+				: b.inferredParameters(
+						...atLeast('expression.lambda.parameters', 1, input.parameters.map(expression_lambda$177_parameters$item))
+					)
+			: input.parameters === undefined
+				? missing('expression.lambda.parameters')
+				: expression_lambda$177_parameters(input.parameters),
+		body: input.body === undefined ? missing('expression.lambda.body') : expression_lambda$177_body(input.body)
+	});
 };
 const expression_member$189 = (
 	input: ArmInput<PathInput<JavaMap, 'expression.member', 'member'>, expression_member$326_327_189$Slots>
@@ -36479,6 +37118,9 @@ const expression_interpolation = (
 ) => {
 	return expression_interpolation$169(input);
 };
+const expression_lambda = (input: ArmInput<PathInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>) => {
+	return expression_lambda$177(input);
+};
 const expression_member = (input: ArmInput<PathInput<JavaMap, 'expression.member'>, expression_member$Slots>) => {
 	if (spelledValueIs(input.property, 'super', false))
 		throw new Error('portable build: expression.member\'s property "super" builds only in its holder\'s object slot');
@@ -36685,6 +37327,7 @@ export const portableBuild = {
 		call: Object.assign(expression_call, { member: expression_call_member }),
 		conditional: expression_conditional,
 		interpolation: expression_interpolation,
+		lambda: expression_lambda,
 		member: expression_member,
 		member_reference: expression_member_reference,
 		parenthesized: expression_parenthesized

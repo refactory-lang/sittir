@@ -704,7 +704,7 @@ export const build: PortableBuildTable = {
 			]
 		},
 		'clause.case.match': {
-			root: false,
+			root: true,
 			arms: [
 				{
 					kind: 403,
@@ -1915,7 +1915,13 @@ export const build: PortableBuildTable = {
 						seats: [
 							{
 								at: [334, 'content'],
-								kinds: [155, 404]
+								kinds: [155, 404],
+								leaf: 'lineCommentRegular',
+								texts: [155],
+								pattern: {
+									source: '^(?:(?:[^\\x0A]*))$',
+									flags: 'u'
+								}
 							}
 						]
 					},

@@ -727,7 +727,12 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const parent = nodeOf(kind)?.variantOf;
 			return parent === undefined || !reached.some((other) => other !== kind && nodeOf(other)?.variantOf === parent);
 		};
-		const unvaried = leaves.length > 1 ? leaves.filter((kind) => nodeOf(kind)?.variantOf === undefined) : leaves.filter(formAlone);
+		const declaredDefault = (kind: string): boolean => slot.values.some((ref) => isNodeRef(ref) && ref.default === true && storageKindOfRef(ref.node) === kind);
+		const unvariedOf = (kinds: readonly string[]): readonly string[] => {
+			const own = kinds.filter((kind) => nodeOf(kind)?.variantOf === undefined);
+			return own.length > 0 ? own : kinds.filter(declaredDefault);
+		};
+		const unvaried = leaves.length > 1 ? unvariedOf(leaves) : leaves.filter(formAlone);
 		const plain = valued && unvaried.length > 1 ? covering(unvaried) : unvaried;
 		const leaf = plain.length === 1 ? builderOf(plain[0]!) : undefined;
 		if (leaf === undefined) return undefined;
@@ -1853,7 +1858,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const own = admittedAt(arm);
 			if (own.length > 0 && own.length < union.size) holders.set(arm, [...own]);
 		}
-		let root = true;
+		const unpicked = new Set<Arm>();
 		const dropped = new Set<Arm>();
 		const testWith = (arm: Arm, test: PortablePickTest): void => {
 			const own = tests.get(arm)!;
@@ -1878,7 +1883,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 				for (const arm of unadmitted) dropped.add(arm);
 				return decide(group.filter((arm) => !dropped.has(arm)));
 			}
-			root = false;
+			for (const arm of group) unpicked.add(arm);
 			let order = group;
 			const leaves = group.every(isLeaf);
 			for (const { holder, slot, kinds } of holderSlots) {
@@ -1905,17 +1910,17 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const covers = shared.filter((arm) => shared.every((other) => slotNames(other).every((name) => slotNames(arm).includes(name))));
 		const covering = covers.length === 1 ? covers : covers.filter((arm) => !covers.some((other) => modelNode(model, arm.kind)?.aliasStorage === other.kind));
 		const onlyWordsBeside = live.every((arm) => arm === covering[0] || arm.text !== undefined);
-		if (covering.length === 1 && (!root || onlyWordsBeside) && live.every((arm) => holders.has(arm))) {
+		if (covering.length === 1 && (unpicked.size > 0 || onlyWordsBeside) && live.every((arm) => holders.has(arm))) {
 			holders.delete(covering[0]!);
-			root = true;
+			unpicked.clear();
 		}
 		const flagTestsOf = (arm: Arm): ReadonlyMap<string, boolean> => new Map(tests.get(arm)!.flatMap((test) => ('modifier' in test ? [[test.modifier, test.set] as const] : [])));
 		const toldByModifier = live.every((arm, i) => live.slice(i + 1).every((other) => [...flagTestsOf(arm)].some(([flag, set]) => flagTestsOf(other).get(flag) === !set)));
-		if (root && toldByModifier && live.every((arm) => arm.site === undefined && holders.has(arm))) holders.clear();
+		if (unpicked.size === 0 && toldByModifier && live.every((arm) => arm.site === undefined && holders.has(arm))) holders.clear();
 		const structured = live.filter((arm) => arm.site === undefined && arm.text === undefined);
 		const lacksRequired = (arm: Arm, other: Arm): boolean => missingOf(arm).some((name) => other.required.has(name));
 		const toldBySlots = structured.every((arm, i) => structured.slice(i + 1).every((other) => lacksRequired(arm, other) || lacksRequired(other, arm)));
-		if (root && toldBySlots && structured.some((arm) => admittedAt(arm).length === union.size)) for (const arm of structured) holders.delete(arm);
+		if (unpicked.size === 0 && toldBySlots && structured.some((arm) => admittedAt(arm).length === union.size)) for (const arm of structured) holders.delete(arm);
 		const ordered = [...decidedOrder.filter((arm) => emptyOf(arm).length > 0), ...decidedOrder.filter((arm) => emptyOf(arm).length === 0)].sort((a, b) => Number(textBuilt(builderShapes, a.arm)) - Number(textBuilt(builderShapes, b.arm)));
 		const scalarArms = new Map<Arm, ArmScalar>();
 		for (const scalar of ARM_SCALARS) {
@@ -1959,7 +1964,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		};
 		const textForms = ordered.map((arm) => textFormOf(arm));
 		paths[path] = {
-			root: root && ordered.some((arm) => !holders.has(arm)),
+			root: ordered.some((arm) => !holders.has(arm)) && [...unpicked].every((arm) => holders.has(arm)),
 			arms: ordered.map(
 				(arm, i): PortableBuildArm => ({
 					...arm.arm,

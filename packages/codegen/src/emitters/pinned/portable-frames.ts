@@ -150,7 +150,7 @@ const fillingAt = <E, C>(frame: Frame<E, C>, key: string): Filling<E, C> => {
 
 export function place<E, C>(frame: Frame<E, C>, key: string, part: Part<E, C>): void {
 	const { parts } = fillingAt(frame, key);
-	if (parts.some((held) => (held.from ?? 'slot') === 'slot' && (part.from ?? 'slot') === 'slot')) refuse(`${key} is filled twice`);
+	if (parts.some((held) => (held.from ?? 'slot') === 'slot' && (part.from ?? 'slot') === 'slot' && !('items' in held && 'items' in part))) refuse(`${key} is filled twice`);
 	parts.push(part);
 }
 

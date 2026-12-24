@@ -967,7 +967,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(listed.text).toContain('return expression_generator$2(value);');
 		expect(listed.text).toContain("return unbuilt('expression.call.arguments', value);");
 		expect(listed.text).toContain(
-			'arguments: listed(input.arguments) ? b.argumentList({ arguments: b.argumentListElements(...input.arguments.map(expression_call$1_arguments$item)) }) : expression_call$1_arguments(input.arguments)'
+			"arguments: listed(input.arguments) ? !(arguments$first === undefined) && arguments$rest.length === 0 && sitsIn(arguments$first, ['expression.generator'], [2]) ? expression_call$1_arguments(arguments$first) : b.argumentList({ arguments: b.argumentListElements(...input.arguments.map(expression_call$1_arguments$item)) }) : expression_call$1_arguments(input.arguments)"
 		);
 		expect(listed.text).toContain('if (seated(value, [4])) return value;');
 		expect(listed.text).not.toContain('seated(value, [2, 4])');
@@ -1746,11 +1746,40 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		const builder = text.slice(text.indexOf('const expression_call_member$10 ='), text.indexOf('\nconst ', text.indexOf('const expression_call_member$10 =') + 1));
 		expect(builder).toContain("if (!(input.typeArguments === undefined)) throw new Error('expression.call.member: no form of arm 10 takes the slots it states together');");
 		expect(builder).toContain('return b.call({ content: ');
-		expect(builder).toContain("case 'expression.member':");
+		expect(builder).toContain("if (typeof function$given === 'object' && !isNode(function$given) && (function$given.$path === 'expression.member'))");
 		expect(builder).toContain("unroutedIn(function$given, ['object', 'property'])");
 		expect(builder).toContain('return b.call.arm({ object: ');
 		for (const read of ['expression_member$20$10_object(function$given.object)', 'expression_member$20$10_property(function$given.property)', 'expression_call_member$10_typeArguments(input.typeArguments)'])
 			expect(builder).toContain(read);
+	}, 60_000);
+
+	const PAIR = 30;
+	const NEGATIVE = 31;
+	const negative = arm(NEGATIVE, 'pair.negative', [route('value', [{ key: 'value' }], [word(NEGATIVE, 'value')])], { mounted: { call: 'keyed', key: 'key', seats: 'direct', holder: PAIR }, holders: [[PAIR, 'key']] });
+	const pairInput = (paths: PortableBuildTable['paths']): EmitInputs['src/portable/build.ts'] => ({
+		...input,
+		table: { builders: { pair: 'config', 'pair.negative': 'config', negative: 'config', identifier: 'text' }, paths: { identifier: { root: true, arms: [arm(1, 'identifier', [])] }, ...paths } },
+		slots: { 'element.pair': { key: exact(['identifier', 'literal.negative']), value: exact(['identifier']) }, 'literal.negative': { value: exact(['identifier']) } },
+		viewed: ['element.pair', 'identifier', 'literal.negative']
+	});
+	const pair = { root: true, arms: [arm(PAIR, 'pair', [route('key', [{ key: 'key' }], [{ ...word(PAIR, 'key'), kinds: [1, NEGATIVE] }]), route('value', [{ key: 'value' }], [word(PAIR, 'value')])])] };
+
+	it("builds a structure whose arm mounts at a key of its holder through the mount, the arm's own value at that key, and any other value plainly", async () => {
+		const { text, diagnostics } = await emitBuild(pairInput({ 'element.pair': pair, 'literal.negative': { root: false, arms: [negative] } }));
+		expect(diagnostics).toEqual([]);
+		const builder = text.slice(text.indexOf('const element_pair$30 ='), text.indexOf('\nconst ', text.indexOf('const element_pair$30 =') + 1));
+		expect(builder).toContain("(key$given.$path === 'literal.negative')");
+		expect(builder).toContain('return b.pair.negative({ value: ');
+		expect(builder).toContain(': literal_negative$31$30_value(key$given.value) });');
+		expect(builder).toContain(': element_pair$30_key(input.key), value: ');
+	}, 60_000);
+
+	it("reports an arm that fails only in a holder's slot, though its path builds at the root through another arm", async () => {
+		const elsewhere = { ...negative, mounted: { ...negative.mounted!, holder: PAIR + 100 } };
+		const alone = arm(NEGATIVE + 1, 'negative', [route('value', [{ key: 'value' }], [word(NEGATIVE + 1, 'value')])]);
+		const { text, diagnostics } = await emitBuild(pairInput({ 'element.pair': pair, 'literal.negative': { root: true, arms: [alone, elsewhere] } }));
+		expect(text).toContain('const literal_negative = ');
+		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', path: 'literal.negative', message: 'arm 31 mounts into its holder' }]);
 	}, 60_000);
 });
 

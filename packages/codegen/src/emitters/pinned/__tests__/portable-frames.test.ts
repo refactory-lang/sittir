@@ -163,6 +163,16 @@ describe('what an absent slot leaves out', () => {
 		expect(writeFrame(code, arm)).toBe('arm({ a: (l === undefined && !flag ? undefined : holder({ left: (l === undefined ? undefined : l), right: (flag ? r : undefined) })) })');
 	});
 
+	it('takes two lists at one key, one after the other, and refuses two values', () => {
+		const arm = armOf('spread');
+		place(arm, 'items', { items: [{ spread: 'xs' }] });
+		place(arm, 'items', { items: [{ spread: 'ys' }] });
+		expect(writeFrame(code, arm)).toBe('spread(...xs, ...ys)');
+		const one = armOf();
+		place(one, 'item', { value: 'x' });
+		expect(() => place(one, 'item', { value: 'y' })).toThrow('item is filled twice');
+	});
+
 	it('spreads a value that holds the keys beside its own, and nothing where it may be absent', () => {
 		const arm = armOf();
 		place(arm, 'body', { value: 'b' });
