@@ -311,12 +311,14 @@ type FoldLone<Item, Otherwise> = [Item] extends [never] ? Otherwise : readonly [
 export type FoldHoistedRead<V, Texts, Leaf, Read> = FoldRead<V, { readonly texts: Texts; readonly leaf: Leaf }, Read, FoldFacts>;
 
 type ItemArgument = { readonly $type: unknown } | string | number | bigint | boolean;
-type AfterOptions<A, Options extends boolean> = Options extends false
+type AfterOptions<A, Options extends boolean, Slot extends PropertyKey> = Options extends false
 	? A
 	: A extends readonly [infer Head, ...infer Rest]
 		? Head extends ItemArgument | readonly unknown[] | undefined
 			? readonly [Head, ...Rest]
-			: Rest
+			: Slot extends keyof Head
+				? readonly [Head, ...Rest]
+				: Rest
 		: A;
 type FoldArguments<A, Id, Slot extends PropertyKey, Keyed extends boolean, SelfHeld extends boolean> = A extends readonly [infer Only]
 	? Only extends { readonly $type: unknown }
@@ -344,7 +346,7 @@ type FoldSpread<A, Self> = A extends readonly unknown[]
 	: A;
 type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in keyof HoldsSource | keyof HoldsTree]?: never } : { readonly $type: Id };
 /** What the arguments of a fold builder over a list give, as a config of its one slot `Slot`: past a leading options object when `Options`, the arguments, one array of them, or a lone config holding them when `Keyed`. A lone node or config of the fold `Id` itself is given as it is; where the fold holds its own kind (`SelfHeld`), such a node is an item. */
-export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false, SelfHeld extends boolean = false> = FoldArguments<AfterOptions<A, Options>, Id, Slot, Keyed, SelfHeld>;
+export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false, SelfHeld extends boolean = false> = FoldArguments<AfterOptions<A, Options, Slot>, Id, Slot, Keyed, SelfHeld>;
 /** What the one value of a fold builder over one slot `Slot` gives, as a config of that slot. A config that holds the slot, and a node or config of the fold `Id` itself, are given as they are; where the fold holds its own kind (`SelfHeld`), such a node is the slot's value. */
 export type FoldGiven<I, Id, Slot extends PropertyKey, SelfHeld extends boolean = false> = I extends FoldSelf<Id, SelfHeld>
 	? I
