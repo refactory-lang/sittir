@@ -81,6 +81,7 @@ export interface GeneratedFiles {
 	is: string;
 	kindIds: string;
 	fieldIds: string;
+	renderMod: string;
 	nodeMap: NodeMap;
 	generatedIdTables: GeneratedIdTables;
 	renderModule?: RenderModuleBundle;
@@ -322,6 +323,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			is,
 			kindIds: await moduleText('src/render/kind_ids.rs', join(renderModuleSrcDir(cfg.grammar), 'kind_ids.rs'), kindIdsEmitInput({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables })),
 			fieldIds: await moduleText('src/render/field_ids.rs', join(renderModuleSrcDir(cfg.grammar), 'field_ids.rs'), fieldIdsEmitInput(cfg.grammar, generatedIdTables)),
+			renderMod: await moduleText('src/render/mod.rs', join(renderModuleSrcDir(cfg.grammar), 'mod.rs'), { grammar: cfg.grammar }),
 			nodeMap,
 			generatedIdTables,
 			renderModule: emitted.renderModule,

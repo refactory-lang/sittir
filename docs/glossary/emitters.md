@@ -5640,11 +5640,6 @@ The module's interner, passed through every resolver emitter call: called with a
 /** `rust/crates/sittir-{lang}/src/render/node.rs` — AnyNode + FromNapiValue + typed dispatch + node bridge */
 ```
 
-### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleEmit::libRs`
-
-```text
-/** `rust/crates/sittir-{lang}/src/render/mod.rs` — exposes node render entrypoints */
-```
 
 ### `packages/codegen/src/emitters/render-module.ts::EffectiveSupertypeNodeShape::parseNames`
 
@@ -10295,13 +10290,6 @@ What a record view's `$cache` starts as when no builder hands it one: none, type
 // render fn can try it first (before the helper path).
 ```
 
-### `packages/codegen/src/emitters/render-module.ts::libRsContents`
-
-```text
-// ----------------------------------------------------------------------
-// lib.rs — expose node render entrypoints
-// ----------------------------------------------------------------------
-```
 
 ### `packages/codegen/src/emitters/render-module.ts::renderNodeSupport`
 
@@ -15010,3 +14998,15 @@ Decides every fact of `kind_ids.rs` from the node map and the parser's tables, a
 
 Writes `kind_ids.rs` through the pinned Rust builders, from its emit input alone. A run of three or more claimed ids is written as a range. A block's final arm is its own kind, `LastMatchArm`. A struct literal takes the renderer's layout, on one line, with its trailing comma kept.
 
+
+### `packages/codegen/src/emitters/inputs/native-modules.ts::RenderModEmitInput`
+
+What `src/render/mod.rs` is written from. The grammar, which the header names, is all that differs between grammars: every one declares and re-exports the same modules.
+
+### `packages/codegen/src/emitters/pinned/native-modules.ts::emitRenderMod`
+
+Writes `src/render/mod.rs` through the pinned Rust builders: the generated notice, the render module declarations and the re-exports of the dispatch, the hash and the kind ids.
+
+### `packages/codegen/src/util/generated-source.ts::generatedNotice`
+
+The two sentences a generated Rust file opens with, without comment markers, so a string writer and a comment builder share them.

@@ -1,6 +1,7 @@
 import type { PortableBuildTable } from '@sittir/types/portable-build';
 import type { GrammarShapeEmitInput } from './grammar-shape.ts';
 import type { KindsEmitInput } from './kinds.ts';
+import type { RenderModEmitInput } from './native-modules.ts';
 import type { FieldIdsEmitInput, KindIdsEmitInput } from './id-tables.ts';
 import type { NodeTestsEmitInput } from './tests.ts';
 import type { UtilsEmitInput } from './utils.ts';
@@ -41,6 +42,7 @@ export interface EmitInputs {
 	'grammar-shape.ts': GrammarShapeEmitInput;
 	'src/render/field_ids.rs': FieldIdsEmitInput;
 	'src/render/kind_ids.rs': KindIdsEmitInput;
+	'src/render/mod.rs': RenderModEmitInput;
 }
 
 export type EmitModule = keyof EmitInputs;

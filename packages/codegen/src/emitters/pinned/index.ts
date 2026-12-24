@@ -14,6 +14,7 @@ import { emitOptions } from './options.ts';
 import { emitPortableBuild } from './portable-build.ts';
 import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
 import { emitPortableProjection } from './portable-project.ts';
+import { emitRenderMod } from './native-modules.ts';
 import { emitFieldIds, emitKindIds } from './id-tables.ts';
 import { emitGrammarShape } from './grammar-shape.ts';
 
@@ -52,7 +53,8 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/ir-strict.ts': emitTypes,
 	'grammar-shape.ts': emitGrammarShape,
 	'src/render/field_ids.rs': emitFieldIds,
-	'src/render/kind_ids.rs': emitKindIds
+	'src/render/kind_ids.rs': emitKindIds,
+	'src/render/mod.rs': emitRenderMod
 };
 
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {

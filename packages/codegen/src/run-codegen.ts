@@ -440,7 +440,8 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		await writeFile(emit.hashTs.path, emit.hashTs.contents);
 		await writeFile(emit.nodeRs.path, emit.nodeRs.contents);
 		await writeFile(emit.optionsRs.path, emit.optionsRs.contents);
-		await writeFile(emit.libRs.path, emit.libRs.contents);
+		const modRsPath = `${renderModuleSrcDir(grammar)}/mod.rs`;
+		if (result.renderMod) await writeFile(modRsPath, result.renderMod);
 		await writeFile(emit.recordsTs.path, emit.recordsTs.contents);
 		if (result.kindIds) {
 			const kindIdsPath = `${renderModuleSrcDir(grammar)}/kind_ids.rs`;
@@ -457,7 +458,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		console.log(`    ${emit.hashTs.path}`);
 		console.log(`    ${emit.nodeRs.path}`);
 		console.log(`    ${emit.optionsRs.path}`);
-		console.log(`    ${emit.libRs.path}`);
+		console.log(`    ${modRsPath}`);
 		console.log(`    ${emit.recordsTs.path}`);
 
 		if (buildNative !== false) runNativeBuild({ grammar, nativeDebug, workspaceCheck });
