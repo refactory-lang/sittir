@@ -17,7 +17,7 @@ on:
 env:
   CARGO_NET_RETRY: "10"
   CARGO_HTTP_MULTIPLEXING: "false"
-  # The join seam derivation, which the coverage shards leave out.
+  # The join seam derivation, which the coverage and Bun shards leave out.
   JOIN_SEAMS_TEST: packages/codegen/src/__tests__/join-seams-fresh.test.ts
 
 jobs:
@@ -122,41 +122,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Use Node.js 24.x
-        uses: actions/setup-node@v6
+      - name: Ready the built workspace
+        uses: ./.github/actions/built-workspace
         with:
           node-version: 24.x
-          cache: "pnpm"
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Download the build
-        uses: actions/download-artifact@v4
-        with:
-          name: workspace-build
-          path: .
-
-      # The artifact keeps the build job's file times, which predate this
-      # checkout, so every project reads as older than its sources.
-      - name: Date the downloaded build after the checkout
-        run: |
-          now=$(date +%s)
-          find packages node_modules/.cache/sittir \( -path '*/dist/*' -o -path 'packages/types/build/*' -o -name '*.tsbuildinfo' -o -name '*.node' -o -name '*.so' -o -path '*/native-build/*' \) -type f -exec touch -d "@$now" {} +
-
-      - name: Install the pinned Rust toolchain
-        uses: ./.github/actions/rust-toolchain
-
-      - name: Bootstrap the pinned build
-        uses: ./.github/actions/bootstrap
-
-      # Tests that build a parser each install the wasm toolchain when it is
-      # missing, and concurrent installs corrupt one another.
-      - name: Install the wasm toolchain once
-        run: npx tsx -e "import { ensureWasmToolchain } from './packages/codegen/src/transpile/tree-sitter-cli.ts'; ensureWasmToolchain();"
 
       # `generated output drift` runs the join seam derivation. Coverage makes
       # it four times slower, which doubles the time of the shard it lands in.
@@ -228,37 +197,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Use Node.js 26.x
-        uses: actions/setup-node@v6
+      - name: Ready the built workspace
+        uses: ./.github/actions/built-workspace
         with:
           node-version: 26.x
-          cache: "pnpm"
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Download the build
-        uses: actions/download-artifact@v4
-        with:
-          name: workspace-build
-          path: .
-
-      - name: Date the downloaded build after the checkout
-        run: |
-          now=$(date +%s)
-          find packages node_modules/.cache/sittir \( -path '*/dist/*' -o -path 'packages/types/build/*' -o -name '*.tsbuildinfo' -o -name '*.node' -o -name '*.so' -o -path '*/native-build/*' \) -type f -exec touch -d "@$now" {} +
-
-      - name: Install the pinned Rust toolchain
-        uses: ./.github/actions/rust-toolchain
-
-      - name: Bootstrap the pinned build
-        uses: ./.github/actions/bootstrap
-
-      - name: Install the wasm toolchain once
-        run: npx tsx -e "import { ensureWasmToolchain } from './packages/codegen/src/transpile/tree-sitter-cli.ts'; ensureWasmToolchain();"
 
       - name: Test
         run: pnpm exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }}
@@ -275,6 +217,60 @@ jobs:
         run: |
           echo "build: ${{ needs.build.result }}, test shards: ${{ needs.test-node-26.result }}"
           [ "${{ needs.build.result }}" = success ] && [ "${{ needs.test-node-26.result }}" = success ]
+
+  # The whole suite on the oldest Bun the engines floor admits, over the same
+  # build. Node stays installed for the tests and tools that start it by name.
+  test-bun:
+    name: test (bun, ${{ matrix.part }})
+    needs: build
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [shard 1/4, shard 2/4, shard 3/4, shard 4/4, join seams]
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Ready the built workspace
+        uses: ./.github/actions/built-workspace
+        with:
+          node-version: 24.x
+
+      - name: Read the Bun engines floor
+        id: bun
+        run: echo "version=$(jq -r '.engines.bun | ltrimstr(">=")' package.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ steps.bun.outputs.version }}
+
+      # Deriving the C# join seams takes most of the runner's memory on Bun, so
+      # it runs beside no other test.
+      - name: Test
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          case "$PART" in
+            shard*) set -- --exclude "$JOIN_SEAMS_TEST" --shard="${PART#shard }" ;;
+            *) set -- "$JOIN_SEAMS_TEST" ;;
+          esac
+          bun node_modules/vitest/vitest.mjs run "$@"
+
+  # Passes only when the build job and every Bun part passed.
+  CI-bun:
+    name: CI (bun)
+    needs: [build, test-bun]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Every upstream job passed
+        run: |
+          echo "build: ${{ needs.build.result }}, tests: ${{ needs.test-bun.result }}"
+          [ "${{ needs.build.result }}" = success ] && [ "${{ needs.test-bun.result }}" = success ]
 
   # Spec 016 T009 (follow-up) — regression-checker (native mode).
   #

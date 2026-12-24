@@ -34,6 +34,7 @@ describe('engine render boundary', () => {
 						dispose(): void {}
 					},
 					render: (_engine: object, node: Record<string, unknown>) => render(node),
+					disposeTree: (_treeId: number): void => {},
 					...functions
 				}
 			})

@@ -43,6 +43,58 @@ pnpm build                    # full workspace build
 pnpm exec tsx packages/cli/src/cli.ts bootstrap  # build the pinned reader and write scratchpad/pinned-types/tsconfig.json; once per fresh clone, before validate:native
 ```
 
+## Running on Bun
+
+Node is what releases run on. The runtime, the CLI, the generator and the
+test suites also run on Bun 1.5 or later, from the same install and the same
+native bindings; pnpm stays the package manager. `engines.bun` in `package.json`
+declares that version, and the CLI refuses an older one. CI runs
+the test suites on that version too, on Linux x64 (glibc). On macOS arm64 the
+generator, the rust package's tests and compiled executables have been tried by
+hand; no other platform has been tested.
+
+```bash
+bun packages/cli/src/cli.ts gen --grammar rust --all --output packages/rust/src
+bun node_modules/vitest/vitest.mjs run packages/rust   # `pnpm exec vitest` runs on Node
+```
+
+On Bun, tree-sitter evaluates grammars with the `bun` on `PATH`, which it can
+start only by that name; set `TREE_SITTER_JS_RUNTIME=node` to have it use Node.
+Either writes the same `grammar.json`, and either host generates the same files.
+Scripts that start `tsx` through pnpm, `regen:all` among them, still run their
+children on Node. Tests of V8's hidden classes are skipped, and
+`tool paired-refs` needs Node: Bun reports no garbage collections, and it fills
+in the times of `os.cpus()` only when they are first read, so the tool's check
+for an idle machine fails. In this repository Bun also follows the `paths` of
+`tsconfig.json` from built files, so a script in `dist` gets the other packages'
+sources there.
+
+Deriving the C# join seams takes about 11 GB of memory on Bun, twice what it
+takes on Node. The generator derives them when the C# parser has changed, and
+`packages/codegen/src/__tests__/join-seams-fresh.test.ts` always does. On Bun,
+run that file on its own and leave it out of the full run with `--exclude`.
+
+### Compiling a codemod
+
+```bash
+pnpm exec tsx packages/cli/src/cli.ts compile codemod.ts --outfile codemod   # needs `bun` on PATH
+```
+
+writes one executable holding Bun, the codemod and the grammars it imports. It
+runs on this platform with neither Node nor Bun installed. The first run writes
+the native libraries to `sittir-<uid>-<digest>` in the temporary directory, and
+later runs reuse them; set `TMPDIR` where that directory forbids loading
+libraries. `--aot` uses Bun's ahead-of-time compiler instead of bytecode. It
+starts faster and is smaller, but Bun marks it experimental.
+
+Import each grammar by a literal name, with one `import()` for each if the
+codemod chooses among them. By default a grammar behind a computed name, such as
+`import('@sittir/' + lang)`, is left out, and the command warns only when that
+leaves the executable with no grammar at all. The same warning means the codemod
+carries sittir already bundled, which can't be embedded. Bun's warnings about
+the codemod go to standard error; only `--aot` warns of a file it reads that the
+executable does not hold.
+
 ## Documentation gates
 
 Two acceptance tests keep the documentation honest, and both run under `pnpm test`:

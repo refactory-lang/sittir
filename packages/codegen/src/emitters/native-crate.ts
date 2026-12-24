@@ -1,6 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { grammarDisplayName } from '../grammars.ts';
-import { NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES, nativeBinaryName, nativePlatformPackage, type GrammarName } from '@sittir/model/grammars';
+import { BUN_ENGINES, NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES, nativeBinaryName, nativePlatformPackage, type GrammarName } from '@sittir/model/grammars';
 import { NATIVE_PROFILE_FLAGS, type NativeProfile } from '@sittir/model/native-binary-freshness';
 import { TRIVIA_NODE } from './render-module.ts';
 
@@ -171,7 +171,7 @@ fn rerun_if_changed_with_includes(
 					'build:gate': buildNative(v.name, 'gate')
 				},
 				devDependencies: { '@napi-rs/cli': 'catalog:' },
-				engines: { node: NODE_ENGINES }
+				engines: { bun: BUN_ENGINES, node: NODE_ENGINES }
 			})
 		},
 		{

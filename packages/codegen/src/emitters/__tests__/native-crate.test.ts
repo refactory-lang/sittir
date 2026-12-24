@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { subset } from 'semver';
 import { describe, expect, it } from 'vitest';
 import { allGrammars, grammarPackage, grammarPackageDir, nativeCrateDir, nodeRangeOfNodeApi, parserNameOf, workspaceNodeApiLevel } from '../../grammars.ts';
-import { NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES } from '@sittir/model/grammars';
+import { BUN_ENGINES, NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES } from '@sittir/model/grammars';
 import { nativeCrateFiles } from '../native-crate.ts';
 
 const nativeFloor = nodeRangeOfNodeApi(workspaceNodeApiLevel());
@@ -75,10 +75,10 @@ describe('a grammar addon links the shared engine', () => {
 	});
 });
 
-describe('a native addon publishes the one Node floor', () => {
-	it('writes NODE_ENGINES into the crate manifest', () => {
-		const pkg = JSON.parse(crateManifest('rust')) as { engines: { node: string } };
-		expect(pkg.engines.node).toBe(NODE_ENGINES);
+describe('a native addon publishes the one floor of each runtime', () => {
+	it('writes them into the crate manifest', () => {
+		const pkg = JSON.parse(crateManifest('rust')) as { engines: unknown };
+		expect(pkg.engines).toEqual({ bun: BUN_ENGINES, node: NODE_ENGINES });
 	});
 
 	it('admits no Node the workspace napi feature cannot load', () => {

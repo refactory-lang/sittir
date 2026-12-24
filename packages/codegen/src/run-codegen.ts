@@ -21,7 +21,7 @@ import { drainUnnamedChoiceSlots } from './compiler/collect-slots.ts';
 import { transpileOverrides } from './transpile/transpile-overrides.ts';
 import { pruneOrphanedPlaceholderRules } from './transpile/prune-grammar-json.ts';
 import { generateWithDerivedConflicts } from './transpile/conflict-driver.ts';
-import { assertGrammarRuntimeFloor } from './transpile/tree-sitter-cli.ts';
+import { assertGrammarRuntime } from './transpile/tree-sitter-cli.ts';
 import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { manifestPath, recordNativeBuild, recordedGeneration, sourceFingerprint, writeManifestForGrammar, type SourceFingerprint } from './scripts/generated-manifest.ts';
 import { REPO_ROOT, PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarPackage, moduleSpecifier, isGrammar, nativeCrateDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
@@ -100,7 +100,7 @@ export async function portableBuildTypeDiagnostics(grammar: string, sittirDir: s
 }
 
 export async function runTreeSitterGenerate(pkg: GrammarPackage): Promise<void> {
-	assertGrammarRuntimeFloor();
+	assertGrammarRuntime();
 	const sittirDir = sittirDirOf(pkg);
 	console.log(`Running 'tree-sitter generate' in ${sittirDir}, deriving conflicts...`);
 	await generateWithDerivedConflicts(pkg);

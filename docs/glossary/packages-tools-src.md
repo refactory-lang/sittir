@@ -289,6 +289,10 @@ that tree-sitter's run of a grammar and sittir's own builds resolve them with no
 when pnpm packs it. That replacement is whole, so a subpath added to `exports`
 alone would vanish from the published package.
 
+### `packages/tools/src/native-pack.ts::linkedCopies`
+
+The libraries that must sit beside an addon for it to load: the platform's engine library and each std library the image names. What ships in a per-platform package, what such a package must hold and what a compiled executable embeds are all this list.
+
 ### `packages/tools/src/native-pack.ts::nativePackGaps`
 
 The files a packed grammar package must hold for its native binding and does not: the loader, its typings, and a binary for each required platform suffix. The caller chooses the suffixes — the host's alone for a development pack, every declared target for a release — so one check serves both. `unexpectedNativeBinaries` is the other direction: binaries in the pack outside those suffixes. The binding directory is packed whole and local builds accumulate in it, so a release also has to be free of a binary for a target that is no longer declared; a development pack is not checked for extras.

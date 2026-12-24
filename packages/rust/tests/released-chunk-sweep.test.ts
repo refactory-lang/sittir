@@ -3,6 +3,7 @@
 // count tables, its views over them and its sources' texts), for an ASCII and a
 // non-ASCII source alike. Each source is long enough to take a sources chunk
 // of its own, so releasing its tree frees that chunk too.
+import { createRequire } from 'node:module';
 import { queryObjects } from 'node:v8';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { describe, expect, it } from 'vitest';
@@ -24,6 +25,20 @@ const SOURCES = {
 	'non-ASCII': (round: number) => Array.from({ length: 2000 }, (_, n) => `fn é${round}_${n}() { let s = "日本🎉"; }\n`).join('')
 };
 
+interface BunHeap {
+	gcAndSweep(): void;
+	heapStats(): { readonly objectTypeCounts: Readonly<Record<string, number>> };
+}
+
+/** How many Uint16Arrays and Uint32Arrays are alive, by the running engine's own count. */
+function liveViews(): readonly number[] {
+	if (process.versions.bun === undefined) return [Uint16Array, Uint32Array].map((type) => queryObjects(type, { format: 'count' }));
+	const heap = createRequire(import.meta.url)('bun:jsc') as BunHeap;
+	heap.gcAndSweep();
+	const { objectTypeCounts } = heap.heapStats();
+	return [Uint16Array, Uint32Array].map((type) => objectTypeCounts[type.name] ?? 0);
+}
+
 describe.each(Object.entries(SOURCES))('a released read of a %s source', (_, sourceOf) => {
 	it('leaves no count table, view or source text of its freed chunks', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
@@ -39,8 +54,7 @@ describe.each(Object.entries(SOURCES))('a released read of a %s source', (_, sou
 		};
 		round(0);
 		await nextTurn();
-		const views = (): readonly number[] => [queryObjects(Uint16Array, { format: 'count' }), queryObjects(Uint32Array, { format: 'count' })];
-		const before = views();
+		const before = liveViews();
 		const released = [];
 		for (let n = 1; n <= ROUNDS; n++) {
 			released.push(round(n));
@@ -48,7 +62,7 @@ describe.each(Object.entries(SOURCES))('a released read of a %s source', (_, sou
 		}
 		await nextTurn();
 		expect(released.filter((record) => record.live || record.text !== null || record.table !== null)).toEqual([]);
-		expect(views().map((count, n) => count - before[n]! < ROUNDS)).toEqual([true, true]);
+		expect(liveViews().map((count, n) => count - before[n]! < ROUNDS)).toEqual([true, true]);
 	});
 });
 

@@ -1,4 +1,4 @@
-import { BASE_ENTRY, BOOTSTRAP_INDENT_UNIT, GRAMMAR_ENTRY, GRAMMAR_TSCONFIG, GRAMMAR_TYPECHECK_CEILING, GRAMMAR_TYPECHECK_SCRIPT, NATIVE_LOADER, NATIVE_TYPINGS, NODE_ENGINES, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_TYPE_TESTS, nativePlatformPackage } from '@sittir/model/grammars';
+import { BASE_ENTRY, BOOTSTRAP_INDENT_UNIT, BUN_ENGINES, GRAMMAR_ENTRY, GRAMMAR_TSCONFIG, GRAMMAR_TYPECHECK_CEILING, GRAMMAR_TYPECHECK_SCRIPT, NATIVE_LOADER, NATIVE_TYPINGS, NODE_ENGINES, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_TYPE_TESTS, nativePlatformPackage } from '@sittir/model/grammars';
 
 export interface GrammarTemplateVars {
 	readonly name: string;
@@ -30,7 +30,7 @@ export function grammarPackageFiles(v: GrammarTemplateVars): TemplateFile[] {
 					url: 'https://github.com/refactory-lang/sittir.git',
 					directory: `packages/${v.name}`
 				},
-				engines: { node: NODE_ENGINES },
+				engines: { bun: BUN_ENGINES, node: NODE_ENGINES },
 				files: ['dist', `native/${NATIVE_LOADER}`, `native/${NATIVE_TYPINGS}`],
 				type: 'module',
 				main: './dist/index.js',

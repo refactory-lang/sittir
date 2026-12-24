@@ -5,8 +5,11 @@ import { Source } from '../src/source.ts';
 import { SOURCE } from '../src/source-stamp.ts';
 import { TREE } from '../src/tree-token.ts';
 
-setFlagsFromString('--allow-natives-syntax');
-const haveSameMap = new Function('a', 'b', 'return %HaveSameMap(a, b);') as (a: object, b: object) => boolean;
+const onV8 = process.versions.bun === undefined;
+if (onV8) setFlagsFromString('--allow-natives-syntax');
+// A hidden class is V8's. Elsewhere every pair passes, for the cases that also
+// check something else; one that checks only this is skipped.
+const haveSameMap = (onV8 ? new Function('a', 'b', 'return %HaveSameMap(a, b);') : () => true) as (a: object, b: object) => boolean;
 
 function listOf(items: readonly object[], text: string) {
 	const node = {
@@ -38,7 +41,7 @@ function parsedOf(kind: number) {
 const itemsOf = (count: number) => Array.from({ length: count }, (_, index) => leafOf(3, `x${index}`));
 
 describe('a layout shell', () => {
-	it('has the layout of the node it is made from', () => {
+	it.skipIf(!onV8)('has the layout of the node it is made from', () => {
 		const node = listOf(itemsOf(500), 'x'.repeat(1000));
 		const shell = layoutShell(node);
 		expect(haveSameMap(shell, node)).toBe(true);

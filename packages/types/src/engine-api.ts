@@ -310,7 +310,7 @@ export interface NativeLanguageEngine<API extends LanguageAPI> {
 	parseAndRead: EngineDiagnostics<AnyUntypedNode>['parseAndRead'];
 	/** One validated native snapshot. Only a parse interceptor needs to retain it beyond the parse and ask for its text. */
 	readSource?(
-		path: string,
+		from: string | Uint8Array,
 		retain: boolean
 	): {
 		readonly handle: object;
@@ -479,10 +479,13 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * Parses `source` and returns its root. The root's `$errors` lists every
 	 * region of the source that did not parse, and is empty for a clean parse.
 	 *
+	 * @param source - The text, or its UTF-8 bytes, such as a Node `Buffer` or what `Bun.file(path).bytes()` resolves
+	 * to. Bytes are copied, and become a JavaScript string only when a parse interceptor asks for the source. A byte
+	 * order mark stays part of the source.
 	 * @throws `ParseErrors` when `options.errors` is `'throw'` and the source
-	 * did not parse cleanly.
+	 * did not parse cleanly. A plain `Error` when bytes are not valid UTF-8, whatever `options.errors` is.
 	 */
-	readonly parse: (source: string, options?: ParseOptions) => API['root'];
+	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => API['root'];
 	/**
 	 * The query facet of a node this engine parsed: what `node.$query()` returns for a node with
 	 * structure, a view per slot over the slot's items, and `$children` and `$descendants`. A parsed

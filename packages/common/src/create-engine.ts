@@ -318,6 +318,10 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		if (parseChain === undefined) return run();
 		return parseChain({ source: () => (typeof source === 'string' ? source : (file!.text ??= source.text())) }, run);
 	};
+	const sourceFrom = (from: string | Uint8Array): Source => {
+		if (!native.readSource) throw new Error(`${typeof from === 'string' ? 'engine.read' : 'engine.parse of bytes'} needs a native file reader`);
+		return native.readSource(from, parseChain !== undefined);
+	};
 	const inLanguage = inLanguageOf(language);
 	const kindNameOf = (kind: number): string => hooks.trivia.kindName(kind as API['kindId']) ?? String(kind);
 	type RootInput = Parameters<Engine<API, M>['write']>[1];
@@ -390,7 +394,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 				isEmptyUntypedNode(node)
 			);
 		}) as Engine<API, M>['isEmptyNode'],
-		parse,
+		parse: (source, parseOptions) => parse(typeof source === 'string' ? source : sourceFrom(source), parseOptions),
 		query: ((node: object) => {
 			if (handle.current !== engine)
 				throw new Error('query: engine disposed; parse the source again with a live engine');
@@ -402,8 +406,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		}) as Engine<API, M>['query'],
 		async read(path, parseOptions) {
 			if (!open) throw new Error('read: engine disposed');
-			if (!native.readSource) throw new Error('engine.read needs a native file reader');
-			return parse(native.readSource(path, parseChain !== undefined), parseOptions);
+			return parse(sourceFrom(path), parseOptions);
 		},
 		render(node: RenderArgument<API, M>, renderOptions?: API['options']) {
 			if (typeof node !== 'function') return renderInput(node, renderOptions);
