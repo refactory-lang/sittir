@@ -133,8 +133,12 @@ const READ_AHEAD_BYTES = 4096;
 interface Claim {
 	readonly node: RecordHandle;
 	readonly place: RouteRoot;
-	readonly takes: boolean;
 	made: object | undefined;
+}
+
+interface OwnSide {
+	readonly header: number;
+	readonly side: number;
 }
 
 interface CommitMark {
@@ -357,16 +361,29 @@ function unreadIn(scope: number): RouteRoot {
 	return Object.freeze(startOf(UNREAD, 0, scope, BUILT_OWNER));
 }
 
-function stepsFromTop(from: Link): { readonly top: Link; readonly steps: readonly number[] } {
+function topOf(from: Link): Link {
+	let top = from;
+	while (top.link !== null) top = top.link;
+	return top;
+}
+
+function stepsFromTop(from: Link, format: CellFormat): { readonly top: Link; readonly steps: readonly number[] } {
 	const steps: number[] = [];
 	let top = from;
-	for (; top.link !== null; top = top.link) steps.push(top.item, top.word < 0 ? SIDES_AFTER_SLOTS - top.word : top.word);
+	for (; top.link !== null; top = top.link) {
+		if (top.word >= 0) steps.push(top.item, top.word);
+		else {
+			const { site, side } = sideOfStep(top.word, format);
+			steps.push(top.item, SIDES_AFTER_SLOTS + format.sideCodes[side]);
+			if (site !== undefined) steps.push(site[1], site[0]);
+		}
+	}
 	return { top, steps: steps.reverse() };
 }
 
-function precedes(one: Link, other: Link | null, made: Link | undefined): boolean {
+function precedes(one: Link, other: Link | null, made: Link | undefined, format: CellFormat): boolean {
 	if (other === null) return false;
-	const [first, second] = [stepsFromTop(one), stepsFromTop(other)];
+	const [first, second] = [stepsFromTop(one, format), stepsFromTop(other, format)];
 	if (first.top !== second.top) return first.top === made;
 	const at = first.steps.findIndex((step, n) => step !== second.steps[n]);
 	return at >= 0 ? at >= second.steps.length ? false : first.steps[at]! < second.steps[at]! : first.steps.length < second.steps.length;
@@ -495,13 +512,13 @@ export class Arena {
 	#commitCount = 0;
 	readonly #moved: (object | undefined)[] = [];
 	#movedCount = 0;
-	readonly #overwritten: { readonly at: number; readonly header: number; readonly side: number }[] = [];
+	readonly #overwritten = new Map<number, OwnSide>();
 	#scopes = 0;
 	#unread = UNSCOPED;
 	#updated: RouteRoot | undefined;
 	#receiver: object | undefined;
 	#rewritten: object | undefined;
-	readonly #givenAt: number[] = [];
+	readonly #sharedAt: number[] = [];
 	readonly #claims: Claim[] = [];
 
 	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
@@ -659,8 +676,9 @@ export class Arena {
 	scope<T>(build: () => T): T {
 		const minted = this.#mintedCount;
 		const moved = this.#movedCount;
-		const overwritten = this.#overwritten.length;
+		const overwritten = this.#overwritten.size;
 		const claims = this.#claims.length;
+		const shared = this.#sharedAt.length;
 		if (this.#scopes === 0) this.#scopeStart = minted;
 		this.#scopes++;
 		try {
@@ -668,27 +686,23 @@ export class Arena {
 			if (this.#scopes === 1) this.#settlePlaces(built);
 			return built;
 		} catch (error) {
-			for (let claim = this.#claims.length; claim > claims; claim--) this.#disclaim(this.#claims.pop()!);
+			this.#claims.length = claims;
+			this.#sharedAt.length = shared;
 			this.#abandon(minted, moved, overwritten);
 			throw error;
 		} finally {
 			if (--this.#scopes === 0) {
 				if (this.#commits.length === 0) this.#forgetMinted(0);
 				this.#forgetMoved(0);
-				for (let past = this.#overwritten.pop(); past !== undefined; past = this.#overwritten.pop()) if (past.side !== 0) this.drop(past.side, this.format.held.side);
+				if (this.#overwritten.size > 0) this.#forgetOverwritten();
 			}
 		}
 	}
 
 	#abandon(minted: number, moved: number, overwritten: number): void {
-		while (this.#overwritten.length > overwritten) {
-			const { at, header, side } = this.#overwritten.pop()!;
-			const words = this.#chunk(at, 2);
-			const base = wordOf(at, this.format);
-			const written = words[base + 1]!;
-			words[base] = header;
-			words[base + 1] = side;
-			if (written !== 0) this.drop(written, this.format.held.side);
+		for (const [at, given] of [...this.#overwritten].slice(overwritten)) {
+			this.#overwritten.delete(at);
+			this.#dropSide(this.#writeOwnSide(at, given));
 		}
 		for (let n = this.#movedCount - 2; n >= moved; n -= 2) {
 			const node = this.#moved[n] as RecordHandle;
@@ -698,6 +712,35 @@ export class Arena {
 		for (let n = this.#mintedCount - 1; n >= minted; n--) this.release(this.#minted[n]!);
 		this.#forgetMoved(moved);
 		this.#forgetMinted(minted);
+	}
+
+	#writeOwnSide(at: number, { header, side }: OwnSide): OwnSide {
+		const words = this.#chunk(at, 2);
+		const base = wordOf(at, this.format);
+		const held = { header: words[base]!, side: words[base + 1]! };
+		words[base] = header;
+		words[base + 1] = side;
+		return held;
+	}
+
+	#dropSide({ side }: OwnSide): void {
+		if (side !== 0) this.drop(side, this.format.held.side);
+	}
+
+	#forgetOverwritten(): void {
+		for (const given of this.#overwritten.values()) this.#dropSide(given);
+		this.#overwritten.clear();
+	}
+
+	#asGiven<T>(at: number, read: () => T): T {
+		const given = this.#overwritten.get(at);
+		if (given === undefined) return read();
+		const held = this.#writeOwnSide(at, given);
+		try {
+			return read();
+		} finally {
+			this.#writeOwnSide(at, held);
+		}
 	}
 
 	#forgetMinted(from: number): void {
@@ -870,12 +913,12 @@ export class Arena {
 		}
 		if (this.#isGiven(node)) {
 			this.hold(at);
-			this.#givenAt.push(record.at, word, item);
+			this.#sharedAt.push(record.at, word, item);
 			return at;
 		}
-		const own = this.#ownCell(builtCell(at), false) >>> 2;
+		const own = this.#asGiven(at, () => this.#ownCell(builtCell(at), false)) >>> 2;
 		if (record.copyOf !== undefined) (record.origins ??= new Map()).set(own, at);
-		if (this.#isClaimed(node)) this.#claim(node, this.#placeOf(own, this.#startIn(record), word, item), false);
+		if (this.#placedHere(node)) this.#claim(node, this.#placeOf(own, this.#startIn(record), word, item));
 		return own;
 	}
 
@@ -891,50 +934,93 @@ export class Arena {
 		return own;
 	}
 
-	#take(node: RecordHandle): boolean {
+	#movable(node: RecordHandle): CountAt | undefined {
 		const { $at: at, $link: link, $cellWord: word } = node;
-		if (word !== OWN_LINK || link == null || link.link !== null || this.parsed(at) || this.#isReceiver(node)) return false;
+		if (word !== OWN_LINK || link == null || link.link !== null || this.parsed(at) || this.#isReceiver(node)) return undefined;
 		if (isBeingUpdated(link)) throw new Error(PLACED_WHILE_UPDATED);
-		if ((link as RouteRoot).scope < this.#unread.scope) return false;
+		if ((link as RouteRoot).scope < this.#unread.scope) return undefined;
 		this.#crossReleases();
-		const { counts, index } = this.#countAt(at);
-		const byte = counts[index]!;
-		const { countOwned } = this.format;
-		if ((byte & countOwned) === 0 || this.#kept(at)) return false;
-		counts[index] = byte & ~countOwned;
+		const count = this.#countAt(at);
+		return (count.counts[count.index]! & this.format.countOwned) === 0 || this.#kept(at) ? undefined : count;
+	}
+
+	#take(node: RecordHandle): boolean {
+		const count = this.#movable(node);
+		if (count === undefined) return false;
+		count.counts[count.index] = count.counts[count.index]! & ~this.format.countOwned;
 		return true;
 	}
 
-	#claim(node: RecordHandle, place: RouteRoot, takes: boolean): Claim {
-		const claim: Claim = { node, place, takes, made: undefined };
+	#untake(at: number): void {
+		const { counts, index } = this.#countAt(at);
+		counts[index] = counts[index]! | this.format.countOwned;
+	}
+
+	#claim(node: RecordHandle, place: RouteRoot): Claim {
+		const claim: Claim = { node, place, made: undefined };
 		this.#claims.push(claim);
 		return claim;
 	}
 
-	#disclaim({ node, takes }: Claim): void {
-		if (takes) this.#untake(node.$at);
-	}
-
 	#settlePlaces(built: unknown): void {
 		if (this.#claims.length > 0) this.#settleClaims(built);
+		if (this.#sharedAt.length > 0) this.#settleShared();
 		if (this.#movedCount === 0 || !isInCallback()) return;
 		for (let n = 0; n < this.#movedCount; n += 2) noteChange(ownStartOf(this.#moved[n]!));
 	}
 
 	#settleClaims(built: unknown): void {
 		const link = isRecordPosition(built) ? this.linkOf(built) : null;
-		const top = link === null ? undefined : stepsFromTop(link).top;
-		for (let n = 0; n < this.#claims.length; n++) {
-			const { node, place, takes, made } = this.#claims[n]!;
-			if (!takes && !precedes(place, this.linkOf(node), top)) continue;
+		const top = link === null ? undefined : topOf(link);
+		for (const { node, place, made } of this.#firstClaims(top)) {
+			const unplaced = this.#take(node);
+			if (!unplaced && !precedes(place, this.linkOf(node), top, this.format)) continue;
+			this.#releaseCount++;
+			if (made === undefined && this.#exchange(node, place)) continue;
 			const at = node.$at;
 			this.#succeed(node, place);
 			if (made !== undefined) takeMembers(node, made);
-			if (!takes) continue;
+			if (!unplaced) continue;
 			noteChange(ownStartOf(node));
 			this.drop(at, this.format.held.record);
 		}
 		this.#claims.length = 0;
+	}
+
+	#firstClaims(top: Link | undefined): Iterable<Claim> {
+		const first = new Map<object, Claim>();
+		for (const claim of this.#claims) {
+			const root = ownStartOf(claim.node);
+			const known = first.get(root);
+			if (known === undefined || precedes(claim.place, known.place, top, this.format)) first.set(root, claim);
+		}
+		return first.values();
+	}
+
+	#exchange(node: RecordHandle, place: RouteRoot): boolean {
+		const own = node.$link as RouteRoot;
+		const { link, word, item, root } = place;
+		if (node.$cellWord !== OWN_LINK || root === OUTSIDE_ARENA.link || topOf(own) !== topOf(place) || this.#overwritten.has(own.at) || this.#overwritten.has(place.at)) return false;
+		const [later, laterAt] = this.#cellOf(own.link!.at, own.word, own.item);
+		const [first, firstAt] = this.#cellOf(link!.at, word, item);
+		[later[laterAt], first[firstAt]] = [first[firstAt]!, later[laterAt]!];
+		Object.assign(own, { link, word, item, root });
+		return true;
+	}
+
+	#cellOf(holder: number, word: number, item: number): readonly [words: WritableWords, at: number] {
+		const list = this.#listAt(holder, word, item);
+		if (list === 0) return [this.#chunk(holder, word + 1), wordOf(holder, this.format) + word];
+		const { run, len } = decodeListCell(this, list);
+		return [this.#chunk(run, len), wordOf(run, this.format) + item];
+	}
+
+	#listAt(holder: number, word: number, item: number): number {
+		if (word < 0) {
+			const { site, side } = sideOfStep(word, this.format);
+			return this.#placedRow(this.#sideWordOf(holder), packedSite(site, this.format.nodeId), side)!;
+		}
+		return item >= 0 && this.#cellPlace(this.kindAt(holder), word)[1] ? this.words(holder, word + 1)[wordOf(holder, this.format) + word]! : 0;
 	}
 
 	#succeed(node: RecordHandle, next: RouteRoot): void {
@@ -963,10 +1049,6 @@ export class Arena {
 		return holder != null && holder.at !== UNREAD && !this.parsed(holder.at) && this.#mintedHere(holder.at);
 	}
 
-	#isClaimed(node: RecordHandle): boolean {
-		return this.#placedHere(node) || this.#claims.some((claim) => claim.takes && claim.node === node);
-	}
-
 	#placeOf(at: number, holder: Link, word: number, item: number): RouteRoot {
 		const place = startOf(at, this.#allocationOf(at), this.#unread.scope, BUILT_OWNER);
 		place.link = holder;
@@ -974,11 +1056,6 @@ export class Arena {
 		place.item = item;
 		place.root = holder.root;
 		return place;
-	}
-
-	#untake(at: number): void {
-		const { counts, index } = this.#countAt(at);
-		counts[index] = counts[index]! | this.format.countOwned;
 	}
 
 	#placeAt(node: RecordHandle, holder: Link, word: number, item: number): void {
@@ -1217,15 +1294,16 @@ export class Arena {
 		if (ref?.at === undefined || ref.arena !== this) throw new Error(`a $with of a kind ${kind} record copies a record of its own engine, not ${foreignValue(source)}`);
 		const found = (source as RecordHandle).$type;
 		if (found !== kind) throw new Error(`a $with of a kind ${kind} record was handed a record of kind ${found}`);
-		const record = this.#copyOf(ref.at, kind, cacheOf(source as RecordHandle));
-		record.data[record.base + 1] = this.#sideOf(this.#builtSideOf(ref.at));
+		const { at } = ref;
+		const record = this.#copyOf(at, kind, cacheOf(source as RecordHandle));
+		record.data[record.base + 1] = this.#sideOf(this.#asGiven(at, () => this.#builtSideOf(at)));
 		const node = source as RecordHandle;
 		const given = this.#isGiven(node);
 		const rewrites = !given && node === this.#rewritten;
-		const takes = rewrites && this.#take(node);
-		if (takes || (rewrites && this.#isClaimed(node))) record.claim = this.#claim(node, this.#startIn(record), takes);
-		if (given || takes) this.#givenAt.push(record.at, 0, 0);
-		record.holds = holds || given || takes;
+		const moves = rewrites && this.#movable(node) !== undefined;
+		if (moves || (rewrites && this.#placedHere(node))) record.claim = this.#claim(node, this.#startIn(record));
+		if (given || moves) this.#sharedAt.push(record.at, 0, 0);
+		record.holds = holds || given || moves;
 		return record;
 	}
 
@@ -1726,7 +1804,7 @@ export class Arena {
 	readonly #placedRecord = ({ at, node }: KeptRecord, copies: Copies): KeptEntry => {
 		if (node !== undefined && this.#take(node)) return { cell: builtCell(at), counted: true, taken: node };
 		this.refuseReleased(at);
-		return { cell: this.#cellCopy(builtCell(at), copies), counted: true, claimed: node !== undefined && this.#isClaimed(node) ? node : undefined };
+		return { cell: this.#cellCopy(builtCell(at), copies), counted: true, claimed: node !== undefined && this.#placedHere(node) ? node : undefined };
 	};
 
 	#heldOrPlaced(row: number | undefined, written = 0): (entry: KeptRecord, copies: Copies) => KeptEntry {
@@ -1741,7 +1819,7 @@ export class Arena {
 			const link = this.sideLink(holder === undefined ? null : linkUnder(holder, this), cell >>> 2) ?? OUTSIDE_ARENA.link!;
 			const word = link === OUTSIDE_ARENA.link ? NO_STEP : step;
 			if (taken !== undefined) this.#placeAt(taken, link, word, item);
-			else this.#claim(claimed!, this.#placeOf(cell >>> 2, link, word, item), false);
+			else this.#claim(claimed!, this.#placeOf(cell >>> 2, link, word, item));
 		}
 	}
 
@@ -2219,7 +2297,7 @@ export class Arena {
 	}
 
 	#carriedSides(record: BuiltDraft, from: number, kind: number): RecordSides {
-		const sides = this.#sidesAt(from);
+		const sides = this.#asGiven(from, () => this.#sidesAt(from));
 		const patched = record.patched ?? NO_WORDS;
 		if (sides.rows.sites.length > 0) sides.rows.sites = this.#carriedSites(from, record.at, kind, sides.rows.sites, (word) => patched.includes(word), record.origins);
 		return sides;
@@ -2314,11 +2392,9 @@ export class Arena {
 		for (const [key, row] of gained.sites) setRowAt(rows, key, row);
 		const data = this.#chunk(at, 2);
 		const base = wordOf(at, this.format);
-		const past = { at, header: data[base]!, side: data[base + 1]! };
+		this.#overwritten.set(at, { header: data[base]!, side: data[base + 1]! });
 		data[base + 1] = side;
 		this.#placeSides({ data, base, at, words: 2 }, layout, rows);
-		if (!this.#mintedHere(at)) this.#overwritten.push(past);
-		else if (past.side !== 0) this.drop(past.side, this.format.held.side);
 		this.#fillCopies(copies);
 	}
 
@@ -2335,7 +2411,7 @@ export class Arena {
 		const { counts, index } = this.#countAt(at);
 		counts[index] = counts[index]! & ~this.format.countOwned;
 		this.drop(from, this.format.held.record);
-		this.#givenAt.push(at, 0, 0);
+		this.#sharedAt.push(at, 0, 0);
 		return at;
 	}
 
@@ -2530,7 +2606,6 @@ export class Arena {
 		if (start.layout !== undefined) start.layout.at = undefined;
 		this.#takeOverScope(at, made.$at);
 		this.release(at);
-		this.#settleGiven();
 		this.#releaseCount++;
 		this.#leafHolder = undefined;
 	}
@@ -2544,7 +2619,6 @@ export class Arena {
 		} finally {
 			this.#unread = unread;
 			this.#updated = undefined;
-			this.#givenAt.length = 0;
 		}
 	}
 
@@ -2581,25 +2655,17 @@ export class Arena {
 		return link !== null && link.at !== UNREAD && heldRootOf(link) === root.$link;
 	}
 
-	#settleGiven(): void {
+	#settleShared(): void {
 		this.#crossReleases();
-		const at = this.#givenAt;
+		const at = this.#sharedAt;
 		for (let n = at.length - 3; n >= 0; n -= 3) {
 			const [holder, word, item] = [at[n]!, at[n + 1]!, at[n + 2]!];
-			const places = this.placesOf(this.kindAt(holder)).filter((place): place is CellPlace => isCellPlace(place) && (word === 0 || place[0] === word));
-			for (const [cell, run] of places) this.#ownGiven(holder, cell, run, word === 0 ? -1 : item);
+			const whole = word === 0;
+			for (const place of this.placesOf(this.kindAt(holder))) {
+				if (isCellPlace(place) && (whole || place[0] === word)) this.#ownCellAt(...this.#cellOf(holder, place[0], whole ? -1 : item), whole && place[1]);
+			}
 		}
-	}
-
-	#ownGiven(holder: number, word: number, run: boolean, item: number): void {
-		const words = this.#chunk(holder, word + 1);
-		const at = wordOf(holder, this.format) + word;
-		const cell = words[at]!;
-		if (!run) return this.#ownCellAt(words, at, false);
-		if (!this.#isBuilt(cell)) return;
-		const list = cell >>> 2;
-		if (item >= 0) return this.#ownCellAt(this.#chunk(list, item + 2), wordOf(list, this.format) + 1 + item, false);
-		if (this.#countOf(list) > 1) this.#ownCellAt(words, at, true);
+		at.length = 0;
 	}
 
 	#ownCellAt(words: WritableWords, at: number, run: boolean): void {
@@ -2607,6 +2673,7 @@ export class Arena {
 		if (!this.#isBuilt(cell) || this.#countOf(cell >>> 2) === 1) return;
 		words[at] = this.#ownCell(cell, run);
 		this.dropCell(cell, run);
+		this.#releaseCount++;
 	}
 
 	#isBuilt(cell: number): boolean {

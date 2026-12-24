@@ -1133,9 +1133,11 @@ function treeInArena(arena: Arena, node: AnyUntypedNode): HeldTree {
 				const made = make();
 				arena.refuseStaleRoute(node);
 				arena.replaceRoot(route, made as RecordHandle);
-				if (!whole) return;
-				resolveRoot(node);
-				takeMembers(node, made);
+				if (whole) {
+					resolveRoot(node);
+					takeMembers(node, made);
+				}
+				return made;
 			})
 	};
 }
