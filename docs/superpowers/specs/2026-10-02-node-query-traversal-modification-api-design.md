@@ -277,7 +277,7 @@ Only node kinds exposing `$text()` accept these tests. Every member of a union m
 | TypeScript private name | `#p` | `where(n => n.content.eq('p'))` |
 | Rust lifetime | `'a` | `where(n => n.name.eq('a'))` |
 
-Neither `where('p')` nor `where('#p')` is valid on the private name above. A slot test such as `p.name.eq('x')` uses the selected slot's text contract. No comparison strips delimiters, decodes a literal, folds case or normalizes Unicode. A boolean keyword slot takes `eq(true)` or `eq(false)` and has no `match`. Numbers and booleans are invalid as standalone `where` operands. Patterns allow no flags or `u`, with ECMAScript Unicode semantics in either case. Keep `p.is` and `p.slot.is` flag tests, including their context restrictions. Expose only shared slots, flags and compatible operations over a union.
+Neither `where('p')` nor `where('#p')` is valid on the private name above. A slot test such as `p.name.eq('x')` uses the selected slot's text contract. No comparison strips delimiters, decodes a literal, folds case or normalizes Unicode. A boolean keyword slot takes `eq(true)` or `eq(false)` and has no `match`. Numbers and booleans are invalid as standalone `where` operands. Patterns allow no flags or `u`, with ECMAScript Unicode semantics in either case, and hold no look-around, back-references or inline flags ([evaluation contract](2026-10-08-one-query-evaluator.md#4-what-changes-in-meaning)). Keep `p.is` and `p.slot.is` flag tests, including their context restrictions. Expose only shared slots, flags and compatible operations over a union.
 
 ### 7.2 Nested conditions
 
