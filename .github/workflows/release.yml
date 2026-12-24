@@ -47,6 +47,10 @@ env:
   CARGO_NET_RETRY: "10"
   CARGO_HTTP_MULTIPLEXING: "false"
 
+# `version` and `publish` name what they write themselves.
+permissions:
+  contents: read
+
 jobs:
   version:
     name: Version, or plan the publish
