@@ -213,7 +213,9 @@ describe.each(['object', 'arena'] as const)('engine.read (%s)', (nodeStorage) =>
 	it('refuses bytes that are not UTF-8 before a hook sees them, and bytes that do not parse when asked to throw', async () => {
 		const hook = vi.fn((_call: unknown, next: () => never) => next());
 		using engine = await createEngine(rust, { nodeStorage, intercept: [{ parse: hook }] });
-		expect(() => engine.parse(Uint8Array.of(65, 0xff))).toThrow('the source is not valid UTF-8 (byte 1)');
+		const badBytes = (): unknown => engine.parse(Uint8Array.of(65, 0xff), { errors: 'throw' });
+		expect(badBytes).toThrow('the source is not valid UTF-8 (byte 1)');
+		expect(badBytes).not.toThrow(ParseErrors);
 		expect(hook).not.toHaveBeenCalled();
 		const trees = addon().liveTreeCount();
 		expect(() => engine.parse(Buffer.from('fn {'), { errors: 'throw' })).toThrow(ParseErrors);

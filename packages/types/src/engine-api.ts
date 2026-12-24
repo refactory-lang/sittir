@@ -483,7 +483,7 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * to. Bytes are copied, and become a JavaScript string only when a parse interceptor asks for the source. A byte
 	 * order mark stays part of the source.
 	 * @throws `ParseErrors` when `options.errors` is `'throw'` and the source
-	 * did not parse cleanly. Also when bytes are not valid UTF-8.
+	 * did not parse cleanly. A plain `Error` when bytes are not valid UTF-8, whatever `options.errors` is.
 	 */
 	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => API['root'];
 	/**
