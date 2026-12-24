@@ -14944,3 +14944,11 @@ The value a kind-enum slot takes for a bare text with no value in hand: the gene
 ### `packages/codegen/src/emitters/pinned/tests.ts::emitNodeTests`
 
 Builds `tests/nodes.test.ts` from its emit input: the imports, the two engines and `expectBuiltNode`, which every grammar spells the same way, then one `describe` per block inside a `describe.each` over the engines. The `build` parameter is destructured through an explicit `lhsExpression`, because the parameter builder does not choose that layer for a bare object pattern.
+
+### `packages/codegen/src/emitters/value-expression.ts::needsReceiverParentheses`
+
+Whether a value needs parentheses where it is called, constructed, read from or followed by `!`: an assertion, a nullish or an arrow would otherwise take what follows into itself. The text printer and the pinned builder both ask it, as the two type printers ask `needsOperandParentheses`.
+
+### `packages/codegen/src/emitters/value-expression.ts::needsAssertedParentheses`
+
+Whether a value needs parentheses before `as`: a nullish or an arrow would otherwise assert only its last operand.

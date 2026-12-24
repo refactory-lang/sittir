@@ -123,7 +123,17 @@ const PLAIN_STRING = /^[\x20-\x7e]*$/;
 
 const printStringValue = (text: string): string => (PLAIN_STRING.test(text) && !/['\\]/.test(text) ? `'${text}'` : asciiJson(text));
 
-const printObject = (value: ValueExpression): string => (value.kind === 'assertedValue' || value.kind === 'nullishValue' ? `(${printValueExpression(value)})` : printValueExpression(value));
+export function needsReceiverParentheses(receiver: ValueExpression): boolean {
+	return receiver.kind === 'assertedValue' || needsAssertedParentheses(receiver);
+}
+
+export function needsAssertedParentheses(asserted: ValueExpression): boolean {
+	return asserted.kind === 'nullishValue' || asserted.kind === 'arrowValue';
+}
+
+const grouped = (value: ValueExpression, needs: (value: ValueExpression) => boolean): string => (needs(value) ? `(${printValueExpression(value)})` : printValueExpression(value));
+
+const printObject = (value: ValueExpression): string => grouped(value, needsReceiverParentheses);
 
 export function printValueExpression(value: ValueExpression): string {
 	switch (value.kind) {
@@ -134,7 +144,7 @@ export function printValueExpression(value: ValueExpression): string {
 		case 'callValue':
 			return `${printObject(value.callee)}${value.optional === true ? '?.' : ''}(${value.arguments.map(printValueExpression).join(', ')})`;
 		case 'assertedValue':
-			return `${printValueExpression(value.expression)} as ${value.type}`;
+			return `${grouped(value.expression, needsAssertedParentheses)} as ${value.type}`;
 		case 'nonNullValue':
 			return `${printObject(value.expression)}!`;
 		case 'nullishValue':
@@ -142,7 +152,7 @@ export function printValueExpression(value: ValueExpression): string {
 		case 'spreadValue':
 			return `...${printValueExpression(value.expression)}`;
 		case 'newValue':
-			return `new ${printValueExpression(value.callee)}(${value.arguments.map(printValueExpression).join(', ')})`;
+			return `new ${printObject(value.callee)}(${value.arguments.map(printValueExpression).join(', ')})`;
 		case 'arrayValue':
 			return `[${value.elements.map(printValueExpression).join(', ')}]`;
 		case 'subscriptValue':
