@@ -9,6 +9,7 @@ import type {
 	EngineSettings,
 	Interceptor,
 	ErrorNode,
+	ErrorRegion,
 	FileChange,
 	Language,
 	LanguageAPI,
@@ -28,6 +29,7 @@ import type {
 	StructureTable
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
+import { ParseErrors } from './parse-errors.ts';
 import { bindTree, engineOf, foreignEngine, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import { keepLayout } from './exemplars.ts';
 import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts';
@@ -466,6 +468,15 @@ async function loadPortableModules(language: LanguageIdentity<LanguageAPI>, { bu
 	}
 }
 
+function noFile(language: string, source: string | Uint8Array, errors: readonly ErrorRegion[]): string {
+	const [first] = errors;
+	const count = `${errors.length} syntax error${errors.length === 1 ? '' : 's'}`;
+	if (first === undefined) return `the source does not read as a ${language} file`;
+	const bytes = typeof source === 'string' ? new TextEncoder().encode(source) : source;
+	const lines = new TextDecoder().decode(bytes.subarray(0, first.span.start)).split(/\r\n|\r|\n/);
+	return `the source does not read as a ${language} file: ${count}, the first at line ${lines.length}, column ${lines.at(-1)!.length + 1}`;
+}
+
 async function assemblePortableEngine<API extends PortableLanguageAPI>(language: Language<API>, options: PortableEngineOptions<API>): Promise<PortableEngine<API>> {
 	const hooks = await loadLanguage(language);
 	if (hooks.portable === undefined || hooks.portableModules === undefined) throw new Error(`language "${language.name}" has no portable surface: its grammar has no bindings`);
@@ -477,6 +488,20 @@ async function assemblePortableEngine<API extends PortableLanguageAPI>(language:
 		if (foreign !== undefined) throw new Error(`cannot project a ${foreign.language.name} node through a ${language.name} engine`);
 		return project(node, carried) as ReturnType<PortableEngine<API>['project']>;
 	};
+	const parse: PortableEngine<API>['parse'] = (source, parseOptions) => {
+		const root = engine.parse(source, parseOptions);
+		let keeps = false;
+		try {
+			const file = projected(root, () => void (keeps = true));
+			if (file === root) throw new ParseErrors(root.$errors, noFile(language.name, source, root.$errors));
+			return file as ReturnType<PortableEngine<API>['parse']>;
+		} catch (cause) {
+			keeps = false;
+			throw cause;
+		} finally {
+			if (!keeps) engine.release(root);
+		}
+	};
 	const portableEngine: PortableEngine<API> = {
 		language,
 		renderModuleHash: engine.renderModuleHash,
@@ -487,7 +512,7 @@ async function assemblePortableEngine<API extends PortableLanguageAPI>(language:
 		build: engine.build as API['portable']['build'],
 		kinds: portable.kinds as API['portable']['kinds'],
 		is: portableGuardsOf(language) as API['portable']['is'],
-		parse: (source, parseOptions) => projected(engine.parse(source, parseOptions)) as ReturnType<PortableEngine<API>['parse']>,
+		parse,
 		project: projected,
 		render: (node, renderOptions) => engine.render(node as RenderArgument<API, 'strict'>, renderOptions),
 		isNode: engine.isNode,

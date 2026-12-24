@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest';
 import python from '@sittir/python';
 import typescript from '@sittir/typescript';
 import { createEngine } from '../src/create-engine.ts';
+import { ParseErrors } from '../src/parse-errors.ts';
 import { recordOf } from '../src/utils.ts';
 
 const SOURCE = 'if a:\n    b\n';
 const IF = { $path: 'statement.if', condition: 'a', statements: ['b'], alternative: [] };
+
+const keptIn = (value: unknown, isNode: (value: unknown) => boolean): readonly unknown[] =>
+	isNode(value) ? [value] : typeof value !== 'object' || value === null ? [] : Object.values(value).flatMap((held) => keptIn(held, isNode));
 
 describe.each(['arena', 'object'] as const)('a portable engine on %s storage', (nodeStorage) => {
 	it('parses into structures and renders what its builders make of them', async () => {
@@ -35,6 +39,76 @@ describe.each(['arena', 'object'] as const)('a portable engine on %s storage', (
 		expect(reasons).toEqual(['error']);
 		expect(engine.isNode(broken) || engine.isNode((broken as unknown as { readonly statements: readonly unknown[] }).statements[0])).toBe(true);
 		expect(engine.isNode(engine.parse(SOURCE))).toBe(false);
+	});
+
+	it.each([
+		['its error sits deep in a list', python, 'f([a, [b, = 1]])\nc\n'],
+		['its error sits in one statement', python, 'x = = 1\ny\n']
+	])('keeps the tree of a source that keeps a node, so the node still renders when %s', async (_, language, source) => {
+		using engine = await createEngine(language, { api: 'portable', nodeStorage });
+		const file = engine.parse(source);
+		for (let i = 0; i < 200; i++) engine.parse(`other = ${i}\n`);
+		const held = keptIn(file, engine.isNode);
+		expect(held.length).toBeGreaterThan(0);
+		for (const node of held) expect(source).toContain(engine.render(node as never).toString().trim());
+		expect(engine.render(engine.build.file(file as never)).toString()).toBe(source);
+	});
+
+	it('returns the file of a source whose only error is a token the parser inserted, which takes no text', async () => {
+		using engine = await createEngine(typescript, { api: 'portable', nodeStorage });
+		using strict = await createEngine(typescript, { api: 'strict', nodeStorage });
+		const source = '[, a, , b, , , , s, , , ] $ \n';
+		expect(strict.parse(source).$errors).toMatchObject([{ kind: 'missing', span: { start: 25, end: 25 } }]);
+		const file = engine.parse(source);
+		expect(file).toMatchObject({ $path: 'file', statements: [{ $path: 'expression.member', property: '$' }] });
+		expect(keptIn(file, engine.isNode)).toEqual([]);
+	});
+
+	it.each([
+		['an error on the file itself', typescript, 'a;\n  é; b $ \n', 'the source does not read as a typescript file: 1 syntax error, the first at line 2, column 6'],
+		['several', python, 'async = 4\nawait = 5\nprint async, await\n', 'the source does not read as a python file: 3 syntax errors, the first at line 1, column 1']
+	] as const)('throws for %s, naming the first in lines and characters', async (_, language, source, message) => {
+		using engine = await createEngine(language as typeof python, { api: 'portable', nodeStorage });
+		using strict = await createEngine(language as typeof python, { api: 'strict', nodeStorage });
+		const errors = strict.parse(source).$errors;
+		let thrown: unknown;
+		try {
+			engine.parse(source);
+		} catch (cause) {
+			thrown = cause;
+		}
+		expect(thrown).toBeInstanceOf(ParseErrors);
+		expect((thrown as ParseErrors).message).toBe(message);
+		expect((thrown as ParseErrors).errors).toEqual(errors);
+	});
+});
+
+describe('the tree of a portable parse in arena storage', () => {
+	const treeAfter = async (source: string): Promise<string> => {
+		let root: unknown;
+		using engine = await createEngine(python, { api: 'portable', nodeStorage: 'arena', intercept: [{ parse: (_, next) => (root = next()) as never }] });
+		try {
+			engine.parse(source);
+		} catch (cause) {
+			if (!(cause instanceof ParseErrors)) throw cause;
+		}
+		try {
+			return engine.render(root as never).toString();
+		} catch (cause) {
+			return (cause as Error).message;
+		}
+	};
+
+	it('is freed when no node of it stays', async () => {
+		expect(await treeAfter(SOURCE)).toMatch(/was released/);
+	});
+
+	it('is freed when the source has no file to return', async () => {
+		expect(await treeAfter('a\n)\n')).toMatch(/was released/);
+	});
+
+	it('lasts while a node of it stays', async () => {
+		expect(await treeAfter('x = = 1\n')).toBe('x = = 1\n');
 	});
 });
 

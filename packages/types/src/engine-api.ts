@@ -661,12 +661,15 @@ export interface PortableEngine<API extends PortableLanguageAPI> extends EngineI
 	 */
 	readonly build: API['portable']['build'];
 	/**
-	 * Parses `source` and returns the whole source as one structure: plain data, read once, holding no tree. A node the vocabulary can't express
-	 * stays in its slot as the node itself ({@link isNode} tells it apart), and a build puts it back as it is. Comments are left out.
+	 * Parses `source` and returns the whole source as one structure: plain data, read once. A node the vocabulary can't express, or one a syntax
+	 * error sits on, stays in its slot as the node itself ({@link isNode} tells it apart), and a build puts it back as it is. Comments are left
+	 * out. The parse's memory is freed before this returns, unless a node stayed; then the engine keeps it
+	 * until it is disposed. A root that a parse hook saw is freed with it.
 	 *
 	 * @param source - The text, or its UTF-8 bytes, as {@link Engine.parse} takes it.
-	 * @throws `ParseErrors` when `options.errors` is `'throw'` and the source did not parse cleanly. A plain `Error` when bytes are not valid
-	 * UTF-8, whatever `options.errors` is.
+	 * @throws `ParseErrors` when a syntax error sits on the file itself, so no structure of it is left, and when `options.errors` is `'throw'`
+	 * and the source did not parse cleanly. A plain `Error` when bytes are not valid UTF-8, whatever `options.errors` is. An ordinary engine's
+	 * `parse` returns the broken tree, and {@link project} reads the parts of it that did parse.
 	 */
 	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => File<API['portable']['map']>;
 	/**
