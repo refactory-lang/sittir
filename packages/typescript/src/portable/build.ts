@@ -174796,7 +174796,7 @@ const expression_cast_satisfies$304 = (
 };
 const expression_class$243 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-): ReturnType<(typeof b)['class']> => {
+): ReturnType<typeof b.class> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'extends', 'implements', 'members', 'name', 'typeParameters']);
 	if (unroutedSlot !== undefined) return unrouted('expression.class', unroutedSlot);
 	const typeParameters$first = (input.typeParameters ?? [])[0];

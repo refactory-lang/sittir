@@ -409,11 +409,11 @@ The kind ids of a pinned Rust engine, which a `.rs` module's emitter is handed.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::TypeArgument`
 
-A type a generic type's argument takes: a `TypeNode`, or an intersection.
+A type a generic type's argument takes: a `TypeNode`.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::Annotated`
 
-A type an annotation, a property signature or a type alias takes: a `TypeArgument`, a constructor type, an object type or the `void` keyword.
+A type an annotation, a property signature or a type alias takes: a `TypeNode` or the `void` keyword.
 
 ### `packages/codegen/src/emitters/engine.ts::grammarTypeMapName`
 
@@ -7085,6 +7085,10 @@ Every type a signature holds: each type parameter's constraint and default, each
 ### `packages/codegen/src/emitters/type-references.ts::usedImports`
 
 The candidate imports of a types module cut to what it refers to: a named import keeps the specifiers whose local name is used and goes when none is, a namespace import goes unless its name qualifies a reference, and a re-export or an export star stays.
+
+### `packages/codegen/src/emitters/pinned/type-expression.ts::predefinedTypeOf`
+
+The type a predefined type name stands for, as the pinned builders take it: the keyword's kind id for a word the grammar's `predefined_type` lists, the literal type `undefined` for `undefined`, and the name itself for `bigint`, which the grammar reads as a type identifier. The builders refuse a keyword given as text.
 
 ### `packages/codegen/src/emitters/pinned/type-expression.ts::typeNodeOf`
 
