@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
 
 type Read = { readonly $path?: string; readonly [slot: string]: unknown };
@@ -184,7 +183,7 @@ const normalized: ReadonlyArray<readonly [row: string, source: string, path: str
 ];
 
 describe.each(Object.entries(engines))('rust reads take the compiler names, and build back, in %s storage', (_, engine) => {
-	const runtime = portableRuntime(engine);
+	const runtime = portableOn(engine);
 
 	it.each(rows)('%s: %j reads %s', async (_row, source, path, read, gone) => {
 		const parsed = engine.parse(source) as { $errors: readonly unknown[] };
@@ -252,7 +251,7 @@ describe('an array and a slice are two kinds, and an expression that repeats its
 	});
 
 	it.each(Object.entries(engines))('reads a length only where the source writes one in %s storage', async (_storage, engine) => {
-		const { read: readOf } = await portableRuntime(engine);
+		const { read: readOf } = await portableOn(engine);
 		const read = readOf(engine.parse('fn f() {\n    let a: [T; 3] = [x; 3];\n    let b: [U] = [y];\n}\n') as never);
 		expect(readsAt(read, 'type.expression.collection.list.sized')).toMatchObject([{ element: 'T', length: { $path: 'literal.number.integer' } }]);
 		const slices = readsAt(read, 'type.expression.collection.list');

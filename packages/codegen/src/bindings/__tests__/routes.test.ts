@@ -1411,6 +1411,12 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(unenteredForms(placed, routes)).toEqual([]);
 	});
 
+	it("leaves the kinds a claim's own predicate rules out of a slot out of that slot's route", async () => {
+		const claim = '((choice_holder part: (_) @value) @argument (#set! claim argument) (#not-kind-eq? @value "modifiers"))';
+		const routes = resolveRoutes(await grammar(`${claim}\n(choice_holder part: (modifiers) @element)`));
+		expect(routes.readEntries.get('choice_holder')![0]!.slots).toEqual([expect.objectContaining({ route: 'slot', name: 'value', slot: expect.objectContaining({ kinds: ['identifier'] }), except: ['modifiers'] })]);
+	});
+
 	it('stamps a declared container whose only claims are refinements as refined: it names no path of its own, and reads through its element where no claim holds', async () => {
 		const container = '((attr_arg (attr)* @dropped (_) @element) (#set! reason "read as its element unless it has an attribute"))';
 		const refined = resolveRoutes(await grammar(['(attr_arg (attr) (_) @value) @argument', '(attr_arg (attr)* @attributes)', container].join('\n')));

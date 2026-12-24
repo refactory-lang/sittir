@@ -141,6 +141,10 @@ The kind view a validator crosses data through (`KindView`), built from the engi
 // undefined — tolerated.
 ```
 
+### `packages/tools/src/validate/common.ts::createPortableNativeEngine`
+
+A validator's portable engine, on the node storage and render options the run is given, with every built node's structure checked.
+
 ### `packages/tools/src/validate/common.ts::loadNativeRender`
 
 The render function of a grammar's cached native engine, `(node) => string`: what the validators and exercise tools render node data with, and, because it is the engine that read the tree, the one that can resolve its coordinates.

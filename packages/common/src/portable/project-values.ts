@@ -1,7 +1,7 @@
 import { engineOf, isLive } from '../engine-scope.ts';
 import { slotItems } from '../query-holds.ts';
 import { integerValue } from '../number.ts';
-import type { ErrorRegion, NodeTrivia, StepAnchor, UnitSidesWire } from '@sittir/types';
+import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, StepAnchor, UnitSidesWire } from '@sittir/types';
 import { nodeText, parseErrorsOf, sidesOf, sourceTextOf, spanOf, unitSidesOf } from '../node-data.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { isErrorNode } from '../utils.ts';
@@ -73,8 +73,6 @@ export function anchoredValues(items: unknown, anchor: StepAnchor | undefined): 
 
 export const asList = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]);
 
-export const oneOf = (value: unknown): unknown => (Array.isArray(value) ? value[0] : value);
-
 export const presentValue = (value: unknown): unknown => (value === null || (Array.isArray(value) && value.length === 0) ? undefined : value);
 
 export const storedRead = (node: object, native: (this: object) => unknown, accessor: string, storage: string): unknown =>
@@ -117,20 +115,12 @@ export const factAt = (index: number, spelled: (position: number) => readonly st
 
 export const spelledToken = (item: unknown, kind: number, text: string): unknown => (item === kind || (hasKind(item) && item.$type === kind) ? text : item);
 
-export type PortableCarry =
-	| { readonly reason: 'unclaimed' | 'scalar' | 'text' | 'preset' | 'opaque' | 'readOnly' }
-	| { readonly reason: 'error' }
-	| { readonly reason: 'modifiers'; readonly modifiers: readonly string[] }
-	| { readonly reason: 'unread'; readonly slot: string };
-
-export type PortableCarried = (node: { readonly $type: number }, carry: PortableCarry) => void;
-
 export const kept = <T extends { readonly $type: number }>(node: T, carry: PortableCarry, carried: PortableCarried | undefined): T => {
 	carried?.(node, carry);
 	return handed(node);
 };
 
-export const keptWhole = <T extends { readonly $type: number }, H extends readonly (readonly [name: string, value: unknown])[]>(
+export const keptWhole = <T extends { readonly $type: number }, H extends readonly (readonly [name: string, value: unknown, accessor: string])[]>(
 	container: T,
 	element: unknown,
 	held: H,
@@ -143,7 +133,9 @@ export const keptWhole = <T extends { readonly $type: number }, H extends readon
 		if (node === element) why = carry;
 		else carried?.(node, carry);
 	}, held);
-	return why === undefined || result !== element ? result : kept(container, why, carried);
+	if (result === element && why !== undefined) return kept(container, why, carried);
+	const lost = held.find(([name, value]) => value !== undefined && !(typeof result === 'object' && result !== null && name in result));
+	return lost === undefined ? result : kept(container, { reason: 'unread', slot: lost[2] }, carried);
 };
 
 const holders = new WeakMap<readonly ErrorRegion[], ReadonlySet<string>>();
@@ -314,12 +306,12 @@ export const carry = (found: unknown, item: unknown, setsOf: (item: unknown, ele
 	return Array.isArray(found) ? found.map(one) : found === undefined ? undefined : one(found);
 };
 
-export const closerTexts = (items: readonly unknown[], closers: Readonly<Record<number, string>>): readonly (string | undefined)[] =>
+export const closerTexts = (items: readonly unknown[], closers: Readonly<Record<number, string>>): readonly string[] =>
 	items.flatMap((item) => {
 		if (!hasKind(item)) return [];
 		const facet = closers[item.$type];
 		if (facet === undefined) return [];
 		const held = accessedValues(item, facet)[0];
 		const text = typeof held === 'string' ? held : valueText(held, () => undefined);
-		return text === '' ? [] : [text];
+		return text === undefined || text === '' ? [] : [text];
 	});

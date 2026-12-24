@@ -1,3 +1,4 @@
+import type { PortableBuildTable } from '@sittir/model/portable-table';
 import { GENERATED_HEADER, asciiJson } from '../../../util/generated-source.ts';
 import { type ModelNode } from '../../../bindings/facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
@@ -8,7 +9,7 @@ import { PORTABLE_MAP_FILE, PORTABLE_TYPE_TESTS } from '@sittir/model/grammars';
 import { capturedKinds, comparedText, concreteKinds, exceptOf, guaranteedBy, modelNode, portableClaims, readsList, spelledMemberText, type GrammarInput, type GrammarRoutes, type Guaranteed, type SlotRoute, type ReadEntry } from '../../../bindings/routes.ts';
 import { type ContainerUnwrap } from '@sittir/model/node-model-portable';
 import { type SlotStep } from '@sittir/model/node-model-portable';
-import type { PortableBuildTable, PortableCondition } from '@sittir/types';
+import type { PortableCondition } from '@sittir/types';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { surfaceNodeOf } from '../../../compiler/model/node-map.ts';

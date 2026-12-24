@@ -1,10 +1,11 @@
+import { type PortableBuildArm, type PortableBuildTable, type PortableSeat, containerSlots, readableModifiers, textBuilt, textPickOf } from '@sittir/model/portable-table';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { containerSlots, projectionFactsOf, readableEntries, readableModifiers, textBuilt, textPickOf } from '@sittir/common/engine';
-import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
+import { decidesKindId, readableEntries } from '@sittir/common/engine';
+import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
-import type { PortableBuildArm, PortableBuildTable, PortableRows, PortableSeat } from '@sittir/types';
+import type { PortableRows } from '@sittir/types';
 import { resolvedModelNodes } from '../bindings/input.ts';
 import { PORTABLE_SURFACE_FILE } from '../grammars.ts';
 import type { ProjectionEmitInput, ProjectionUnwrap } from './inputs/portable-project.ts';
@@ -27,9 +28,34 @@ const readTogether = (arms: readonly PortableBuildArm[]): PortableBuildArm => {
 	};
 };
 
+const slotNumbersIn = (value: unknown, kind: number): ReadonlySet<number> => {
+	const found = new Set<number>();
+	const visit = (held: unknown): void => {
+		if (Array.isArray(held)) held.forEach(visit);
+		else if (typeof held === 'object' && held !== null)
+			for (const [key, inner] of Object.entries(held)) {
+				if (key !== 'slots' || typeof inner !== 'object' || inner === null) visit(inner);
+				else if (Object.hasOwn(inner, kind)) found.add((inner as Readonly<Record<number, number>>)[kind]!);
+			}
+	};
+	visit(value);
+	return found;
+};
+
+const testedSlots = ({ table, querySlots, modifiers }: PortableRows, path: string, kind: number): ProjectionEmitInput['arms'][number]['tested'] => {
+	const entries = table.entries[kind] ?? [];
+	const testsOf = (keep: (at: string) => boolean): ReadonlySet<number> => slotNumbersIn(entries.filter((entry) => keep(entry.path)).map((entry) => entry.test), kind);
+	const accessorsOf = (numbers: ReadonlySet<number>): readonly string[] => (querySlots[kind] ?? []).flatMap(([accessor, number]) => (numbers.has(number) ? [accessor] : []));
+	const own = testsOf((at) => at === path);
+	return {
+		base: accessorsOf(own),
+		byModifier: Object.fromEntries(Object.entries(modifiers[kind] ?? {}).map(([modifier, plan]) => [modifier, accessorsOf(slotNumbersIn(plan, kind).difference(own))])),
+		others: accessorsOf(testsOf((at) => at !== path).difference(own))
+	};
+};
+
 const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitInput['arms'] => {
-	const facts = projectionFactsOf(rows);
-	return Object.entries(table.paths).flatMap(([path, { arms: found }]) => {
+	return Object.entries(table.paths).flatMap(([path, { arms: found, heldSlots = [] }]) => {
 		const arms = [...Map.groupBy(found, (arm) => JSON.stringify([arm.kind, textPickOf(arm) ?? null])).values()].map(readTogether);
 		return arms.map((arm) => ({
 			path,
@@ -40,7 +66,8 @@ const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitIn
 			modifiers: Object.fromEntries(Object.entries(rows.modifiers[arm.kind] ?? {}).flatMap(([modifier, plan]) => (plan === null ? [] : [[modifier, plan]]))),
 			facts: rows.table.facts?.[arm.kind] ?? [],
 			textBuilt: textBuilt(table, arm),
-			tested: facts.tested(path, arm.kind)
+			heldSlots,
+			tested: testedSlots(rows, path, arm.kind)
 		}));
 	});
 };
@@ -101,9 +128,8 @@ const slotFactsOf = async (grammar: string, outDir: string, sittirDir: string, r
 
 const importFresh = (file: string): Promise<unknown> => import(`${pathToFileURL(file).href}?t=${Date.now()}`);
 
-export const projectionInputOf = async (grammar: string, outDir: string, sittirDir: string, natives: string, tableOf: (table: PortableBuildTable) => PortableBuildTable = (table) => table): Promise<ProjectionEmitInput> => {
+export const projectionInputOf = async (grammar: string, outDir: string, sittirDir: string, natives: string, table: PortableBuildTable): Promise<ProjectionEmitInput> => {
 	const rows = ((await importFresh(join(outDir, PORTABLE_SURFACE_FILE))) as { rows: PortableRows }).rows;
-	const table = tableOf(((await importFresh(join(outDir, PORTABLE_TABLE_FILE))) as { build: PortableBuildTable }).build);
 	return inputFrom(grammar, rows, table, await slotFactsOf(grammar, outDir, sittirDir, rows), natives);
 };
 
@@ -129,7 +155,7 @@ const inputFrom = (grammar: string, rows: PortableRows, table: PortableBuildTabl
 					path: entry.path,
 					test: entry.test.map(({ via, plan }) => ({ via, plan })),
 					refinedBy: readable.flatMap((other, by) => (other.refines?.includes(entry.path) === true ? [by] : [])),
-					kindId: projectionFactsOf(rows).decidesKindId(entry)
+					kindId: decidesKindId(entry)
 				}))
 			];
 		})

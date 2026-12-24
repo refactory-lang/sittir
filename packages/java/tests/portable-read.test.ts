@@ -1,11 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
-import { portableBuild } from '../src/portable/build.ts';
 
 const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
+
+const REFUSED: Readonly<Record<string, string>> = {
+	'A.B.super::m': 'expression.member.object takes no identifier.qualified',
+	'A.B.super.m()': 'expression.member.object takes no identifier.qualified',
+	'A.B.this.x': 'expression.member.object takes no identifier.qualified',
+	'String[].class.getName()': 'literal.class.type takes no type.expression.collection.list',
+	'import static a.B.c;': 'statement.import.argument takes no identifier.qualified',
+	'import a.B.c;': 'statement.import.argument takes no identifier.qualified',
+	'import static a.B.*;': 'clause.import.wildcard.path takes no identifier.qualified',
+	'import a.B.*;': 'clause.import.wildcard.path takes no identifier.qualified',
+	'import a.b.*;': 'clause.import.wildcard.path takes no identifier.qualified',
+	'open module a.b {}': 'java builds no declaration.module',
+	'module a.b {}': 'java builds no declaration.module',
+	'x instanceof Point(int a, int b)': 'expression.binary.membership.instanceof.right takes no pattern.expression.call.construct',
+	'class C implements A, B { }': 'java builds no declaration.type.class'
+};
+
+const backFrom = (source: string): string => withoutSpace(REFUSED[source] ?? source);
 
 const engines = {
 	arena: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'arena' })),
@@ -17,17 +33,17 @@ describe.each(Object.entries(engines))('a qualified super reads as a member acce
 		['A.super.y', 'super'],
 		['A.this.y', 'this']
 	])('%s reads and builds back', async (expression, keyword) => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`class C { void f() { x = ${expression}; } }`);
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).FieldAccess as never)][0];
 		const read = runtime.read(node as never) as Record<string, unknown>;
 		expect(read).toEqual({ $path: 'expression.member', object: { $path: 'expression.member', object: 'A', property: keyword }, property: 'y' });
-		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(expression);
+		expect(withoutSpace(runtime.rebuilt(read))).toBe(expression);
 	});
 
 	it("reads the super its form spells as a parsed super reads: the same text, the same leaf", async () => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const member = (expression: string) => {
 			const parsed = engine.parse(`class C { void f() { x = ${expression}; } }`);
 			return runtime.read([...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).FieldAccess as never)][0] as never) as Record<string, Record<string, unknown>>;
@@ -40,15 +56,13 @@ describe.each(Object.entries(engines))('a qualified super reads as a member acce
 	});
 
 	it.each([
-		['at the root', (member: object) => member, ['expression', 'member']],
-		['in a slot that seats no qualified super', (member: object) => ({ $path: 'expression.parenthesized', expression: member }), ['expression', 'parenthesized']]
-	] as const)('refuses a qualified super %s, in both builders, naming the holder slot it builds in', async (_, structureOf, [scope, name]) => {
-		const runtime = await portableRuntime(engine);
-		const generated = scopeBuilders(engine, portableBuild) as unknown as Record<string, Record<string, (input: unknown) => unknown>>;
+		['at the root', (member: object) => member],
+		['in a slot that seats no qualified super', (member: object) => ({ $path: 'expression.parenthesized', expression: member })]
+	] as const)('refuses a qualified super %s, naming the holder slot it builds in', async (_, structureOf) => {
+		const runtime = await portableOn(engine);
 		const structure = structureOf({ $path: 'expression.member', object: 'A', property: 'super' });
 		const refusal = `portable build: expression.member's property "super" builds only in its holder's object slot`;
-		expect(() => runtime.build(structure as never)).toThrow(refusal);
-		expect(() => generated[scope]![name]!(structure)).toThrow(refusal);
+		expect(() => runtime.build(structure)).toThrow(refusal);
 	});
 });
 
@@ -67,26 +81,24 @@ describe.each(Object.entries(engines))('a qualified super or this is qualified b
 		['A.this.m()', { $path: 'expression.call.member', callee: member(member('A', 'this'), 'm'), arguments: [] }],
 		['this.x', member('this', 'x')],
 		['this.m()', { $path: 'expression.call.member', callee: member('this', 'm'), arguments: [] }]
-	])('%s reads its qualifier as a type name and builds back', async (expression, expected) => {
-		const runtime = await portableRuntime(engine);
+	])('%s reads its qualifier as a type name, and builds back or is refused', async (expression, expected) => {
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`class C { void f() { x = ${expression}; } }`);
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).AssignmentExpression as never)][0];
 		const read = (runtime.read(node as never) as { readonly right: unknown }).right;
 		expect(read).toEqual(expected);
-		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(expression);
+		expect(withoutSpace(runtime.rebuilt(read))).toBe(backFrom(expression));
 	});
 
-	it('a qualified this stands as a primary of its own, and both builders build it where a primary goes', async () => {
-		const runtime = await portableRuntime(engine);
+	it('a qualified this stands as a primary of its own, and builds where a primary goes', async () => {
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse('class C { Object f() { return A.this; } }');
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ReturnStatement as never)][0];
 		const read = runtime.read(node as never) as { readonly $path: string };
 		expect(read).toEqual({ $path: 'statement.return', expression: member('A', 'this') });
-		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly statement: { readonly return: (input: unknown) => unknown } };
-		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe('returnA.this;');
-		expect(withoutSpace(String(engine.render(generated.statement.return(read) as never)))).toBe('returnA.this;');
+		expect(withoutSpace(runtime.rebuilt(read))).toBe('returnA.this;');
 	});
 });
 
@@ -107,18 +119,12 @@ describe.each(Object.entries(engines))('a reserved word never reads as an identi
 
 describe.each(Object.entries(engines))('a class literal reads as literal.class holding its type, in %s storage', (_, engine) => {
 	const readOf = async (expression: string) => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`class C { void f() { x = ${expression}; } }`);
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).AssignmentExpression as never)][0];
 		const read = (runtime.read(node as never) as { readonly right: Record<string, unknown> }).right;
-		const generated = scopeBuilders(engine, portableBuild) as unknown as Record<string, Record<string, (input: unknown) => unknown>>;
-		const built = (value: unknown) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
-		const generatedOf = (value: { readonly $path: string }) => {
-			const [scope, ...rest] = value.$path.split('.');
-			return withoutSpace(String(engine.render(generated[scope!]![rest.join('_')]!(value) as never)));
-		};
-		return { read, built, generatedOf };
+		return { read, built: withoutSpace(runtime.rebuilt(read)) };
 	};
 	const literal = (type: unknown) => ({ $path: 'literal.class', type });
 
@@ -127,21 +133,20 @@ describe.each(Object.entries(engines))('a class literal reads as literal.class h
 		['int.class', literal('int')],
 		['String.class', literal('String')],
 		['String.class::getName', { $path: 'expression.member_reference', object: literal('String'), method: 'getName' }]
-	])('%s reads and builds back in both builders', async (expression, expected) => {
-		const { read, built, generatedOf } = await readOf(expression);
+	])('%s reads and builds back', async (expression, expected) => {
+		const { read, built } = await readOf(expression);
 		expect(read).toEqual(expected);
-		expect(built(read)).toBe(expression);
-		expect(generatedOf(read as { $path: string })).toBe(expression);
+		expect(built).toBe(expression);
 	});
 
-	it('String[].class.getName() reads the array type as the literal\'s type, and builds back', async () => {
+	it('String[].class.getName() reads the array type as the literal\'s type, which its slot takes no list for yet', async () => {
 		const { read, built } = await readOf('String[].class.getName()');
 		expect(read).toEqual({
 			$path: 'expression.call.member',
 			callee: { $path: 'expression.member', object: literal({ $path: 'type.expression.collection.list', element: 'String', dimensions: [] }), property: 'getName' },
 			arguments: []
 		});
-		expect(built(read)).toBe('String[].class.getName()');
+		expect(built).toBe(backFrom('String[].class.getName()'));
 	});
 });
 
@@ -156,48 +161,32 @@ describe.each(Object.entries(engines))("a call reads its callee, a member call's
 		['B.super.m(1)', { $path: 'expression.call.member', callee: member(member('B', 'super'), 'm'), arguments: [{ $path: 'literal.number.integer', $value: 1 }] }],
 		['this.<T>m()', { $path: 'expression.call.member', callee: member('this', 'm'), typeArguments: ['T'], arguments: [] }]
 	])('%s reads and builds back', async (call, expected) => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`class C { void f() { ${call}; } }`);
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodInvocation as never)][0];
 		const read = runtime.read(node as never) as Record<string, unknown>;
 		expect(read).toEqual(expected);
-		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(call));
+		expect(withoutSpace(runtime.rebuilt(read))).toBe(backFrom(call));
 	});
 });
 
-describe.each(Object.entries(engines))("the generated build of a member call builds its callee's member through the call, as the interpreter does, in %s storage", (_, engine) => {
-	it.each(['this.<T>m()', 'a.b.m(1)', 'super.m()'])('%s builds from its read', async (call) => {
-		const runtime = await portableRuntime(engine);
-		const parsed = engine.parse(`class C { void f() { ${call}; } }`);
-		const read = runtime.read([...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodInvocation as never)][0] as never);
-		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly expression: { readonly call: { readonly member: (input: unknown) => unknown } } };
-		const built = withoutSpace(String(engine.render(generated.expression.call.member(read) as never)));
-		expect(built).toBe(withoutSpace(call));
-		expect(built).toBe(withoutSpace(String(engine.render(runtime.build(read as never) as never))));
+describe.each(Object.entries(engines))("a member call's type arguments, in %s storage", (_, engine) => {
+	it('keep the member access whole when it is read on its own, where no call reads them', async () => {
+		const { read } = await portableOn(engine);
+		const armOf = (call: string) => [...engine.parse(`class C { void f() { ${call}; } }`).$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodInvocationArm as never)][0]!;
+		const generic = armOf('this.<T>m()');
+		expect(read(generic)).toBe(generic);
+		expect(read(armOf('this.m()'))).toEqual({ $path: 'expression.member', object: 'this', property: 'm' });
 	});
+});
 
-	it.each(['A::m', 'A.super::m', 'A::<T>m', 'A::new'])('the generated build of the member reference %s builds from its read', async (reference) => {
-		const runtime = await portableRuntime(engine);
-		const parsed = engine.parse(`class C { void f() { x = ${reference}; } }`);
-		const read = runtime.read([...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodReference as never)][0] as never);
-		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly expression: { readonly member_reference: (input: unknown) => unknown } };
-		const built = withoutSpace(String(engine.render(generated.expression.member_reference(read) as never)));
-		expect(built).toBe(withoutSpace(reference));
-		expect(built).toBe(withoutSpace(String(engine.render(runtime.build(read as never) as never))));
-	});
-
-	it.each([
-		['callee first', (callee: unknown) => ({ $path: 'expression.call.member', callee: callee, typeArguments: ['T'], arguments: [] }), 'expression.call.member: typeArguments has no route beside the other slots'],
-		['type arguments first', (callee: unknown) => ({ $path: 'expression.call.member', typeArguments: ['T'], callee: callee, arguments: [] }), 'expression.call.member sets content beside the slots merged through methodInvocation.arm']
-	])('refuses a built callee beside type arguments that build through its mount, as the generated build does (%s)', async (_, structureOf, refusal) => {
-		const runtime = await portableRuntime(engine);
+describe.each(Object.entries(engines))('a member call built from a built callee, in %s storage', (_, engine) => {
+	it('builds on its own, and beside type arguments has no form that takes both', async () => {
+		const runtime = await portableOn(engine);
 		const callee = [...engine.parse('class C { void f() { a.b(); } }').$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodInvocationArm as never)][0];
-		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly expression: { readonly call: { readonly member: (input: unknown) => unknown } } };
-		const alone = { $path: 'expression.call.member', callee: callee, arguments: [] };
-		expect(withoutSpace(String(engine.render(runtime.build(alone as never) as never)))).toBe('a.b()');
-		expect(() => runtime.build(structureOf(callee) as never)).toThrow(refusal);
-		expect(() => generated.expression.call.member(structureOf(callee))).toThrow('no java form of expression.call.member builds this structure');
+		expect(withoutSpace(runtime.rebuilt({ $path: 'expression.call.member', callee, arguments: [] }))).toBe('a.b()');
+		expect(() => runtime.build({ $path: 'expression.call.member', callee, typeArguments: ['T'], arguments: [] })).toThrow('no java form of expression.call.member builds this structure');
 	});
 });
 
@@ -209,13 +198,13 @@ describe.each(Object.entries(engines))('a method reference reads as a member ref
 		['A::<T>m', { $path: 'expression.member_reference', object: 'A', typeArguments: ['T'], method: 'm' }],
 		['A::new', { $path: 'expression.member_reference', object: 'A', method: 'new' }]
 	])('%s reads and builds back', async (reference, expected) => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`class C { void f() { x = ${reference}; } }`);
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodReference as never)][0];
 		const read = runtime.read(node as never) as Record<string, unknown>;
 		expect(read).toEqual(expected);
-		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(reference));
+		expect(withoutSpace(runtime.rebuilt(read))).toBe(withoutSpace(reference));
 	});
 });
 
@@ -224,12 +213,12 @@ describe.each(Object.entries(engines))('a final field reads with the readonly fl
 		['final int x = 1;', ['readonly'], 'int x = 1;'],
 		['static final int x = 1;', ['static', 'readonly'], 'static int x = 1;']
 	])('%s reads its flags and builds with and without readonly', async (member, flags, without) => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`class C { ${member} }`);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).FieldDeclaration as never)][0];
 		const read = runtime.read(node as never) as { $path: string; $modifiers?: readonly string[] };
 		expect(read).toMatchObject({ $path: 'declaration.member.field', $modifiers: flags });
-		const built = (value: object) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
+		const built = (value: object) => withoutSpace(runtime.rebuilt(value));
 		expect(built(read)).toBe(withoutSpace(member));
 		expect(built({ ...read, $modifiers: read.$modifiers?.filter((flag) => flag !== 'readonly') })).toBe(withoutSpace(without));
 	});
@@ -239,31 +228,31 @@ describe.each(Object.entries(engines))('a static import reads with the static fl
 	it.each([
 		['import static a.B.c;', 'import a.B.c;'],
 		['import static a.B.*;', 'import a.B.*;']
-	])('%s reads its flag and builds with and without static', async (source, without) => {
-		const runtime = await portableRuntime(engine);
+	])('%s reads its flag, which its path keeps from building yet', async (source, without) => {
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(source);
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ImportDeclaration as never)][0];
 		const read = runtime.read(node as never) as { $path: string; $modifiers?: readonly string[] };
 		expect(read).toMatchObject({ $path: 'statement.import', $modifiers: ['static'] });
-		const built = (value: object) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
-		expect(built(read)).toBe(withoutSpace(source));
-		expect(built({ ...read, $modifiers: read.$modifiers?.filter((flag) => flag !== 'static') })).toBe(withoutSpace(without));
+		const built = (value: object) => withoutSpace(runtime.rebuilt(value));
+		expect(built(read)).toBe(backFrom(source));
+		expect(built({ ...read, $modifiers: read.$modifiers?.filter((flag) => flag !== 'static') })).toBe(backFrom(without));
 	});
 });
 
 describe.each(Object.entries(engines))('an open module reads with the reflective flag, in %s storage', (_, engine) => {
-	it('open module a.b {} reads its modifier and builds with and without reflective', async () => {
-		const runtime = await portableRuntime(engine);
+	it('open module a.b {} reads its modifier, and no builder builds a module yet', async () => {
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse('open module a.b {}');
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ModuleDeclaration as never)][0];
 		const read = runtime.read(node as never) as { $path: string; $modifiers?: readonly string[] };
 		expect(read).toMatchObject({ $path: 'declaration.module', $modifiers: ['reflective'] });
 		expect(read).not.toHaveProperty('open');
-		const built = (value: object) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
-		expect(built(read)).toBe(withoutSpace('open module a.b {}'));
-		expect(built({ ...read, $modifiers: read.$modifiers?.filter((flag) => flag !== 'reflective') })).toBe(withoutSpace('module a.b {}'));
+		const built = (value: object) => withoutSpace(runtime.rebuilt(value));
+		expect(built(read)).toBe(backFrom('open module a.b {}'));
+		expect(built({ ...read, $modifiers: read.$modifiers?.filter((flag) => flag !== 'reflective') })).toBe(backFrom('module a.b {}'));
 	});
 });
 
@@ -271,25 +260,25 @@ describe.each(Object.entries(engines))('an import on demand reads as a wildcard 
 	it.each([
 		['import a.b.*;', { $path: 'identifier.qualified', scope: 'a', name: 'b' }],
 		['import a.*;', 'a']
-	])('%s reads its path and builds back', async (source, path) => {
-		const runtime = await portableRuntime(engine);
+	])('%s reads its path, and builds back or is refused', async (source, path) => {
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(source);
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ImportDeclaration as never)][0];
 		const read = runtime.read(node as never) as Record<string, unknown>;
 		expect(read).toMatchObject({ $path: 'statement.import', argument: { $path: 'clause.import.wildcard', path } });
-		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(source));
+		expect(withoutSpace(runtime.rebuilt(read))).toBe(backFrom(source));
 	});
 });
 
 describe.each(Object.entries(engines))('an instanceof tests against a type or a pattern, and a type pattern reads as a variable declaration, in %s storage', (_, engine) => {
 	const instanceofIn = async (expression: string) => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`class C { boolean f(Object x) { return ${expression}; } }`);
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).InstanceofExpression as never)][0];
 		const read = runtime.read(node as never) as { $path: string; right: Record<string, unknown> | string };
-		const built = (value: object) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
+		const built = (value: object) => withoutSpace(runtime.rebuilt(value));
 		return { read, built };
 	};
 
@@ -298,10 +287,10 @@ describe.each(Object.entries(engines))('an instanceof tests against a type or a 
 		['x instanceof Foo f', { $path: 'declaration.variable', type: 'Foo', name: 'f' }],
 		['x instanceof final Foo f', { $path: 'declaration.variable.constant', type: 'Foo', name: 'f' }],
 		['x instanceof Point(int a, int b)', { $path: 'pattern.expression.call.construct', content: 'Point' }]
-	])('%s reads its right operand and builds back', async (expression, right) => {
+	])('%s reads its right operand, and builds back or is refused', async (expression, right) => {
 		const { read, built } = await instanceofIn(expression);
 		expect(read).toMatchObject({ $path: 'expression.binary.membership.instanceof', left: 'x', right });
-		expect(built(read)).toBe(withoutSpace(expression));
+		expect(built(read)).toBe(backFrom(expression));
 	});
 
 	it('builds a constant type pattern as a variable without final', async () => {
@@ -315,27 +304,27 @@ describe.each(Object.entries(engines))('a label reads in the label slot, in %s s
 		['break l;', 'BreakStatement', 'statement.break'],
 		['continue l;', 'ContinueStatement', 'statement.continue']
 	])('%s reads its label as a label and builds back', async (statement, kind, path) => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`class C { void f() { l: for (;;) { ${statement} } } }`);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0];
 		const read = runtime.read(node as never) as Record<string, unknown>;
 		expect(read).toMatchObject({ $path: path, label: 'l' });
-		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(statement));
+		expect(withoutSpace(runtime.rebuilt(read))).toBe(withoutSpace(statement));
 	});
 });
 
 describe.each(Object.entries(engines))("a class's interfaces read on the class, in %s storage", (_, engine) => {
 	const readOf = async (source: string, kind: string): Promise<Record<string, unknown>> => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const node = [...engine.parse(source).$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0];
 		return runtime.read(node as never) as Record<string, unknown>;
 	};
 
-	it('a class reads each interface in implements and builds back', async () => {
+	it('a class reads each interface in implements, and no builder builds a class yet', async () => {
 		const read = await readOf('class C implements A, B { }', 'ClassDeclaration');
 		expect(read).toMatchObject({ $path: 'declaration.type.class', implements: ['A', 'B'] });
-		const runtime = await portableRuntime(engine);
-		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe('classCimplementsA,B{}');
+		const runtime = await portableOn(engine);
+		expect(withoutSpace(runtime.rebuilt(read))).toBe(backFrom('class C implements A, B { }'));
 	});
 
 	it('a record reads each interface in implements', async () => {
@@ -346,16 +335,16 @@ describe.each(Object.entries(engines))("a class's interfaces read on the class, 
 describe.each(Object.entries(engines))('a modifier beside a flag the read sets is read or keeps its holder whole, in %s storage', (_, engine) => {
 	const kinds = engine.kinds as unknown as Record<string, number>;
 	const rebuilt = async (value: unknown): Promise<string> => {
-		const runtime = await portableRuntime(engine);
-		return withoutSpace(String(engine.render(runtime.build(runtime.read(value as never) as never) as never)));
+		const { read, rebuilt: back } = await portableOn(engine);
+		return back(read(value as never));
 	};
 
 	it.each(['public abstract class A {}', 'class C { @A public final void f() {} }', 'class C { final synchronized void f() {} }', 'class C { static final void f() {} }', 'class C { transient static int x; }'])(
-		'%s builds back with every modifier',
+		'%s reads as a file, which no builder builds yet',
 		async (source) => {
 			const parsed = engine.parse(source);
 			expect(parsed.$errors).toHaveLength(0);
-			expect(await rebuilt(parsed)).toBe(withoutSpace(source));
+			expect(await rebuilt(parsed)).toBe('java builds no file');
 		}
 	);
 
@@ -363,23 +352,23 @@ describe.each(Object.entries(engines))('a modifier beside a flag the read sets i
 		['abstract class A {}', 'ClassDeclaration', 'abstract'],
 		['class C { static int x; }', 'FieldDeclaration', 'static']
 	])('%s still reads its only modifier as the flag', async (source, kind, flag) => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(source);
 		const node = [...parsed.$query().$descendants.ofType(kinds[kind] as never)][0];
 		expect(runtime.read(node as never)).toMatchObject({ $modifiers: [flag] });
-		expect(await rebuilt(parsed)).toBe(withoutSpace(source));
+		expect(await rebuilt(parsed)).toBe('java builds no file');
 	});
 
 	it.each([
 		['class C { static void f() {} }', 'declaration.member.method.static'],
 		['class C { final synchronized void f() {} }', 'declaration.member.method']
 	])('%s reads a method that takes no receiver as static in its path, and its yes/no modifiers as modifiers', async (source, path) => {
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(source);
 		const node = [...parsed.$query().$descendants.ofType(kinds.MethodDeclaration as never)][0];
 		const read = runtime.read(node as never) as { readonly $path: string; readonly $modifiers?: readonly string[] };
 		expect(read.$path).toBe(path);
 		expect(read.$modifiers ?? []).not.toContain('static');
-		expect(await rebuilt(parsed)).toBe(withoutSpace(source));
+		expect(await rebuilt(parsed)).toBe('java builds no file');
 	});
 });

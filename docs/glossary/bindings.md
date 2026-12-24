@@ -1390,6 +1390,10 @@ The model types whose single content slot stands for the kind itself when it is 
 
 A claim's pins on its kind: each field literal, plus each unfielded token a slot admits (`slotHoldingText`), unless that field is already pinned, as the member, slot and text the read tests.
 
+### `packages/codegen/src/bindings/routes.ts::holdsClaim`
+
+Whether a kind can hold what a claim says of it: its unfielded tokens each have a slot that takes them, its child tests can hold, and no required slot is left with only kinds the claim's `not-kind-eq` predicates rule out. A lead copies a claim onto a variant of the claimed kind only where the variant holds it (`projectLead`); a claim copied onto a variant that can't hold it would be a read entry no node reaches, and a route whose slot has no kind left.
+
 ### `packages/codegen/src/bindings/routes.ts::inheritedClaims`
 
 The claims whose captures a read entry routes: every read entry of the same grammar kind whose vocabulary path is the entry's own or an ancestor of it. A refinement inherits its interface's members, so it routes what its own claim captured and what the claims it refines captured; a sibling's or a descendant's captures never reach it, and a claim on another grammar kind never transfers. An inherited route keeps every condition its pattern put on the path (its `via` kinds and anchors), so on a node the parent pattern would not match the member reads nothing.
@@ -1663,7 +1667,10 @@ terminal becomes a scalar slot rather than a separately navigable child.
 Projects receiver child and predicate subjects into the transformed grammar,
 retaining constraints except the kind tests proved by the lead itself. Minted
 visible variants receive their source's applicable claims without changing
-ordinary alias builder policy.
+ordinary alias builder policy. A kind named by a kind predicate
+(`KIND_PREDICATE_OPERATORS`) gains the variant that kind became, so
+`(#not-kind-eq? @type "parameter")` still rules the parameter out once a lead
+has renamed it.
 
 ### `packages/codegen/src/bindings/pinned-memo.ts::module`
 
@@ -1714,7 +1721,7 @@ Builds the member list after a lead projection. A member the lead heads contribu
 
 ### `packages/codegen/src/bindings/lead-facts.ts::projectLead`
 
-Applies one lead effect to a facts record. The facts are rebound through the effect's variant map. Each claim is projected: a claim the receiver owns keeps only its head form, and a claim on a variant kind keeps its plain form and gains a head form. The indices are recorded, and members, containers and unclaimed facts for variant kinds are projected to match. Why: a lead composes the head's admits in the context of the field and the rest in the context of the item.
+Applies one lead effect to a facts record. The facts are rebound through the effect's variant map. Each claim is projected: a claim the receiver owns keeps only its head form, and a claim on a variant kind keeps its plain form and gains a head form. The indices are recorded, and members, containers and unclaimed facts for variant kinds are projected to match. A claim is copied onto a variant only where the variant can hold it (`holdsClaim`). Why: a lead composes the head's admits in the context of the field and the rest in the context of the item.
 
 ### `packages/codegen/src/bindings/lead-facts.ts::headSlots`
 
@@ -2387,7 +2394,7 @@ The paths no kind reads as, which build by their `$value` alone: for an integer,
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::readsEmptyWhenAbsent`
 
-Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs, as the interpreter's do.
+Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs.
 
 ### `packages/codegen/src/bindings/input.ts::ResolvedModelNode`
 

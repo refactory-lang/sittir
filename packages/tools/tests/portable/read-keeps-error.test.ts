@@ -8,9 +8,8 @@
 // trivia and keeps its own placement.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime, type PortableCarry, type PortableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
-import type { LanguageAPI } from '@sittir/types';
+import { type PortableOn, portableOn, sharedEngine } from '@sittir/common/testing';
+import type { LanguageAPI, PortableCarry } from '@sittir/types';
 import python from '../../../python/src/index.ts';
 import rust from '../../../rust/src/index.ts';
 import typescript from '../../../typescript/src/index.ts';
@@ -53,7 +52,7 @@ const BLOCK_COMMENTED: readonly (readonly [string, string])[] = [
 type RoundTrip = { readonly carried: readonly (readonly [number, PortableCarry])[]; readonly built: string };
 
 const roundTripThrough =
-	<API extends LanguageAPI>(runtime: PortableRuntime<API>, parse: (source: string) => { readonly $type: number }, render: (node: unknown) => unknown) =>
+	<API extends LanguageAPI>(runtime: PortableOn<API>, parse: (source: string) => { readonly $type: number }, render: (node: unknown) => unknown) =>
 	(source: string): RoundTrip => {
 		const carried: (readonly [number, PortableCarry])[] = [];
 		const read = runtime.read(parse(source), (node, carry) => carried.push([node.$type, carry]));
@@ -61,9 +60,9 @@ const roundTripThrough =
 	};
 
 describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s storage', async (nodeStorage) => {
-	const py = await portableRuntime(await sharedEngine(() => createEngine(python, { api: 'strict', nodeStorage })));
-	const rs = await portableRuntime(await sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage })));
-	const ts = await portableRuntime(await sharedEngine(() => createEngine(typescript, { api: 'strict', nodeStorage })));
+	const py = await portableOn(await sharedEngine(() => createEngine(python, { api: 'strict', nodeStorage })));
+	const rs = await portableOn(await sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage })));
+	const ts = await portableOn(await sharedEngine(() => createEngine(typescript, { api: 'strict', nodeStorage })));
 	const roundTrip: Record<Grammar, (source: string) => RoundTrip> = {
 		python: roundTripThrough(py, (source) => py.engine.parse(source), (node) => py.engine.render(node as never)),
 		rust: roundTripThrough(rs, (source) => rs.engine.parse(source), (node) => rs.engine.render(node as never)),

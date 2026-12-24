@@ -5,11 +5,11 @@ import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import type { QueryPlan } from '@sittir/types';
 import { grammarNodeTypeName, moduleSpecifier } from '../../../grammars.ts';
-import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE } from '@sittir/model/grammars';
+import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, REFUSED_WORDS_FILE } from '@sittir/model/grammars';
 import { storageNodeOf, surfaceNodeOf, valueParseKindsOf } from '../../../compiler/model/node-map.ts';
 import { isSlotBearingCompound } from '../../../compiler/model/shared.ts';
 import { membershipKindsOf } from '../../membership.ts';
-import { emitPortableBuild, type PickDiagnostic } from './build.ts';
+import { portableBuildTable, type PickDiagnostic } from './build.ts';
 import { modifierPlansOf, slotModifiersOf } from './modifiers.ts';
 import { emitPortableNodeModel } from './node-model.ts';
 import { familyCoverageOf } from './covered.ts';
@@ -19,16 +19,30 @@ import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSub
 import { emitPortableSurface } from './surface.ts';
 import { emitPortableTyped, type PortableTypedOutput } from './typed.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE } from './grammar-map.ts';
-import type { ExactSet } from './exact.ts';
-import type { PortableBuildTable } from '@sittir/types';
-import { readsEmptyWhenAbsent } from '@sittir/common/engine';
+import type { ExactSet, ExactSlots } from './exact.ts';
+import { type PortableBuildTable, readsEmptyWhenAbsent, tableSeats } from '@sittir/model/portable-table';
 import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
+
+const withHeldSlots = (table: PortableBuildTable, typed: ExactSlots): PortableBuildTable => {
+	const holding = new Map<number, Set<string>>();
+	for (const seat of tableSeats(table))
+		for (const { name } of (seat.within ?? []).flatMap((container) => container.slots ?? [])) for (const kind of seat.kinds) (holding.get(kind) ?? holding.set(kind, new Set()).get(kind)!).add(name);
+	const statedOf = (path: string, kinds: readonly number[]): readonly string[] => [...new Set(kinds.flatMap((kind) => [...(holding.get(kind) ?? [])]))].filter((name) => typed.get(path)?.has(name) === true).sort(byCodepoint);
+	return {
+		...table,
+		paths: Object.fromEntries(
+			Object.entries(table.paths).map(([path, row]) => {
+				const heldSlots = statedOf(path, row.arms.map((arm) => arm.kind));
+				return [path, heldSlots.length === 0 ? row : { ...row, heldSlots }];
+			})
+		)
+	};
+};
 
 export interface PortableOutputs {
 	readonly nodeModel: string;
 	readonly surface: string;
-	readonly build: string;
 	readonly emit: PortableEmitInput<PortableBuildTable>;
 	readonly typed: PortableTypedOutput;
 	readonly pickDiagnostics: readonly PickDiagnostic[];
@@ -82,7 +96,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		});
 		return isSlotBearingCompound(node) && readable.length > 0 ? [[surfaceNodeOf(node).typeName, readable] as const] : [];
 	});
-	const build = emitPortableBuild({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
+	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
 	const namedKinds = [...routes.readEntries.keys(), ...nodeMap.nodes.keys()];
 	const kindNames = new Map(namedKinds.toReversed().flatMap((kind) => { const id = typeOf(kind); return id === undefined ? [] : [[id, kind] as const]; }));
 	const fixedTexts = new Map(fixedTextKinds(nodeMap, kindEntries).flatMap(([kind, text]) => { const id = typeOf(kind); return id === undefined ? [] : [[id, text] as const]; }));
@@ -103,13 +117,12 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
 	const typed = emitPortableTyped({ routes, input, nodeMap, kindEntries, readTest, table: build.table, presetCarried: build.presetCarried, covered: new Set(coverage.map(({ entry }) => entry)), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	return {
-		build: build.source,
 		emit: {
 			grammar: input.grammar,
 			map: grammarMapName(input.grammar),
 			node: grammarNodeTypeName(nodeMap.name),
-			imports: { vocabulary: VOCABULARY_MODULE, builders: moduleSpecifier(PORTABLE_BUILD_FILE, 'ir-strict.ts'), map: moduleSpecifier(PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE), utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: moduleSpecifier(PORTABLE_BUILD_FILE, 'types.ts'), internal: moduleSpecifier(PORTABLE_BUILD_FILE, 'types-internal.ts'), surface: '@sittir/types' },
-			table: build.table,
+			imports: { vocabulary: VOCABULARY_MODULE, builders: moduleSpecifier(PORTABLE_BUILD_FILE, 'ir-strict.ts'), map: moduleSpecifier(PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE), utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: moduleSpecifier(PORTABLE_BUILD_FILE, 'types.ts'), internal: moduleSpecifier(PORTABLE_BUILD_FILE, 'types-internal.ts'), surface: '@sittir/types', words: moduleSpecifier(PORTABLE_BUILD_FILE, REFUSED_WORDS_FILE) },
+			table: withHeldSlots(build.table, typed.slots),
 			slots: emitSlotsOf(typed.slots, typed.exact, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)?.optional === true),
 			viewed: typed.reads.viewed,
 			textPaths: typed.reads.textPaths,

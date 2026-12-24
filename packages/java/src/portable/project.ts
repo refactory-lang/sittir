@@ -4,7 +4,6 @@ import {
 	accessedValues,
 	asList,
 	blockedBy,
-	closerTexts,
 	erred,
 	floatFrom,
 	handed,
@@ -4434,10 +4433,7 @@ const comment_block$118 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'comment.block', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -4452,10 +4448,7 @@ const comment_block_doc$118 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'comment.block.doc', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -4470,10 +4463,7 @@ const comment_line$117 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'comment.line', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -6988,9 +6978,6 @@ const expression_member$319 = (
 		...(object_seated === undefined ? {} : { object: read(object_seated, carried, 1) }),
 		...(property_seated === undefined ? {} : { property: read(property_seated, carried, 1) })
 	};
-	const node_typeArguments = node.typeArguments();
-	const unread = lostIn(node_typeArguments, false, meaningFacets) ? 'typeArguments' : undefined;
-	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const expression_member_reference$194 = (
@@ -7606,10 +7593,7 @@ const literal_string_escape$130 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7624,10 +7608,7 @@ const literal_string_escape$131 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7642,10 +7623,7 @@ const literal_string_escape$132 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7660,10 +7638,7 @@ const literal_string_escape$133 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7678,10 +7653,7 @@ const literal_string_escape$134 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -12382,6 +12354,8 @@ export const project = (node: any, carried?: ((node: any, carry: any) => unknown
 		isNode(node)
 			? erred(node)
 				? kept(node, { reason: 'error' }, carried)
-				: settled(node, read(node, carried, 1), carried, readThrough)
+				: node.$type === 319 && lostIn(node.typeArguments(), false, meaningFacets)
+					? kept(node, { reason: 'unread', slot: 'typeArguments' }, carried)
+					: settled(node, read(node, carried, 1), carried, readThrough)
 			: read(node, carried, 1)
 	);

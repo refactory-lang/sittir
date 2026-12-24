@@ -1,5 +1,5 @@
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../languages.ts';
 import { writeTypedModule } from '../portable/conformance.ts';
@@ -16,7 +16,7 @@ describe('a raw read', () => {
 		const declared = new Set<string>();
 		for (const [, at] of typed.exact) for (const [, set] of at) for (const arm of set.raw) for (const reason of arm.reasons) declared.add(`${arm.kind} ${reason}`);
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const undeclared = new Set<string>();
 		for (const { source } of loadCorpusEntries(grammar))
 			runtime.read(engine.parse(source) as never, (node, carry) => {

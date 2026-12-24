@@ -7563,7 +7563,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u64'
 				| 'u8'
 				| 'usize';
-			readonly $forms: V.Form<'name' | 'type', 'attributes'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
 		};
 		readonly 'declaration.member.field.private': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7616,7 +7616,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u64'
 				| 'u8'
 				| 'usize';
-			readonly $forms: V.Form<'name' | 'type', 'attributes'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
 		};
 		readonly 'declaration.member.field.public': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7669,7 +7669,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u64'
 				| 'u8'
 				| 'usize';
-			readonly $forms: V.Form<'name' | 'type', 'attributes'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
 		};
 		readonly 'declaration.member.field.public.internal': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7722,7 +7722,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u64'
 				| 'u8'
 				| 'usize';
-			readonly $forms: V.Form<'name' | 'type', 'attributes'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
 		};
 		readonly 'declaration.member.field.public.parent': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7775,7 +7775,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u64'
 				| 'u8'
 				| 'usize';
-			readonly $forms: V.Form<'name' | 'type', 'attributes'> | V.Form<'type', 'name'>;
+			readonly $forms: V.Form<'name' | 'type'> | V.Form<'type', 'name'>;
 		};
 		readonly 'declaration.member.field.public.restricted': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7835,7 +7835,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u64'
 				| 'u8'
 				| 'usize';
-			readonly $forms: V.Form<'name' | 'path' | 'type', 'attributes'> | V.Form<'path' | 'type', 'name'>;
+			readonly $forms: V.Form<'name' | 'path' | 'type'> | V.Form<'path' | 'type', 'name'>;
 		};
 		readonly 'declaration.member.method': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
@@ -14902,6 +14902,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
+				| '_'
 				| 'bool'
 				| 'char'
 				| 'f32'
@@ -14921,8 +14922,9 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize';
 			readonly $forms:
 				| V.Form<'type', never, { readonly name: 'self' }>
-				| V.Form<'name', 'type'>
-				| V.Form<'name' | 'type'>;
+				| V.Form<'name', 'attributes' | 'type'>
+				| V.Form<'name' | 'type'>
+				| V.Form<'attributes' | 'type', 'name'>;
 		};
 		readonly 'declaration.parameter.receiver': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -36492,7 +36494,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.module.public.internal': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 			readonly 'declaration.module.public.parent': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 			readonly 'declaration.module.public.restricted': TSKindId.ModItemExternal | TSKindId.ModItemInline;
-			readonly 'declaration.parameter': TSKindId.ClosureParameter | TSKindId.Parameter;
+			readonly 'declaration.parameter': TSKindId.AttributedParameter | TSKindId.ClosureParameter | TSKindId.Parameter;
 			readonly 'declaration.parameter.receiver':
 				| TSKindId.Parameter
 				| TSKindId.ReceiverParameterDeclaration

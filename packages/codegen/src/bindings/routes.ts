@@ -495,10 +495,15 @@ function pinnedLiterals(model: SlotModel, slots: readonly ModelSlot[], claim: Cl
 	return literals;
 }
 
-function pinsOf(model: SlotModel, kind: string, claim: ClaimFact, renames: SlotNames): Pin[] {
+function unheldTokens(model: SlotModel, kind: string, claim: ClaimFact): readonly string[] {
 	const slots = shownSlots(model, kind);
 	const separator = modelNode(model, kind)?.list?.separator;
-	const unheld = claim.tokens.filter((text) => text !== separator && slotHoldingText(model, slots, text) === undefined && !textsOfKind(model, kind).includes(text));
+	return claim.tokens.filter((text) => text !== separator && slotHoldingText(model, slots, text) === undefined && !textsOfKind(model, kind).includes(text));
+}
+
+function pinsOf(model: SlotModel, kind: string, claim: ClaimFact, renames: SlotNames): Pin[] {
+	const slots = shownSlots(model, kind);
+	const unheld = unheldTokens(model, kind, claim);
 	if (unheld.length > 0)
 		throw new Error(`bindings: ${kind}'s claim as ${claim.vocab} tests ${unheld.map((text) => `"${text}"`).join(', ')}, which no slot of ${kind} holds and its own text does not spell`);
 	return pinnedLiterals(model, slots, claim).map(([field, text]) => {
@@ -1138,7 +1143,8 @@ function slotsOf(
 		const own = slotNameOf(slotNames, slot.name, slot.propertyName);
 		const dropped = new Set(input.bindings.slots.flatMap((m) => (m.route === 'dropped' && owns(m) && slotFor(input.model, slots, m) === slot ? droppedForms(input.model, m, slot) : [])));
 		const whole = new Set(capturesOf(slot).flatMap((m) => (m.modifier !== true && m.kind !== null ? [m.kind] : [])));
-		const taken = (k: string): boolean => dropped.has(k) || (!whole.has(k) && (via.has(k) || entered.has(`${slot.name} ${k}`)));
+		const barred = barredKinds(input.model, slots, entry.claim, slot);
+		const taken = (k: string): boolean => dropped.has(k) || barred.has(k) || (!whole.has(k) && (via.has(k) || entered.has(`${slot.name} ${k}`)));
 		const form = (k: string): boolean => dropped.has(k) || entered.get(`${slot.name} ${k}`)?.has(own) === true;
 		const below = concreteKinds(input.model, slot.kinds).some((k) => form(k) && !slot.kinds.includes(k));
 		const keptBelow = new Set(concreteKinds(input.model, [...kept]));
@@ -1158,7 +1164,7 @@ function slotsOf(
 			continue;
 		}
 		const read = except.length === 0 ? slot : { ...slot, kinds: arms.filter((k) => !except.includes(k)) };
-		const rest = except.length === 0 ? slot : { ...read, required: false };
+		const rest = except.every((k) => barred.has(k)) ? read : { ...read, required: false };
 		const captured = capturesOf(slot).length > 0;
 		const present = concreteKinds(input.model, rest.kinds).filter((k) => guaranteed.present(pathTo(slot))?.includes(k) === true);
 		const pin = guaranteed.pinned(pathTo(slot));
@@ -1509,6 +1515,25 @@ function admittedKinds(model: SlotModel, claim: ClaimFact): string[] {
 
 const holdsChildTests = (model: SlotModel, kind: string, claim: ClaimFact): boolean =>
 	claimChildTests(model, kind, claim).every((test) => test.subject.up !== 0 || typeof heldStepsDown(model, kind, test.subject.down) !== 'string');
+
+function barredKinds(model: SlotModel, slots: readonly ModelSlot[], claim: ClaimFact, slot: ModelSlot): ReadonlySet<string> {
+	return new Set(
+		claim.predicates.flatMap(({ operator, subject, arguments: named }) => {
+			const [selector, ...deeper] = subject?.up === 0 ? subject.down : [];
+			if (operator !== 'not-kind-eq' || selector === undefined || deeper.length > 0 || slotFor(model, slots, selector) !== slot) return [];
+			return matchedKinds(model, named.flatMap((argument) => ('text' in argument ? [argument.text] : [])));
+		})
+	);
+}
+
+export function holdsClaim(model: SlotModel, kind: string, claim: ClaimFact): boolean {
+	const slots = shownSlots(model, kind);
+	const barred = (slot: ModelSlot): boolean => {
+		const kinds = barredKinds(model, slots, claim, slot);
+		return kinds.size > 0 && slot.required && slot.terminals.length === 0 && concreteKinds(model, slot.kinds).every((held) => kinds.has(held));
+	};
+	return unheldTokens(model, kind, claim).length === 0 && holdsChildTests(model, kind, claim) && !slots.some(barred);
+}
 
 const decidedOn = (model: SlotModel, claim: ClaimFact, form: string, naming: BoundNaming): boolean =>
 	literalClaimOf(claim) !== undefined && modelNode(model, form)?.splitFrom != null && form === boundKindName(claim.vocab, isParserHiddenName(form), naming);

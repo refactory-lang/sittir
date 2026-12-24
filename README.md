@@ -276,12 +276,14 @@ leaves open (indentation, spacing, line breaks) comes from render options.
 A parsed tree's own preferences are inferred from its source, so edits match
 the file around them.
 
-#### Portable preview
+#### Portable engine
 
-`rust.createEngine({ api: 'portable' })` returns an engine over the
-cross-language vocabulary. It provides vocabulary kinds and guards over the
-same parsed nodes, mapped through each grammar's bindings overlay. Portable
-reading and building are planned.
+`api: 'portable'` selects an engine over the cross-language vocabulary, mapped
+through each grammar's bindings overlay. It parses source into plain
+structures named by vocabulary path, the same shapes in every language, and
+has one build function per path. A node the vocabulary has no path for stays
+in its slot as the node itself. Python, Rust and TypeScript build what they
+read. Java and Go read as much, and build only some of their paths so far.
 
 ## Development
 

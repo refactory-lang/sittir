@@ -1,4 +1,4 @@
-import { BASE_ENTRY, BOOTSTRAP_INDENT_UNIT, GRAMMAR_ENTRY, GRAMMAR_TSCONFIG, GRAMMAR_TYPECHECK_CEILING, GRAMMAR_TYPECHECK_SCRIPT, NATIVE_LOADER, NATIVE_TYPINGS, NODE_ENGINES, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_TYPE_TESTS, nativePlatformPackage } from '@sittir/model/grammars';
+import { BASE_ENTRY, BOOTSTRAP_INDENT_UNIT, GRAMMAR_ENTRY, GRAMMAR_TSCONFIG, GRAMMAR_TYPECHECK_CEILING, GRAMMAR_TYPECHECK_SCRIPT, NATIVE_LOADER, NATIVE_TYPINGS, NODE_ENGINES, PORTABLE_TYPE_TESTS, nativePlatformPackage } from '@sittir/model/grammars';
 
 export interface GrammarTemplateVars {
 	readonly name: string;
@@ -86,7 +86,7 @@ export function grammarPackageFiles(v: GrammarTemplateVars): TemplateFile[] {
 				},
 				references: [{ path: '../types/tsconfig.build.json' }, { path: '../common/tsconfig.build.json' }],
 				include: ['src'],
-				exclude: ['node_modules', 'dist', 'tests', `src/${PORTABLE_MAP_FILE}`, `src/${PORTABLE_BUILD_FILE}`]
+				exclude: ['node_modules', 'dist', 'tests']
 			})
 		},
 		{

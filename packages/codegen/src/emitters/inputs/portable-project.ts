@@ -1,4 +1,5 @@
-import type { PortableBuildArm, PortableFact, PortableSeat, PortableSlotRoute, PortableStep, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types/portable-build';
+import type { PortableBuildArm, PortableSeat, PortableSlotRoute } from '@sittir/model/portable-table';
+import type { PortableFact, PortableStep, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types/query-plan';
 
 export interface ProjectionEntry {
 	readonly path: string;
@@ -16,6 +17,7 @@ export interface ProjectionArm {
 	readonly modifiers: Readonly<Record<string, QueryPlan<QuerySubject>>>;
 	readonly facts: readonly PortableFact[];
 	readonly textBuilt: boolean;
+	readonly heldSlots: readonly string[];
 	readonly tested: { readonly base: readonly string[]; readonly byModifier: Readonly<Record<string, readonly string[]>>; readonly others: readonly string[] };
 }
 

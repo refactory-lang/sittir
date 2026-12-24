@@ -1,37 +1,13 @@
-import { GENERATED_HEADER, asciiJson } from '../../../util/generated-source.ts';
+import { type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
+import { asciiJson } from '../../../util/generated-source.ts';
 import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
-import type {
-	PortableBuildArm,
-	PortableBuildPath,
-	PortableBranch,
-	PortableBuildTable,
-	PortableCallShape,
-	PortableCondition,
-	PortableContainer,
-	PortableDelimiterToken,
-	PortableMount,
-	PortableModifierStep,
-	PortableSpelledFact,
-	PortableKeyedMount,
-	PortableSlotRoute,
-	PortableReadTexts,
-	PortableSlotText,
-	PortableMountCall,
-	PortablePickTest,
-	PortablePreset,
-	PortableSeat,
-	PortableSlotStep,
-	PortableTemplate,
-	PortableValueBuild,
-	QueryPlan,
-	QuerySubject
-} from '@sittir/types';
+import type { PortableCondition, QueryPlan, QuerySubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@sittir/model/delimiter';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { modifierFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-seats';
-import { builtSlots, builtSteps, containerSlots, holds, portablePathHasFacts, readableEntries, takesTextValue, textBuilt } from '@sittir/common/engine';
+import { holds, portablePathHasFacts, readableEntries } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
@@ -1773,6 +1749,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const rest = group.filter((arm) => literal(arm) === undefined);
 			return [...fixed.map(([arm, test]): Part => [test, [arm]]), ...(rest.length === 0 ? [] : [[undefined, rest] as Part])];
 		};
+	const placedAround = new Map<string, Set<string>>();
+	for (const { kinds, slots = [] } of routes.containers.values())
+		for (const kind of concreteKinds(model, kinds).map(storageName))
+			for (const { name } of slots) (placedAround.get(kind) ?? placedAround.set(kind, new Set()).get(kind)!).add(name);
 	const listSlotsOf = (arm: Arm): readonly string[] => arm.arm.slots.filter((slot) => slot.list ?? slot.multiple).map((slot) => slot.name);
 	const splitters: readonly ((group: readonly Arm[]) => readonly Part[] | undefined)[] = [
 		literalSplit((arm) => arm.picked),
@@ -2003,7 +1983,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		for (const arm of live) {
 			if (arm.text !== undefined) continue;
 			const empty = emptyOf(arm);
-			const lacking = missingOf(arm).filter((name) => !empty.includes(name));
+			const lacking = missingOf(arm).filter((name) => !empty.includes(name) && placedAround.get(storageOf(arm))?.has(name) !== true);
 			const own = tests.get(arm)!;
 			const presence = own.find((test): test is Extract<PortablePickTest, { readonly absent: readonly string[] }> => 'absent' in test);
 			const required = [...new Set([...(presence === undefined ? [] : presence.required), ...arm.required, ...(textBuilt(builderShapes, arm.arm) || arm.scalar !== undefined ? [VALUE] : [])])].sort();
@@ -2210,25 +2190,4 @@ function withTakers(paths: Readonly<Record<string, PortableBuildPath>>, kindName
 			{ ...built, arms: built.arms.map((arm) => ({ ...arm, slots: arm.slots.map((slot) => stamped(path, slot)), ...(arm.readOnly === undefined ? {} : { readOnly: arm.readOnly.map((slot) => stamped(path, slot)) }), ...(arm.content === undefined ? {} : { content: stamped(path, arm.content) }) })) }
 		])
 	);
-}
-
-export function emitPortableBuild(input: PortableBuildInput): PortableBuildOutput & { readonly source: string } {
-	const { table, diagnostics, presetCarried, totalIntegerReads, freeTextClosedBy, holes, textChoices } = portableBuildTable(input);
-	return {
-		source: [
-			GENERATED_HEADER,
-			'',
-			"import type { PortableBuildTable } from '@sittir/types';",
-			'',
-			`export const build: PortableBuildTable = ${asciiJson(table, '\t')};`,
-			''
-		].join('\n'),
-		diagnostics,
-		table,
-		presetCarried,
-		totalIntegerReads,
-		freeTextClosedBy,
-		holes,
-		textChoices
-	};
 }

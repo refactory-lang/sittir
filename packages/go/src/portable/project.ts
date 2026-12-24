@@ -4,7 +4,6 @@ import {
 	accessedValues,
 	asList,
 	blockedBy,
-	closerTexts,
 	erred,
 	floatFrom,
 	handed,
@@ -4983,10 +4982,7 @@ const comment_block$103 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'comment.block', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -5001,10 +4997,7 @@ const comment_line$102 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'comment.line', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7291,10 +7284,7 @@ const literal_number_integer_imaginary$100 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.number.integer.imaginary', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7309,10 +7299,7 @@ const literal_number_integer_imaginary$99 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.number.integer.imaginary', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7327,10 +7314,7 @@ const literal_number_integer_imaginary$101 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.number.integer.imaginary', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7374,10 +7358,7 @@ const literal_string_escape$75 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7392,10 +7373,7 @@ const literal_string_escape$76 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7410,10 +7388,7 @@ const literal_string_escape$77 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7428,10 +7403,7 @@ const literal_string_escape$78 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7446,10 +7418,7 @@ const literal_string_escape$79 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -7483,10 +7452,7 @@ const literal_string_raw$227 = (
 ): any => {
 	const node_rawStringLiteralContent = node.rawStringLiteralContent();
 	const content_0 = node_rawStringLiteralContent;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_rawStringLiteralContent)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.raw', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);

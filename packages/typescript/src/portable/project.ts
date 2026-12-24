@@ -5,7 +5,6 @@ import {
 	asList,
 	blockedBy,
 	carry,
-	closerTexts,
 	contentText,
 	decimalFrom,
 	erred,
@@ -11876,10 +11875,7 @@ const comment_block$130 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'comment.block', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -11894,10 +11890,7 @@ const comment_block_doc$130 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'comment.block.doc', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -11924,10 +11917,7 @@ const comment_line$129 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'comment.line', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -22881,10 +22871,7 @@ const literal_string_escape$104 = (
 ): any => {
 	const node_content = node.content();
 	const content_0 = node_content;
-	const content_texts = [
-		...asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText)),
-		...closerTexts([...asList(node_content)], {})
-	];
+	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
 		? { $path: 'literal.string.escape', $value: content_texts.join('') }
 		: kept(node, { reason: 'text' }, carried);
@@ -27049,7 +27036,11 @@ const read242 = (
 		case 'identifier.qualified':
 			return fold !== undefined && fold(242) === 315
 				? identifier_qualified$315(node, held, placed, carried, mode, extra)
-				: identifier_qualified$242(node, held, placed, carried, mode, extra);
+				: fold !== undefined && fold(242) === 470
+					? identifier_qualified$470(node, held, placed, carried, mode, extra)
+					: fold !== undefined && fold(242) === 471
+						? identifier_qualified$471(node, held, placed, carried, mode, extra)
+						: identifier_qualified$242(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -31354,23 +31345,41 @@ const readContainer226 = (node: any, carried: ((node: any, carry: any) => unknow
 	const element = accessedValues(node, 'body')[0];
 	const node_label = node.label();
 	const held_label_0 = node_label;
-	return isNode(element) && kinds26(element.$type)
-		? keptWhole(
-				node,
-				element,
-				[
-					[
-						'label',
-						presentValue(held_label_0) === undefined
-							? undefined
-							: slotValue(presentValue(held_label_0), seat257, false, false, false)
-					]
-				],
-				carried,
-				(inner: any, surroundings: any) =>
-					erred(element) ? kept(element, { reason: 'error' }, inner) : readNode(element, node, surroundings, inner, 1)
-			)
-		: unclaimed(node, carried, mode === 2);
+	const seated = mapped(element, (held: any) =>
+		leafText(
+			spelledToken(
+				spelledToken(
+					spelledToken(spelledToken(spelledToken(held, 225, ';'), 442, 'import.meta'), 441, 'new.target'),
+					278,
+					'super'
+				),
+				277,
+				'this'
+			),
+			[1]
+		)
+	);
+	if (!((isNode(element) && kinds26(element.$type)) || seated !== element)) return unclaimed(node, carried, mode === 2);
+	return keptWhole(
+		node,
+		element,
+		[
+			[
+				'label',
+				presentValue(held_label_0) === undefined
+					? undefined
+					: slotValue(presentValue(held_label_0), seat257, false, false, false),
+				'label'
+			]
+		],
+		carried,
+		(inner: any, surroundings: any) =>
+			isNode(element) && erred(element)
+				? kept(element, { reason: 'error' }, inner)
+				: isNode(seated)
+					? readNode(seated, node, surroundings, inner, 1, undefined)
+					: read(seated, inner, 1)
+	);
 };
 const unwrap327_0_0 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && kinds5(value.$type)) return value;
@@ -31900,23 +31909,28 @@ const readContainer408 = (node: any, carried: ((node: any, carry: any) => unknow
 	const element = accessedValues(node, 'methodDefinition')[0];
 	const node_decorators = storedRead(node, nativeSlots[408]!.decorators!, 'decorators', '_decorator');
 	const held_attributes_0 = node_decorators;
-	return isNode(element) && kinds28(element.$type)
-		? keptWhole(
-				node,
-				element,
-				[
-					[
-						'attributes',
-						presentValue(held_attributes_0) === undefined
-							? undefined
-							: slotValue(presentValue(held_attributes_0), seat317, true, true, false)
-					]
-				],
-				carried,
-				(inner: any, surroundings: any) =>
-					erred(element) ? kept(element, { reason: 'error' }, inner) : readNode(element, node, surroundings, inner, 1)
-			)
-		: unclaimed(node, carried, mode === 2);
+	const seated = mapped(element, (held: any) => spelledToken(held, 407, ';'));
+	if (!((isNode(element) && kinds28(element.$type)) || seated !== element)) return unclaimed(node, carried, mode === 2);
+	return keptWhole(
+		node,
+		element,
+		[
+			[
+				'attributes',
+				presentValue(held_attributes_0) === undefined
+					? undefined
+					: slotValue(presentValue(held_attributes_0), seat317, true, true, false),
+				'decorators'
+			]
+		],
+		carried,
+		(inner: any, surroundings: any) =>
+			isNode(element) && erred(element)
+				? kept(element, { reason: 'error' }, inner)
+				: isNode(seated)
+					? readNode(seated, node, surroundings, inner, 1, undefined)
+					: read(seated, inner, 1)
+	);
 };
 const unwrap409_0_0 = (value: any): any => {
 	if (typeof value === 'number' ? true : isNode(value) && kinds29(value.$type)) return value;

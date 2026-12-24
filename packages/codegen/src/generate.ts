@@ -33,6 +33,8 @@ import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
 import { DiagnosticSink, PICK_DIAGNOSTIC_CODES, type CompilerDiagnostic } from './types/diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { REFUSED_WORDS_FILE } from '@sittir/model/grammars';
+import { type PortableBuildTable, refusedWordsOf } from '@sittir/model/portable-table';
 import { assertGatePasses, expectationsInEitherSpelling, FLOORED_PORTABLE_CODES, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES, staleExpectEntries } from './compiler/diagnostics/grammar-diagnostics.ts';
 import { addUnnamedChoiceListener } from './compiler/collect-slots.ts';
 
@@ -74,8 +76,9 @@ export interface GeneratedFiles {
 	portableNodeModel: string | undefined;
 	enrichedShape: string | undefined;
 	portable: string | undefined;
-	portableTable: string | undefined;
+	portableTable: PortableBuildTable | undefined;
 	portableBuild: string | undefined;
+	refusedWords: string | undefined;
 	emitDiagnostics: readonly GrammarDiagnostic[];
 	is: string;
 	kindIds: string;
@@ -193,6 +196,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portable === undefined
 				? undefined
 				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', input: portable.emit });
+		const refusedLists = portable === undefined ? [] : [...new Set(refusedWordsOf(portable.emit.table).flatMap((list) => list ?? []))];
 		const moduleText = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]): Promise<string> =>
 			(await emitGenerated(cfg.grammar, { module, input })).text;
 		const [descriptor, index, config, reparseHosts, tests] = await Promise.all([
@@ -314,8 +318,9 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portableNodeModel: portable?.nodeModel,
 			enrichedShape: compilation.evaluated.firstLayerBase === undefined ? undefined : await emitEnrichedShapeSource(pkg, compilation.evaluated.firstLayerBase),
 			portable: portable?.surface,
-			portableTable: portable?.build,
+			portableTable: portable?.emit.table,
 			portableBuild: portableModule?.text,
+			refusedWords: refusedLists.length === 0 ? undefined : await moduleText('src/refused-words.ts', REFUSED_WORDS_FILE, { lists: refusedLists }),
 			portableTyped: portable?.typed,
 			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...stalePortableExpectations, ...emitDiagnostics],
 			is,

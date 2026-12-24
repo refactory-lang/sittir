@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rust from '../src/index.ts';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 
 const rs = await createEngine(rust);
 const trustingStrict = await createEngine(rust, { verifyStructure: 'compileTimeOnly', api: 'strict' });
@@ -55,7 +55,7 @@ describe("a match block's arms: every arm before the last of the arm kinds, the 
 });
 
 describe('a portable match', () => {
-	const runtimeOf = async () => portableRuntime(await createEngine(rust, { api: 'strict' }));
+	const runtimeOf = async () => portableOn(await createEngine(rust, { api: 'strict' }));
 	const caseOf = (pattern: string, value: number) => ({
 		$path: 'clause.case.match',
 		pattern,

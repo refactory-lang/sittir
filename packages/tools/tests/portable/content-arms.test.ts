@@ -1,17 +1,9 @@
 import { createEngine } from '@sittir/common';
-import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import { describe, expect, it } from 'vitest';
-import { portableBuild as pythonBuild } from '../../../python/src/portable/build.ts';
-import { portableBuild as rustBuild } from '../../../rust/src/portable/build.ts';
-import { portableBuild as typescriptBuild } from '../../../typescript/src/portable/build.ts';
 import { languageByName } from '../../src/languages.ts';
 
-const generated = { python: pythonBuild, rust: rustBuild, typescript: typescriptBuild } as const;
-
-const builderAt = (scoped: unknown, path: string): ((input: never) => unknown) =>
-	path.split('.').reduce((at, segment) => (at as Record<string, unknown>)[segment], scoped) as (input: never) => unknown;
-
-const WRITTEN: readonly (readonly [grammar: keyof typeof generated, path: string, value: string, written: string])[] = [
+const WRITTEN: readonly (readonly [grammar: string, path: string, value: string, written: string])[] = [
 	['rust', 'literal.string.escape', 'n', '\\n'],
 	['rust', 'literal.string.escape', 'x41', '\\x41'],
 	['rust', 'literal.string.escape', 'u{41}', '\\u{41}'],
@@ -30,7 +22,7 @@ const WRITTEN: readonly (readonly [grammar: keyof typeof generated, path: string
 	['typescript', 'comment.block.doc', '* hello', '/** hello*/']
 ];
 
-const REFUSED: readonly (readonly [grammar: keyof typeof generated, path: string, value: string])[] = [
+const REFUSED: readonly (readonly [grammar: string, path: string, value: string])[] = [
 	['rust', 'literal.string.escape', 'x4'],
 	['rust', 'literal.string.escape', 'u{}'],
 	['python', 'literal.string.escape', 'x4'],
@@ -38,19 +30,17 @@ const REFUSED: readonly (readonly [grammar: keyof typeof generated, path: string
 ];
 
 describe.each(['object', 'arena'] as const)('a path that builds its text through a content slot, on %s storage', (nodeStorage) => {
-	it.each(WRITTEN)('%s %s from %j writes %j through the table and the generated builder', async (grammar, path, value, written) => {
+	it.each(WRITTEN)('%s %s from %j writes %j', async (grammar, path, value, written) => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const structure = { $path: path, $value: value };
-		expect(String(engine.render(runtime.build(structure as never) as never)).trimEnd()).toBe(written);
-		expect(String(engine.render(builderAt(scopeBuilders(engine, generated[grammar]), path)(structure as never) as never)).trimEnd()).toBe(written);
+		expect(String(engine.render(runtime.build(structure) as never)).trimEnd()).toBe(written);
 	});
 
-	it.each(REFUSED)('%s %s refuses %j through the table and the generated builder', async (grammar, path, value) => {
+	it.each(REFUSED)('%s %s refuses %j', async (grammar, path, value) => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const structure = { $path: path, $value: value };
-		expect(() => runtime.build(structure as never)).toThrow();
-		expect(() => builderAt(scopeBuilders(engine, generated[grammar]), path)(structure as never)).toThrow();
+		expect(() => runtime.build(structure)).toThrow();
 	});
 });

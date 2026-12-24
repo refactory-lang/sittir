@@ -1,9 +1,10 @@
 import { PORTABLE_SURFACE_FILE, grammarNodeTypeName, moduleSpecifier } from '../grammars.ts';
-import { PORTABLE_TABLE_FILE, grammarTypePrefix, languageApiName } from '@sittir/model/grammars';
+import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, grammarTypePrefix, languageApiName } from '@sittir/model/grammars';
 import type { NodeMap } from '../compiler/types.ts';
 import { ownTextLeaf } from '../compiler/model/shared.ts';
 import { BUILDER_MODES, irModuleOf } from './overlays/module.ts';
-import type { ApiEmitInput, RenderEngineEmitInput, SpelledTriviaBuilder } from './inputs/engine-modules.ts';
+import { grammarMapName } from './overlays/portable/grammar-map.ts';
+import type { ApiEmitInput, PortableModulesInput, RenderEngineEmitInput, SpelledTriviaBuilder } from './inputs/engine-modules.ts';
 
 export interface EmitEngineConfig {
 	grammar: string;
@@ -40,6 +41,16 @@ export function grammarTypeMapName(grammar: string): string {
 	return `${grammarTypePrefix(grammar)}TypeMap`;
 }
 
+const portableModulesOf = (grammar: string): PortableModulesInput => {
+	const specifier = (file: string): string => moduleSpecifier('api.ts', file);
+	return {
+		surface: specifier(PORTABLE_SURFACE_FILE),
+		build: specifier(PORTABLE_BUILD_FILE),
+		project: specifier(PORTABLE_PROJECT_FILE),
+		map: { module: specifier(PORTABLE_MAP_FILE), name: grammarMapName(grammar) }
+	};
+};
+
 export function apiEmitInput(config: EmitApiConfig): ApiEmitInput {
 	const { grammar } = config;
 	return {
@@ -53,6 +64,6 @@ export function apiEmitInput(config: EmitApiConfig): ApiEmitInput {
 		builderModes: BUILDER_MODES.map(({ mode, surface, alias }) => ({ mode, module: irModuleOf(surface), alias })),
 		...(config.commentCoercer === undefined ? {} : { commentCoercer: config.commentCoercer }),
 		spelledTrivia: config.spelledTrivia ?? [],
-		...(config.portable === true ? { portable: { surface: moduleSpecifier('api.ts', PORTABLE_SURFACE_FILE), table: moduleSpecifier('api.ts', PORTABLE_TABLE_FILE) } } : {})
+		...(config.portable === true ? { portable: portableModulesOf(grammar) } : {})
 	};
 }

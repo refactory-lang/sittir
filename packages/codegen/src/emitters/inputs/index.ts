@@ -1,4 +1,4 @@
-import type { PortableBuildTable } from '@sittir/types/portable-build';
+import type { PortableBuildTable } from '@sittir/model/portable-table';
 import type { GrammarShapeEmitInput } from './grammar-shape.ts';
 import type { KindsEmitInput } from './kinds.ts';
 import type { NodeTestsEmitInput } from './tests.ts';
@@ -9,11 +9,13 @@ import type { IsEmitInput } from './guards.ts';
 import type { ApiEmitInput, BackendEmitInput, RenderEngineEmitInput } from './engine-modules.ts';
 import type { PortableEmitCode, PortableEmitInput } from './portable-build.ts';
 import type { ProjectionEmitInput } from './portable-project.ts';
+import type { RefusedWordsEmitInput } from './refused-words.ts';
 import type { ConfigEmitInput, DescriptorEmitInput, IndexEmitInput, ReparseHostsEmitInput } from './small-modules.ts';
 
 export interface EmitInputs {
 	'src/portable/build.ts': PortableEmitInput<PortableBuildTable>;
 	'src/portable/project.ts': ProjectionEmitInput;
+	'src/refused-words.ts': RefusedWordsEmitInput;
 	'vitest.config.ts': ConfigEmitInput;
 	'src/index.ts': IndexEmitInput;
 	'src/descriptor.ts': DescriptorEmitInput;

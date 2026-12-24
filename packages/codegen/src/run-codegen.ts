@@ -25,14 +25,14 @@ import { assertGrammarRuntimeFloor } from './transpile/tree-sitter-cli.ts';
 import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { manifestPath, recordNativeBuild, recordedGeneration, sourceFingerprint, writeManifestForGrammar, type SourceFingerprint } from './scripts/generated-manifest.ts';
 import { REPO_ROOT, PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarPackage, moduleSpecifier, isGrammar, nativeCrateDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
-import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
+import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, REFUSED_WORDS_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
 import { conflictResolutionsPath } from './transpile/conflict-resolutions-file.ts';
 import { nativeCrateFiles } from './emitters/native-crate.ts';
 import type { NodeMap } from './compiler/types.ts';
 import { formatEmitDiff } from './scripts/emit-diff.ts';
 import { clearNapiTypedefs } from './scripts/napi-typedefs.ts';
 import { WORKSPACE_CHECK, runWorkspaceCheck } from './scripts/workspace-check.ts';
-import { assertAsciiSource } from './util/generated-source.ts';
+import { asciiJson, assertAsciiSource } from './util/generated-source.ts';
 import { PORTABLE_TYPED_FILE, PORTABLE_TYPED_TSCONFIG, portableTsconfigText, type PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
 import { tsrsDiagnostics } from './typecheck.ts';
 import { ENRICHED_SHAPE_FILE } from './grammar-shapes/emit-grammar-shape.ts';
@@ -396,14 +396,16 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	else await writeFile(join(sittirDir, PORTABLE_NODE_MODEL_FILE), result.portableNodeModel);
 	if (result.portable === undefined) rmSync(join(outDir, PORTABLE_SURFACE_FILE), { force: true });
 	else await writeFile(join(outDir, PORTABLE_SURFACE_FILE), result.portable);
-	if (result.portableTable === undefined) rmSync(join(outDir, PORTABLE_TABLE_FILE), { force: true });
-	else await writeFile(join(outDir, PORTABLE_TABLE_FILE), result.portableTable);
+	if (result.portableTable === undefined) rmSync(join(sittirDir, PORTABLE_TABLE_FILE), { force: true });
+	else await writeFile(join(sittirDir, PORTABLE_TABLE_FILE), `${asciiJson(result.portableTable, '\t')}\n`);
 	if (result.portableBuild === undefined) rmSync(join(outDir, PORTABLE_BUILD_FILE), { force: true });
 	else await writeFile(join(outDir, PORTABLE_BUILD_FILE), result.portableBuild);
+	if (result.refusedWords === undefined) rmSync(join(outDir, REFUSED_WORDS_FILE), { force: true });
+	else await writeFile(join(outDir, REFUSED_WORDS_FILE), result.refusedWords);
 	if (result.portableTable !== undefined && result.portable !== undefined) {
 		const projection = await emitGenerated(grammar, {
 			module: 'src/portable/project.ts',
-			input: await projectionInputOf(grammar, outDir, sittirDir, moduleSpecifier(PORTABLE_PROJECT_FILE, 'wrap.ts'))
+			input: await projectionInputOf(grammar, outDir, sittirDir, moduleSpecifier(PORTABLE_PROJECT_FILE, 'wrap.ts'), result.portableTable)
 		});
 		if (projection.diagnostics.length > 0) throw new Error(`${grammar}: the portable projection is not generated: ${projection.diagnostics.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('; ')}`);
 		await writeFile(projectFile, projection.text);
