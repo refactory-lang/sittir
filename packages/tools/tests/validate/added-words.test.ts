@@ -34,3 +34,33 @@ describe('a builder given a node its slot does not take', () => {
 		expect(await outcome('compileTimeOnly')).toBe(slotWrites);
 	});
 });
+
+interface Whole {
+	readonly grammar: string;
+	readonly source: string;
+	readonly kind: string;
+	readonly builder: string;
+	readonly form: string;
+}
+
+const WHOLE: readonly Whole[] = [
+	{ grammar: 'rust', source: 'fn f() { a..b; }', kind: 'RangeExpressionBounded', builder: 'rangeExpressionBounded', form: 'inclusive' },
+	{ grammar: 'typescript', source: 'a.b;', kind: 'MemberExpression', builder: 'memberExpression', form: 'optional' },
+	{ grammar: 'java', source: 'class A { Object a = this::x; }', kind: 'MethodReference', builder: 'methodReference', form: 'super' },
+	{ grammar: 'csharp', source: 'interface I<V> {}', kind: 'TypeParameter', builder: 'typeParameter', form: 'in' },
+	{ grammar: 'scm', source: '(a)', kind: 'NamedNodePlain', builder: 'namedNodePlain', form: 'underscore' }
+];
+
+describe('a builder that sets a slot of its kind itself, given a whole node', () => {
+	it.each(WHOLE)('$grammar $builder $form throws, and does not return the node without what it sets', async ({ grammar, source, kind, builder, form }) => {
+		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
+		for (const verifyStructure of ['runtime', 'compileTimeOnly'] as const) {
+			using engine = await createEngine(lang, { nodeStorage: 'object', verifyStructure });
+			const root = engine.parse(source) as unknown as Root;
+			const own = (engine.kinds as unknown as Record<string, number>)[kind];
+			const node = [...root.$query().$descendants].findLast((found) => found.$type === own)!;
+			const build = (engine.build as unknown as Record<string, Record<string, Builder>>)[builder]![form]!;
+			expect(outcomeOf(() => build(node as never)), verifyStructure).toMatch(/^throws.*takes a config, not a node/);
+		}
+	});
+});

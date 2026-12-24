@@ -960,6 +960,7 @@ export function isFormConfig(input: unknown, sole: string, own: number, pins: Re
 
 export function formConfig(config: unknown, own: number, pins: Readonly<Record<string, unknown>>): Record<string, unknown> {
 	currentHandle()?.admit?.(own, [config], Object.keys(config ?? {}).filter((key) => !Object.hasOwn(pins, key)), true);
+	if (isNodeValue(config)) throw new TypeError(`a builder that sets ${Object.keys(pins).join(', ')} takes a config, not a node of kind ${config.$type}`);
 	return config as Record<string, unknown>;
 }
 

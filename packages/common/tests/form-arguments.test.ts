@@ -51,6 +51,10 @@ describe('formConfig hands the config to the check of the running engine', () =>
 	it('passes on a config that was left out', () => {
 		expect(formConfig(undefined, OWN, PINS)).toBeUndefined();
 	});
+
+	it('refuses a node, of the own kind too: copied into a config, it would keep its own value for what the form sets', () => {
+		for (const input of [node(OWN), node(HELD)]) expect(() => formConfig(input, OWN, PINS)).toThrow(/takes a config, not a node of kind/);
+	});
 });
 
 describe('formArgument reads what a form holding one kind was given', () => {

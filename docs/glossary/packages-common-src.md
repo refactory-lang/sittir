@@ -509,7 +509,7 @@ Whether what a form that leaves one slot was given is the config holding that sl
 
 ### `packages/common/src/utils.ts::formConfig`
 
-The config a form was given, after the engine's check has seen it: a slot the form sets is refused as a key the kind does not declare there, under `'runtime'` only. The key list is built only when an engine checks. Returns the config itself.
+The config a form was given, after the engine's check has seen it: a slot the form sets is refused as a key the kind does not declare there, under `'runtime'` only. The key list is built only when an engine checks. Returns the config itself. A node throws in every mode, one of the form's own kind too: it would be copied into the config the form builds from, and the kind's builder gives back a copy of a node with the slots it had, without what the form sets.
 
 ### `packages/common/src/utils.ts::formArgument`
 
