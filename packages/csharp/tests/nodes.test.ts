@@ -6071,12 +6071,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('optional_semi', () => {
-		it('is the kind id', () => {
-			expect(ir.optionalSemi).toBe(TSKindId.OptionalSemi);
-		});
-	});
-
 	describe('interpolation_regular_start', () => {
 		it('factory produces correct type', () => {
 			const node = ir.interpolationRegularStart('$');

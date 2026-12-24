@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "b6ab5ddc181a412edbb754f88acdbf10550df728f2d2825aec6d757f2858c311",
-		"wasm": "75f0a43faf53ce0f9716eea00bfa360445c3a88e2f3129d3de0837f6a22174ed"
+		"source": "70646979a46482f8c65a34721dde32ddb8918a38554385306ed6f4460675ede2",
+		"wasm": "ca95fd4dc19efd7f985e22a794283f9d99fa89a9d8288745d930caf5c2e1e1e4"
 	},
-	"inputs": "829fa6194f60c31b00d83ad1973eaf991bd33f7db54176b701e473c092c2f0ec",
+	"inputs": "edd4d24f9d62615dcc51b2f26e7c0d0d94c2582c4c8061d413f976eb7c457c32",
 	"seams": [
 		{"seam":"__for_statement_conditions_optional1:members.0","next":"proven"},
 		{"seam":"__for_statement_conditions_optional1:members.1/content/members.1","next":"proven"},
@@ -328,13 +328,12 @@
 		"with_initializers"
 	],
 	"blocked": [
-		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2072,2102,2119,2171,2173,2322,2335,2339,2343,2373,2447,2492,2499,2666,2813,2832,2891,4202,4400,4412,4414],"reasons":["the tight text does not parse as built"]}
+		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2092,2123,2137,2186,2195,2355,2369,2379,2380,2410,2488,2515,2526,2713,2870,2875,2888,4221,4448,4459,4478],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"character_literal:members.1/members.0","previous":"'","next":"0","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"character_literal:members.1/members.1","previous":"'","next":"\\xa","witness":"built","reason":"the space lexes into the next token"},
 		{"seam":"character_literal:members.1","previous":"'","next":"\\xa","witness":"built","reason":"the space lexes into the next token"},
-		{"seam":"declaration_list_body_with_body:members.1","previous":"}","next":";","witness":"corpus","reason":"the space lexes into a hidden token"},
 		{"seam":"interpolated_string_expression:members.0/members.1","previous":"$","next":"\"","witness":"corpus","reason":"a space at the seam is a parse error"},
 		{"seam":"interpolated_string_expression:members.0/members.2/content","previous":"\"","next":"hello","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"interpolated_string_expression:members.0/members.2","previous":"\"","next":"hello","witness":"corpus","reason":"the space lexes into the next token"},
