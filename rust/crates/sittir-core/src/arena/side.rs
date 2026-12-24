@@ -408,6 +408,13 @@ impl RowFields {
         Ok(words)
     }
 
+    /// The word of `words` each cell of `cells` is at, in the same order.
+    pub(super) fn cell_words(&self) -> impl Iterator<Item = u32> {
+        let own = 1 + u32::from(self.next.is_some());
+        let count = own + crate::types::narrow([self.leading, self.trailing, self.inner].iter().flatten().count());
+        (own..count).chain((0..crate::types::narrow(self.sites.len())).map(move |n| count + 1 + n * field::SITE_WORDS + 1))
+    }
+
     /// The side record of rows at `at`; `None` for a side record of other
     /// fields.
     ///
@@ -2060,6 +2067,20 @@ impl Iterator for RunEntries<'_> {
 mod tests {
     use super::*;
     use crate::arena::Arena;
+
+    #[test]
+    fn each_row_s_cell_lies_at_the_word_a_side_record_of_rows_names_for_it() {
+        for held in 0..32u32 {
+            let cell = |bit: u32, cell: u32| (held >> bit & 1 == 1).then_some(CellWord(cell << 2));
+            let sites = if held >> 4 & 1 == 1 { vec![(RowFields::site_key(2, 0, 0), CellWord(44)), (RowFields::site_key(2, 3, 1), CellWord(48))] } else { Vec::new() };
+            let rows = RowFields { next: (held & 1 == 1).then_some(Address(9)), leading: cell(1, 5), trailing: cell(2, 6), inner: cell(3, 7), sites };
+            if rows.is_empty() {
+                continue;
+            }
+            let words = rows.words().expect("its words");
+            assert!(rows.cell_words().map(|word| words[word as usize]).eq(rows.cells().map(|cell| cell.0)), "{rows:?}");
+        }
+    }
 
     fn plain(kind: u16) -> NodeFacts {
         NodeFacts { kind: KindId(kind), field: None, alias: None, named: false, extra: false, missing: false, holds_error: false, abuts_next: false }

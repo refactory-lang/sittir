@@ -22,6 +22,8 @@ pub mod count;
 #[cfg(test)]
 mod built_image;
 mod built_write;
+#[cfg_attr(not(feature = "napi-bindings"), allow(dead_code, reason = "only the addon copies what builders placed"))]
+mod copy;
 #[cfg(test)]
 mod growth;
 pub mod cell;
@@ -53,6 +55,8 @@ pub(crate) use borrowed::{header_side_mask, header_word, record_words, rewrite_l
 pub use built::{render_entry_at, render_record_entry, RecordRoot};
 pub(crate) use built::{named_root, render_named_at};
 pub use built_write::{BuiltWriter, ParsedWriter};
+#[cfg(feature = "napi-bindings")]
+pub(crate) use copy::Tail;
 pub use cell::{flag, header, header_of, kind_field, text_span, Cell, CellWord, ListCell};
 pub use hydrate::{hydrate_error, hydrate_whole, hydrate_wrapped, parsed_side, span_of as hydrated_span, Draft, HydrateError, HydrateInto, HydrateNode, HydrateSlot, Hydrated, Hydration, HydrationRoom, Placed};
 pub use memory::{ChunkMem, ChunkUnit};
@@ -607,13 +611,15 @@ pub struct ArenaChunks {
     allocations: Vec<AllocationIdentity>,
     /// The allocation identity the next number handed out takes.
     next_allocation: u32,
+    /// The copy in progress (`copy_built`).
+    copying: copy::Copying,
 }
 
 impl ArenaChunks {
     /// An arena whose records' shapes are `shape`'s: the grammar's stamps.
     #[must_use]
     pub fn new(shape: ShapeOf) -> Self {
-        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), pool_hasher: std::hash::RandomState::new(), built_text_refs: HashMap::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1 }
+        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), pool_hasher: std::hash::RandomState::new(), built_text_refs: HashMap::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default() }
     }
 
     /// A new shared words chunk of `len` words, zeroed, which builders

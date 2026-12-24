@@ -1434,6 +1434,25 @@ macro_rules! napi_engine {
                 Ok($crate::napi_engine::take_freed(engine.written()))
             }
 
+            /// Copies what each pair of `batch` names, a cell and its form, a
+            /// record's (`held` 0) or a run's (1), with every record, run and
+            /// side record builders placed under it, and puts the copy's cell
+            /// in its source's place. `tail` says where to write: the words
+            /// chunk builders append to, its first free word, how many of its
+            /// blocks are ranked, and 1 for a batch that goes on; the word and
+            /// the blocks are moved on past what the call placed. Answers 0
+            /// once every copy is whole, else the words the next entry needs:
+            /// the same batch then goes on in a chunk with that room, and for
+            /// `longRunWords` or more in one of just that length. A cell whose
+            /// copy is not begun is 0, and each other holds a count, also when
+            /// the call refuses a batch of an odd length, an unknown form or a
+            /// released record. An engine already disposed refuses, the batch
+            /// left as it was.
+            #[::napi_derive::napi]
+            pub fn arena_copy(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, batch: ::napi::bindgen_prelude::Uint32Array, tail: ::napi::bindgen_prelude::Uint32Array) -> ::napi::Result<u32> {
+                $crate::napi_engine::arena_copy(engine_of(engine)?.written(), batch, tail)
+            }
+
             /// The bytes the built arena's chunks take, and of them the
             /// bytes their counts take: `{ chunks, counts }`. A diagnostic.
             #[::napi_derive::napi(ts_return_type = "{ chunks: number; counts: number; live: number }")]
@@ -2191,6 +2210,29 @@ pub fn released_entries(batch: &[f64]) -> napi::Result<Vec<(crate::arena::count:
             Ok((entry, form & held::DROPPED != 0))
         })
         .collect()
+}
+
+/// Copies what `batch` names to where `tail` says, `[chunk, word, ranked,
+/// resumes]`, whose word and ranked blocks it moves on
+/// (`ArenaChunks::copy_built`).
+///
+/// # Errors
+///
+/// A tail of another length, and what `ArenaChunks::copy_built` refuses.
+#[cfg(feature = "arena")]
+pub fn arena_copy<T>(store: &crate::trivia_store::TriviaStore<T>, mut batch: napi::bindgen_prelude::Uint32Array, mut tail: napi::bindgen_prelude::Uint32Array) -> napi::Result<u32> {
+    let &[chunk, word, ranked, resumes] = &*tail else {
+        return Err(napi::Error::from_reason(format!("a copy's tail holds 4 numbers, not {}", tail.len())));
+    };
+    let mut at = crate::arena::Tail { chunk, word, ranked };
+    // SAFETY: a native call runs no JavaScript, no other slice of the batch
+    // is live, and JavaScript passes an array of its own, never a view of a
+    // chunk.
+    let copied = store.built_mut().copy_built(unsafe { batch.as_mut() }, &mut at, resumes != 0);
+    // SAFETY: as above, the batch's slice now gone.
+    let moved = unsafe { tail.as_mut() };
+    (moved[1], moved[2]) = (at.word, at.ranked);
+    copied.map_err(|e| napi::Error::from_reason(e.to_string()))
 }
 
 /// Detaches every buffer over the built arena `store` holds, then frees its

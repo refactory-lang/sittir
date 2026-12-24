@@ -147,6 +147,17 @@ impl CountTable {
         read_u32(self.read(), LIVE)
     }
 
+    /// How many of the chunk's blocks are ranked. For a chunk JavaScript
+    /// opens, its builders keep the number, and set it here before native
+    /// code places an entry there.
+    pub(super) fn ranked(&self) -> u32 {
+        crate::types::narrow(self.ranked)
+    }
+
+    pub(super) fn set_ranked(&mut self, ranked: u32) {
+        self.ranked = ranked as usize;
+    }
+
     fn set_live(&mut self, live: u32) {
         write_u32(self.bytes(), LIVE, live);
     }
@@ -290,7 +301,7 @@ impl Held {
 }
 
 impl ArenaChunks {
-    fn table(&mut self, chunk: u32) -> Result<&mut CountTable, ArenaError> {
+    pub(super) fn table(&mut self, chunk: u32) -> Result<&mut CountTable, ArenaError> {
         match self.chunks.get_mut(chunk as usize) {
             Some(Some(ArenaChunk::Words { counts, .. })) => Ok(counts),
             _ => Err(ArenaError::OutOfBounds { chunk, word: 0, len: 1 }),
@@ -322,6 +333,28 @@ impl ArenaChunks {
         let bytes = unsafe { cells.slice_mut() };
         write_u32(bytes, 0, read_u32(bytes, 0) + 1);
         Ok(())
+    }
+
+    /// Takes one more count of what a cell naming `at` holds, the count
+    /// `drop_cell` drops, unless a builder placed it: of a record or a run a
+    /// read placed, or of the chunk of a `TextRef`; a unit and an absent slot
+    /// hold none. False, taking nothing, for what a builder placed.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::OutOfBounds` for a chunk that is not live, and what
+    /// `hold` refuses.
+    pub(super) fn hold_unless_built(&mut self, at: Address) -> Result<bool, ArenaError> {
+        if at.chunk() == 0 {
+            return Ok(true);
+        }
+        match self.chunks.get(at.chunk() as usize) {
+            Some(Some(ArenaChunk::Words { parsed: false, .. })) => return Ok(false),
+            Some(Some(ArenaChunk::Words { .. })) => self.hold(at)?,
+            Some(Some(ArenaChunk::Bytes { .. } | ArenaChunk::TextRefs { .. })) => self.hold_text(at)?,
+            _ => return Err(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 }),
+        }
+        Ok(true)
     }
 
     /// The meta of the string or `TextRef` chunk `chunk`, its count first.
@@ -864,13 +897,13 @@ impl ArenaChunks {
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
     use crate::arena::cell::header;
     use crate::arena::{CellShape, ChunkMem};
 
-    const PAIR: KindId = KindId(5);
-    const LEAF: KindId = KindId(6);
+    pub(in crate::arena) const PAIR: KindId = KindId(5);
+    pub(in crate::arena) const LEAF: KindId = KindId(6);
 
     fn shape(kind: KindId) -> Option<RecordShape> {
         const CELLS: &[CellShape] = &[
@@ -886,22 +919,22 @@ mod tests {
 
     /// A built arena JavaScript's builders would write: entries placed in
     /// order in one open words chunk, each with its count.
-    struct Builder {
-        arena: ArenaChunks,
-        chunk: u32,
-        mem: Arc<ChunkMem<u32>>,
-        used: u32,
-        ranked: usize,
+    pub(in crate::arena) struct Builder {
+        pub arena: ArenaChunks,
+        pub chunk: u32,
+        pub mem: Arc<ChunkMem<u32>>,
+        pub used: u32,
+        pub ranked: usize,
     }
 
     impl Builder {
-        fn new() -> Self {
+        pub fn new() -> Self {
             let mut arena = ArenaChunks::new(shape);
             let made = arena.alloc_words(1024).expect("a chunk");
             Self { arena, chunk: made.chunk, mem: made.mem, used: 0, ranked: 0 }
         }
 
-        fn place(&mut self, words: &[u32], count: u8) -> Address {
+        pub fn place(&mut self, words: &[u32], count: u8) -> Address {
             let word = self.used;
             self.used += u32::try_from(words.len()).expect("a length");
             // SAFETY: no other slice of the chunk is live in a test.
@@ -928,11 +961,11 @@ mod tests {
             entry
         }
 
-        fn leaf(&mut self) -> Address {
+        pub fn leaf(&mut self) -> Address {
             self.place(&[header(LEAF, 0), 0], OWNED | 1)
         }
 
-        fn pair(&mut self, child: Address, list: Address) -> Address {
+        pub fn pair(&mut self, child: Address, list: Address) -> Address {
             for held in [child, list] {
                 if held != Address::NONE && self.arena.chunk(held.chunk()).is_some() && list != held {
                     self.arena.adopt(held).expect("held");
@@ -942,7 +975,7 @@ mod tests {
             self.place(&[header(PAIR, 0), 0, child.0 << 2, list], OWNED | 1)
         }
 
-        fn run(&mut self, items: &[Address]) -> Address {
+        pub fn run(&mut self, items: &[Address]) -> Address {
             for &item in items {
                 self.arena.adopt(item).expect("held");
             }
@@ -951,7 +984,7 @@ mod tests {
             self.place(&words, 1)
         }
 
-        fn release(&mut self, at: Address, owned: bool) -> Result<(), ArenaError> {
+        pub fn release(&mut self, at: Address, owned: bool) -> Result<(), ArenaError> {
             self.arena.release(Held::Record(at), owned)
         }
     }
