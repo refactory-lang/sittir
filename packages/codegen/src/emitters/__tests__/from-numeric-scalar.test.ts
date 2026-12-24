@@ -1,6 +1,6 @@
-import { stripTypeScriptTypes } from 'node:module';
 import { CHOICE, FIELD, PATTERN, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
+import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
 import { numberRefusal } from '@sittir/common/utils';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
 import { AssembledBranch, AssembledPattern, AssembledSupertype } from '../../compiler/model/node-map.ts';
@@ -37,7 +37,7 @@ function scalarResolver(numberPattern: string): ScalarResolver {
 	const start = emitted.indexOf('function _resolveScalar(');
 	const source = emitted.slice(start, emitted.indexOf('\n}\n', start) + 2);
 	const registry = { number: { pattern: new RegExp(`^(?:${numberPattern})$`, 'u'), factory: (text: string) => ({ text }) } };
-	return new Function('_leafRegistry', 'numberRefusal', `${stripTypeScriptTypes(source)}\nreturn _resolveScalar;`)(registry, numberRefusal) as ScalarResolver;
+	return new Function('_leafRegistry', 'numberRefusal', `${stripTypes(source)}\nreturn _resolveScalar;`)(registry, numberRefusal) as ScalarResolver;
 }
 
 describe('a number resolves to the numeric leaf whose guard spells it', () => {

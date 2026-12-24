@@ -1273,6 +1273,15 @@ A ceiling rises only with the user's grant, and only once this section names its
 - `packages/typescript/grammar.bindings.ts`'s `renames`, at A3's six kinds.
 - Any other hunk is stop 4.
 
+## Project predicates after the naming work
+
+This follow-up belongs to the [project census](2026-12-22-project-context.md#task-1--census-and-generated-roles). It uses the settled names and leaves the rename ledger, completed steps and current handoff unchanged. Apply the [semantic predicates contract](../specs/2026-09-13-bindings-and-vocabulary-design.md#semantic-predicates) once the affected forms land.
+
+- [ ] In the vocabulary interfaces and pinned reader, trace each possible binding and reference through the composed form, holder, slot, pattern and namespace. Record the representative occurrence and name route. Verify that a single-name holder and its name select one declaration and that destructuring emits each binding separately. Preserve the fifth `Slot` argument and the grammar's current structural classifications.
+- [ ] Add paired fixtures in the vocabulary names and project resolver suites. Compare Python assignments with TypeScript assignments, a Python redirected binding, mixed Go redeclaration and a Rust constant pattern. Assert structural guards on detached syntax and semantic answers after admission. Verify a binding can also be a reference without a duplicate site.
+- [ ] Exercise a feature with a grammar-specific access predicate, a second grammar with different rules and a contract lacking the feature. Generate recorder types and dispatch only for supported compositions. Fail generation on conflicts or missing providers. Test negative types, dynamic refusal on empty input, unknown evidence, native and JavaScript agreement and a transform refusing insufficient evidence. Leave ordinary syntax and core project result types free of access flags.
+- [ ] Regenerate through the existing emitters, run the vocabulary type and binding suites and carry the same labeled cases into the [native query plan](2026-12-22-native-queries.md#project-predicates-and-batched-iteration). Report gaps per grammar.
+
 ## Tasks
 
 ### Task 1: The census at the base

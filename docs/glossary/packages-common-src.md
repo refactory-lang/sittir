@@ -575,9 +575,21 @@ The result holds no tree: the hold is removed from every node and trivia entry, 
 
 A value as the text of a refusal message: a string as itself, anything else as JSON (a bigint as `<n>n`), falling back to `String` (a node writes its text) when it cannot be serialised, and to the object's tag when that throws, as a built node with no engine does, so a refusal message never throws itself. Generated pattern guards use it so a node or object that reached a text slot prints as what it was, not `[object Object]`.
 
+### `packages/common/src/native-binding.ts::ENGINE_REFUSAL`
+
+How every message sittir itself writes about a native library begins, in the engine and in a compiled executable's loader. The load-failure report tells them from the dynamic loader's by it.
+
+### `packages/common/src/native-binding.ts::BinaryHome`
+
+Where a host's binary was found: its directory, and how a message names it.
+
+### `packages/common/src/native-binding.ts::nativeBinaryHome`
+
+The one lookup of a host's binary, shared by the load-failure report and by `sittir compile`, so the command embeds the file the package's loader would have opened.
+
 ### `packages/common/src/native-binding.ts::nativeLoadFailure`
 
-A grammar package holds one binary per platform and napi's loader picks the host's. When that fails the loader's own error is a list of every candidate it tried, which says nothing a consumer can act on, so the generated `backend.ts` asks here instead. Two cases are told apart by reading the binding directory, not the error text: the host's binary is absent (the package was not built for this platform — the message names the file and lists the platforms that are there), or it is present and the dynamic loader refused it (the message carries that reason, taken from the first error in the cause chain that names the file). Directory contents decide the case because the loader reports both the same way. Before either, the loader's environment is checked: with `NAPI_RS_NATIVE_LIBRARY_PATH` or `NAPI_RS_FORCE_WASI` set the generated loader never tries the packaged binary, so the message names the override and carries the loader's innermost error instead of describing a lookup that did not happen.
+A grammar package holds one binary per platform and napi's loader picks the host's. When that fails the loader's own error is a list of every candidate it tried, which says nothing a consumer can act on, so the generated `backend.ts` asks here instead. Where neither the binding directory nor an installed package holds the binary, an error sittir wrote itself (`ENGINE_REFUSAL`) is reported as it is: a compiled executable has no binary to find, and its loader has already said what went wrong. Otherwise two cases are told apart by reading the binding directory, not the error text: the host's binary is absent (the package was not built for this platform — the message names the file and lists the platforms that are there), or it is present and the dynamic loader refused it (the message carries that reason, taken from the first error in the cause chain that names the file). Directory contents decide the case because the loader reports both the same way. Before either, the loader's environment is checked where the package has its binding directory, and so its loader, which a compiled executable has not: with `NAPI_RS_NATIVE_LIBRARY_PATH` or `NAPI_RS_FORCE_WASI` set the generated loader never tries the packaged binary, so the message names the override and carries the loader's innermost error instead of describing a lookup that did not happen.
 
 ### `packages/common/src/native-binding.ts::platformSuffix`
 
@@ -1285,7 +1297,7 @@ Bound as `ArenaRecords.entryText`. The addon copies the requested UTF-8 byte spa
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readSource`
 
-Opens a regular file, validates UTF-8 and returns an opaque handle. Both native parsers accept it in place of a string. The first parse consumes it unless an interceptor can still ask for the original source.
+Opens the regular file at a path, or copies the bytes it is given, validates UTF-8 and returns an opaque handle. The copy is what makes bytes in shared memory safe to parse, and costs far less than the parse. Both native parsers accept the handle in place of a string. The first parse consumes it unless an interceptor can still ask for the original source.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::sourceText`
 
@@ -1495,7 +1507,11 @@ The `SourceText` of the source entry `source`, the one a parse recorded or a new
 
 ### `packages/common/src/built-arena.ts::Arena::spanText`
 
-Returns the UTF-8 byte span a leaf requested. It first uses an available string, including one requested by a parse hook. Otherwise the first three reads from a file request exact spans. Subsequent reads share a window of at most 4 KiB or a quarter of the file, whichever is smaller. For caller-supplied strings it slices the cached well-formed string, using a byte index table for non-ASCII text. It copies longer slices to limit retention of the original source on V8. Both `readText` and `parsedLeaf` check that their holder is live before requesting the span.
+Returns the UTF-8 byte span a leaf requested. It first uses an available string, including one requested by a parse hook. Otherwise the first three reads from a file request exact spans. Subsequent reads share a window of at most 4 KiB or a quarter of the file, whichever is smaller. For caller-supplied strings it slices the cached well-formed string, using a byte index table for non-ASCII text. The slice is copied (`detached`), so a kept text holds neither its source nor the window it was cut from. Both `readText` and `parsedLeaf` check that their holder is live before requesting the span.
+
+### `packages/common/src/built-arena.ts::detached`
+
+A slice's own copy. A JavaScript engine keeps a long enough slice as a reference into its parent string, so a kept slice would hold the whole source; a shorter one it copies itself. V8 (Node) references its parent from 13 characters and JavaScriptCore (Bun) from 2, unless both are ASCII, so the threshold is the host's. The copy is cut from a new string that starts with a space. V8 writes that string out when it is cut. JavaScriptCore keeps the concatenation unwritten, and a slice of it still refers to the source, until something reads one of its characters. So the first one is read, and because the answer is where the cut starts, an optimizing compiler can't drop the read. A search for the space does not do: in a longer string JavaScriptCore searches the parts without writing them out.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::onFreed`
 

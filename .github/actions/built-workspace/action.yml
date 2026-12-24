@@ -1,0 +1,50 @@
+name: Built workspace
+description: >
+  Readies a checkout to run the tests: installs Node and the dependencies, then
+  puts the `build (24.x)` job's build, the pinned Rust toolchain, the pinned
+  build and the wasm toolchain in place. The calling job needs `build`.
+inputs:
+  node-version:
+    description: The Node version to install.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Install pnpm
+      uses: pnpm/action-setup@v4
+
+    - name: Use Node.js ${{ inputs.node-version }}
+      uses: actions/setup-node@v6
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: "pnpm"
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
+
+    - name: Download the build
+      uses: actions/download-artifact@v4
+      with:
+        name: workspace-build
+        path: .
+
+    # The artifact keeps the build job's file times, which predate this
+    # checkout, so every project reads as older than its sources.
+    - name: Date the downloaded build after the checkout
+      shell: bash
+      run: |
+        now=$(date +%s)
+        find packages node_modules/.cache/sittir \( -path '*/dist/*' -o -path 'packages/types/build/*' -o -name '*.tsbuildinfo' -o -name '*.node' -o -name '*.so' -o -path '*/native-build/*' \) -type f -exec touch -d "@$now" {} +
+
+    - name: Install the pinned Rust toolchain
+      uses: ./.github/actions/rust-toolchain
+
+    - name: Bootstrap the pinned build
+      uses: ./.github/actions/bootstrap
+
+    # Tests that build a parser each install the wasm toolchain when it is
+    # missing, and concurrent installs corrupt one another.
+    - name: Install the wasm toolchain once
+      shell: bash
+      run: npx tsx -e "import { ensureWasmToolchain } from './packages/codegen/src/transpile/tree-sitter-cli.ts'; ensureWasmToolchain();"

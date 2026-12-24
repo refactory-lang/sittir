@@ -79,7 +79,7 @@ describe('collecting the diagnostics of an emission', () => {
 			})
 		);
 		expect(blocking(crashed).map((d) => d.code)).toEqual(['first-stage', 'emit-aborted-after-failure']);
-		expect(blocking(crashed)[1]!.message).toMatch(/after 1 diagnostic\(s\).*Cannot read properties of undefined/);
+		expect(blocking(crashed)[1]!.message).toMatch(/after 1 diagnostic\(s\).*(Cannot read properties of undefined|undefined is not an object)/);
 	});
 
 	it('lists a repeated failure once', () => {

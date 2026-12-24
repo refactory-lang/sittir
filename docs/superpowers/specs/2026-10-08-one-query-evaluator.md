@@ -37,6 +37,7 @@ The two sides already give different answers on the same plan:
 | Input | Work | What crosses into JavaScript |
 | --- | --- | --- |
 | Live slot, direct-child or descendant view | Rust reads the receiver and executes the ordered declarative prefix. | Only requested results or inputs to the first opaque callback. |
+| Project or project-bound subtree | The same native prefix can test roles and relationships using admitted occurrences and the resolver index. | Requested aggregates or hits with their contribution and route. |
 | `where` recorder | TypeScript validates operands and lowers each recorded condition. | No candidate node, input slice or cursor. |
 | `filter`, `map`, `flatMap` or a terminal callback | JavaScript consumes survivors lazily and evaluates every subsequent step in order. | Only the native prefix's output. |
 | Direct portable `is`, caller-supplied context and coverage checks | JavaScript uses `query-holds.ts` with its existing providers. | No native call per guard. |
@@ -50,6 +51,15 @@ A view has a source, ordered steps and a terminal or iterator. Keep `QueryPlan` 
 2. Record each call's operands against the kinds available at that step. Retain `SlotSubject` numbers keyed by the **resolved kind**, `SelfText`, boolean presence, kind membership, delimiter and count tests, `child`, `via` and anchors. Use the generated accessor for the JavaScript provider. Never scan for a matching route. Merge identical predicates with disjoint number maps. When plans genuinely differ, dispatch by kind within the same walk. Reject an invalid shared member. Never treat it as a silent nonmatch.
 3. Lower `where('x')` and `where(c => c.$text.eq('x'))` to the same `SelfText` equality. Likewise lower a pattern and `c.$text.match(pattern)` to one text test. Require `$text()` on every possible kind. Reject token parts as implicit subjects. A keyword slot compares its presence. A nested existential evaluates its entire body on one item. Narrow an indexed subject before comparison. For `child` and `via` steps apply `first`, `last`, `only` or `rest` in slot order before the nested predicate. `only` requires one item. `rest` skips the first and may reach zero, one or many. Preserve the empty `and` and `or` constants and the scope of `not` when `via` reaches nothing.
 4. Keep each call's recorded plans with that step of the view. A reused callback records again on a new `where` call. For known kinds record at construction. If kinds are unknown, check the shape at construction and record once per kind when first encountered. Cache compiled plans by immutable content. Validate patterns and known shapes at construction and kind-dependent cases as soon as the kind is known. No silent fallback to candidate hydration.
+
+### Project operands
+
+Use the [query source and predicates](2026-10-02-node-query-traversal-modification-api-design.md#the-project-as-a-source) and the [resolver's truth table](2026-12-10-portable-resolver-design.md#what-a-caller-asks). The source identifies the ordered contributions or live subtree. A project condition takes the current occurrence as subject. A nested condition takes its selected child as subject. Compile the operation and operand shape once. Bind the validated target, role set, scope or inclusive subtree as data for this invocation. A cached plan cannot own an address, site, project, read token or feature implementation from another grammar. Include capability identity in the compilation key and revalidate bindings on reuse and resume.
+
+- Before scanning, reject missing context, unsupported features and invalid operands even when the input is empty. Compile each registered feature through its grammar provider. Detached portable guards stay structural. Use current occurrence facts for the JavaScript suffix after an opaque step. Never call a JavaScript predicate for each native candidate.
+- For an eligible relation, iterate the native reverse index in contribution and traversal order, or test the same fact during a structural walk. Intersect role sets and deduplicate sites before downstream windows. Prove an indexed path equivalent to a scan. Do not lift it over an earlier slice, opaque step, negation or disjunction that would change the answer. Leave the query's other conditions, order and demand intact.
+- A continuation records the contributing root and position including the root itself, window state and validity of the original input. A page can cross contributions. Keep route prefixes separate per owner. Project copies and symbolic sites use logical placement data without a fabricated live read. A count of references returns one number, with no JS wrappers, source text, per-candidate crossing or query-time rebinding.
+- During [batched iteration](2026-10-02-node-query-traversal-modification-api-design.md#batched-iteration) select and resume on the original state, including across a nested callback. Keep writes out of `QueryPlan`. Finish or abandon the walk before publishing. Do not retain a native borrow during JavaScript or restart a callback to reconstruct state.
 
 ### Execution and stopping
 
@@ -99,7 +109,7 @@ Use typed input and numeric operations, handles, tags and buffers for the walk. 
 
 **Locating a result.** Reuse the batch-local prefix table for emitted occurrences. Preserve enclosing holders, slot ordinals, wrappers and physical list indices. Compose each hit's route from the traversed slots and the [original receiver's route](2026-12-16-textref-rendered-text-design.md#owner-edits), including a nested query. The continuation never substitutes for any hit's own route. A saved result keeps only its route and revocable link. No batch or former siblings stay reachable through it.
 
-Check the owning read before starting, resuming and exposing buffered items. A write through `$update`, release or engine disposal revokes outstanding reads. A changed `$with` preserves the original input. A failed or no-write edit preserves the token. Never hold a native borrow while running user code.
+Check the owning read or project placement before starting, resuming and exposing buffered items. A committed change, release or engine disposal revokes outstanding reads. A changed `$with` preserves the original input. A failed or no-write edit preserves the token. Never hold a native borrow while running user code.
 
 ## 3. October cost evidence
 

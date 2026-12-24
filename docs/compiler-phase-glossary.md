@@ -30,8 +30,8 @@ per-grammar diagnostics file
 runtimes:
 
 1. **Tree-sitter side.** `packages/<lang>/.sittir/grammar.js` re-exports
-   the entry, and Node strips its types (`packages/codegen/src/transpile/`
-   writes the scaffolding). The tree-sitter CLI executes it with **its own**
+   the entry, and Node or Bun, whichever tree-sitter starts, strips its types
+   (`packages/codegen/src/transpile/` writes the scaffolding). The tree-sitter CLI executes it with **its own**
    implementations of the
    `grammar()` / `seq()` / `choice()` / `optional()` DSL runtime to
    produce the parser artifacts (`.sittir/src/grammar.json`,

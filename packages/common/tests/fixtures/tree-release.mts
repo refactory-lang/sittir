@@ -74,4 +74,7 @@ delete holder.orphan;
 await settle(base + 2);
 report.afterOrphanCount = native.liveTreeCount() - base;
 
+// Read last, so both built nodes are still in use through every count above.
+report.kept = `${engine.render(held)}; ${engine.render(copied)}`;
+
 console.log(JSON.stringify(report));

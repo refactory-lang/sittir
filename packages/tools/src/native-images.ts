@@ -165,13 +165,19 @@ export function nativeImagesMapped(sharedObjects: readonly string[], suffix: str
 	});
 }
 
-const SHARED_OBJECTS = 'console.log(JSON.stringify(process.report.getReport().sharedObjects))';
+const SHARED_OBJECTS = `
+const { sharedObjects } = process.report.getReport();
+const mapped = () => [...new Set(require('node:fs').readFileSync('/proc/self/maps', 'utf8').match(/\\/.+$/gm).map((path) => path.replace(/ \\(deleted\\)$/, '')))];
+console.log(JSON.stringify(sharedObjects.length > 0 || process.platform !== 'linux' ? sharedObjects : mapped()));
+`;
 
 const hostNode: NodeRunner = (args) => runCommand(process.execPath, args, process.cwd(), false);
 
 export function mappedImages(script: string, node: NodeRunner = hostNode, suffix = platformSuffix(hostPlatform())): MappedImage[] {
 	const printed = node(['--import', pathToFileURL(script).href, '--eval', SHARED_OBJECTS]).trim().split('\n').at(-1)!;
-	return nativeImagesMapped(JSON.parse(printed) as string[], suffix).map((entry) => (entry.kind === 'engine' ? { ...entry, stamp: engineStampOf(entry.image) } : entry));
+	const sharedObjects = JSON.parse(printed) as string[];
+	if (sharedObjects.length === 0) throw new Error('this runtime does not report the images it maps; run this on node');
+	return nativeImagesMapped(sharedObjects, suffix).map((entry) => (entry.kind === 'engine' ? { ...entry, stamp: engineStampOf(entry.image) } : entry));
 }
 
 export async function run(opts: NativeImagesOptions): Promise<number> {

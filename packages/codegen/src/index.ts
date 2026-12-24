@@ -15,3 +15,4 @@ export { parseTypeCheckDiagnostics, probeDiagnostics, tsrsDiagnostics, typeCheck
 export { PORTABLE_TYPED_FILE, PORTABLE_TYPED_TSCONFIG, type PortableTypedOutput, type PortableTypedUnemitted } from './emitters/overlays/portable/typed.ts';
 export { exactSlotsOf, rawGroupOf, type ExactSet, type ExactSlots, type RawArm, type RawReason } from './emitters/overlays/portable/exact.ts';
 export { grammarMapName } from './emitters/overlays/portable/grammar-map.ts';
+export { assertBunFloor } from './transpile/tree-sitter-cli.ts';

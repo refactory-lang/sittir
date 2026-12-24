@@ -550,6 +550,15 @@ Sizes on `master` at 98bdbfd90, distinct slots out of all calls:
 | scm | 10 of 28 | 4 of 7 | 4 of 11 | 5 of 58 |
 | regex | 9 of 15 | 7 of 15 | 7 of 18 | 9 of 80 |
 
+**Time today.** One text given where an expression goes, against a node of the same name, in object storage, on a build of the tree merged as 09205e1a9 (µs per call, `sittir-evidence/loose-builders/text-cost.mjs`):
+
+| | csharp | rust | typescript | python | go | java |
+|---|---|---|---|---|---|---|
+| text | 12.6 | 8.2 | 5.9 | 4.3 | 2.5 | 2.1 |
+| node | 0.12 | 0.12 | 0.12 | 0.13 | 0.12 | 0.12 |
+
+Nearly all of the text's time goes to `_resolveBareText`, which tries every text kind of the grammar (45 in csharp) against the slot's list of kinds. A slot's own function tries only the texts and patterns that slot takes, so each should come below 1 µs. The PR reports the same row.
+
 **Behaviour.** Every input builds what it builds today, and what is refused today is refused. A refusal's text may change: it names the slot and what the slot takes, in place of a helper's name. This is the one task whose generated file says something else than before, so the constraint that only layout moves doesn't apply to `coerce.ts`.
 
 **Readers of today's tables, outside the module**

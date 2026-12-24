@@ -4,13 +4,15 @@ import { createEngine } from '@sittir/common';
 import { writeUnitSides } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 
-setFlagsFromString('--allow-natives-syntax');
-const haveSameMap = new Function('a', 'b', 'return %HaveSameMap(a, b);') as (a: object, b: object) => boolean;
+const onV8 = process.versions.bun === undefined;
+if (onV8) setFlagsFromString('--allow-natives-syntax');
+const haveSameMap = (onV8 ? new Function('a', 'b', 'return %HaveSameMap(a, b);') : undefined) as (a: object, b: object) => boolean;
 
 const rs = await createEngine(rust, { nodeStorage: 'object' });
 const placedIn = (engine: typeof rs, name: string) => engine.build.functionItem({ name: engine.build.identifier(name), parameters: engine.build.parameters(), body: engine.build.block() }).name();
 
-describe('a built object node keeps the layout of its kind', () => {
+// A hidden class is V8's: no other engine has one to keep.
+describe.skipIf(!onV8)('a built object node keeps the layout of its kind', () => {
 	it('when trivia is written on it', () => {
 		const statement = () => rs.build.expressionStatement.withSemi(rs.build.identifier('x'));
 		const commented = statement();
@@ -28,7 +30,7 @@ describe('a built object node keeps the layout of its kind', () => {
 	});
 });
 
-describe('a built arena leaf keeps the layout of its kind', async () => {
+describe.skipIf(!onV8)('a built arena leaf keeps the layout of its kind', async () => {
 	const ra = await createEngine(rust, { nodeStorage: 'arena' });
 
 	it('when it is placed', () => {
