@@ -17,7 +17,7 @@
 | 3 · [Existing projects](../specs/2026-12-22-project-context-design.md#phases) and [module relationships](../specs/2026-12-10-portable-resolver-design.md#module-adapters) | [Source integration, Tasks 1–9](2026-12-22-project-modules.md) | Batch edits through iteration and transactions over the original in-memory input. Open real sources, resolve through an alias and re-export, edit a provider, invalidate an unchanged consumer, save and reproduce the intended bindings in a fresh project. |
 | 4 · [Portable transforms](../specs/2026-12-10-portable-transforms-design.md) | [Node edits and codemods, Tasks 1–10](2026-12-22-portable-transforms.md) | Rename, inline and extract on supported forms. Reject capture and unsafe cases. Prove comment and byte preservation, then replay editor edits after all temporary owners have closed. |
 
-The [TextRef design](../specs/2026-12-16-textref-rendered-text-design.md) and [existing implementation plan](2026-12-18-textref-rendered-text.md) remain authoritative for storage and editing. Keep their pull request order. The work below specifies the evidence project consumers need at each boundary.
+The [TextRef design](../specs/2026-12-16-textref-rendered-text-design.md) and [existing implementation plan](2026-12-18-textref-rendered-text.md) govern storage, routes and standalone owner commits. Keep their pull request order. The [query plan](2026-12-22-native-queries.md#batching-node-edits) adds batching after the switch. The work below specifies the evidence project consumers need at each boundary.
 
 ## Sequence and dependencies
 
@@ -34,13 +34,15 @@ flowchart TD
   constructors["Shared data constructors"] --> build
   build --> print["Checked print and save"]
   print --> pin["Pinned emitter"]
-  select --> edits["Batched node edits"]
-  modules --> edits
-  ownership["TextRef owner and writer"] --> edits
-  edits --> batch["Project transactions"]
+  predicates --> edits["Query forEach batching"]
+  ownership["Existing root update"] --> edits
+  select --> batch["Project transactions"]
+  edits --> batch
+  modules --> verify["Check project edits"]
+  batch --> verify
   print --> match["Match and compare"]
-  match --> batch
-  batch --> tools["Rename, inline and extract"]
+  match --> tools["Rename, inline and extract"]
+  verify --> tools
 ```
 
 | Work that can start | What must be ready before it lands |
@@ -48,7 +50,7 @@ flowchart TD
 | Inventory declaration and usage sites, probes over `Contract<F>`, test fixtures | Use the [vocabulary names plan](2026-12-03-vocabulary-compiler-names.md) for actual paths. Verify the selected forms against generated bindings. Preserve the later macro `callee` ruling. |
 | Collect and bind concrete input | The shared slot decoder must supply every required node and scalar route. A grammar missing a required route gets a diagnostic. Keep unsupported forms out of the passing count. |
 | Expose semantic selection | Combine the register with the [shared query provider](2026-12-22-native-queries.md#project-predicates-and-batched-iteration). Ship a feature predicate only with its grammar implementation. No project dependency for ordinary structural queries. |
-| Edit selected occurrences | Integrate [routed edits](2026-12-18-textref-rendered-text.md#occurrence-edits-and-publication) with query `forEach`. Phase 3 adds the project candidate and explicit transaction. Exercise in-memory inputs before requiring disk fixtures. |
+| Edit selected occurrences | [Query iteration](2026-12-22-native-queries.md#batching-node-edits) intercepts edits and applies the composed changes through the existing root update. Phase 3 adds private project candidates and explicit transactions. Exercise in-memory inputs before requiring disk fixtures. |
 | Construct symbolic programs | Use the data constructors shared with the draft builders. A project construction can survive ordinary calls. A callback draft expires on exit. Project values never enter the ordinary renderer. Portable paths such as `project.build.expression.call`, and any comparison with `engine.project(node)`, also need the [portable engine](2026-11-13-portable-generated-builders.md#task-6-the-portable-engine-and-the-removals), which isn't started. |
 | Check generated outputs | Require both import and export facts and builders for the split example. The first vocabulary changes supply imports. The [Go and Java conformance work](2026-12-03-go-java-conformance.md) sits between the two vocabulary changes. The second supplies the remaining export forms. Test a single combined file earlier if possible. |
 | Read directories and exercise individual adapters | Engine reads and batch admission unlock discovery. Start with synthetic module graphs. Verify a language’s reverse paths against the Phase 2 printer before claiming that language’s output support. |

@@ -2,7 +2,7 @@
 
 **Query revision approved 2026-12-22.** This updates the October 2 design. The [evaluation contract](2026-10-08-one-query-evaluator.md) defines execution and parity. The [native query plan](../plans/2026-12-22-native-queries.md) tracks delivery after the TextRef switch. The examples show the target API.
 
-The [TextRef design](2026-12-16-textref-rendered-text-design.md) governs ownership, live reads, model slots and editing. It retires the old `$edit` facet and draft commit lifecycle. The edit material in sections 3.3–3.5 and 8–11, and the corresponding rulings, laws and tests, remains historical. The December 23 amendment below adds project sources, project conditions and batched iteration. The node editor owns every write.
+The [TextRef design](2026-12-16-textref-rendered-text-design.md) governs ownership, live reads, model slots and editing. It retires the old `$edit` facet and draft commit lifecycle. The edit material in sections 3.3–3.5 and 8–11, and the corresponding rulings, laws and tests, remains historical. The December 23 amendment below adds project sources, project conditions and batched iteration. The query layer owns batching and the four structural operations. It uses the existing synchronous root editor after the TextRef switch.
 
 ## 1. Summary
 
@@ -127,6 +127,19 @@ The prototype's methods reached the node's tree through the tree token the node 
 
 `includes(node)` compares occurrences under the existing node equality rules. Two occurrences with equal text can be distinct. There is no eager `length`, `first` or `toArray` alias.
 
+### Edits at an occurrence
+
+The [saved route](2026-12-16-textref-rendered-text-design.md#routes-on-borrowed-views) identifies the same occurrence through manual navigation, a forwarded accessor, iteration or a query. The query layer uses that route to translate structural operations into writes on the owning draft. All five methods return `void`. The existing [TextRef editor](2026-12-16-textref-rendered-text-design.md#owner-edits) still commits a successful standalone `$update` before it returns.
+
+| Operation | Destination and validation |
+| --- | --- |
+| `$update(fn)` | Edit the contents of a root or routed occurrence using the existing draft and builder rules. |
+| `$replaceWith(value)` | Assign one singleton or list item. The holding slot determines which kinds it accepts. |
+| `$remove()` | Clear an optional singleton or remove a list item. Reject a required singleton. Check final list minima. |
+| `$insertBefore(...values)`, `$insertAfter(...values)` | Insert at the original list item on the chosen side, preserving argument order. An empty insertion at a valid site stages no write. |
+
+The four structural operations require an incoming edge. Follow the generated route through hidden holders. Reject a missing, stale, ambiguous or incompatible destination. Express restrictions statically where the receiver type permits and validate the actual edge at runtime. A root has no incoming edge. An item of a standalone root list still lacks a route. Use `list.$update(d => d.splice(i, 1))` on that list. A standalone structural operation uses one ordinary update on its owner. For project syntax, the project controls publication.
+
 ### Batched iteration
 
 ```ts
@@ -135,12 +148,30 @@ hits.forEach(arg => arg.$remove())
 // The two calls now read f(a, c) and g(e).
 ```
 
-1. Use the normal ordered selection and callback indices. Run each callback once. Page lazily over the original input. A removal cannot shift later matches, an insertion cannot become another match and a changed spelling cannot change membership. A read-only iteration creates no draft, candidate or replacement tree.
-2. The terminal opens a synchronous scope for its source owner or project. Route `$update`, `$replaceWith`, `$remove`, `$insertBefore` and `$insertAfter` there, including edits through another view of that owner. Start staging at the first write. Nested iterations over the same owner and `project.transaction(fn)` join the outer scope. The callbacks keep reading the original tree and project facts. A draft sees its own changes and expires when its callback exits.
-3. Ignore synchronous callback results. Reject async and generator callbacks and thenable results. On a throw, rejected edit or failed check discard the entire batch. A failed nested edit poisons the outer batch even if caught. Validate and publish once at the outermost successful exit using the [node edit rules](2026-12-16-textref-rendered-text-design.md#edits-at-an-occurrence). A project publishes all affected contributions together. Only that publication invalidates earlier views. Arbitrary JavaScript effects and edits on independent owners are outside rollback.
-4. This guarantee belongs to query `forEach`. Ordinary iteration, an array's `forEach` after spreading, and other query terminals do not create such a scope. An immediate edit there can expire the remaining views. Standalone edits commit on return. The project [transaction](2026-12-22-project-context-design.md#edits-staged-changes-and-saving) groups separate operations when needed.
+**Run the callbacks now.** Query `forEach` opens a synchronous scope for its source owner or project. Visit the normal selection once in result order with the usual indices. Pull pages lazily from the original tree. No deletion shifts a later match, no insertion adds a match, and changing a spelling cannot change this traversal. A walk that calls no edit method creates no draft or candidate.
 
-There is no draft selection. For an actual list, edit its owning draft array with `splice`. For a filtered view, the match index has no relationship to the physical index. Use the original edge of each occurrence even across different parents.
+```ts
+// Input contains exactly two identifiers spelled x.
+const seen: [number, string][] = []
+let next = 0
+root.$query(ts.kinds.Identifier).where('x').forEach(id => {
+  id.$update(d => { d.text = 'x' + ++next })
+  seen.push([next, id.$text()])
+})
+// seen holds [[1, 'x'], [2, 'x']]. The edited tree contains x1 and x2.
+```
+
+**Intercept the operation.** Inside that scope, `id.$update(fn)` dispatches to the query layer. Validate the original token and route, then call `fn(draft, build)` immediately and exactly once on an isolated draft of that occurrence. Capture its changes and input identities by value. Expire the draft, children and builders when `fn` exits. Retain no user callback, draft proxy or scoped builder for later execution. Generated methods can consult the active owner scope at call time. This covers aliases and manually navigated nodes without requiring a JavaScript `Proxy` per hit. An escaped node cannot keep the scope alive. Outside it, ordinary dispatch resumes.
+
+Ordinary reads, nested queries and project lookups see the original input. Only a draft sees its own overrides. Intercept the four structural operations in the same scope and record their original incoming edges. Nested iterations on the same owner or project join the outer scope. Reentrant writes from an active draft callback still fail. Independent owners and external JavaScript effects are outside rollback.
+
+**Compose by occurrence.** Group changes by original holder, slot and item, never by match index. Apply nested edits inside out. Carry a retained or moved child's edits with it, copy them independently on duplication and drop them with a removed child. A new occurrence at the same index inherits nothing. Combine disjoint changes. Reject incompatible writes to one field and competing replacements or removals of one edge. Repeated assignments within one draft keep their ordinary last-write behavior.
+
+Process each list in original index order. At each anchor, emit insertions before it, the surviving item or its replacement, then insertions after it. Preserve call order on each side even when the anchor is removed. Validate the final order and cardinality. Use `splice` on real draft lists only. A selection has no shared list or draft array.
+
+**Apply once.** Finish the walk, revalidate the owner and surviving inputs, and apply the composed changes in one ordinary `root.$update` for a changed, non-project tree. The internal root callback applies data only. It never replays user code or invokes another live update. TextRef performs its existing validation, token swap and release before that call returns. There is no change to its commit protocol. For a project, pass the edits to the [project transaction](2026-12-22-project-context-design.md#edits-staged-changes-and-saving) for private application and atomic publication across contributions. An explicit enclosing transaction owns the final decision.
+
+Ignore synchronous callback results. Reject async and generator callbacks and thenable results. A throw, refused edit or failed validation aborts the batch, including a failed nested operation caught by the caller. Clean up the scope on every exit. If the batch fails or records no writes, skip publication. Prior views, reads and suspended walks stay usable unless independently released or disposed. Ordinary iterators, spread arrays and other query terminals do not open this scope. An immediate write there can invalidate remaining views.
 
 ## 5. Traversal and execution
 
@@ -402,6 +433,7 @@ Ruled by the maintainer on 2026-10-13:
 21. Compare typed and explicit traversal, shorthand and recorded text conditions, same-child conjunctions and ordered window results with the [implementation fixtures](../plans/2026-12-22-native-queries.md).
 22. Compare the [Phase 1 cases](2026-12-22-project-phase1-calls.md) with the native answers. Include the root of an admitted copy, subtree self, shared roles, empty sources and unsupported features.
 23. Check read-only, nested and failing iteration and a two-root transaction. Verify plain Array iteration and a naked iterator still obey immediate invalidation.
+24. In the two-identifier example, check the counter immediately after each call. Assert an escaped draft is already expired, both ordinary reads still see `x` and exactly one root update publishes `x1` and `x2`. Repeat with a second callback that throws and verify that neither spelling changes.
 
 ## 15. Implementation direction
 
