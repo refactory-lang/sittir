@@ -161635,7 +161635,7 @@ const attribute$192 = (
 					path: input.path === undefined ? missing('attribute.path') : attribute$192_path(input.path),
 					arguments: attribute$192_tokens(input.tokens)
 				});
-	throw new Error('attribute: no form of arm 192 takes the slots it states together');
+	throw noFormBuildsError('rust', 'attribute', input, []);
 };
 const clause_bounds_higher_ranked$216 = (
 	input: ArmInput<PathInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
@@ -162051,7 +162051,7 @@ const declaration_extension$212 = (
 						),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.extension: no form of arm 212 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.extension', input, []);
 };
 const declaration_function$208 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.function', 'function'>, declaration_function$Slots>
@@ -162188,7 +162188,7 @@ const declaration_function$208 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.function: no form of arm 208 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.function', input, []);
 };
 const declaration_function_private$208 = (
 	input: ArmInput<
@@ -162332,7 +162332,7 @@ const declaration_function_private$208 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.function.private: no form of arm 208 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.function.private', input, []);
 };
 const declaration_function_public$208 = (
 	input: ArmInput<
@@ -162476,7 +162476,7 @@ const declaration_function_public$208 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.function.public: no form of arm 208 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.function.public', input, []);
 };
 const declaration_function_public_internal$208 = (
 	input: ArmInput<
@@ -162624,7 +162624,7 @@ const declaration_function_public_internal$208 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.function.public.internal: no form of arm 208 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.function.public.internal', input, []);
 };
 const declaration_function_public_parent$208 = (
 	input: ArmInput<
@@ -162772,7 +162772,7 @@ const declaration_function_public_parent$208 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.function.public.parent: no form of arm 208 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.function.public.parent', input, []);
 };
 const declaration_function_public_restricted$208 = (
 	input: ArmInput<
@@ -162925,7 +162925,7 @@ const declaration_function_public_restricted$208 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.function.public.restricted: no form of arm 208 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.function.public.restricted', input, []);
 };
 const declaration_function_signature$209 = (
 	input: ArmInput<
@@ -163031,7 +163031,7 @@ const declaration_function_signature$209 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.function.signature: no form of arm 209 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.function.signature', input, []);
 };
 const declaration_function_signature_private$209 = (
 	input: ArmInput<
@@ -163143,7 +163143,7 @@ const declaration_function_signature_private$209 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.function.signature.private: no form of arm 209 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.function.signature.private', input, []);
 };
 const declaration_function_signature_public$209 = (
 	input: ArmInput<
@@ -163255,7 +163255,7 @@ const declaration_function_signature_public$209 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.function.signature.public: no form of arm 209 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.function.signature.public', input, []);
 };
 const declaration_function_signature_public_internal$209 = (
 	input: ArmInput<
@@ -163373,9 +163373,7 @@ const declaration_function_signature_public_internal$209 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.function.signature.public.internal: no form of arm 209 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.function.signature.public.internal', input, []);
 };
 const declaration_function_signature_public_parent$209 = (
 	input: ArmInput<
@@ -163489,9 +163487,7 @@ const declaration_function_signature_public_parent$209 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.function.signature.public.parent: no form of arm 209 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.function.signature.public.parent', input, []);
 };
 const declaration_function_signature_public_restricted$209 = (
 	input: ArmInput<
@@ -163614,9 +163610,7 @@ const declaration_function_signature_public_restricted$209 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.function.signature.public.restricted: no form of arm 209 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.function.signature.public.restricted', input, []);
 };
 const declaration_import_package$204 = (
 	input: PathInput<RustMap, 'declaration.import.package', 'package'>
@@ -164650,7 +164644,7 @@ const declaration_member_method_private$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.private: no form of arm 494 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.private', input, []);
 };
 const declaration_member_method_public$494 = (
 	input: ArmInput<
@@ -164794,7 +164788,7 @@ const declaration_member_method_public$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.public: no form of arm 494 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.public', input, []);
 };
 const declaration_member_method_public_internal$494 = (
 	input: ArmInput<
@@ -164944,7 +164938,7 @@ const declaration_member_method_public_internal$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.public.internal: no form of arm 494 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.public.internal', input, []);
 };
 const declaration_member_method_public_parent$494 = (
 	input: ArmInput<
@@ -165092,7 +165086,7 @@ const declaration_member_method_public_parent$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.public.parent: no form of arm 494 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.public.parent', input, []);
 };
 const declaration_member_method_public_restricted$494 = (
 	input: ArmInput<
@@ -165247,7 +165241,7 @@ const declaration_member_method_public_restricted$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.public.restricted: no form of arm 494 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.public.restricted', input, []);
 };
 const declaration_member_method_signature$496 = (
 	input: ArmInput<
@@ -165357,7 +165351,7 @@ const declaration_member_method_signature$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.signature: no form of arm 496 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.signature', input, []);
 };
 const declaration_member_method_signature_private$496 = (
 	input: ArmInput<
@@ -165471,7 +165465,7 @@ const declaration_member_method_signature_private$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.signature.private: no form of arm 496 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.private', input, []);
 };
 const declaration_member_method_signature_public$496 = (
 	input: ArmInput<
@@ -165585,7 +165579,7 @@ const declaration_member_method_signature_public$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.signature.public: no form of arm 496 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.public', input, []);
 };
 const declaration_member_method_signature_public_internal$496 = (
 	input: ArmInput<
@@ -165703,9 +165697,7 @@ const declaration_member_method_signature_public_internal$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.signature.public.internal: no form of arm 496 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.public.internal', input, []);
 };
 const declaration_member_method_signature_public_parent$496 = (
 	input: ArmInput<
@@ -165823,9 +165815,7 @@ const declaration_member_method_signature_public_parent$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.signature.public.parent: no form of arm 496 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.public.parent', input, []);
 };
 const declaration_member_method_signature_public_restricted$496 = (
 	input: ArmInput<
@@ -165953,9 +165943,7 @@ const declaration_member_method_signature_public_restricted$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.signature.public.restricted: no form of arm 496 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.public.restricted', input, []);
 };
 const declaration_member_method_signature_static$496 = (
 	input: ArmInput<
@@ -166067,7 +166055,7 @@ const declaration_member_method_signature_static$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.signature.static: no form of arm 496 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.static', input, []);
 };
 const declaration_member_method_signature_static_private$496 = (
 	input: ArmInput<
@@ -166185,9 +166173,7 @@ const declaration_member_method_signature_static_private$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.signature.static.private: no form of arm 496 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.private', input, []);
 };
 const declaration_member_method_signature_static_public$496 = (
 	input: ArmInput<
@@ -166305,9 +166291,7 @@ const declaration_member_method_signature_static_public$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.signature.static.public: no form of arm 496 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public', input, []);
 };
 const declaration_member_method_signature_static_public_internal$496 = (
 	input: ArmInput<
@@ -166440,9 +166424,7 @@ const declaration_member_method_signature_static_public_internal$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.signature.static.public.internal: no form of arm 496 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public.internal', input, []);
 };
 const declaration_member_method_signature_static_public_parent$496 = (
 	input: ArmInput<
@@ -166567,9 +166549,7 @@ const declaration_member_method_signature_static_public_parent$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.signature.static.public.parent: no form of arm 496 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public.parent', input, []);
 };
 const declaration_member_method_signature_static_public_restricted$496 = (
 	input: ArmInput<
@@ -166707,9 +166687,7 @@ const declaration_member_method_signature_static_public_restricted$496 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.signature.static.public.restricted: no form of arm 496 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public.restricted', input, []);
 };
 const declaration_member_method_static$494 = (
 	input: ArmInput<
@@ -166851,7 +166829,7 @@ const declaration_member_method_static$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.static: no form of arm 494 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.static', input, []);
 };
 const declaration_member_method_static_private$494 = (
 	input: ArmInput<
@@ -167001,7 +166979,7 @@ const declaration_member_method_static_private$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.static.private: no form of arm 494 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.static.private', input, []);
 };
 const declaration_member_method_static_public$494 = (
 	input: ArmInput<
@@ -167149,7 +167127,7 @@ const declaration_member_method_static_public$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error('declaration.member.method.static.public: no form of arm 494 takes the slots it states together');
+	throw noFormBuildsError('rust', 'declaration.member.method.static.public', input, []);
 };
 const declaration_member_method_static_public_internal$494 = (
 	input: ArmInput<
@@ -167307,9 +167285,7 @@ const declaration_member_method_static_public_internal$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.static.public.internal: no form of arm 494 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.static.public.internal', input, []);
 };
 const declaration_member_method_static_public_parent$494 = (
 	input: ArmInput<
@@ -167467,9 +167443,7 @@ const declaration_member_method_static_public_parent$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.static.public.parent: no form of arm 494 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.static.public.parent', input, []);
 };
 const declaration_member_method_static_public_restricted$494 = (
 	input: ArmInput<
@@ -167632,9 +167606,7 @@ const declaration_member_method_static_public_restricted$494 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
 		});
-	throw new Error(
-		'declaration.member.method.static.public.restricted: no form of arm 494 takes the slots it states together'
-	);
+	throw noFormBuildsError('rust', 'declaration.member.method.static.public.restricted', input, []);
 };
 const declaration_module$390 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -170835,7 +170807,7 @@ const expression_call$273 = (
 				)
 			})
 		});
-	throw new Error('expression.call: no form of arm 273 takes the slots it states together');
+	throw noFormBuildsError('rust', 'expression.call', input, []);
 };
 const expression_call_macro$256 = (
 	input: ArmInput<PathInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
@@ -170899,7 +170871,7 @@ const expression_call_member$273 = (
 				)
 			})
 		});
-	throw new Error('expression.call.member: no form of arm 273 takes the slots it states together');
+	throw noFormBuildsError('rust', 'expression.call.member', input, []);
 };
 const expression_call_qualified$273 = (
 	input: ArmInput<PathInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
@@ -170948,7 +170920,7 @@ const expression_call_qualified$273 = (
 				)
 			})
 		});
-	throw new Error('expression.call.qualified: no form of arm 273 takes the slots it states together');
+	throw noFormBuildsError('rust', 'expression.call.qualified', input, []);
 };
 const expression_cast_conversion$270 = (
 	input: ArmInput<PathInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
@@ -171134,7 +171106,7 @@ const expression_lambda$376 = (
 			async: (input.$modifiers ?? []).includes('async'),
 			move: (input.$modifiers ?? []).includes('move')
 		});
-	throw new Error('expression.lambda: no form of arm 376 takes the slots it states together');
+	throw noFormBuildsError('rust', 'expression.lambda', input, []);
 };
 const expression_member$305 = (
 	input: ArmInput<PathInput<RustMap, 'expression.member', 'member'>, expression_member$Slots>
@@ -172528,7 +172500,7 @@ const statement_if$284 = (
 			}),
 			alternative: alternative$only === undefined ? undefined : b.elseClause(alternative$only)
 		});
-	throw new Error('statement.if: no form of arm 284 takes the slots it states together');
+	throw noFormBuildsError('rust', 'statement.if', input, []);
 };
 const statement_import$223 = (
 	input: ArmInput<PathInput<RustMap, 'statement.import', 'import'>, statement_import$Slots>
@@ -175305,6 +175277,8 @@ const type_qualified = (input: ArmInput<PathInput<RustMap, 'type.qualified'>, ty
 	return type_qualified$236(input);
 };
 const literal_number = (input: PathInput<RustMap, 'literal.number'>) => {
+	const unroutedSlot = unroutedIn(input, ['$value']);
+	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
 		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
 	if (typeof input.$value === 'number')

@@ -1153,7 +1153,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain("if (input.body === undefined) return b.functionDefinition({ body: b.suiteBlock(b.expressionStatement(input.doc === undefined ? missing('declaration.function.doc') : declaration_function$1_doc(input.doc))) });");
 		expect(text).toContain('return literal_string$5(value);');
 		expect(text).toContain('if (seated(value, [5])) return value;');
-		expect(text).toContain("throw new Error('declaration.function: no form of arm 1 takes the slots it states together');");
+		expect(text).toContain("throw noFormBuildsError('g', 'declaration.function', input, []);");
 	}, 60_000);
 
 	it.each([
@@ -1746,7 +1746,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		const { text, diagnostics } = await emitBuild(input);
 		expect(diagnostics.filter((diagnostic) => diagnostic.path === 'expression.call.member')).toEqual([]);
 		const builder = text.slice(text.indexOf('const expression_call_member$10 ='), text.indexOf('\nconst ', text.indexOf('const expression_call_member$10 =') + 1));
-		expect(builder).toContain("if (!(input.typeArguments === undefined)) throw new Error('expression.call.member: no form of arm 10 takes the slots it states together');");
+		expect(builder).toContain("if (!(input.typeArguments === undefined)) throw noFormBuildsError('g', 'expression.call.member', input, []);");
 		expect(builder).toContain('return b.call({ content: ');
 		expect(builder).toContain("if (typeof function$given === 'object' && !isNode(function$given) && (function$given.$path === 'expression.member'))");
 		expect(builder).toContain("unroutedIn(function$given, ['object', 'property'])");

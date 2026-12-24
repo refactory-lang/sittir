@@ -170504,7 +170504,7 @@ const attribute$283 = (
 				input.expression === undefined ? missing('attribute.expression') : attribute$283_expression(input.expression)
 			)
 		);
-	throw new Error('attribute: no form of arm 283 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'attribute', input, []);
 };
 const clause_case_label_default$406 = (input: PathInput<TypeScriptMap, 'clause.case.label.default', 'default'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -170522,7 +170522,7 @@ const clause_case_switch$228 = (
 			labels: labels$only,
 			statements: (input.statements ?? []).map(clause_case_switch$228_statements)
 		});
-	throw new Error('clause.case.switch: no form of arm 228 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'clause.case.switch', input, []);
 };
 const clause_case_switch$229 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
@@ -170806,7 +170806,7 @@ const declaration_function$247 = (
 						),
 			async: (input.$modifiers ?? []).includes('async')
 		});
-	throw new Error('declaration.function: no form of arm 247 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.function', input, []);
 };
 const declaration_function$249 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
@@ -170901,7 +170901,7 @@ const declaration_function$249 = (
 						),
 			async: (input.$modifiers ?? []).includes('async')
 		});
-	throw new Error('declaration.function: no form of arm 249 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.function', input, []);
 };
 const declaration_function_signature$300 = (
 	input: ArmInput<
@@ -170972,7 +170972,7 @@ const declaration_function_signature$300 = (
 			),
 			async: (input.$modifiers ?? []).includes('async')
 		});
-	throw new Error('declaration.function.signature: no form of arm 300 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.function.signature', input, []);
 };
 const declaration_import_alias$478 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
@@ -171051,7 +171051,7 @@ const declaration_import_clause$197 = (
 									)
 								)
 				});
-	throw new Error('declaration.import.clause: no form of arm 197 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.import.clause', input, []);
 };
 const declaration_import_namespace$199 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.namespace', 'namespace'>
@@ -172476,7 +172476,7 @@ const declaration_member_method$472 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method: no form of arm 472 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method', input, []);
 };
 const declaration_member_method_private$472 = (
 	input: ArmInput<
@@ -172600,7 +172600,7 @@ const declaration_member_method_private$472 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.private: no form of arm 472 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.private', input, []);
 };
 const declaration_member_method_protected$472 = (
 	input: ArmInput<
@@ -172728,7 +172728,7 @@ const declaration_member_method_protected$472 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.protected: no form of arm 472 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.protected', input, []);
 };
 const declaration_member_method_public$472 = (
 	input: ArmInput<
@@ -172852,7 +172852,7 @@ const declaration_member_method_public$472 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.public: no form of arm 472 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.public', input, []);
 };
 const declaration_member_method_signature$475 = (
 	input: ArmInput<
@@ -172948,7 +172948,7 @@ const declaration_member_method_signature$475 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.signature: no form of arm 475 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature', input, []);
 };
 const declaration_member_method_signature_abstract$480 = (
 	input: ArmInput<
@@ -173040,9 +173040,7 @@ const declaration_member_method_signature_abstract$480 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error(
-		'declaration.member.method.signature.abstract: no form of arm 480 takes the slots it states together'
-	);
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.abstract', input, []);
 };
 const declaration_member_method_signature_abstract_private$480 = (
 	input: ArmInput<
@@ -173140,9 +173138,7 @@ const declaration_member_method_signature_abstract_private$480 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error(
-		'declaration.member.method.signature.abstract.private: no form of arm 480 takes the slots it states together'
-	);
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.abstract.private', input, []);
 };
 const declaration_member_method_signature_abstract_protected$480 = (
 	input: ArmInput<
@@ -173245,9 +173241,7 @@ const declaration_member_method_signature_abstract_protected$480 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error(
-		'declaration.member.method.signature.abstract.protected: no form of arm 480 takes the slots it states together'
-	);
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.abstract.protected', input, []);
 };
 const declaration_member_method_signature_abstract_public$480 = (
 	input: ArmInput<
@@ -173341,9 +173335,7 @@ const declaration_member_method_signature_abstract_public$480 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error(
-		'declaration.member.method.signature.abstract.public: no form of arm 480 takes the slots it states together'
-	);
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.abstract.public', input, []);
 };
 const declaration_member_method_signature_private$475 = (
 	input: ArmInput<
@@ -173441,7 +173433,7 @@ const declaration_member_method_signature_private$475 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.signature.private: no form of arm 475 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.private', input, []);
 };
 const declaration_member_method_signature_protected$475 = (
 	input: ArmInput<
@@ -173539,9 +173531,7 @@ const declaration_member_method_signature_protected$475 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error(
-		'declaration.member.method.signature.protected: no form of arm 475 takes the slots it states together'
-	);
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.protected', input, []);
 };
 const declaration_member_method_signature_public$475 = (
 	input: ArmInput<
@@ -173639,7 +173629,7 @@ const declaration_member_method_signature_public$475 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.signature.public: no form of arm 475 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.public', input, []);
 };
 const declaration_member_method_signature_static$475 = (
 	input: ArmInput<
@@ -173737,7 +173727,7 @@ const declaration_member_method_signature_static$475 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.signature.static: no form of arm 475 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.static', input, []);
 };
 const declaration_member_method_signature_static_private$475 = (
 	input: ArmInput<
@@ -173841,9 +173831,7 @@ const declaration_member_method_signature_static_private$475 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error(
-		'declaration.member.method.signature.static.private: no form of arm 475 takes the slots it states together'
-	);
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.static.private', input, []);
 };
 const declaration_member_method_signature_static_protected$475 = (
 	input: ArmInput<
@@ -173947,9 +173935,7 @@ const declaration_member_method_signature_static_protected$475 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error(
-		'declaration.member.method.signature.static.protected: no form of arm 475 takes the slots it states together'
-	);
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.static.protected', input, []);
 };
 const declaration_member_method_signature_static_public$475 = (
 	input: ArmInput<
@@ -174053,9 +174039,7 @@ const declaration_member_method_signature_static_public$475 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error(
-		'declaration.member.method.signature.static.public: no form of arm 475 takes the slots it states together'
-	);
+	throw noFormBuildsError('typescript', 'declaration.member.method.signature.static.public', input, []);
 };
 const declaration_member_method_static$472 = (
 	input: ArmInput<
@@ -174179,7 +174163,7 @@ const declaration_member_method_static$472 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.static: no form of arm 472 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.static', input, []);
 };
 const declaration_member_method_static_private$472 = (
 	input: ArmInput<
@@ -174309,7 +174293,7 @@ const declaration_member_method_static_private$472 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.static.private: no form of arm 472 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.static.private', input, []);
 };
 const declaration_member_method_static_protected$472 = (
 	input: ArmInput<
@@ -174443,7 +174427,7 @@ const declaration_member_method_static_protected$472 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.static.protected: no form of arm 472 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.static.protected', input, []);
 };
 const declaration_member_method_static_public$472 = (
 	input: ArmInput<
@@ -174573,7 +174557,7 @@ const declaration_member_method_static_public$472 = (
 			optional: (input.$modifiers ?? []).includes('optional'),
 			generator: (input.$modifiers ?? []).includes('generator')
 		});
-	throw new Error('declaration.member.method.static.public: no form of arm 472 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.method.static.public', input, []);
 };
 const declaration_member_property$484 = (
 	input: ArmInput<
@@ -174867,7 +174851,7 @@ const declaration_member_signature_call$357 = (
 						})
 			)
 		});
-	throw new Error('declaration.member.signature.call: no form of arm 357 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.member.signature.call', input, []);
 };
 const declaration_member_signature_construct$363 = (
 	input: ArmInput<
@@ -175329,7 +175313,7 @@ const declaration_type_class$244 = (
 							)
 						)
 		});
-	throw new Error('declaration.type.class: no form of arm 244 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.type.class', input, []);
 };
 const declaration_type_class$310 = (
 	input: ArmInput<
@@ -175416,7 +175400,7 @@ const declaration_type_class$310 = (
 							)
 						)
 		});
-	throw new Error('declaration.type.class: no form of arm 310 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.type.class', input, []);
 };
 const declaration_type_enum$318 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
@@ -175499,7 +175483,7 @@ const declaration_type_parameter$360 = (
 			constraint: bounds$only === undefined ? undefined : b.constraint(bounds$only),
 			const: (input.$modifiers ?? []).includes('const')
 		});
-	throw new Error('declaration.type_parameter: no form of arm 360 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.type_parameter', input, []);
 };
 const declaration_type_type_alias$321 = (
 	input: ArmInput<
@@ -175597,7 +175581,7 @@ const declaration_variable$445 = (
 			declarators: declarators$only,
 			async: (input.$modifiers ?? []).includes('async')
 		});
-	throw new Error('declaration.variable: no form of arm 445 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.variable', input, []);
 };
 const declaration_variable$448 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$448$Slots>
@@ -175643,7 +175627,7 @@ const declaration_variable_constant$444 = (
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
 	const declarators$only = declaration_variable_constant$444_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationLetConstKind({ declarators: declarators$only, kind: 12 });
-	throw new Error('declaration.variable.constant: no form of arm 444 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.variable.constant', input, []);
 };
 const declaration_variable_constant$446 = (
 	input: ArmInput<
@@ -175716,7 +175700,7 @@ const declaration_variable_reassignable$444 = (
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
 	const declarators$only = declaration_variable_reassignable$444_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationLetConstKind({ declarators: declarators$only, kind: 69 });
-	throw new Error('declaration.variable.reassignable: no form of arm 444 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'declaration.variable.reassignable', input, []);
 };
 const declaration_variable_reassignable$446 = (
 	input: ArmInput<
@@ -175766,9 +175750,7 @@ const declaration_variable_reassignable_function_scoped$443 = (
 		return unflagged('declaration.variable.reassignable.function_scoped', 'ambient');
 	const declarators$only = declaration_variable_reassignable_function_scoped$443_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationVarKind(declarators$only);
-	throw new Error(
-		'declaration.variable.reassignable.function_scoped: no form of arm 443 takes the slots it states together'
-	);
+	throw noFormBuildsError('typescript', 'declaration.variable.reassignable.function_scoped', input, []);
 };
 const declaration_variable_reassignable_function_scoped$447 = (
 	input: ArmInput<
@@ -176853,7 +176835,7 @@ const expression_class$243 = (
 							)
 						)
 		});
-	throw new Error('expression.class: no form of arm 243 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'expression.class', input, []);
 };
 const expression_collection_list$240 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
@@ -176979,7 +176961,7 @@ const expression_function$246 = (
 						),
 			async: (input.$modifiers ?? []).includes('async')
 		});
-	throw new Error('expression.function: no form of arm 246 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'expression.function', input, []);
 };
 const expression_function$248 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
@@ -177067,7 +177049,7 @@ const expression_function$248 = (
 						),
 			async: (input.$modifiers ?? []).includes('async')
 		});
-	throw new Error('expression.function: no form of arm 248 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'expression.function', input, []);
 };
 const expression_instantiation$305 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
@@ -177230,7 +177212,7 @@ const expression_lambda$250 = (
 					: b.statementBlock(...(input.statements ?? []).map(expression_lambda$250_statements)),
 			async: (input.$modifiers ?? []).includes('async')
 		});
-	throw new Error('expression.lambda: no form of arm 250 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'expression.lambda', input, []);
 };
 const expression_member$257 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
@@ -177969,7 +177951,7 @@ const statement_export$432 = (
 				input.module === undefined ? missing('statement.export.module') : statement_export$432_module$1(input.module),
 			typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 		});
-	throw new Error('statement.export: no form of arm 432 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'statement.export', input, []);
 };
 const statement_export$433 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
@@ -178020,7 +178002,7 @@ const statement_export_default$433 = (
 					: statement_export_default$433_value(input.value)
 			]
 		});
-	throw new Error('statement.export.default: no form of arm 433 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'statement.export.default', input, []);
 };
 const statement_if$211 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
@@ -178085,7 +178067,7 @@ const statement_import$196 = (
 					: statement_import$196_importClause(input.importClause),
 			typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 		});
-	throw new Error('statement.import: no form of arm 196 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'statement.import', input, []);
 };
 const statement_labeled$226 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
@@ -178278,7 +178260,7 @@ const statement_try$218 = (
 					? undefined
 					: b.finallyClause(b.statementBlock(...(input.finalizer ?? []).map(statement_try$218_finalizer)))
 		});
-	throw new Error('statement.try: no form of arm 218 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'statement.try', input, []);
 };
 const type_declaration_type_parameter$340 = (
 	input: ArmInput<
@@ -178499,7 +178481,7 @@ const type_expression_function$370 = (
 						})
 			)
 		});
-	throw new Error('type.expression.function: no form of arm 370 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'type.expression.function', input, []);
 };
 const type_expression_function_constructor$336 = (
 	input: ArmInput<
@@ -178565,7 +178547,7 @@ const type_expression_function_constructor$336 = (
 			),
 			abstract: (input.$modifiers ?? []).includes('abstract')
 		});
-	throw new Error('type.expression.function.constructor: no form of arm 336 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'type.expression.function.constructor', input, []);
 };
 const type_expression_instantiation$342 = (
 	input: ArmInput<
@@ -178802,7 +178784,7 @@ const type_predicate$328 = (
 				type: input.type === undefined ? missing('type.predicate.type') : type_predicate$328_type(input.type)
 			})
 		);
-	throw new Error('type.predicate: no form of arm 328 takes the slots it states together');
+	throw noFormBuildsError('typescript', 'type.predicate', input, []);
 };
 const type_predicate$343 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.predicate', 'predicate'>, type_predicate$Slots>
@@ -180693,6 +180675,8 @@ const type_template = (input: ArmInput<PathInput<TypeScriptMap, 'type.template'>
 	return type_template$339(input);
 };
 const literal_boolean = (input: PathInput<TypeScriptMap, 'literal.boolean'>) => {
+	const unroutedSlot = unroutedIn(input, ['$value']);
+	if (unroutedSlot !== undefined) return unrouted('literal.boolean', unroutedSlot);
 	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
 	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
 	return unbuilt('literal.boolean', input);

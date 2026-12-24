@@ -9,6 +9,7 @@ import {
 	admittedWord,
 	atLeast,
 	literalValueIs,
+	noFormBuildsError,
 	partIs,
 	statesOnly
 } from '@sittir/common/portable/utils';
@@ -3283,7 +3284,7 @@ const declaration_type_parameter$148 = (
 			),
 			bounds: bounds$only
 		});
-	throw new Error('declaration.type_parameter: no form of arm 148 takes the slots it states together');
+	throw noFormBuildsError('go', 'declaration.type_parameter', input, []);
 };
 const identifier$1 = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	const unroutedSlot = unroutedIn(input, ['$value']);

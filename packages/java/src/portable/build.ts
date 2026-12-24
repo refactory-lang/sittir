@@ -19503,8 +19503,7 @@ const expression_call_member$192 = (
 					: b.typeArguments(...(input.typeArguments ?? []).map(expression_call_member$192_typeArguments$item))
 		});
 	}
-	if (!(input.typeArguments === undefined))
-		throw new Error('expression.call.member: no form of arm 192 takes the slots it states together');
+	if (!(input.typeArguments === undefined)) throw noFormBuildsError('java', 'expression.call.member', input, []);
 	return b.methodInvocation({
 		content: expression_call_member$192_callee(input.callee),
 		arguments: listed(input.arguments)
@@ -20355,6 +20354,8 @@ const type_primitive_void = (input: PathInput<JavaMap, 'type.primitive.void'>) =
 	return type_primitive_void$110(input);
 };
 const literal_number = (input: PathInput<JavaMap, 'literal.number'>) => {
+	const unroutedSlot = unroutedIn(input, ['$value']);
+	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
 		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
 	return unbuilt('literal.number', input);

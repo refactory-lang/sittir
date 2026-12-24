@@ -197,7 +197,7 @@ describe.each(Object.entries(engines))("the generated build of a member call bui
 		const alone = { $path: 'expression.call.member', callee: callee, arguments: [] };
 		expect(withoutSpace(String(engine.render(runtime.build(alone as never) as never)))).toBe('a.b()');
 		expect(() => runtime.build(structureOf(callee) as never)).toThrow(refusal);
-		expect(() => generated.expression.call.member(structureOf(callee))).toThrow('no form of arm');
+		expect(() => generated.expression.call.member(structureOf(callee))).toThrow('no java form of expression.call.member builds this structure');
 	});
 });
 

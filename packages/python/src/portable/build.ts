@@ -22,6 +22,7 @@ import {
 	admittedWord,
 	atLeast,
 	decimalSpelling,
+	noFormBuildsError,
 	respelled,
 	spelledValueIs,
 	statedTextOf,
@@ -87897,7 +87898,7 @@ const clause_catch$165 = (
 					group: (input.$modifiers ?? []).includes('group'),
 					exception: [clause_catch$165_type$1$list(type$first), ...type$rest.map(clause_catch$165_type$1$list)]
 				});
-	throw new Error('clause.catch: no form of arm 165 takes the slots it states together');
+	throw noFormBuildsError('python', 'clause.catch', input, []);
 };
 const clause_comprehension_for$248 = (
 	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.for', 'for'>, clause_comprehension_for$Slots>
@@ -88857,7 +88858,7 @@ const declaration_type_parameter$321 = (
 					: declaration_type_parameter$321_name(input.name),
 			bounds: bounds$only
 		});
-	throw new Error('declaration.type_parameter: no form of arm 321 takes the slots it states together');
+	throw noFormBuildsError('python', 'declaration.type_parameter', input, []);
 };
 const declaration_type_parameter_parameters$323 = (
 	input: PathInput<PythonMap, 'declaration.type_parameter.parameters', 'parameters'>
@@ -89073,7 +89074,7 @@ const element_resource$169 = (
 					input.target === undefined ? missing('element.resource.target') : element_resource$169_target(input.target)
 			})
 		);
-	throw new Error('element.resource: no form of arm 169 takes the slots it states together');
+	throw noFormBuildsError('python', 'element.resource', input, []);
 };
 const element_spread$173 = (
 	input: ArmInput<PathInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
@@ -92771,11 +92772,15 @@ const type_rest = (input: ArmInput<PathInput<PythonMap, 'type.rest'>, type_rest$
 	return type_rest$231(input);
 };
 const literal_boolean = (input: PathInput<PythonMap, 'literal.boolean'>) => {
+	const unroutedSlot = unroutedIn(input, ['$value']);
+	if (unroutedSlot !== undefined) return unrouted('literal.boolean', unroutedSlot);
 	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
 	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
 	return unbuilt('literal.boolean', input);
 };
 const literal_number = (input: PathInput<PythonMap, 'literal.number'>) => {
+	const unroutedSlot = unroutedIn(input, ['$value']);
+	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
 		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
 	if (typeof input.$value === 'number')

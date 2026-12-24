@@ -97,6 +97,15 @@ describe('a path with no kind of its own, built by its value', () => {
 		);
 		expect(written.filter((text) => text !== 'refused').length).toBeGreaterThan(1);
 	});
+
+	it('python: is refused with a slot no path of a value has, in both builds', async () => {
+		const given = { $path: 'literal.number', $value: 42, name: 'x' } as unknown as PortableStructure;
+		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+		expect(() => runtime.build(given)).toThrow();
+		expect(() => (functionAt(generated, given.$path) as PathFunction)(given)).toThrow('literal.number has no slot name');
+	});
 });
 
 describe.each(GRAMMARS)('the generated portable build of %s, given a key no arm routes', (grammar) => {
@@ -782,7 +791,7 @@ describe('slots held by two alternatives of one choice', () => {
 		const runtime = await portableRuntime(engine);
 		const generated = functionAt(scopeBuilders(engine, (await generatedBuild('rust')) as object), 'attribute') as PathFunction;
 		expect(() => runtime.build(attribute({ value, tokens }))).toThrow('takes path, value, tokens together');
-		expect(() => generated(attribute({ value, tokens }))).toThrow('takes the slots it states together');
+		expect(() => generated(attribute({ value, tokens }))).toThrow('no rust form of attribute builds this structure (slots path, value, tokens)');
 	});
 });
 
