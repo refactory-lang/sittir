@@ -131,14 +131,18 @@ The prototype's methods reached the node's tree through the tree token the node 
 
 The [saved route](2026-12-16-textref-rendered-text-design.md#routes-on-borrowed-views) identifies the same occurrence through manual navigation, a forwarded accessor, iteration or a query. The query layer uses that route to translate structural operations into writes on the owning draft. All five methods return `void`. The existing [TextRef editor](2026-12-16-textref-rendered-text-design.md#owner-edits) still commits a successful standalone `$update` before it returns.
 
-| Operation | Destination and validation |
-| --- | --- |
-| `$update(fn)` | Edit the contents of a root or routed occurrence using the existing draft and builder rules. |
-| `$replaceWith(value)` | Assign one singleton or list item. The holding slot determines which kinds it accepts. |
-| `$remove()` | Clear an optional singleton or remove a list item. Reject a required singleton. Check final list minima. |
-| `$insertBefore(...values)`, `$insertAfter(...values)` | Insert at the original list item on the chosen side, preserving argument order. An empty insertion at a valid site stages no write. |
+Let `d` be the draft of the actual holder, `slot` the destination property, `xs = d.slot` for a list and `i` the original item index. Each structural operation makes the corresponding draft write.
 
-The four structural operations require an incoming edge. Follow the generated route through hidden holders. Reject a missing, stale, ambiguous or incompatible destination. Express restrictions statically where the receiver type permits and validate the actual edge at runtime. A root has no incoming edge. An item of a standalone root list still lacks a route. Use `list.$update(d => d.splice(i, 1))` on that list. A standalone structural operation uses one ordinary update on its owner. For project syntax, the project controls publication.
+| Operation | Singleton | List item |
+| --- | --- | --- |
+| `$replaceWith(v)` | `d.slot = v` | `xs[i] = v` |
+| `$remove()` | `d.slot = undefined` for an optional slot. Reject a required slot. | `xs.splice(i, 1)` |
+| `$insertBefore(...vs)` | Reject | `xs.splice(i, 0, ...vs)` |
+| `$insertAfter(...vs)` | Reject | `xs.splice(i + 1, 0, ...vs)` |
+
+The destination write determines accepted inputs, coercion, wrappers, comments and [first placement](2026-12-16-textref-rendered-text-design.md#first-placement). An empty insertion at a valid site stages nothing. Check list minima on the final list. Express restrictions statically where possible. Follow the saved route through hidden holders. Generated code switches on the concrete holder kind and then slot to issue the write directly. Reject missing, stale, ambiguous or incompatible edges.
+
+A root has no incoming edge. Use `$update(fn)` to edit its contents or those of any routed occurrence. An item of a standalone root list still lacks a route. Use `list.$update(d => d.splice(i, 1))` on that list. A standalone structural operation uses one ordinary update on its owner. For project syntax, the project controls publication.
 
 ### Batched iteration
 
@@ -165,13 +169,28 @@ root.$query(ts.kinds.Identifier).where('x').forEach(id => {
 
 Ordinary reads, nested queries and project lookups see the original input. Only a draft sees its own overrides. Intercept the four structural operations in the same scope and record their original incoming edges. Nested iterations on the same owner or project join the outer scope. Reentrant writes from an active draft callback still fail. Independent owners and external JavaScript effects are outside rollback.
 
-**Compose by occurrence.** Group changes by original holder, slot and item, never by match index. Apply nested edits inside out. Carry a retained or moved child's edits with it, copy them independently on duplication and drop them with a removed child. A new occurrence at the same index inherits nothing. Combine disjoint changes. Reject incompatible writes to one field and competing replacements or removals of one edge. Repeated assignments within one draft keep their ordinary last-write behavior.
+**Compose by occurrence.** Combine the final changes from each independent draft or structural call. Within one draft, assignments and array methods have ordinary JavaScript semantics. Group by original holder, slot and item, never by match index. Apply nested edits inside out. Carry a retained or moved child's edits with it, copy them independently on duplication and drop them with a removed child. A new occurrence at the same index inherits nothing.
 
-Process each list in original index order. At each anchor, emit insertions before it, the surviving item or its replacement, then insertions after it. Preserve call order on each side even when the anchor is removed. Validate the final order and cardinality. Use `splice` on real draft lists only. A selection has no shared list or draft array.
+Disjoint writes combine. On the same field or original item, coalesce repeated clears, removals and identical assignments. Compare normalized scalar values with `Object.is`. For node replacements require the same original occurrence or construction and the same effective edits, including trivia. Two separately built nodes with equal spelling remain distinct. Reject different assignments and removal paired with replacement. Two insertions always create two placements, even with the same input.
+
+**Merge draft lists by item.** Each callback below sees the original statements. With matches `f` and `g`, the result appends `testFor(f)` followed by `testFor(g)`.
+
+```ts
+fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)) }))
+```
+
+- Capture changes to each real draft list by original item. The selection itself has no shared list or draft array. Track retained items by identity, even through `d.slot = xs.filter(keep)` or removal and reinsertion. Within each changed run, pair deleted originals with new values in order, as in `xs.splice(i, 1, v)`. Record leftover deletions as removals and leftover values as insertions at the gap.
+- Keep the requested side for structural calls. For a draft insertion in a gap, anchor it before the next original item or at the tail if there is none. Fold edits to inserted values into that draft's final block.
+- Keep explicit head and tail anchors for `unshift` and `push`, even on an empty list. Emit the head block first. For each original item in order, emit insertions before it, the item or its replacement if present, then insertions after it. Emit the tail last. Preserve each draft's final order and combine blocks at the same anchor and side in call order. Removing an anchor keeps both sides.
+- If one draft changes the relative order of surviving original items, use its final sequence. Reject any other draft or structural call that inserts, removes, replaces or reorders items in that list. Edits inside retained items still follow them. Validate the composed order and cardinality once.
 
 **Apply once.** Finish the walk, revalidate the owner and surviving inputs, and apply the composed changes in one ordinary `root.$update` for a changed, non-project tree. The internal root callback applies data only. It never replays user code or invokes another live update. TextRef performs its existing validation, token swap and release before that call returns. There is no change to its commit protocol. For a project, pass the edits to the [project transaction](2026-12-22-project-context-design.md#edits-staged-changes-and-saving) for private application and atomic publication across contributions. An explicit enclosing transaction owns the final decision.
 
-Ignore synchronous callback results. Reject async and generator callbacks and thenable results. A throw, refused edit or failed validation aborts the batch, including a failed nested operation caught by the caller. Clean up the scope on every exit. If the batch fails or records no writes, skip publication. Prior views, reads and suspended walks stay usable unless independently released or disposed. Ordinary iterators, spread arrays and other query terminals do not open this scope. An immediate write there can invalidate remaining views.
+Ignore synchronous callback results. Reject async and generator callbacks and thenable results. A throw, refused edit or failed validation aborts the batch, including a failed nested operation caught by the caller. Clean up the scope on every exit. If the batch fails or records no writes, skip publication. Prior views, reads and suspended walks stay usable unless independently released or disposed.
+
+**Ordinary iteration.** Iterators, spread arrays and other query terminals do not open this scope. For a query `ids` outside a batch, `for (const id of ids) id.$update(edit)` commits the first change immediately. On the next pull, check the input token before yielding even a buffered hit. If a commit invalidated the walk, the first change stands and the next pull throws this exact message.
+
+> Query input changed during iteration. Use query.forEach(...) to batch edits or project.transaction(...) for project edits.
 
 ## 5. Traversal and execution
 
@@ -423,7 +442,7 @@ Ruled by the maintainer on 2026-10-13:
 11. Verify forwarded list items edit their actual slots. A late throw, conflict or thenable leaves all original views usable.
 12. Add, insert, remove and move render each gap by §9: the seat, with the blank-line fact of the item before it and the list's separator, wherever its items came from.
 13. Test read revocation, no-write preservation, disposal and address reuse under both storage paths.
-14. A structured live node retains its existing forwarding closure and object shape. Both overloads use it.
+14. Both `$query` overloads use the existing forwarding closure on a structured live node. Measure the four structural methods separately on reads and builds.
 15. An added copy without a read cannot gain query rights from its donor.
 16. A draft or a value without a live read cannot start a node query. An escaped child cannot keep a released root's query alive.
 17. Refuse unknown strings and writes. Supply the iterator, leave unclaimed symbols and `then` undefined and preserve shared slot names even on a verb collision.
@@ -434,6 +453,8 @@ Ruled by the maintainer on 2026-10-13:
 22. Compare the [Phase 1 cases](2026-12-22-project-phase1-calls.md) with the native answers. Include the root of an admitted copy, subtree self, shared roles, empty sources and unsupported features.
 23. Check read-only, nested and failing iteration and a two-root transaction. Verify plain Array iteration and a naked iterator still obey immediate invalidation.
 24. In the two-identifier example, check the counter immediately after each call. Assert an escaped draft is already expired, both ordinary reads still see `x` and exactly one root update publishes `x1` and `x2`. Repeat with a second callback that throws and verify that neither spelling changes.
+25. Merge appends, prepends and splices from separate drafts on one list, including an empty one. Check duplicate removals, equal and unequal assignments, removal versus replacement and a reorder with a second structural edit.
+26. Check each structural operation against the corresponding holder draft write. In a two-hit `for…of`, check the exact invalidation message and the surviving first edit with both buffered and paged results.
 
 ## 15. Implementation direction
 
