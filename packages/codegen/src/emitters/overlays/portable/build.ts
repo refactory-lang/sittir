@@ -892,7 +892,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const filled = (held: readonly Seat[]): boolean => held.every((seat) => seat.within.every((container) => container.optional !== true)) && path.every(required);
 		const lists = seats.filter((seat) => seat.many);
 		if (lists.length === 0) return onlyItem && filled(seats) ? { minimum: 1 } : {};
-		if (lists.every((seat) => isNonEmpty(seat.slot))) return filled(lists) ? { minimum: lists.every((seat) => slotMinimum(seat.slot) === 2 && !foldTakesOne(seat)) ? 2 : 1 } : {};
+		const neverOne = path.length > 0 && guaranteed?.many([...path.slice(0, -1), { ...path.at(-1)!, anchor: 'only' }]) === true;
+		if (lists.every((seat) => isNonEmpty(seat.slot))) return filled(lists) ? { minimum: neverOne || lists.every((seat) => slotMinimum(seat.slot) === 2 && !foldTakesOne(seat)) ? 2 : 1 } : {};
 		if (lists.some((seat) => isNonEmpty(seat.slot) || (seat.final && isRequired(seat.slot)))) return {};
 		const leftOut = (seat: Seat): boolean => seat.within.slice(0, -1).some((container) => container.optional === true) || path.some((step) => slotOf(step.owner, step.slot) !== seat.slot && !required(step));
 		return otherFormHoldsNoRoute(path, same, guaranteed) || lists.every(leftOut) ? { emptyContainer: true } : {};

@@ -12,6 +12,9 @@ const emitBuild = async (input: EmitInputs['src/portable/build.ts']) => {
 	return { text: text!, diagnostics: diagnostics.map(({ module: _module, ...diagnostic }) => diagnostic) };
 };
 
+const declaredIn = (text: string, name: string): string => text.match(new RegExp(`type ${name.replace(/\$/g, '\\$')} = ([^;]*);`))?.[1] ?? '';
+const aliasIn = (text: string, name: string): string => declaredIn(text, name).replace(/\b_I\d+\b/g, (union) => declaredIn(text, union));
+
 const PROXY_BUILDERS = 'export const ir = new Proxy({}, { get: (_, name) => (...args) => ({ [name]: args.length === 1 ? args[0] : args }) });\n';
 
 const imported = async (module: string, builders: string = PROXY_BUILDERS): Promise<Record<string, unknown>> => {
@@ -430,7 +433,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain('const statements$rest = (input.statements ?? []).slice(1);');
 		expect(text).toContain('statements$first === undefined ? undefined : b.blockBody(statement_block$1_statements$item(statements$first), ...statements$rest.map(statement_block$1_statements$item))');
 		expect(text).toContain("input.label === undefined ? missing('statement.block.label') : statement_block$1_label(input.label)");
-		expect(text).toContain("type statement_block$1_label$Item = 'a' | 'b';");
+		expect(aliasIn(text, 'statement_block$1_label$Item')).toBe("'a' | 'b'");
 		expect(text).toContain('const statement_block$1_label = (value: statement_block$1_label$Item) =>');
 		expect(text).toContain("return untexted('statement.block.label', value);");
 		expect(text).not.toContain('const listed');
@@ -591,7 +594,7 @@ describe('the pinned child emits a portable build module', () => {
 			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain("type macro_group$3_fragment$Item = 'block' | 'expr' | Text<RustMap, 'identifier'>;");
+		expect(aliasIn(text, 'macro_group$3_fragment$Item')).toBe("'block' | 'expr' | Text<RustMap, 'identifier'>");
 		expect(text).toContain('const macro_group$3_fragment = (value: macro_group$3_fragment$Item) =>');
 		expect(text).toContain("import type { PathInput, Text } from '@sittir/types/vocabulary';");
 	}, 60_000);
@@ -1264,7 +1267,6 @@ describe('the pinned child emits a portable build module', () => {
 		presets: [],
 		modifiers: {}
 	});
-	const aliasIn = (text: string, name: string): string => text.match(new RegExp(`type ${name.replace(/\$/g, '\\$')} =[^;]*;`))?.[0] ?? '';
 	const ownerOf = async (text: string) => ((await imported(text)) as { readonly declaration: { readonly owner: (input: object) => unknown } }).declaration.owner;
 	const [one, two] = [{ $path: 'literal.one' }, { $path: 'literal.two' }];
 
@@ -1580,7 +1582,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("case 'identifier.qualified':");
 		expect(text).not.toContain("case 'type.primitive.boolean':");
-		expect(text).toMatch(/type declaration_parameter\$30_type\$Item =[^;]*Text<TypeScriptMap, 'type\.primitive\.boolean'>[^;]*TypeScriptMap\['nodes'\]\['type\.primitive\.boolean'\]/);
+		expect(aliasIn(text, 'declaration_parameter$30_type$Item')).toMatch(/Text<TypeScriptMap, 'type\.primitive\.boolean'>.*TypeScriptMap\['nodes'\]\['type\.primitive\.boolean'\]/s);
 	}, 60_000);
 
 	it("places facts in the container that spells them, at the index and in the spelling $at records, and builds the container at the root when a fact is set or a slot it holds is stated", async () => {
@@ -1772,6 +1774,15 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		expect(builder).toContain('return b.pair.negative({ value: ');
 		expect(builder).toContain(': literal_negative$31$30_value(key$given.value) });');
 		expect(builder).toContain(': element_pair$30_key(input.key), value: ');
+	}, 60_000);
+
+	it('writes a union that several slots take once, under the name each of them refers to', async () => {
+		const { text } = await emitBuild(pairInput({ 'element.pair': pair, 'literal.negative': { root: false, arms: [negative] } }));
+		const [union, other] = [declaredIn(text, 'element_pair$30_value$Item'), declaredIn(text, 'element_pair$30_key$Item')];
+		expect(union).toMatch(/^_I\d+$/);
+		expect(declaredIn(text, 'literal_negative$31$30_value$Item')).toBe(union);
+		expect(other).not.toBe(union);
+		expect(text.split(`type ${union} = `)).toHaveLength(2);
 	}, 60_000);
 
 	it("reports an arm that fails only in a holder's slot, though its path builds at the root through another arm", async () => {

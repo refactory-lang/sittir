@@ -9530,7 +9530,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
 			readonly right: never;
-			readonly $forms: V.Form<'left', never, {}, 'comparators'>;
+			readonly $forms: V.Form<'left', never, {}, never, 'comparators'>;
 		};
 		readonly 'expression.binary.comparison.equal': {
 			readonly left:

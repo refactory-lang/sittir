@@ -142,125 +142,21 @@ const slotWords1 = {
 	var: 'is a reserved word',
 	_: 6
 };
-type clause_import_wildcard$135_module$Item =
+type _I0 =
 	| PathInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
 	| GoMap['nodes']['literal.string']
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
 	| GoMap['nodes']['literal.string.raw'];
-const clause_import_wildcard$135_module = (value: clause_import_wildcard$135_module$Item) => {
-	if (typeof value === 'string') {
-		return untexted('clause.import.wildcard.module', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.wildcard.module', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [226, 227])) return value;
-		return unseated('clause.import.wildcard.module', value);
-	}
-	switch (value.$path) {
-		case undefined:
-		case 'string':
-		case 'literal.string':
-			return literal_string$227(value);
-		case 'raw':
-		case 'literal.string.raw':
-			return literal_string_raw$226(value);
-		default:
-			return unbuilt('clause.import.wildcard.module', value);
-	}
-};
-type declaration_import_namespace$135_module$Item =
-	| PathInput<GoMap, 'literal.string'>
-	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
-	| BuildInput<GoMap, 'literal.string.raw'>
-	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw'];
-const declaration_import_namespace$135_module = (value: declaration_import_namespace$135_module$Item) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.import.namespace.module', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.import.namespace.module', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [226, 227])) return value;
-		return unseated('declaration.import.namespace.module', value);
-	}
-	switch (value.$path) {
-		case undefined:
-		case 'string':
-		case 'literal.string':
-			return literal_string$227(value);
-		case 'raw':
-		case 'literal.string.raw':
-			return literal_string_raw$226(value);
-		default:
-			return unbuilt('declaration.import.namespace.module', value);
-	}
-};
-type declaration_import_namespace$135_name$Item =
+type _I1 =
 	| '_'
 	| Text<GoMap, 'identifier'>
 	| Text<GoMap, 'pattern.wildcard'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier'];
-const declaration_import_namespace$135_name = (value: declaration_import_namespace$135_name$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '_':
-				return 6;
-			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
-					if (value === '_') return 6;
-					return b.identifier(admittedWord(value, slotWords1, 'ImportSpec.name'));
-				}
-				if (value === '_') return 6;
-				return b.identifier(admittedWord(value, slotWords1, 'ImportSpec.name'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.import.namespace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 6])) return value;
-		return unseated('declaration.import.namespace.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return statesOnly(value, '_') ? 6 : identifier$1(admittedStructure(value, slotWords1, 'ImportSpec.name'));
-		default:
-			return unbuilt('declaration.import.namespace.name', value);
-	}
-};
-type declaration_parameter$149_names$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier'];
-const declaration_parameter$149_names = (value: declaration_parameter$149_names$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, slotWords0, 'ParameterDeclaration.names'));
-		return b.identifier(admittedWord(value, slotWords0, 'ParameterDeclaration.names'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.names', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.parameter.names', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ParameterDeclaration.names'));
-		default:
-			return unbuilt('declaration.parameter.names', value);
-	}
-};
-type declaration_parameter$149_type$Item =
+type _I2 = Text<GoMap, 'identifier'> | BuildInput<GoMap, 'identifier'> | GoMap['nodes']['identifier'];
+type _I3 =
 	| Text<GoMap, 'identifier'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
@@ -290,6 +186,138 @@ type declaration_parameter$149_type$Item =
 	| GoMap['nodes']['type.expression.reference']
 	| Unmapped<'go:interface_type_group'>
 	| Unmapped<'go:map_type'>;
+type _I4 = PathInput<GoMap, 'clause.bounds'> | GoMap['nodes']['clause.bounds'];
+type _I5 =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| '"'
+	| "'"
+	| '\\'
+	| 'a'
+	| 'b'
+	| 'f'
+	| 'n'
+	| 'r'
+	| 't'
+	| 'v'
+	| GoMap['nodes']['literal.string.escape'];
+type _I6 =
+	| Text<GoMap, 'literal.string.text'>
+	| BuildInput<GoMap, 'literal.string.escape'>
+	| TailInput<GoMap, 'literal.string.escape', 'escape'>
+	| GoMap['nodes']['literal.string.escape']
+	| BuildInput<GoMap, 'literal.string.text'>
+	| TailInput<GoMap, 'literal.string.text', 'text'>
+	| GoMap['nodes']['literal.string.text'];
+type _I7 =
+	| Text<GoMap, 'identifier'>
+	| BuildInput<GoMap, 'identifier'>
+	| GoMap['nodes']['identifier']
+	| PathInput<GoMap, 'identifier.qualified'>
+	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
+	| GoMap['nodes']['identifier.qualified'];
+type clause_import_wildcard$135_module$Item = _I0;
+const clause_import_wildcard$135_module = (value: clause_import_wildcard$135_module$Item) => {
+	if (typeof value === 'string') {
+		return untexted('clause.import.wildcard.module', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('clause.import.wildcard.module', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [226, 227])) return value;
+		return unseated('clause.import.wildcard.module', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'string':
+		case 'literal.string':
+			return literal_string$227(value);
+		case 'raw':
+		case 'literal.string.raw':
+			return literal_string_raw$226(value);
+		default:
+			return unbuilt('clause.import.wildcard.module', value);
+	}
+};
+type declaration_import_namespace$135_module$Item = _I0;
+const declaration_import_namespace$135_module = (value: declaration_import_namespace$135_module$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.import.namespace.module', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.namespace.module', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [226, 227])) return value;
+		return unseated('declaration.import.namespace.module', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'string':
+		case 'literal.string':
+			return literal_string$227(value);
+		case 'raw':
+		case 'literal.string.raw':
+			return literal_string_raw$226(value);
+		default:
+			return unbuilt('declaration.import.namespace.module', value);
+	}
+};
+type declaration_import_namespace$135_name$Item = _I1;
+const declaration_import_namespace$135_name = (value: declaration_import_namespace$135_name$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '_':
+				return 6;
+			default:
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === '_') return 6;
+					return b.identifier(admittedWord(value, slotWords1, 'ImportSpec.name'));
+				}
+				if (value === '_') return 6;
+				return b.identifier(admittedWord(value, slotWords1, 'ImportSpec.name'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.namespace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 6])) return value;
+		return unseated('declaration.import.namespace.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return statesOnly(value, '_') ? 6 : identifier$1(admittedStructure(value, slotWords1, 'ImportSpec.name'));
+		default:
+			return unbuilt('declaration.import.namespace.name', value);
+	}
+};
+type declaration_parameter$149_names$Item = _I2;
+const declaration_parameter$149_names = (value: declaration_parameter$149_names$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, slotWords0, 'ParameterDeclaration.names'));
+		return b.identifier(admittedWord(value, slotWords0, 'ParameterDeclaration.names'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.parameter.names', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.parameter.names', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords0, 'ParameterDeclaration.names'));
+		default:
+			return unbuilt('declaration.parameter.names', value);
+	}
+};
+type declaration_parameter$149_type$Item = _I3;
 const declaration_parameter$149_type = (value: declaration_parameter$149_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -702,10 +730,7 @@ const declaration_parameter$149_type = (value: declaration_parameter$149_type$It
 			return unbuilt('declaration.parameter.type', value);
 	}
 };
-type declaration_parameter_variadic$150_name$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier'];
+type declaration_parameter_variadic$150_name$Item = _I2;
 const declaration_parameter_variadic$150_name = (value: declaration_parameter_variadic$150_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -726,36 +751,7 @@ const declaration_parameter_variadic$150_name = (value: declaration_parameter_va
 			return unbuilt('declaration.parameter.variadic.name', value);
 	}
 };
-type declaration_parameter_variadic$150_type$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier']
-	| BuildInput<GoMap, 'identifier.qualified'>
-	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.expression.collection.list'>
-	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
-	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
-	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
-	| GoMap['nodes']['type.expression.collection.list.sized']
-	| BuildInput<GoMap, 'type.expression.collection.object'>
-	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
-	| GoMap['nodes']['type.expression.collection.object']
-	| BuildInput<GoMap, 'type.expression.function'>
-	| TailInput<GoMap, 'type.expression.function', 'function'>
-	| GoMap['nodes']['type.expression.function']
-	| BuildInput<GoMap, 'type.expression.instantiation'>
-	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
-	| GoMap['nodes']['type.expression.instantiation']
-	| BuildInput<GoMap, 'type.expression.parenthesized'>
-	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.expression.parenthesized']
-	| BuildInput<GoMap, 'type.expression.reference'>
-	| TailInput<GoMap, 'type.expression.reference', 'reference'>
-	| GoMap['nodes']['type.expression.reference']
-	| Unmapped<'go:interface_type_group'>
-	| Unmapped<'go:map_type'>;
+type declaration_parameter_variadic$150_type$Item = _I3;
 const declaration_parameter_variadic$150_type = (value: declaration_parameter_variadic$150_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -1168,7 +1164,7 @@ const declaration_parameter_variadic$150_type = (value: declaration_parameter_va
 			return unbuilt('declaration.parameter.variadic.type', value);
 	}
 };
-type declaration_type_parameter$147_bounds$Item = PathInput<GoMap, 'clause.bounds'> | GoMap['nodes']['clause.bounds'];
+type declaration_type_parameter$147_bounds$Item = _I4;
 const declaration_type_parameter$147_bounds = (value: declaration_type_parameter$147_bounds$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type_parameter.bounds', value);
@@ -1190,10 +1186,7 @@ const declaration_type_parameter$147_bounds$only = (
 	if (item === undefined) return undefined;
 	return declaration_type_parameter$147_bounds(item);
 };
-type declaration_type_parameter$147_names$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier'];
+type declaration_type_parameter$147_names$Item = _I2;
 const declaration_type_parameter$147_names = (value: declaration_type_parameter$147_names$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -1214,23 +1207,7 @@ const declaration_type_parameter$147_names = (value: declaration_type_parameter$
 			return unbuilt('declaration.type_parameter.names', value);
 	}
 };
-type literal_character$118_content$Item =
-	| string
-	| {
-			readonly $path: 'literal.string.escape';
-			readonly $value: string;
-	  }
-	| '"'
-	| "'"
-	| '\\'
-	| 'a'
-	| 'b'
-	| 'f'
-	| 'n'
-	| 'r'
-	| 't'
-	| 'v'
-	| GoMap['nodes']['literal.string.escape'];
+type literal_character$118_content$Item = _I5;
 const literal_character$118_content = (value: literal_character$118_content$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -1244,23 +1221,7 @@ const literal_character$118_content = (value: literal_character$118_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$119_content$Item =
-	| string
-	| {
-			readonly $path: 'literal.string.escape';
-			readonly $value: string;
-	  }
-	| '"'
-	| "'"
-	| '\\'
-	| 'a'
-	| 'b'
-	| 'f'
-	| 'n'
-	| 'r'
-	| 't'
-	| 'v'
-	| GoMap['nodes']['literal.string.escape'];
+type literal_character$119_content$Item = _I5;
 const literal_character$119_content = (value: literal_character$119_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -1274,23 +1235,7 @@ const literal_character$119_content = (value: literal_character$119_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$120_content$Item =
-	| string
-	| {
-			readonly $path: 'literal.string.escape';
-			readonly $value: string;
-	  }
-	| '"'
-	| "'"
-	| '\\'
-	| 'a'
-	| 'b'
-	| 'f'
-	| 'n'
-	| 'r'
-	| 't'
-	| 'v'
-	| GoMap['nodes']['literal.string.escape'];
+type literal_character$120_content$Item = _I5;
 const literal_character$120_content = (value: literal_character$120_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -1304,23 +1249,7 @@ const literal_character$120_content = (value: literal_character$120_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$121_content$Item =
-	| string
-	| {
-			readonly $path: 'literal.string.escape';
-			readonly $value: string;
-	  }
-	| '"'
-	| "'"
-	| '\\'
-	| 'a'
-	| 'b'
-	| 'f'
-	| 'n'
-	| 'r'
-	| 't'
-	| 'v'
-	| GoMap['nodes']['literal.string.escape'];
+type literal_character$121_content$Item = _I5;
 const literal_character$121_content = (value: literal_character$121_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -1334,23 +1263,7 @@ const literal_character$121_content = (value: literal_character$121_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$122_content$Item =
-	| string
-	| {
-			readonly $path: 'literal.string.escape';
-			readonly $value: string;
-	  }
-	| '"'
-	| "'"
-	| '\\'
-	| 'a'
-	| 'b'
-	| 'f'
-	| 'n'
-	| 'r'
-	| 't'
-	| 'v'
-	| GoMap['nodes']['literal.string.escape'];
+type literal_character$122_content$Item = _I5;
 const literal_character$122_content = (value: literal_character$122_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -1364,23 +1277,7 @@ const literal_character$122_content = (value: literal_character$122_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$123_content$Item =
-	| string
-	| {
-			readonly $path: 'literal.string.escape';
-			readonly $value: string;
-	  }
-	| '"'
-	| "'"
-	| '\\'
-	| 'a'
-	| 'b'
-	| 'f'
-	| 'n'
-	| 'r'
-	| 't'
-	| 'v'
-	| GoMap['nodes']['literal.string.escape'];
+type literal_character$123_content$Item = _I5;
 const literal_character$123_content = (value: literal_character$123_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -1408,14 +1305,7 @@ const literal_character$123_content = (value: literal_character$123_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_string$227_elements$Item =
-	| Text<GoMap, 'literal.string.text'>
-	| BuildInput<GoMap, 'literal.string.escape'>
-	| TailInput<GoMap, 'literal.string.escape', 'escape'>
-	| GoMap['nodes']['literal.string.escape']
-	| BuildInput<GoMap, 'literal.string.text'>
-	| TailInput<GoMap, 'literal.string.text', 'text'>
-	| GoMap['nodes']['literal.string.text'];
+type literal_string$227_elements$Item = _I6;
 const literal_string$227_elements = (value: literal_string$227_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\n\\]+))$/u.test(value)) return b.interpretedStringLiteralContent(value);
@@ -1456,10 +1346,7 @@ const literal_string$227_elements = (value: literal_string$227_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type statement_break$188_label$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier'];
+type statement_break$188_label$Item = _I2;
 const statement_break$188_label = (value: statement_break$188_label$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -1480,10 +1367,7 @@ const statement_break$188_label = (value: statement_break$188_label$Item) => {
 			return unbuilt('statement.break.label', value);
 	}
 };
-type statement_continue$189_label$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier'];
+type statement_continue$189_label$Item = _I2;
 const statement_continue$189_label = (value: statement_continue$189_label$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -1504,36 +1388,7 @@ const statement_continue$189_label = (value: statement_continue$189_label$Item) 
 			return unbuilt('statement.continue.label', value);
 	}
 };
-type type_expression_collection_list$162_element$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier']
-	| BuildInput<GoMap, 'identifier.qualified'>
-	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.expression.collection.list'>
-	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
-	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
-	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
-	| GoMap['nodes']['type.expression.collection.list.sized']
-	| BuildInput<GoMap, 'type.expression.collection.object'>
-	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
-	| GoMap['nodes']['type.expression.collection.object']
-	| BuildInput<GoMap, 'type.expression.function'>
-	| TailInput<GoMap, 'type.expression.function', 'function'>
-	| GoMap['nodes']['type.expression.function']
-	| BuildInput<GoMap, 'type.expression.instantiation'>
-	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
-	| GoMap['nodes']['type.expression.instantiation']
-	| BuildInput<GoMap, 'type.expression.parenthesized'>
-	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.expression.parenthesized']
-	| BuildInput<GoMap, 'type.expression.reference'>
-	| TailInput<GoMap, 'type.expression.reference', 'reference'>
-	| GoMap['nodes']['type.expression.reference']
-	| Unmapped<'go:interface_type_group'>
-	| Unmapped<'go:map_type'>;
+type type_expression_collection_list$162_element$Item = _I3;
 const type_expression_collection_list$162_element = (value: type_expression_collection_list$162_element$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -1946,13 +1801,7 @@ const type_expression_collection_list$162_element = (value: type_expression_coll
 			return unbuilt('type.expression.collection.list.element', value);
 	}
 };
-type type_expression_instantiation$157_type$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier']
-	| PathInput<GoMap, 'identifier.qualified'>
-	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified'];
+type type_expression_instantiation$157_type$Item = _I7;
 const type_expression_instantiation$157_type = (value: type_expression_instantiation$157_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -1977,36 +1826,7 @@ const type_expression_instantiation$157_type = (value: type_expression_instantia
 			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_expression_instantiation$157_typeArguments$item$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier']
-	| BuildInput<GoMap, 'identifier.qualified'>
-	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.expression.collection.list'>
-	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
-	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
-	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
-	| GoMap['nodes']['type.expression.collection.list.sized']
-	| BuildInput<GoMap, 'type.expression.collection.object'>
-	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
-	| GoMap['nodes']['type.expression.collection.object']
-	| BuildInput<GoMap, 'type.expression.function'>
-	| TailInput<GoMap, 'type.expression.function', 'function'>
-	| GoMap['nodes']['type.expression.function']
-	| BuildInput<GoMap, 'type.expression.instantiation'>
-	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
-	| GoMap['nodes']['type.expression.instantiation']
-	| BuildInput<GoMap, 'type.expression.parenthesized'>
-	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.expression.parenthesized']
-	| BuildInput<GoMap, 'type.expression.reference'>
-	| TailInput<GoMap, 'type.expression.reference', 'reference'>
-	| GoMap['nodes']['type.expression.reference']
-	| Unmapped<'go:interface_type_group'>
-	| Unmapped<'go:map_type'>;
+type type_expression_instantiation$157_typeArguments$item$Item = _I3;
 const type_expression_instantiation$157_typeArguments$item = (
 	value: type_expression_instantiation$157_typeArguments$item$Item
 ) => {
@@ -2560,36 +2380,7 @@ const type_expression_instantiation$157_typeArguments$item = (
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
 };
-type type_expression_parenthesized$155_type$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier']
-	| BuildInput<GoMap, 'identifier.qualified'>
-	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.expression.collection.list'>
-	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
-	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
-	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
-	| GoMap['nodes']['type.expression.collection.list.sized']
-	| BuildInput<GoMap, 'type.expression.collection.object'>
-	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
-	| GoMap['nodes']['type.expression.collection.object']
-	| BuildInput<GoMap, 'type.expression.function'>
-	| TailInput<GoMap, 'type.expression.function', 'function'>
-	| GoMap['nodes']['type.expression.function']
-	| BuildInput<GoMap, 'type.expression.instantiation'>
-	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
-	| GoMap['nodes']['type.expression.instantiation']
-	| BuildInput<GoMap, 'type.expression.parenthesized'>
-	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.expression.parenthesized']
-	| BuildInput<GoMap, 'type.expression.reference'>
-	| TailInput<GoMap, 'type.expression.reference', 'reference'>
-	| GoMap['nodes']['type.expression.reference']
-	| Unmapped<'go:interface_type_group'>
-	| Unmapped<'go:map_type'>;
+type type_expression_parenthesized$155_type$Item = _I3;
 const type_expression_parenthesized$155_type = (value: type_expression_parenthesized$155_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -3002,36 +2793,7 @@ const type_expression_parenthesized$155_type = (value: type_expression_parenthes
 			return unbuilt('type.expression.parenthesized.type', value);
 	}
 };
-type type_expression_reference$159_type$Item =
-	| Text<GoMap, 'identifier'>
-	| BuildInput<GoMap, 'identifier'>
-	| GoMap['nodes']['identifier']
-	| BuildInput<GoMap, 'identifier.qualified'>
-	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
-	| BuildInput<GoMap, 'type.expression.collection.list'>
-	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
-	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
-	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
-	| GoMap['nodes']['type.expression.collection.list.sized']
-	| BuildInput<GoMap, 'type.expression.collection.object'>
-	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
-	| GoMap['nodes']['type.expression.collection.object']
-	| BuildInput<GoMap, 'type.expression.function'>
-	| TailInput<GoMap, 'type.expression.function', 'function'>
-	| GoMap['nodes']['type.expression.function']
-	| BuildInput<GoMap, 'type.expression.instantiation'>
-	| TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>
-	| GoMap['nodes']['type.expression.instantiation']
-	| BuildInput<GoMap, 'type.expression.parenthesized'>
-	| TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>
-	| GoMap['nodes']['type.expression.parenthesized']
-	| BuildInput<GoMap, 'type.expression.reference'>
-	| TailInput<GoMap, 'type.expression.reference', 'reference'>
-	| GoMap['nodes']['type.expression.reference']
-	| Unmapped<'go:interface_type_group'>
-	| Unmapped<'go:map_type'>;
+type type_expression_reference$159_type$Item = _I3;
 const type_expression_reference$159_type = (value: type_expression_reference$159_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))

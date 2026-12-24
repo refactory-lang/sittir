@@ -105,6 +105,22 @@ Writes the generated `consts.ts` from the consts input through the pinned builde
 
 The facts of a grammar's `is.ts`, as plain data. It decides each guard's key (a nameless supertype is keyed by its id), the kind references a guard narrows to, the supertype member sets and ids, each form guard's seats (the host kind, the seat name, the stored slot key a chain wrapper reads and whether a hoisted value is tested too), and the named guard constants in the order they are first needed: the kind constants first, then the form constants, then the supertype constants. Everything the emitter spells the same for every grammar (the runtime helpers, the `kind` guard, the comments) stays in the emitter.
 
+### `packages/codegen/src/emitters/interned-unions.ts::InternedUnions`
+
+Names for the unions an emitted module repeats, so each distinct one is printed once. The portable build module names its slots' item unions through it (`_I0`, …): many slots take the same expressions, and before each printed that union whole, which was more than half of typescript's module.
+
+### `packages/codegen/src/emitters/interned-unions.ts::InternedUnions::constructor`
+
+Takes what the names start with and how a union is printed. The union is whatever node the emitter writes types with.
+
+### `packages/codegen/src/emitters/interned-unions.ts::InternedUnions::nameOf`
+
+The name of a union: the one its printed text already has, or the prefix and the next number.
+
+### `packages/codegen/src/emitters/interned-unions.ts::InternedUnions::aliases`
+
+Each name with its union, in the order the names were given, for the module to declare once.
+
 ### `packages/codegen/src/emitters/inputs/guards.ts::KindRefInput`
 
 A kind reference: `{ member }` is `TSKindId.<member>`, `{ id }` is a nameless entry's bare id, which has no enum member to name.
@@ -14165,7 +14181,7 @@ The diagnostics raised while building the table.
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::portableBuildTable`
 
-Builds the portable build table and its diagnostics from the build input. A route with `reads` stamps each of its seats' outer containers with the container's kind (`PortableContainer.kind`), which `readsWhole` tests. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). A text goes to a slot's one leaf that is no variant; where every leaf is a variant, to the one the grammar declares the default (rust's `comment.line` builds its text through `lineCommentRegular`). Only a flag builds a presence slot, so a route that seats one as a slot raises `portable-presence-unflagged`, naming the slot's holder and the slot. A preset that takes no step, which a claim testing the claimed node's own text or kind makes, raises `portable-preset-stepless`, naming the path and the kind: a read tests a preset at the slot its last step names and a build sets it there, so a preset with no step can be neither read nor built.
+Builds the portable build table and its diagnostics from the build input. A route with `reads` stamps each of its seats' outer containers with the container's kind (`PortableContainer.kind`), which `readsWhole` tests. A list route's `minimum` is two where its grammar rule needs two items, and where the claim's own tests say the slot holds other than one node (`Guaranteed.many`): python's comparison chain, whose claim takes two comparators side by side, since a comparison with one reads as its operator's path. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). A text goes to a slot's one leaf that is no variant; where every leaf is a variant, to the one the grammar declares the default (rust's `comment.line` builds its text through `lineCommentRegular`). Only a flag builds a presence slot, so a route that seats one as a slot raises `portable-presence-unflagged`, naming the slot's holder and the slot. A preset that takes no step, which a claim testing the claimed node's own text or kind makes, raises `portable-preset-stepless`, naming the path and the kind: a read tests a preset at the slot its last step names and a build sets it there, so a preset with no step can be neither read nor built.
 
 A claim's child kind becomes an arm's preset only where its grammar slot admits that kind in the bound node model. A receiver claim written against the source parser (typescript's `(required_parameter pattern: (this))`, rust's `(parameter name: (self))`) names a slot the bound parser splits off into `receiver_parameter_declaration`, so the plain parameter builds no receiver arm: it would build a tree its own parser can't produce. For the same reason, an arm whose read entry names its literal claim's split (`ReadEntry.splitCopy`) gives way to the split's arm on the same path, since the parser reads the claim's text only as the split. Where the split has no arm on the path, the arm stays.
 

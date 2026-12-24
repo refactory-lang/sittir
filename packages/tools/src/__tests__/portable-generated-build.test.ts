@@ -700,6 +700,7 @@ describe('a list slot whose rule needs two items', () => {
 	const LISTS = [
 		['python', { $path: 'pattern.expression.binary.logical.or', patterns: ['_', '_'] }, 'patterns', '_ | _'],
 		['python', { $path: 'type.expression.binary.logical.or', types: ['A', 'B'] }, 'types', 'A | B'],
+		['python', { $path: 'expression.binary.comparison.chain', left: 'a', comparators: [{ $path: 'element.comparator.comparison.less', right: 'b' }, { $path: 'element.comparator.identity.is', right: 'c' }] }, 'comparators', 'a < b is c'],
 		['rust', { $path: 'pattern.expression.binary.logical.or', patterns: ['a', 'b'] }, 'patterns', 'a | b']
 	] as const;
 	it.each((['object', 'arena'] as const).flatMap((nodeStorage) => LISTS.map((list) => [nodeStorage, ...list] as const)))('in %s storage, %s: $path builds two and refuses one, in a list or alone, in both builds', async (nodeStorage, grammar, structure, slot, rendered) => {
@@ -707,7 +708,7 @@ describe('a list slot whose rule needs two items', () => {
 		const runtime = await portableRuntime(engine);
 		const generated = functionAt(scopeBuilders(engine, (await generatedBuild(grammar)) as object), structure.$path) as PathFunction;
 		const render = (node: unknown): string => engine.render(node as never).toString();
-		const items = (structure as unknown as Record<string, readonly string[]>)[slot]!;
+		const items = (structure as unknown as Record<string, readonly unknown[]>)[slot]!;
 		const given = (value: unknown) => ({ ...structure, [slot]: value }) as unknown as PortableStructure;
 		expect([render(runtime.build(structure as never)), render(generated(structure as never))]).toEqual([rendered, rendered]);
 		for (const lone of [items.slice(1), items[0]]) expect(() => runtime.build(given(lone))).toThrow(`portable build: ${structure.$path}: ${slot} requires at least two elements`);

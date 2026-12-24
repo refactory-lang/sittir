@@ -12091,7 +12091,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							minimum: 1,
+							minimum: 2,
 							list: true,
 							seats: [
 								{
