@@ -13,7 +13,7 @@ import { runFrom, runRt, runCoverage, runFactory, type Backend, type FactorySurf
 import { combineBuiltRender, type BuiltRenderResult } from './validate/built-render.ts';
 import { runStoredLayout, type StoredLayoutResult } from './validate/stored-layout.ts';
 import { runPortableRoundTrip, type PortableRoundTripResult } from './validate/portable-round-trip.ts';
-import { isGrammar, stableGrammars } from '@sittir/codegen/grammars';
+import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
 import type { GrammarName } from '@sittir/model/grammars';
 import { appendHistory, commitHistory, readHistory, type ValidationRun } from './history.ts';
 import { readTestHistory } from './test-history.ts';
@@ -51,10 +51,9 @@ type ValidateReadRenderParseFn = (
 	}
 ) => Promise<unknown>;
 
-/** Parse grammar args; unknown names are silently dropped. Defaults to the stable grammars. */
+/** Parse grammar args; an unknown name throws, naming the known ones. Defaults to the stable grammars. */
 export function resolveGrammars(args: readonly string[]): readonly GrammarName[] {
-	const valid = args.filter(isGrammar);
-	return valid.length ? valid : stableGrammars();
+	return args.length ? args.map(assertGrammar) : stableGrammars();
 }
 
 export function resolveBackends(mode: CliBackend): Backend[] {
@@ -538,22 +537,22 @@ const ISOLATE_REPORT_JSON_PREFIX = '[isolate-report-json] ';
  * Extract an isolation worker's `[isolate-report-json] <json>` line (if
  * present) from its captured stdout, returning the parsed
  * `ValidatorDiagnostic[]` and the remaining stdout with that line removed
- * (so the human-readable forwarded output stays clean).
+ * (so the human-readable forwarded output stays clean). `entries` is undefined
+ * when the worker printed no such line or one that doesn't parse.
  */
 export function extractIsolateReportJson(stdout: string): {
-	entries: ValidatorDiagnostic[];
+	entries: ValidatorDiagnostic[] | undefined;
 	remaining: string;
 } {
 	const lines = stdout.split('\n');
-	let entries: ValidatorDiagnostic[] = [];
+	let entries: ValidatorDiagnostic[] | undefined;
 	const kept: string[] = [];
 	for (const line of lines) {
 		if (line.startsWith(ISOLATE_REPORT_JSON_PREFIX)) {
 			try {
 				entries = JSON.parse(line.slice(ISOLATE_REPORT_JSON_PREFIX.length)) as ValidatorDiagnostic[];
 			} catch {
-				// Malformed/partial line — leave entries empty; the crashed/error
-				// branches already cover missing-report cases with a synthetic entry.
+				entries = undefined;
 			}
 		} else {
 			kept.push(line);
@@ -617,6 +616,8 @@ export function enforceCodeCeilings(grammars: readonly GrammarName[], report: Va
 	return violations.length === 0;
 }
 
+const NO_WORKER_REPORT = 'the isolation worker exited 0 without a readable report line';
+
 const collectionFailure = (grammar: GrammarName, message: string): ValidatorDiagnostic => ({ stage: 'collect', code: 'grammar-collection-failure', severity: 'fail', label: grammar, message });
 
 /** Exported entry: counts subcommand — prints raw pass/total for all four validators. */
@@ -653,7 +654,8 @@ export async function runCountsCli(
 			if (result.status === 'ok') {
 				const { entries, remaining } = extractIsolateReportJson(result.stdout);
 				if (remaining) process.stdout.write(remaining);
-				validatorFailuresByGrammar[grammar] = entries;
+				if (entries === undefined) console.log(`${grammar}/${formatBackendLabel('native')}: ERROR ${NO_WORKER_REPORT}`);
+				validatorFailuresByGrammar[grammar] = entries ?? [collectionFailure(grammar, NO_WORKER_REPORT)];
 				// The worker appended its history row but skipped commit
 				// (isolateWorker); record it so the parent commits once below.
 				recorded.push(`${grammar}/${formatBackendLabel('native')}`);
@@ -764,6 +766,7 @@ export async function runProbeFactoryCli(
 				await grammarProbeFactory(grammar, backend, surface);
 			} catch (e) {
 				console.log(`${grammar}/${formatBackendLabel(backend)}: ERROR ${(e as Error).message}`);
+				process.exitCode = 1;
 			}
 		}
 	}

@@ -6,8 +6,9 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { deserialize, serialize } from 'node:v8';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { generate } from '../../../../generate.ts';
-import { SHARED_GENERATED_ENV, SHARED_HOOK_MS } from './shared-generated.ts';
+import { SHARED_GENERATED_ENV, SHARED_WAIT_MS } from './shared-generated.ts';
 import type { PortableMapOutput } from '../portable-map.ts';
 
 export interface GeneratedFacts {
@@ -18,7 +19,6 @@ export interface GeneratedFacts {
 
 export type SharedMap = Omit<PortableMapOutput, 'reads'> & { readonly generated: GeneratedFacts };
 
-const WAIT_MS = SHARED_HOOK_MS - 10_000;
 const POLL_MS = 200;
 const CHILD = fileURLToPath(new URL('./shared-map-child.mts', import.meta.url));
 
@@ -42,20 +42,20 @@ export const publishMap = (file: string, map: SharedMap): void => {
 const readShared = (file: string): SharedMap => deserialize(readFileSync(file)) as SharedMap;
 
 const awaitShared = async (file: string, grammar: string): Promise<SharedMap> => {
-	const deadline = Date.now() + WAIT_MS;
+	const deadline = Date.now() + SHARED_WAIT_MS;
 	while (Date.now() < deadline) {
 		if (existsSync(file)) return readShared(file);
 		if (existsSync(`${file}.failed`)) throw new Error(`${grammar}: the worker generating it failed: ${readFileSync(`${file}.failed`, 'utf8')}`);
 		await sleep(POLL_MS);
 	}
-	throw new Error(`${grammar}: no worker published its generation within ${WAIT_MS}ms`);
+	throw new Error(`${grammar}: no worker published its generation within ${SHARED_WAIT_MS}ms`);
 };
 
 const generateInChild = async (grammar: string, file: string, root: string): Promise<void> => {
 	const env = { ...process.env };
 	delete env.NODE_V8_COVERAGE;
 	try {
-		await promisify(execFile)(process.execPath, ['--import', 'tsx', CHILD, grammar, file, root], { env, timeout: SHARED_HOOK_MS, maxBuffer: 1 << 28 });
+		await promisify(execFile)(process.execPath, ['--import', 'tsx', CHILD, grammar, file, root], { env, timeout: FULL_PIPELINE_TIMEOUT, maxBuffer: 1 << 28 });
 	} catch (error) {
 		const { stderr } = error as { stderr?: string };
 		throw new Error(`${grammar}: its generating child failed: ${String(error)}\n${(stderr ?? '').slice(-2000)}`, { cause: error });

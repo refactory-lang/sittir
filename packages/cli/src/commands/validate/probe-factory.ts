@@ -6,7 +6,7 @@ export const probeFactory: CommandModule = {
 	describe: 'Factory-storage error bucketing (top-8 buckets)',
 	register: (program) => {
 		defineCommand(program, probeFactory)
-			.argument('[grammars...]', 'Grammars to validate; defaults to all')
+			.argument('[grammars...]', 'Grammars to validate; defaults to the stable ones')
 			.addOption(
 				new Option('--surface <surface>', 'Factory surface to build through: raw builders or the ir bindings')
 					.choices(['raw', 'ir'])

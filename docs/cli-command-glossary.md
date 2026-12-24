@@ -83,7 +83,7 @@ Per-grammar raw pass/total counts for all four validators
 
 **Arguments**
 
-- `grammars…` (optional) — Grammars to validate; defaults to all
+- `grammars…` (optional) — Grammars to validate; defaults to the stable ones
 
 **Options**
 
@@ -104,7 +104,7 @@ Factory-storage error bucketing (top-8 buckets)
 
 **Arguments**
 
-- `grammars…` (optional) — Grammars to validate; defaults to all
+- `grammars…` (optional) — Grammars to validate; defaults to the stable ones
 
 **Options**
 
