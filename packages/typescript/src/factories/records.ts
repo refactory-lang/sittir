@@ -2141,7 +2141,9 @@ function withIfStatement(node: object, setter: string, args: readonly unknown[])
 						rebuilt(node, handle, () => buildIfStatement$set(node, 'condition', { condition: value }))
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'consequence':
 			return applySetter(
@@ -2408,7 +2410,9 @@ function withSwitchStatement(node: object, setter: string, args: readonly unknow
 						rebuilt(node, handle, () => buildSwitchStatement$set(node, 'value', { value: value }))
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return hoistedWith(
@@ -2980,7 +2984,9 @@ function withWhileStatement(node: object, setter: string, args: readonly unknown
 						rebuilt(node, handle, () => buildWhileStatement$set(node, 'condition', { condition: value }))
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.WhileStatement.Config>['body']>) =>
@@ -3230,7 +3236,9 @@ function withDoStatement(node: object, setter: string, args: readonly unknown[])
 						rebuilt(node, handle, () => buildDoStatement$set(node, 'condition', { condition: value }))
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi | null) =>
@@ -3600,7 +3608,9 @@ function withWithStatement(node: object, setter: string, args: readonly unknown[
 						rebuilt(node, handle, () => buildWithStatement$set(node, 'object', { object: value }))
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.WithStatement.Config>['body']>) =>

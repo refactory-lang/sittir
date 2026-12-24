@@ -1412,7 +1412,9 @@ function wrapIfStatement$with(node: Held, setter: string, args: readonly unknown
 						)
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'consequence':
 			return applySetter(args, (v: NonNullable<T.IfStatement['_consequence']>) =>
@@ -1604,7 +1606,9 @@ function wrapSwitchStatement$with(node: Held, setter: string, args: readonly unk
 						)
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return hoistedWith(
@@ -1971,7 +1975,9 @@ function wrapWhileStatement$with(node: Held, setter: string, args: readonly unkn
 						)
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.WhileStatement['_body']>) =>
@@ -2143,7 +2149,9 @@ function wrapDoStatement$with(node: Held, setter: string, args: readonly unknown
 						)
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'terminator':
 			return applySetter(args, (v: NonNullable<T.DoStatement['_terminator']> | null) =>
@@ -2430,7 +2438,9 @@ function wrapWithStatement$with(node: Held, setter: string, args: readonly unkno
 						)
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.WithStatement['_body']>) =>

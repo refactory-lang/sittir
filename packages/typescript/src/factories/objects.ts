@@ -1755,7 +1755,9 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 						rebuilt(node, handle, () => buildIfStatement({ ...config, condition: value }))
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'consequence':
 			return applySetter(
@@ -1974,7 +1976,9 @@ function buildSwitchStatement$with(node: Held, setter: string, args: readonly un
 						rebuilt(node, handle, () => buildSwitchStatement({ ...config, value: value }))
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return hoistedWith(
@@ -2411,7 +2415,9 @@ function buildWhileStatement$with(node: Held, setter: string, args: readonly unk
 						rebuilt(node, handle, () => buildWhileStatement({ ...config, condition: value }))
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.WhileStatement.Config>['body']>) =>
@@ -2597,7 +2603,9 @@ function buildDoStatement$with(node: Held, setter: string, args: readonly unknow
 						rebuilt(node, handle, () => buildDoStatement({ ...config, condition: value }, options))
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi | null) =>
@@ -2904,7 +2912,9 @@ function buildWithStatement$with(node: Held, setter: string, args: readonly unkn
 						rebuilt(node, handle, () => buildWithStatement({ ...config, object: value }))
 					),
 				undefined,
-				TSKindId.ParenthesizedExpression
+				TSKindId.ParenthesizedExpression,
+				undefined,
+				true
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.WithStatement.Config>['body']>) =>
