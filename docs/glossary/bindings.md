@@ -2232,6 +2232,18 @@ Gives a `nested` route that captures any kind (`capturesAny`) the `except` a `sl
 
 The kinds a route leaves to its siblings: a `slot` or `nested` route's `except`, and none for any other route. The build table's `reads`, the exact read sets and the typed read take it from here, so both route forms exclude alike.
 
+### `packages/codegen/src/bindings/routes.ts::SeatedKinds`
+
+What a `nested` route says of the kinds inside its slot's items: `only` those kinds, or every kind `apart` from those.
+
+### `packages/codegen/src/bindings/routes.ts::seatedKindsOf`
+
+The kinds a `nested` route takes from inside its slot's items, given the kinds the slot holds: `only` the kinds its `holds` names, or every kind `apart` from the `except` kinds that are not items themselves. It is undefined where the route takes its items whole. The build table's seats and the exact read sets both read it, so a slot's type lists what its route reads: python's class pattern holds one list of `case_pattern`, and its `fields` take only the keyword patterns inside while its `arguments` take the rest. Each caller expands the kinds in its own names, which `named` maps to.
+
+### `packages/codegen/src/bindings/routes.ts::holdsChildTests`
+
+Whether a kind can pass every child test of a claim: each tested slot exists on the kind, and where the test names kinds, the slot admits one of them. A test above the kind passes, since the kind doesn't decide it, and so does one on a slot that holds tokens. A read entry whose kind fails it is one no node reaches: typescript's `(required_parameter pattern: (this))` holds only on the receiver's own kind, so an ordinary parameter never reads as a receiver.
+
 ### `packages/codegen/src/bindings/routes.ts::capturesAny`
 
 Whether a `nested` route takes whatever its slot holds: it captures no named kind (a capture by field or position) or the wildcard `_`. Such a route is the one `excludingSiblings` narrows, and the one `oneBuildPerSlot` makes read only beside a route that holds a list.

@@ -1,4 +1,4 @@
-import { resolveRoutes, valueTokensOf, type GrammarInput, type ReadEntry } from '../../../bindings/routes.ts';
+import { holdsChildTests, resolveRoutes, valueTokensOf, type GrammarInput, type ReadEntry } from '../../../bindings/routes.ts';
 import { byCodepoint, compositionOf, declaredModifiers, textKind } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
@@ -115,7 +115,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	if (uncovered.length > 0)
 		throw new Error(`portable: a preset whose route crosses a list is never one value to a read, so a claim or fact has to test what it writes; none does for ${uncovered.join('; ')}`);
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
-	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, presetCarried: build.presetCarried, covered: new Set(coverage.map(({ entry }) => entry)), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
+	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, presetCarried: build.presetCarried, covered: new Set([...coverage.map(({ entry }) => entry), ...[...routes.readEntries].flatMap(([kind, list]) => list.filter((entry) => !holdsChildTests(input.model, kind, entry.claim)))]), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	return {
 		emit: {
 			grammar: input.grammar,

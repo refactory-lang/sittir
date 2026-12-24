@@ -6670,10 +6670,8 @@ type _I52 =
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>;
 type _I53 =
 	| string
-	| ArmInput<BuildInput<RustMap, 'declaration.parameter'>, declaration_parameter$232$Slots>
-	| ArmInput<BuildInput<RustMap, 'declaration.parameter'>, declaration_parameter$488$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$232$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$488$Slots>
+	| ArmInput<PathInput<RustMap, 'declaration.parameter'>, declaration_parameter$232$Slots>
+	| ArmInput<PathInput<RustMap, 'declaration.parameter'>, declaration_parameter$488$Slots>
 	| RustMap['nodes']['declaration.parameter'];
 type _I54 =
 	| '()'
@@ -120139,21 +120137,13 @@ const expression_lambda$375_parameters = (value: expression_lambda$Slots['parame
 		if (seated(value, [232, 488])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
 	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			if (spelledValueIs(value.name, 'self', false))
-				throw new Error(
-					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
-				);
-			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
-				return b.closureParameters(declaration_parameter$488(value));
-			{
-				if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
-				return b.closureParameters(declaration_parameter$232(value));
-			}
-		default:
-			return unbuilt('expression.lambda.parameters', value);
+	if (spelledValueIs(value.name, 'self', false))
+		throw new Error('portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot');
+	if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+		return b.closureParameters(declaration_parameter$488(value));
+	{
+		if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
+		return b.closureParameters(declaration_parameter$232(value));
 	}
 };
 type expression_lambda$375_parameters$item$Item = _I53;
@@ -120169,21 +120159,13 @@ const expression_lambda$375_parameters$item = (value: expression_lambda$Slots['p
 		if (seated(value, [232, 488])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			if (spelledValueIs(value.name, 'self', false))
-				throw new Error(
-					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
-				);
-			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
-				return declaration_parameter$488(value);
-			{
-				if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
-				return declaration_parameter$232(value);
-			}
-		default:
-			return unbuilt('expression.lambda.parameters', value);
+	if (spelledValueIs(value.name, 'self', false))
+		throw new Error('portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot');
+	if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+		return declaration_parameter$488(value);
+	{
+		if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
+		return declaration_parameter$232(value);
 	}
 };
 type expression_lambda$375_returnType$Item =
@@ -121765,21 +121747,13 @@ const expression_lambda$376_parameters = (value: expression_lambda$Slots['parame
 		if (seated(value, [232, 488])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
 	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			if (spelledValueIs(value.name, 'self', false))
-				throw new Error(
-					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
-				);
-			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
-				return b.closureParameters(declaration_parameter$488(value));
-			{
-				if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
-				return b.closureParameters(declaration_parameter$232(value));
-			}
-		default:
-			return unbuilt('expression.lambda.parameters', value);
+	if (spelledValueIs(value.name, 'self', false))
+		throw new Error('portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot');
+	if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+		return b.closureParameters(declaration_parameter$488(value));
+	{
+		if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
+		return b.closureParameters(declaration_parameter$232(value));
 	}
 };
 type expression_lambda$376_parameters$item$Item = _I53;
@@ -121795,21 +121769,13 @@ const expression_lambda$376_parameters$item = (value: expression_lambda$Slots['p
 		if (seated(value, [232, 488])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			if (spelledValueIs(value.name, 'self', false))
-				throw new Error(
-					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
-				);
-			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
-				return declaration_parameter$488(value);
-			{
-				if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
-				return declaration_parameter$232(value);
-			}
-		default:
-			return unbuilt('expression.lambda.parameters', value);
+	if (spelledValueIs(value.name, 'self', false))
+		throw new Error('portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot');
+	if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+		return declaration_parameter$488(value);
+	{
+		if (value.attributes !== undefined) return unrouted('declaration.parameter', 'attributes');
+		return declaration_parameter$232(value);
 	}
 };
 type expression_lambda$376_statements$Item =
@@ -168184,10 +168150,7 @@ const declaration_parameter$488 = (
 	return input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$488_name(input.name);
 };
 const declaration_parameter_receiver$230 = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.parameter.receiver', 'receiver'>,
-		declaration_parameter_receiver$Slots
-	>
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.selfParameter> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'lifetime']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.receiver', unroutedSlot);
@@ -168198,10 +168161,7 @@ const declaration_parameter_receiver$230 = (
 	});
 };
 const declaration_parameter_receiver$451 = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.parameter.receiver', 'receiver'>,
-		declaration_parameter_receiver$Slots
-	>
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.receiver', unroutedSlot);

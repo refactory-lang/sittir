@@ -173434,10 +173434,7 @@ const declaration_parameter_public$456 = (
 	});
 };
 const declaration_parameter_receiver$496 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>,
-		declaration_parameter_receiver$Slots
-	>
+	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'default', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.receiver', unroutedSlot);

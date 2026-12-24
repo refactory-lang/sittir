@@ -10,7 +10,7 @@ import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-se
 import { holds, portablePathHasFacts, readableEntries } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
-import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, reachedBy, seatedKindsOf, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import { renderBodyOf } from '../../templates.ts';
@@ -816,15 +816,11 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		return all.flatMap((kind) => typeOf(kind) ?? []).every((id) => ids.includes(id)) ? undefined : ids;
 	};
 	const seatedBy = (route: SlotRoute, slot: AssembledNonterminal): ((kind: string) => boolean) | undefined => {
-		if (route.route !== 'nested') return undefined;
-		if (route.holds !== undefined) {
-			const named = route.holds.map(storageName);
-			const held = new Set([...named, ...membershipKindsOf(named, nodeMap)]);
-			return (kind) => held.has(kind);
-		}
-		const items = admitted(slot);
-		const apart = new Set(membershipKindsOf(exceptOf(route).map(storageName).filter((kind) => !items.includes(kind)), nodeMap));
-		return apart.size === 0 ? undefined : (kind) => !apart.has(kind);
+		const seated = seatedKindsOf(route, admitted(slot), storageName);
+		if (seated === undefined) return undefined;
+		const only = 'only' in seated ? new Set([...seated.only, ...membershipKindsOf(seated.only, nodeMap)]) : undefined;
+		const apart = 'apart' in seated ? new Set(membershipKindsOf(seated.apart, nodeMap)) : undefined;
+		return (kind) => only?.has(kind) ?? !apart!.has(kind);
 	};
 	const otherFormHoldsNoRoute = (path: readonly SlotStep[], same: readonly SlotRoute[], guaranteed?: Guaranteed): boolean =>
 		path.slice(0, -1).some((step, i) => {

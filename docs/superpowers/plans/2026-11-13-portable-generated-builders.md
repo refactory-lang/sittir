@@ -430,6 +430,29 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 - [ ] **Step 7: The corpus.** Every node of every grammar rebuilt from its own parts is refused nowhere under `verifyStructure: 'runtime'`, and its portable build gains no parentheses.
 - [ ] **Step 8: Open the PR** with the API and behaviour rows and the cost for the user.
 
+### Task 12: A slot reads a path as the arms its place holds
+
+**Status:** not started. Executor: sittir-tooling, right after Task 6's second PR and before its third. It is the read side of the narrowing the generated builds already have.
+
+**Today.** `engine.build.file(engine.parse(source))` works at run time in python, rust and typescript, and type-checks only for rust. The spec shows it as the round trip, and by decision 1 a projection is the build's input as it stands, so `build.file`'s input isn't loosened (brainstorm, 2026-12-24). A path has one read type wherever it occurs, the union of all its arms, and the build's item types take only the arms a place can hold. It concerns paths that more than one kind reads as: 29 in typescript and 16 in python. Examples:
+- python's bare tuple holds slices only inside a subscript;
+- python's `case` patterns and its assignment targets share four paths;
+- typescript's `element.pair` in an object pattern takes no computed key;
+- typescript's `expression.instantiation` in a type query takes 3 kinds of function, where the other takes 64.
+
+A slot's type listing paths its own route never reads was a second cause, fixed with Task 6's second PR.
+
+**End state.** A slot's read type gives each path as the arms the slot's seats hold. It comes from the derivation that narrows the build's item types (`heldOf` in `emitters/pinned/portable-build.ts`), not from a second one.
+
+**Files:**
+- Modify: `packages/codegen/src/emitters/overlays/portable/{exact,grammar-map}.ts`, and the emitter whose derivation they share
+- Test: `packages/{python,rust,typescript}/tests/portable-engine.test-d.ts`
+
+- [ ] **Step 1: The failing tests.** `engine.build.file(engine.parse(source))` type-checks in python and typescript; and one type test per example above, at the narrow place and at the wide one.
+- [ ] **Step 2: Implement** on the shared derivation, and regenerate.
+- [ ] **Step 3: Prove the reads still fit their types:** over each corpus and the real files Task 6 used, every path and arm read at a slot is one the slot's type lists.
+- [ ] **Step 4: Three-way verification,** the type-check times against the baseline, and the PR with its API rows: each narrowed read type, before and after.
+
 ## Follow-ups
 
 - **Aliasing a lift that an `options:` key addresses fails enrich.** When the grammar bindings alias an enrich lift and the grammar's `options:` block addresses that lift by name, evaluating the layer throws `resolveLiftNames: '<lift>' carries a variant name but is not a rule enrich minted`. No grammar hits this today, because the bindings keep the two kinds apart. The case: python's `integer_legacy_octal_long` has `{ 'marker:': preference('L') }`. Derive python's bindings with `sameShapeAs` not counting options, and the bindings alias it into `octal_big_integer_number_literal` (`integer_legacy_octal: { "-2": alias(…), "-1": alias(…) }`). `bindings-inventory --write` then fails evaluating the layer it wrote. The fix belongs in the enrich/wire layer: an alias at a lift should carry the lift's options with it, or refuse with the options key named.

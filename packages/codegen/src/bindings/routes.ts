@@ -103,6 +103,15 @@ export const readsList = (route: SlotRoute, slotHoldsList: boolean): boolean => 
 
 export const exceptOf = (route: SlotRoute): readonly string[] => (route.route === 'slot' || route.route === 'nested' ? (route.except ?? []) : []);
 
+export type SeatedKinds = { readonly only: readonly string[] } | { readonly apart: readonly string[] };
+
+export function seatedKindsOf(route: SlotRoute, items: readonly string[], named = (kind: string): string => kind): SeatedKinds | undefined {
+	if (route.route !== 'nested') return undefined;
+	if (route.holds !== undefined) return { only: route.holds.map(named) };
+	const apart = exceptOf(route).map(named).filter((kind) => !items.includes(kind));
+	return apart.length === 0 ? undefined : { apart };
+}
+
 export const VALUE = '$value';
 
 export const entryRoutes = (entry: Pick<ReadEntry, 'slots' | 'value'>): readonly SlotRoute[] => (entry.value === undefined ? entry.slots : [...entry.slots, entry.value]);
@@ -1513,8 +1522,16 @@ function admittedKinds(model: SlotModel, claim: ClaimFact): string[] {
 	return concreteKinds(model, admitted);
 }
 
-const holdsChildTests = (model: SlotModel, kind: string, claim: ClaimFact): boolean =>
-	claimChildTests(model, kind, claim).every((test) => test.subject.up !== 0 || typeof heldStepsDown(model, kind, test.subject.down) !== 'string');
+export const holdsChildTests = (model: SlotModel, kind: string, claim: ClaimFact): boolean =>
+	claimChildTests(model, kind, claim).every((test) => {
+		if (test.subject.up !== 0) return true;
+		const down = heldStepsDown(model, kind, test.subject.down);
+		if (typeof down === 'string') return false;
+		const slot = down.held.at(-1)?.at(-1)?.slot;
+		if (slot === undefined || !('kinds' in test) || slot.terminals.length > 0) return true;
+		const admitted = new Set(concreteKinds(model, slot.kinds));
+		return concreteKinds(model, test.kinds).some((held) => admitted.has(held));
+	});
 
 function barredKinds(model: SlotModel, slots: readonly ModelSlot[], claim: ClaimFact, slot: ModelSlot): ReadonlySet<string> {
 	return new Set(

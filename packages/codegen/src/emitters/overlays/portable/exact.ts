@@ -4,7 +4,7 @@ import type { PortableCarry } from '@sittir/types';
 import { type ModelNode, type SlotModel } from '../../../bindings/facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { derive, levelSlots, type Derivation, type Scalar } from '../../../bindings/derive.ts';
-import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, partsOf, readEntriesLookup, valueTokensOf, type ReadEntry } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, partsOf, readEntriesLookup, seatedKindsOf, valueTokensOf, type ReadEntry, type SeatedKinds } from '../../../bindings/routes.ts';
 import { type SlotStep } from '@sittir/model/node-model-portable';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { fixedTextKinds } from '../../kind-discriminant.ts';
@@ -249,6 +249,20 @@ export function exactSlotsOf(input: PortableMapInput, reads: ExactReads = exactR
 					at.set(name, [...(at.get(name) ?? []), slot]);
 				}
 	const parts = partsOf(routes);
+	const seatedIn = (seated: SeatedKinds, holder: string, kind: string, texts: Set<string>): readonly (readonly [holder: string, kind: string])[] => {
+		const named = new Set(concreteKinds(model, 'only' in seated ? seated.only : seated.apart));
+		const visit = (at: string, held: string, seen: ReadonlySet<string>): readonly (readonly [string, string])[] =>
+			concreteKinds(model, [held]).flatMap((item) => {
+				if (seen.has(item)) return [];
+				if (named.has(item)) return 'only' in seated ? [[at, item] as const] : [];
+				const view = viewClassOf(item);
+				const unwrap = view === 'container' || (view === 'refined' && 'only' in seated) ? routes.containers.get(item) : undefined;
+				if (unwrap === undefined || (unwrap.slots?.length ?? 0) > 0) return 'only' in seated ? [] : [[at, item] as const];
+				if ('apart' in seated) for (const text of unwrap.terminals) texts.add(text);
+				return unwrap.kinds.flatMap((inner) => visit(item, inner, new Set([...seen, item])));
+			});
+		return visit(holder, kind, new Set());
+	};
 	const routeKinds = (
 		path: string,
 		name: string
@@ -284,11 +298,13 @@ export function exactSlotsOf(input: PortableMapInput, reads: ExactReads = exactR
 					const read = narrowed ? tested.filter((at) => held.has(at)) : pinned === null ? slotKinds : concreteKinds(model, pinned).filter((at) => held.has(at));
 					const taken = new Set(route.path === undefined ? [] : refined(route.path));
 					const unrefined = taken.size === 0 ? read : concreteKinds(model, read).filter((at) => !taken.has(at));
-					const ownedBy = owned.get(last?.owner ?? '') ?? owned.set(last?.owner ?? '', new Set()).get(last?.owner ?? '')!;
+					const seated = seatedKindsOf(route, slotKinds);
+					const own = (holder: string, k: string): void => void (owned.get(holder) ?? owned.set(holder, new Set()).get(holder)!).add(k);
 					for (const k of unrefined)
 						if (!closes.has(nodeOf(k)?.kind ?? k)) {
 							kinds.add(k);
-							ownedBy.add(k);
+							if (seated === undefined) own(last?.owner ?? '', k);
+							else for (const [holder, item] of seatedIn(seated, last?.owner ?? '', k, texts)) own(holder, item);
 						}
 					if (!narrowed && pinned === null && route.route === 'slot') for (const text of route.slot.terminals) texts.add(text);
 				}

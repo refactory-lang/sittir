@@ -908,8 +908,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -1135,8 +1134,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -5915,8 +5913,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -6064,8 +6061,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -6213,8 +6209,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -6362,8 +6357,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -10959,8 +10953,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -11289,8 +11282,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -11619,8 +11611,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -11949,8 +11940,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -12279,8 +12269,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -12470,8 +12459,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -12661,8 +12649,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -12852,8 +12839,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13043,8 +13029,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13234,8 +13219,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13425,8 +13409,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13616,8 +13599,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13807,8 +13789,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -13998,8 +13979,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -14189,8 +14169,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -14380,8 +14359,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -14571,8 +14549,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -14901,8 +14878,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -15231,8 +15207,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -15561,8 +15536,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -17935,8 +17909,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -18020,8 +17993,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -30777,8 +30749,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -31336,7 +31307,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly returnType:
@@ -37605,8 +37575,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -37691,8 +37660,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType: never;
 			readonly type:
@@ -40039,7 +40007,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| TSKindId.OptionalParameter
 				| TSKindId.RequiredParameter
 				| TSKindId.SetterParameter;
-			readonly 'declaration.parameter.receiver': TSKindId.ReceiverParameterDeclaration | TSKindId.RequiredParameter;
+			readonly 'declaration.parameter.receiver': TSKindId.ReceiverParameterDeclaration;
 			readonly 'declaration.type.class': TSKindId.AbstractClassDeclaration | TSKindId.ClassDeclaration;
 			readonly 'declaration.type.enum': TSKindId.EnumDeclaration;
 			readonly 'declaration.type.interface': TSKindId.InterfaceDeclaration;
@@ -41771,7 +41739,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -41964,7 +41931,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -46114,7 +46080,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -46250,7 +46215,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -46386,7 +46350,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -46522,7 +46485,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
@@ -50502,7 +50464,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -50789,7 +50750,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51076,7 +51036,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51363,7 +51322,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51650,7 +51608,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51810,7 +51767,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -51970,7 +51926,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52130,7 +52085,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52290,7 +52244,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52450,7 +52403,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52610,7 +52562,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52770,7 +52721,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -52930,7 +52880,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -53090,7 +53039,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -53250,7 +53198,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -53410,7 +53357,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -53570,7 +53516,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -53857,7 +53802,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -54144,7 +54088,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -54431,7 +54374,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -56462,7 +56404,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -56528,7 +56469,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -67614,7 +67554,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -68092,7 +68031,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -73381,7 +73319,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -73447,7 +73384,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'declaration.parameter.receiver': 'receiver';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';

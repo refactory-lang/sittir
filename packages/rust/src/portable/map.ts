@@ -2213,7 +2213,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -2621,7 +2620,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -3029,7 +3027,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -3437,7 +3434,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -3845,7 +3841,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -4253,7 +4248,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -4668,7 +4662,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -4781,7 +4774,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -4894,7 +4886,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -5007,7 +4998,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -5120,7 +5110,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -5233,7 +5222,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -7843,7 +7831,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -8251,7 +8238,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -8659,7 +8645,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -9067,7 +9052,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -9475,7 +9459,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -9883,7 +9866,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -10298,7 +10280,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -10411,7 +10392,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -10524,7 +10504,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -10637,7 +10616,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -10750,7 +10728,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -10863,7 +10840,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -10983,7 +10959,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -11096,7 +11071,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -11209,7 +11183,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -11322,7 +11295,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -11435,7 +11407,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -11548,7 +11519,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -11668,7 +11638,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -12076,7 +12045,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -12484,7 +12452,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -12892,7 +12859,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -13300,7 +13266,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -13708,7 +13673,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -26564,7 +26528,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly parameters: V.Read<RustMap, 'declaration.parameter'> | V.Read<RustMap, 'declaration.parameter.receiver'>;
+			readonly parameters: V.Read<RustMap, 'declaration.parameter'>;
 			readonly returnType:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -35883,7 +35847,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
-				| V.Read<RustMap, 'declaration.parameter.receiver'>
 				| V.Read<RustMap, 'declaration.parameter.variadic'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -36495,10 +36458,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.module.public.parent': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 			readonly 'declaration.module.public.restricted': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 			readonly 'declaration.parameter': TSKindId.AttributedParameter | TSKindId.ClosureParameter | TSKindId.Parameter;
-			readonly 'declaration.parameter.receiver':
-				| TSKindId.Parameter
-				| TSKindId.ReceiverParameterDeclaration
-				| TSKindId.SelfParameter;
+			readonly 'declaration.parameter.receiver': TSKindId.ReceiverParameterDeclaration | TSKindId.SelfParameter;
 			readonly 'declaration.parameter.variadic': TSKindId.VariadicParameter;
 			readonly 'declaration.type.enum': TSKindId.EnumItem;
 			readonly 'declaration.type.enum.private': TSKindId.EnumItem;
@@ -37342,6 +37302,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'expression.call.member': { readonly typeArguments: 'element.type_argument' };
 		readonly 'expression.call.qualified': { readonly typeArguments: 'element.type_argument' };
 		readonly 'expression.instantiation': { readonly typeArguments: 'element.type_argument' };
+		readonly 'expression.lambda': { readonly parameters: 'declaration.parameter' };
 		readonly 'modifier.visibility.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'pattern.expression.call.macro': { readonly callee: 'identifier.qualified' };
 		readonly 'pattern.expression.instantiation': {
@@ -41904,7 +41865,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -42229,7 +42189,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -42554,7 +42513,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -42879,7 +42837,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -43204,7 +43161,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -43529,7 +43485,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -43855,7 +43810,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -43922,7 +43876,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -43989,7 +43942,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -44056,7 +44008,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -44123,7 +44074,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -44190,7 +44140,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -46148,7 +46097,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -46473,7 +46421,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -46798,7 +46745,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -47123,7 +47069,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -47448,7 +47393,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -47773,7 +47717,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48099,7 +48042,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48166,7 +48108,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48233,7 +48174,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48300,7 +48240,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48367,7 +48306,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48434,7 +48372,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48502,7 +48439,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48569,7 +48505,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48636,7 +48571,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48703,7 +48637,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48770,7 +48703,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48837,7 +48769,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -48905,7 +48836,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -49230,7 +49160,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -49555,7 +49484,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -49880,7 +49808,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -50205,7 +50132,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -50530,7 +50456,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -60856,10 +60781,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.match': 'match';
 				readonly 'statement.return': 'return';
 			};
-			readonly parameters: {
-				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
-			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -67501,7 +67422,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.function': {
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
-				readonly 'declaration.parameter.receiver': 'receiver';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';

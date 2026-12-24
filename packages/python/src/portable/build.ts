@@ -8348,16 +8348,7 @@ type _I47 =
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 type _I48 =
-	| '_'
-	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
-	| Text<PythonMap, 'pattern.wildcard'>
-	| bigint
-	| false
-	| number
-	| true
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
+	| ArmInput<PathInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| PythonMap['nodes']['pattern.element.struct.field'];
 type _I49 =
 	| '_'
@@ -72392,26 +72383,14 @@ const pattern_expression_call_construct$195_fields = (value: pattern_expression_
 	if (typeof value === 'string') {
 		return untexted('pattern.expression.call.construct.fields', value);
 	}
-	if (typeof value === 'bigint') {
-		return unnumbered('pattern.expression.call.construct.fields', 'bigint');
-	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.expression.call.construct.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (typeof value === 'boolean') {
-		throw new Error('portable build: pattern.expression.call.construct.fields builds no boolean');
 	}
 	if (isNode(value)) {
 		if (seated(value, [194])) return b.casePattern(value);
 		return unseated('pattern.expression.call.construct.fields', value);
 	}
-	switch (value.$path) {
-		case 'field':
-		case 'pattern.element.struct.field':
-			return b.casePattern(pattern_element_struct_field$194(value));
-		default:
-			return unbuilt('pattern.expression.call.construct.fields', value);
-	}
+	return b.casePattern(pattern_element_struct_field$194(value));
 };
 type pattern_expression_call_construct$195_type$Item = _I6;
 const pattern_expression_call_construct$195_type = (value: pattern_expression_call_construct$Slots['type']) => {

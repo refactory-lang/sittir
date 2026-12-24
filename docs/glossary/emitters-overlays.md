@@ -295,6 +295,10 @@ The grammar input the bindings were derived from, which supplies the model the r
 
 The node map that gives each kind its type name and, through the kind entries, its kind id.
 
+### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::PortableMapInput::covered`
+
+The read entries no node of their kind reaches, which the exact sets leave out: a base entry whose refinements cover every case of its kind (`covered.ts::familyCoverageOf`), and an entry whose child tests its kind can't pass (`routes.ts::holdsChildTests`).
+
 ### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::PortableMapInput::kindEntries`
 
 The kind enumeration entries, which give each kind its id.
