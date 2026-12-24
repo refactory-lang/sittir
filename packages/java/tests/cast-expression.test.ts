@@ -27,7 +27,7 @@ describe.each(Object.entries(engines))('a cast expression, in %s storage', (_, e
 
 	it("refuses a build without a type or without a value in 'runtime' mode", () => {
 		const { types, value } = read('(A) x');
-		expect(() => build({ types })).toThrow(/cast_expression.*value/s);
-		expect(() => build({ value })).toThrow(/cast_expression.*type/s);
+		expect(() => build({ types })).toThrow("Missing required slot 'value'");
+		expect(() => build({ value })).toThrow('cast_expression.types: requires at least');
 	});
 });

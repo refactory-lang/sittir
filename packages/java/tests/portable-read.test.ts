@@ -61,12 +61,12 @@ describe.each(Object.entries(engines))('a qualified super or this is qualified b
 	});
 
 	it.each([
-		['A.B.super::m', { $path: 'expression.member_reference', object: member(typeName, 'super'), method: 'm' }],
-		['A.B.super.m()', { $path: 'expression.call.member', callee: member(member(typeName, 'super'), 'm'), arguments: [] }],
+		['A.B.super::m', { $path: 'expression.member_reference', object: member(typeName, 'super'), typeArguments: [], method: 'm' }],
+		['A.B.super.m()', { $path: 'expression.call.member', callee: member(member(typeName, 'super'), 'm'), typeArguments: [], arguments: [] }],
 		['A.B.this.x', member(member(typeName, 'this'), 'x')],
-		['A.this.m()', { $path: 'expression.call.member', callee: member(member('A', 'this'), 'm'), arguments: [] }],
+		['A.this.m()', { $path: 'expression.call.member', callee: member(member('A', 'this'), 'm'), typeArguments: [], arguments: [] }],
 		['this.x', member('this', 'x')],
-		['this.m()', { $path: 'expression.call.member', callee: member('this', 'm'), arguments: [] }]
+		['this.m()', { $path: 'expression.call.member', callee: member('this', 'm'), typeArguments: [], arguments: [] }]
 	])('%s reads its qualifier as a type name and builds back', async (expression, expected) => {
 		const runtime = await portableRuntime(engine);
 		const parsed = engine.parse(`class C { void f() { x = ${expression}; } }`);
@@ -126,7 +126,7 @@ describe.each(Object.entries(engines))('a class literal reads as literal.class h
 		['void.class', literal('void')],
 		['int.class', literal('int')],
 		['String.class', literal('String')],
-		['String.class::getName', { $path: 'expression.member_reference', object: literal('String'), method: 'getName' }]
+		['String.class::getName', { $path: 'expression.member_reference', object: literal('String'), typeArguments: [], method: 'getName' }]
 	])('%s reads and builds back in both builders', async (expression, expected) => {
 		const { read, built, generatedOf } = await readOf(expression);
 		expect(read).toEqual(expected);
@@ -139,6 +139,7 @@ describe.each(Object.entries(engines))('a class literal reads as literal.class h
 		expect(read).toEqual({
 			$path: 'expression.call.member',
 			callee: { $path: 'expression.member', object: literal({ $path: 'type.expression.collection.list', element: 'String', dimensions: [] }), property: 'getName' },
+			typeArguments: [],
 			arguments: []
 		});
 		expect(built(read)).toBe('String[].class.getName()');
@@ -150,10 +151,10 @@ describe.each(Object.entries(engines))("a call reads its callee, a member call's
 	it.each([
 		['m()', { $path: 'expression.call', callee: 'm', arguments: [] }],
 		['m(1)', { $path: 'expression.call', callee: 'm', arguments: [{ $path: 'literal.number.integer', $value: 1 }] }],
-		['a.b.m()', { $path: 'expression.call.member', callee: member(member('a', 'b'), 'm'), arguments: [] }],
-		['super.m()', { $path: 'expression.call.member', callee: member('super', 'm'), arguments: [] }],
-		['A.super.m()', { $path: 'expression.call.member', callee: member(member('A', 'super'), 'm'), arguments: [] }],
-		['B.super.m(1)', { $path: 'expression.call.member', callee: member(member('B', 'super'), 'm'), arguments: [{ $path: 'literal.number.integer', $value: 1 }] }],
+		['a.b.m()', { $path: 'expression.call.member', callee: member(member('a', 'b'), 'm'), typeArguments: [], arguments: [] }],
+		['super.m()', { $path: 'expression.call.member', callee: member('super', 'm'), typeArguments: [], arguments: [] }],
+		['A.super.m()', { $path: 'expression.call.member', callee: member(member('A', 'super'), 'm'), typeArguments: [], arguments: [] }],
+		['B.super.m(1)', { $path: 'expression.call.member', callee: member(member('B', 'super'), 'm'), typeArguments: [], arguments: [{ $path: 'literal.number.integer', $value: 1 }] }],
 		['this.<T>m()', { $path: 'expression.call.member', callee: member('this', 'm'), typeArguments: ['T'], arguments: [] }]
 	])('%s reads and builds back', async (call, expected) => {
 		const runtime = await portableRuntime(engine);
@@ -195,7 +196,10 @@ describe.each(Object.entries(engines))("the generated build of a member call bui
 		const callee = [...engine.parse('class C { void f() { a.b(); } }').$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodInvocationArm as never)][0];
 		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly expression: { readonly call: { readonly member: (input: unknown) => unknown } } };
 		const alone = { $path: 'expression.call.member', callee: callee, arguments: [] };
-		expect(withoutSpace(String(engine.render(runtime.build(alone as never) as never)))).toBe('a.b()');
+		for (const none of [alone, { ...alone, typeArguments: [] }]) {
+			expect(withoutSpace(String(engine.render(runtime.build(none as never) as never)))).toBe('a.b()');
+			expect(withoutSpace(String(engine.render(generated.expression.call.member(none) as never)))).toBe('a.b()');
+		}
 		expect(() => runtime.build(structureOf(callee) as never)).toThrow(refusal);
 		expect(() => generated.expression.call.member(structureOf(callee))).toThrow('no form of arm');
 	});
@@ -204,10 +208,10 @@ describe.each(Object.entries(engines))("the generated build of a member call bui
 describe.each(Object.entries(engines))('a method reference reads as a member reference: its qualifier as object, its member as method, in %s storage', (_, engine) => {
 	const member = (object: unknown, property: string) => ({ $path: 'expression.member', object, property });
 	it.each([
-		['A::m', { $path: 'expression.member_reference', object: 'A', method: 'm' }],
-		['A.super::m', { $path: 'expression.member_reference', object: member('A', 'super'), method: 'm' }],
+		['A::m', { $path: 'expression.member_reference', object: 'A', typeArguments: [], method: 'm' }],
+		['A.super::m', { $path: 'expression.member_reference', object: member('A', 'super'), typeArguments: [], method: 'm' }],
 		['A::<T>m', { $path: 'expression.member_reference', object: 'A', typeArguments: ['T'], method: 'm' }],
-		['A::new', { $path: 'expression.member_reference', object: 'A', method: 'new' }]
+		['A::new', { $path: 'expression.member_reference', object: 'A', typeArguments: [], method: 'new' }]
 	])('%s reads and builds back', async (reference, expected) => {
 		const runtime = await portableRuntime(engine);
 		const parsed = engine.parse(`class C { void f() { x = ${reference}; } }`);
