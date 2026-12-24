@@ -2272,58 +2272,6 @@ The arm sets of `decided_kind` and the function they encode: `claimed` display i
 
 The kind a node with `grammar` and `display` ids stamps.
 
-### `packages/codegen/src/emitters/kind-id-rust.ts::emitKindIdRust`
-
-```text
-/**
- * Emit the Rust source for `kind_ids.rs` — one `pub const` per kind that
- * has a parser symbol (TSInternals presence), sorted by numeric id, plus a
- * `kind_name_from_id(KindId) -> &'static str` diagnostic helper. The ERROR
- * row's const is followed by a const assert that it equals
- * `sittir_core::types::KindId::ERROR`, so the id the TS side emits from
- * `ERROR_KIND_ID` and the one the Rust core names cannot drift apart. It
- * also emits `SURFACE_KINDS`, the grammar's list kinds (`listKindIds`), unit
- * kinds (`unitKindIds`) and layout-member extras (`layoutMemberKindIds`),
- * which the native engine's trivia table reads
- * (`EngineGrammar::surface_kinds`), and `ROOT_KINDS` (`rootKindIds`), which
- * a render tests its root against to know it renders a document.
- *
- * @returns The complete Rust source as a single string, ready to write to
- *   `rust/crates/sittir-{grammar}/src/render/kind_ids.rs` (or equivalent).
- */
-```
-
-#### body
-
-```text
-// Source from the catalog superset so `kind_ids.rs` constants match
-// the AnyNode::FromNapiValue dispatch (which sources from the
-// same superset). Coverage gap fix (Phase B).
-```
-
-#### body
-
-```text
-// Emit kind_name_from_id diagnostic helper — maps a KindId back to its
-// grammar kind string. Sourced from the same `entries` list as the constants
-// above (DRY: one source, one derivation). Used for error messages in
-// render_dispatch where UntypedNode.type_: KindId shows a numeric id.
-```
-
-#### body
-
-```text
-// For anonymous tokens use symbolName when available (shows literal text),
-// otherwise fall back to the canonical kind string.
-```
-
-`SURFACE_KINDS` also carries the depth pair's kind ids (`indent`, `dedent`, 0 for none, from `depthMembersOf`) so the trivia table reads every surface fact from the one constant.
-
-`SURFACE_KINDS.inner` lists the kinds a row holds that have an inner side: those whose template renders one (`innerRegions`), and each kind shown as one of them whose row keeps its own id (`decidedKindOf`). A parsed row names its decided kind, so a reader that tests that id and the row's stamp finds nothing for a union member unless the member is listed itself.
-
-Also emits `RELAXED_KEYWORDS`, the token ids of the keywords the grammar relaxes into its word rule (`relaxedKeywordIds`, from the node map's `relaxedLiterals`), and `relaxes(grammar, display)`, true for a node displayed as the word rule whose grammar id is one of them. The generated engine grammar returns it from `EngineGrammar::relaxes`, and `ReadCtx::stamped_kind` stamps such a node as the word rule.
-
-It refuses a grammar whose largest kind id, `ERROR` aside, needs more bits than the 14 a unit cell holds its kind in (`UNIT_KIND_BITS`). A record header and a `TextRef` head hold a whole `KindId`, so no per-grammar kind width is emitted.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::KindConstant`
 
@@ -15058,7 +15006,7 @@ What `src/render/kind_ids.rs` is written from: every constant, the constant that
 
 Decides every fact of `kind_ids.rs` from the node map and the parser's tables, and refuses a kind id that doesn't fit a unit cell.
 
-### `packages/codegen/src/emitters/kind-id-rust.ts::kindIdsText`
+### `packages/codegen/src/emitters/pinned/id-tables.ts::emitKindIds`
 
-Writes `kind_ids.rs` from its emit input alone.
+Writes `kind_ids.rs` through the pinned Rust builders, from its emit input alone. A run of three or more claimed ids is written as a range. A block's final arm is its own kind, `LastMatchArm`. A struct literal takes the renderer's layout, on one line, with its trailing comma kept.
 
