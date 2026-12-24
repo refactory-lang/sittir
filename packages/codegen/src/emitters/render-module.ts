@@ -1,3 +1,4 @@
+import type { RenderOptionsEmitInput } from './inputs/render-options.ts';
 import { generatedNotice } from '../util/generated-source.ts';
 import { rustCharLiteral, rustStringLiteral } from '../util/string-literal.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -12,7 +13,7 @@ import { INDENT_TEXT } from '@sittir/model/spacing';
 import type { SpacingAddress } from '@sittir/model/spacing';
 import {
 	admittedIdsOf, displayIdsOf, isFixedTextLeaf, isLexicalToken, isTerminalNode, layoutNodeOf, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
-import { NEWLINE_KINDS, PREFERRED_NEWLINE, breakingKindsOfText, TIGHT_KINDS, layoutKindsOfText, leafEdgesOf } from '../compiler/model/layout-kinds.ts';
+import { PREFERRED_NEWLINE, breakingKindsRefOfText, TIGHT_KINDS, layoutKindsRefOfText, rustLayoutKinds, leafEdgesOf, type LayoutKindsRef, layoutKindsOfText } from '../compiler/model/layout-kinds.ts';
 import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isAsciiIdentifier } from '../util/identifier-shape.ts';
@@ -106,7 +107,7 @@ import {
 	type EdgeSiteRow,
 	isKindEdge,
 	planRenderOptions,
-	renderOptionsRs,
+	renderOptionsInput,
 	type RenderOptionsPlan,
 	type SeatWrapper,
 	type SpacingSite,
@@ -139,17 +140,36 @@ import { RUST_KEYWORDS, rustFieldIdent, rustTypeIdent } from '../util/rust-ident
 import { compareOrdinal } from '../util/ordinal.ts';
 import { countLeastOf } from '../compiler/model/field-storage.ts';
 
-export interface RustRenderModuleEmit {
-	hashRs: { path: string; contents: string };
-	hashTs: { path: string; contents: string };
+export interface RustRenderModuleParts {
 	nodeRs: { path: string; contents: string };
-	optionsRs: { path: string; contents: string };
 	recordsTs: { path: string; contents: string };
 	helperSlotReads: readonly HelperSlotRead[];
+	optionsInput: RenderOptionsEmitInput;
+}
+
+export interface RustRenderModuleEmit extends Omit<RustRenderModuleParts, 'optionsInput'> {
+	hashRs: { path: string; contents: string };
+	hashTs: { path: string; contents: string };
+	optionsRs: { path: string; contents: string };
 }
 
 export interface RenderModuleBundle {
 	emit: RustRenderModuleEmit;
+}
+
+export interface RenderModuleDraft {
+	emit: RustRenderModuleParts;
+}
+
+export function completeRenderModule(lang: GrammarName, { optionsInput: _, ...parts }: RustRenderModuleParts, optionsRs: string): RustRenderModuleEmit {
+	return {
+		...parts,
+		...emitHashFiles(lang, [
+			{ filename: 'node.rs', content: parts.nodeRs.contents },
+			{ filename: 'options.rs', content: optionsRs }
+		]),
+		optionsRs: { path: `${renderModuleSrcDir(lang)}/options.rs`, contents: optionsRs }
+	};
 }
 
 export interface RenderOptionsInputs {
@@ -180,12 +200,12 @@ interface SynthesizeRenderModuleBundleConfig extends RenderOptionsInputs {
 	templates: EmittedTemplates;
 }
 
-function synthesizeRenderModuleBundle(config: SynthesizeRenderModuleBundleConfig): RenderModuleBundle {
+function synthesizeRenderModuleBundle(config: SynthesizeRenderModuleBundleConfig): RenderModuleDraft {
 	const { grammar, nodeMap, generatedIdTables, templates, ...inputs } = config;
 	return { emit: emitRenderModule(grammar, templates, nodeMap, generatedIdTables, inputs) };
 }
 
-export class RenderModuleEmitter implements CodegenEmitter<RenderModuleBundle, EmittedTemplates> {
+export class RenderModuleEmitter implements CodegenEmitter<RenderModuleDraft, EmittedTemplates> {
 	readonly #grammar: GrammarName;
 	readonly #nodeMap: NodeMap;
 	readonly #generatedIdTables: GeneratedIdTables;
@@ -203,7 +223,7 @@ export class RenderModuleEmitter implements CodegenEmitter<RenderModuleBundle, E
 
 	emitBranch(_node: SlotBearingCompound | AssembledAlias<SlotBearingCompound>): void {}
 
-	finalize(templates: EmittedTemplates): RenderModuleBundle {
+	finalize(templates: EmittedTemplates): RenderModuleDraft {
 		return synthesizeRenderModuleBundle({
 			grammar: this.#grammar,
 			nodeMap: this.#nodeMap,
@@ -506,27 +526,28 @@ function buildSlotModelSurface(node: AssembledNode | undefined): RenderTemplateS
 }
 
 
-function fixedTextSeam(text: string): string | undefined {
-	if (isDepthText(text)) return text === INDENT_TEXT ? breakingKindsOfText(DEPTH_BREAK) : NEWLINE_KINDS;
-	return isWhitespaceOnly(text) ? layoutKindsOfText(text) : undefined;
+function fixedTextSeam(text: string): LayoutKindsRef | undefined {
+	if (isDepthText(text)) return text === INDENT_TEXT ? breakingKindsRefOfText(DEPTH_BREAK) : { member: 'NEWLINE' };
+	return isWhitespaceOnly(text) ? layoutKindsRefOfText(text) : undefined;
 }
 
 function literalWrite(valueExpr: string, fixed: string | undefined): string {
-	const seam = fixed === undefined ? undefined : fixedTextSeam(fixed);
+	const ref = fixed === undefined ? undefined : fixedTextSeam(fixed);
+	const seam = ref === undefined ? undefined : rustLayoutKinds(ref);
 	if (fixed === undefined || seam === undefined) return `w.text(${valueExpr})`;
 	const write = fixed === INDENT_TEXT ? `w.indent(); w.seam(${seam});` : isDepthText(fixed) ? `w.dedent(${seam});` : `w.seam(${seam});`;
 	return `{ ${write} Ok::<(), ::sittir_core::render::RenderError>(()) }`;
 }
 
-function tokenSeamsOf(fixed: FixedLiterals): ReadonlyMap<number, string> {
-	const seams = new Map<number, string>();
+function tokenSeamsOf(fixed: FixedLiterals): ReadonlyMap<number, LayoutKindsRef> {
+	const seams = new Map<number, LayoutKindsRef>();
 	for (const literal of fixed.values()) {
 		const seam = fixedTextSeam(literal.text);
 		if (seam === undefined) continue;
 		for (const id of new Set([...(literal.ownId === undefined ? [] : [literal.ownId]), ...literal.acceptedIds])) {
 			const prior = seams.get(id);
-			if (prior !== undefined && prior !== seam) {
-				throw new Error(`render-module: kind id ${id} writes ${prior} in place of text, and '${literal.kind}' gives it ${seam}`);
+			if (prior !== undefined && rustLayoutKinds(prior) !== rustLayoutKinds(seam)) {
+				throw new Error(`render-module: kind id ${id} writes ${rustLayoutKinds(prior)} in place of text, and '${literal.kind}' gives it ${rustLayoutKinds(seam)}`);
 			}
 			seams.set(id, seam);
 		}
@@ -1074,7 +1095,7 @@ export function emitRenderModule(
 	nodeMap: NodeMap,
 	generatedIdTables: GeneratedIdTables,
 	inputs: RenderOptionsInputs
-): RustRenderModuleEmit {
+): RustRenderModuleParts {
 	const { plan, addresses, kindEntries: optionsKindEntries } = planRenderOptionsFor(lang, nodeMap, generatedIdTables, inputs);
 	const structs: EmittedStruct[] = [];
 	for (const kind of [...templates.bodies.keys()].sort((a, b) => compareOrdinal(a, b))) {
@@ -1112,19 +1133,9 @@ export function emitRenderModule(
 			details: { arms: support.boundaries.dropped.map((arm) => ({ kind: arm.kind, side: arm.side })) }
 		});
 	}
-	const optionsRs = renderOptionsRs(plan, addresses, optionsKindEntries, support.boundaries.rows, support.tokenSeams);
-	const { hashRs, hashTs } = emitHashFiles(lang, [
-		{ filename: 'node.rs', content: nodeRs },
-		{ filename: 'options.rs', content: optionsRs }
-	]);
 
 	return {
-		hashRs,
-		hashTs,
-		optionsRs: {
-			path: `${renderModuleSrcDir(lang)}/options.rs`,
-			contents: optionsRs
-		},
+		optionsInput: renderOptionsInput(plan, addresses, optionsKindEntries, support.boundaries.rows, support.tokenSeams),
 		nodeRs: {
 			path: `${renderModuleSrcDir(lang)}/node.rs`,
 			contents: nodeRs
@@ -1434,7 +1445,7 @@ function renderNodeSupport(
 	readonly records: ReadonlyMap<string, RecordLayout>;
 	readonly choicePayloads: ReadonlySet<string>;
 	readonly boundaries: BoundaryTable;
-	readonly tokenSeams: ReadonlyMap<number, string>;
+	readonly tokenSeams: ReadonlyMap<number, LayoutKindsRef>;
 } {
 	const projection = getNodeProjection(nodeMap);
 	const nodes = projection.nodes;

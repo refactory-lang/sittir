@@ -3981,6 +3981,26 @@ a polymorph parent is not transparent at read, which is why it is absent from
 `matchAddress` and `resolveLabels` rather than derived inside them, so the
 membership has one source.
 
+### `packages/codegen/src/compiler/model/layout-kinds.ts::LayoutKindsMember`
+
+The names of the `LayoutKinds` constants a generated file names.
+
+### `packages/codegen/src/compiler/model/layout-kinds.ts::LayoutKindsRef`
+
+A set of layout kinds as a fact: a named constant, or its bits. An emitter builds it from this; `rustLayoutKinds` spells it for the writers that still write Rust text.
+
+### `packages/codegen/src/compiler/model/layout-kinds.ts::rustLayoutKinds`
+
+The Rust path or `from_bits` call of a `LayoutKindsRef`.
+
+### `packages/codegen/src/compiler/model/layout-kinds.ts::layoutKindsRefOfText`
+
+The layout kind a whitespace text writes: tight, space, tab, or a newline, blank line or double blank line by its break count.
+
+### `packages/codegen/src/compiler/model/layout-kinds.ts::breakingKindsRefOfText`
+
+The bit set of every breaking layout kind with at least as many line breaks as the text, one at the least.
+
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::layoutSymbolsOf`
 
 The layout kinds a grammar renders, in declaration order, as arm to
@@ -4070,7 +4090,7 @@ The line ending a render spells breaks with when none is set: `_newline`'s canon
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::indentUnitOf`
 
-The grammar's declared render indent unit, checked against `indentChars`. A grammar with indent characters must declare `indent` in its `options:` block, and a missing declaration throws naming the grammar; the unit must be non-empty and made only of those characters. A grammar with none (regex) must not declare one, and gets the empty unit. The unit is the one source of the render default: `renderOptionsRs` emits it into `defaults()`, and the runtime's format extractor compares parsed sources against it.
+The grammar's declared render indent unit, checked against `indentChars`. A grammar with indent characters must declare `indent` in its `options:` block, and a missing declaration throws naming the grammar; the unit must be non-empty and made only of those characters. A grammar with none (regex) must not declare one, and gets the empty unit. The unit is the one source of the render default: `renderOptionsInput` emits it into `defaults()`, and the runtime's format extractor compares parsed sources against it.
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::layoutTokenKindsOf`
 
