@@ -55,11 +55,11 @@ function misfits(grammar: string, map: string, reads: readonly (readonly [name: 
 
 describe('a portable read fits the type its grammar map gives it', () => {
 	it.each([
-		['python', 'PythonMap', python],
-		['rust', 'RustMap', rust],
-		['typescript', 'TypeScriptMap', typescript]
-	] as const)('%s', async (grammar, map, language) => {
-		using engine = await createEngine(language, { api: 'portable' });
+		['python', 'PythonMap', () => createEngine(python, { api: 'portable' })],
+		['rust', 'RustMap', () => createEngine(rust, { api: 'portable' })],
+		['typescript', 'TypeScriptMap', () => createEngine(typescript, { api: 'portable' })]
+	] as const)('%s', async (grammar, map, portable) => {
+		using engine = await portable();
 		const reads = loadCorpusEntries(grammar).flatMap(({ name, source }): (readonly [string, string])[] => {
 			try {
 				return [[name, literalOf(engine.parse(source))]];
