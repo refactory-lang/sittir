@@ -2915,6 +2915,19 @@
 			"name": "content"
 		}
 	],
+	"integer_decimal_imaginary": [
+		{
+			"kind": "slot",
+			"name": "content"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "marker"
+		}
+	],
 	"integer_decimal_long": [
 		{
 			"kind": "slot",

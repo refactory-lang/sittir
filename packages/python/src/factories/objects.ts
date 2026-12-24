@@ -135,7 +135,6 @@ export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_rese
 export const _leafRe_buildFormatSpecifierText = /^(?:(?:[^{}]+))$/u;
 export const _leafRe_buildTypeConversion = /^(?:(?:![a-z]))$/u;
 export const _leafRe_buildIdentifier = /^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
-export const _leafRe_buildIntegerDecimalImaginary = /^(?:[0-9](?:_?[0-9])*_?(?:[jJ]))$/u;
 export const _leafRe_buildIntegerDecimalPlain = /^(?:[0-9](?:_?[0-9])*_?)$/u;
 export const _leafRe_buildLineContinuationNewline = /^(?:\\(?:\r)?\n)$/u;
 export const _leafRe_buildStringFragment = /^(?:(?:[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]+))$/u;
@@ -161,6 +160,8 @@ export const _slotRe_buildIntegerLegacyOctalLong_marker = _slotRe_buildIntegerHe
 export const _slotRe_buildIntegerLegacyOctalPlain_content = _slotRe_buildIntegerLegacyOctalLong_content;
 export const _slotRe_buildIntegerDecimalLong_content = _leafRe_buildIntegerDecimalPlain;
 export const _slotRe_buildIntegerDecimalLong_marker = _slotRe_buildIntegerHexLong_marker;
+export const _slotRe_buildIntegerDecimalImaginary_content = _leafRe_buildIntegerDecimalPlain;
+export const _slotRe_buildIntegerDecimalImaginary_marker = /^(?:j|J)$/u;
 export const _slotRe_buildFloatPoint_integer = _leafRe_buildIntegerDecimalPlain;
 export const _slotRe_buildFloatPoint_fraction = _leafRe_buildIntegerDecimalPlain;
 export const _slotRe_buildFloatPoint_marker = /^(?:e|E)$/u;
@@ -13828,27 +13829,34 @@ export function objectIntegerDecimalLong$with$marker(this: WithMembers, ...args:
 	return callSetter(this, 'marker', args);
 }
 
-export function buildIntegerDecimalImaginary(text: string): LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']> {
-	if (typeof text !== 'string')
-		throw new Error(`integer_decimal_imaginary: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`integer_decimal_imaginary: text must be non-empty`);
-	if (!_leafRe_buildIntegerDecimalImaginary.test(text))
-		throw new Error(`integer_decimal_imaginary: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.IntegerDecimalImaginary as const,
-		text,
-		objectIntegerDecimalImaginary$view
-	) as unknown as LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']>;
-}
-
-export function objectIntegerDecimalImaginary$view(literal: Held, holder: Held): T.IntegerDecimalImaginary.Bound {
-	const handle = holder[HANDLE];
+export function buildIntegerDecimalImaginary<const N extends string | number | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true>)>,
+	options?: T.IntegerDecimalImaginary.Options
+): T.IntegerDecimalImaginary.Bound;
+export function buildIntegerDecimalImaginary(
+	value: Admit<string | number | bigint>,
+	options?: T.IntegerDecimalImaginary.Options
+): T.IntegerDecimalImaginary.Bound {
+	const _content = numberText(10, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`integer_decimal_imaginary.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntegerDecimalImaginary_content.test(_content))
+		throw new Error(`integer_decimal_imaginary.content: text does not match pattern: ${describeValue(_content)}`);
+	const _marker = options?.marker ?? 'j';
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`integer_decimal_imaginary.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildIntegerDecimalImaginary_marker.test(_marker))
+		throw new Error(`integer_decimal_imaginary.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'integer_decimal_imaginary', { content: _content, marker: _marker });
 	const node = {
 		$type: TSKindId.IntegerDecimalImaginary as const,
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
+		_content,
+		_marker,
 		$_layout: undefined,
-		$text: objectText,
+		$with: undefined as unknown as object,
+		content: objectIntegerDecimalImaginary$content,
+		marker: objectIntegerDecimalImaginary$marker,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -13857,10 +13865,47 @@ export function objectIntegerDecimalImaginary$view(literal: Held, holder: Held):
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: value,
+		[OPTIONS]: options,
+		[WITH]: buildIntegerDecimalImaginary$with,
 		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		content: objectIntegerDecimalImaginary$with$content,
+		marker: objectIntegerDecimalImaginary$with$marker,
+		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.IntegerDecimalImaginary.Bound;
+}
+
+function buildIntegerDecimalImaginary$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const value = node[INPUT] as Admit<string | number | bigint>;
+	const options = node[OPTIONS] as T.IntegerDecimalImaginary.Options;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string | number | bigint>) =>
+				rebuilt(node, handle, () => buildIntegerDecimalImaginary(value, options))
+			);
+		case 'marker':
+			return applySetter(args, (spelling: 'j' | 'J') =>
+				rebuilt(node, handle, () => buildIntegerDecimalImaginary(value, { ...options, marker: spelling }))
+			);
+	}
+	throw new Error(`integer_decimal_imaginary has no $with.${setter}`);
+}
+export function objectIntegerDecimalImaginary$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectIntegerDecimalImaginary$marker(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_marker');
+}
+export function objectIntegerDecimalImaginary$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+export function objectIntegerDecimalImaginary$with$marker(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'marker', args);
 }
 
 export function buildIntegerDecimalPlain<const N extends string | number | bigint>(
@@ -19402,7 +19447,7 @@ export type FluentKindMap = {
 	integer_legacy_octal_long: T.IntegerLegacyOctalLong.Bound;
 	integer_legacy_octal_plain: T.IntegerLegacyOctalPlain.Bound;
 	integer_decimal_long: T.IntegerDecimalLong.Bound;
-	integer_decimal_imaginary: T.IntegerDecimalImaginary;
+	integer_decimal_imaginary: T.IntegerDecimalImaginary.Bound;
 	integer_decimal_plain: T.IntegerDecimalPlain;
 	float_point: T.FloatPoint.Bound;
 	float_leading_point: T.FloatLeadingPoint.Bound;

@@ -31155,6 +31155,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
+				| null
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
@@ -35078,7 +35079,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'pattern.element.spread'>
 				| V.Read<TypeScriptMap, 'pattern.expression.assignment', 'assignment_pattern'>
 				| V.Read<TypeScriptMap, 'pattern.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>;
+				| V.Read<TypeScriptMap, 'pattern.expression.collection.object'>
+				| null;
 		};
 		readonly 'pattern.expression.collection.object': {
 			readonly properties:

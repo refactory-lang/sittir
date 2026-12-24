@@ -132,9 +132,17 @@ describe('emitGrammarMap, python', () => {
 
 	it('narrows a slot a form tests by kind to the reads of those kinds', () => {
 		const forms = typeAt(map, 'identifier.qualified', '$forms');
-		expect(forms).toContain('V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified"> }>');
-		expect(forms).toContain('V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified"> | V.Read<PythonMap, "type.expression.instantiation"> |');
+		expect(forms).toContain('V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified", "dotted_name"> }>');
+		expect(forms).toContain('V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified", "member_type"> | V.Read<PythonMap, "type.expression.instantiation"> |');
 		expect(forms).not.toContain('V.Read<PythonMap, "type">');
+	});
+
+	it("reads a path at a slot as the arms the slot's place holds, by their kinds, and states each arm's form once at the path", () => {
+		expect(armsAt(map, 'identifier.qualified', 'qualifier')).toContain('V.Read<PythonMap, "identifier.qualified", "dotted_name"');
+		const arms = typeAt(map, 'identifier.qualified', '$arms');
+		expect(arms).toContain('readonly "dotted_name": V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified", "dotted_name"> }>;');
+		expect(arms).toContain('readonly "member_type": V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified", "member_type"> |');
+		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier">']);
 	});
 
 	it('states no forms where one of the path\'s builds tests nothing a type states', () => {
@@ -170,6 +178,12 @@ describe('emitGrammarMap, typescript', () => {
 	beforeAll(async () => {
 		map = await mapOf('typescript');
 	}, SHARED_HOOK_MS);
+
+	it("reads a list's hole as null where its grammar list takes holes and the vocabulary's slot admits null", () => {
+		expect(armsAt(map, 'expression.collection.list', 'elements')).toContain('null');
+		expect(armsAt(map, 'pattern.expression.collection.list', 'elements')).toContain('null');
+		expect(armsAt(map, 'expression.call', 'arguments')).not.toContain('null');
+	});
 
 	it('registers the unclaimed kinds a read seat holds as their low-level nodes, and admits them by name', () => {
 		expect(armsAt(map, 'clause.extends', 'types')).toEqual(['V.Unmapped<"typescript:extends_clause_single">']);

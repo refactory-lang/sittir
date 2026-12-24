@@ -114,7 +114,7 @@ export function plan(source: VocabularySource): Plan {
 		}
 	}
 
-	const owned = ownership(declarations, features, issues);
+	const owned = ownership(declarations, kinds, features, issues);
 	const lines = new Map([...kinds.keys()].map((path) => [path, lineageOf(path, (at) => kinds.get(at))]));
 	for (const kind of kinds.values()) kinds.set(kind.path, { ...kind, restated: restatedAt(kind.path, lines, declarations) });
 	const flags = new Map([...kinds.keys()].map((path) => [path, flagsOf(path, lines, declarations, owned)] as const));
@@ -256,6 +256,7 @@ function checkedFeatures(source: VocabularySource, issues: string[]): Map<string
 
 function ownership(
 	declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>,
+	kinds: ReadonlyMap<string, Kind>,
 	features: ReadonlyMap<string, Feature>,
 	issues: string[]
 ): Map<string, Map<string, Owned>> {
@@ -278,6 +279,9 @@ function ownership(
 				slots.set(name, { feature: first.by, slot: first.slot });
 				owned.set(path, slots);
 			}
+			const adding = kinds.get(path)?.feature;
+			if (first.gated && !first.slot.optional && !extending(adding, first.by, features))
+				issues.push(`${path}.${name}: required by ${first.by.name}, and ${owner(adding)} adds the kind without extending it`);
 			for (const d of list) {
 				if (d === first) continue;
 				const restates = d.gated && !d.slot.optional && first.slot.optional && d.slot.type === first.slot.type;

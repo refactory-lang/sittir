@@ -42,6 +42,13 @@ export const integerReturned: Returned = 1;
 export const floatReturned: Returned = 1.5;
 export const bigintReturned: Returned = 10n;
 
+type ListElement = NonNullable<V.Read<TypeScriptMap, 'expression.collection.list'>['elements']>[number];
+
+export const listHole: ListElement = null;
+export const listWithHole: V.BuildInput<TypeScriptMap, 'expression.collection.list'>['elements'] = [null, 'a'];
+// @ts-expect-error a call's arguments have no holes
+export const argumentHole: V.BuildInput<TypeScriptMap, 'expression.call'>['arguments'] = [null, 'a'];
+
 type CaseStatements = V.BuildInput<TypeScriptMap, 'clause.case.switch'>['statements'];
 type CaseStatementRead = NonNullable<V.Read<TypeScriptMap, 'clause.case.switch'>['statements']>[number];
 

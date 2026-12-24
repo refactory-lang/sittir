@@ -36,10 +36,11 @@ describe('the nested integer decimal supertype', () => {
 		expect(py.build.primaryExpression.integer('3').$render()).toBe('3');
 	});
 
-	it('spells the long arm\'s marker by its preference when the text leaves it out, and requires the imaginary arm\'s j', () => {
+	it('spells the long and the imaginary arm\'s markers by their preferences when the text leaves them out', () => {
 		expect(py.build.integer.decimal.long('3').$render()).toBe('3L');
 		expect(py.build.integer.decimal.long('3l').$render()).toBe('3l');
-		expect(() => py.build.integer.decimal.imaginary('3')).toThrow(/integer_decimal_imaginary: text does not match pattern/);
+		expect(py.build.integer.decimal.imaginary('3').$render()).toBe('3j');
+		expect(py.build.integer.decimal.imaginary('3J').$render()).toBe('3J');
 	});
 
 	it('reads each arm back as its own kind', () => {

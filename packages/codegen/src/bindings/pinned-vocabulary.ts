@@ -14,7 +14,7 @@ import type {
 	UnionType
 } from '@sittir/typescript';
 import { isNode, parsedTypescript, type Kinds, type Span, type Statement, type TypescriptSource } from './pinned-typescript.ts';
-import { ANY_WITH, type Declared, type FeatureIndex, FLAG, FLAGGED, type DeclaredSlot, type SlotArity, REFINED_BY, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
+import { ANY_WITH, type Declared, type FeatureIndex, FLAG, FLAGGED, GATED, type DeclaredSlot, type SlotArity, REFINED_BY, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
 
 interface Source extends Omit<TypescriptSource, 'spelled'> {
 	readonly text: (item: object | number) => string;
@@ -193,6 +193,7 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 			modifier: isNode(annotation) && annotation.$type === K.Identifier && text(annotation) === FLAG,
 			references: typed === undefined ? [] : references(typed, source),
 			...(typed !== undefined && slotted(typed, source) ? { slotted: true as const } : {}),
+			...(typed !== undefined && slotAdmitsNull(typed, source) ? { admitsNull: true as const } : {}),
 			literals: annotation === undefined ? [] : (stringLiterals(annotation, source) ?? []),
 			...(isNode(annotation) && annotation.$type === K.ObjectType ? { keys: (annotation.members() ?? []).flatMap((key) => (key.$type === K.PropertySignature ? [propertyName(key, source)] : [])) } : {})
 		});
@@ -338,6 +339,20 @@ function genericTypesIn(typed: PropertySignatureType, source: Source): GenericTy
 	if (!isNode(typed)) return [];
 	const below = (engine.query as (node: object) => { readonly $descendants: { ofType(kind: number): Iterable<GenericType.Parsed> } })(typed).$descendants.ofType(K.GenericType);
 	return typed.$type === K.GenericType ? [typed, ...below] : [...below];
+}
+
+type TypeArgument = ReturnType<GenericType.Parsed['typeArguments']>[number];
+
+function admitsNull(type: AliasType | TypeArgument | undefined, source: Source): boolean {
+	const { K, text } = source;
+	if (type === undefined) return false;
+	if (isNode(type) && type.$type === K.UnionType) return admitsNull(type.left(), source) || admitsNull(type.right(), source);
+	if (isNode(type) && type.$type === K.GenericType && text(type.name()) === GATED) return admitsNull(type.typeArguments()[2], source);
+	return ['null', 'unknown'].includes(text(type));
+}
+
+function slotAdmitsNull(typed: PropertySignatureType, source: Source): boolean {
+	return genericTypesIn(typed, source).some((generic) => source.text(generic.name()) === SLOT && admitsNull(generic.typeArguments()[3], source));
 }
 
 function slotted(typed: PropertySignatureType, source: Source): boolean {

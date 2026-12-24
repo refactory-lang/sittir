@@ -6,6 +6,7 @@ export interface PortableEmitSlot {
 	readonly scalars: readonly ('bigint' | 'number' | 'true' | 'false')[];
 	readonly optional: boolean;
 	readonly narrowed: readonly string[];
+	readonly holes?: true;
 }
 
 export interface PortableOwnTextClaim {

@@ -37,6 +37,20 @@ describe('readVocabulary', () => {
 		}
 	});
 
+	it('marks the slots whose declared type admits null: by name, behind a feature, or as unknown', async () => {
+		const vocabulary = await vocabularyIn(
+			'export interface Declaration<G, K = "declaration"> {',
+			'\treadonly $path: K;',
+			"\treadonly named?: Slot<G, K, 'named', V.Expression.Any<G> | null>[];",
+			"\treadonly gated?: Slot<G, K, 'gated', V.Expression.Any<G> | gate.In<G, features.Elisions, null>>[];",
+			"\treadonly open?: Slot<G, K, 'open', unknown>[];",
+			"\treadonly closed?: Slot<G, K, 'closed', V.Literal.Null<G> | gate.In<G, features.Elisions, V.Expression.Any<G>>>[];",
+			"\treadonly null?: Slot<G, K, 'null', V.Expression.Any<G>>;",
+			'}'
+		);
+		expect([...vocabulary.slots('declaration')].flatMap(([name, slot]) => (slot.admitsNull === true ? [name] : []))).toEqual(['named', 'gated', 'open']);
+	});
+
 	it('refuses a kind that restates a slot it does not declare', async () => {
 		await expect(
 			vocabularyIn(

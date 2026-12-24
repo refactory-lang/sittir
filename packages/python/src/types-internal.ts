@@ -13,12 +13,12 @@ import type {
 	IntegerBinaryLong,
 	IntegerBinaryPlain,
 	IntegerDecimalLong,
+	IntegerDecimalImaginary,
 	FloatPoint,
 	FloatLeadingPoint,
 	FloatScientific,
 	LambdaExpression,
 	Identifier,
-	IntegerDecimalImaginary,
 	IntegerDecimalPlain,
 	Pattern,
 	Expression,
@@ -98,7 +98,6 @@ export interface FoldFacts {
 					readonly _: TSKindId.WildcardPattern;
 				};
 				readonly leaf:
-					| IntegerDecimalImaginary
 					| IntegerDecimalPlain
 					| IntegerHexLong
 					| IntegerHexPlain
@@ -107,6 +106,7 @@ export interface FoldFacts {
 					| IntegerBinaryLong
 					| IntegerBinaryPlain
 					| IntegerDecimalLong
+					| IntegerDecimalImaginary
 					| FloatPoint
 					| FloatLeadingPoint
 					| FloatScientific;
@@ -149,7 +149,6 @@ export interface FoldFacts {
 				};
 				readonly leaf:
 					| Identifier
-					| IntegerDecimalImaginary
 					| IntegerDecimalPlain
 					| IntegerHexLong
 					| IntegerHexPlain
@@ -158,6 +157,7 @@ export interface FoldFacts {
 					| IntegerBinaryLong
 					| IntegerBinaryPlain
 					| IntegerDecimalLong
+					| IntegerDecimalImaginary
 					| FloatPoint
 					| FloatLeadingPoint
 					| FloatScientific;

@@ -123,6 +123,7 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 			...set.kinds.flatMap((path) => pathArms(path, set.readers[path])),
 			...set.texts.map(q),
 			...set.scalars,
+			...(set.holes ? ['null'] : []),
 			...set.unmapped.map((name) => `V.Unmapped<${q(name)}>`),
 			...set.raw.flatMap((arm) => lowOf(arm.kind, set))
 		])
@@ -185,6 +186,7 @@ export function mapFormsOf(
 			scalars: [],
 			raw: set.raw.filter((arm) => names.has(arm.kind)),
 			narrowings: set.narrowings,
+			holes: set.holes,
 			readers: Object.fromEntries(Object.entries(set.readers).map(([at, readers]) => [at, readers.filter((reader) => kinds.some((id) => readsId(reader, id)))]))
 		};
 		return { slot: [slot, unionAt(path, slot, tested)] };

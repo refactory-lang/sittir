@@ -92,8 +92,8 @@
 		"importStatement": "forwarded",
 		"integerBinaryLong": "direct",
 		"integerBinaryPlain": "direct",
-		"integerDecimal.imaginary": "text",
 		"integerDecimal.plain": "text",
+		"integerDecimalImaginary": "direct",
 		"integerDecimalLong": "direct",
 		"integerHexLong": "direct",
 		"integerHexPlain": "direct",
@@ -206,6 +206,9 @@
 		],
 		"integerBinaryPlain": [
 			"radixPrefix"
+		],
+		"integerDecimalImaginary": [
+			"marker"
 		],
 		"integerDecimalLong": [
 			"marker"
@@ -31384,10 +31387,18 @@
 			"arms": [
 				{
 					"kind": 99,
-					"builder": "integerDecimal.imaginary",
+					"builder": "integerDecimalImaginary",
+					"numeric": [
+						"content"
+					],
+					"digits": {
+						"base": 10,
+						"affix": ""
+					},
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
+					"scalar": "integer",
 					"when": [
 						{
 							"absent": [],
@@ -31395,9 +31406,16 @@
 								"$value"
 							]
 						}
+					],
+					"options": [
+						"marker"
 					]
 				}
-			]
+			],
+			"builds": {
+				"integer": 99
+			},
+			"scalar": true
 		},
 		"literal.number.integer.octal": {
 			"root": true,

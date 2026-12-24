@@ -76,7 +76,7 @@ const ACCESSORS = feature('methods/accessors', 'export interface Accessors exten
 	}
 	export namespace Method {
 		export interface Getter<G extends GrammarMap> {
-			readonly accessor: 'get';
+			readonly accessor?: 'get';
 		}
 	}
 }
@@ -175,6 +175,36 @@ describe('plan', () => {
 			'Generators restates declaration.function.async, which AsyncAwait owns, and does not extend AsyncAwait'
 		]);
 		expect(await issues({ ...CLEAN, ...generators('export interface Generators extends AsyncAwait {\n\treadonly generators: true;\n}') })).toEqual([]);
+	});
+
+	it('lets a feature require a slot of a kind another adds only when that one extends it', async () => {
+		const strict = (marker: string): Record<string, string> =>
+			feature('strict', marker, {
+				'declaration.ts': `export namespace Declaration {
+	export interface Method<G extends GrammarMap> {
+		readonly body: readonly unknown[];
+	}
+}
+`
+			});
+		const alone = 'export interface Strict {\n\treadonly strict: true;\n}';
+		const required = 'declaration.method.body: required by Strict, and Methods adds the kind without extending it';
+		expect(await issues({ ...CLEAN, ...strict(alone) })).toEqual([required]);
+		expect(await issues({ ...CLEAN, ...strict('export interface Strict extends Methods {\n\treadonly strict: true;\n}') })).toEqual([required]);
+		const extended = Object.fromEntries(Object.entries({ ...CLEAN, ...strict(alone) }).map(([file, text]) => [file, text.replace('export interface Methods {', 'export interface Methods extends Strict {')]));
+		expect(await issues(extended)).toEqual([]);
+	});
+
+	it('refuses a feature that requires a slot of a base kind', async () => {
+		const strict = feature('strict', 'export interface Strict {\n\treadonly strict: true;\n}', {
+			'declaration.ts': `export namespace Declaration {
+	export interface Function<G extends GrammarMap> {
+		readonly body: readonly unknown[];
+	}
+}
+`
+		});
+		expect(await issues({ ...CLEAN, ...strict })).toEqual(['declaration.function.body: required by Strict, and the base adds the kind without extending it']);
 	});
 
 	describe('a sub-kind that redeclares an inherited slot under its own feature', () => {
@@ -706,7 +736,7 @@ describe('the generated files', () => {
 				'\t\t}',
 				'\t\tnamespace Method {',
 				"\t\t\tinterface Getter<G extends GrammarMap, K extends gate.Under<'declaration.method.getter'> = 'declaration.method.getter'> extends methods.Declaration.Method.Getter<G, K> {",
-				"\t\t\t\treadonly accessor: gate.In<G, features.Accessors, accessors.Declaration.Method.Getter<G, K>['accessor']>;",
+				"\t\t\t\treadonly accessor?: gate.In<G, features.Accessors, accessors.Declaration.Method.Getter<G, K>['accessor']>;",
 				'\t\t\t}',
 				'\t\t\ttype Any<G extends GrammarMap> = V.Declaration.Method<G> | V.Declaration.Method.Getter<G>;',
 				'\t\t}',

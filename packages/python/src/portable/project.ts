@@ -309,6 +309,7 @@ const kinds4 = (kind: number): any => {
 		case 96:
 		case 97:
 		case 98:
+		case 99:
 		case 104:
 		case 105:
 		case 106:
@@ -4403,6 +4404,8 @@ const read_content = (node: any): any => {
 			return node.content();
 		case 98:
 			return node.content();
+		case 99:
+			return node.content();
 		case 104:
 			return node.content();
 		case 105:
@@ -4818,6 +4821,8 @@ const open0 = (item: any): any => {
 			return opened(item, item.content(), false, read_content_189);
 		case 98:
 			return opened(item, item.content(), false, read_content_189);
+		case 99:
+			return opened(item, item.content(), false, read_content_189);
 		case 104:
 			return opened(item, item.content(), false, read_content_189);
 		case 105:
@@ -4882,6 +4887,8 @@ const open1 = (item: any): any => {
 		case 97:
 			return opened(item, item.content(), false);
 		case 98:
+			return opened(item, item.content(), false);
+		case 99:
 			return opened(item, item.content(), false);
 		case 104:
 			return opened(item, item.content(), false);
@@ -5056,6 +5063,8 @@ const open4 = (item: any): any => {
 		case 97:
 			return opened(item, item.content(), false);
 		case 98:
+			return opened(item, item.content(), false);
+		case 99:
 			return opened(item, item.content(), false);
 		case 104:
 			return opened(item, item.content(), false);
@@ -5382,6 +5391,8 @@ const open9 = (item: any): any => {
 		case 97:
 			return opened(item, item.content(), false);
 		case 98:
+			return opened(item, item.content(), false);
+		case 99:
 			return opened(item, item.content(), false);
 		case 104:
 			return opened(item, item.content(), false);
@@ -5834,6 +5845,8 @@ const open19 = (item: any): any => {
 			return opened(item, item.content(), false, read_content_189);
 		case 98:
 			return opened(item, item.content(), false, read_content_189);
+		case 99:
+			return opened(item, item.content(), false, read_content_189);
 		case 104:
 			return opened(item, item.content(), false, read_content_189);
 		case 105:
@@ -5898,6 +5911,8 @@ const open20 = (item: any): any => {
 		case 97:
 			return opened(item, item.content(), false);
 		case 98:
+			return opened(item, item.content(), false);
+		case 99:
 			return opened(item, item.content(), false);
 		case 104:
 			return opened(item, item.content(), false);
@@ -6008,6 +6023,8 @@ const open22 = (item: any): any => {
 		case 97:
 			return opened(item, item.content(), false, read_content_189);
 		case 98:
+			return opened(item, item.content(), false, read_content_189);
+		case 99:
 			return opened(item, item.content(), false, read_content_189);
 		case 104:
 			return opened(item, item.content(), false, read_content_189);
@@ -6237,6 +6254,8 @@ const open25 = (item: any): any => {
 			return opened(item, item.content(), false, read_content_189);
 		case 98:
 			return opened(item, item.content(), false, read_content_189);
+		case 99:
+			return opened(item, item.content(), false, read_content_189);
 		case 104:
 			return opened(item, item.content(), false, read_content_189);
 		case 105:
@@ -6374,6 +6393,8 @@ const open26 = (item: any): any => {
 		case 97:
 			return opened(item, item.content(), false, read_content_189);
 		case 98:
+			return opened(item, item.content(), false, read_content_189);
+		case 99:
 			return opened(item, item.content(), false, read_content_189);
 		case 104:
 			return opened(item, item.content(), false, read_content_189);
@@ -6702,6 +6723,8 @@ const open35 = (item: any): any => {
 		case 97:
 			return opened(item, item.content(), false);
 		case 98:
+			return opened(item, item.content(), false);
+		case 99:
 			return opened(item, item.content(), false);
 		case 104:
 			return opened(item, item.content(), false);
@@ -12053,12 +12076,13 @@ const literal_number_integer_imaginary$99 = (
 	_held: any,
 	_placed: any,
 	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
+	_mode: number,
 	_extra?: any
 ): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, true, 'literal.number.integer.imaginary', carried);
-	return spelledText(node, valueText(node, fixedText), mode, true, 'literal.number.integer.imaginary', carried);
+	const node_content = node.content();
+	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 10, '', false);
+	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
+	return { $path: 'literal.number.integer.imaginary', $value: scalar };
 };
 const literal_number_integer_octal$93 = (
 	node: any,

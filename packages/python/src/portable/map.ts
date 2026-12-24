@@ -20455,7 +20455,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.number.integer.big.octal': bigint;
 		readonly 'literal.number.integer.binary': number;
 		readonly 'literal.number.integer.hex': number;
-		readonly 'literal.number.integer.imaginary': string;
+		readonly 'literal.number.integer.imaginary': number;
 		readonly 'literal.number.integer.octal': number;
 		readonly 'literal.string.escape': string;
 		readonly 'literal.string.text': string;

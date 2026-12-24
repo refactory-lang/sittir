@@ -5247,6 +5247,485 @@ type _I40 =
 			readonly $value: number | bigint;
 	  };
 type _I41 =
+	| null
+	| 'import.meta'
+	| 'new.target'
+	| 'super'
+	| 'this'
+	| Text<TypeScriptMap, 'expression.meta'>
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'identifier.receiver'>
+	| Text<TypeScriptMap, 'identifier.super'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| bigint
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<TypeScriptMap, 'element.spread'>, element_spread$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'element.spread', 'spread'>, element_spread$Slots>
+	| TypeScriptMap['nodes']['element.spread']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| TypeScriptMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
+			expression_assignment_compound_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
+			expression_assignment_compound_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
+			expression_assignment_compound_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
+	| TypeScriptMap['nodes']['expression.await']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+			expression_binary_arithmetic_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
+			expression_binary_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
+			expression_binary_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
+			expression_binary_comparison_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
+			expression_binary_comparison_less$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
+			expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
+	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
+	| TypeScriptMap['nodes']['expression.call']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| TypeScriptMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
+	| TypeScriptMap['nodes']['expression.call.template']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
+	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
+	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
+	| TypeScriptMap['nodes']['expression.class']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
+	| TypeScriptMap['nodes']['expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| TypeScriptMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
+	| TypeScriptMap['nodes']['expression.function']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
+	| TypeScriptMap['nodes']['expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| TypeScriptMap['nodes']['expression.lambda']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| TypeScriptMap['nodes']['expression.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| TypeScriptMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
+			expression_unary_bitwise_not$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
+	| TypeScriptMap['nodes']['expression.unary.delete']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| TypeScriptMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| TypeScriptMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| TypeScriptMap['nodes']['expression.unary.plus']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
+	| TypeScriptMap['nodes']['expression.unary.void']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
+	| TypeScriptMap['nodes']['expression.update.decrement']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
+	| TypeScriptMap['nodes']['expression.update.increment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
+	| TypeScriptMap['nodes']['expression.yield']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
+	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.regex'>
+	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
+	| TypeScriptMap['nodes']['literal.regex']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+type _I42 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
 	| ArmInput<
@@ -5379,7 +5858,7 @@ type _I41 =
 	| TypeScriptMap['nodes']['element.spread']
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-type _I42 =
+type _I43 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -5492,7 +5971,7 @@ type _I42 =
 			readonly $value: number | bigint;
 	  }
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I43 =
+type _I44 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -5532,7 +6011,7 @@ type _I43 =
 			readonly $value: number | bigint;
 	  }
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I44 =
+type _I45 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
@@ -5568,7 +6047,7 @@ type _I44 =
 	| TypeScriptMap['nodes']['declaration.parameter.public']
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-type _I45 =
+type _I46 =
 	| 'import'
 	| 'import.meta'
 	| 'new.target'
@@ -5682,7 +6161,7 @@ type _I45 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I46 =
+type _I47 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -5719,7 +6198,7 @@ type _I46 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I47 =
+type _I48 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
@@ -5729,7 +6208,7 @@ type _I47 =
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I48 =
+type _I49 =
 	| Text<TypeScriptMap, 'literal.number.integer'>
 	| bigint
 	| number
@@ -5770,15 +6249,15 @@ type _I48 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I49 =
+type _I50 =
 	| Text<TypeScriptMap, 'literal.regex.flags'>
 	| BuildInput<TypeScriptMap, 'literal.regex.flags'>
 	| TypeScriptMap['nodes']['literal.regex.flags'];
-type _I50 =
+type _I51 =
 	| Text<TypeScriptMap, 'literal.regex.pattern'>
 	| BuildInput<TypeScriptMap, 'literal.regex.pattern'>
 	| TypeScriptMap['nodes']['literal.regex.pattern'];
-type _I51 =
+type _I52 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| BuildInput<TypeScriptMap, 'literal.string.escape'>
 	| TailInput<TypeScriptMap, 'literal.string.escape', 'escape'>
@@ -5786,7 +6265,7 @@ type _I51 =
 	| BuildInput<TypeScriptMap, 'literal.string.text'>
 	| TailInput<TypeScriptMap, 'literal.string.text', 'text'>
 	| TypeScriptMap['nodes']['literal.string.text'];
-type _I52 =
+type _I53 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| ArmInput<PathInput<TypeScriptMap, 'expression.interpolation'>, expression_interpolation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
@@ -5797,7 +6276,7 @@ type _I52 =
 	| BuildInput<TypeScriptMap, 'literal.string.text'>
 	| TailInput<TypeScriptMap, 'literal.string.text', 'text'>
 	| TypeScriptMap['nodes']['literal.string.text'];
-type _I53 =
+type _I54 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -5837,37 +6316,6 @@ type _I53 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I54 =
-	| Text<TypeScriptMap, 'identifier'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
-	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
-	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
-			pattern_expression_collection_list$Slots
-	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
-			pattern_expression_collection_object$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
-			pattern_expression_collection_object$Slots
-	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 type _I55 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
@@ -5884,9 +6332,6 @@ type _I55 =
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
 	| TypeScriptMap['nodes']['literal.null.undefined']
-	| ArmInput<BuildInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
-	| TypeScriptMap['nodes']['pattern.element.spread']
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
@@ -5904,6 +6349,81 @@ type _I55 =
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
 type _I56 =
 	| Text<TypeScriptMap, 'identifier'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
+	| TypeScriptMap['nodes']['expression.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| ArmInput<BuildInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
+			pattern_expression_collection_list$Slots
+	  >
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
+			pattern_expression_collection_object$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
+			pattern_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+type _I57 =
+	| null
+	| Text<TypeScriptMap, 'identifier'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
+	| TypeScriptMap['nodes']['expression.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| ArmInput<BuildInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
+	| TypeScriptMap['nodes']['pattern.element.spread']
+	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.assignment'>, pattern_expression_assignment$238$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'pattern.expression.assignment', 'assignment'>,
+			pattern_expression_assignment$238$Slots
+	  >
+	| TypeScriptMap['nodes']['pattern.expression.assignment']
+	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
+			pattern_expression_collection_list$Slots
+	  >
+	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
+			pattern_expression_collection_object$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
+			pattern_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+type _I58 =
+	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.element.pair'>, pattern_element_pair$Slots>
@@ -5918,14 +6438,14 @@ type _I56 =
 			pattern_expression_assignment$239$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.assignment'];
-type _I57 =
+type _I59 =
 	| BuildInput<TypeScriptMap, 'clause.export'>
 	| TailInput<TypeScriptMap, 'clause.export', 'export'>
 	| TypeScriptMap['nodes']['clause.export']
 	| BuildInput<TypeScriptMap, 'clause.export.namespace'>
 	| TailInput<TypeScriptMap, 'clause.export.namespace', 'namespace'>
 	| TypeScriptMap['nodes']['clause.export.namespace'];
-type _I58 =
+type _I60 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -5977,7 +6497,7 @@ type _I58 =
 			declaration_variable_reassignable_function_scoped$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped'];
-type _I59 =
+type _I61 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -5993,10 +6513,10 @@ type _I59 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface'];
-type _I60 =
+type _I62 =
 	| ArmInput<PathInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| TypeScriptMap['nodes']['expression.parenthesized'];
-type _I61 =
+type _I63 =
 	| ArmInput<BuildInput<TypeScriptMap, 'clause.import.attributes'>, clause_import_attributes$202$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'clause.import.attributes', 'attributes'>, clause_import_attributes$202$Slots>
 	| TypeScriptMap['nodes']['clause.import.attributes']
@@ -6006,8 +6526,8 @@ type _I61 =
 			clause_import_attributes_legacy$Slots
 	  >
 	| TypeScriptMap['nodes']['clause.import.attributes.legacy'];
-type _I62 = PathInput<TypeScriptMap, 'declaration.import.clause'> | TypeScriptMap['nodes']['declaration.import.clause'];
-type _I63 =
+type _I64 = PathInput<TypeScriptMap, 'declaration.import.clause'> | TypeScriptMap['nodes']['declaration.import.clause'];
+type _I65 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -6538,7 +7058,7 @@ type _I63 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I64 =
+type _I66 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -7018,7 +7538,7 @@ type _I64 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I65 =
+type _I67 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -7525,7 +8045,7 @@ type _I65 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I66 =
+type _I68 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable'>, declaration_variable$445$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$445$Slots>
@@ -7586,7 +8106,7 @@ type _I66 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I67 =
+type _I69 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -8138,13 +8658,13 @@ type _I67 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I68 =
+type _I70 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
 	| TypeScriptMap['nodes']['clause.case.switch'];
-type _I69 =
+type _I71 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.catch'>, clause_catch$Slots>
 	| TypeScriptMap['nodes']['clause.catch'];
-type _I70 =
+type _I72 =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -8326,7 +8846,7 @@ type _I70 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I71 =
+type _I73 =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -8514,10 +9034,10 @@ type _I71 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I72 =
+type _I74 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.import.attributes'>, clause_import_attributes$389$Slots>
 	| TypeScriptMap['nodes']['clause.import.attributes'];
-type _I73 =
+type _I75 =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -8687,9 +9207,9 @@ type _I73 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I74 = '|}' | '}';
-type _I75 = '{' | '{|';
-type _I76 =
+type _I76 = '|}' | '}';
+type _I77 = '{' | '{|';
+type _I78 =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -8912,7 +9432,7 @@ type _I76 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I77 =
+type _I79 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
@@ -8928,10 +9448,10 @@ type _I77 =
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
 	| TypeScriptMap['nodes']['type.expression.call.import']
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I78 =
+type _I80 =
 	| ArmInput<PathInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$393$Slots>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter'];
-type _I79 =
+type _I81 =
 	| 'any'
 	| 'boolean'
 	| 'never'
@@ -8957,7 +9477,7 @@ type _I79 =
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-type _I80 =
+type _I82 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| ArmInput<PathInput<TypeScriptMap, 'element.template.substitution'>, element_template_substitution$Slots>
 	| ArmInput<
@@ -132135,7 +132655,7 @@ const expression_class$243_typeParameters$item = (value: expression_class$Slots[
 	}
 	return declaration_type_parameter$360(value);
 };
-type expression_collection_list$240_elements$Item = _I0;
+type expression_collection_list$240_elements$Item = _I41;
 const expression_collection_list$240_elements = (value: expression_collection_list$Slots['elements']) => {
 	if (value === null) return null;
 	if (typeof value === 'string') {
@@ -132496,7 +133016,7 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 			return unbuilt('expression.collection.list.elements', value);
 	}
 };
-type expression_collection_object$236_properties$Item = _I41;
+type expression_collection_object$236_properties$Item = _I42;
 const expression_collection_object$236_properties = (value: expression_collection_object$Slots['properties']) => {
 	if (typeof value === 'string') {
 		if (
@@ -135748,7 +136268,7 @@ const expression_function$248_typeParameters$item = (value: expression_function$
 	}
 	return declaration_type_parameter$360(value);
 };
-type expression_instantiation$305_function$Item = _I42;
+type expression_instantiation$305_function$Item = _I43;
 const expression_instantiation$305_function = (value: expression_instantiation$Slots['function']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -136148,7 +136668,7 @@ const expression_instantiation$305_typeArguments$item = (value: expression_insta
 			return unbuilt('expression.instantiation.typeArguments', value);
 	}
 };
-type expression_instantiation$347_function$Item = _I43;
+type expression_instantiation$347_function$Item = _I44;
 const expression_instantiation$347_function = (value: expression_instantiation$347$Slots['function']) => {
 	if (typeof value === 'string') {
 		if (
@@ -137125,7 +137645,7 @@ const expression_lambda$250_body = (value: expression_lambda$Slots['body']) => {
 			return unbuilt('expression.lambda.body', value);
 	}
 };
-type expression_lambda$250_parameters$Item = _I44;
+type expression_lambda$250_parameters$Item = _I45;
 const expression_lambda$250_parameters = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (
@@ -137162,7 +137682,7 @@ const expression_lambda$250_parameters = (value: expression_lambda$Slots['parame
 			return unbuilt('expression.lambda.parameters', value);
 	}
 };
-type expression_lambda$250_parameters$1$Item = _I44;
+type expression_lambda$250_parameters$1$Item = _I45;
 const expression_lambda$250_parameters$1 = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.lambda.parameters', value);
@@ -138107,7 +138627,7 @@ const expression_lambda$250_typeParameters$item = (value: expression_lambda$Slot
 	}
 	return declaration_type_parameter$360(value);
 };
-type expression_member$257_object$Item = _I45;
+type expression_member$257_object$Item = _I46;
 const expression_member$257_object = (value: expression_member$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -138900,7 +139420,7 @@ const expression_parenthesized$417_type = (value: expression_parenthesized$Slots
 			return unbuilt('expression.parenthesized.type', value);
 	}
 };
-type expression_parenthesized$418_expression$Item = _I46;
+type expression_parenthesized$418_expression$Item = _I47;
 const expression_parenthesized$418_expression = (value: expression_parenthesized$Slots['expression']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.parenthesized.expression', value);
@@ -138926,7 +139446,7 @@ const expression_parenthesized$418_expression = (value: expression_parenthesized
 			return unbuilt('expression.parenthesized.expression', value);
 	}
 };
-type expression_parenthesized$418_expression$kind$Item = _I46;
+type expression_parenthesized$418_expression$kind$Item = _I47;
 const expression_parenthesized$418_expression$kind = (
 	value: expression_parenthesized$Slots['expression']
 ): number | undefined => {
@@ -145164,7 +145684,7 @@ const identifier_qualified$242_name = (value: identifier_qualified$242_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$242_qualifier$Item = _I47;
+type identifier_qualified$242_qualifier$Item = _I48;
 const identifier_qualified$242_qualifier = (value: identifier_qualified$242_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -145218,7 +145738,7 @@ const identifier_qualified$315_name = (value: identifier_qualified$315_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$315_qualifier$Item = _I47;
+type identifier_qualified$315_qualifier$Item = _I48;
 const identifier_qualified$315_qualifier = (value: identifier_qualified$315_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -145272,7 +145792,7 @@ const identifier_qualified$345_name = (value: identifier_qualified$345_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$345_qualifier$Item = _I47;
+type identifier_qualified$345_qualifier$Item = _I48;
 const identifier_qualified$345_qualifier = (value: identifier_qualified$345_qualifier$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -145336,7 +145856,7 @@ const identifier_qualified$470_name = (value: identifier_qualified$470_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$470_qualifier$Item = _I47;
+type identifier_qualified$470_qualifier$Item = _I48;
 const identifier_qualified$470_qualifier = (value: identifier_qualified$470_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -145390,7 +145910,7 @@ const identifier_qualified$471_name = (value: identifier_qualified$471_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$471_qualifier$Item = _I47;
+type identifier_qualified$471_qualifier$Item = _I48;
 const identifier_qualified$471_qualifier = (value: identifier_qualified$471_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -145419,7 +145939,7 @@ const identifier_qualified$471_qualifier = (value: identifier_qualified$471_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type literal_number_negative$402$351_value$Item = _I48;
+type literal_number_negative$402$351_value$Item = _I49;
 const literal_number_negative$402$351_value = (value: literal_number_negative$402$351_value$Item) => {
 	if (typeof value === 'string') {
 		return untexted('literal.number.negative.value', value);
@@ -145486,7 +146006,7 @@ const literal_number_negative$402$351_value = (value: literal_number_negative$40
 			return unbuilt('literal.number.negative.value', value);
 	}
 };
-type literal_regex$274_flags$Item = _I49;
+type literal_regex$274_flags$Item = _I50;
 const literal_regex$274_flags = (value: literal_regex$274_flags$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[a-z]+))$/u.test(value)) return b.regexFlags(value);
@@ -145506,7 +146026,7 @@ const literal_regex$274_flags = (value: literal_regex$274_flags$Item) => {
 			return unbuilt('literal.regex.flags', value);
 	}
 };
-type literal_regex$274_pattern$Item = _I50;
+type literal_regex$274_pattern$Item = _I51;
 const literal_regex$274_pattern = (value: literal_regex$274_pattern$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:\[(?:(?:\\(?:[^\x0A])|(?:[^\]\n\\])))*\]|\\(?:[^\x0A])|(?:[^/\\[\n])))+)$/u.test(value))
@@ -145527,7 +146047,7 @@ const literal_regex$274_pattern = (value: literal_regex$274_pattern$Item) => {
 			return unbuilt('literal.regex.pattern', value);
 	}
 };
-type literal_string$425_elements$Item = _I51;
+type literal_string$425_elements$Item = _I52;
 const literal_string$425_elements = (value: literal_string$425_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\\r\n]+))$/u.test(value)) return b.unescapedDoubleStringFragment(value);
@@ -145551,7 +146071,7 @@ const literal_string$425_elements = (value: literal_string$425_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string$426_elements$Item = _I51;
+type literal_string$426_elements$Item = _I52;
 const literal_string$426_elements = (value: literal_string$426_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^'\\\r\n]+))$/u.test(value)) return b.unescapedSingleStringFragment(value);
@@ -145575,7 +146095,7 @@ const literal_string$426_elements = (value: literal_string$426_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_interpolated$272_elements$Item = _I52;
+type literal_string_interpolated$272_elements$Item = _I53;
 const literal_string_interpolated$272_elements = (value: literal_string_interpolated$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u.test(value)) return b.templateChars(value);
@@ -145997,7 +146517,7 @@ const pattern_element_pair$292_key$computedPropertyName = (value: string) => {
 			);
 	}
 };
-type pattern_element_pair$292_value$Item = _I53;
+type pattern_element_pair$292_value$Item = _I54;
 const pattern_element_pair$292_value = (value: pattern_element_pair$Slots['value']) => {
 	if (typeof value === 'string') {
 		if (
@@ -146054,7 +146574,7 @@ const pattern_element_pair$292_value = (value: pattern_element_pair$Slots['value
 			return unbuilt('pattern.element.pair.value', value);
 	}
 };
-type pattern_element_spread$289_pattern$Item = _I54;
+type pattern_element_spread$289_pattern$Item = _I55;
 const pattern_element_spread$289_pattern = (value: pattern_element_spread$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (
@@ -146459,7 +146979,7 @@ const pattern_expression_assignment$238_default = (value: pattern_expression_ass
 			return unbuilt('pattern.expression.assignment.default', value);
 	}
 };
-type pattern_expression_assignment$238_name$Item = _I55;
+type pattern_expression_assignment$238_name$Item = _I56;
 const pattern_expression_assignment$238_name = (value: pattern_expression_assignment$238$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -146901,7 +147421,7 @@ const pattern_expression_assignment$239_name = (value: pattern_expression_assign
 			return unbuilt('pattern.expression.assignment.name', value);
 	}
 };
-type pattern_expression_collection_list$241_elements$Item = _I53;
+type pattern_expression_collection_list$241_elements$Item = _I57;
 const pattern_expression_collection_list$241_elements = (
 	value: pattern_expression_collection_list$Slots['elements']
 ) => {
@@ -146961,7 +147481,7 @@ const pattern_expression_collection_list$241_elements = (
 			return unbuilt('pattern.expression.collection.list.elements', value);
 	}
 };
-type pattern_expression_collection_object$237_properties$Item = _I56;
+type pattern_expression_collection_object$237_properties$Item = _I58;
 const pattern_expression_collection_object$237_properties = (
 	value: pattern_expression_collection_object$Slots['properties']
 ) => {
@@ -148098,7 +148618,7 @@ const statement_export$421_name = (value: statement_export$421_name$Item) => {
 			return unbuilt('statement.export.name', value);
 	}
 };
-type statement_export$432_exportClause$Item = _I57;
+type statement_export$432_exportClause$Item = _I59;
 const statement_export$432_exportClause = (value: statement_export$432_exportClause$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.exportClause', value);
@@ -148121,7 +148641,7 @@ const statement_export$432_exportClause = (value: statement_export$432_exportCla
 			return unbuilt('statement.export.exportClause', value);
 	}
 };
-type statement_export$432_exportClause$1$Item = _I57;
+type statement_export$432_exportClause$1$Item = _I59;
 const statement_export$432_exportClause$1 = (value: statement_export$432_exportClause$1$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.exportClause', value);
@@ -148190,7 +148710,7 @@ const statement_export$433_attributes = (value: statement_export$Slots['attribut
 	}
 	return attribute$283(value);
 };
-type statement_export$433_declaration$Item = _I58;
+type statement_export$433_declaration$Item = _I60;
 const statement_export$433_declaration = (value: statement_export$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.declaration', value);
@@ -148354,7 +148874,7 @@ const statement_export_default$433_attributes = (value: statement_export_default
 	}
 	return attribute$283(value);
 };
-type statement_export_default$433_declaration$Item = _I59;
+type statement_export_default$433_declaration$Item = _I61;
 const statement_export_default$433_declaration = (value: statement_export_default$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.default.declaration', value);
@@ -149409,7 +149929,7 @@ const statement_if$211_alternative$only = (
 			return undefined;
 	}
 };
-type statement_if$211_condition$Item = _I60;
+type statement_if$211_condition$Item = _I62;
 const statement_if$211_condition = (value: statement_if$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.if.condition', value);
@@ -150071,7 +150591,7 @@ const statement_if$211_statements = (value: statement_if$Slots['statements']) =>
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_import$196_attributes$Item = _I61;
+type statement_import$196_attributes$Item = _I63;
 const statement_import$196_attributes = (value: statement_import$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.attributes', value);
@@ -150094,7 +150614,7 @@ const statement_import$196_attributes = (value: statement_import$Slots['attribut
 			return unbuilt('statement.import.attributes', value);
 	}
 };
-type statement_import$196_importClause$Item = _I62;
+type statement_import$196_importClause$Item = _I64;
 const statement_import$196_importClause = (value: statement_import$196_importClause$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.importClause', value);
@@ -150140,7 +150660,7 @@ const statement_import$196_module$1 = (value: statement_import$196_module$1$Item
 		return literal_string$425(value);
 	return literal_string$426(value);
 };
-type statement_labeled$226_body$Item = _I63;
+type statement_labeled$226_body$Item = _I65;
 const statement_labeled$226_body = (value: statement_labeled$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -150630,7 +151150,7 @@ const statement_labeled$226_label = (value: statement_labeled$226_label$Item) =>
 			return unbuilt('statement.labeled.label', value);
 	}
 };
-type statement_loop_counted$213_condition$Item = _I64;
+type statement_loop_counted$213_condition$Item = _I66;
 const statement_loop_counted$213_condition = (value: statement_loop_counted$Slots['condition']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -151352,7 +151872,7 @@ const statement_loop_counted$213_increment = (value: statement_loop_counted$Slot
 			return unbuilt('statement.loop.counted.increment', value);
 	}
 };
-type statement_loop_counted$213_initializer$Item = _I65;
+type statement_loop_counted$213_initializer$Item = _I67;
 const statement_loop_counted$213_initializer = (value: statement_loop_counted$Slots['initializer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -152405,7 +152925,7 @@ const statement_loop_counted$213_statements = (value: statement_loop_counted$Slo
 			return unbuilt('statement.loop.counted.statements', value);
 	}
 };
-type statement_loop_do_while$217_condition$Item = _I60;
+type statement_loop_do_while$217_condition$Item = _I62;
 const statement_loop_do_while$217_condition = (value: statement_loop_do_while$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.do_while.condition', value);
@@ -154118,7 +154638,7 @@ const statement_loop_for_each$214_statements = (value: statement_loop_for_each$S
 			return unbuilt('statement.loop.for_each.statements', value);
 	}
 };
-type statement_loop_for_each$214_target$Item = _I66;
+type statement_loop_for_each$214_target$Item = _I68;
 const statement_loop_for_each$214_target = (value: statement_loop_for_each$Slots['target']) => {
 	if (typeof value === 'string') {
 		if (
@@ -155231,7 +155751,7 @@ const statement_loop_for_each_enumerate$214_statements = (
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 	}
 };
-type statement_loop_for_each_enumerate$214_target$Item = _I66;
+type statement_loop_for_each_enumerate$214_target$Item = _I68;
 const statement_loop_for_each_enumerate$214_target = (value: statement_loop_for_each_enumerate$Slots['target']) => {
 	if (typeof value === 'string') {
 		if (
@@ -155316,7 +155836,7 @@ const statement_loop_for_each_enumerate$214_target = (value: statement_loop_for_
 			return unbuilt('statement.loop.for_each.enumerate.target', value);
 	}
 };
-type statement_loop_while$216_condition$Item = _I60;
+type statement_loop_while$216_condition$Item = _I62;
 const statement_loop_while$216_condition = (value: statement_loop_while$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.while.condition', value);
@@ -156363,7 +156883,7 @@ const statement_return$223_expression = (value: statement_return$Slots['expressi
 			return unbuilt('statement.return.expression', value);
 	}
 };
-type statement_scope$219_body$Item = _I67;
+type statement_scope$219_body$Item = _I69;
 const statement_scope$219_body = (value: statement_scope$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -156853,7 +157373,7 @@ const statement_scope$219_body = (value: statement_scope$Slots['body']) => {
 			return unbuilt('statement.scope.body', value);
 	}
 };
-type statement_scope$219_object$Item = _I60;
+type statement_scope$219_object$Item = _I62;
 const statement_scope$219_object = (value: statement_scope$Slots['object']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.scope.object', value);
@@ -156874,7 +157394,7 @@ const statement_scope$219_object = (value: statement_scope$Slots['object']) => {
 		return expression_parenthesized$418(value);
 	return expression_parenthesized$417(value);
 };
-type statement_switch$212_cases$item$Item = _I68;
+type statement_switch$212_cases$item$Item = _I70;
 const statement_switch$212_cases$item = (value: statement_switch$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.cases', value);
@@ -156889,7 +157409,7 @@ const statement_switch$212_cases$item = (value: statement_switch$Slots['cases'])
 	if (spelledValueIs(value.labels, 'default', true)) return clause_case_switch$229(value);
 	return clause_case_switch$228(value);
 };
-type statement_switch$212_value$Item = _I60;
+type statement_switch$212_value$Item = _I62;
 const statement_switch$212_value = (value: statement_switch$Slots['value']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.value', value);
@@ -157911,7 +158431,7 @@ const statement_try$218_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return unbuilt('statement.try.finalizer', value);
 	}
 };
-type statement_try$218_handlers$Item = _I69;
+type statement_try$218_handlers$Item = _I71;
 const statement_try$218_handlers = (value: statement_try$Slots['handlers']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.try.handlers', value);
@@ -159072,7 +159592,7 @@ const type_declaration_type_parameter$393_name = (value: type_declaration_type_p
 			return unbuilt('type.declaration.type_parameter.name', value);
 	}
 };
-type type_expression_binary_logical_and$451_types$Item = _I70;
+type type_expression_binary_logical_and$451_types$Item = _I72;
 const type_expression_binary_logical_and$451_types = (value: type_expression_binary_logical_and$Slots['types']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -159281,7 +159801,7 @@ const type_expression_binary_logical_and$451_types = (value: type_expression_bin
 			return unbuilt('type.expression.binary.logical.and.types', value);
 	}
 };
-type type_expression_binary_logical_or$449_types$Item = _I71;
+type type_expression_binary_logical_or$449_types$Item = _I73;
 const type_expression_binary_logical_or$449_types = (value: type_expression_binary_logical_or$Slots['types']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -159493,7 +160013,7 @@ const type_expression_binary_logical_or$449_types = (value: type_expression_bina
 			return unbuilt('type.expression.binary.logical.or.types', value);
 	}
 };
-type type_expression_call_import$392_attributes$Item = _I72;
+type type_expression_call_import$392_attributes$Item = _I74;
 const type_expression_call_import$392_attributes = (value: type_expression_call_import$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.call.import.attributes', value);
@@ -159778,7 +160298,7 @@ const type_expression_call_import$392_typeArguments$item = (
 			return unbuilt('type.expression.call.import.typeArguments', value);
 	}
 };
-type type_expression_collection_list$365_element$Item = _I73;
+type type_expression_collection_list$365_element$Item = _I75;
 const type_expression_collection_list$365_element = (value: type_expression_collection_list$Slots['element']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -159981,7 +160501,7 @@ const type_expression_collection_list$365_element = (value: type_expression_coll
 			return unbuilt('type.expression.collection.list.element', value);
 	}
 };
-type type_expression_collection_object$356_closing$Item = _I74;
+type type_expression_collection_object$356_closing$Item = _I76;
 const type_expression_collection_object$356_closing = (value: type_expression_collection_object$356_closing$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -160125,7 +160645,7 @@ const type_expression_collection_object$356_members$item = (
 			return unbuilt('type.expression.collection.object.members', value);
 	}
 };
-type type_expression_collection_object$356_opening$Item = _I75;
+type type_expression_collection_object$356_opening$Item = _I77;
 const type_expression_collection_object$356_opening = (value: type_expression_collection_object$356_opening$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -160146,7 +160666,7 @@ const type_expression_collection_object$356_opening = (value: type_expression_co
 	}
 	throw new Error('type.expression.collection.object.opening takes no structure');
 };
-type type_expression_collection_tuple$366_elements$Item = _I76;
+type type_expression_collection_tuple$366_elements$Item = _I78;
 const type_expression_collection_tuple$366_elements = (value: type_expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -162721,7 +163241,7 @@ const type_expression_subscript$350_indexType = (value: type_expression_subscrip
 			return unbuilt('type.expression.subscript.indexType', value);
 	}
 };
-type type_expression_subscript$350_objectType$Item = _I73;
+type type_expression_subscript$350_objectType$Item = _I75;
 const type_expression_subscript$350_objectType = (value: type_expression_subscript$Slots['objectType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -162924,7 +163444,7 @@ const type_expression_subscript$350_objectType = (value: type_expression_subscri
 			return unbuilt('type.expression.subscript.objectType', value);
 	}
 };
-type type_expression_unary_keyof$349_type$Item = _I70;
+type type_expression_unary_keyof$349_type$Item = _I72;
 const type_expression_unary_keyof$349_type = (value: type_expression_unary_keyof$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -163133,7 +163653,7 @@ const type_expression_unary_keyof$349_type = (value: type_expression_unary_keyof
 			return unbuilt('type.expression.unary.keyof.type', value);
 	}
 };
-type type_expression_unary_readonly$367_type$Item = _I70;
+type type_expression_unary_readonly$367_type$Item = _I72;
 const type_expression_unary_readonly$367_type = (value: type_expression_unary_readonly$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -163342,7 +163862,7 @@ const type_expression_unary_readonly$367_type = (value: type_expression_unary_re
 			return unbuilt('type.expression.unary.readonly.type', value);
 	}
 };
-type type_expression_unary_typeof$348_expression$Item = _I77;
+type type_expression_unary_typeof$348_expression$Item = _I79;
 const type_expression_unary_typeof$348_expression = (value: type_expression_unary_typeof$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -163834,7 +164354,7 @@ const type_mapped$397_type = (value: type_mapped$Slots['type']) => {
 			return unbuilt('type.mapped.type', value);
 	}
 };
-type type_mapped$397_typeParameter$Item = _I78;
+type type_mapped$397_typeParameter$Item = _I80;
 const type_mapped$397_typeParameter = (value: type_mapped$Slots['typeParameter']) => {
 	if (typeof value === 'string') {
 		return untexted('type.mapped.typeParameter', value);
@@ -164296,7 +164816,7 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$Slots['type']) 
 			return unbuilt('type.mapped.mutable.type', value);
 	}
 };
-type type_mapped_mutable$397_typeParameter$Item = _I78;
+type type_mapped_mutable$397_typeParameter$Item = _I80;
 const type_mapped_mutable$397_typeParameter = (value: type_mapped_mutable$Slots['typeParameter']) => {
 	if (typeof value === 'string') {
 		return untexted('type.mapped.mutable.typeParameter', value);
@@ -164758,7 +165278,7 @@ const type_mapped_mutable_optional$397_type = (value: type_mapped_mutable_option
 			return unbuilt('type.mapped.mutable.optional.type', value);
 	}
 };
-type type_mapped_mutable_optional$397_typeParameter$Item = _I78;
+type type_mapped_mutable_optional$397_typeParameter$Item = _I80;
 const type_mapped_mutable_optional$397_typeParameter = (value: type_mapped_mutable_optional$Slots['typeParameter']) => {
 	if (typeof value === 'string') {
 		return untexted('type.mapped.mutable.optional.typeParameter', value);
@@ -165220,7 +165740,7 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 			return unbuilt('type.mapped.mutable.required.type', value);
 	}
 };
-type type_mapped_mutable_required$397_typeParameter$Item = _I78;
+type type_mapped_mutable_required$397_typeParameter$Item = _I80;
 const type_mapped_mutable_required$397_typeParameter = (value: type_mapped_mutable_required$Slots['typeParameter']) => {
 	if (typeof value === 'string') {
 		return untexted('type.mapped.mutable.required.typeParameter', value);
@@ -165682,7 +166202,7 @@ const type_mapped_optional$397_type = (value: type_mapped_optional$Slots['type']
 			return unbuilt('type.mapped.optional.type', value);
 	}
 };
-type type_mapped_optional$397_typeParameter$Item = _I78;
+type type_mapped_optional$397_typeParameter$Item = _I80;
 const type_mapped_optional$397_typeParameter = (value: type_mapped_optional$Slots['typeParameter']) => {
 	if (typeof value === 'string') {
 		return untexted('type.mapped.optional.typeParameter', value);
@@ -166144,7 +166664,7 @@ const type_mapped_readonly$397_type = (value: type_mapped_readonly$Slots['type']
 			return unbuilt('type.mapped.readonly.type', value);
 	}
 };
-type type_mapped_readonly$397_typeParameter$Item = _I78;
+type type_mapped_readonly$397_typeParameter$Item = _I80;
 const type_mapped_readonly$397_typeParameter = (value: type_mapped_readonly$Slots['typeParameter']) => {
 	if (typeof value === 'string') {
 		return untexted('type.mapped.readonly.typeParameter', value);
@@ -166606,7 +167126,7 @@ const type_mapped_readonly_optional$397_type = (value: type_mapped_readonly_opti
 			return unbuilt('type.mapped.readonly.optional.type', value);
 	}
 };
-type type_mapped_readonly_optional$397_typeParameter$Item = _I78;
+type type_mapped_readonly_optional$397_typeParameter$Item = _I80;
 const type_mapped_readonly_optional$397_typeParameter = (
 	value: type_mapped_readonly_optional$Slots['typeParameter']
 ) => {
@@ -167070,7 +167590,7 @@ const type_mapped_readonly_required$397_type = (value: type_mapped_readonly_requ
 			return unbuilt('type.mapped.readonly.required.type', value);
 	}
 };
-type type_mapped_readonly_required$397_typeParameter$Item = _I78;
+type type_mapped_readonly_required$397_typeParameter$Item = _I80;
 const type_mapped_readonly_required$397_typeParameter = (
 	value: type_mapped_readonly_required$Slots['typeParameter']
 ) => {
@@ -167534,7 +168054,7 @@ const type_mapped_required$397_type = (value: type_mapped_required$Slots['type']
 			return unbuilt('type.mapped.required.type', value);
 	}
 };
-type type_mapped_required$397_typeParameter$Item = _I78;
+type type_mapped_required$397_typeParameter$Item = _I80;
 const type_mapped_required$397_typeParameter = (value: type_mapped_required$Slots['typeParameter']) => {
 	if (typeof value === 'string') {
 		return untexted('type.mapped.required.typeParameter', value);
@@ -167772,7 +168292,7 @@ const type_optional$333_type = (value: type_optional$Slots['type']) => {
 			return unbuilt('type.optional.type', value);
 	}
 };
-type type_predicate$328_parameter$Item = _I79;
+type type_predicate$328_parameter$Item = _I81;
 const type_predicate$328_parameter = (value: type_predicate$328_parameter$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -167805,7 +168325,7 @@ const type_predicate$328_parameter = (value: type_predicate$328_parameter$Item) 
 			return unbuilt('type.predicate.parameter', value);
 	}
 };
-type type_predicate$328_parameter$1$Item = _I79;
+type type_predicate$328_parameter$1$Item = _I81;
 const type_predicate$328_parameter$1 = (value: type_predicate$328_parameter$1$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -168120,7 +168640,7 @@ const type_predicate$328_type = (value: type_predicate$Slots['type']) => {
 			return unbuilt('type.predicate.type', value);
 	}
 };
-type type_predicate$343_parameter$Item = _I79;
+type type_predicate$343_parameter$Item = _I81;
 const type_predicate$343_parameter = (value: type_predicate$343_parameter$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -168659,7 +169179,7 @@ const type_rest$334_type = (value: type_rest$Slots['type']) => {
 			return unbuilt('type.rest.type', value);
 	}
 };
-type type_template$339_elements$Item = _I80;
+type type_template$339_elements$Item = _I82;
 const type_template$339_elements = (value: type_template$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u.test(value)) return b.templateChars(value);

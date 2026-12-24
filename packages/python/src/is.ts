@@ -2935,6 +2935,22 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.IntegerDecimalLong;
 	};
+	integerDecimalImaginary<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.IntegerDecimalImaginary;
+	};
 	floatPoint<
 		T extends
 			| {
@@ -6671,6 +6687,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		integerLegacyOctalLong: _kind_IntegerLegacyOctalLong_guard,
 		integerLegacyOctalPlain: _kind_IntegerLegacyOctalPlain_guard,
 		integerDecimalLong: _kind_IntegerDecimalLong_guard,
+		integerDecimalImaginary: _kind_IntegerDecimalImaginary_guard,
 		floatPoint: _kind_FloatPoint_guard,
 		floatLeadingPoint: _kind_FloatLeadingPoint_guard,
 		floatScientific: _kind_FloatScientific_guard,

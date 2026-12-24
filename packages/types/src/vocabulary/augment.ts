@@ -5248,13 +5248,7 @@ declare module './modifier.ts' {
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'modifier.visibility.public.restricted'> = 'modifier.visibility.public.restricted'
-				> extends moduleVisibility.Modifier.Visibility.Public.Restricted<G, K> {
-					readonly path: gate.In<
-						G,
-						features.ScopedVisibility,
-						scopedVisibility.Modifier.Visibility.Public.Restricted<G, K>['path']
-					>;
-				}
+				> extends scopedVisibility.Modifier.Visibility.Public.Restricted<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Modifier.Visibility.Public<G>
 					| V.Modifier.Visibility.Public.Internal<G>
@@ -5322,7 +5316,7 @@ declare module './pattern.ts' {
 					features.PatternMatching,
 					patternMatching.Pattern.Declaration.Variable<G, K>['pattern']
 				>;
-				readonly type: gate.In<
+				readonly type?: gate.In<
 					G,
 					features.DeclarationPatterns,
 					declarationPatterns.Pattern.Declaration.Variable<G, K>['type']
@@ -5974,13 +5968,7 @@ declare module './type.ts' {
 		interface Constrained<
 			G extends GrammarMap,
 			K extends gate.Under<'type.constrained'> = 'type.constrained'
-		> extends pythonTypeForms.Type.Constrained<G, K> {
-			readonly constraint: gate.In<
-				G,
-				features.ConstrainedTypeParameters,
-				constrainedTypeParameters.Type.Constrained<G, K>['constraint']
-			>;
-		}
+		> extends constrainedTypeParameters.Type.Constrained<G, K> {}
 		namespace Declaration {
 			interface Interface<
 				G extends GrammarMap,
@@ -8008,7 +7996,7 @@ declare module './map.ts' {
 		>;
 		readonly 'modifier.visibility.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Modifier.Visibility.Public.Restricted<G>
 		>;
 		readonly pattern: V.Pattern<G>;
@@ -8185,7 +8173,7 @@ declare module './map.ts' {
 		readonly 'type.channel': gate.In<G, features.GoTypes, V.Type.Channel<G>>;
 		readonly 'type.channel.receive_only': gate.In<G, features.GoTypes, V.Type.Channel.ReceiveOnly<G>>;
 		readonly 'type.channel.send_only': gate.In<G, features.GoTypes, V.Type.Channel.SendOnly<G>>;
-		readonly 'type.constrained': gate.In<G, features.PythonTypeForms, V.Type.Constrained<G>>;
+		readonly 'type.constrained': gate.In<G, features.ConstrainedTypeParameters, V.Type.Constrained<G>>;
 		readonly 'type.declaration.interface': gate.In<G, features.GoTypes, V.Type.Declaration.Interface<G>>;
 		readonly 'type.declaration.type_parameter': gate.In<G, features.TypeAlgebra, V.Type.Declaration.TypeParameter<G>>;
 		readonly 'type.dynamic': gate.In<G, features.SystemsTypes, V.Type.Dynamic<G>>;

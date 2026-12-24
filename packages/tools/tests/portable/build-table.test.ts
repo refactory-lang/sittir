@@ -363,8 +363,7 @@ describe('the portable build table', () => {
 		python: [
 			'portable-narrowing-intersected pattern.expression.collection.list.elements',
 			'portable-narrowing-intersected pattern.expression.collection.tuple.bare.elements',
-			'portable-narrowing-intersected pattern.expression.collection.tuple.elements',
-			'portable-value-unshaped literal.number.integer.imaginary'
+			'portable-narrowing-intersected pattern.expression.collection.tuple.elements'
 		],
 		rust: [
 			'portable-integer-partial literal.number.integer.binary',

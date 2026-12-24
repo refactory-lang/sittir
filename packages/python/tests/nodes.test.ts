@@ -1654,7 +1654,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('keywordPattern.negative builds the parent', () => {
 			const node = ir.casePattern.keywordPattern.negative({
 				member: { $type: TSKindId.Identifier, text: 'test' } as never,
-				pattern: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never
+				pattern: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.CasePattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.KeywordPattern);
@@ -1662,9 +1662,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('keywordPattern.complexPattern builds the parent', () => {
 			const node = ir.casePattern.keywordPattern.complexPattern({
 				member: { $type: TSKindId.Identifier, text: 'test' } as never,
-				real: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never,
+				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never
+				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.CasePattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.KeywordPattern);
@@ -1797,18 +1797,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.SimplePattern);
 		});
 		it('simplePattern.negative builds the parent', () => {
-			const node = ir.casePattern.simplePattern.negative({
-				$type: TSKindId.IntegerDecimalImaginary,
-				text: '00j'
-			} as never);
+			const node = ir.casePattern.simplePattern.negative({ $type: TSKindId.IntegerDecimalPlain, text: '1' } as never);
 			expect(node.$type).toBe(TSKindId.CasePattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.SimplePattern);
 		});
 		it('simplePattern.complexPattern builds the parent', () => {
 			const node = ir.casePattern.simplePattern.complexPattern({
-				real: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never,
+				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never
+				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.CasePattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.SimplePattern);
@@ -2075,7 +2072,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					} as never,
 					identifier: { $type: TSKindId.Identifier, text: 'test' } as never
 				} as never,
-				key: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never
+				key: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.KeyValuePattern);
 			expect((node as any).key()).toBeDefined();
@@ -2092,9 +2089,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					} as never,
 					identifier: { $type: TSKindId.Identifier, text: 'test' } as never
 				} as never,
-				real: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never,
+				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never
+				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.KeyValuePattern);
 			expect((node as any).key()).toBeDefined();
@@ -2277,7 +2274,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('negative builds the parent', () => {
 			const node = ir.keywordPattern.negative({
 				member: { $type: TSKindId.Identifier, text: 'test' } as never,
-				pattern: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never
+				pattern: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.KeywordPattern);
 			expect((node as any).pattern()).toBeDefined();
@@ -2286,9 +2283,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('complexPattern builds the parent', () => {
 			const node = ir.keywordPattern.complexPattern({
 				member: { $type: TSKindId.Identifier, text: 'test' } as never,
-				real: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never,
+				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never
+				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.KeywordPattern);
 			expect((node as any).pattern()).toBeDefined();
@@ -2348,18 +2345,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('complex_pattern', () => {
 		it('factory produces correct type', () => {
 			const node = ir.complexPattern({
-				real: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never,
+				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never
+				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			expect(node.$type).toBe(TSKindId.ComplexPattern);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.complexPattern({
-				real: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never,
+				real: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never,
 				operator: '+',
-				imaginary: { $type: TSKindId.IntegerDecimalImaginary, text: '00j' } as never
+				imaginary: { $type: TSKindId.IntegerDecimalPlain, text: '1' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -4048,6 +4045,19 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.integerDecimalLong('1', { marker: 'L' });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('integer_decimal_imaginary', () => {
+		it('factory produces correct type', () => {
+			const node = ir.integerDecimalImaginary('1', { marker: 'j' });
+			expect(node.$type).toBe(TSKindId.IntegerDecimalImaginary);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.integerDecimalImaginary('1', { marker: 'j' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

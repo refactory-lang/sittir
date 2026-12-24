@@ -39075,8 +39075,9 @@
               {
                 "$type": 147,
                 "_content": {
-                  "$text": "1j",
-                  "$type": 99
+                  "$type": 99,
+                  "_content": "1",
+                  "_marker": "j"
                 }
               }
             ]
@@ -39093,8 +39094,9 @@
                 "_content": {
                   "$type": 214,
                   "_argument": {
-                    "$text": "1j",
-                    "$type": 99
+                    "$type": 99,
+                    "_content": "1",
+                    "_marker": "j"
                   },
                   "_operator": 49
                 }
@@ -39374,8 +39376,9 @@
           {
             "$type": 147,
             "_content": {
-              "$text": "1j",
-              "$type": 99
+              "$type": 99,
+              "_content": "1",
+              "_marker": "j"
             }
           }
         ]
@@ -39410,8 +39413,9 @@
             "_content": {
               "$type": 214,
               "_argument": {
-                "$text": "1j",
-                "$type": 99
+                "$type": 99,
+                "_content": "1",
+                "_marker": "j"
               },
               "_operator": 49
             }
@@ -39822,8 +39826,9 @@
         {
           "$type": 147,
           "_content": {
-            "$text": "1j",
-            "$type": 99
+            "$type": 99,
+            "_content": "1",
+            "_marker": "j"
           }
         }
       ]
@@ -39855,8 +39860,9 @@
           "_content": {
             "$type": 214,
             "_argument": {
-              "$text": "1j",
-              "$type": 99
+              "$type": 99,
+              "_content": "1",
+              "_marker": "j"
             },
             "_operator": 49
           }
@@ -40220,8 +40226,9 @@
     "input": {
       "$type": 147,
       "_content": {
-        "$text": "1j",
-        "$type": 99
+        "$type": 99,
+        "_content": "1",
+        "_marker": "j"
       }
     },
     "kind": "render",
@@ -40247,8 +40254,9 @@
       "_content": {
         "$type": 214,
         "_argument": {
-          "$text": "1j",
-          "$type": 99
+          "$type": 99,
+          "_content": "1",
+          "_marker": "j"
         },
         "_operator": 49
       }
@@ -40507,8 +40515,9 @@
     "input": {
       "$type": 214,
       "_argument": {
-        "$text": "1j",
-        "$type": 99
+        "$type": 99,
+        "_content": "1",
+        "_marker": "j"
       },
       "_operator": 49
     },
@@ -40572,6 +40581,52 @@
     "sourceIn": "0XDEAD",
     "wrappedOffset": 5,
     "wrappedText": "_ = (0XDEAD)"
+  },
+  {
+    "expectedOutput": "1j",
+    "grammar": "python",
+    "input": {
+      "$type": 99,
+      "_content": "1",
+      "_marker": "j"
+    },
+    "kind": "render",
+    "pattern": "integer_decimal_imaginary",
+    "source": "\n-1\n0xDEAD\n0XDEAD\n1j\n-1j\n0o123\n0O123\n0b001\n0B001\n1_1\n0B1_1\n0O1_1\n0L\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(integer_decimal_imaginary)",
+    "expectedSourceOut": "1j",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "integer_decimal_imaginary",
+    "sourceIn": "1j",
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (1j)"
+  },
+  {
+    "expectedOutput": "1j",
+    "grammar": "python",
+    "input": {
+      "$type": 99,
+      "_content": "1",
+      "_marker": "j"
+    },
+    "kind": "render",
+    "pattern": "integer_decimal_imaginary",
+    "source": "\n-1\n0xDEAD\n0XDEAD\n1j\n-1j\n0o123\n0O123\n0b001\n0B001\n1_1\n0B1_1\n0O1_1\n0L\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(integer_decimal_imaginary)",
+    "expectedSourceOut": "1j",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "integer_decimal_imaginary",
+    "sourceIn": "1j",
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (1j)"
   },
   {
     "expectedOutput": "0o123",
@@ -152161,8 +152216,9 @@
                     "_content": {
                       "$type": 196,
                       "_imaginary": {
-                        "$text": "5j",
-                        "$type": 99
+                        "$type": 99,
+                        "_content": "5",
+                        "_marker": "j"
                       },
                       "_negative": true,
                       "_operator": 48,
@@ -152205,8 +152261,9 @@
                         "_content": {
                           "$type": 196,
                           "_imaginary": {
-                            "$text": "5j",
-                            "$type": 99
+                            "$type": 99,
+                            "_content": "5",
+                            "_marker": "j"
                           },
                           "_negative": true,
                           "_operator": 48,
@@ -152257,8 +152314,9 @@
                           "_content": {
                             "$type": 189,
                             "_content": {
-                              "$text": "3j",
-                              "$type": 99
+                              "$type": 99,
+                              "_content": "3",
+                              "_marker": "j"
                             }
                           }
                         },
@@ -152279,8 +152337,9 @@
                             "_content": {
                               "$type": 196,
                               "_imaginary": {
-                                "$text": "5j",
-                                "$type": 99
+                                "$type": 99,
+                                "_content": "5",
+                                "_marker": "j"
                               },
                               "_negative": true,
                               "_operator": 48,
@@ -152327,8 +152386,9 @@
                     "_content": {
                       "$type": 196,
                       "_imaginary": {
-                        "$text": "5j",
-                        "$type": 99
+                        "$type": 99,
+                        "_content": "5",
+                        "_marker": "j"
                       },
                       "_negative": true,
                       "_operator": 48,
@@ -152440,8 +152500,9 @@
                 "_content": {
                   "$type": 196,
                   "_imaginary": {
-                    "$text": "5j",
-                    "$type": 99
+                    "$type": 99,
+                    "_content": "5",
+                    "_marker": "j"
                   },
                   "_negative": true,
                   "_operator": 48,
@@ -152484,8 +152545,9 @@
                     "_content": {
                       "$type": 196,
                       "_imaginary": {
-                        "$text": "5j",
-                        "$type": 99
+                        "$type": 99,
+                        "_content": "5",
+                        "_marker": "j"
                       },
                       "_negative": true,
                       "_operator": 48,
@@ -152536,8 +152598,9 @@
                       "_content": {
                         "$type": 189,
                         "_content": {
-                          "$text": "3j",
-                          "$type": 99
+                          "$type": 99,
+                          "_content": "3",
+                          "_marker": "j"
                         }
                       }
                     },
@@ -152558,8 +152621,9 @@
                         "_content": {
                           "$type": 196,
                           "_imaginary": {
-                            "$text": "5j",
-                            "$type": 99
+                            "$type": 99,
+                            "_content": "5",
+                            "_marker": "j"
                           },
                           "_negative": true,
                           "_operator": 48,
@@ -152606,8 +152670,9 @@
                 "_content": {
                   "$type": 196,
                   "_imaginary": {
-                    "$text": "5j",
-                    "$type": 99
+                    "$type": 99,
+                    "_content": "5",
+                    "_marker": "j"
                   },
                   "_negative": true,
                   "_operator": 48,
@@ -152715,8 +152780,9 @@
               "_content": {
                 "$type": 196,
                 "_imaginary": {
-                  "$text": "5j",
-                  "$type": 99
+                  "$type": 99,
+                  "_content": "5",
+                  "_marker": "j"
                 },
                 "_negative": true,
                 "_operator": 48,
@@ -152759,8 +152825,9 @@
                   "_content": {
                     "$type": 196,
                     "_imaginary": {
-                      "$text": "5j",
-                      "$type": 99
+                      "$type": 99,
+                      "_content": "5",
+                      "_marker": "j"
                     },
                     "_negative": true,
                     "_operator": 48,
@@ -152811,8 +152878,9 @@
                     "_content": {
                       "$type": 189,
                       "_content": {
-                        "$text": "3j",
-                        "$type": 99
+                        "$type": 99,
+                        "_content": "3",
+                        "_marker": "j"
                       }
                     }
                   },
@@ -152833,8 +152901,9 @@
                       "_content": {
                         "$type": 196,
                         "_imaginary": {
-                          "$text": "5j",
-                          "$type": 99
+                          "$type": 99,
+                          "_content": "5",
+                          "_marker": "j"
                         },
                         "_negative": true,
                         "_operator": 48,
@@ -152881,8 +152950,9 @@
               "_content": {
                 "$type": 196,
                 "_imaginary": {
-                  "$text": "5j",
-                  "$type": 99
+                  "$type": 99,
+                  "_content": "5",
+                  "_marker": "j"
                 },
                 "_negative": true,
                 "_operator": 48,
@@ -152982,8 +153052,9 @@
           "_content": {
             "$type": 196,
             "_imaginary": {
-              "$text": "5j",
-              "$type": 99
+              "$type": 99,
+              "_content": "5",
+              "_marker": "j"
             },
             "_negative": true,
             "_operator": 48,
@@ -153044,8 +153115,9 @@
               "_content": {
                 "$type": 196,
                 "_imaginary": {
-                  "$text": "5j",
-                  "$type": 99
+                  "$type": 99,
+                  "_content": "5",
+                  "_marker": "j"
                 },
                 "_negative": true,
                 "_operator": 48,
@@ -153114,8 +153186,9 @@
                 "_content": {
                   "$type": 189,
                   "_content": {
-                    "$text": "3j",
-                    "$type": 99
+                    "$type": 99,
+                    "_content": "3",
+                    "_marker": "j"
                   }
                 }
               },
@@ -153136,8 +153209,9 @@
                   "_content": {
                     "$type": 196,
                     "_imaginary": {
-                      "$text": "5j",
-                      "$type": 99
+                      "$type": 99,
+                      "_content": "5",
+                      "_marker": "j"
                     },
                     "_negative": true,
                     "_operator": 48,
@@ -153202,8 +153276,9 @@
           "_content": {
             "$type": 196,
             "_imaginary": {
-              "$text": "5j",
-              "$type": 99
+              "$type": 99,
+              "_content": "5",
+              "_marker": "j"
             },
             "_negative": true,
             "_operator": 48,
@@ -153299,8 +153374,9 @@
         "_content": {
           "$type": 196,
           "_imaginary": {
-            "$text": "5j",
-            "$type": 99
+            "$type": 99,
+            "_content": "5",
+            "_marker": "j"
           },
           "_negative": true,
           "_operator": 48,
@@ -153340,8 +153416,9 @@
             "_content": {
               "$type": 196,
               "_imaginary": {
-                "$text": "5j",
-                "$type": 99
+                "$type": 99,
+                "_content": "5",
+                "_marker": "j"
               },
               "_negative": true,
               "_operator": 48,
@@ -153383,8 +153460,9 @@
         "_content": {
           "$type": 196,
           "_imaginary": {
-            "$text": "5j",
-            "$type": 99
+            "$type": 99,
+            "_content": "5",
+            "_marker": "j"
           },
           "_negative": true,
           "_operator": 48,
@@ -153422,8 +153500,9 @@
           "_content": {
             "$type": 189,
             "_content": {
-              "$text": "3j",
-              "$type": 99
+              "$type": 99,
+              "_content": "3",
+              "_marker": "j"
             }
           }
         },
@@ -153456,8 +153535,9 @@
       "_content": {
         "$type": 189,
         "_content": {
-          "$text": "3j",
-          "$type": 99
+          "$type": 99,
+          "_content": "3",
+          "_marker": "j"
         }
       }
     },
@@ -153490,8 +153570,9 @@
             "_content": {
               "$type": 196,
               "_imaginary": {
-                "$text": "5j",
-                "$type": 99
+                "$type": 99,
+                "_content": "5",
+                "_marker": "j"
               },
               "_negative": true,
               "_operator": 48,
@@ -153533,8 +153614,9 @@
         "_content": {
           "$type": 196,
           "_imaginary": {
-            "$text": "5j",
-            "$type": 99
+            "$type": 99,
+            "_content": "5",
+            "_marker": "j"
           },
           "_negative": true,
           "_operator": 48,
@@ -153570,8 +153652,9 @@
         "_content": {
           "$type": 196,
           "_imaginary": {
-            "$text": "5j",
-            "$type": 99
+            "$type": 99,
+            "_content": "5",
+            "_marker": "j"
           },
           "_negative": true,
           "_operator": 48,
@@ -153643,8 +153726,9 @@
       "_content": {
         "$type": 196,
         "_imaginary": {
-          "$text": "5j",
-          "$type": 99
+          "$type": 99,
+          "_content": "5",
+          "_marker": "j"
         },
         "_negative": true,
         "_operator": 48,
@@ -153677,8 +153761,9 @@
       "_content": {
         "$type": 196,
         "_imaginary": {
-          "$text": "5j",
-          "$type": 99
+          "$type": 99,
+          "_content": "5",
+          "_marker": "j"
         },
         "_negative": true,
         "_operator": 48,
@@ -153709,8 +153794,9 @@
     "input": {
       "$type": 189,
       "_content": {
-        "$text": "3j",
-        "$type": 99
+        "$type": 99,
+        "_content": "3",
+        "_marker": "j"
       }
     },
     "kind": "render",
@@ -153736,8 +153822,9 @@
       "_content": {
         "$type": 196,
         "_imaginary": {
-          "$text": "5j",
-          "$type": 99
+          "$type": 99,
+          "_content": "5",
+          "_marker": "j"
         },
         "_negative": true,
         "_operator": 48,
@@ -153770,8 +153857,9 @@
       "_content": {
         "$type": 196,
         "_imaginary": {
-          "$text": "5j",
-          "$type": 99
+          "$type": 99,
+          "_content": "5",
+          "_marker": "j"
         },
         "_negative": true,
         "_operator": 48,
@@ -153837,8 +153925,9 @@
     "input": {
       "$type": 196,
       "_imaginary": {
-        "$text": "5j",
-        "$type": 99
+        "$type": 99,
+        "_content": "5",
+        "_marker": "j"
       },
       "_negative": true,
       "_operator": 48,
@@ -153868,8 +153957,9 @@
     "input": {
       "$type": 196,
       "_imaginary": {
-        "$text": "5j",
-        "$type": 99
+        "$type": 99,
+        "_content": "5",
+        "_marker": "j"
       },
       "_negative": true,
       "_operator": 48,
@@ -153899,8 +153989,9 @@
     "input": {
       "$type": 196,
       "_imaginary": {
-        "$text": "5j",
-        "$type": 99
+        "$type": 99,
+        "_content": "5",
+        "_marker": "j"
       },
       "_negative": true,
       "_operator": 48,
@@ -153930,8 +154021,9 @@
     "input": {
       "$type": 196,
       "_imaginary": {
-        "$text": "5j",
-        "$type": 99
+        "$type": 99,
+        "_content": "5",
+        "_marker": "j"
       },
       "_negative": true,
       "_operator": 48,
@@ -153988,6 +154080,121 @@
     "wrappedText": "match 0:\n    \n    case 3 - 5.j: pass"
   },
   {
+    "expectedOutput": "5j",
+    "grammar": "python",
+    "input": {
+      "$type": 99,
+      "_content": "5",
+      "_marker": "j"
+    },
+    "kind": "render",
+    "pattern": "integer_decimal_imaginary",
+    "source": "\nmatch x:\n    case  -3 + 5j:\n        pass\n    case  -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case  -3. + 5j:\n        pass\n    case  3 - 5.j:\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(integer_decimal_imaginary)",
+    "expectedSourceOut": "5j",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "integer_decimal_imaginary",
+    "sourceIn": "5j",
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (5j)"
+  },
+  {
+    "expectedOutput": "5j",
+    "grammar": "python",
+    "input": {
+      "$type": 99,
+      "_content": "5",
+      "_marker": "j"
+    },
+    "kind": "render",
+    "pattern": "integer_decimal_imaginary",
+    "source": "\nmatch x:\n    case  -3 + 5j:\n        pass\n    case  -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case  -3. + 5j:\n        pass\n    case  3 - 5.j:\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(integer_decimal_imaginary)",
+    "expectedSourceOut": "5j",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "integer_decimal_imaginary",
+    "sourceIn": "5j",
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (5j)"
+  },
+  {
+    "expectedOutput": "3j",
+    "grammar": "python",
+    "input": {
+      "$type": 99,
+      "_content": "3",
+      "_marker": "j"
+    },
+    "kind": "render",
+    "pattern": "integer_decimal_imaginary",
+    "source": "\nmatch x:\n    case  -3 + 5j:\n        pass\n    case  -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case  -3. + 5j:\n        pass\n    case  3 - 5.j:\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(integer_decimal_imaginary)",
+    "expectedSourceOut": "3j",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "integer_decimal_imaginary",
+    "sourceIn": "3j",
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (3j)"
+  },
+  {
+    "expectedOutput": "5j",
+    "grammar": "python",
+    "input": {
+      "$type": 99,
+      "_content": "5",
+      "_marker": "j"
+    },
+    "kind": "render",
+    "pattern": "integer_decimal_imaginary",
+    "source": "\nmatch x:\n    case  -3 + 5j:\n        pass\n    case  -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case  -3. + 5j:\n        pass\n    case  3 - 5.j:\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(integer_decimal_imaginary)",
+    "expectedSourceOut": "5j",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "integer_decimal_imaginary",
+    "sourceIn": "5j",
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (5j)"
+  },
+  {
+    "expectedOutput": "5j",
+    "grammar": "python",
+    "input": {
+      "$type": 99,
+      "_content": "5",
+      "_marker": "j"
+    },
+    "kind": "render",
+    "pattern": "integer_decimal_imaginary",
+    "source": "\nmatch x:\n    case  -3 + 5j:\n        pass\n    case  -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case  -3. + 5j:\n        pass\n    case  3 - 5.j:\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(integer_decimal_imaginary)",
+    "expectedSourceOut": "5j",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "integer_decimal_imaginary",
+    "sourceIn": "5j",
+    "wrappedOffset": 5,
+    "wrappedText": "_ = (5j)"
+  },
+  {
     "expectedOutput": "pass\n",
     "grammar": "python",
     "input": {
@@ -154609,8 +154816,9 @@
           "_content": {
             "$type": 196,
             "_imaginary": {
-              "$text": "5j",
-              "$type": 99
+              "$type": 99,
+              "_content": "5",
+              "_marker": "j"
             },
             "_negative": true,
             "_operator": 48,
@@ -154651,8 +154859,9 @@
         "_content": {
           "$type": 189,
           "_content": {
-            "$text": "3j",
-            "$type": 99
+            "$type": 99,
+            "_content": "3",
+            "_marker": "j"
           }
         }
       },
@@ -154688,8 +154897,9 @@
           "_content": {
             "$type": 196,
             "_imaginary": {
-              "$text": "5j",
-              "$type": 99
+              "$type": 99,
+              "_content": "5",
+              "_marker": "j"
             },
             "_negative": true,
             "_operator": 48,
@@ -154736,8 +154946,9 @@
               "_content": {
                 "$type": 189,
                 "_content": {
-                  "$text": "3j",
-                  "$type": 99
+                  "$type": 99,
+                  "_content": "3",
+                  "_marker": "j"
                 }
               }
             },
@@ -154758,8 +154969,9 @@
                 "_content": {
                   "$type": 196,
                   "_imaginary": {
-                    "$text": "5j",
-                    "$type": 99
+                    "$type": 99,
+                    "_content": "5",
+                    "_marker": "j"
                   },
                   "_negative": true,
                   "_operator": 48,
