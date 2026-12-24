@@ -2,7 +2,7 @@ import { asciiJson } from '../util/generated-source.ts';
 import type { ArrowParameter, ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import { wordsOf } from './type-expression.ts';
-import { quoteKey } from './shared.ts';
+import { quoteKey } from '../util/identifier-shape.ts';
 
 export const nameValue = (name: string): ValueExpression => ({ kind: 'nameValue', name });
 
@@ -11,6 +11,14 @@ export const memberValue = (object: ValueExpression, property: string): ValueExp
 export const dottedValue = (namespace: string, name: string): ValueExpression => memberValue(nameValue(namespace), name);
 
 export const callValue = (callee: ValueExpression, ...args: ValueExpression[]): ValueExpression => ({ kind: 'callValue', callee, arguments: args });
+
+export const assertedValue = (expression: ValueExpression, type: 'any' | 'never'): ValueExpression => ({ kind: 'assertedValue', expression, type });
+
+export const nonNullValue = (expression: ValueExpression): ValueExpression => ({ kind: 'nonNullValue', expression });
+
+export const nullishValue = (left: ValueExpression, right: ValueExpression): ValueExpression => ({ kind: 'nullishValue', left, right });
+
+export const spreadValue = (expression: ValueExpression): ValueExpression => ({ kind: 'spreadValue', expression });
 
 export const newValue = (callee: ValueExpression, ...args: ValueExpression[]): ValueExpression => ({ kind: 'newValue', callee, arguments: args });
 
@@ -50,6 +58,12 @@ export function verbatimValueTexts(value: ValueExpression): string[] {
 	switch (value.kind) {
 		case 'verbatimValue':
 			return [value.text];
+		case 'assertedValue':
+		case 'nonNullValue':
+		case 'spreadValue':
+			return verbatimValueTexts(value.expression);
+		case 'nullishValue':
+			return [...verbatimValueTexts(value.left), ...verbatimValueTexts(value.right)];
 		case 'memberValue':
 			return verbatimValueTexts(value.object);
 		case 'callValue':
@@ -76,6 +90,12 @@ export function referencedValueNames(value: ValueExpression): string[] {
 	switch (value.kind) {
 		case 'nameValue':
 			return [value.name];
+		case 'assertedValue':
+		case 'nonNullValue':
+		case 'spreadValue':
+			return referencedValueNames(value.expression);
+		case 'nullishValue':
+			return [...referencedValueNames(value.left), ...referencedValueNames(value.right)];
 		case 'memberValue':
 			return referencedValueNames(value.object);
 		case 'callValue':
@@ -103,14 +123,24 @@ const PLAIN_STRING = /^[\x20-\x7e]*$/;
 
 const printStringValue = (text: string): string => (PLAIN_STRING.test(text) && !/['\\]/.test(text) ? `'${text}'` : asciiJson(text));
 
+const printObject = (value: ValueExpression): string => (value.kind === 'assertedValue' || value.kind === 'nullishValue' ? `(${printValueExpression(value)})` : printValueExpression(value));
+
 export function printValueExpression(value: ValueExpression): string {
 	switch (value.kind) {
 		case 'nameValue':
 			return value.name;
 		case 'memberValue':
-			return `${printValueExpression(value.object)}.${value.property}`;
+			return `${printObject(value.object)}${value.optional === true ? '?.' : '.'}${value.property}`;
 		case 'callValue':
-			return `${printValueExpression(value.callee)}(${value.arguments.map(printValueExpression).join(', ')})`;
+			return `${printObject(value.callee)}${value.optional === true ? '?.' : ''}(${value.arguments.map(printValueExpression).join(', ')})`;
+		case 'assertedValue':
+			return `${printValueExpression(value.expression)} as ${value.type}`;
+		case 'nonNullValue':
+			return `${printObject(value.expression)}!`;
+		case 'nullishValue':
+			return `${printValueExpression(value.left)} ?? ${printValueExpression(value.right)}`;
+		case 'spreadValue':
+			return `...${printValueExpression(value.expression)}`;
 		case 'newValue':
 			return `new ${printValueExpression(value.callee)}(${value.arguments.map(printValueExpression).join(', ')})`;
 		case 'arrayValue':

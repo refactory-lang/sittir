@@ -1,4 +1,23 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
+import type { NodeTestBlock, NodeTestCase, NodeTestMatcher, NodeTestStatement, NodeTestsEmitInput } from './inputs/tests.ts';
+import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
+import {
+	arrayValue,
+	arrowValue,
+	assertedValue,
+	booleanValue,
+	callValue,
+	memberValue,
+	nameValue,
+	nonNullValue,
+	nullishValue,
+	numberValue,
+	objectValue,
+	printValueExpression,
+	spreadValue,
+	stringValue,
+	valueOfKindType
+} from './value-expression.ts';
 import type { AssembledAlias, AssembledKeyword, AssembledPunctuation, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.ts';
@@ -22,15 +41,15 @@ import {
 } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { declaresWhitespace, layoutSymbolsOf } from '../compiler/model/layout-kinds.ts';
-import { kindDiscriminantExpr, kindDiscriminantExprForId } from './kind-discriminant.ts';
+import { kindDiscriminantType, kindIdType } from './kind-discriminant.ts';
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { canonicalSeparatedListField, testConstructsWithChildren, isRequired, isMultiple, slotMinimum, kindEnumTextIdPairs, escForSource } from './shared.ts';
+import { canonicalSeparatedListField, testConstructsWithChildren, isRequired, isMultiple, slotMinimum, kindEnumTextIdPairs } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { resolveDirectFactorySlot } from '../compiler/model/shared.ts';
 import { refersTo, writesText } from './render-body.ts';
 import { type Body } from '@sittir/model/render-body';
 import { builtFromText } from './built-from-text.ts';
-import { valueStorageExpr, kindEnumTextExpr } from './factories.ts';
+import { valueStorageValue, kindEnumTextValue } from './factories.ts';
 import { exclusiveArmsOfNode } from '../compiler/model/factories.ts';
 import { leadingOptionsOf } from './shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -79,13 +98,12 @@ function rendersText(
 	);
 }
 
-function testTypeDiscriminant(
-	kind: string,
-	kindEntries: readonly KindEnumEntry[],
-	nodeMap: NodeMap
-): string {
-	if (!hasCatalogEntry(kindEntries, kind)) return `'${kind}'`;
-	return kindDiscriminantExpr(kind, nodeMap, kindEntries);
+function kindValue(kind: string, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): ValueExpression {
+	return valueOfKindType(kindDiscriminantType(kind, nodeMap, kindEntries));
+}
+
+function testTypeDiscriminant(kind: string, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): ValueExpression {
+	return hasCatalogEntry(kindEntries, kind) ? kindValue(kind, kindEntries, nodeMap) : stringValue(kind);
 }
 
 class Unbuildable extends Error {
@@ -101,23 +119,43 @@ interface DummyAt {
 
 const TOP: DummyAt = { depth: 0, visiting: new Set() };
 
-function callArgsOf(arg: string, registeredOptionsArg: string | undefined): string {
-	return registeredOptionsArg === undefined ? arg : `${arg === '' ? 'undefined' : arg}, ${registeredOptionsArg}`;
+function callArgsOf(arg: ValueExpression | undefined, registeredOptionsArg: ValueExpression | undefined): ValueExpression[] {
+	if (registeredOptionsArg !== undefined) return [arg ?? nameValue('undefined'), registeredOptionsArg];
+	return arg === undefined ? [] : [arg];
 }
 
-function buildable(lines: string[], unbuilt: string[], label: string, emit: (target: string[]) => void): void {
-	const target: string[] = [];
+const NODE = nameValue('node');
+
+const irValue = (...paths: readonly string[]): ValueExpression => membersValue(nameValue('ir'), ...paths);
+
+const membersValue = (base: ValueExpression, ...paths: readonly string[]): ValueExpression => paths.flatMap((path) => path.split('.')).reduce(memberValue, base);
+
+const rendered = (): ValueExpression => callValue(nonNullValue(memberValue(NODE, '$render')));
+
+const bound = (name: string, value: ValueExpression): NodeTestStatement => ({ kind: 'boundValue', name, value });
+
+const expectation = (actual: ValueExpression, matcher: NodeTestMatcher): NodeTestStatement => ({ kind: 'expectation', actual, matcher });
+
+const toBe = (actual: ValueExpression, value: ValueExpression): NodeTestStatement => expectation(actual, { kind: 'toBe', value });
+
+const defined = (actual: ValueExpression): NodeTestStatement => expectation(actual, { kind: 'toBeDefined' });
+
+const nonEmpty = (actual: ValueExpression): NodeTestStatement => expectation(actual, { kind: 'toBeGreaterThanZero' });
+
+const builtNodeCheck: NodeTestStatement = { kind: 'builtNodeCheck', node: 'node' };
+
+const skipped = (knownFailure: string | undefined): { readonly knownFailure?: string } => (knownFailure === undefined ? {} : { knownFailure });
+
+function buildable<T>(into: T[], unbuilt: string[], label: string, build: () => readonly T[]): void {
 	try {
-		emit(target);
+		into.push(...build());
 	} catch (error) {
 		if (!(error instanceof Unbuildable)) throw error;
 		unbuilt.push(`${label} (${error.kind})`);
-		return;
 	}
-	lines.push(...target);
 }
 
-export function emitTests(config: EmitTestsConfig): string {
+export function nodeTestsEmitInput(config: EmitTestsConfig): NodeTestsEmitInput {
 	const { nodeMap } = config;
 	const kindEntries = collectKindEntries(nodeMap, config.generatedIdTables);
 	const polymorphWires = collectPolymorphWires(nodeMap, { silent: true });
@@ -125,7 +163,7 @@ export function emitTests(config: EmitTestsConfig): string {
 	const layout = new Set(declaresWhitespace(nodeMap) ? layoutSymbolsOf(nodeMap).values() : []);
 	const writesTextOf = (kind: string): boolean => renderBodies === undefined || rendersText(kind, nodeMap, renderBodies, layout, new Set());
 
-	const lines: string[] = [];
+	const blocks: NodeTestBlock[] = [];
 	const unbuilt: string[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
 		if (node.surfaceHidden) continue;
@@ -136,19 +174,19 @@ export function emitTests(config: EmitTestsConfig): string {
 		if (!isValidIdent(key)) continue;
 
 		const knownFailure = config.expectTestFailures?.[kind];
-		const target: string[] = [];
-		const emit = (each: (into: string[]) => void): void => buildable(target, unbuilt, kind, each);
+		const target: NodeTestBlock[] = [];
+		const emit = (build: () => readonly NodeTestBlock[]): void => buildable(target, unbuilt, kind, build);
 
 		const branchTest = (compound: AuthoredCompound | AssembledAlias<AuthoredCompound>): void => {
-			emit((into) => emitBranchTest(into, compound, kind, key, nodeMap, kindEntries, writesTextOf));
-			emitSubFactoryTests(target, unbuilt, compound, kind, subFactoryBase(compound, key, polymorphWires), nodeMap, kindEntries, polymorphWires, config.expectTestFailures, writesTextOf);
+			emit(() => branchBlocks(compound, kind, key, nodeMap, kindEntries, writesTextOf));
+			target.push(...subFactoryBlocks(unbuilt, compound, kind, subFactoryBase(compound, key, polymorphWires), nodeMap, kindEntries, polymorphWires, config.expectTestFailures, writesTextOf));
 		};
-		const listTest = (list: AssembledList | AssembledAlias<AssembledList>): void => emit((into) => emitSeparatedListTest(into, list, kind, key, kindEntries, nodeMap));
+		const listTest = (list: AssembledList | AssembledAlias<AssembledList>): void => emit(() => separatedListBlocks(list, kind, key, kindEntries, nodeMap));
 		const patternTest = (leaf: AssembledPattern | AssembledAlias<AssembledPattern>): void => {
-			if (!leaf.tokenForm) emitLeafTest(target, leaf, kind, key, kindEntries, nodeMap);
+			if (!leaf.tokenForm) target.push(...leafBlocks(leaf, kind, key, kindEntries, nodeMap));
 		};
 		const textTest = (leaf: AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>): void => {
-			if (isBuilderTextLeaf(leaf) && !leaf.tokenForm) emitKeywordTest(target, leaf, kind, key, kindEntries, nodeMap);
+			if (isBuilderTextLeaf(leaf) && !leaf.tokenForm) target.push(...keywordBlocks(leaf, kind, key, kindEntries, nodeMap));
 		};
 		switch (node.modelType) {
 			case 'alias':
@@ -196,15 +234,56 @@ export function emitTests(config: EmitTestsConfig): string {
 				break;
 		}
 
-		if (!knownFailure) lines.push(...target);
-		else if (target.length > 0) {
-			lines.push(`// known-failing: ${knownFailure}`);
-			for (const line of target) {
-				lines.push(line.startsWith('describe(') ? line.replace(/^describe\(/, 'describe.skip(') : line);
-			}
-		}
+		blocks.push(...target.map((block) => ({ ...block, ...skipped(knownFailure) })));
 	}
 
+	return { blocks, untested: [...new Set(unbuilt)] };
+}
+
+export function emitTests(config: EmitTestsConfig): string {
+	return nodeTestsText(nodeTestsEmitInput(config));
+}
+
+function matcherText(matcher: NodeTestMatcher): string {
+	switch (matcher.kind) {
+		case 'toBe':
+			return `.toBe(${printValueExpression(matcher.value)})`;
+		case 'toBeDefined':
+			return '.toBeDefined()';
+		case 'toBeGreaterThanZero':
+			return '.toBeGreaterThan(0)';
+		case 'toContain':
+			return `.toContain(${asciiJson(matcher.text)})`;
+		case 'notToThrow':
+			return '.not.toThrow()';
+	}
+}
+
+function statementText(statement: NodeTestStatement): string {
+	switch (statement.kind) {
+		case 'boundValue':
+			return `    const ${statement.name} = ${printValueExpression(statement.value)};`;
+		case 'expectation':
+			return `    expect(${printValueExpression(statement.actual)})${matcherText(statement.matcher)};`;
+		case 'builtNodeCheck':
+			return `    expectBuiltNode(${statement.node});`;
+	}
+}
+
+const titleText = (title: string): string => printValueExpression(stringValue(title));
+
+function blockLines(block: NodeTestBlock): string[] {
+	const cases = block.cases.flatMap((each) => [
+		...(each.knownFailure === undefined ? [] : [`  // known-failing: ${each.knownFailure}`]),
+		`  it${each.knownFailure === undefined ? '' : '.skip'}(${titleText(each.title)}, () => {`,
+		...each.statements.map(statementText),
+		'  });'
+	]);
+	const head = block.knownFailure === undefined ? [`describe(${titleText(block.title)}, () => {`] : [`// known-failing: ${block.knownFailure}`, `describe.skip(${titleText(block.title)}, () => {`];
+	return [...head, ...cases, '});', ''];
+}
+
+function nodeTestsText(input: NodeTestsEmitInput): string {
 	return [
 		GENERATED_HEADER,
 		"import { describe, it, expect } from 'vitest';",
@@ -223,67 +302,74 @@ export function emitTests(config: EmitTestsConfig): string {
 		'  expect(isNode(Object.fromEntries(Object.entries(node)))).toBe(false);',
 		'}',
 		'',
-		...(unbuilt.length === 0 ? [] : ['// Untested: no builder call builds the child each needs', ...[...new Set(unbuilt)].map((entry) => `//   ${entry}`), '']),
+		...(input.untested.length === 0 ? [] : ['// Untested: no builder call builds the child each needs', ...input.untested.map((entry) => `//   ${entry}`), '']),
 		"describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => {",
-		...lines,
+		...input.blocks.flatMap(blockLines),
 		'});'
 	].join('\n');
 }
 
-function emitBranchTest(
-	lines: string[],
+function branchBlocks(
 	node: AssembledNode,
 	kind: string,
 	key: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	writesTextOf: (kind: string) => boolean
-): void {
+): NodeTestBlock[] {
 	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage instanceof AssembledList || !node.ownSurface) return;
-	if (testConstructsWithChildren(node, nodeMap)) {
-		emitChildrenTest(lines, node, kind, key, kindEntries, nodeMap, writesTextOf(kind));
-		return;
-	}
+	if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage instanceof AssembledList || !node.ownSurface) return [];
+	if (testConstructsWithChildren(node, nodeMap)) return childrenBlocks(node, kind, key, kindEntries, nodeMap, writesTextOf(kind));
 
 	const { typeConfigArg, renderConfigArg, registeredOptionsArg } = factoryCallArgs(node as AuthoredCompound | AssembledAlias<AuthoredCompound>, nodeMap, kindEntries);
-	const typeCallArgs = callArgsOf(typeConfigArg, registeredOptionsArg);
-	lines.push(`describe('${kind}', () => {`);
-	lines.push(`  it('factory produces correct type', () => {`);
-	lines.push(`    const node = ir.${key}(${typeCallArgs});`);
-	lines.push(`    expect(node.$type).toBe(${testTypeDiscriminant(kind, kindEntries, nodeMap)});`);
-	lines.push(`    expectBuiltNode(node);`);
-	lines.push('  });');
-
-	pushRenderTest(lines, key, renderConfigArg, writesTextOf(kind), registeredOptionsArg);
-
-	lines.push('});');
-	lines.push('');
+	const renderArgs = callArgsOf(renderConfigArg, registeredOptionsArg);
+	return [
+		{
+			title: kind,
+			cases: [
+				typeCase(irValue(key), callArgsOf(typeConfigArg, registeredOptionsArg), kind, kindEntries, nodeMap),
+				renderCase(key, renderArgs, registeredOptionsArg !== undefined, writesTextOf(kind))
+			]
+		}
+	];
 }
 
-function pushRenderTest(
-	lines: string[],
+function typeCase(
+	target: ValueExpression,
+	args: readonly ValueExpression[],
+	kind: string,
+	kindEntries: readonly KindEnumEntry[],
+	nodeMap: NodeMap,
+	more: readonly NodeTestStatement[] = []
+): NodeTestCase {
+	return {
+		title: 'factory produces correct type',
+		statements: [bound('node', callValue(target, ...args)), toBe(memberValue(NODE, '$type'), testTypeDiscriminant(kind, kindEntries, nodeMap)), builtNodeCheck, ...more]
+	};
+}
+
+function renderCase(
 	key: string,
-	renderArg: string,
+	args: readonly ValueExpression[],
+	hasRegisteredOptions: boolean,
 	writesText: boolean,
-	registeredOptionsArg?: string,
 	texts: readonly string[] = []
-): void {
-	const callArgs = callArgsOf(renderArg, registeredOptionsArg);
-	const hasRenderContent = registeredOptionsArg !== undefined || (renderArg !== '{}' && renderArg !== '');
-	if (hasRenderContent && writesText) {
-		lines.push(`  it('render produces non-empty string', () => {`);
-		lines.push(`    const node = ir.${key}(${callArgs});`);
-		lines.push(`    const rendered = node.$render!();`);
-		lines.push(`    expect(rendered.length).toBeGreaterThan(0);`);
-		for (const text of new Set(texts)) lines.push(`    expect(rendered).toContain(${asciiJson(text)});`);
-		lines.push('  });');
-	} else {
-		lines.push(`  it('render does not throw on minimal config', () => {`);
-		lines.push(`    const node = ir.${key}(${callArgs});`);
-		lines.push(`    expect(() => node.$render!()).not.toThrow();`);
-		lines.push('  });');
+): NodeTestCase {
+	const [first] = args;
+	const hasRenderContent = hasRegisteredOptions || args.length > 1 || (first !== undefined && !(first.kind === 'objectValue' && first.members.length === 0));
+	const node = bound('node', callValue(irValue(key), ...args));
+	if (!(hasRenderContent && writesText)) {
+		return { title: 'render does not throw on minimal config', statements: [node, expectation(arrowValue([], rendered()), { kind: 'notToThrow' })] };
 	}
+	return {
+		title: 'render produces non-empty string',
+		statements: [
+			node,
+			bound('rendered', rendered()),
+			nonEmpty(memberValue(nameValue('rendered'), 'length')),
+			...[...new Set(texts)].map((text) => expectation(nameValue('rendered'), { kind: 'toContain', text }))
+		]
+	};
 }
 
 function armSeats(rule: RenderRule, ctx: OwnedSlotsCtx): readonly AssembledNonterminal[] {
@@ -327,7 +413,7 @@ function factoryCallArgs(
 	strict = false,
 	at: DummyAt = TOP,
 	options?: DummyOptions
-): { typeConfigArg: string; renderConfigArg: string; registeredOptionsArg: string | undefined } {
+): { typeConfigArg: ValueExpression | undefined; renderConfigArg: ValueExpression | undefined; registeredOptionsArg: ValueExpression | undefined } {
 	const registeredSet = new Set(registeredSlots(storageNodeOf(node)));
 	const shape = { kind: node.kind, slots: storageNodeOf(node).slots };
 	const minimal = minimalSlots(shape, { nodeMap });
@@ -335,33 +421,31 @@ function factoryCallArgs(
 	const inArm = (f: AssembledNonterminal): boolean => arm === undefined || arm.keys.includes(f.propertyName);
 	const seated = (f: AssembledNonterminal): boolean => minimal.has(f) || (options?.populateOptional === true && !isListStorage(f, nodeMap) && inArm(f));
 	const inner: DummyOptions | undefined = options?.texts === undefined ? undefined : { texts: options.texts };
-	const typeConfigParts: string[] = [];
+	const typeConfigParts: ObjectValueMember[] = [];
 	for (const f of storageNodeOf(node).slots) {
 		if (registeredSet.has(f)) continue;
 		if (seated(f)) typeConfigParts.push(...fieldDummyParts(f, nodeMap, kindEntries, strict, at, inner));
 	}
-	const renderConfigParts = [...typeConfigParts];
-
 	const singleFieldSlot = resolveDirectFactorySlot(node, nodeMap);
 	const singleFieldIsKindEnum =
 		!strict && singleFieldSlot !== undefined && kindEnumTextIdPairs(singleFieldSlot, nodeMap, kindEntries).length > 0;
 
-	let typeConfigArg: string;
-	let renderConfigArg: string;
+	let typeConfigArg: ValueExpression | undefined;
+	let renderConfigArg: ValueExpression | undefined;
 	if (singleFieldSlot && !singleFieldIsKindEnum) {
 		const sole = singleFieldSlot;
 		const dummy = dummyValue(sole, nodeMap, kindEntries, strict, at, inner);
-		typeConfigArg = isRequired(sole) ? dummy : '';
+		typeConfigArg = isRequired(sole) ? dummy : undefined;
 		renderConfigArg = dummy;
 	} else {
-		typeConfigArg = typeConfigParts.length > 0 ? `{ ${typeConfigParts.join(', ')} }` : '{}';
-		renderConfigArg = renderConfigParts.length > 0 ? `{ ${renderConfigParts.join(', ')} }` : '{}';
+		typeConfigArg = objectFrom(typeConfigParts);
+		renderConfigArg = typeConfigArg;
 	}
 	const registeredRequired = [...registeredSet].filter(isRequired);
 	const registeredOptionsArg =
 		registeredRequired.length === 0
 			? undefined
-			: `{ ${registeredRequired.map((f) => `${f.propertyName}: ${strictOptionDummy(f, nodeMap, kindEntries, at)}`).join(', ')} }`;
+			: objectFrom(registeredRequired.map((f) => ({ key: f.propertyName, value: strictOptionDummy(f, nodeMap, kindEntries, at) })));
 	return { typeConfigArg, renderConfigArg, registeredOptionsArg };
 }
 
@@ -383,11 +467,11 @@ function soleSlotDummyKind(
 	return { facts, firstKindName };
 }
 
-function patternSlotDummy(slot: AssembledNonterminal): string | undefined {
+function patternSlotDummy(slot: AssembledNonterminal): ValueExpression | undefined {
 	const patternValue = slot.values.find(isPatternValue);
 	if (patternValue === undefined) return undefined;
 	const sample = pickSampleForPattern(patternValue.pattern);
-	return sample === null ? "'test' as any" : asciiJson(sample);
+	return sample === null ? assertedValue(stringValue('test'), 'any') : stringValue(sample);
 }
 
 function childrenCallArgs(
@@ -396,13 +480,12 @@ function childrenCallArgs(
 	kindEntries: readonly KindEnumEntry[],
 	at: DummyAt,
 	options?: DummyOptions
-): string {
+): ValueExpression[] {
 	const value = childrenCallValueArg(storageNodeOf(node), nodeMap, kindEntries, at, options);
 	const registeredRequired = registeredSlots(storageNodeOf(node)).filter(isRequired);
-	if (registeredRequired.length === 0) return value;
-	const optionsParts = registeredRequired.map((f) => `${f.propertyName}: ${strictOptionDummy(f, nodeMap, kindEntries, at)}`);
-	const registered = `{ ${optionsParts.join(', ')} }`;
-	if (leadingOptionsOf(node, nodeMap) !== undefined) return value === '' ? registered : `${registered}, ${value}`;
+	if (registeredRequired.length === 0) return callArgsOf(value, undefined);
+	const registered = objectFrom(registeredRequired.map((f) => ({ key: f.propertyName, value: strictOptionDummy(f, nodeMap, kindEntries, at) })));
+	if (leadingOptionsOf(node, nodeMap) !== undefined) return value === undefined ? [registered] : [registered, value];
 	return callArgsOf(value, registered);
 }
 
@@ -412,26 +495,26 @@ function childrenCallValueArg(
 	kindEntries: readonly KindEnumEntry[],
 	at: DummyAt,
 	options?: DummyOptions
-): string {
+): ValueExpression | undefined {
 	const patternDummy = node.soleSlot === undefined ? undefined : patternSlotDummy(node.soleSlot);
 	if (patternDummy !== undefined) return patternDummy;
 	const resolved = soleSlotDummyKind(node, nodeMap, kindEntries, at.visiting);
-	if (resolved === null || resolved.firstKindName === undefined) return '';
+	if (resolved === null || resolved.firstKindName === undefined) return undefined;
 	const { facts, firstKindName } = resolved;
 	const requiredSingular = !facts.multiple && facts.required;
-	return requiredSingular || facts.nonEmpty ? dummyChild(firstKindName, nodeMap, kindEntries, at.depth, at.visiting, options) : '';
+	return requiredSingular || facts.nonEmpty ? dummyChild(firstKindName, nodeMap, kindEntries, at.depth, at.visiting, options) : undefined;
 }
 
 function subFactoryChildrenArgs(
 	node: AuthoredCompound,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
-): string {
+): ValueExpression[] {
 	const patternDummy = node.soleSlot === undefined ? undefined : patternSlotDummy(node.soleSlot);
-	if (patternDummy !== undefined) return patternDummy;
+	if (patternDummy !== undefined) return [patternDummy];
 	const resolved = soleSlotDummyKind(node, nodeMap, kindEntries, TOP.visiting);
-	if (resolved === null || resolved.firstKindName === undefined) return '';
-	return dummyChild(resolved.firstKindName, nodeMap, kindEntries, TOP.depth, TOP.visiting);
+	if (resolved === null || resolved.firstKindName === undefined) return [];
+	return [dummyChild(resolved.firstKindName, nodeMap, kindEntries, TOP.depth, TOP.visiting)];
 }
 
 function childBareCallArgs(
@@ -439,13 +522,13 @@ function childBareCallArgs(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	withOptions = false
-): string | undefined {
+): ValueExpression[] | undefined {
 	switch (child.modelType) {
 		case 'alias':
 			switch (child.storageNode.modelType) {
 				case 'keyword':
 				case 'punctuation':
-					return isBuilderTextLeaf(child) ? dummyChild(child.kind, nodeMap, kindEntries, TOP.depth, TOP.visiting) : undefined;
+					return isBuilderTextLeaf(child) ? [dummyChild(child.kind, nodeMap, kindEntries, TOP.depth, TOP.visiting)] : undefined;
 				default:
 					return childBareCallArgs(child.storageNode, nodeMap, kindEntries, withOptions);
 			}
@@ -459,55 +542,47 @@ function childBareCallArgs(
 				return subFactoryChildrenArgs(child, nodeMap, kindEntries);
 			}
 			const { renderConfigArg, registeredOptionsArg } = factoryCallArgs(child, nodeMap, kindEntries);
-			if (!withOptions || registeredOptionsArg === undefined) return renderConfigArg;
-			return `${renderConfigArg === '' ? 'undefined' : renderConfigArg}, ${registeredOptionsArg}`;
+			return callArgsOf(renderConfigArg, withOptions ? registeredOptionsArg : undefined);
 		}
 		case 'list':
-			return dummyValueForField(canonicalSeparatedListField(child), nodeMap, kindEntries, 0, new Set());
+			return [dummyValueForField(canonicalSeparatedListField(child), nodeMap, kindEntries, 0, new Set())];
 		case 'pattern': {
 			const sample = pickSampleForPattern(child.textPattern);
-			return sample === null ? undefined : asciiJson(sample);
+			return sample === null ? undefined : [stringValue(sample)];
 		}
 		case 'keyword':
 		case 'punctuation':
-			return isBuilderTextLeaf(child) ? dummyChild(child.kind, nodeMap, kindEntries, TOP.depth, TOP.visiting) : undefined;
+			return isBuilderTextLeaf(child) ? [dummyChild(child.kind, nodeMap, kindEntries, TOP.depth, TOP.visiting)] : undefined;
 		case 'enum': {
 			const first = child.values[0];
-			return first === undefined ? undefined : `'${escForSource(first)}'`;
+			return first === undefined ? undefined : [stringValue(first)];
 		}
 		default:
 			return undefined;
 	}
 }
 
-function residualParts(parent: string, sub: { readonly slot: AssembledNonterminal; readonly residual: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
+function residualParts(parent: string, sub: { readonly slot: AssembledNonterminal; readonly residual: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ObjectValueMember[] {
 	const needed = minimalArm({ kind: parent, slots: sub.residual }, { nodeMap }, sub.slot.propertyName)?.arm.needed ?? [];
 	return sub.residual.filter((f) => isRequired(f) || needed.includes(f.propertyName)).flatMap((f) => fieldDummyParts(f, nodeMap, kindEntries));
 }
 
-function formCallArgs(parent: string, form: { readonly slot: AssembledNonterminal; readonly residual: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	if (form.residual.length === 0) return '';
+function formCallArgs(parent: string, form: { readonly slot: AssembledNonterminal; readonly residual: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ValueExpression[] {
+	if (form.residual.length === 0) return [];
 	const node = nodeMap.nodes.get(parent)!;
-	if (configFactoryShape(node, form.residual, nodeMap) === 'config') return objectFrom(residualParts(parent, form, nodeMap, kindEntries));
+	if (configFactoryShape(node, form.residual, nodeMap) === 'config') return [objectFrom(residualParts(parent, form, nodeMap, kindEntries))];
 	const sole = form.residual[0]!;
-	return isRequired(sole) ? dummyValue(sole, nodeMap, kindEntries) : '';
+	return isRequired(sole) ? [dummyValue(sole, nodeMap, kindEntries)] : [];
 }
 
-function fieldDummyParts(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], strict = false, at: DummyAt = TOP, options?: DummyOptions): string[] {
+function fieldDummyParts(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], strict = false, at: DummyAt = TOP, options?: DummyOptions): ObjectValueMember[] {
 	const token = f.values.filter(isNodeRef).map((value) => nodeMap.nodes.get(storageKindOfRef(value.node))).find(isDelimiterToken);
-	if (token === undefined) return [`${f.propertyName}: ${dummyValue(f, nodeMap, kindEntries, strict, at, options)}`];
-	return token.configSlots.filter(isRequired).map((facet) => `${facet.propertyName}: ${dummyValue(facet, nodeMap, kindEntries, strict, at, options)}`);
+	if (token === undefined) return [{ key: f.propertyName, value: dummyValue(f, nodeMap, kindEntries, strict, at, options) }];
+	return token.configSlots.filter(isRequired).map((facet) => ({ key: facet.propertyName, value: dummyValue(facet, nodeMap, kindEntries, strict, at, options) }));
 }
 
-function objectLiteralInner(text: string): string | undefined {
-	const trimmed = text.trim();
-	if (trimmed === '{}') return '';
-	if (!trimmed.startsWith('{') || !trimmed.endsWith('}')) return undefined;
-	return trimmed.slice(1, -1).trim();
-}
-
-function objectFrom(parts: readonly string[]): string {
-	return parts.length > 0 ? `{ ${parts.join(', ')} }` : '{}';
+function objectFrom(members: readonly ObjectValueMember[]): ValueExpression {
+	return objectValue(members, false);
 }
 
 function subFactoryCallArgs(
@@ -518,11 +593,11 @@ function subFactoryCallArgs(
 	isEmitted: (kind: string) => boolean,
 	bundledKinds: ReadonlySet<string>,
 	visiting: ReadonlySet<string> = new Set()
-): string | undefined {
+): ValueExpression[] | undefined {
 	if (sub.arm.via === 'value') return formCallArgs(parent, sub, nodeMap, kindEntries);
 
 	const { child, path } = sub.arm;
-	let childArgs: string | undefined;
+	let childArgs: ValueExpression[] | undefined;
 	if (path.length === 0) {
 		childArgs = childBareCallArgs(child, nodeMap, kindEntries, sub.residual.length === 0);
 	} else {
@@ -538,17 +613,13 @@ function subFactoryCallArgs(
 	const residual = residualParts(parent, sub, nodeMap, kindEntries);
 	const mergeShaped = path.length === 0 && sub.merges;
 	if (mergeShaped) {
-		const inner = objectLiteralInner(childArgs);
-		if (inner === undefined) return undefined;
-		const parts = inner.length > 0 ? [...residual, inner] : residual;
-		return objectFrom(parts);
+		const [only, ...more] = childArgs;
+		if (only?.kind !== 'objectValue' || more.length > 0) return undefined;
+		return [objectFrom([...residual, ...only.members])];
 	}
-	if (storageNodeOf(child).parameterless) return objectFrom(residual);
-	if (seatsConfigChild(sub, nodeMap)) {
-		return objectFrom([...residual, `${sub.slot.propertyName}: ${childArgs === '' ? '{}' : childArgs}`]);
-	}
-	const tuple = childArgs === '' ? '[]' : `[${childArgs}]`;
-	return objectFrom([...residual, `${sub.slot.propertyName}: ${tuple}`]);
+	if (storageNodeOf(child).parameterless) return [objectFrom(residual)];
+	const seated = seatsConfigChild(sub, nodeMap) ? (childArgs[0] ?? objectFrom([])) : arrayValue(childArgs);
+	return [objectFrom([...residual, { key: sub.slot.propertyName, value: seated }])];
 }
 
 function subFactoryBase(node: AssembledNode, key: string, polymorphWires: PolymorphWires): string | undefined {
@@ -557,15 +628,25 @@ function subFactoryBase(node: AssembledNode, key: string, polymorphWires: Polymo
 	return route === undefined || route.length < 2 ? undefined : route.join('.');
 }
 
-function pinnedValueLines(local: string, slot: AssembledNonterminal, storage: TextValueStorage, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+function pinnedValueStatements(name: string, slot: AssembledNonterminal, storage: TextValueStorage, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): NodeTestStatement[] {
+	const local = nameValue(name);
+	const text: ValueExpression = { kind: 'callValue', callee: { kind: 'memberValue', object: local, property: '$text', optional: true }, arguments: [], optional: true };
 	return [
-		`    const ${local} = (node as any).${slot.propertyName}();`,
-		`    expect(${local}?.$text?.() ?? ${local}).toBe(${valueStorageExpr(storage, resolveFieldStorageInfo(slot, nodeMap), kindEntries)});`
+		bound(name, callValue(memberValue(assertedValue(NODE, 'any'), slot.propertyName))),
+		toBe(nullishValue(text, local), valueStorageValue(storage, resolveFieldStorageInfo(slot, nodeMap), kindEntries))
 	];
 }
 
-function emitSubFactoryTests(
-	lines: string[],
+function registeredChain(
+	built: ValueExpression,
+	slots: readonly AssembledNonterminal[],
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[]
+): ValueExpression {
+	return slots.reduce((chain, f) => callValue(memberValue(memberValue(chain, '$with'), f.propertyName), strictOptionDummy(f, nodeMap, kindEntries)), built);
+}
+
+function subFactoryBlocks(
 	unbuilt: string[],
 	node: AssembledNode,
 	kind: string,
@@ -575,183 +656,145 @@ function emitSubFactoryTests(
 	polymorphWires: PolymorphWires,
 	expectTestFailures: Readonly<Record<string, string>> | undefined,
 	writesTextOf: (kind: string) => boolean
-): void {
-	if (base === undefined) return;
+): NodeTestBlock[] {
+	if (base === undefined) return [];
 	const { isEmitted } = polymorphWires;
 	const bundledKinds = new Set(polymorphWires.keyByKind.keys());
 	const wireSet = polymorphWires.byKind.get(kind);
 	const entries = wireSet?.subs ?? [];
 	const aliases = wireSet?.aliases ?? [];
 	const forms = wireSet?.forms ?? [];
-	if (entries.length === 0 && aliases.length === 0 && forms.length === 0) return;
+	if (entries.length === 0 && aliases.length === 0 && forms.length === 0) return [];
 
-	const cases: string[] = [];
+	const writes = (of: string): NodeTestStatement[] => (writesTextOf(of) ? [nonEmpty(memberValue(rendered(), 'length'))] : []);
+	const target = (path: string, knownFailure: string | undefined): ValueExpression =>
+		membersValue(knownFailure === undefined ? irValue(base) : assertedValue(irValue(base), 'any'), path);
+	const cases: NodeTestCase[] = [];
 	for (const form of forms) {
-		buildable(cases, unbuilt, `${kind}.${form.name}`, (into) => {
-			into.push(`  it('${escForSource(form.name)} builds the parent', () => {`);
-			into.push(`    const node = ir.${base}.${form.name}(${formCallArgs(kind, { slot: form.pins[0]!.slot, residual: form.residual }, nodeMap, kindEntries)});`);
-			into.push(`    expect(node.$type).toBe(${testTypeDiscriminant(kind, kindEntries, nodeMap)});`);
-			for (const { slot, storage } of form.pins) into.push(...pinnedValueLines(slot.propertyName, slot, storage, nodeMap, kindEntries));
-			if (writesTextOf(kind)) into.push(`    expect(node.$render!().length).toBeGreaterThan(0);`);
-			into.push('  });');
-		});
+		buildable(cases, unbuilt, `${kind}.${form.name}`, () => [
+			{
+				title: `${form.name} builds the parent`,
+				statements: [
+					bound('node', callValue(irValue(base, form.name), ...formCallArgs(kind, { slot: form.pins[0]!.slot, residual: form.residual }, nodeMap, kindEntries))),
+					toBe(memberValue(NODE, '$type'), testTypeDiscriminant(kind, kindEntries, nodeMap)),
+					...form.pins.flatMap(({ slot, storage }) => pinnedValueStatements(slot.propertyName, slot, storage, nodeMap, kindEntries)),
+					...writes(kind)
+				]
+			}
+		]);
 	}
 	for (const sub of entries) {
-		buildable(cases, unbuilt, `${kind}.${sub.name}`, (into) => {
+		buildable(cases, unbuilt, `${kind}.${sub.name}`, () => {
 			const args = subFactoryCallArgs(kind, sub, nodeMap, kindEntries, isEmitted, bundledKinds);
-			if (args === undefined) return;
+			if (args === undefined) return [];
 			const spelling = emittedArmPath(kind, [sub.name], polymorphWires).join('.');
 			const knownFailure = expectTestFailures?.[`${kind}.${spelling}`];
-			if (knownFailure !== undefined) into.push(`  // known-failing: ${knownFailure}`);
-			into.push(
-				`  it${knownFailure !== undefined ? '.skip' : ''}('${escForSource(spelling)} builds the parent', () => {`
-			);
-			const callTarget = knownFailure !== undefined ? `(ir.${base} as any).${spelling}` : `ir.${base}.${spelling}`;
-			const registeredChain = (() => {
-				const nodeStorage = storageNodeOf(node);
-				if (!(nodeStorage instanceof AbstractAssembledCompound)) return '';
-				const required = registeredSlots(nodeStorage).filter((f) => f !== sub.slot && isRequired(f));
-				return required.map((f) => `.$with.${f.propertyName}(${strictOptionDummy(f, nodeMap, kindEntries)})`).join('');
-			})();
-			into.push(`    const node = ${callTarget}(${args})${registeredChain};`);
-			into.push(`    expect(node.$type).toBe(${testTypeDiscriminant(kind, kindEntries, nodeMap)});`);
-			const slotProp = sub.slot.propertyName;
+			const nodeStorage = storageNodeOf(node);
+			const registered = nodeStorage instanceof AbstractAssembledCompound ? registeredSlots(nodeStorage).filter((f) => f !== sub.slot && isRequired(f)) : [];
+			const seated = callValue(memberValue(assertedValue(NODE, 'any'), sub.slot.propertyName));
 			const slotStorageInfo = resolveFieldStorageInfo(sub.slot, nodeMap);
 			const slotIsKindEnum = slotStorageInfo.kind === 'kindEnum' || slotStorageInfo.kind === 'mixedEnum';
-			const seatedEnumId =
-				slotIsKindEnum && sub.arm.via !== 'value' ? slotStorageInfo.enumKindsById.get(sub.arm.child.kind) : undefined;
-			if (sub.arm.via === 'value') {
-				into.push(...pinnedValueLines('seated', sub.slot, sub.arm.storage, nodeMap, kindEntries));
-			} else if (wrapperChainOfSlot(nodeMap, sub.slot) !== undefined) {
-				into.push(`    expect((node as any).${slotProp}()).toBeDefined();`);
-			} else if (!slotIsKindEnum) {
-				into.push(
-					`    expect((node as any).${slotProp}()?.$type).toBe(${testTypeDiscriminant(sub.arm.child.kind, kindEntries, nodeMap)});`
-				);
-			} else if (seatedEnumId !== undefined) {
-				into.push(
-					`    expect((node as any).${slotProp}()).toBe(${kindDiscriminantExprForId(seatedEnumId, kindEntries)});`
-				);
-			} else {
-				into.push(`    expect((node as any).${slotProp}()).toBeDefined();`);
-			}
-			if (writesTextOf(kind)) into.push(`    expect(node.$render!().length).toBeGreaterThan(0);`);
-			into.push('  });');
+			const seatedEnumId = slotIsKindEnum && sub.arm.via !== 'value' ? slotStorageInfo.enumKindsById.get(sub.arm.child.kind) : undefined;
+			const seatedStatements = (): NodeTestStatement[] => {
+				if (sub.arm.via === 'value') return pinnedValueStatements('seated', sub.slot, sub.arm.storage, nodeMap, kindEntries);
+				if (wrapperChainOfSlot(nodeMap, sub.slot) !== undefined) return [defined(seated)];
+				if (!slotIsKindEnum) return [toBe({ kind: 'memberValue', object: seated, property: '$type', optional: true }, testTypeDiscriminant(sub.arm.child.kind, kindEntries, nodeMap))];
+				if (seatedEnumId !== undefined) return [toBe(seated, kindIdValue(seatedEnumId, kindEntries))];
+				return [defined(seated)];
+			};
+			return [
+				{
+					title: `${spelling} builds the parent`,
+					...skipped(knownFailure),
+					statements: [
+						bound('node', registeredChain(callValue(target(spelling, knownFailure), ...args), registered, nodeMap, kindEntries)),
+						toBe(memberValue(NODE, '$type'), testTypeDiscriminant(kind, kindEntries, nodeMap)),
+						...seatedStatements(),
+						...writes(kind)
+					]
+				}
+			];
 		});
 	}
 	for (const alias of aliases) {
-		buildable(cases, unbuilt, `${kind}.${alias.name}`, (into) => {
+		buildable(cases, unbuilt, `${kind}.${alias.name}`, () => {
 			const child = alias.child;
 			const args = childBareCallArgs(child, nodeMap, kindEntries);
-			if (args === undefined) return;
+			if (args === undefined) return [];
 			const knownFailure = expectTestFailures?.[`${kind}.${alias.name}`];
-			if (knownFailure !== undefined) into.push(`  // known-failing: ${knownFailure}`);
-			into.push(
-				`  it${knownFailure !== undefined ? '.skip' : ''}('${escForSource(alias.name)} builds the ${escForSource(child.kind)} form', () => {`
-			);
-			const callTarget = knownFailure !== undefined ? `(ir.${base} as any).${alias.name}` : `ir.${base}.${alias.name}`;
-			const aliasRegisteredChain = (() => {
-				const childStorage = storageNodeOf(child);
-				if (!(childStorage instanceof AbstractAssembledCompound)) return '';
-				const required = registeredSlots(childStorage).filter(isRequired);
-				return required.map((f) => `.$with.${f.propertyName}(${strictOptionDummy(f, nodeMap, kindEntries)})`).join('');
-			})();
-			if (storageNodeOf(child).unit) {
-				into.push(`    expect(${callTarget}).toBe(${testTypeDiscriminant(child.kind, kindEntries, nodeMap)});`);
-			} else {
-				into.push(`    const node = ${callTarget}(${args})${aliasRegisteredChain};`);
-				into.push(`    expect(node.$type).toBe(${testTypeDiscriminant(child.kind, kindEntries, nodeMap)});`);
-				if (writesTextOf(child.kind)) into.push(`    expect(node.$render!().length).toBeGreaterThan(0);`);
-			}
-			into.push('  });');
+			const childStorage = storageNodeOf(child);
+			const registered = childStorage instanceof AbstractAssembledCompound ? registeredSlots(childStorage).filter(isRequired) : [];
+			const callTarget = target(alias.name, knownFailure);
+			const childType = testTypeDiscriminant(child.kind, kindEntries, nodeMap);
+			const statements = childStorage.unit
+				? [toBe(callTarget, childType)]
+				: [
+						bound('node', registeredChain(callValue(callTarget, ...args), registered, nodeMap, kindEntries)),
+						toBe(memberValue(NODE, '$type'), childType),
+						...writes(child.kind)
+					];
+			return [{ title: `${alias.name} builds the ${child.kind} form`, ...skipped(knownFailure), statements }];
 		});
 	}
-	if (cases.length === 0) return;
-
-	lines.push(`describe('${kind} sub-factories', () => {`);
-	lines.push(...cases);
-	lines.push('});');
-	lines.push('');
+	return cases.length === 0 ? [] : [{ title: `${kind} sub-factories`, cases }];
 }
 
-function emitChildrenTest(
-	lines: string[],
+function kindIdValue(id: number, kindEntries: readonly KindEnumEntry[]): ValueExpression {
+	const entry = kindEntries.find((candidate) => candidate.id === id);
+	if (entry === undefined) throw new Error(`the kind catalog has no entry with id ${id}`);
+	return valueOfKindType(kindIdType(entry));
+}
+
+function childrenBlocks(
 	node: AssembledNode,
 	kind: string,
 	key: string,
 	kindEntries: readonly KindEnumEntry[],
 	nodeMap: NodeMap,
 	writesText: boolean
-): void {
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage instanceof AssembledList) return;
-	if (!testConstructsWithChildren(node, nodeMap)) return;
-
+): NodeTestBlock[] {
 	const texts: string[] = [];
-	const placeholder = childrenCallArgs(node as AuthoredCompound | AssembledAlias<AuthoredCompound>, nodeMap, kindEntries, TOP, { texts, populateOptional: true });
-	lines.push(`describe('${kind}', () => {`);
-	lines.push(`  it('factory produces correct type', () => {`);
-	lines.push(`    const node = ir.${key}(${placeholder});`);
-	lines.push(`    expect(node.$type).toBe(${testTypeDiscriminant(kind, kindEntries, nodeMap)});`);
-	lines.push(`    expectBuiltNode(node);`);
-	lines.push('  });');
-	pushRenderTest(lines, key, placeholder, writesText, undefined, texts);
-	lines.push('});');
-	lines.push('');
+	const args = childrenCallArgs(node as AuthoredCompound | AssembledAlias<AuthoredCompound>, nodeMap, kindEntries, TOP, { texts, populateOptional: true });
+	return [{ title: kind, cases: [typeCase(irValue(key), args, kind, kindEntries, nodeMap), renderCase(key, args, false, writesText, texts)] }];
 }
 
-function emitSeparatedListTest(
-	lines: string[],
+function separatedListBlocks(
 	node: AssembledNode,
 	kind: string,
 	key: string,
 	kindEntries: readonly KindEnumEntry[],
 	nodeMap: NodeMap
-): void {
+): NodeTestBlock[] {
 	const storage = storageNodeOf(node);
-	if (storage.modelType !== 'list') return;
+	if (storage.modelType !== 'list') return [];
 
 	const contentSlot = canonicalSeparatedListField(storage);
-	const elementsArg = `[${repeatedDummy(dummyValueForField(contentSlot, nodeMap, kindEntries, 0, new Set()), storage.minimum)}]`;
-	const callArgs = `...${elementsArg}`;
-
-	lines.push(`describe('${kind}', () => {`);
-	lines.push(`  it('factory produces correct type', () => {`);
-	lines.push(`    const node = ir.${key}(${callArgs});`);
-	lines.push(`    expect(node.$type).toBe(${testTypeDiscriminant(kind, kindEntries, nodeMap)});`);
-	lines.push(`    expectBuiltNode(node);`);
-	lines.push('  });');
-	lines.push(`  it('render produces non-empty string', () => {`);
-	lines.push(`    const node = ir.${key}(${callArgs});`);
-	lines.push(`    expect(node.$render!().length).toBeGreaterThan(0);`);
-	lines.push('  });');
-	lines.push('});');
-	lines.push('');
+	const elements = repeatedDummy(dummyValueForField(contentSlot, nodeMap, kindEntries, 0, new Set()), storage.minimum);
+	const args = [spreadValue(arrayValue(elements))];
+	return [
+		{
+			title: kind,
+			cases: [
+				typeCase(irValue(key), args, kind, kindEntries, nodeMap),
+				{ title: 'render produces non-empty string', statements: [bound('node', callValue(irValue(key), ...args)), nonEmpty(memberValue(rendered(), 'length'))] }
+			]
+		}
+	];
 }
 
-function emitLeafTest(
-	lines: string[],
+function leafBlocks(
 	node: AssembledNode,
 	kind: string,
 	key: string,
 	kindEntries: readonly KindEnumEntry[],
 	nodeMap: NodeMap
-): void {
+): NodeTestBlock[] {
 	const storage = storageNodeOf(node);
 	const pattern = storage.modelType === 'pattern' ? storage.textPattern : undefined;
 	const sample = pickSampleForPattern(pattern);
-	if (sample === null) {
-		return;
-	}
-	lines.push(`describe('${kind}', () => {`);
-	lines.push(`  it('factory produces correct type', () => {`);
-	lines.push(`    const node = ir.${key}(${asciiJson(sample)});`);
-	lines.push(`    expect(node.$type).toBe(${testTypeDiscriminant(kind, kindEntries, nodeMap)});`);
-	lines.push(`    expectBuiltNode(node);`);
-	lines.push(`    expect(node.$text()).toBe(${asciiJson(sample)});`);
-	lines.push('  });');
-	lines.push('});');
-	lines.push('');
+	if (sample === null) return [];
+	const text = toBe(callValue(memberValue(NODE, '$text')), stringValue(sample));
+	return [{ title: kind, cases: [typeCase(irValue(key), [stringValue(sample)], kind, kindEntries, nodeMap, [text])] }];
 }
 
 function pickSampleForPattern(pattern: string | undefined): string | null {
@@ -792,21 +835,15 @@ function pickSampleForPattern(pattern: string | undefined): string | null {
 	return samplePattern(pattern);
 }
 
-function emitKeywordTest(
-	lines: string[],
+function keywordBlocks(
 	node: AssembledNode,
 	kind: string,
 	key: string,
 	kindEntries: readonly KindEnumEntry[],
 	nodeMap: NodeMap
-): void {
-	if (!isBuilderTextLeaf(node)) return;
-	lines.push(`describe(${asciiJson(kind)}, () => {`);
-	lines.push(`  it('is the kind id', () => {`);
-	lines.push(`    expect(ir.${key}).toBe(${testTypeDiscriminant(kind, kindEntries, nodeMap)});`);
-	lines.push('  });');
-	lines.push('});');
-	lines.push('');
+): NodeTestBlock[] {
+	if (!isBuilderTextLeaf(node)) return [];
+	return [{ title: kind, cases: [{ title: 'is the kind id', statements: [toBe(irValue(key), testTypeDiscriminant(kind, kindEntries, nodeMap))] }] }];
 }
 
 function resolveConcreteKind(
@@ -885,12 +922,12 @@ function strictOptionDummy(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	at: DummyAt = TOP
-): string {
+): ValueExpression {
 	const storageInfo = resolveFieldStorageInfo(field, nodeMap);
 	if (storageInfo.kind === 'kindEnum' || storageInfo.kind === 'mixedEnum') {
 		const enumKind = storageInfo.enumKinds[0];
 		if (enumKind !== undefined && kindEntries && hasCatalogEntry(kindEntries, enumKind)) {
-			return kindDiscriminantExpr(enumKind, nodeMap, kindEntries);
+			return kindValue(enumKind, kindEntries, nodeMap);
 		}
 	}
 	return dummyValue(field, nodeMap, kindEntries, true, at);
@@ -903,27 +940,27 @@ function dummyValueForField(
 	depth: number,
 	visiting: ReadonlySet<string>,
 	options?: DummyOptions
-): string {
+): ValueExpression {
 	const patternDummy = patternSlotDummy(field);
 	if (patternDummy !== undefined) return patternDummy;
 	const storageInfo = resolveFieldStorageInfo(field, nodeMap);
 	if (isTextEnum(storageInfo)) {
-		return asciiJson(storageInfo.texts[0]);
+		return stringValue(storageInfo.texts[0]!);
 	}
-	if (storageInfo.kind === 'boolean') return 'true';
-	if (storageInfo.kind === 'count') return '1';
-	if (storageInfo.kind === 'bitflag') return '0 as never';
+	if (storageInfo.kind === 'boolean') return booleanValue(true);
+	if (storageInfo.kind === 'count') return numberValue(1);
+	if (storageInfo.kind === 'bitflag') return assertedValue(numberValue(0), 'never');
 	if (storageInfo.kind === 'kindEnum') {
 		const enumKind = depth === 0 ? undefined : storageInfo.enumKinds[0];
-		if (enumKind !== undefined && hasCatalogEntry(kindEntries, enumKind)) return kindDiscriminantExpr(enumKind, nodeMap, kindEntries);
+		if (enumKind !== undefined && hasCatalogEntry(kindEntries, enumKind)) return kindValue(enumKind, kindEntries, nodeMap);
 		const text = storageInfo.texts[0];
-		if (text !== undefined && !storageInfo.spelled) return kindEnumTextExpr(text, kindEntries);
+		if (text !== undefined && !storageInfo.spelled) return kindEnumTextValue(text, kindEntries);
 		if (text !== undefined) options?.texts?.push(text);
-		return text !== undefined ? asciiJson(text) : "'test' as any";
+		return text !== undefined ? stringValue(text) : assertedValue(stringValue('test'), 'any');
 	}
 
 	const kinds = stubKindsOf(field, nodeMap);
-	if (kinds.length === 0) return "'test' as any";
+	if (kinds.length === 0) return assertedValue(stringValue('test'), 'any');
 	const concrete = resolveConcreteKind(kinds, nodeMap, kindEntries, visiting);
 	return dummyChild(concrete, nodeMap, kindEntries, depth, visiting, options);
 }
@@ -935,8 +972,8 @@ function dummyChild(
 	depth: number,
 	visiting: ReadonlySet<string>,
 	options?: DummyOptions
-): string {
-	return `${childInput(kind, nodeMap, kindEntries, depth, visiting, options)} as never`;
+): ValueExpression {
+	return assertedValue(childInput(kind, nodeMap, kindEntries, depth, visiting, options), 'never');
 }
 
 function childInput(
@@ -946,7 +983,7 @@ function childInput(
 	depth: number,
 	visiting: ReadonlySet<string>,
 	options?: DummyOptions
-): string {
+): ValueExpression {
 	const node = nodeMap.nodes.get(kind) ?? nodeMap.nodes.get(`_${kind}`);
 	if (node === undefined) throw new Unbuildable(kind);
 	const storage = storageNodeOf(node);
@@ -954,7 +991,7 @@ function childInput(
 		const value = storage.values[0];
 		if (value === undefined) throw new Unbuildable(kind);
 		options?.texts?.push(value);
-		return asciiJson(value);
+		return stringValue(value);
 	}
 	const type = testTypeDiscriminant(kind, kindEntries, nodeMap);
 	const nodeStorage = storageNodeOf(node);
@@ -965,7 +1002,7 @@ function childInput(
 	const text = textSampleOf(node.kind, nodeMap, kindEntries);
 	if (text !== undefined) {
 		options?.texts?.push(text);
-		return `{ $type: ${type}, text: ${asciiJson(text)} }`;
+		return objectFrom([{ key: '$type', value: type }, { key: 'text', value: stringValue(text) }]);
 	}
 	if (!(storage instanceof AbstractAssembledCompound) && !(storage instanceof AssembledList)) throw new Unbuildable(kind);
 	if (depth >= MAX_DUMMY_DEPTH || visiting.has(node.kind)) throw new Unbuildable(kind);
@@ -974,15 +1011,15 @@ function childInput(
 	if (storage instanceof AssembledList) {
 		const item = dummyValueForField(canonicalSeparatedListField(storage), nodeMap, kindEntries, at.depth, at.visiting, inner);
 		const path = node.builderPath;
-		return path?.length === 1 ? `ir.${path[0]}(${item})` : `[${item}]`;
+		return path?.length === 1 ? callValue(irValue(path[0]!), item) : arrayValue([item]);
 	}
 	const populateOptional = depth === 0 && options?.populateOptional === true;
 	const minimal = minimalSlots({ kind: node.kind, slots: storage.slots }, { nodeMap });
 	const parts = storage.slots.flatMap((f) => {
 		if (minimal.has(f) || (populateOptional && !isListStorage(f, nodeMap))) return fieldDummyParts(f, nodeMap, kindEntries, false, at, inner);
-		return isListStorage(f, nodeMap) ? [`${f.propertyName}: []`] : [];
+		return isListStorage(f, nodeMap) ? [{ key: f.propertyName, value: arrayValue([]) }] : [];
 	});
-	return `{ ${[`$type: ${type}`, ...parts].join(', ')} }`;
+	return objectFrom([{ key: '$type', value: type }, ...parts]);
 }
 
 const textSamples = new WeakMap<NodeMap, ReadonlyMap<string, string | null>>();
@@ -1017,7 +1054,7 @@ function dummyValue(
 	strict = false,
 	at: DummyAt = TOP,
 	options?: DummyOptions
-): string {
+): ValueExpression {
 	const chain = wrapperChainOfSlot(nodeMap, field);
 	if (chain !== undefined) {
 		const last = chain.slots[chain.slots.length - 1]!;
@@ -1028,23 +1065,23 @@ function dummyValue(
 			return storage instanceof AssembledList ? [storage.minimum] : [];
 		});
 		const listed = isMultiple(field) || chain.slots.some((slot) => isMultiple(slot)) || listMinima.length > 0;
-		return listed && !isMultiple(last) ? `[${repeatedDummy(inner, Math.max(0, ...listMinima) as 0 | 1 | 2)}]` : inner;
+		return listed && !isMultiple(last) ? arrayValue(repeatedDummy(inner, Math.max(0, ...listMinima) as 0 | 1 | 2)) : inner;
 	}
 	const kw = keywordPresenceKind(field, nodeMap);
-	if (kw === 'boolean') return 'true';
-	if (kw === 'count') return '1';
-	if (kw === 'bitflag') return '0 as never';
+	if (kw === 'boolean') return booleanValue(true);
+	if (kw === 'count') return numberValue(1);
+	if (kw === 'bitflag') return assertedValue(numberValue(0), 'never');
 	if (strict) {
 		const storageInfo = resolveFieldStorageInfo(field, nodeMap);
 		const text = storageInfo.texts[0];
-		if (storageInfo.kind === 'kindEnum' && text !== undefined) return kindEnumTextExpr(text, kindEntries);
+		if (storageInfo.kind === 'kindEnum' && text !== undefined) return kindEnumTextValue(text, kindEntries);
 	}
 	const value = dummyValueForField(field, nodeMap, kindEntries, at.depth, at.visiting, options);
-	return isMultiple(field) ? `[${repeatedDummy(value, slotMinimum(field))}]` : value;
+	return isMultiple(field) ? arrayValue(repeatedDummy(value, slotMinimum(field))) : value;
 }
 
-function repeatedDummy(value: string, minimum: 0 | 1 | 2): string {
-	return minimum === 2 ? `${value}, ${value}` : value;
+function repeatedDummy(value: ValueExpression, minimum: 0 | 1 | 2): ValueExpression[] {
+	return minimum === 2 ? [value, value] : [value];
 }
 
 function delimiterSamples(nodeMap: NodeMap): ReadonlyMap<string, string> {

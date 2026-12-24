@@ -12,9 +12,21 @@ export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValu
 		case 'nameValue':
 			return id(value.name);
 		case 'memberValue':
-			return dot(again(value.object) as Parameters<typeof dot>[0], value.property);
+			return value.optional === true
+				? t.memberExpression({ object: again(value.object) as never, operator: '?.', property: value.property })
+				: dot(again(value.object) as Parameters<typeof dot>[0], value.property);
 		case 'callValue':
-			return call(again(value.callee) as Parameters<typeof call>[0], ...value.arguments.map(again));
+			return value.optional === true
+				? t.callExpression.member({ function: again(value.callee) as never, arguments: t.arguments(...(value.arguments.map(again) as never[])) })
+				: call(again(value.callee) as Parameters<typeof call>[0], ...value.arguments.map(again));
+		case 'assertedValue':
+			return t.asExpression({ expression: again(value.expression) as never, type: value.type });
+		case 'nonNullValue':
+			return t.nonNullExpression(again(value.expression) as never);
+		case 'nullishValue':
+			return t.binaryExpression({ left: again(value.left) as never, operator: '??', right: again(value.right) as never });
+		case 'spreadValue':
+			return t.spreadElement(again(value.expression) as never) as unknown as Expression;
 		case 'newValue':
 			return t.newExpression({ function: again(value.callee) as never, arguments: t.arguments(...(value.arguments.map(again) as never[])) });
 		case 'arrayValue':
