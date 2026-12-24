@@ -384,3 +384,7 @@ A pattern with every group that has no top-level alternation and no quantifier a
 
 A character as a Rust character literal, by the escapes `rustStringLiteral` uses, with the single quote escaped in place of the double quote.
 
+
+### `packages/codegen/src/util/identifier-shape.ts::quoteKey`
+
+An object or type key as source writes it: bare where `isValidIdent` accepts it, else a quoted string.

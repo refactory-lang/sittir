@@ -1,4 +1,5 @@
 import type { ValueExpression } from '../inputs/value-expression.ts';
+import { needsAssertedParentheses, needsReceiverParentheses } from '../value-expression.ts';
 import { codeKit, type B, type Expression } from './code.ts';
 
 export interface VerbatimValues {
@@ -8,15 +9,29 @@ export interface VerbatimValues {
 export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValues): Expression {
 	const { id, dot, call, str, num, key } = codeKit(t);
 	const again = (inner: ValueExpression): Expression => valueNodeOf(t, inner, verbatim);
+	const grouped = (inner: ValueExpression, needs: (value: ValueExpression) => boolean) => (needs(inner) ? t.parenthesizedExpression.sequence(again(inner)) : again(inner));
+	const receiver = (inner: ValueExpression) => grouped(inner, needsReceiverParentheses);
 	switch (value.kind) {
 		case 'nameValue':
 			return id(value.name);
 		case 'memberValue':
-			return dot(again(value.object) as Parameters<typeof dot>[0], value.property);
+			return value.optional === true
+				? t.memberExpression({ object: receiver(value.object) as never, operator: '?.', property: value.property })
+				: dot(receiver(value.object) as Parameters<typeof dot>[0], value.property);
 		case 'callValue':
-			return call(again(value.callee) as Parameters<typeof call>[0], ...value.arguments.map(again));
+			return value.optional === true
+				? t.callExpression.member({ function: receiver(value.callee) as never, arguments: t.arguments(...(value.arguments.map(again) as never[])) })
+				: call(receiver(value.callee) as Parameters<typeof call>[0], ...value.arguments.map(again));
+		case 'assertedValue':
+			return t.asExpression({ expression: grouped(value.expression, needsAssertedParentheses) as never, type: value.type });
+		case 'nonNullValue':
+			return t.nonNullExpression(receiver(value.expression) as never);
+		case 'nullishValue':
+			return t.binaryExpression({ left: again(value.left) as never, operator: '??', right: again(value.right) as never });
+		case 'spreadValue':
+			return t.spreadElement(again(value.expression) as never) as unknown as Expression;
 		case 'newValue':
-			return t.newExpression({ function: again(value.callee) as never, arguments: t.arguments(...(value.arguments.map(again) as never[])) });
+			return t.newExpression({ function: receiver(value.callee) as never, arguments: t.arguments(...(value.arguments.map(again) as never[])) });
 		case 'arrayValue':
 			return t.array(...(value.elements.map(again) as never[]));
 		case 'arrowValue': {
