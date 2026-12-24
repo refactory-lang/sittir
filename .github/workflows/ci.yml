@@ -541,7 +541,7 @@ jobs:
       - name: Clippy with the record arena and napi bindings (warnings denied)
         run: cargo clippy --workspace --all-targets --features sittir-parity-tests/arena -- -D warnings
       - name: Record arena tests
-        run: cargo test --workspace --no-default-features --features sittir-parity-tests/arena
+        run: cargo test --workspace --no-default-features --features sittir-parity-tests/arena --no-fail-fast
       - name: Typed reader debug diagnostics
         run: cargo test -p sittir-parity-tests --no-default-features --test typed_read --features sittir-core/read-debug-checks
       # Every crate that defines the read-debug-checks feature runs its tests with
@@ -554,7 +554,7 @@ jobs:
           for crate in $crates; do
             features=$(jq -r --arg c "$crate" '.packages[] | select(.name == $c) | .features | keys[] | select(. != "napi-bindings")' <<<"$meta" | paste -sd, -)
             echo "$crate: --features $features"
-            cargo test -p "$crate" --features "$features"
+            cargo test -p "$crate" --features "$features" --no-fail-fast
           done
 
   # Generated output drift: regenerating every grammar must reproduce every
@@ -725,7 +725,7 @@ jobs:
       # unified away unless the whole workspace test run also disables it.
       - name: cargo test --workspace (skip cross-compiled targets)
         if: matrix.cross == false
-        run: cargo test --workspace --no-default-features --target ${{ matrix.target }}
+        run: cargo test --workspace --no-default-features --target ${{ matrix.target }} --no-fail-fast
       # The typed read's least stack at each nesting level, dev and release,
       # held to the target's pinned row in typed_read_nesting's CEILINGS. The
       # measured levels are printed, so a target with no row fails here with
