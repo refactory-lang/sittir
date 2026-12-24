@@ -10,7 +10,7 @@ export function rebuildKeywordOpenersPythonGenerated() {
 			name: py.build.identifier("b"),
 			default: py.build.tuple(py.build.integerDecimal.plain("1"), py.build.integerDecimal.plain("2")),
 		})),
-		body: py.build.suiteBlock(py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+		body: py.build.suiteBlock(py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 			name: py.build.identifier("x"),
 			value: py.build.binaryOperator({
 				left: py.build.parenthesizedExpression(py.build.binaryOperator({
@@ -26,7 +26,7 @@ export function rebuildKeywordOpenersPythonGenerated() {
 			consequence: py.build.suiteBlock(py.build.simpleStatements(py.build.returnStatement(py.build.parenthesizedExpression(py.build.identifier("x"))))),
 		}), py.build.whileStatement({
 			condition: py.build.parenthesizedExpression(py.build.identifier("x")),
-			body: py.build.suiteBlock(py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+			body: py.build.suiteBlock(py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 				name: py.build.identifier("x"),
 				value: py.build.list(py.build.integerDecimal.plain("1")),
 			})))),
@@ -36,15 +36,15 @@ export function rebuildKeywordOpenersPythonGenerated() {
 			body: py.build.suiteBlock(py.build.simpleStatements(py.kinds.PassStatement)),
 		}), py.build.simpleStatements(py.build.assertStatement({
 			condition: py.build.parenthesizedExpression(py.build.identifier("x")),
-		})), py.build.simpleStatements(py.build.deleteStatement(py.build.parenthesizedExpression(py.build.identifier("x")))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+		})), py.build.simpleStatements(py.build.deleteStatement(py.build.parenthesizedExpression(py.build.identifier("x")))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 			name: py.build.identifier("g"),
 			value: py.build.lambdaExpression({
 				body: py.build.parenthesizedExpression(py.build.identifier("x")),
 			}),
-		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 			name: py.build.identifier("y"),
 			value: py.build.notOperator(py.build.parenthesizedExpression(py.build.identifier("x"))),
-		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 			name: py.build.identifier("z"),
 			value: py.build.booleanOperator({
 				left: py.build.booleanOperator({
@@ -57,7 +57,7 @@ export function rebuildKeywordOpenersPythonGenerated() {
 			}),
 		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.yield(py.build.parenthesizedExpression(py.build.identifier("x"))))), py.build.simpleStatements(py.build.raiseStatement({
 			expressions: py.build.parenthesizedExpression(py.build.identifier("E")),
-		})), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+		})), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 			name: py.build.identifier("w"),
 			value: py.build.listComprehension({
 				body: py.build.identifier("i"),
@@ -66,13 +66,13 @@ export function rebuildKeywordOpenersPythonGenerated() {
 					iterables: [py.build.parenthesizedExpression(py.build.identifier("a"))],
 				}), py.build.ifClause(py.build.parenthesizedExpression(py.build.identifier("i")))),
 			}),
-		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 			name: py.build.identifier("v"),
 			value: py.build.subscript({
 				object: py.build.identifier("a"),
 				index: [py.build.parenthesizedExpression(py.build.integerDecimal.plain("1"))],
 			}),
-		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 			name: py.build.identifier("u"),
 			value: py.build.dictionary(py.build.pair({
 				key: py.build.string({
@@ -85,7 +85,7 @@ export function rebuildKeywordOpenersPythonGenerated() {
 				}),
 				value: py.build.list(py.build.integerDecimal.plain("2")),
 			})),
-		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 			name: py.build.identifier("s"),
 			value: py.build.string({
 				prefix: "f",

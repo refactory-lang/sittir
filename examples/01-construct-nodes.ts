@@ -5,7 +5,7 @@ const strict = await rust.createEngine({ api: 'strict' });
 
 export function explicitMainFunction() {
 	const fn = strict.build.statement.function({
-		visibilityModifier: strict.build.visibilityModifier.pub(),
+		visibilityModifier: strict.build.visibilityModifier.public(),
 		name: strict.build.identifier('main'),
 		parameters: undefined,
 		body: strict.build.block(),
@@ -22,7 +22,7 @@ export function nestedGreetFunction() {
 	return strict.build.statement.function({
 		// Each arm nests under the arm that reaches it: `pub`, its
 		// parenthesized `scope`, then the `in <path>` form.
-		visibilityModifier: strict.build.visibilityModifier.pub.scope.inPath(
+		visibilityModifier: strict.build.visibilityModifier.public.scope.path(
 			strict.build.qualifiedIdentifier({ qualifier: strict.build.crate, name: strict.build.identifier('x') }),
 		),
 		name: strict.build.identifier('greet'),
@@ -64,7 +64,7 @@ export function immutableFunctionUpdates() {
 
 export function strictAndLooseFunctions() {
 	const strictFn = strict.build.statement.function({
-		visibilityModifier: strict.build.visibilityModifier.pub(),
+		visibilityModifier: strict.build.visibilityModifier.public(),
 		name: strict.build.identifier('config'),
 		parameters: undefined,
 		body: strict.build.block(),

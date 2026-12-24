@@ -53,12 +53,12 @@ export function aSuperPathFillsNoTypePosition(): void {
 	strictDynamic.$with.elements(strictTypePath);
 	// @ts-expect-error a path ending in super names no trait
 	strictDynamic.$with.elements(strictPath);
-	rs.build.pointerTypeConst(typePath);
+	rs.build.pointerTypeImmutable(typePath);
 	// @ts-expect-error a path ending in super names no type
-	rs.build.pointerTypeConst(path);
-	rsStrict.build.pointerTypeConst(strictTypePath);
+	rs.build.pointerTypeImmutable(path);
+	rsStrict.build.pointerTypeImmutable(strictTypePath);
 	// @ts-expect-error a path ending in super names no type
-	rsStrict.build.pointerTypeConst(strictPath);
+	rsStrict.build.pointerTypeImmutable(strictPath);
 	rs.build.abstractType(typePath);
 	// @ts-expect-error a path ending in super names no trait
 	rs.build.abstractType(path);

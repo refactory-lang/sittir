@@ -15,7 +15,7 @@ type Case = readonly [what: string, grammar: string, source: string, kind: strin
 
 const LISTS: readonly Case[] = [
 	['python type arguments', 'python', 'x: dict[\n    str,  # the key\n    int,\n] = {}\n', 'GenericType', 'typeParameter', 'dict[str, # the key\nint,]'],
-	['python with items', 'python', 'with (open(a) as b,  # first\n      open(c) as d):\n    pass\n', 'WithClauseParen', 'withItems', '(open(a) as b, # first\nopen(c) as d)'],
+	['python with items', 'python', 'with (open(a) as b,  # first\n      open(c) as d):\n    pass\n', 'WithClauseParenthesized', 'withItems', '(open(a) as b, # first\nopen(c) as d)'],
 	['typescript decorators', 'typescript', '@foo /* note */ class A {}\n', 'ClassDeclaration', 'attributes', '@foo /* note */\nclass A {}\n'],
 	['csharp collection elements', 'csharp', 'int[] x = [1, /* two */ 2, 3];\n', 'CollectionExpression', 'collectionElements', '[1, /* two */ 2, 3]'],
 	['rust attributes', 'rust', 'enum E {\n    // first\n    #[a]\n    B,\n}\n', 'AttributedEnumVariant', 'attributeItems', '// first\n#[a]\nB'],

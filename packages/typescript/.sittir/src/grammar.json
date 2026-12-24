@@ -59,9 +59,9 @@
         },
         {
           "type": "SYMBOL",
-          "name": "export_statement_equals_export",
+          "name": "export_statement_assignment",
           "annotations": {
-            "variant": "equals_export",
+            "variant": "assignment",
             "variantOf": "export_statement"
           }
         },
@@ -883,9 +883,9 @@
         },
         {
           "type": "SYMBOL",
-          "name": "import_specifier_as",
+          "name": "import_specifier_renamed",
           "annotations": {
-            "variant": "as",
+            "variant": "renamed",
             "variantOf": "import_specifier"
           }
         }
@@ -12198,25 +12198,25 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "for_initializer_let_const_kind",
+          "name": "for_initializer_block_scoped",
           "annotations": {
-            "variant": "let_const_kind",
+            "variant": "block_scoped",
             "variantOf": "_for_initializer"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "for_initializer_var_kind",
+          "name": "for_initializer_function_scoped",
           "annotations": {
-            "variant": "var_kind",
+            "variant": "function_scoped",
             "variantOf": "_for_initializer"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "for_initializer_using_kind",
+          "name": "for_initializer_disposable",
           "annotations": {
-            "variant": "using_kind",
+            "variant": "disposable",
             "variantOf": "_for_initializer"
           }
         }
@@ -13202,25 +13202,25 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "for_declaration_var_kind",
+          "name": "for_declaration_function_scoped",
           "annotations": {
-            "variant": "var_kind",
+            "variant": "function_scoped",
             "variantOf": "for_declaration"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "for_declaration_let_const_kind",
+          "name": "for_declaration_block_scoped",
           "annotations": {
-            "variant": "let_const_kind",
+            "variant": "block_scoped",
             "variantOf": "for_declaration"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "for_declaration_using_kind",
+          "name": "for_declaration_disposable",
           "annotations": {
-            "variant": "using_kind",
+            "variant": "disposable",
             "variantOf": "for_declaration"
           }
         }
@@ -15441,7 +15441,7 @@
         "hoisted": true
       }
     },
-    "import_specifier_as": {
+    "import_specifier_renamed": {
       "type": "SEQ",
       "members": [
         {
@@ -15616,7 +15616,7 @@
         "hoisted": true
       }
     },
-    "export_statement_equals_export": {
+    "export_statement_assignment": {
       "type": "SEQ",
       "members": [
         {
@@ -16401,25 +16401,25 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "export_statement_default_from_star_from",
+              "name": "export_statement_default_from_all",
               "annotations": {
-                "variant": "star_from",
+                "variant": "all",
                 "variantOf": "export_statement_default_from"
               }
             },
             {
               "type": "SYMBOL",
-              "name": "export_statement_default_from_ns_from",
+              "name": "export_statement_default_from_namespace",
               "annotations": {
-                "variant": "ns_from",
+                "variant": "namespace",
                 "variantOf": "export_statement_default_from"
               }
             },
             {
               "type": "SYMBOL",
-              "name": "export_statement_default_from_clause_from",
+              "name": "export_statement_default_from_named",
               "annotations": {
-                "variant": "clause_from",
+                "variant": "named",
                 "variantOf": "export_statement_default_from"
               }
             }
@@ -16476,9 +16476,9 @@
             },
             {
               "type": "SYMBOL",
-              "name": "export_statement_default_declaration_default_kw",
+              "name": "export_statement_default_declaration_default",
               "annotations": {
-                "variant": "default_kw",
+                "variant": "default",
                 "variantOf": "export_statement_default_declaration"
               }
             }
@@ -16493,7 +16493,7 @@
       "type": "STRING",
       "value": "type"
     },
-    "export_statement_default_from_star_from": {
+    "export_statement_default_from_all": {
       "type": "SEQ",
       "members": [
         {
@@ -16509,7 +16509,7 @@
         "hoisted": true
       }
     },
-    "export_statement_default_from_ns_from": {
+    "export_statement_default_from_namespace": {
       "type": "SEQ",
       "members": [
         {
@@ -16525,7 +16525,7 @@
         "hoisted": true
       }
     },
-    "export_statement_default_from_clause_from": {
+    "export_statement_default_from_named": {
       "type": "SEQ",
       "members": [
         {
@@ -16549,7 +16549,7 @@
         "hoisted": true
       }
     },
-    "export_statement_default_declaration_default_kw": {
+    "export_statement_default_declaration_default": {
       "type": "SEQ",
       "members": [
         {
@@ -16564,16 +16564,16 @@
               "name": "_declaration_after_default",
               "annotations": {
                 "variant": "declaration_after_default",
-                "variantOf": "export_statement_default_declaration_default_kw",
+                "variantOf": "export_statement_default_declaration_default",
                 "definedBy": "enrich"
               }
             },
             {
               "type": "SYMBOL",
-              "name": "export_statement_default_declaration_default_kw_value",
+              "name": "export_statement_default_declaration_default_value",
               "annotations": {
                 "variant": "value",
-                "variantOf": "export_statement_default_declaration_default_kw"
+                "variantOf": "export_statement_default_declaration_default"
               }
             }
           ]
@@ -16583,7 +16583,7 @@
         "hoisted": true
       }
     },
-    "export_statement_default_declaration_default_kw_value": {
+    "export_statement_default_declaration_default_value": {
       "type": "SEQ",
       "members": [
         {
@@ -16738,28 +16738,28 @@
         "hoisted": true
       }
     },
-    "for_declaration_var_kind": {
+    "for_declaration_function_scoped": {
       "type": "SYMBOL",
       "name": "_for_header_arm1_for_declaration",
       "annotations": {
         "hoisted": true
       }
     },
-    "for_declaration_let_const_kind": {
+    "for_declaration_block_scoped": {
       "type": "SYMBOL",
       "name": "_for_header_arm2_for_declaration",
       "annotations": {
         "hoisted": true
       }
     },
-    "for_declaration_using_kind": {
+    "for_declaration_disposable": {
       "type": "SYMBOL",
       "name": "_for_header_arm3_for_declaration",
       "annotations": {
         "hoisted": true
       }
     },
-    "for_initializer_let_const_kind": {
+    "for_initializer_block_scoped": {
       "type": "SEQ",
       "members": [
         {
@@ -16817,7 +16817,7 @@
         "hoisted": true
       }
     },
-    "for_initializer_var_kind": {
+    "for_initializer_function_scoped": {
       "type": "SEQ",
       "members": [
         {
@@ -16868,7 +16868,7 @@
         "hoisted": true
       }
     },
-    "for_initializer_using_kind": {
+    "for_initializer_disposable": {
       "type": "SEQ",
       "members": [
         {
@@ -22562,7 +22562,7 @@
     ],
     [
       "_lhs_expression",
-      "export_statement_equals_export"
+      "export_statement_assignment"
     ],
     [
       "_lhs_expression",
@@ -22726,7 +22726,7 @@
     ],
     [
       "primary_expression",
-      "for_initializer_using_kind",
+      "for_initializer_disposable",
       "_for_header_arm3_for_declaration"
     ],
     [
@@ -23437,6 +23437,16 @@
     [
       {
         "type": "SYMBOL",
+        "name": "export_statement_assignment"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "primary_expression"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
         "name": "export_statement_default"
       },
       {
@@ -23457,7 +23467,7 @@
     [
       {
         "type": "SYMBOL",
-        "name": "export_statement_default_declaration_default_kw"
+        "name": "export_statement_default_declaration_default"
       },
       {
         "type": "SYMBOL",
@@ -23467,7 +23477,7 @@
     [
       {
         "type": "SYMBOL",
-        "name": "export_statement_default_declaration_default_kw_value"
+        "name": "export_statement_default_declaration_default_value"
       },
       {
         "type": "SYMBOL",
@@ -23487,7 +23497,7 @@
     [
       {
         "type": "SYMBOL",
-        "name": "export_statement_default_from_clause_from"
+        "name": "export_statement_default_from_all"
       },
       {
         "type": "SYMBOL",
@@ -23497,7 +23507,7 @@
     [
       {
         "type": "SYMBOL",
-        "name": "export_statement_default_from_ns_from"
+        "name": "export_statement_default_from_named"
       },
       {
         "type": "SYMBOL",
@@ -23507,17 +23517,7 @@
     [
       {
         "type": "SYMBOL",
-        "name": "export_statement_default_from_star_from"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "export_statement_equals_export"
+        "name": "export_statement_default_from_namespace"
       },
       {
         "type": "SYMBOL",
@@ -24111,7 +24111,7 @@
     [
       {
         "type": "SYMBOL",
-        "name": "for_initializer_let_const_kind"
+        "name": "for_initializer_block_scoped"
       },
       {
         "type": "SYMBOL",

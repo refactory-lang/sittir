@@ -382,6 +382,15 @@ const FUNCTION_TYPE_QUALIFIER_WITNESSES = [
 const IMPLEMENTATION_PRODUCTION =
 	'Rust reference Implementation: InherentImpl is `impl` GenericParams? Type WhereClause? `{` InnerAttribute* AssociatedItem* `}`, and TraitImpl is `unsafe`? `impl` GenericParams? `!`? TypePath `for` Type WhereClause? `{` InnerAttribute* AssociatedItem* `}`. An impl always has a body; rustc rejects `impl X;` with "expected `{}`, found `;`"';
 
+const FOREIGN_MOD_BODY_WITNESSES = [
+	{
+		text: 'extern "C";\n',
+		form: [{ symbol: 'extern_modifier' }, ';'],
+		kind: 'foreign_mod_item',
+		production: 'Rust Reference ExternBlock: `unsafe? extern Abi? { … }`, whose braces are required (rustc: expected `{}`, found `;`)'
+	}
+] as const;
+
 const IMPL_BODY_WITNESSES = [
 	{ text: 'impl X;\n', form: ['impl', { symbol: '_type' }, ';'], kind: 'impl_item', production: IMPLEMENTATION_PRODUCTION },
 	{ text: 'impl Send for X;\n', form: ['impl', { symbol: '_type_identifier' }, 'for', { symbol: '_type' }, ';'], kind: 'impl_item', production: IMPLEMENTATION_PRODUCTION },
@@ -401,7 +410,7 @@ const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 	[optional(field('defaultness', 'default')), optional(field('const', 'const')), optional(field('async', 'async')), ...fnPointerQualifiers($)] as const;
 
 const traitPaths = ($: Readonly<Record<string, SymbolRule<string>>>, sugar: (form: SymbolRule<string>) => any = (form) => form) =>
-	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, sugar($.function_type_trait_form)] as const;
+	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, sugar($.function_type_trait)] as const;
 
 const orKeyword =
 	(word: (typeof STRICT_KEYWORDS)[number]) =>
@@ -524,7 +533,7 @@ export default grammar(enrich(base), wire({
 		inner_attribute_item: { '"!"/before': preference('tight') },
 		attributed_enum_variant: { 'attribute_item:/end': preference('newline') },
 		attributed_field_declaration: { 'attribute_item:/end': preference('newline') },
-		visibility_modifier_pub_scope: { before: preference('tight') },
+		visibility_modifier_public_scope: { before: preference('tight') },
 		self_parameter: { 'reference:/after': preference('tight') },
 		variadic_parameter: { '"..."/before': preference('space') },
 		closure_parameters: {
@@ -537,7 +546,7 @@ export default grammar(enrich(base), wire({
 			'statements:/separator': preference('tight'),
 			'statements:/(_)/after': preference('newline'),
 			'statements:/(function_item)/after': preference('blankline'),
-			'statements:/(struct_item_brace)/after': preference('blankline'),
+			'statements:/(struct_item_named)/after': preference('blankline'),
 			'statements:/(enum_item)/after': preference('blankline'),
 			'statements:/(_)/run/after': preference('blank'),
 			'statements:/(attribute_item)/run/after': preference('blank'),
@@ -555,9 +564,9 @@ export default grammar(enrich(base), wire({
 		dynamic_type_elements: { 'item:/separator/"+"/before': preference('space'), 'item:/separator/"+"/after': preference('space') },
 		abstract_type_elements: { 'item:/separator/"+"/before': preference('space'), 'item:/separator/"+"/after': preference('space') },
 		trait_bounds: { before: preference('tight') },
-		pointer_type_const: { '"*"/after': preference('tight') },
-		pointer_type_mut: { '"*"/after': preference('tight') },
-		function_type_fn_form: { '"fn"/after': preference('tight') },
+		pointer_type_immutable: { '"*"/after': preference('tight') },
+		pointer_type_mutable: { '"*"/after': preference('tight') },
+		function_type_pointer: { '"fn"/after': preference('tight') },
 		delim_token_tree_paren: { before: preference('tight') },
 		paren_token_tree_macro: { before: preference('tight') },
 		macro_rules: { 'item:/separator/";"/after': preference('newline') },
@@ -738,7 +747,7 @@ export default grammar(enrich(base), wire({
 		// reachable by building it explicitly.
 		enum_variant: { '2/0/0/0': arm.default },
 
-		reference_expression: { '1/0/0': variant('raw_const'), '1/0/1': variant('raw_mut'), '1/0/2': variant('mut') },
+		reference_expression: { '1/0/0': variant('raw'), '1/0/1': variant('raw_mutable'), '1/0/2': variant('mutable') },
 
 		// Both trait-clause arms wrap the same `field('trait', <type>)`,
 		// the negative one behind a leading `!`, so a bare type name fits
@@ -754,16 +763,16 @@ export default grammar(enrich(base), wire({
 			// `pub(self)` is `pub(in self)`: its `self` is a path root, the
 			// current module, as at `_path`.
 			{ '1/1/0/1/3/0': field('in'), '1/1/0/1/0': alias('self_module') },
-			{ '1/1/0/1/3': variant('in_path') },
+			{ '1/1/0/1/3': variant('path') },
 			{ '1/1/0': variant('scope') },
-			{ '1': variant('pub') },
+			{ '1': variant('public') },
 			// A bare `crate` is a visibility modifier only at this arm; the
 			// alias names that form, so a read decides it without its
 			// parent. `pub(crate)`'s `crate` is another site and stays.
 			{ '0': alias('crate_visibility_modifier') }
 		],
 
-		function_type: { 0: variant('trait_form'), 1: variant('fn_form') },
+		function_type: { 0: variant('trait'), 1: variant('pointer') },
 		where_predicate: { 0: variant('lifetime'), 1: variant('type_bound', { default: true }) },
 
 		gen_block: {
@@ -790,8 +799,8 @@ export default grammar(enrich(base), wire({
 		},
 
 		pointer_type: {
-			'1/0': variant('const'),
-			'1/1': variant('mut')
+			'1/0': variant('immutable'),
+			'1/1': variant('mutable')
 		},
 
 		// string_literal's opening token carries the b"/c" byte-/C-string
@@ -877,18 +886,13 @@ export default grammar(enrich(base), wire({
 		},
 
 		expression_statement: {
-			0: variant('with_semi')
-		},
-
-		foreign_mod_item: {
-			'2/0': variant('semi'),
-			'2/1': variant('body')
+			0: variant('terminated')
 		},
 
 		match_arm: [
 			{ 0: field('attributes'), 1: flatten() },
 			{ 1: field('match') },
-			{ '3/0': variant('with_comma'), '3/1': variant('block_ending') }
+			{ '3/0': variant('expression'), '3/1': variant('block') }
 		],
 
 		// `///` and `//!` reach this choice as separate arms: their
@@ -937,7 +941,7 @@ export default grammar(enrich(base), wire({
 		range_pattern_bounded: { '.': refine({ exclusive: { 1: '..' }, inclusive: { 1: '..=' }, legacy: { 1: '...' } }, { default: 'exclusive' }) },
 		range_pattern_upper_bounded: { '.': refine({ exclusive: { 0: '..' }, inclusive: { 0: '..=' } }, { default: 'exclusive' }) },
 
-		struct_item: { '4/0': variant('brace'), '4/1': variant('tuple'), '4/2': variant('unit') },
+		struct_item: { '4/0': variant('named'), '4/1': variant('tuple'), '4/2': variant('unit') },
 
 		// `self` at a path's root names the current module; everywhere else
 		// it is the receiver. The alias gives the module reading its own kind.
@@ -1030,7 +1034,7 @@ export default grammar(enrich(base), wire({
 		),
 		_bound_type: vocabulary(() =>
 			edit(copy('_type', { name: '_bound_type' }), {
-				'.': narrow.except(match('bounded_type'), match('removed_trait_bound'), match('metavariable'), match('function_type_fn_form'))
+				'.': narrow.except(match('bounded_type'), match('removed_trait_bound'), match('metavariable'), match('function_type_pointer'))
 			})
 		),
 		trait_bounds: reauthored(
@@ -1044,7 +1048,7 @@ export default grammar(enrich(base), wire({
 			}
 		),
 
-		_function_type_fn_form_optional1: vocabulary(($) => seq('for', field('type_parameters', $.type_parameters))),
+		_function_type_pointer_optional1: vocabulary(($) => seq('for', field('type_parameters', $.type_parameters))),
 
 		// A `for<...>` that opens a predicate binds over the predicate, as
 		// rustc reads it, so where a fn pointer's own binder could take it
@@ -1153,7 +1157,7 @@ export default grammar(enrich(base), wire({
 				const signature = (head: AuthoringRule) => seq(prec(15, seq(head, field('parameters', $.parameters))), optional($._function_item_optional1));
 				return choice(
 					signature(field('trait', choice($._type_identifier, $.scoped_type_identifier))),
-					seq(optional($._function_type_fn_form_optional1), signature(prec(15, seq(...fnPointerQualifiers($), 'fn'))))
+					seq(optional($._function_type_pointer_optional1), signature(prec(15, seq(...fnPointerQualifiers($), 'fn'))))
 				);
 			}
 		),
@@ -1337,6 +1341,7 @@ export default grammar(enrich(base), wire({
 		),
 
 		_impl_item_unsafe_marker: vocabulary(($) => 'unsafe'),
+		foreign_mod_item: reauthored('accepts-invalid-syntax', FOREIGN_MOD_BODY_WITNESSES, ($, original) => edit(original, { 2: field('body', $.declaration_list) })),
 		impl_item: reauthored([['alias-shape'], ['accepts-invalid-syntax', IMPL_BODY_WITNESSES]], ($) =>
 			seq(
 				optional(field('unsafe', $._impl_item_unsafe_marker)),

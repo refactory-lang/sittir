@@ -23170,65 +23170,75 @@ function withImportSpecifierName(node: object, setter: string, args: readonly un
 	throw new Error(`import_specifier_name has no $with.${setter}`);
 }
 
-export function buildImportSpecifierAs<
-	ExportSlot extends T.ImportSpecifierAs.Config['export'],
-	NameSlot extends T.ImportSpecifierAs.Config['name']
+export function buildImportSpecifierRenamed<
+	ExportSlot extends T.ImportSpecifierRenamed.Config['export'],
+	NameSlot extends T.ImportSpecifierRenamed.Config['name']
 >(
-	config: RefusingConfig<T.ImportSpecifierAs.Config, { export: ExportSlot; name: NameSlot }, T.ImportSpecifierAs>
-): T.ImportSpecifierAs.Bound;
-export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.ImportSpecifierAs.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportSpecifierAs, [config]);
+	config: RefusingConfig<
+		T.ImportSpecifierRenamed.Config,
+		{ export: ExportSlot; name: NameSlot },
+		T.ImportSpecifierRenamed
+	>
+): T.ImportSpecifierRenamed.Bound;
+export function buildImportSpecifierRenamed(config: T.ImportSpecifierRenamed.Config): T.ImportSpecifierRenamed.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportSpecifierRenamed, [config]);
 	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _export = kindIdStorage<NonNullable<T.ImportSpecifierAs['_export']>>(config.export);
+	const _export = kindIdStorage<NonNullable<T.ImportSpecifierRenamed['_export']>>(config.export);
 	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, export: _export, name: _name });
+		admitChildren(handle, 'import_specifier_renamed', { typeOnly: _type_only, export: _export, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_only, _export, _name });
+	handle?.verifyStored?.(TSKindId.ImportSpecifierRenamed as const, { _type_only, _export, _name });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ImportSpecifierAs as const);
+		const record = arena.record(TSKindId.ImportSpecifierRenamed as const);
 		if (_type_only) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _export);
 		storeCell(arena, record, 4, _name);
 		const node = arena.view(record);
-		return node as unknown as T.ImportSpecifierAs.Bound;
+		return node as unknown as T.ImportSpecifierRenamed.Bound;
 	});
 }
 
-function buildImportSpecifierAs$patch(source: object, config: T.ImportSpecifierAs.Config): T.ImportSpecifierAs.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportSpecifierAs, [config]);
+function buildImportSpecifierRenamed$patch(
+	source: object,
+	config: T.ImportSpecifierRenamed.Config
+): T.ImportSpecifierRenamed.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportSpecifierRenamed, [config]);
 	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _export = kindIdStorage<NonNullable<T.ImportSpecifierAs['_export']>>(config.export);
+	const _export = kindIdStorage<NonNullable<T.ImportSpecifierRenamed['_export']>>(config.export);
 	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, export: _export, name: _name });
+		admitChildren(handle, 'import_specifier_renamed', { typeOnly: _type_only, export: _export, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_only, _export, _name });
+	handle?.verifyStored?.(TSKindId.ImportSpecifierRenamed as const, { _type_only, _export, _name });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ImportSpecifierAs as const);
+		const record = arena.copy(source, TSKindId.ImportSpecifierRenamed as const);
 		patchFlag(record, 2, 1, _type_only);
 		patchCell(arena, record, 3, carriedSlot(source, 'export', _export));
 		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
-		return node as unknown as T.ImportSpecifierAs.Bound;
+		return node as unknown as T.ImportSpecifierRenamed.Bound;
 	});
 }
-function buildImportSpecifierAs$set(
+function buildImportSpecifierRenamed$set(
 	source: object,
 	...[slot, input]:
-		| ['typeOnly', Partial<T.ImportSpecifierAs.Config>]
-		| ['export', Partial<T.ImportSpecifierAs.Config>]
-		| ['name', Partial<T.ImportSpecifierAs.Config>]
-): T.ImportSpecifierAs.Bound {
+		| ['typeOnly', Partial<T.ImportSpecifierRenamed.Config>]
+		| ['export', Partial<T.ImportSpecifierRenamed.Config>]
+		| ['name', Partial<T.ImportSpecifierRenamed.Config>]
+): T.ImportSpecifierRenamed.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'typeOnly':
 			case 'export':
 			case 'name':
-				return buildImportSpecifierAs$patch(source, { ...(inputs.config as T.ImportSpecifierAs.Config), ...input });
+				return buildImportSpecifierRenamed$patch(source, {
+					...(inputs.config as T.ImportSpecifierRenamed.Config),
+					...input
+				});
 		}
 	}
 	switch (slot) {
@@ -23237,56 +23247,56 @@ function buildImportSpecifierAs$set(
 			const _type_only = strictBooleanStorage(config.typeOnly);
 			return setSlot(
 				source,
-				TSKindId.ImportSpecifierAs as const,
-				'import_specifier_as',
+				TSKindId.ImportSpecifierRenamed as const,
+				'import_specifier_renamed',
 				0,
 				'typeOnly',
 				_type_only
-			) as unknown as T.ImportSpecifierAs.Bound;
+			) as unknown as T.ImportSpecifierRenamed.Bound;
 		}
 		case 'export': {
 			const config = input;
-			const _export = kindIdStorage<NonNullable<T.ImportSpecifierAs['_export']>>(config.export);
+			const _export = kindIdStorage<NonNullable<T.ImportSpecifierRenamed['_export']>>(config.export);
 			return setSlot(
 				source,
-				TSKindId.ImportSpecifierAs as const,
-				'import_specifier_as',
+				TSKindId.ImportSpecifierRenamed as const,
+				'import_specifier_renamed',
 				1,
 				'export',
 				_export
-			) as unknown as T.ImportSpecifierAs.Bound;
+			) as unknown as T.ImportSpecifierRenamed.Bound;
 		}
 		case 'name': {
 			const config = input;
 			const _name = config.name;
 			return setSlot(
 				source,
-				TSKindId.ImportSpecifierAs as const,
-				'import_specifier_as',
+				TSKindId.ImportSpecifierRenamed as const,
+				'import_specifier_renamed',
 				2,
 				'name',
 				_name
-			) as unknown as T.ImportSpecifierAs.Bound;
+			) as unknown as T.ImportSpecifierRenamed.Bound;
 		}
 	}
 }
-function withImportSpecifierAs(node: object, setter: string, args: readonly unknown[]): unknown {
+function withImportSpecifierRenamed(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'typeOnly':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierAs.Config>['typeOnly']>) =>
-				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'typeOnly', { typeOnly: value }))
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierRenamed.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildImportSpecifierRenamed$set(node, 'typeOnly', { typeOnly: value }))
 			);
 		case 'export':
-			return applySetter(args, (value: Admit<NonNullable<T.ImportSpecifierAs.Config>['export']>) =>
-				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'export', { export: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.ImportSpecifierRenamed.Config>['export']>) =>
+				rebuilt(node, handle, () => buildImportSpecifierRenamed$set(node, 'export', { export: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildImportSpecifierRenamed$set(node, 'name', { name: value }))
 			);
 	}
-	throw new Error(`import_specifier_as has no $with.${setter}`);
+	throw new Error(`import_specifier_renamed has no $with.${setter}`);
 }
 
 export function buildParenthesizedExpressionTyped<
@@ -23530,120 +23540,120 @@ function withParenthesizedExpressionSequence(node: object, setter: string, args:
 	throw new Error(`parenthesized_expression_sequence has no $with.${setter}`);
 }
 
-export function buildExportStatementEqualsExport<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExportStatementEqualsExport, 'value'>>,
-	options?: T.ExportStatementEqualsExport.Options
-): T.ExportStatementEqualsExport.Bound;
-export function buildExportStatementEqualsExport(
+export function buildExportStatementAssignment<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExportStatementAssignment, 'value'>>,
+	options?: T.ExportStatementAssignment.Options
+): T.ExportStatementAssignment.Bound;
+export function buildExportStatementAssignment(
 	value: Admit<T.Expression>,
-	options?: T.ExportStatementEqualsExport.Options
-): T.ExportStatementEqualsExport.Bound {
-	const _value = kindIdStorage<NonNullable<T.ExportStatementEqualsExport['_value']>>(value);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementEqualsExport['_terminator']>>(
+	options?: T.ExportStatementAssignment.Options
+): T.ExportStatementAssignment.Bound {
+	const _value = kindIdStorage<NonNullable<T.ExportStatementAssignment['_value']>>(value);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementAssignment['_terminator']>>(
 		options?.terminator,
 		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_equals_export', { value: _value, terminator: _terminator });
+		admitChildren(handle, 'export_statement_assignment', { value: _value, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementEqualsExport as const, { _value, _terminator });
+	handle?.verifyStored?.(TSKindId.ExportStatementAssignment as const, { _value, _terminator });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ExportStatementEqualsExport as const);
+		const record = arena.record(TSKindId.ExportStatementAssignment as const);
 		storeCell(arena, record, 2, _value);
 		storeCell(arena, record, 3, _terminator);
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementEqualsExport.Bound;
+		return node as unknown as T.ExportStatementAssignment.Bound;
 	});
 }
 
-function buildExportStatementEqualsExport$patch(
+function buildExportStatementAssignment$patch(
 	source: object,
 	value: Admit<T.Expression>,
-	options?: T.ExportStatementEqualsExport.Options
-): T.ExportStatementEqualsExport.Bound {
-	const _value = kindIdStorage<NonNullable<T.ExportStatementEqualsExport['_value']>>(value);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementEqualsExport['_terminator']>>(
+	options?: T.ExportStatementAssignment.Options
+): T.ExportStatementAssignment.Bound {
+	const _value = kindIdStorage<NonNullable<T.ExportStatementAssignment['_value']>>(value);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementAssignment['_terminator']>>(
 		options?.terminator,
 		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_equals_export', { value: _value, terminator: _terminator });
+		admitChildren(handle, 'export_statement_assignment', { value: _value, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementEqualsExport as const, { _value, _terminator });
+	handle?.verifyStored?.(TSKindId.ExportStatementAssignment as const, { _value, _terminator });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ExportStatementEqualsExport as const);
+		const record = arena.copy(source, TSKindId.ExportStatementAssignment as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
 		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementEqualsExport.Bound;
+		return node as unknown as T.ExportStatementAssignment.Bound;
 	});
 }
-function buildExportStatementEqualsExport$set(
+function buildExportStatementAssignment$set(
 	source: object,
-	...[slot, input]: ['value', Admit<NonNullable<T.Expression>>] | ['terminator', T.ExportStatementEqualsExport.Options]
-): T.ExportStatementEqualsExport.Bound {
+	...[slot, input]: ['value', Admit<NonNullable<T.Expression>>] | ['terminator', T.ExportStatementAssignment.Options]
+): T.ExportStatementAssignment.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'value':
-				return buildExportStatementEqualsExport$patch(
+				return buildExportStatementAssignment$patch(
 					source,
 					input,
-					inputs.options as T.ExportStatementEqualsExport.Options
+					inputs.options as T.ExportStatementAssignment.Options
 				);
 			case 'terminator':
-				return buildExportStatementEqualsExport$patch(
+				return buildExportStatementAssignment$patch(
 					source,
 					inputs.config['value'] as Admit<NonNullable<T.Expression>>,
-					{ ...(inputs.options as T.ExportStatementEqualsExport.Options), ...input }
+					{ ...(inputs.options as T.ExportStatementAssignment.Options), ...input }
 				);
 		}
 	}
 	switch (slot) {
 		case 'value': {
 			const value = input;
-			const _value = kindIdStorage<NonNullable<T.ExportStatementEqualsExport['_value']>>(value);
+			const _value = kindIdStorage<NonNullable<T.ExportStatementAssignment['_value']>>(value);
 			return setSlot(
 				source,
-				TSKindId.ExportStatementEqualsExport as const,
-				'export_statement_equals_export',
+				TSKindId.ExportStatementAssignment as const,
+				'export_statement_assignment',
 				0,
 				'value',
 				_value
-			) as unknown as T.ExportStatementEqualsExport.Bound;
+			) as unknown as T.ExportStatementAssignment.Bound;
 		}
 		case 'terminator': {
 			const options = input;
-			const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementEqualsExport['_terminator']>>(
+			const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementAssignment['_terminator']>>(
 				options?.terminator,
 				[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
 			);
 			return setSlot(
 				source,
-				TSKindId.ExportStatementEqualsExport as const,
-				'export_statement_equals_export',
+				TSKindId.ExportStatementAssignment as const,
+				'export_statement_assignment',
 				1,
 				'terminator',
 				_terminator
-			) as unknown as T.ExportStatementEqualsExport.Bound;
+			) as unknown as T.ExportStatementAssignment.Bound;
 		}
 	}
 }
-function withExportStatementEqualsExport(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExportStatementAssignment(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildExportStatementEqualsExport$set(node, 'value', value))
+				rebuilt(node, handle, () => buildExportStatementAssignment$set(node, 'value', value))
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildExportStatementEqualsExport$set(node, 'terminator', { terminator: spelling }))
+				rebuilt(node, handle, () => buildExportStatementAssignment$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
-	throw new Error(`export_statement_equals_export has no $with.${setter}`);
+	throw new Error(`export_statement_assignment has no $with.${setter}`);
 }
 
 export function buildExportStatementNamespaceExport<V extends Admit<T.Identifier>>(
@@ -25330,9 +25340,7 @@ function withExportStatementDefaultFrom(node: object, setter: string, args: read
 				args,
 				(
 					value: Admit<
-						| T.ExportStatementDefaultFromStarFrom
-						| T.ExportStatementDefaultFromNsFrom
-						| T.ExportStatementDefaultFromClauseFrom
+						T.ExportStatementDefaultFromAll | T.ExportStatementDefaultFromNamespace | T.ExportStatementDefaultFromNamed
 					>
 				) => rebuilt(node, handle, () => buildExportStatementDefaultFrom$set(node, 'content', { content: value }))
 			);
@@ -25479,127 +25487,125 @@ function withExportStatementDefaultDeclaration(node: object, setter: string, arg
 		case 'content':
 			return applySetter(
 				args,
-				(value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw>) =>
+				(value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefault>) =>
 					rebuilt(node, handle, () => buildExportStatementDefaultDeclaration$set(node, 'content', { content: value }))
 			);
 	}
 	throw new Error(`export_statement_default_declaration has no $with.${setter}`);
 }
 
-export function buildExportStatementDefaultFromStarFrom<V extends Admit<T.String>>(
+export function buildExportStatementDefaultFromAll<V extends Admit<T.String>>(
 	value: V & RefuseUndeclared<V>
-): T.ExportStatementDefaultFromStarFrom.Bound;
-export function buildExportStatementDefaultFromStarFrom(
-	value: Admit<T.String>
-): T.ExportStatementDefaultFromStarFrom.Bound {
+): T.ExportStatementDefaultFromAll.Bound;
+export function buildExportStatementDefaultFromAll(value: Admit<T.String>): T.ExportStatementDefaultFromAll.Bound {
 	const _source = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'export_statement_default_from_star_from', { source: _source });
+	if (handle !== undefined) admitChildren(handle, 'export_statement_default_from_all', { source: _source });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromStarFrom as const, { _source });
+	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromAll as const, { _source });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ExportStatementDefaultFromStarFrom as const);
+		const record = arena.record(TSKindId.ExportStatementDefaultFromAll as const);
 		storeCell(arena, record, 2, _source);
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementDefaultFromStarFrom.Bound;
+		return node as unknown as T.ExportStatementDefaultFromAll.Bound;
 	});
 }
 
-function buildExportStatementDefaultFromStarFrom$patch(
+function buildExportStatementDefaultFromAll$patch(
 	source: object,
 	value: Admit<T.String>
-): T.ExportStatementDefaultFromStarFrom.Bound {
+): T.ExportStatementDefaultFromAll.Bound {
 	const _source = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'export_statement_default_from_star_from', { source: _source });
+	if (handle !== undefined) admitChildren(handle, 'export_statement_default_from_all', { source: _source });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromStarFrom as const, { _source });
+	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromAll as const, { _source });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ExportStatementDefaultFromStarFrom as const);
+		const record = arena.copy(source, TSKindId.ExportStatementDefaultFromAll as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'source', _source));
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementDefaultFromStarFrom.Bound;
+		return node as unknown as T.ExportStatementDefaultFromAll.Bound;
 	});
 }
-function withExportStatementDefaultFromStarFrom(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExportStatementDefaultFromAll(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'source':
 			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultFromStarFrom$patch(node, value))
+				rebuilt(node, handle, () => buildExportStatementDefaultFromAll$patch(node, value))
 			);
 	}
-	throw new Error(`export_statement_default_from_star_from has no $with.${setter}`);
+	throw new Error(`export_statement_default_from_all has no $with.${setter}`);
 }
 
-export function buildExportStatementDefaultFromNsFrom<
-	NamespaceExportSlot extends T.ExportStatementDefaultFromNsFrom.Config['namespaceExport'],
-	SourceSlot extends T.ExportStatementDefaultFromNsFrom.Config['source']
+export function buildExportStatementDefaultFromNamespace<
+	NamespaceExportSlot extends T.ExportStatementDefaultFromNamespace.Config['namespaceExport'],
+	SourceSlot extends T.ExportStatementDefaultFromNamespace.Config['source']
 >(
 	config: RefusingConfig<
-		T.ExportStatementDefaultFromNsFrom.Config,
+		T.ExportStatementDefaultFromNamespace.Config,
 		{ namespaceExport: NamespaceExportSlot; source: SourceSlot }
 	>
-): T.ExportStatementDefaultFromNsFrom.Bound;
-export function buildExportStatementDefaultFromNsFrom(
-	config: T.ExportStatementDefaultFromNsFrom.Config
-): T.ExportStatementDefaultFromNsFrom.Bound {
-	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNsFrom, [config]);
+): T.ExportStatementDefaultFromNamespace.Bound;
+export function buildExportStatementDefaultFromNamespace(
+	config: T.ExportStatementDefaultFromNamespace.Config
+): T.ExportStatementDefaultFromNamespace.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNamespace, [config]);
 	const _namespace_export = config.namespaceExport;
 	const _source = config.source;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_from_ns_from', {
+		admitChildren(handle, 'export_statement_default_from_namespace', {
 			namespaceExport: _namespace_export,
 			source: _source
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromNsFrom as const, { _namespace_export, _source });
+	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromNamespace as const, { _namespace_export, _source });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ExportStatementDefaultFromNsFrom as const);
+		const record = arena.record(TSKindId.ExportStatementDefaultFromNamespace as const);
 		storeCell(arena, record, 2, _namespace_export);
 		storeCell(arena, record, 3, _source);
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementDefaultFromNsFrom.Bound;
+		return node as unknown as T.ExportStatementDefaultFromNamespace.Bound;
 	});
 }
 
-function buildExportStatementDefaultFromNsFrom$patch(
+function buildExportStatementDefaultFromNamespace$patch(
 	source: object,
-	config: T.ExportStatementDefaultFromNsFrom.Config
-): T.ExportStatementDefaultFromNsFrom.Bound {
-	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNsFrom, [config]);
+	config: T.ExportStatementDefaultFromNamespace.Config
+): T.ExportStatementDefaultFromNamespace.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNamespace, [config]);
 	const _namespace_export = config.namespaceExport;
 	const _source = config.source;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_from_ns_from', {
+		admitChildren(handle, 'export_statement_default_from_namespace', {
 			namespaceExport: _namespace_export,
 			source: _source
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromNsFrom as const, { _namespace_export, _source });
+	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromNamespace as const, { _namespace_export, _source });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ExportStatementDefaultFromNsFrom as const);
+		const record = arena.copy(source, TSKindId.ExportStatementDefaultFromNamespace as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'namespaceExport', _namespace_export));
 		patchCell(arena, record, 3, carriedSlot(source, 'source', _source));
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementDefaultFromNsFrom.Bound;
+		return node as unknown as T.ExportStatementDefaultFromNamespace.Bound;
 	});
 }
-function buildExportStatementDefaultFromNsFrom$set(
+function buildExportStatementDefaultFromNamespace$set(
 	source: object,
 	...[slot, input]:
-		| ['namespaceExport', Partial<T.ExportStatementDefaultFromNsFrom.Config>]
-		| ['source', Partial<T.ExportStatementDefaultFromNsFrom.Config>]
-): T.ExportStatementDefaultFromNsFrom.Bound {
+		| ['namespaceExport', Partial<T.ExportStatementDefaultFromNamespace.Config>]
+		| ['source', Partial<T.ExportStatementDefaultFromNamespace.Config>]
+): T.ExportStatementDefaultFromNamespace.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'namespaceExport':
 			case 'source':
-				return buildExportStatementDefaultFromNsFrom$patch(source, {
-					...(inputs.config as T.ExportStatementDefaultFromNsFrom.Config),
+				return buildExportStatementDefaultFromNamespace$patch(source, {
+					...(inputs.config as T.ExportStatementDefaultFromNamespace.Config),
 					...input
 				});
 		}
@@ -25610,57 +25616,57 @@ function buildExportStatementDefaultFromNsFrom$set(
 			const _namespace_export = config.namespaceExport;
 			return setSlot(
 				source,
-				TSKindId.ExportStatementDefaultFromNsFrom as const,
-				'export_statement_default_from_ns_from',
+				TSKindId.ExportStatementDefaultFromNamespace as const,
+				'export_statement_default_from_namespace',
 				0,
 				'namespaceExport',
 				_namespace_export
-			) as unknown as T.ExportStatementDefaultFromNsFrom.Bound;
+			) as unknown as T.ExportStatementDefaultFromNamespace.Bound;
 		}
 		case 'source': {
 			const config = input;
 			const _source = config.source;
 			return setSlot(
 				source,
-				TSKindId.ExportStatementDefaultFromNsFrom as const,
-				'export_statement_default_from_ns_from',
+				TSKindId.ExportStatementDefaultFromNamespace as const,
+				'export_statement_default_from_namespace',
 				1,
 				'source',
 				_source
-			) as unknown as T.ExportStatementDefaultFromNsFrom.Bound;
+			) as unknown as T.ExportStatementDefaultFromNamespace.Bound;
 		}
 	}
 }
-function withExportStatementDefaultFromNsFrom(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExportStatementDefaultFromNamespace(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'namespaceExport':
 			return applySetter(args, (value: Admit<T.NamespaceExport>) =>
 				rebuilt(node, handle, () =>
-					buildExportStatementDefaultFromNsFrom$set(node, 'namespaceExport', { namespaceExport: value })
+					buildExportStatementDefaultFromNamespace$set(node, 'namespaceExport', { namespaceExport: value })
 				)
 			);
 		case 'source':
 			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultFromNsFrom$set(node, 'source', { source: value }))
+				rebuilt(node, handle, () => buildExportStatementDefaultFromNamespace$set(node, 'source', { source: value }))
 			);
 	}
-	throw new Error(`export_statement_default_from_ns_from has no $with.${setter}`);
+	throw new Error(`export_statement_default_from_namespace has no $with.${setter}`);
 }
 
-export function buildExportStatementDefaultFromClauseFrom<
-	ExportClauseSlot extends T.ExportStatementDefaultFromClauseFrom.Config['exportClause'],
-	SourceSlot extends T.ExportStatementDefaultFromClauseFrom.Config['source']
+export function buildExportStatementDefaultFromNamed<
+	ExportClauseSlot extends T.ExportStatementDefaultFromNamed.Config['exportClause'],
+	SourceSlot extends T.ExportStatementDefaultFromNamed.Config['source']
 >(
 	config?: RefusingConfig<
-		Partial<T.ExportStatementDefaultFromClauseFrom.Config>,
+		Partial<T.ExportStatementDefaultFromNamed.Config>,
 		{ exportClause: ExportClauseSlot; source: SourceSlot }
 	>
-): T.ExportStatementDefaultFromClauseFrom.Bound;
-export function buildExportStatementDefaultFromClauseFrom(
-	config: Partial<T.ExportStatementDefaultFromClauseFrom.Config> = {}
-): T.ExportStatementDefaultFromClauseFrom.Bound {
-	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromClauseFrom, [config]);
+): T.ExportStatementDefaultFromNamed.Bound;
+export function buildExportStatementDefaultFromNamed(
+	config: Partial<T.ExportStatementDefaultFromNamed.Config> = {}
+): T.ExportStatementDefaultFromNamed.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNamed, [config]);
 	const _export_clause = orDefault(
 		wrapHoisted(
 			config.exportClause,
@@ -25679,26 +25685,23 @@ export function buildExportStatementDefaultFromClauseFrom(
 	const _source = config.source;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_from_clause_from', {
-			exportClause: _export_clause,
-			source: _source
-		});
+		admitChildren(handle, 'export_statement_default_from_named', { exportClause: _export_clause, source: _source });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromClauseFrom as const, { _export_clause, _source });
+	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromNamed as const, { _export_clause, _source });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ExportStatementDefaultFromClauseFrom as const);
+		const record = arena.record(TSKindId.ExportStatementDefaultFromNamed as const);
 		storeCell(arena, record, 2, _export_clause);
 		storeCell(arena, record, 3, _source);
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementDefaultFromClauseFrom.Bound;
+		return node as unknown as T.ExportStatementDefaultFromNamed.Bound;
 	});
 }
 
-function buildExportStatementDefaultFromClauseFrom$patch(
+function buildExportStatementDefaultFromNamed$patch(
 	source: object,
-	config: Partial<T.ExportStatementDefaultFromClauseFrom.Config> = {}
-): T.ExportStatementDefaultFromClauseFrom.Bound {
-	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromClauseFrom, [config]);
+	config: Partial<T.ExportStatementDefaultFromNamed.Config> = {}
+): T.ExportStatementDefaultFromNamed.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNamed, [config]);
 	const _export_clause = orDefault(
 		wrapHoisted(
 			config.exportClause,
@@ -25717,33 +25720,30 @@ function buildExportStatementDefaultFromClauseFrom$patch(
 	const _source = config.source;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_from_clause_from', {
-			exportClause: _export_clause,
-			source: _source
-		});
+		admitChildren(handle, 'export_statement_default_from_named', { exportClause: _export_clause, source: _source });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromClauseFrom as const, { _export_clause, _source });
+	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromNamed as const, { _export_clause, _source });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ExportStatementDefaultFromClauseFrom as const);
+		const record = arena.copy(source, TSKindId.ExportStatementDefaultFromNamed as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'exportClause', _export_clause));
 		patchCell(arena, record, 3, carriedSlot(source, 'source', _source));
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementDefaultFromClauseFrom.Bound;
+		return node as unknown as T.ExportStatementDefaultFromNamed.Bound;
 	});
 }
-function buildExportStatementDefaultFromClauseFrom$set(
+function buildExportStatementDefaultFromNamed$set(
 	source: object,
 	...[slot, input]:
-		| ['exportClause', Partial<T.ExportStatementDefaultFromClauseFrom.Config>]
-		| ['source', Partial<T.ExportStatementDefaultFromClauseFrom.Config>]
-): T.ExportStatementDefaultFromClauseFrom.Bound {
+		| ['exportClause', Partial<T.ExportStatementDefaultFromNamed.Config>]
+		| ['source', Partial<T.ExportStatementDefaultFromNamed.Config>]
+): T.ExportStatementDefaultFromNamed.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'exportClause':
 			case 'source':
-				return buildExportStatementDefaultFromClauseFrom$patch(source, {
-					...(inputs.config as T.ExportStatementDefaultFromClauseFrom.Config),
+				return buildExportStatementDefaultFromNamed$patch(source, {
+					...(inputs.config as T.ExportStatementDefaultFromNamed.Config),
 					...input
 				});
 		}
@@ -25768,28 +25768,28 @@ function buildExportStatementDefaultFromClauseFrom$set(
 			);
 			return setSlot(
 				source,
-				TSKindId.ExportStatementDefaultFromClauseFrom as const,
-				'export_statement_default_from_clause_from',
+				TSKindId.ExportStatementDefaultFromNamed as const,
+				'export_statement_default_from_named',
 				0,
 				'exportClause',
 				_export_clause
-			) as unknown as T.ExportStatementDefaultFromClauseFrom.Bound;
+			) as unknown as T.ExportStatementDefaultFromNamed.Bound;
 		}
 		case 'source': {
 			const config = input;
 			const _source = config.source;
 			return setSlot(
 				source,
-				TSKindId.ExportStatementDefaultFromClauseFrom as const,
-				'export_statement_default_from_clause_from',
+				TSKindId.ExportStatementDefaultFromNamed as const,
+				'export_statement_default_from_named',
 				1,
 				'source',
 				_source
-			) as unknown as T.ExportStatementDefaultFromClauseFrom.Bound;
+			) as unknown as T.ExportStatementDefaultFromNamed.Bound;
 		}
 	}
 }
-function withExportStatementDefaultFromClauseFrom(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExportStatementDefaultFromNamed(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'exportClause':
@@ -25816,8 +25816,8 @@ function withExportStatementDefaultFromClauseFrom(node: object, setter: string, 
 									make: buildExportClause,
 									element: { make: buildExportSpecifier, wrapper: { kind: TSKindId.ExportSpecifier, content: 'name' } }
 								},
-								(value: Admit<NonNullable<T.ExportStatementDefaultFromClauseFrom.Config>['exportClause']>) =>
-									buildExportStatementDefaultFromClauseFrom$set(node, 'exportClause', { exportClause: value })
+								(value: Admit<NonNullable<T.ExportStatementDefaultFromNamed.Config>['exportClause']>) =>
+									buildExportStatementDefaultFromNamed$set(node, 'exportClause', { exportClause: value })
 							)
 						)
 					),
@@ -25836,13 +25836,13 @@ function withExportStatementDefaultFromClauseFrom(node: object, setter: string, 
 			);
 		case 'source':
 			return applySetter(args, (value?: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultFromClauseFrom$set(node, 'source', { source: value }))
+				rebuilt(node, handle, () => buildExportStatementDefaultFromNamed$set(node, 'source', { source: value }))
 			);
 	}
-	throw new Error(`export_statement_default_from_clause_from has no $with.${setter}`);
+	throw new Error(`export_statement_default_from_named has no $with.${setter}`);
 }
 
-export function buildExportStatementDefaultDeclarationDefaultKw<
+export function buildExportStatementDefaultDeclarationDefault<
 	V extends Admit<
 		| Exclude<
 				T.Declaration,
@@ -25856,10 +25856,10 @@ export function buildExportStatementDefaultDeclarationDefaultKw<
 				| T.UsingDeclaration
 				| T.VariableDeclaration
 		  >
-		| T.ExportStatementDefaultDeclarationDefaultKwValue
+		| T.ExportStatementDefaultDeclarationDefaultValue
 	>
->(value: V & RefuseUndeclared<V>): T.ExportStatementDefaultDeclarationDefaultKw.Bound;
-export function buildExportStatementDefaultDeclarationDefaultKw(
+>(value: V & RefuseUndeclared<V>): T.ExportStatementDefaultDeclarationDefault.Bound;
+export function buildExportStatementDefaultDeclarationDefault(
 	value: Admit<
 		| Exclude<
 				T.Declaration,
@@ -25873,24 +25873,24 @@ export function buildExportStatementDefaultDeclarationDefaultKw(
 				| T.UsingDeclaration
 				| T.VariableDeclaration
 		  >
-		| T.ExportStatementDefaultDeclarationDefaultKwValue
+		| T.ExportStatementDefaultDeclarationDefaultValue
 	>
-): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
+): T.ExportStatementDefaultDeclarationDefault.Bound {
 	const _content = value;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_declaration_default_kw', { content: _content });
+		admitChildren(handle, 'export_statement_default_declaration_default', { content: _content });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementDefaultDeclarationDefaultKw as const, { _content });
+	handle?.verifyStored?.(TSKindId.ExportStatementDefaultDeclarationDefault as const, { _content });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ExportStatementDefaultDeclarationDefaultKw as const);
+		const record = arena.record(TSKindId.ExportStatementDefaultDeclarationDefault as const);
 		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementDefaultDeclarationDefaultKw.Bound;
+		return node as unknown as T.ExportStatementDefaultDeclarationDefault.Bound;
 	});
 }
 
-function buildExportStatementDefaultDeclarationDefaultKw$patch(
+function buildExportStatementDefaultDeclarationDefault$patch(
 	source: object,
 	value: Admit<
 		| Exclude<
@@ -25905,27 +25905,23 @@ function buildExportStatementDefaultDeclarationDefaultKw$patch(
 				| T.UsingDeclaration
 				| T.VariableDeclaration
 		  >
-		| T.ExportStatementDefaultDeclarationDefaultKwValue
+		| T.ExportStatementDefaultDeclarationDefaultValue
 	>
-): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
+): T.ExportStatementDefaultDeclarationDefault.Bound {
 	const _content = value;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_declaration_default_kw', { content: _content });
+		admitChildren(handle, 'export_statement_default_declaration_default', { content: _content });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementDefaultDeclarationDefaultKw as const, { _content });
+	handle?.verifyStored?.(TSKindId.ExportStatementDefaultDeclarationDefault as const, { _content });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ExportStatementDefaultDeclarationDefaultKw as const);
+		const record = arena.copy(source, TSKindId.ExportStatementDefaultDeclarationDefault as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementDefaultDeclarationDefaultKw.Bound;
+		return node as unknown as T.ExportStatementDefaultDeclarationDefault.Bound;
 	});
 }
-function withExportStatementDefaultDeclarationDefaultKw(
-	node: object,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
+function withExportStatementDefaultDeclarationDefault(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
@@ -25945,127 +25941,127 @@ function withExportStatementDefaultDeclarationDefaultKw(
 								| T.UsingDeclaration
 								| T.VariableDeclaration
 						  >
-						| T.ExportStatementDefaultDeclarationDefaultKwValue
+						| T.ExportStatementDefaultDeclarationDefaultValue
 					>
-				) => rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw$patch(node, value))
+				) => rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefault$patch(node, value))
 			);
 	}
-	throw new Error(`export_statement_default_declaration_default_kw has no $with.${setter}`);
+	throw new Error(`export_statement_default_declaration_default has no $with.${setter}`);
 }
 
-export function buildExportStatementDefaultDeclarationDefaultKwValue<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExportStatementDefaultDeclarationDefaultKwValue, 'value'>>,
-	options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
-): T.ExportStatementDefaultDeclarationDefaultKwValue.Bound;
-export function buildExportStatementDefaultDeclarationDefaultKwValue(
+export function buildExportStatementDefaultDeclarationDefaultValue<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExportStatementDefaultDeclarationDefaultValue, 'value'>>,
+	options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
+): T.ExportStatementDefaultDeclarationDefaultValue.Bound;
+export function buildExportStatementDefaultDeclarationDefaultValue(
 	value: Admit<T.Expression>,
-	options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
-): T.ExportStatementDefaultDeclarationDefaultKwValue.Bound {
-	const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_value']>>(value);
+	options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
+): T.ExportStatementDefaultDeclarationDefaultValue.Bound {
+	const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_value']>>(value);
 	const _automatic_semicolon = coerceKindEnumStorage<
-		NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_automatic_semicolon']>
+		NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_automatic_semicolon']>
 	>(options?.automaticSemicolon, [['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_declaration_default_kw_value', {
+		admitChildren(handle, 'export_statement_default_declaration_default_value', {
 			value: _value,
 			automaticSemicolon: _automatic_semicolon
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementDefaultDeclarationDefaultKwValue as const, {
+	handle?.verifyStored?.(TSKindId.ExportStatementDefaultDeclarationDefaultValue as const, {
 		_value,
 		_automatic_semicolon
 	});
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ExportStatementDefaultDeclarationDefaultKwValue as const);
+		const record = arena.record(TSKindId.ExportStatementDefaultDeclarationDefaultValue as const);
 		storeCell(arena, record, 2, _value);
 		storeCell(arena, record, 3, _automatic_semicolon);
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementDefaultDeclarationDefaultKwValue.Bound;
+		return node as unknown as T.ExportStatementDefaultDeclarationDefaultValue.Bound;
 	});
 }
 
-function buildExportStatementDefaultDeclarationDefaultKwValue$patch(
+function buildExportStatementDefaultDeclarationDefaultValue$patch(
 	source: object,
 	value: Admit<T.Expression>,
-	options?: T.ExportStatementDefaultDeclarationDefaultKwValue.Options
-): T.ExportStatementDefaultDeclarationDefaultKwValue.Bound {
-	const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_value']>>(value);
+	options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
+): T.ExportStatementDefaultDeclarationDefaultValue.Bound {
+	const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_value']>>(value);
 	const _automatic_semicolon = coerceKindEnumStorage<
-		NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_automatic_semicolon']>
+		NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_automatic_semicolon']>
 	>(options?.automaticSemicolon, [['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_declaration_default_kw_value', {
+		admitChildren(handle, 'export_statement_default_declaration_default_value', {
 			value: _value,
 			automaticSemicolon: _automatic_semicolon
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportStatementDefaultDeclarationDefaultKwValue as const, {
+	handle?.verifyStored?.(TSKindId.ExportStatementDefaultDeclarationDefaultValue as const, {
 		_value,
 		_automatic_semicolon
 	});
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue as const);
+		const record = arena.copy(source, TSKindId.ExportStatementDefaultDeclarationDefaultValue as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
 		patchCell(arena, record, 3, carriedSlot(source, 'automaticSemicolon', _automatic_semicolon));
 		const node = arena.view(record);
-		return node as unknown as T.ExportStatementDefaultDeclarationDefaultKwValue.Bound;
+		return node as unknown as T.ExportStatementDefaultDeclarationDefaultValue.Bound;
 	});
 }
-function buildExportStatementDefaultDeclarationDefaultKwValue$set(
+function buildExportStatementDefaultDeclarationDefaultValue$set(
 	source: object,
 	...[slot, input]:
 		| ['value', Admit<NonNullable<T.Expression>>]
-		| ['automaticSemicolon', T.ExportStatementDefaultDeclarationDefaultKwValue.Options]
-): T.ExportStatementDefaultDeclarationDefaultKwValue.Bound {
+		| ['automaticSemicolon', T.ExportStatementDefaultDeclarationDefaultValue.Options]
+): T.ExportStatementDefaultDeclarationDefaultValue.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'value':
-				return buildExportStatementDefaultDeclarationDefaultKwValue$patch(
+				return buildExportStatementDefaultDeclarationDefaultValue$patch(
 					source,
 					input,
-					inputs.options as T.ExportStatementDefaultDeclarationDefaultKwValue.Options
+					inputs.options as T.ExportStatementDefaultDeclarationDefaultValue.Options
 				);
 			case 'automaticSemicolon':
-				return buildExportStatementDefaultDeclarationDefaultKwValue$patch(
+				return buildExportStatementDefaultDeclarationDefaultValue$patch(
 					source,
 					inputs.config['value'] as Admit<NonNullable<T.Expression>>,
-					{ ...(inputs.options as T.ExportStatementDefaultDeclarationDefaultKwValue.Options), ...input }
+					{ ...(inputs.options as T.ExportStatementDefaultDeclarationDefaultValue.Options), ...input }
 				);
 		}
 	}
 	switch (slot) {
 		case 'value': {
 			const value = input;
-			const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_value']>>(value);
+			const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_value']>>(value);
 			return setSlot(
 				source,
-				TSKindId.ExportStatementDefaultDeclarationDefaultKwValue as const,
-				'export_statement_default_declaration_default_kw_value',
+				TSKindId.ExportStatementDefaultDeclarationDefaultValue as const,
+				'export_statement_default_declaration_default_value',
 				0,
 				'value',
 				_value
-			) as unknown as T.ExportStatementDefaultDeclarationDefaultKwValue.Bound;
+			) as unknown as T.ExportStatementDefaultDeclarationDefaultValue.Bound;
 		}
 		case 'automaticSemicolon': {
 			const options = input;
 			const _automatic_semicolon = coerceKindEnumStorage<
-				NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_automatic_semicolon']>
+				NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_automatic_semicolon']>
 			>(options?.automaticSemicolon, [['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]);
 			return setSlot(
 				source,
-				TSKindId.ExportStatementDefaultDeclarationDefaultKwValue as const,
-				'export_statement_default_declaration_default_kw_value',
+				TSKindId.ExportStatementDefaultDeclarationDefaultValue as const,
+				'export_statement_default_declaration_default_value',
 				1,
 				'automaticSemicolon',
 				_automatic_semicolon
-			) as unknown as T.ExportStatementDefaultDeclarationDefaultKwValue.Bound;
+			) as unknown as T.ExportStatementDefaultDeclarationDefaultValue.Bound;
 		}
 	}
 }
-function withExportStatementDefaultDeclarationDefaultKwValue(
+function withExportStatementDefaultDeclarationDefaultValue(
 	node: object,
 	setter: string,
 	args: readonly unknown[]
@@ -26074,18 +26070,18 @@ function withExportStatementDefaultDeclarationDefaultKwValue(
 	switch (setter) {
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKwValue$set(node, 'value', value))
+				rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultValue$set(node, 'value', value))
 			);
 		case 'automaticSemicolon':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
 				rebuilt(node, handle, () =>
-					buildExportStatementDefaultDeclarationDefaultKwValue$set(node, 'automaticSemicolon', {
+					buildExportStatementDefaultDeclarationDefaultValue$set(node, 'automaticSemicolon', {
 						automaticSemicolon: spelling
 					})
 				)
 			);
 	}
-	throw new Error(`export_statement_default_declaration_default_kw_value has no $with.${setter}`);
+	throw new Error(`export_statement_default_declaration_default_value has no $with.${setter}`);
 }
 
 export function buildVariableDeclaratorPlain<
@@ -26361,15 +26357,15 @@ export const buildMetaPropertyNewTarget: TSKindId.MetaPropertyNewTarget = TSKind
 
 export const buildMetaPropertyImportMeta: TSKindId.MetaPropertyImportMeta = TSKindId.MetaPropertyImportMeta;
 
-export function buildForDeclarationVarKind<V extends Admit<T.ForBinding>>(
+export function buildForDeclarationFunctionScoped<V extends Admit<T.ForBinding>>(
 	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildForDeclarationVarKind>;
-export function buildForDeclarationVarKind<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
+): ReturnType<typeof _buildForDeclarationFunctionScoped>;
+export function buildForDeclarationFunctionScoped<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ForBinding, 'name'>>
-): ReturnType<typeof _buildForDeclarationVarKind>;
-export function buildForDeclarationVarKind(...args: unknown[]) {
+): ReturnType<typeof _buildForDeclarationFunctionScoped>;
+export function buildForDeclarationFunctionScoped(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildForDeclarationVarKind(args[0] as Parameters<typeof _buildForDeclarationVarKind>[0]);
+		return _buildForDeclarationFunctionScoped(args[0] as Parameters<typeof _buildForDeclarationFunctionScoped>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -26378,7 +26374,7 @@ export function buildForDeclarationVarKind(...args: unknown[]) {
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ForDeclarationVarKind as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ForDeclarationFunctionScoped as const);
 	if (
 		(built || builtSelf) &&
 		typeof args[1] === 'object' &&
@@ -26386,43 +26382,48 @@ export function buildForDeclarationVarKind(...args: unknown[]) {
 		(args[1] as { $type?: unknown }).$type === undefined
 	) {
 		throw new TypeError(
-			'ForDeclarationVarKind: a built node carries its own options; pass them when the node is built'
+			'ForDeclarationFunctionScoped: a built node carries its own options; pass them when the node is built'
 		);
 	}
 	return built && args[1] === undefined
-		? _buildForDeclarationVarKind(args[0] as Parameters<typeof _buildForDeclarationVarKind>[0])
-		: _buildForDeclarationVarKind(
-				(buildForBinding as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildForDeclarationVarKind>[0]
+		? _buildForDeclarationFunctionScoped(args[0] as Parameters<typeof _buildForDeclarationFunctionScoped>[0])
+		: _buildForDeclarationFunctionScoped(
+				(buildForBinding as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildForDeclarationFunctionScoped
+				>[0]
 			);
 }
-function _buildForDeclarationVarKind(value: Admit<T.ForBinding>): T.ForDeclarationVarKind.Bound {
+function _buildForDeclarationFunctionScoped(value: Admit<T.ForBinding>): T.ForDeclarationFunctionScoped.Bound {
 	const _declarators = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'for_declaration_var_kind', { declarators: _declarators });
+	if (handle !== undefined) admitChildren(handle, 'for_declaration_function_scoped', { declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForDeclarationVarKind as const, { _declarators });
+	handle?.verifyStored?.(TSKindId.ForDeclarationFunctionScoped as const, { _declarators });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForDeclarationVarKind as const);
+		const record = arena.record(TSKindId.ForDeclarationFunctionScoped as const);
 		storeCell(arena, record, 2, _declarators);
 		const node = arena.view(record);
-		return node as unknown as T.ForDeclarationVarKind.Bound;
+		return node as unknown as T.ForDeclarationFunctionScoped.Bound;
 	});
 }
 
-function _buildForDeclarationVarKind$patch(source: object, value: Admit<T.ForBinding>): T.ForDeclarationVarKind.Bound {
+function _buildForDeclarationFunctionScoped$patch(
+	source: object,
+	value: Admit<T.ForBinding>
+): T.ForDeclarationFunctionScoped.Bound {
 	const _declarators = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'for_declaration_var_kind', { declarators: _declarators });
+	if (handle !== undefined) admitChildren(handle, 'for_declaration_function_scoped', { declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForDeclarationVarKind as const, { _declarators });
+	handle?.verifyStored?.(TSKindId.ForDeclarationFunctionScoped as const, { _declarators });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ForDeclarationVarKind as const);
+		const record = arena.copy(source, TSKindId.ForDeclarationFunctionScoped as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'declarators', _declarators));
 		const node = arena.view(record);
-		return node as unknown as T.ForDeclarationVarKind.Bound;
+		return node as unknown as T.ForDeclarationFunctionScoped.Bound;
 	});
 }
-function withForDeclarationVarKind(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForDeclarationFunctionScoped(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'declarators':
@@ -26437,7 +26438,7 @@ function withForDeclarationVarKind(node: object, setter: string, args: readonly 
 				args,
 				(args) =>
 					applySetter(args, (value: Admit<NonNullable<T.ForBinding>>) =>
-						rebuilt(node, handle, () => _buildForDeclarationVarKind$patch(node, value))
+						rebuilt(node, handle, () => _buildForDeclarationFunctionScoped$patch(node, value))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -26445,95 +26446,95 @@ function withForDeclarationVarKind(node: object, setter: string, args: readonly 
 				TSKindId.ForBinding
 			);
 	}
-	throw new Error(`for_declaration_var_kind has no $with.${setter}`);
+	throw new Error(`for_declaration_function_scoped has no $with.${setter}`);
 }
 
-export function buildForDeclarationLetConstKind<
-	DeclaratorsSlot extends T.ForDeclarationLetConstKind.Config['declarators']
+export function buildForDeclarationBlockScoped<
+	DeclaratorsSlot extends T.ForDeclarationBlockScoped.Config['declarators']
 >(
-	config: RefusingConfig<T.ForDeclarationLetConstKind.Config, { declarators: DeclaratorsSlot }>,
-	options?: T.ForDeclarationLetConstKind.Options
-): T.ForDeclarationLetConstKind.Bound;
-export function buildForDeclarationLetConstKind(
-	config: T.ForDeclarationLetConstKind.Config,
-	options?: T.ForDeclarationLetConstKind.Options
-): T.ForDeclarationLetConstKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForDeclarationLetConstKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForDeclarationLetConstKind['_kind']>>(config.kind);
+	config: RefusingConfig<T.ForDeclarationBlockScoped.Config, { declarators: DeclaratorsSlot }>,
+	options?: T.ForDeclarationBlockScoped.Options
+): T.ForDeclarationBlockScoped.Bound;
+export function buildForDeclarationBlockScoped(
+	config: T.ForDeclarationBlockScoped.Config,
+	options?: T.ForDeclarationBlockScoped.Options
+): T.ForDeclarationBlockScoped.Bound {
+	currentHandle()?.admit?.(TSKindId.ForDeclarationBlockScoped, [config]);
+	const _kind = kindIdStorage<NonNullable<T.ForDeclarationBlockScoped['_kind']>>(config.kind);
 	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationLetConstKind['_terminator']>>(
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationBlockScoped['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_declaration_let_const_kind', {
+		admitChildren(handle, 'for_declaration_block_scoped', {
 			kind: _kind,
 			declarators: _declarators,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForDeclarationLetConstKind as const, { _kind, _declarators, _terminator });
+	handle?.verifyStored?.(TSKindId.ForDeclarationBlockScoped as const, { _kind, _declarators, _terminator });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForDeclarationLetConstKind as const);
+		const record = arena.record(TSKindId.ForDeclarationBlockScoped as const);
 		storeCell(arena, record, 2, _kind);
 		storeCell(arena, record, 3, _declarators);
 		storeCell(arena, record, 4, _terminator);
 		const node = arena.view(record);
-		return node as unknown as T.ForDeclarationLetConstKind.Bound;
+		return node as unknown as T.ForDeclarationBlockScoped.Bound;
 	});
 }
 
-function buildForDeclarationLetConstKind$patch(
+function buildForDeclarationBlockScoped$patch(
 	source: object,
-	config: T.ForDeclarationLetConstKind.Config,
-	options?: T.ForDeclarationLetConstKind.Options
-): T.ForDeclarationLetConstKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForDeclarationLetConstKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForDeclarationLetConstKind['_kind']>>(config.kind);
+	config: T.ForDeclarationBlockScoped.Config,
+	options?: T.ForDeclarationBlockScoped.Options
+): T.ForDeclarationBlockScoped.Bound {
+	currentHandle()?.admit?.(TSKindId.ForDeclarationBlockScoped, [config]);
+	const _kind = kindIdStorage<NonNullable<T.ForDeclarationBlockScoped['_kind']>>(config.kind);
 	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationLetConstKind['_terminator']>>(
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationBlockScoped['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_declaration_let_const_kind', {
+		admitChildren(handle, 'for_declaration_block_scoped', {
 			kind: _kind,
 			declarators: _declarators,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForDeclarationLetConstKind as const, { _kind, _declarators, _terminator });
+	handle?.verifyStored?.(TSKindId.ForDeclarationBlockScoped as const, { _kind, _declarators, _terminator });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ForDeclarationLetConstKind as const);
+		const record = arena.copy(source, TSKindId.ForDeclarationBlockScoped as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'kind', _kind));
 		patchCell(arena, record, 3, carriedSlot(source, 'declarators', _declarators));
 		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
-		return node as unknown as T.ForDeclarationLetConstKind.Bound;
+		return node as unknown as T.ForDeclarationBlockScoped.Bound;
 	});
 }
-function buildForDeclarationLetConstKind$set(
+function buildForDeclarationBlockScoped$set(
 	source: object,
 	...[slot, input]:
-		| ['kind', Partial<T.ForDeclarationLetConstKind.Config>]
-		| ['declarators', Partial<T.ForDeclarationLetConstKind.Config>]
-		| ['terminator', T.ForDeclarationLetConstKind.Options]
-): T.ForDeclarationLetConstKind.Bound {
+		| ['kind', Partial<T.ForDeclarationBlockScoped.Config>]
+		| ['declarators', Partial<T.ForDeclarationBlockScoped.Config>]
+		| ['terminator', T.ForDeclarationBlockScoped.Options]
+): T.ForDeclarationBlockScoped.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'kind':
 			case 'declarators':
-				return buildForDeclarationLetConstKind$patch(
+				return buildForDeclarationBlockScoped$patch(
 					source,
-					{ ...(inputs.config as T.ForDeclarationLetConstKind.Config), ...input },
-					inputs.options as T.ForDeclarationLetConstKind.Options
+					{ ...(inputs.config as T.ForDeclarationBlockScoped.Config), ...input },
+					inputs.options as T.ForDeclarationBlockScoped.Options
 				);
 			case 'terminator':
-				return buildForDeclarationLetConstKind$patch(source, inputs.config as T.ForDeclarationLetConstKind.Config, {
-					...(inputs.options as T.ForDeclarationLetConstKind.Options),
+				return buildForDeclarationBlockScoped$patch(source, inputs.config as T.ForDeclarationBlockScoped.Config, {
+					...(inputs.options as T.ForDeclarationBlockScoped.Options),
 					...input
 				});
 		}
@@ -26541,51 +26542,51 @@ function buildForDeclarationLetConstKind$set(
 	switch (slot) {
 		case 'kind': {
 			const config = input;
-			const _kind = kindIdStorage<NonNullable<T.ForDeclarationLetConstKind['_kind']>>(config.kind);
+			const _kind = kindIdStorage<NonNullable<T.ForDeclarationBlockScoped['_kind']>>(config.kind);
 			return setSlot(
 				source,
-				TSKindId.ForDeclarationLetConstKind as const,
-				'for_declaration_let_const_kind',
+				TSKindId.ForDeclarationBlockScoped as const,
+				'for_declaration_block_scoped',
 				0,
 				'kind',
 				_kind
-			) as unknown as T.ForDeclarationLetConstKind.Bound;
+			) as unknown as T.ForDeclarationBlockScoped.Bound;
 		}
 		case 'declarators': {
 			const config = input;
 			const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
 			return setSlot(
 				source,
-				TSKindId.ForDeclarationLetConstKind as const,
-				'for_declaration_let_const_kind',
+				TSKindId.ForDeclarationBlockScoped as const,
+				'for_declaration_block_scoped',
 				1,
 				'declarators',
 				_declarators
-			) as unknown as T.ForDeclarationLetConstKind.Bound;
+			) as unknown as T.ForDeclarationBlockScoped.Bound;
 		}
 		case 'terminator': {
 			const options = input;
-			const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationLetConstKind['_terminator']>>(
+			const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationBlockScoped['_terminator']>>(
 				blankArmStored(options?.terminator),
 				[['\n', TSKindId.AutomaticSemicolon] as const]
 			);
 			return setSlot(
 				source,
-				TSKindId.ForDeclarationLetConstKind as const,
-				'for_declaration_let_const_kind',
+				TSKindId.ForDeclarationBlockScoped as const,
+				'for_declaration_block_scoped',
 				2,
 				'terminator',
 				_terminator
-			) as unknown as T.ForDeclarationLetConstKind.Bound;
+			) as unknown as T.ForDeclarationBlockScoped.Bound;
 		}
 	}
 }
-function withForDeclarationLetConstKind(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForDeclarationBlockScoped(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'kind':
-			return applySetter(args, (value: Admit<NonNullable<T.ForDeclarationLetConstKind.Config>['kind']>) =>
-				rebuilt(node, handle, () => buildForDeclarationLetConstKind$set(node, 'kind', { kind: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.ForDeclarationBlockScoped.Config>['kind']>) =>
+				rebuilt(node, handle, () => buildForDeclarationBlockScoped$set(node, 'kind', { kind: value }))
 			);
 		case 'declarators':
 			return hoistedWith(
@@ -26598,10 +26599,8 @@ function withForDeclarationLetConstKind(node: object, setter: string, args: read
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ForDeclarationLetConstKind.Config>['declarators']>) =>
-						rebuilt(node, handle, () =>
-							buildForDeclarationLetConstKind$set(node, 'declarators', { declarators: value })
-						)
+					applySetter(args, (value: Admit<NonNullable<T.ForDeclarationBlockScoped.Config>['declarators']>) =>
+						rebuilt(node, handle, () => buildForDeclarationBlockScoped$set(node, 'declarators', { declarators: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -26610,96 +26609,96 @@ function withForDeclarationLetConstKind(node: object, setter: string, args: read
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
-				rebuilt(node, handle, () => buildForDeclarationLetConstKind$set(node, 'terminator', { terminator: spelling }))
+				rebuilt(node, handle, () => buildForDeclarationBlockScoped$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
-	throw new Error(`for_declaration_let_const_kind has no $with.${setter}`);
+	throw new Error(`for_declaration_block_scoped has no $with.${setter}`);
 }
 
-export function buildForDeclarationUsingKind<DeclaratorsSlot extends T.ForDeclarationUsingKind.Config['declarators']>(
-	config: RefusingConfig<T.ForDeclarationUsingKind.Config, { declarators: DeclaratorsSlot }>,
-	options?: T.ForDeclarationUsingKind.Options
-): T.ForDeclarationUsingKind.Bound;
-export function buildForDeclarationUsingKind(
-	config: T.ForDeclarationUsingKind.Config,
-	options?: T.ForDeclarationUsingKind.Options
-): T.ForDeclarationUsingKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForDeclarationUsingKind, [config]);
+export function buildForDeclarationDisposable<DeclaratorsSlot extends T.ForDeclarationDisposable.Config['declarators']>(
+	config: RefusingConfig<T.ForDeclarationDisposable.Config, { declarators: DeclaratorsSlot }>,
+	options?: T.ForDeclarationDisposable.Options
+): T.ForDeclarationDisposable.Bound;
+export function buildForDeclarationDisposable(
+	config: T.ForDeclarationDisposable.Config,
+	options?: T.ForDeclarationDisposable.Options
+): T.ForDeclarationDisposable.Bound {
+	currentHandle()?.admit?.(TSKindId.ForDeclarationDisposable, [config]);
 	const _async = strictBooleanStorage(config.async);
 	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationUsingKind['_terminator']>>(
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationDisposable['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_declaration_using_kind', {
+		admitChildren(handle, 'for_declaration_disposable', {
 			async: _async,
 			declarators: _declarators,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForDeclarationUsingKind as const, { _async, _declarators, _terminator });
+	handle?.verifyStored?.(TSKindId.ForDeclarationDisposable as const, { _async, _declarators, _terminator });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForDeclarationUsingKind as const);
+		const record = arena.record(TSKindId.ForDeclarationDisposable as const);
 		if (_async) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _declarators);
 		storeCell(arena, record, 4, _terminator);
 		const node = arena.view(record);
-		return node as unknown as T.ForDeclarationUsingKind.Bound;
+		return node as unknown as T.ForDeclarationDisposable.Bound;
 	});
 }
 
-function buildForDeclarationUsingKind$patch(
+function buildForDeclarationDisposable$patch(
 	source: object,
-	config: T.ForDeclarationUsingKind.Config,
-	options?: T.ForDeclarationUsingKind.Options
-): T.ForDeclarationUsingKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForDeclarationUsingKind, [config]);
+	config: T.ForDeclarationDisposable.Config,
+	options?: T.ForDeclarationDisposable.Options
+): T.ForDeclarationDisposable.Bound {
+	currentHandle()?.admit?.(TSKindId.ForDeclarationDisposable, [config]);
 	const _async = strictBooleanStorage(config.async);
 	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationUsingKind['_terminator']>>(
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationDisposable['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_declaration_using_kind', {
+		admitChildren(handle, 'for_declaration_disposable', {
 			async: _async,
 			declarators: _declarators,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForDeclarationUsingKind as const, { _async, _declarators, _terminator });
+	handle?.verifyStored?.(TSKindId.ForDeclarationDisposable as const, { _async, _declarators, _terminator });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ForDeclarationUsingKind as const);
+		const record = arena.copy(source, TSKindId.ForDeclarationDisposable as const);
 		patchFlag(record, 2, 1, _async);
 		patchCell(arena, record, 3, carriedSlot(source, 'declarators', _declarators));
 		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
-		return node as unknown as T.ForDeclarationUsingKind.Bound;
+		return node as unknown as T.ForDeclarationDisposable.Bound;
 	});
 }
-function buildForDeclarationUsingKind$set(
+function buildForDeclarationDisposable$set(
 	source: object,
 	...[slot, input]:
-		| ['async', Partial<T.ForDeclarationUsingKind.Config>]
-		| ['declarators', Partial<T.ForDeclarationUsingKind.Config>]
-		| ['terminator', T.ForDeclarationUsingKind.Options]
-): T.ForDeclarationUsingKind.Bound {
+		| ['async', Partial<T.ForDeclarationDisposable.Config>]
+		| ['declarators', Partial<T.ForDeclarationDisposable.Config>]
+		| ['terminator', T.ForDeclarationDisposable.Options]
+): T.ForDeclarationDisposable.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'async':
 			case 'declarators':
-				return buildForDeclarationUsingKind$patch(
+				return buildForDeclarationDisposable$patch(
 					source,
-					{ ...(inputs.config as T.ForDeclarationUsingKind.Config), ...input },
-					inputs.options as T.ForDeclarationUsingKind.Options
+					{ ...(inputs.config as T.ForDeclarationDisposable.Config), ...input },
+					inputs.options as T.ForDeclarationDisposable.Options
 				);
 			case 'terminator':
-				return buildForDeclarationUsingKind$patch(source, inputs.config as T.ForDeclarationUsingKind.Config, {
-					...(inputs.options as T.ForDeclarationUsingKind.Options),
+				return buildForDeclarationDisposable$patch(source, inputs.config as T.ForDeclarationDisposable.Config, {
+					...(inputs.options as T.ForDeclarationDisposable.Options),
 					...input
 				});
 		}
@@ -26710,48 +26709,48 @@ function buildForDeclarationUsingKind$set(
 			const _async = strictBooleanStorage(config.async);
 			return setSlot(
 				source,
-				TSKindId.ForDeclarationUsingKind as const,
-				'for_declaration_using_kind',
+				TSKindId.ForDeclarationDisposable as const,
+				'for_declaration_disposable',
 				0,
 				'async',
 				_async
-			) as unknown as T.ForDeclarationUsingKind.Bound;
+			) as unknown as T.ForDeclarationDisposable.Bound;
 		}
 		case 'declarators': {
 			const config = input;
 			const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
 			return setSlot(
 				source,
-				TSKindId.ForDeclarationUsingKind as const,
-				'for_declaration_using_kind',
+				TSKindId.ForDeclarationDisposable as const,
+				'for_declaration_disposable',
 				1,
 				'declarators',
 				_declarators
-			) as unknown as T.ForDeclarationUsingKind.Bound;
+			) as unknown as T.ForDeclarationDisposable.Bound;
 		}
 		case 'terminator': {
 			const options = input;
-			const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationUsingKind['_terminator']>>(
+			const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationDisposable['_terminator']>>(
 				blankArmStored(options?.terminator),
 				[['\n', TSKindId.AutomaticSemicolon] as const]
 			);
 			return setSlot(
 				source,
-				TSKindId.ForDeclarationUsingKind as const,
-				'for_declaration_using_kind',
+				TSKindId.ForDeclarationDisposable as const,
+				'for_declaration_disposable',
 				2,
 				'terminator',
 				_terminator
-			) as unknown as T.ForDeclarationUsingKind.Bound;
+			) as unknown as T.ForDeclarationDisposable.Bound;
 		}
 	}
 }
-function withForDeclarationUsingKind(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForDeclarationDisposable(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'async':
-			return applySetter(args, (value?: Admit<NonNullable<T.ForDeclarationUsingKind.Config>['async']>) =>
-				rebuilt(node, handle, () => buildForDeclarationUsingKind$set(node, 'async', { async: value }))
+			return applySetter(args, (value?: Admit<NonNullable<T.ForDeclarationDisposable.Config>['async']>) =>
+				rebuilt(node, handle, () => buildForDeclarationDisposable$set(node, 'async', { async: value }))
 			);
 		case 'declarators':
 			return hoistedWith(
@@ -26764,8 +26763,8 @@ function withForDeclarationUsingKind(node: object, setter: string, args: readonl
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ForDeclarationUsingKind.Config>['declarators']>) =>
-						rebuilt(node, handle, () => buildForDeclarationUsingKind$set(node, 'declarators', { declarators: value }))
+					applySetter(args, (value: Admit<NonNullable<T.ForDeclarationDisposable.Config>['declarators']>) =>
+						rebuilt(node, handle, () => buildForDeclarationDisposable$set(node, 'declarators', { declarators: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -26774,70 +26773,70 @@ function withForDeclarationUsingKind(node: object, setter: string, args: readonl
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
-				rebuilt(node, handle, () => buildForDeclarationUsingKind$set(node, 'terminator', { terminator: spelling }))
+				rebuilt(node, handle, () => buildForDeclarationDisposable$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
-	throw new Error(`for_declaration_using_kind has no $with.${setter}`);
+	throw new Error(`for_declaration_disposable has no $with.${setter}`);
 }
 
-export function buildForInitializerLetConstKind<
-	DeclaratorsSlot extends T.ForInitializerLetConstKind.Config['declarators']
+export function buildForInitializerBlockScoped<
+	DeclaratorsSlot extends T.ForInitializerBlockScoped.Config['declarators']
 >(
-	config: RefusingConfig<T.ForInitializerLetConstKind.Config, { declarators: DeclaratorsSlot }>
-): T.ForInitializerLetConstKind.Bound;
-export function buildForInitializerLetConstKind(
-	config: T.ForInitializerLetConstKind.Config
-): T.ForInitializerLetConstKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForInitializerLetConstKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForInitializerLetConstKind['_kind']>>(config.kind);
-	const _declarators = listStorage<NonNullable<T.ForInitializerLetConstKind['_declarators']>>(config.declarators);
+	config: RefusingConfig<T.ForInitializerBlockScoped.Config, { declarators: DeclaratorsSlot }>
+): T.ForInitializerBlockScoped.Bound;
+export function buildForInitializerBlockScoped(
+	config: T.ForInitializerBlockScoped.Config
+): T.ForInitializerBlockScoped.Bound {
+	currentHandle()?.admit?.(TSKindId.ForInitializerBlockScoped, [config]);
+	const _kind = kindIdStorage<NonNullable<T.ForInitializerBlockScoped['_kind']>>(config.kind);
+	const _declarators = listStorage<NonNullable<T.ForInitializerBlockScoped['_declarators']>>(config.declarators);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_initializer_let_const_kind', { kind: _kind, declarators: _declarators });
+		admitChildren(handle, 'for_initializer_block_scoped', { kind: _kind, declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForInitializerLetConstKind as const, { _kind, _declarators });
+	handle?.verifyStored?.(TSKindId.ForInitializerBlockScoped as const, { _kind, _declarators });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForInitializerLetConstKind as const);
+		const record = arena.record(TSKindId.ForInitializerBlockScoped as const);
 		storeCell(arena, record, 2, _kind);
 		storeList(arena, record, 3, _declarators);
 		const node = arena.view(record);
-		return node as unknown as T.ForInitializerLetConstKind.Bound;
+		return node as unknown as T.ForInitializerBlockScoped.Bound;
 	});
 }
 
-function buildForInitializerLetConstKind$patch(
+function buildForInitializerBlockScoped$patch(
 	source: object,
-	config: T.ForInitializerLetConstKind.Config
-): T.ForInitializerLetConstKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForInitializerLetConstKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForInitializerLetConstKind['_kind']>>(config.kind);
-	const _declarators = listStorage<NonNullable<T.ForInitializerLetConstKind['_declarators']>>(config.declarators);
+	config: T.ForInitializerBlockScoped.Config
+): T.ForInitializerBlockScoped.Bound {
+	currentHandle()?.admit?.(TSKindId.ForInitializerBlockScoped, [config]);
+	const _kind = kindIdStorage<NonNullable<T.ForInitializerBlockScoped['_kind']>>(config.kind);
+	const _declarators = listStorage<NonNullable<T.ForInitializerBlockScoped['_declarators']>>(config.declarators);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_initializer_let_const_kind', { kind: _kind, declarators: _declarators });
+		admitChildren(handle, 'for_initializer_block_scoped', { kind: _kind, declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForInitializerLetConstKind as const, { _kind, _declarators });
+	handle?.verifyStored?.(TSKindId.ForInitializerBlockScoped as const, { _kind, _declarators });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ForInitializerLetConstKind as const);
+		const record = arena.copy(source, TSKindId.ForInitializerBlockScoped as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'kind', _kind));
 		patchList(arena, record, 3, _declarators);
 		const node = arena.view(record);
-		return node as unknown as T.ForInitializerLetConstKind.Bound;
+		return node as unknown as T.ForInitializerBlockScoped.Bound;
 	});
 }
-function buildForInitializerLetConstKind$set(
+function buildForInitializerBlockScoped$set(
 	source: object,
 	...[slot, input]:
-		| ['kind', Partial<T.ForInitializerLetConstKind.Config>]
-		| ['declarators', Partial<T.ForInitializerLetConstKind.Config>]
-): T.ForInitializerLetConstKind.Bound {
+		| ['kind', Partial<T.ForInitializerBlockScoped.Config>]
+		| ['declarators', Partial<T.ForInitializerBlockScoped.Config>]
+): T.ForInitializerBlockScoped.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'kind':
 			case 'declarators':
-				return buildForInitializerLetConstKind$patch(source, {
-					...(inputs.config as T.ForInitializerLetConstKind.Config),
+				return buildForInitializerBlockScoped$patch(source, {
+					...(inputs.config as T.ForInitializerBlockScoped.Config),
 					...input
 				});
 		}
@@ -26845,151 +26844,162 @@ function buildForInitializerLetConstKind$set(
 	switch (slot) {
 		case 'kind': {
 			const config = input;
-			const _kind = kindIdStorage<NonNullable<T.ForInitializerLetConstKind['_kind']>>(config.kind);
+			const _kind = kindIdStorage<NonNullable<T.ForInitializerBlockScoped['_kind']>>(config.kind);
 			return setSlot(
 				source,
-				TSKindId.ForInitializerLetConstKind as const,
-				'for_initializer_let_const_kind',
+				TSKindId.ForInitializerBlockScoped as const,
+				'for_initializer_block_scoped',
 				0,
 				'kind',
 				_kind
-			) as unknown as T.ForInitializerLetConstKind.Bound;
+			) as unknown as T.ForInitializerBlockScoped.Bound;
 		}
 		case 'declarators': {
 			const config = input;
-			const _declarators = listStorage<NonNullable<T.ForInitializerLetConstKind['_declarators']>>(config.declarators);
+			const _declarators = listStorage<NonNullable<T.ForInitializerBlockScoped['_declarators']>>(config.declarators);
 			return setSlot(
 				source,
-				TSKindId.ForInitializerLetConstKind as const,
-				'for_initializer_let_const_kind',
+				TSKindId.ForInitializerBlockScoped as const,
+				'for_initializer_block_scoped',
 				1,
 				'declarators',
 				_declarators
-			) as unknown as T.ForInitializerLetConstKind.Bound;
+			) as unknown as T.ForInitializerBlockScoped.Bound;
 		}
 	}
 }
-function withForInitializerLetConstKind(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForInitializerBlockScoped(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'kind':
-			return applySetter(args, (value: Admit<NonNullable<T.ForInitializerLetConstKind.Config>['kind']>) =>
-				rebuilt(node, handle, () => buildForInitializerLetConstKind$set(node, 'kind', { kind: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.ForInitializerBlockScoped.Config>['kind']>) =>
+				rebuilt(node, handle, () => buildForInitializerBlockScoped$set(node, 'kind', { kind: value }))
 			);
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildForInitializerLetConstKind$set(node, 'declarators', { declarators: restItems(values) })
+					buildForInitializerBlockScoped$set(node, 'declarators', { declarators: restItems(values) })
 				)
 			);
 	}
-	throw new Error(`for_initializer_let_const_kind has no $with.${setter}`);
+	throw new Error(`for_initializer_block_scoped has no $with.${setter}`);
 }
 
-export function buildForInitializerVarKind<A extends NonEmptyArgs<Admit<T.VariableDeclarator>>>(
+export function buildForInitializerFunctionScoped<A extends NonEmptyArgs<Admit<T.VariableDeclarator>>>(
 	...children: A & RefuseUndeclared<A>
-): T.ForInitializerVarKind.Bound;
-export function buildForInitializerVarKind<V extends ListItems<NonEmptyArgs<Admit<T.VariableDeclarator>>>>(
+): T.ForInitializerFunctionScoped.Bound;
+export function buildForInitializerFunctionScoped<V extends ListItems<NonEmptyArgs<Admit<T.VariableDeclarator>>>>(
 	children: V & RefuseUndeclared<V>
-): T.ForInitializerVarKind.Bound;
-export function buildForInitializerVarKind(...args: unknown[]): T.ForInitializerVarKind.Bound {
+): T.ForInitializerFunctionScoped.Bound;
+export function buildForInitializerFunctionScoped(...args: unknown[]): T.ForInitializerFunctionScoped.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.VariableDeclarator>>;
-	currentHandle()?.admit?.(TSKindId.ForInitializerVarKind, children);
-	const _declarators = rejectBareText(children, 'ForInitializerVarKind.declarators', 'a built VariableDeclarator');
+	currentHandle()?.admit?.(TSKindId.ForInitializerFunctionScoped, children);
+	const _declarators = rejectBareText(
+		children,
+		'ForInitializerFunctionScoped.declarators',
+		'a built VariableDeclarator'
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'for_initializer_var_kind', { declarators: _declarators });
+	if (handle !== undefined) admitChildren(handle, 'for_initializer_function_scoped', { declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForInitializerVarKind as const, { _declarators });
+	handle?.verifyStored?.(TSKindId.ForInitializerFunctionScoped as const, { _declarators });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForInitializerVarKind as const);
+		const record = arena.record(TSKindId.ForInitializerFunctionScoped as const);
 		storeList(arena, record, 2, _declarators);
 		const node = arena.view(record);
-		return node as unknown as T.ForInitializerVarKind.Bound;
+		return node as unknown as T.ForInitializerFunctionScoped.Bound;
 	});
 }
 
-function buildForInitializerVarKind$patch(source: object, ...args: unknown[]): T.ForInitializerVarKind.Bound {
+function buildForInitializerFunctionScoped$patch(
+	source: object,
+	...args: unknown[]
+): T.ForInitializerFunctionScoped.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.VariableDeclarator>>;
-	currentHandle()?.admit?.(TSKindId.ForInitializerVarKind, children);
-	const _declarators = rejectBareText(children, 'ForInitializerVarKind.declarators', 'a built VariableDeclarator');
+	currentHandle()?.admit?.(TSKindId.ForInitializerFunctionScoped, children);
+	const _declarators = rejectBareText(
+		children,
+		'ForInitializerFunctionScoped.declarators',
+		'a built VariableDeclarator'
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'for_initializer_var_kind', { declarators: _declarators });
+	if (handle !== undefined) admitChildren(handle, 'for_initializer_function_scoped', { declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForInitializerVarKind as const, { _declarators });
+	handle?.verifyStored?.(TSKindId.ForInitializerFunctionScoped as const, { _declarators });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ForInitializerVarKind as const);
+		const record = arena.copy(source, TSKindId.ForInitializerFunctionScoped as const);
 		patchList(arena, record, 2, _declarators);
 		const node = arena.view(record);
-		return node as unknown as T.ForInitializerVarKind.Bound;
+		return node as unknown as T.ForInitializerFunctionScoped.Bound;
 	});
 }
-function withForInitializerVarKind(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForInitializerFunctionScoped(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'declarators':
 			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.VariableDeclarator>>) =>
-				rebuilt(node, handle, () => buildForInitializerVarKind$patch(node, ...restItems(vs)))
+				rebuilt(node, handle, () => buildForInitializerFunctionScoped$patch(node, ...restItems(vs)))
 			);
 	}
-	throw new Error(`for_initializer_var_kind has no $with.${setter}`);
+	throw new Error(`for_initializer_function_scoped has no $with.${setter}`);
 }
 
-export function buildForInitializerUsingKind<DeclaratorsSlot extends T.ForInitializerUsingKind.Config['declarators']>(
-	config: RefusingConfig<T.ForInitializerUsingKind.Config, { declarators: DeclaratorsSlot }>
-): T.ForInitializerUsingKind.Bound;
-export function buildForInitializerUsingKind(
-	config: T.ForInitializerUsingKind.Config
-): T.ForInitializerUsingKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForInitializerUsingKind, [config]);
+export function buildForInitializerDisposable<DeclaratorsSlot extends T.ForInitializerDisposable.Config['declarators']>(
+	config: RefusingConfig<T.ForInitializerDisposable.Config, { declarators: DeclaratorsSlot }>
+): T.ForInitializerDisposable.Bound;
+export function buildForInitializerDisposable(
+	config: T.ForInitializerDisposable.Config
+): T.ForInitializerDisposable.Bound {
+	currentHandle()?.admit?.(TSKindId.ForInitializerDisposable, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _declarators = listStorage<NonNullable<T.ForInitializerUsingKind['_declarators']>>(config.declarators);
+	const _declarators = listStorage<NonNullable<T.ForInitializerDisposable['_declarators']>>(config.declarators);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_initializer_using_kind', { async: _async, declarators: _declarators });
+		admitChildren(handle, 'for_initializer_disposable', { async: _async, declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForInitializerUsingKind as const, { _async, _declarators });
+	handle?.verifyStored?.(TSKindId.ForInitializerDisposable as const, { _async, _declarators });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForInitializerUsingKind as const);
+		const record = arena.record(TSKindId.ForInitializerDisposable as const);
 		if (_async) storeFlag(record.data, record.base + 2, 1);
 		storeList(arena, record, 3, _declarators);
 		const node = arena.view(record);
-		return node as unknown as T.ForInitializerUsingKind.Bound;
+		return node as unknown as T.ForInitializerDisposable.Bound;
 	});
 }
 
-function buildForInitializerUsingKind$patch(
+function buildForInitializerDisposable$patch(
 	source: object,
-	config: T.ForInitializerUsingKind.Config
-): T.ForInitializerUsingKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForInitializerUsingKind, [config]);
+	config: T.ForInitializerDisposable.Config
+): T.ForInitializerDisposable.Bound {
+	currentHandle()?.admit?.(TSKindId.ForInitializerDisposable, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _declarators = listStorage<NonNullable<T.ForInitializerUsingKind['_declarators']>>(config.declarators);
+	const _declarators = listStorage<NonNullable<T.ForInitializerDisposable['_declarators']>>(config.declarators);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_initializer_using_kind', { async: _async, declarators: _declarators });
+		admitChildren(handle, 'for_initializer_disposable', { async: _async, declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForInitializerUsingKind as const, { _async, _declarators });
+	handle?.verifyStored?.(TSKindId.ForInitializerDisposable as const, { _async, _declarators });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ForInitializerUsingKind as const);
+		const record = arena.copy(source, TSKindId.ForInitializerDisposable as const);
 		patchFlag(record, 2, 1, _async);
 		patchList(arena, record, 3, _declarators);
 		const node = arena.view(record);
-		return node as unknown as T.ForInitializerUsingKind.Bound;
+		return node as unknown as T.ForInitializerDisposable.Bound;
 	});
 }
-function buildForInitializerUsingKind$set(
+function buildForInitializerDisposable$set(
 	source: object,
 	...[slot, input]:
-		| ['async', Partial<T.ForInitializerUsingKind.Config>]
-		| ['declarators', Partial<T.ForInitializerUsingKind.Config>]
-): T.ForInitializerUsingKind.Bound {
+		| ['async', Partial<T.ForInitializerDisposable.Config>]
+		| ['declarators', Partial<T.ForInitializerDisposable.Config>]
+): T.ForInitializerDisposable.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'async':
 			case 'declarators':
-				return buildForInitializerUsingKind$patch(source, {
-					...(inputs.config as T.ForInitializerUsingKind.Config),
+				return buildForInitializerDisposable$patch(source, {
+					...(inputs.config as T.ForInitializerDisposable.Config),
 					...input
 				});
 		}
@@ -27000,42 +27010,42 @@ function buildForInitializerUsingKind$set(
 			const _async = strictBooleanStorage(config.async);
 			return setSlot(
 				source,
-				TSKindId.ForInitializerUsingKind as const,
-				'for_initializer_using_kind',
+				TSKindId.ForInitializerDisposable as const,
+				'for_initializer_disposable',
 				0,
 				'async',
 				_async
-			) as unknown as T.ForInitializerUsingKind.Bound;
+			) as unknown as T.ForInitializerDisposable.Bound;
 		}
 		case 'declarators': {
 			const config = input;
-			const _declarators = listStorage<NonNullable<T.ForInitializerUsingKind['_declarators']>>(config.declarators);
+			const _declarators = listStorage<NonNullable<T.ForInitializerDisposable['_declarators']>>(config.declarators);
 			return setSlot(
 				source,
-				TSKindId.ForInitializerUsingKind as const,
-				'for_initializer_using_kind',
+				TSKindId.ForInitializerDisposable as const,
+				'for_initializer_disposable',
 				1,
 				'declarators',
 				_declarators
-			) as unknown as T.ForInitializerUsingKind.Bound;
+			) as unknown as T.ForInitializerDisposable.Bound;
 		}
 	}
 }
-function withForInitializerUsingKind(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForInitializerDisposable(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'async':
-			return applySetter(args, (value?: Admit<NonNullable<T.ForInitializerUsingKind.Config>['async']>) =>
-				rebuilt(node, handle, () => buildForInitializerUsingKind$set(node, 'async', { async: value }))
+			return applySetter(args, (value?: Admit<NonNullable<T.ForInitializerDisposable.Config>['async']>) =>
+				rebuilt(node, handle, () => buildForInitializerDisposable$set(node, 'async', { async: value }))
 			);
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildForInitializerUsingKind$set(node, 'declarators', { declarators: restItems(values) })
+					buildForInitializerDisposable$set(node, 'declarators', { declarators: restItems(values) })
 				)
 			);
 	}
-	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
+	throw new Error(`for_initializer_disposable has no $with.${setter}`);
 }
 
 export function buildSetterParameters<V extends Admit<T.SetterParameter>>(
@@ -33555,10 +33565,10 @@ export type FluentKindMap = {
 	yield_expression_delegate: T.YieldExpressionDelegate.Bound;
 	optional_chain_marker: T.OptionalChainMarker;
 	import_specifier_name: T.ImportSpecifierName.Bound;
-	import_specifier_as: T.ImportSpecifierAs.Bound;
+	import_specifier_renamed: T.ImportSpecifierRenamed.Bound;
 	parenthesized_expression_typed: T.ParenthesizedExpressionTyped.Bound;
 	parenthesized_expression_sequence: T.ParenthesizedExpressionSequence.Bound;
-	export_statement_equals_export: T.ExportStatementEqualsExport.Bound;
+	export_statement_assignment: T.ExportStatementAssignment.Bound;
 	export_statement_namespace_export: T.ExportStatementNamespaceExport.Bound;
 	call_expression_call: T.CallExpressionCall.Bound;
 	call_expression_template_call: T.CallExpressionTemplateCall.Bound;
@@ -33572,21 +33582,21 @@ export type FluentKindMap = {
 	import_clause_default_import: T.ImportClauseDefaultImport.Bound;
 	export_statement_default_from: T.ExportStatementDefaultFrom.Bound;
 	export_statement_default_declaration: T.ExportStatementDefaultDeclaration.Bound;
-	export_statement_default_from_star_from: T.ExportStatementDefaultFromStarFrom.Bound;
-	export_statement_default_from_ns_from: T.ExportStatementDefaultFromNsFrom.Bound;
-	export_statement_default_from_clause_from: T.ExportStatementDefaultFromClauseFrom.Bound;
-	export_statement_default_declaration_default_kw: T.ExportStatementDefaultDeclarationDefaultKw.Bound;
-	export_statement_default_declaration_default_kw_value: T.ExportStatementDefaultDeclarationDefaultKwValue.Bound;
+	export_statement_default_from_all: T.ExportStatementDefaultFromAll.Bound;
+	export_statement_default_from_namespace: T.ExportStatementDefaultFromNamespace.Bound;
+	export_statement_default_from_named: T.ExportStatementDefaultFromNamed.Bound;
+	export_statement_default_declaration_default: T.ExportStatementDefaultDeclarationDefault.Bound;
+	export_statement_default_declaration_default_value: T.ExportStatementDefaultDeclarationDefaultValue.Bound;
 	variable_declarator_plain: T.VariableDeclaratorPlain.Bound;
 	variable_declarator_definite: T.VariableDeclaratorDefinite.Bound;
 	meta_property_new_target: T.MetaPropertyNewTarget;
 	meta_property_import_meta: T.MetaPropertyImportMeta;
-	for_declaration_var_kind: T.ForDeclarationVarKind.Bound;
-	for_declaration_let_const_kind: T.ForDeclarationLetConstKind.Bound;
-	for_declaration_using_kind: T.ForDeclarationUsingKind.Bound;
-	for_initializer_let_const_kind: T.ForInitializerLetConstKind.Bound;
-	for_initializer_var_kind: T.ForInitializerVarKind.Bound;
-	for_initializer_using_kind: T.ForInitializerUsingKind.Bound;
+	for_declaration_function_scoped: T.ForDeclarationFunctionScoped.Bound;
+	for_declaration_block_scoped: T.ForDeclarationBlockScoped.Bound;
+	for_declaration_disposable: T.ForDeclarationDisposable.Bound;
+	for_initializer_block_scoped: T.ForInitializerBlockScoped.Bound;
+	for_initializer_function_scoped: T.ForInitializerFunctionScoped.Bound;
+	for_initializer_disposable: T.ForInitializerDisposable.Bound;
 	setter_parameters: T.SetterParameters.Bound;
 	setter_parameter: T.SetterParameter.Bound;
 	method_definition_plain: T.MethodDefinitionPlain.Bound;
@@ -33829,10 +33839,10 @@ export const _factoryMap = {
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,
 	import_specifier_name: buildImportSpecifierName,
-	import_specifier_as: buildImportSpecifierAs,
+	import_specifier_renamed: buildImportSpecifierRenamed,
 	parenthesized_expression_typed: buildParenthesizedExpressionTyped,
 	parenthesized_expression_sequence: buildParenthesizedExpressionSequence,
-	export_statement_equals_export: buildExportStatementEqualsExport,
+	export_statement_assignment: buildExportStatementAssignment,
 	export_statement_namespace_export: buildExportStatementNamespaceExport,
 	call_expression_call: buildCallExpressionCall,
 	call_expression_template_call: buildCallExpressionTemplateCall,
@@ -33846,21 +33856,21 @@ export const _factoryMap = {
 	import_clause_default_import: buildImportClauseDefaultImport,
 	export_statement_default_from: buildExportStatementDefaultFrom,
 	export_statement_default_declaration: buildExportStatementDefaultDeclaration,
-	export_statement_default_from_star_from: buildExportStatementDefaultFromStarFrom,
-	export_statement_default_from_ns_from: buildExportStatementDefaultFromNsFrom,
-	export_statement_default_from_clause_from: buildExportStatementDefaultFromClauseFrom,
-	export_statement_default_declaration_default_kw: buildExportStatementDefaultDeclarationDefaultKw,
-	export_statement_default_declaration_default_kw_value: buildExportStatementDefaultDeclarationDefaultKwValue,
+	export_statement_default_from_all: buildExportStatementDefaultFromAll,
+	export_statement_default_from_namespace: buildExportStatementDefaultFromNamespace,
+	export_statement_default_from_named: buildExportStatementDefaultFromNamed,
+	export_statement_default_declaration_default: buildExportStatementDefaultDeclarationDefault,
+	export_statement_default_declaration_default_value: buildExportStatementDefaultDeclarationDefaultValue,
 	variable_declarator_plain: buildVariableDeclaratorPlain,
 	variable_declarator_definite: buildVariableDeclaratorDefinite,
 	meta_property_new_target: buildMetaPropertyNewTarget,
 	meta_property_import_meta: buildMetaPropertyImportMeta,
-	for_declaration_var_kind: buildForDeclarationVarKind,
-	for_declaration_let_const_kind: buildForDeclarationLetConstKind,
-	for_declaration_using_kind: buildForDeclarationUsingKind,
-	for_initializer_let_const_kind: buildForInitializerLetConstKind,
-	for_initializer_var_kind: buildForInitializerVarKind,
-	for_initializer_using_kind: buildForInitializerUsingKind,
+	for_declaration_function_scoped: buildForDeclarationFunctionScoped,
+	for_declaration_block_scoped: buildForDeclarationBlockScoped,
+	for_declaration_disposable: buildForDeclarationDisposable,
+	for_initializer_block_scoped: buildForInitializerBlockScoped,
+	for_initializer_function_scoped: buildForInitializerFunctionScoped,
+	for_initializer_disposable: buildForInitializerDisposable,
 	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,
@@ -34087,10 +34097,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		412: withImportStatementClauseFrom,
 		413: withYieldExpressionDelegate,
 		415: withImportSpecifierName,
-		416: withImportSpecifierAs,
+		416: withImportSpecifierRenamed,
 		417: withParenthesizedExpressionTyped,
 		418: withParenthesizedExpressionSequence,
-		420: withExportStatementEqualsExport,
+		420: withExportStatementAssignment,
 		421: withExportStatementNamespaceExport,
 		422: withCallExpressionCall,
 		423: withCallExpressionTemplateCall,
@@ -34104,19 +34114,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		431: withImportClauseDefaultImport,
 		432: withExportStatementDefaultFrom,
 		433: withExportStatementDefaultDeclaration,
-		434: withExportStatementDefaultFromStarFrom,
-		435: withExportStatementDefaultFromNsFrom,
-		436: withExportStatementDefaultFromClauseFrom,
-		437: withExportStatementDefaultDeclarationDefaultKw,
-		438: withExportStatementDefaultDeclarationDefaultKwValue,
+		434: withExportStatementDefaultFromAll,
+		435: withExportStatementDefaultFromNamespace,
+		436: withExportStatementDefaultFromNamed,
+		437: withExportStatementDefaultDeclarationDefault,
+		438: withExportStatementDefaultDeclarationDefaultValue,
 		439: withVariableDeclaratorPlain,
 		440: withVariableDeclaratorDefinite,
-		443: withForDeclarationVarKind,
-		444: withForDeclarationLetConstKind,
-		445: withForDeclarationUsingKind,
-		446: withForInitializerLetConstKind,
-		447: withForInitializerVarKind,
-		448: withForInitializerUsingKind,
+		443: withForDeclarationFunctionScoped,
+		444: withForDeclarationBlockScoped,
+		445: withForDeclarationDisposable,
+		446: withForInitializerBlockScoped,
+		447: withForInitializerFunctionScoped,
+		448: withForInitializerDisposable,
 		449: withOrTypeExpression,
 		451: withAndTypeExpression,
 		455: withSetterParameters,

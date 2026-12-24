@@ -2849,7 +2849,7 @@ function withExceptClause(node: object, setter: string, args: readonly unknown[]
 					items: 'values',
 					optional: true,
 					make: buildExceptClauseExceptionList,
-					forms: [TSKindId.ExceptClauseExceptionAs]
+					forms: [TSKindId.ExceptClauseExceptionNamed]
 				},
 				handle,
 				args,
@@ -17268,67 +17268,67 @@ function withSimplePatternNegative(node: object, setter: string, args: readonly 
 	throw new Error(`simple_pattern_negative has no $with.${setter}`);
 }
 
-export function buildExceptClauseExceptionAs<
-	ValueSlot extends T.ExceptClauseExceptionAs.Config['value'],
-	AliasSlot extends T.ExceptClauseExceptionAs.Config['alias']
+export function buildExceptClauseExceptionNamed<
+	ValueSlot extends T.ExceptClauseExceptionNamed.Config['value'],
+	AliasSlot extends T.ExceptClauseExceptionNamed.Config['alias']
 >(
 	config: RefusingConfig<
-		T.ExceptClauseExceptionAs.Config,
+		T.ExceptClauseExceptionNamed.Config,
 		{ value: ValueSlot; alias: AliasSlot },
-		T.ExceptClauseExceptionAs
+		T.ExceptClauseExceptionNamed
 	>
-): T.ExceptClauseExceptionAs.Bound;
-export function buildExceptClauseExceptionAs(
-	config: T.ExceptClauseExceptionAs.Config
-): T.ExceptClauseExceptionAs.Bound {
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
-	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
-	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+): T.ExceptClauseExceptionNamed.Bound;
+export function buildExceptClauseExceptionNamed(
+	config: T.ExceptClauseExceptionNamed.Config
+): T.ExceptClauseExceptionNamed.Bound {
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionNamed, [config]);
+	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionNamed['_value']>>(config.value);
+	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionNamed['_alias']>>(config.alias);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
+	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_named', { value: _value, alias: _alias });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExceptClauseExceptionAs as const, { _value, _alias });
+	handle?.verifyStored?.(TSKindId.ExceptClauseExceptionNamed as const, { _value, _alias });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ExceptClauseExceptionAs as const);
+		const record = arena.record(TSKindId.ExceptClauseExceptionNamed as const);
 		storeCell(arena, record, 2, _value);
 		storeCell(arena, record, 3, _alias);
 		const node = arena.view(record);
-		return node as unknown as T.ExceptClauseExceptionAs.Bound;
+		return node as unknown as T.ExceptClauseExceptionNamed.Bound;
 	});
 }
 
-function buildExceptClauseExceptionAs$patch(
+function buildExceptClauseExceptionNamed$patch(
 	source: object,
-	config: T.ExceptClauseExceptionAs.Config
-): T.ExceptClauseExceptionAs.Bound {
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
-	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
-	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+	config: T.ExceptClauseExceptionNamed.Config
+): T.ExceptClauseExceptionNamed.Bound {
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionNamed, [config]);
+	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionNamed['_value']>>(config.value);
+	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionNamed['_alias']>>(config.alias);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
+	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_named', { value: _value, alias: _alias });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExceptClauseExceptionAs as const, { _value, _alias });
+	handle?.verifyStored?.(TSKindId.ExceptClauseExceptionNamed as const, { _value, _alias });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ExceptClauseExceptionAs as const);
+		const record = arena.copy(source, TSKindId.ExceptClauseExceptionNamed as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
 		patchCell(arena, record, 3, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
-		return node as unknown as T.ExceptClauseExceptionAs.Bound;
+		return node as unknown as T.ExceptClauseExceptionNamed.Bound;
 	});
 }
-function buildExceptClauseExceptionAs$set(
+function buildExceptClauseExceptionNamed$set(
 	source: object,
 	...[slot, input]:
-		| ['value', Partial<T.ExceptClauseExceptionAs.Config>]
-		| ['alias', Partial<T.ExceptClauseExceptionAs.Config>]
-): T.ExceptClauseExceptionAs.Bound {
+		| ['value', Partial<T.ExceptClauseExceptionNamed.Config>]
+		| ['alias', Partial<T.ExceptClauseExceptionNamed.Config>]
+): T.ExceptClauseExceptionNamed.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'value':
 			case 'alias':
-				return buildExceptClauseExceptionAs$patch(source, {
-					...(inputs.config as T.ExceptClauseExceptionAs.Config),
+				return buildExceptClauseExceptionNamed$patch(source, {
+					...(inputs.config as T.ExceptClauseExceptionNamed.Config),
 					...input
 				});
 		}
@@ -17336,43 +17336,43 @@ function buildExceptClauseExceptionAs$set(
 	switch (slot) {
 		case 'value': {
 			const config = input;
-			const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
+			const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionNamed['_value']>>(config.value);
 			return setSlot(
 				source,
-				TSKindId.ExceptClauseExceptionAs as const,
-				'except_clause_exception_as',
+				TSKindId.ExceptClauseExceptionNamed as const,
+				'except_clause_exception_named',
 				0,
 				'value',
 				_value
-			) as unknown as T.ExceptClauseExceptionAs.Bound;
+			) as unknown as T.ExceptClauseExceptionNamed.Bound;
 		}
 		case 'alias': {
 			const config = input;
-			const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+			const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionNamed['_alias']>>(config.alias);
 			return setSlot(
 				source,
-				TSKindId.ExceptClauseExceptionAs as const,
-				'except_clause_exception_as',
+				TSKindId.ExceptClauseExceptionNamed as const,
+				'except_clause_exception_named',
 				1,
 				'alias',
 				_alias
-			) as unknown as T.ExceptClauseExceptionAs.Bound;
+			) as unknown as T.ExceptClauseExceptionNamed.Bound;
 		}
 	}
 }
-function withExceptClauseExceptionAs(node: object, setter: string, args: readonly unknown[]): unknown {
+function withExceptClauseExceptionNamed(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>) =>
-				rebuilt(node, handle, () => buildExceptClauseExceptionAs$set(node, 'value', { value: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.ExceptClauseExceptionNamed.Config>['value']>) =>
+				rebuilt(node, handle, () => buildExceptClauseExceptionNamed$set(node, 'value', { value: value }))
 			);
 		case 'alias':
-			return applySetter(args, (value?: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildExceptClauseExceptionAs$set(node, 'alias', { alias: value }))
+			return applySetter(args, (value?: Admit<NonNullable<T.ExceptClauseExceptionNamed.Config>['alias']>) =>
+				rebuilt(node, handle, () => buildExceptClauseExceptionNamed$set(node, 'alias', { alias: value }))
 			);
 	}
-	throw new Error(`except_clause_exception_as has no $with.${setter}`);
+	throw new Error(`except_clause_exception_named has no $with.${setter}`);
 }
 
 export function buildExceptClauseExceptionList<A extends NonEmptyArgs<Admit<T.Expression>>>(
@@ -17423,11 +17423,11 @@ function withExceptClauseExceptionList(node: object, setter: string, args: reado
 	throw new Error(`except_clause_exception_list has no $with.${setter}`);
 }
 
-export function buildExceptClauseException<V extends Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>>(
+export function buildExceptClauseException<V extends Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>>(
 	value: V & RefuseUndeclared<V>
 ): T.ExceptClauseException.Bound;
 export function buildExceptClauseException(
-	value: Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>
+	value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>
 ): T.ExceptClauseException.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -17444,7 +17444,7 @@ export function buildExceptClauseException(
 
 function buildExceptClauseException$patch(
 	source: object,
-	value: Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>
+	value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>
 ): T.ExceptClauseException.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -17462,7 +17462,7 @@ function withExceptClauseException(node: object, setter: string, args: readonly 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>) =>
+			return applySetter(args, (value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>) =>
 				rebuilt(node, handle, () => buildExceptClauseException$patch(node, value))
 			);
 	}
@@ -17593,55 +17593,55 @@ function withParenthesizedImportList(node: object, setter: string, args: readonl
 	throw new Error(`parenthesized_import_list has no $with.${setter}`);
 }
 
-export function buildAssignmentEq<
-	NameSlot extends T.AssignmentEq.Config['name'],
-	ValueSlot extends T.AssignmentEq.Config['value']
+export function buildAssignmentUntyped<
+	NameSlot extends T.AssignmentUntyped.Config['name'],
+	ValueSlot extends T.AssignmentUntyped.Config['value']
 >(
-	config: RefusingConfig<T.AssignmentEq.Config, { name: NameSlot; value: ValueSlot }, T.AssignmentEq>
-): T.AssignmentEq.Bound;
-export function buildAssignmentEq(config: T.AssignmentEq.Config): T.AssignmentEq.Bound {
-	currentHandle()?.admit?.(TSKindId.AssignmentEq, [config]);
+	config: RefusingConfig<T.AssignmentUntyped.Config, { name: NameSlot; value: ValueSlot }, T.AssignmentUntyped>
+): T.AssignmentUntyped.Bound;
+export function buildAssignmentUntyped(config: T.AssignmentUntyped.Config): T.AssignmentUntyped.Bound {
+	currentHandle()?.admit?.(TSKindId.AssignmentUntyped, [config]);
 	const _name = config.name;
-	const _value = kindIdStorage<NonNullable<T.AssignmentEq['_value']>>(config.value);
+	const _value = kindIdStorage<NonNullable<T.AssignmentUntyped['_value']>>(config.value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assignment_eq', { name: _name, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'assignment_untyped', { name: _name, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.AssignmentEq as const, { _name, _value });
+	handle?.verifyStored?.(TSKindId.AssignmentUntyped as const, { _name, _value });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.AssignmentEq as const);
+		const record = arena.record(TSKindId.AssignmentUntyped as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _value);
 		const node = arena.view(record);
-		return node as unknown as T.AssignmentEq.Bound;
+		return node as unknown as T.AssignmentUntyped.Bound;
 	});
 }
 
-function buildAssignmentEq$patch(source: object, config: T.AssignmentEq.Config): T.AssignmentEq.Bound {
-	currentHandle()?.admit?.(TSKindId.AssignmentEq, [config]);
+function buildAssignmentUntyped$patch(source: object, config: T.AssignmentUntyped.Config): T.AssignmentUntyped.Bound {
+	currentHandle()?.admit?.(TSKindId.AssignmentUntyped, [config]);
 	const _name = config.name;
-	const _value = kindIdStorage<NonNullable<T.AssignmentEq['_value']>>(config.value);
+	const _value = kindIdStorage<NonNullable<T.AssignmentUntyped['_value']>>(config.value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assignment_eq', { name: _name, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'assignment_untyped', { name: _name, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.AssignmentEq as const, { _name, _value });
+	handle?.verifyStored?.(TSKindId.AssignmentUntyped as const, { _name, _value });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.AssignmentEq as const);
+		const record = arena.copy(source, TSKindId.AssignmentUntyped as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 3, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
-		return node as unknown as T.AssignmentEq.Bound;
+		return node as unknown as T.AssignmentUntyped.Bound;
 	});
 }
-function buildAssignmentEq$set(
+function buildAssignmentUntyped$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.AssignmentEq.Config>] | ['value', Partial<T.AssignmentEq.Config>]
-): T.AssignmentEq.Bound {
+	...[slot, input]: ['name', Partial<T.AssignmentUntyped.Config>] | ['value', Partial<T.AssignmentUntyped.Config>]
+): T.AssignmentUntyped.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
 			case 'value':
-				return buildAssignmentEq$patch(source, { ...(inputs.config as T.AssignmentEq.Config), ...input });
+				return buildAssignmentUntyped$patch(source, { ...(inputs.config as T.AssignmentUntyped.Config), ...input });
 		}
 	}
 	switch (slot) {
@@ -17650,91 +17650,105 @@ function buildAssignmentEq$set(
 			const _name = config.name;
 			return setSlot(
 				source,
-				TSKindId.AssignmentEq as const,
-				'assignment_eq',
+				TSKindId.AssignmentUntyped as const,
+				'assignment_untyped',
 				0,
 				'name',
 				_name
-			) as unknown as T.AssignmentEq.Bound;
+			) as unknown as T.AssignmentUntyped.Bound;
 		}
 		case 'value': {
 			const config = input;
-			const _value = kindIdStorage<NonNullable<T.AssignmentEq['_value']>>(config.value);
+			const _value = kindIdStorage<NonNullable<T.AssignmentUntyped['_value']>>(config.value);
 			return setSlot(
 				source,
-				TSKindId.AssignmentEq as const,
-				'assignment_eq',
+				TSKindId.AssignmentUntyped as const,
+				'assignment_untyped',
 				1,
 				'value',
 				_value
-			) as unknown as T.AssignmentEq.Bound;
+			) as unknown as T.AssignmentUntyped.Bound;
 		}
 	}
 }
-function withAssignmentEq(node: object, setter: string, args: readonly unknown[]): unknown {
+function withAssignmentUntyped(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
 			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
-				rebuilt(node, handle, () => buildAssignmentEq$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildAssignmentUntyped$set(node, 'name', { name: value }))
 			);
 		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.AssignmentEq.Config>['value']>) =>
-				rebuilt(node, handle, () => buildAssignmentEq$set(node, 'value', { value: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.AssignmentUntyped.Config>['value']>) =>
+				rebuilt(node, handle, () => buildAssignmentUntyped$set(node, 'value', { value: value }))
 			);
 	}
-	throw new Error(`assignment_eq has no $with.${setter}`);
+	throw new Error(`assignment_untyped has no $with.${setter}`);
 }
 
-export function buildAssignmentType<
-	NameSlot extends T.AssignmentType.Config['name'],
-	TypeSlot extends T.AssignmentType.Config['type']
+export function buildAssignmentUninitialized<
+	NameSlot extends T.AssignmentUninitialized.Config['name'],
+	TypeSlot extends T.AssignmentUninitialized.Config['type']
 >(
-	config: RefusingConfig<T.AssignmentType.Config, { name: NameSlot; type: TypeSlot }, T.AssignmentType>
-): T.AssignmentType.Bound;
-export function buildAssignmentType(config: T.AssignmentType.Config): T.AssignmentType.Bound {
-	currentHandle()?.admit?.(TSKindId.AssignmentType, [config]);
+	config: RefusingConfig<
+		T.AssignmentUninitialized.Config,
+		{ name: NameSlot; type: TypeSlot },
+		T.AssignmentUninitialized
+	>
+): T.AssignmentUninitialized.Bound;
+export function buildAssignmentUninitialized(
+	config: T.AssignmentUninitialized.Config
+): T.AssignmentUninitialized.Bound {
+	currentHandle()?.admit?.(TSKindId.AssignmentUninitialized, [config]);
 	const _name = config.name;
 	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assignment_type', { name: _name, type: _type });
+	if (handle !== undefined) admitChildren(handle, 'assignment_uninitialized', { name: _name, type: _type });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.AssignmentType as const, { _name, _type });
+	handle?.verifyStored?.(TSKindId.AssignmentUninitialized as const, { _name, _type });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.AssignmentType as const);
+		const record = arena.record(TSKindId.AssignmentUninitialized as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _type);
 		const node = arena.view(record);
-		return node as unknown as T.AssignmentType.Bound;
+		return node as unknown as T.AssignmentUninitialized.Bound;
 	});
 }
 
-function buildAssignmentType$patch(source: object, config: T.AssignmentType.Config): T.AssignmentType.Bound {
-	currentHandle()?.admit?.(TSKindId.AssignmentType, [config]);
+function buildAssignmentUninitialized$patch(
+	source: object,
+	config: T.AssignmentUninitialized.Config
+): T.AssignmentUninitialized.Bound {
+	currentHandle()?.admit?.(TSKindId.AssignmentUninitialized, [config]);
 	const _name = config.name;
 	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assignment_type', { name: _name, type: _type });
+	if (handle !== undefined) admitChildren(handle, 'assignment_uninitialized', { name: _name, type: _type });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.AssignmentType as const, { _name, _type });
+	handle?.verifyStored?.(TSKindId.AssignmentUninitialized as const, { _name, _type });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.AssignmentType as const);
+		const record = arena.copy(source, TSKindId.AssignmentUninitialized as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
-		return node as unknown as T.AssignmentType.Bound;
+		return node as unknown as T.AssignmentUninitialized.Bound;
 	});
 }
-function buildAssignmentType$set(
+function buildAssignmentUninitialized$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.AssignmentType.Config>] | ['type', Partial<T.AssignmentType.Config>]
-): T.AssignmentType.Bound {
+	...[slot, input]:
+		| ['name', Partial<T.AssignmentUninitialized.Config>]
+		| ['type', Partial<T.AssignmentUninitialized.Config>]
+): T.AssignmentUninitialized.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
 			case 'type':
-				return buildAssignmentType$patch(source, { ...(inputs.config as T.AssignmentType.Config), ...input });
+				return buildAssignmentUninitialized$patch(source, {
+					...(inputs.config as T.AssignmentUninitialized.Config),
+					...input
+				});
 		}
 	}
 	switch (slot) {
@@ -17743,33 +17757,33 @@ function buildAssignmentType$set(
 			const _name = config.name;
 			return setSlot(
 				source,
-				TSKindId.AssignmentType as const,
-				'assignment_type',
+				TSKindId.AssignmentUninitialized as const,
+				'assignment_uninitialized',
 				0,
 				'name',
 				_name
-			) as unknown as T.AssignmentType.Bound;
+			) as unknown as T.AssignmentUninitialized.Bound;
 		}
 		case 'type': {
 			const config = input;
 			const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
 			return setSlot(
 				source,
-				TSKindId.AssignmentType as const,
-				'assignment_type',
+				TSKindId.AssignmentUninitialized as const,
+				'assignment_uninitialized',
 				1,
 				'type',
 				_type
-			) as unknown as T.AssignmentType.Bound;
+			) as unknown as T.AssignmentUninitialized.Bound;
 		}
 	}
 }
-function withAssignmentType(node: object, setter: string, args: readonly unknown[]): unknown {
+function withAssignmentUninitialized(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
 			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
-				rebuilt(node, handle, () => buildAssignmentType$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildAssignmentUninitialized$set(node, 'name', { name: value }))
 			);
 		case 'type':
 			return hoistedWith(
@@ -17838,26 +17852,26 @@ function withAssignmentType(node: object, setter: string, args: readonly unknown
 				args,
 				(args) =>
 					args.length === 0
-						? applySetter(args, (value: Admit<NonNullable<T.AssignmentType.Config>['type']>) =>
-								rebuilt(node, handle, () => buildAssignmentType$set(node, 'type', { type: value }))
+						? applySetter(args, (value: Admit<NonNullable<T.AssignmentUninitialized.Config>['type']>) =>
+								rebuilt(node, handle, () => buildAssignmentUninitialized$set(node, 'type', { type: value }))
 							)
 						: applySetter(args, (list: never) =>
 								rebuilt(node, handle, () =>
-									((value: Admit<NonNullable<T.AssignmentType.Config>['type']>) =>
-										buildAssignmentType$set(node, 'type', { type: value }))(
+									((value: Admit<NonNullable<T.AssignmentUninitialized.Config>['type']>) =>
+										buildAssignmentUninitialized$set(node, 'type', { type: value }))(
 										(list === undefined ? undefined : buildType(list)) as never
 									)
 								)
 							),
 				(value) =>
-					applySetter([value], (value: Admit<NonNullable<T.AssignmentType.Config>['type']>) =>
-						rebuilt(node, handle, () => buildAssignmentType$set(node, 'type', { type: value }))
+					applySetter([value], (value: Admit<NonNullable<T.AssignmentUninitialized.Config>['type']>) =>
+						rebuilt(node, handle, () => buildAssignmentUninitialized$set(node, 'type', { type: value }))
 					),
 				undefined,
 				TSKindId.Type
 			);
 	}
-	throw new Error(`assignment_type has no $with.${setter}`);
+	throw new Error(`assignment_uninitialized has no $with.${setter}`);
 }
 
 export function buildAssignmentTyped<
@@ -18375,26 +18389,26 @@ function withWithClauseBare(node: object, setter: string, args: readonly unknown
 	throw new Error(`with_clause_bare has no $with.${setter}`);
 }
 
-export function buildWithClauseParen<V extends Admit<T.WithClauseWithItems>>(
+export function buildWithClauseParenthesized<V extends Admit<T.WithClauseWithItems>>(
 	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildWithClauseParen>;
-export function buildWithClauseParen<A extends NonEmptyArgs<Admit<T.WithItem>>>(
+): ReturnType<typeof _buildWithClauseParenthesized>;
+export function buildWithClauseParenthesized<A extends NonEmptyArgs<Admit<T.WithItem>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildWithClauseParen>;
-export function buildWithClauseParen<A extends NonEmptyArgs<Admit<T.WithItem>>>(
+): ReturnType<typeof _buildWithClauseParenthesized>;
+export function buildWithClauseParenthesized<A extends NonEmptyArgs<Admit<T.WithItem>>>(
 	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildWithClauseParen>;
-export function buildWithClauseParen<V extends ListItems<NonEmptyArgs<Admit<T.WithItem>>>>(
+): ReturnType<typeof _buildWithClauseParenthesized>;
+export function buildWithClauseParenthesized<V extends ListItems<NonEmptyArgs<Admit<T.WithItem>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildWithClauseParen>;
-export function buildWithClauseParen<V extends ListItems<NonEmptyArgs<Admit<T.WithItem>>>>(
+): ReturnType<typeof _buildWithClauseParenthesized>;
+export function buildWithClauseParenthesized<V extends ListItems<NonEmptyArgs<Admit<T.WithItem>>>>(
 	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildWithClauseParen>;
-export function buildWithClauseParen(...args: unknown[]) {
+): ReturnType<typeof _buildWithClauseParenthesized>;
+export function buildWithClauseParenthesized(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildWithClauseParen(args[0] as Parameters<typeof _buildWithClauseParen>[0]);
+		return _buildWithClauseParenthesized(args[0] as Parameters<typeof _buildWithClauseParenthesized>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -18403,56 +18417,61 @@ export function buildWithClauseParen(...args: unknown[]) {
 	const builtSelf =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.WithClauseParen as const);
+		(args[0] as { $type?: unknown }).$type === (TSKindId.WithClauseParenthesized as const);
 	if (
 		(built || builtSelf) &&
 		typeof args[1] === 'object' &&
 		args[1] !== null &&
 		(args[1] as { $type?: unknown }).$type === undefined
 	) {
-		throw new TypeError('WithClauseParen: a built node carries its own options; pass them when the node is built');
+		throw new TypeError(
+			'WithClauseParenthesized: a built node carries its own options; pass them when the node is built'
+		);
 	}
 	return built && args[1] === undefined
-		? _buildWithClauseParen(args[0] as Parameters<typeof _buildWithClauseParen>[0])
-		: _buildWithClauseParen(
+		? _buildWithClauseParenthesized(args[0] as Parameters<typeof _buildWithClauseParenthesized>[0])
+		: _buildWithClauseParenthesized(
 				(buildWithClauseWithItems as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildWithClauseParen
+					typeof _buildWithClauseParenthesized
 				>[0]
 			);
 }
-function _buildWithClauseParen(value: Admit<T.WithClauseWithItems>): T.WithClauseParen.Bound {
+function _buildWithClauseParenthesized(value: Admit<T.WithClauseWithItems>): T.WithClauseParenthesized.Bound {
 	const _with_items = hydrateStored(value);
 	const listView = ownerView(_with_items, '_item');
 	if (listView.length === undefined) refuseParsedStub('_with_items');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'with_clause_paren', { withItems: _with_items });
+	if (handle !== undefined) admitChildren(handle, 'with_clause_parenthesized', { withItems: _with_items });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.WithClauseParen as const, { _with_items });
+	handle?.verifyStored?.(TSKindId.WithClauseParenthesized as const, { _with_items });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.WithClauseParen as const);
+		const record = arena.record(TSKindId.WithClauseParenthesized as const);
 		storeCell(arena, record, 2, _with_items);
 		const node = arena.view(record, 2, _with_items);
-		return node as unknown as T.WithClauseParen.Bound;
+		return node as unknown as T.WithClauseParenthesized.Bound;
 	});
 }
 
-function _buildWithClauseParen$patch(source: object, value: Admit<T.WithClauseWithItems>): T.WithClauseParen.Bound {
+function _buildWithClauseParenthesized$patch(
+	source: object,
+	value: Admit<T.WithClauseWithItems>
+): T.WithClauseParenthesized.Bound {
 	const _with_items = hydrateStored(value);
 	const listView = ownerView(_with_items, '_item');
 	if (listView.length === undefined) refuseParsedStub('_with_items');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'with_clause_paren', { withItems: _with_items });
+	if (handle !== undefined) admitChildren(handle, 'with_clause_parenthesized', { withItems: _with_items });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.WithClauseParen as const, { _with_items });
+	handle?.verifyStored?.(TSKindId.WithClauseParenthesized as const, { _with_items });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.WithClauseParen as const);
+		const record = arena.copy(source, TSKindId.WithClauseParenthesized as const);
 		const carried = carriedSlot(source, 'withItems', _with_items);
 		patchCell(arena, record, 2, carried);
 		const node = arena.view(record, 2, carried);
-		return node as unknown as T.WithClauseParen.Bound;
+		return node as unknown as T.WithClauseParenthesized.Bound;
 	});
 }
-function withWithClauseParen(node: object, setter: string, args: readonly unknown[]): unknown {
+function withWithClauseParenthesized(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'withItems':
@@ -18467,7 +18486,7 @@ function withWithClauseParen(node: object, setter: string, args: readonly unknow
 				restItems(args),
 				(args) =>
 					applySetter(args, (value: Admit<NonNullable<T.WithClauseWithItems>>) =>
-						rebuilt(node, handle, () => _buildWithClauseParen$patch(node, value))
+						rebuilt(node, handle, () => _buildWithClauseParenthesized$patch(node, value))
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -18479,7 +18498,7 @@ function withWithClauseParen(node: object, setter: string, args: readonly unknow
 				TSKindId.WithClauseWithItems
 			);
 	}
-	throw new Error(`with_clause_paren has no $with.${setter}`);
+	throw new Error(`with_clause_parenthesized has no $with.${setter}`);
 }
 
 export function buildSuiteInline<V extends Admit<T.SimpleStatementsElements | Admit<T.SimpleStatements>>>(
@@ -22222,16 +22241,16 @@ export type FluentKindMap = {
 	escape_sequence_named: T.EscapeSequenceNamed.Bound;
 	line_continuation_newline: T.LineContinuationNewline;
 	simple_pattern_negative: T.SimplePatternNegative.Bound;
-	except_clause_exception_as: T.ExceptClauseExceptionAs.Bound;
+	except_clause_exception_named: T.ExceptClauseExceptionNamed.Bound;
 	except_clause_exception_list: T.ExceptClauseExceptionList.Bound;
 	except_clause_exception: T.ExceptClauseException.Bound;
 	parenthesized_import_list: T.ParenthesizedImportList.Bound;
-	assignment_eq: T.AssignmentEq.Bound;
-	assignment_type: T.AssignmentType.Bound;
+	assignment_untyped: T.AssignmentUntyped.Bound;
+	assignment_uninitialized: T.AssignmentUninitialized.Bound;
 	assignment_typed: T.AssignmentTyped.Bound;
 	expression_statement_tuple: T.ExpressionStatementTuple.Bound;
 	with_clause_bare: T.WithClauseBare.Bound;
-	with_clause_paren: T.WithClauseParen.Bound;
+	with_clause_parenthesized: T.WithClauseParenthesized.Bound;
 	suite_inline: T.SuiteInline.Bound;
 	suite_block: T.SuiteBlock.Bound;
 	suite_empty: T.SuiteEmpty.Bound;
@@ -22435,16 +22454,16 @@ export const _factoryMap = {
 	escape_sequence_named: buildEscapeSequenceNamed,
 	line_continuation_newline: buildLineContinuationNewline,
 	simple_pattern_negative: buildSimplePatternNegative,
-	except_clause_exception_as: buildExceptClauseExceptionAs,
+	except_clause_exception_named: buildExceptClauseExceptionNamed,
 	except_clause_exception_list: buildExceptClauseExceptionList,
 	except_clause_exception: buildExceptClauseException,
 	parenthesized_import_list: buildParenthesizedImportList,
-	assignment_eq: buildAssignmentEq,
-	assignment_type: buildAssignmentType,
+	assignment_untyped: buildAssignmentUntyped,
+	assignment_uninitialized: buildAssignmentUninitialized,
 	assignment_typed: buildAssignmentTyped,
 	expression_statement_tuple: buildExpressionStatementTuple,
 	with_clause_bare: buildWithClauseBare,
-	with_clause_paren: buildWithClauseParen,
+	with_clause_parenthesized: buildWithClauseParenthesized,
 	suite_inline: buildSuiteInline,
 	suite_block: buildSuiteBlock,
 	suite_empty: buildSuiteEmpty,
@@ -22638,16 +22657,16 @@ export const builtViews: BuiltViews = Object.freeze({
 		288: withClassPatternArguments,
 		289: withComprehensionClauses,
 		295: withSimplePatternNegative,
-		296: withExceptClauseExceptionAs,
+		296: withExceptClauseExceptionNamed,
 		297: withExceptClauseExceptionList,
 		298: withExceptClauseException,
 		299: withParenthesizedImportList,
-		302: withAssignmentEq,
-		303: withAssignmentType,
+		302: withAssignmentUntyped,
+		303: withAssignmentUninitialized,
 		304: withAssignmentTyped,
 		305: withExpressionStatementTuple,
 		306: withWithClauseBare,
-		307: withWithClauseParen,
+		307: withWithClauseParenthesized,
 		308: withSuiteInline,
 		309: withSuiteBlock,
 		310: withSuiteEmpty,

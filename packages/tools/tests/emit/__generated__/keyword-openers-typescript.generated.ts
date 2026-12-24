@@ -65,7 +65,7 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 					}),
 				}))),
 			}), ts.build.forStatement({
-				initializer: ts.build.forInitializerLetConstKind({
+				initializer: ts.build.forInitializerBlockScoped({
 					kind: ts.kinds.LetKeyword,
 					declarators: [ts.build.variableDeclaratorPlain({
 						name: ts.build.identifier("i"),
@@ -85,7 +85,7 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 					terminator: ts.kinds.AutomaticSemicolon,
 				}, ts.build.continueStatement()),
 			}), ts.build.forInStatement({
-				target: ts.build.forDeclarationLetConstKind({
+				target: ts.build.forDeclarationBlockScoped({
 					kind: ts.kinds.ConstKeyword,
 					declarators: ts.build.forBinding(ts.build.identifier("i")),
 				}),

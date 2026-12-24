@@ -184,7 +184,7 @@ export function rebuildFormatGenerated() {
 					value: ts.build.identifier("s"),
 				})],
 			}), ts.build.forInStatement({
-				target: ts.build.forDeclarationLetConstKind({
+				target: ts.build.forDeclarationBlockScoped({
 					kind: ts.kinds.ConstKeyword,
 					declarators: ts.build.forBinding(ts.build.identifier("item")),
 				}),
@@ -436,7 +436,7 @@ export function rebuildFormatGenerated() {
 					value: ts.build.object(),
 				})],
 			}), ts.build.forInStatement({
-				target: ts.build.forDeclarationLetConstKind({
+				target: ts.build.forDeclarationBlockScoped({
 					kind: ts.kinds.ConstKeyword,
 					declarators: ts.build.forBinding(ts.build.arrayPattern(ts.build.lhsExpression(ts.build.identifier("key")), ts.build.lhsExpression(ts.build.identifier("sub")))),
 				}),

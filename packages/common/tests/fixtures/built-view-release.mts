@@ -58,7 +58,7 @@ const unchanged = snapshotText() === before;
 const first = block.statements()[0];
 if (typeof first !== 'object' || first.$type !== TSKindId.ExpressionStatement) throw new Error(`expected an expression statement, got ${kindOf(first)}`);
 const content = first.content();
-if (content.$type !== TSKindId.ExpressionStatementWithSemi) throw new Error(`expected an expression with its semicolon, got ${kindOf(content)}`);
+if (content.$type !== TSKindId.ExpressionStatementTerminated) throw new Error(`expected an expression with its semicolon, got ${kindOf(content)}`);
 const call = content.expression();
 if (typeof call !== 'object' || call.$type !== TSKindId.CallExpression) throw new Error(`expected a call expression, got ${kindOf(call)}`);
 const node = isNode(call);

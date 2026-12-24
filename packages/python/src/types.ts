@@ -479,18 +479,18 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[293, 'integer_legacy_octal'],
 	[294, 'integer_decimal'],
 	[295, 'simple_pattern_negative'],
-	[296, 'except_clause_exception_as'],
+	[296, 'except_clause_exception_named'],
 	[297, 'except_clause_exception_list'],
 	[298, 'except_clause_exception'],
 	[299, 'parenthesized_import_list'],
 	[300, 'splat_pattern_list'],
 	[301, 'splat_pattern_dictionary'],
-	[302, 'assignment_eq'],
-	[303, 'assignment_type'],
+	[302, 'assignment_untyped'],
+	[303, 'assignment_uninitialized'],
 	[304, 'assignment_typed'],
 	[305, 'expression_statement_tuple'],
 	[306, 'with_clause_bare'],
-	[307, 'with_clause_paren'],
+	[307, 'with_clause_parenthesized'],
 	[308, 'suite_inline'],
 	[309, 'suite_block'],
 	[310, 'suite_empty'],
@@ -853,18 +853,18 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[293, 'integer_legacy_octal'],
 	[294, 'integer_decimal'],
 	[295, 'simple_pattern_negative'],
-	[296, 'except_clause_exception_as'],
+	[296, 'except_clause_exception_named'],
 	[297, 'except_clause_exception_list'],
 	[298, 'except_clause_exception'],
 	[299, 'parenthesized_import_list'],
 	[300, 'spread_pattern'],
 	[301, 'map_spread_pattern'],
-	[302, 'assignment_eq'],
-	[303, 'assignment_type'],
+	[302, 'assignment_untyped'],
+	[303, 'assignment_uninitialized'],
 	[304, 'assignment_typed'],
 	[305, 'expression_statement_tuple'],
 	[306, 'with_clause_bare'],
-	[307, 'with_clause_paren'],
+	[307, 'with_clause_parenthesized'],
 	[308, 'suite_inline'],
 	[309, 'suite_block'],
 	[310, 'suite_empty'],
@@ -1523,8 +1523,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.IntegerDecimal;
 		case 'simple_pattern_negative':
 			return TSKindId.SimplePatternNegative;
-		case 'except_clause_exception_as':
-			return TSKindId.ExceptClauseExceptionAs;
+		case 'except_clause_exception_named':
+			return TSKindId.ExceptClauseExceptionNamed;
 		case 'except_clause_exception_list':
 			return TSKindId.ExceptClauseExceptionList;
 		case 'except_clause_exception':
@@ -1535,18 +1535,18 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.SplatPatternList;
 		case 'splat_pattern_dictionary':
 			return TSKindId.SplatPatternDictionary;
-		case 'assignment_eq':
-			return TSKindId.AssignmentEq;
-		case 'assignment_type':
-			return TSKindId.AssignmentType;
+		case 'assignment_untyped':
+			return TSKindId.AssignmentUntyped;
+		case 'assignment_uninitialized':
+			return TSKindId.AssignmentUninitialized;
 		case 'assignment_typed':
 			return TSKindId.AssignmentTyped;
 		case 'expression_statement_tuple':
 			return TSKindId.ExpressionStatementTuple;
 		case 'with_clause_bare':
 			return TSKindId.WithClauseBare;
-		case 'with_clause_paren':
-			return TSKindId.WithClauseParen;
+		case 'with_clause_parenthesized':
+			return TSKindId.WithClauseParenthesized;
 		case 'suite_inline':
 			return TSKindId.SuiteInline;
 		case 'suite_block':
@@ -1916,7 +1916,7 @@ export enum CompoundStatementKind {
 
 export enum WithClauseKind {
 	WithClauseBare = 'with_clause_bare',
-	WithClauseParen = 'with_clause_paren'
+	WithClauseParenthesized = 'with_clause_parenthesized'
 }
 
 export enum SuiteKind {
@@ -1995,8 +1995,8 @@ export enum PrimaryExpressionKind {
 }
 
 export enum AssignmentKind {
-	AssignmentEq = 'assignment_eq',
-	AssignmentType = 'assignment_type',
+	AssignmentUntyped = 'assignment_untyped',
+	AssignmentUninitialized = 'assignment_uninitialized',
 	AssignmentTyped = 'assignment_typed'
 }
 
@@ -2734,7 +2734,7 @@ export interface ExceptClause {
 	};
 	readonly __inputHints__?: {
 		readonly group?: BaseBooleanKeyword<'*'>;
-		readonly exception?: ExceptClauseExceptionAs | ExceptClauseExceptionList | undefined;
+		readonly exception?: ExceptClauseExceptionNamed | ExceptClauseExceptionList | undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly exception: ExceptClauseException;
@@ -2751,7 +2751,7 @@ export interface ExceptClause {
 		};
 	};
 	readonly group: () => boolean;
-	readonly exception: () => ExceptClauseExceptionAs | ExceptClauseExceptionList | undefined;
+	readonly exception: () => ExceptClauseExceptionNamed | ExceptClauseExceptionList | undefined;
 	readonly body: () => Suite;
 }
 
@@ -6031,8 +6031,8 @@ export interface SimplePatternNegative {
 	readonly value: () => Integer | Float;
 }
 
-export interface ExceptClauseExceptionAs {
-	readonly $type: TSKindId.ExceptClauseExceptionAs;
+export interface ExceptClauseExceptionNamed {
+	readonly $type: TSKindId.ExceptClauseExceptionNamed;
 	readonly _value: Expression;
 	readonly _alias?: Expression;
 	readonly __slotNames__?: {
@@ -6052,8 +6052,8 @@ export interface ExceptClauseExceptionAs {
 		readonly alias: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly value: SlotHint<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>;
-		readonly alias: SlotHint<NonNullable<T.ExceptClauseExceptionAs.Config>['alias'], true>;
+		readonly value: SlotHint<NonNullable<T.ExceptClauseExceptionNamed.Config>['value']>;
+		readonly alias: SlotHint<NonNullable<T.ExceptClauseExceptionNamed.Config>['alias'], true>;
 	};
 	readonly value: () => Expression;
 	readonly alias: () => Expression | undefined;
@@ -6082,14 +6082,14 @@ export interface ExceptClauseExceptionList {
 
 export interface ExceptClauseException {
 	readonly $type: TSKindId.ExceptClauseException;
-	readonly _content: ExceptClauseExceptionAs | ExceptClauseExceptionList;
+	readonly _content: ExceptClauseExceptionNamed | ExceptClauseExceptionList;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>;
+		readonly content: SlotHint<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>;
 	};
-	readonly content: () => ExceptClauseExceptionAs | ExceptClauseExceptionList;
+	readonly content: () => ExceptClauseExceptionNamed | ExceptClauseExceptionList;
 }
 
 export interface ParenthesizedImportList {
@@ -6122,8 +6122,8 @@ export interface ParenthesizedImportList {
 	readonly importList: () => NonEmptyArray<DottedName | AliasedImport>;
 }
 
-export interface AssignmentEq {
-	readonly $type: TSKindId.AssignmentEq;
+export interface AssignmentUntyped {
+	readonly $type: TSKindId.AssignmentUntyped;
 	readonly _name: Pattern | PatternList;
 	readonly _value: Expression | ExpressionList | PatternList | Yield | Assignment;
 	readonly __slotNames__?: {
@@ -6145,14 +6145,14 @@ export interface AssignmentEq {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Pattern | T.PatternList>;
-		readonly value: SlotHint<NonNullable<T.AssignmentEq.Config>['value']>;
+		readonly value: SlotHint<NonNullable<T.AssignmentUntyped.Config>['value']>;
 	};
 	readonly name: () => Pattern | PatternList;
 	readonly value: () => Expression | ExpressionList | PatternList | Yield | Assignment;
 }
 
-export interface AssignmentType {
-	readonly $type: TSKindId.AssignmentType;
+export interface AssignmentUninitialized {
+	readonly $type: TSKindId.AssignmentUninitialized;
 	readonly _name: Pattern | PatternList;
 	readonly _type: Type;
 	readonly __slotNames__?: {
@@ -6170,7 +6170,7 @@ export interface AssignmentType {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Pattern | T.PatternList>;
-		readonly type: SlotHint<NonNullable<T.AssignmentType.Config>['type']>;
+		readonly type: SlotHint<NonNullable<T.AssignmentUninitialized.Config>['type']>;
 		readonly $listSlots: {
 			readonly type: ListSlotHint<T.UnionType.BuildArgs>;
 		};
@@ -6270,8 +6270,8 @@ export interface WithClauseBare {
 	readonly items: () => NonEmptyArray<Exclude<Expression, NamedExpression> | AsPattern>;
 }
 
-export interface WithClauseParen {
-	readonly $type: TSKindId.WithClauseParen;
+export interface WithClauseParenthesized {
+	readonly $type: TSKindId.WithClauseParenthesized;
 	readonly _with_items: WithClauseWithItems;
 	readonly __slotNames__?: {
 		readonly _with_items: 'withItems';
@@ -7245,7 +7245,7 @@ export type CompoundStatement =
 	| DecoratedDefinition
 	| MatchStatement;
 
-export type WithClause = WithClauseBare | WithClauseParen;
+export type WithClause = WithClauseBare | WithClauseParenthesized;
 
 export type Suite = SuiteInline | SuiteBlock | SuiteEmpty;
 
@@ -7306,7 +7306,7 @@ export type PrimaryExpression =
 	| GeneratorExpression
 	| Ellipsis;
 
-export type Assignment = AssignmentEq | AssignmentType | AssignmentTyped;
+export type Assignment = AssignmentUntyped | AssignmentUninitialized | AssignmentTyped;
 
 export type EscapeSequence =
 	| EscapeSequenceUnicodeFixed
@@ -7590,15 +7590,15 @@ export interface OptionsHintMap {
 	classPatternArguments: ClassPatternArguments.Hints;
 	comprehensionClauses: ComprehensionClauses.Hints;
 	simplePatternNegative: SimplePatternNegative.Hints;
-	exceptClauseExceptionAs: ExceptClauseExceptionAs.Hints;
+	exceptClauseExceptionNamed: ExceptClauseExceptionNamed.Hints;
 	exceptClauseExceptionList: ExceptClauseExceptionList.Hints;
 	parenthesizedImportList: ParenthesizedImportList.Hints;
-	assignmentEq: AssignmentEq.Hints;
-	assignmentType: AssignmentType.Hints;
+	assignmentUntyped: AssignmentUntyped.Hints;
+	assignmentUninitialized: AssignmentUninitialized.Hints;
 	assignmentTyped: AssignmentTyped.Hints;
 	expressionStatementTuple: ExpressionStatementTuple.Hints;
 	withClauseBare: WithClauseBare.Hints;
-	withClauseParen: WithClauseParen.Hints;
+	withClauseParenthesized: WithClauseParenthesized.Hints;
 	suiteInline: SuiteInline.Hints;
 	suiteBlock: SuiteBlock.Hints;
 	namespaceImportDeclaration: NamespaceImportDeclaration.Hints;
@@ -9505,13 +9505,13 @@ export namespace SimpleStatementsElements {
 				readonly assertStatement?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly assignmentEq?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly assignmentType?: {
-					readonly after?: WhitespaceKindId;
-				};
 				readonly assignmentTyped?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly assignmentUninitialized?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly assignmentUntyped?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly attribute?: {
@@ -10551,7 +10551,7 @@ export namespace SimplePatternNegative {
 	}
 }
 
-export namespace ExceptClauseExceptionAs {
+export namespace ExceptClauseExceptionNamed {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
@@ -10675,7 +10675,7 @@ export namespace ParenthesizedImportList {
 	}
 }
 
-export namespace AssignmentEq {
+export namespace AssignmentUntyped {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
@@ -10688,7 +10688,7 @@ export namespace AssignmentEq {
 	}
 }
 
-export namespace AssignmentType {
+export namespace AssignmentUninitialized {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
@@ -10834,7 +10834,7 @@ export namespace WithClauseBare {
 	}
 }
 
-export namespace WithClauseParen {
+export namespace WithClauseParenthesized {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
@@ -13412,19 +13412,19 @@ export interface SimplePatternNegativeNs extends NodeNs<
 	readonly LooseArgs: SimplePatternNegative.LooseArgs;
 }
 
-export interface ExceptClauseExceptionAsNs extends NodeNs<
-	ExceptClauseExceptionAs,
+export interface ExceptClauseExceptionNamedNs extends NodeNs<
+	ExceptClauseExceptionNamed,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	ExceptClauseExceptionAs.Bound,
+	ExceptClauseExceptionNamed.Bound,
 	never,
-	TSKindId.ExceptClauseExceptionAs,
-	ExceptClauseExceptionAs.Parsed,
+	TSKindId.ExceptClauseExceptionNamed,
+	ExceptClauseExceptionNamed.Parsed,
 	never
 > {
-	readonly BuildArgs: ExceptClauseExceptionAs.BuildArgs;
-	readonly LooseArgs: ExceptClauseExceptionAs.LooseArgs;
+	readonly BuildArgs: ExceptClauseExceptionNamed.BuildArgs;
+	readonly LooseArgs: ExceptClauseExceptionNamed.LooseArgs;
 }
 
 export interface ExceptClauseExceptionListNs extends NodeNs<
@@ -13472,34 +13472,34 @@ export interface ParenthesizedImportListNs extends NodeNs<
 	readonly LooseArgs: ParenthesizedImportList.LooseArgs;
 }
 
-export interface AssignmentEqNs extends NodeNs<
-	AssignmentEq,
+export interface AssignmentUntypedNs extends NodeNs<
+	AssignmentUntyped,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	AssignmentEq.Bound,
+	AssignmentUntyped.Bound,
 	never,
-	TSKindId.AssignmentEq,
-	AssignmentEq.Parsed,
+	TSKindId.AssignmentUntyped,
+	AssignmentUntyped.Parsed,
 	never
 > {
-	readonly BuildArgs: AssignmentEq.BuildArgs;
-	readonly LooseArgs: AssignmentEq.LooseArgs;
+	readonly BuildArgs: AssignmentUntyped.BuildArgs;
+	readonly LooseArgs: AssignmentUntyped.LooseArgs;
 }
 
-export interface AssignmentTypeNs extends NodeNs<
-	AssignmentType,
+export interface AssignmentUninitializedNs extends NodeNs<
+	AssignmentUninitialized,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	AssignmentType.Bound,
+	AssignmentUninitialized.Bound,
 	never,
-	TSKindId.AssignmentType,
-	AssignmentType.Parsed,
+	TSKindId.AssignmentUninitialized,
+	AssignmentUninitialized.Parsed,
 	never
 > {
-	readonly BuildArgs: AssignmentType.BuildArgs;
-	readonly LooseArgs: AssignmentType.LooseArgs;
+	readonly BuildArgs: AssignmentUninitialized.BuildArgs;
+	readonly LooseArgs: AssignmentUninitialized.LooseArgs;
 }
 
 export interface AssignmentTypedNs extends NodeNs<
@@ -13547,19 +13547,19 @@ export interface WithClauseBareNs extends NodeNs<
 	readonly LooseArgs: WithClauseBare.LooseArgs;
 }
 
-export interface WithClauseParenNs extends NodeNs<
-	WithClauseParen,
+export interface WithClauseParenthesizedNs extends NodeNs<
+	WithClauseParenthesized,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	WithClauseParen.Bound,
+	WithClauseParenthesized.Bound,
 	'with_items',
-	TSKindId.WithClauseParen,
-	WithClauseParen.Parsed,
+	TSKindId.WithClauseParenthesized,
+	WithClauseParenthesized.Parsed,
 	never
 > {
-	readonly BuildArgs: WithClauseParen.BuildArgs;
-	readonly LooseArgs: WithClauseParen.LooseArgs;
+	readonly BuildArgs: WithClauseParenthesized.BuildArgs;
+	readonly LooseArgs: WithClauseParenthesized.LooseArgs;
 }
 
 export interface SuiteInlineNs extends NodeNs<
@@ -14212,16 +14212,16 @@ export interface NamespaceMap {
 	[TSKindId.EscapeSequenceSimple]: EscapeSequenceSimpleNs;
 	[TSKindId.EscapeSequenceNamed]: EscapeSequenceNamedNs;
 	[TSKindId.SimplePatternNegative]: SimplePatternNegativeNs;
-	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAsNs;
+	[TSKindId.ExceptClauseExceptionNamed]: ExceptClauseExceptionNamedNs;
 	[TSKindId.ExceptClauseExceptionList]: ExceptClauseExceptionListNs;
 	[TSKindId.ExceptClauseException]: ExceptClauseExceptionNs;
 	[TSKindId.ParenthesizedImportList]: ParenthesizedImportListNs;
-	[TSKindId.AssignmentEq]: AssignmentEqNs;
-	[TSKindId.AssignmentType]: AssignmentTypeNs;
+	[TSKindId.AssignmentUntyped]: AssignmentUntypedNs;
+	[TSKindId.AssignmentUninitialized]: AssignmentUninitializedNs;
 	[TSKindId.AssignmentTyped]: AssignmentTypedNs;
 	[TSKindId.ExpressionStatementTuple]: ExpressionStatementTupleNs;
 	[TSKindId.WithClauseBare]: WithClauseBareNs;
-	[TSKindId.WithClauseParen]: WithClauseParenNs;
+	[TSKindId.WithClauseParenthesized]: WithClauseParenthesizedNs;
 	[TSKindId.SuiteInline]: SuiteInlineNs;
 	[TSKindId.SuiteBlock]: SuiteBlockNs;
 	[TSKindId.SuiteEmpty]: SuiteEmptyNs;
@@ -14425,16 +14425,16 @@ export interface BoundByKindId {
 	[TSKindId.EscapeSequenceSimple]: EscapeSequenceSimple.Bound;
 	[TSKindId.EscapeSequenceNamed]: EscapeSequenceNamed.Bound;
 	[TSKindId.SimplePatternNegative]: SimplePatternNegative.Bound;
-	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAs.Bound;
+	[TSKindId.ExceptClauseExceptionNamed]: ExceptClauseExceptionNamed.Bound;
 	[TSKindId.ExceptClauseExceptionList]: ExceptClauseExceptionList.Bound;
 	[TSKindId.ExceptClauseException]: ExceptClauseException.Bound;
 	[TSKindId.ParenthesizedImportList]: ParenthesizedImportList.Bound;
-	[TSKindId.AssignmentEq]: AssignmentEq.Bound;
-	[TSKindId.AssignmentType]: AssignmentType.Bound;
+	[TSKindId.AssignmentUntyped]: AssignmentUntyped.Bound;
+	[TSKindId.AssignmentUninitialized]: AssignmentUninitialized.Bound;
 	[TSKindId.AssignmentTyped]: AssignmentTyped.Bound;
 	[TSKindId.ExpressionStatementTuple]: ExpressionStatementTuple.Bound;
 	[TSKindId.WithClauseBare]: WithClauseBare.Bound;
-	[TSKindId.WithClauseParen]: WithClauseParen.Bound;
+	[TSKindId.WithClauseParenthesized]: WithClauseParenthesized.Bound;
 	[TSKindId.SuiteInline]: SuiteInline.Bound;
 	[TSKindId.SuiteBlock]: SuiteBlock.Bound;
 	[TSKindId.SuiteEmpty]: SuiteEmpty.Bound;
@@ -14618,16 +14618,16 @@ export interface ParsedByKindId {
 	[TSKindId.EscapeSequenceSimple]: EscapeSequenceSimple.Parsed;
 	[TSKindId.EscapeSequenceNamed]: EscapeSequenceNamed.Parsed;
 	[TSKindId.SimplePatternNegative]: SimplePatternNegative.Parsed;
-	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAs.Parsed;
+	[TSKindId.ExceptClauseExceptionNamed]: ExceptClauseExceptionNamed.Parsed;
 	[TSKindId.ExceptClauseExceptionList]: ExceptClauseExceptionList.Parsed;
 	[TSKindId.ExceptClauseException]: ExceptClauseException.Parsed;
 	[TSKindId.ParenthesizedImportList]: ParenthesizedImportList.Parsed;
-	[TSKindId.AssignmentEq]: AssignmentEq.Parsed;
-	[TSKindId.AssignmentType]: AssignmentType.Parsed;
+	[TSKindId.AssignmentUntyped]: AssignmentUntyped.Parsed;
+	[TSKindId.AssignmentUninitialized]: AssignmentUninitialized.Parsed;
 	[TSKindId.AssignmentTyped]: AssignmentTyped.Parsed;
 	[TSKindId.ExpressionStatementTuple]: ExpressionStatementTuple.Parsed;
 	[TSKindId.WithClauseBare]: WithClauseBare.Parsed;
-	[TSKindId.WithClauseParen]: WithClauseParen.Parsed;
+	[TSKindId.WithClauseParenthesized]: WithClauseParenthesized.Parsed;
 	[TSKindId.SuiteInline]: SuiteInline.Parsed;
 	[TSKindId.SuiteBlock]: SuiteBlock.Parsed;
 	[TSKindId.SuiteEmpty]: SuiteEmpty.Parsed;
@@ -14922,16 +14922,16 @@ export interface TypeKeyOf {
 	[TSKindId.EscapeSequenceSimple]: 'escapeSequenceSimple';
 	[TSKindId.EscapeSequenceNamed]: 'escapeSequenceNamed';
 	[TSKindId.SimplePatternNegative]: 'simplePatternNegative';
-	[TSKindId.ExceptClauseExceptionAs]: 'exceptClauseExceptionAs';
+	[TSKindId.ExceptClauseExceptionNamed]: 'exceptClauseExceptionNamed';
 	[TSKindId.ExceptClauseExceptionList]: 'exceptClauseExceptionList';
 	[TSKindId.ExceptClauseException]: 'exceptClauseException';
 	[TSKindId.ParenthesizedImportList]: 'parenthesizedImportList';
-	[TSKindId.AssignmentEq]: 'assignmentEq';
-	[TSKindId.AssignmentType]: 'assignmentType';
+	[TSKindId.AssignmentUntyped]: 'assignmentUntyped';
+	[TSKindId.AssignmentUninitialized]: 'assignmentUninitialized';
 	[TSKindId.AssignmentTyped]: 'assignmentTyped';
 	[TSKindId.ExpressionStatementTuple]: 'expressionStatementTuple';
 	[TSKindId.WithClauseBare]: 'withClauseBare';
-	[TSKindId.WithClauseParen]: 'withClauseParen';
+	[TSKindId.WithClauseParenthesized]: 'withClauseParenthesized';
 	[TSKindId.SuiteInline]: 'suiteInline';
 	[TSKindId.SuiteBlock]: 'suiteBlock';
 	[TSKindId.SuiteEmpty]: 'suiteEmpty';
@@ -20376,15 +20376,15 @@ export namespace SimplePatternNegative {
 	export type Kind = TSKindId.SimplePatternNegative;
 }
 
-export namespace ExceptClauseExceptionAs {
-	export type Config = ConfigFor<TSKindId.ExceptClauseExceptionAs>;
-	export interface Bound extends BoundOf<T.ExceptClauseExceptionAs, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ExceptClauseExceptionAs['$type'];
+export namespace ExceptClauseExceptionNamed {
+	export type Config = ConfigFor<TSKindId.ExceptClauseExceptionNamed>;
+	export interface Bound extends BoundOf<T.ExceptClauseExceptionNamed, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ExceptClauseExceptionNamed['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.ExceptClauseExceptionAs, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ExceptClauseExceptionAs['$type'];
+		extends ParsedOf<T.ExceptClauseExceptionNamed, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ExceptClauseExceptionNamed['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -20393,13 +20393,13 @@ export namespace ExceptClauseExceptionAs {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ExceptClauseExceptionAs['$type']>;
+		readonly $snapshot: () => Snapshot<T.ExceptClauseExceptionNamed['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ExceptClauseExceptionAs>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ExceptClauseExceptionAs>;
-	export type BuildArgs = [config: ConfigOf<T.ExceptClauseExceptionAs>];
-	export type LooseArgs = [config: T.ExceptClauseExceptionAs.Loose];
-	export type Kind = TSKindId.ExceptClauseExceptionAs;
+	export type Loose = LooseFor<TSKindId.ExceptClauseExceptionNamed>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ExceptClauseExceptionNamed>;
+	export type BuildArgs = [config: ConfigOf<T.ExceptClauseExceptionNamed>];
+	export type LooseArgs = [config: T.ExceptClauseExceptionNamed.Loose];
+	export type Kind = TSKindId.ExceptClauseExceptionNamed;
 }
 
 export namespace ExceptClauseExceptionList {
@@ -20460,7 +20460,7 @@ export namespace ExceptClauseException {
 	}
 	export type Loose = LooseFor<TSKindId.ExceptClauseException>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ExceptClauseException>;
-	export type BuildArgs = [value: Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>];
+	export type BuildArgs = [value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>];
 	export type LooseArgs = [value: T.ExceptClauseException.Loose];
 	export type Kind = TSKindId.ExceptClauseException;
 }
@@ -20491,14 +20491,14 @@ export namespace ParenthesizedImportList {
 	export type Kind = TSKindId.ParenthesizedImportList;
 }
 
-export namespace AssignmentEq {
-	export type Config = ConfigFor<TSKindId.AssignmentEq>;
-	export interface Bound extends BoundOf<T.AssignmentEq, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.AssignmentEq['$type'];
+export namespace AssignmentUntyped {
+	export type Config = ConfigFor<TSKindId.AssignmentUntyped>;
+	export interface Bound extends BoundOf<T.AssignmentUntyped, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.AssignmentUntyped['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.AssignmentEq, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.AssignmentEq['$type'];
+	export interface Parsed extends ParsedOf<T.AssignmentUntyped, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.AssignmentUntyped['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -20507,23 +20507,24 @@ export namespace AssignmentEq {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.AssignmentEq['$type']>;
+		readonly $snapshot: () => Snapshot<T.AssignmentUntyped['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.AssignmentEq>;
-	export type LooseConfig = LooseConfigFor<TSKindId.AssignmentEq>;
-	export type BuildArgs = [config: ConfigOf<T.AssignmentEq>];
-	export type LooseArgs = [config: T.AssignmentEq.Loose];
-	export type Kind = TSKindId.AssignmentEq;
+	export type Loose = LooseFor<TSKindId.AssignmentUntyped>;
+	export type LooseConfig = LooseConfigFor<TSKindId.AssignmentUntyped>;
+	export type BuildArgs = [config: ConfigOf<T.AssignmentUntyped>];
+	export type LooseArgs = [config: T.AssignmentUntyped.Loose];
+	export type Kind = TSKindId.AssignmentUntyped;
 }
 
-export namespace AssignmentType {
-	export type Config = ConfigFor<TSKindId.AssignmentType>;
-	export interface Bound extends BoundOf<T.AssignmentType, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.AssignmentType['$type'];
+export namespace AssignmentUninitialized {
+	export type Config = ConfigFor<TSKindId.AssignmentUninitialized>;
+	export interface Bound extends BoundOf<T.AssignmentUninitialized, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.AssignmentUninitialized['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.AssignmentType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.AssignmentType['$type'];
+	export interface Parsed
+		extends ParsedOf<T.AssignmentUninitialized, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.AssignmentUninitialized['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -20532,13 +20533,13 @@ export namespace AssignmentType {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.AssignmentType['$type']>;
+		readonly $snapshot: () => Snapshot<T.AssignmentUninitialized['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.AssignmentType>;
-	export type LooseConfig = LooseConfigFor<TSKindId.AssignmentType>;
-	export type BuildArgs = [config: ConfigOf<T.AssignmentType>];
-	export type LooseArgs = [config: T.AssignmentType.Loose];
-	export type Kind = TSKindId.AssignmentType;
+	export type Loose = LooseFor<TSKindId.AssignmentUninitialized>;
+	export type LooseConfig = LooseConfigFor<TSKindId.AssignmentUninitialized>;
+	export type BuildArgs = [config: ConfigOf<T.AssignmentUninitialized>];
+	export type LooseArgs = [config: T.AssignmentUninitialized.Loose];
+	export type Kind = TSKindId.AssignmentUninitialized;
 }
 
 export namespace AssignmentTyped {
@@ -20689,14 +20690,15 @@ export namespace WithClauseBare {
 	>;
 }
 
-export namespace WithClauseParen {
-	export type Config = ConfigFor<TSKindId.WithClauseParen>;
-	export interface Bound extends BoundOf<T.WithClauseParen, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.WithClauseParen['$type'];
+export namespace WithClauseParenthesized {
+	export type Config = ConfigFor<TSKindId.WithClauseParenthesized>;
+	export interface Bound extends BoundOf<T.WithClauseParenthesized, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.WithClauseParenthesized['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.WithClauseParen, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.WithClauseParen['$type'];
+	export interface Parsed
+		extends ParsedOf<T.WithClauseParenthesized, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.WithClauseParenthesized['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -20705,13 +20707,13 @@ export namespace WithClauseParen {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.WithClauseParen['$type']>;
+		readonly $snapshot: () => Snapshot<T.WithClauseParenthesized['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.WithClauseParen>;
-	export type LooseConfig = LooseConfigFor<TSKindId.WithClauseParen>;
+	export type Loose = LooseFor<TSKindId.WithClauseParenthesized>;
+	export type LooseConfig = LooseConfigFor<TSKindId.WithClauseParenthesized>;
 	export type BuildArgs = [value: Admit<T.WithClauseWithItems>] | T.WithClauseWithItems.BuildArgs;
-	export type LooseArgs = [value: T.WithClauseParen.Loose] | T.WithClauseWithItems.LooseArgs;
-	export type Kind = TSKindId.WithClauseParen;
+	export type LooseArgs = [value: T.WithClauseParenthesized.Loose] | T.WithClauseWithItems.LooseArgs;
+	export type Kind = TSKindId.WithClauseParenthesized;
 }
 
 export namespace SuiteInline {

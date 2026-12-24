@@ -20,9 +20,8 @@ export interface KindMembers {
 		| TSKindId.InnerAttributeItem
 		| TSKindId.ModItemExternal
 		| TSKindId.ModItemInline
-		| TSKindId.ForeignModItemSemi
-		| TSKindId.ForeignModItemBody
-		| TSKindId.StructItemBrace
+		| TSKindId.ForeignModItem
+		| TSKindId.StructItemNamed
 		| TSKindId.StructItemTuple
 		| TSKindId.StructItemUnit
 		| TSKindId.UnionItem
@@ -47,22 +46,21 @@ export interface KindMembers {
 		| TSKindId.BraceTokenTreeMacro;
 	[TSKindId.TokenTree]: TSKindId.ParenTokenTreeMacro | TSKindId.BracketTokenTreeMacro | TSKindId.BraceTokenTreeMacro;
 	[TSKindId.ModItem]: TSKindId.ModItemExternal | TSKindId.ModItemInline;
-	[TSKindId.ForeignModItem]: TSKindId.ForeignModItemSemi | TSKindId.ForeignModItemBody;
-	[TSKindId.StructItem]: TSKindId.StructItemBrace | TSKindId.StructItemTuple | TSKindId.StructItemUnit;
+	[TSKindId.StructItem]: TSKindId.StructItemNamed | TSKindId.StructItemTuple | TSKindId.StructItemUnit;
 	[TSKindId.WherePredicate]: TSKindId.WherePredicateLifetime | TSKindId.WherePredicateTypeBound;
 	[TSKindId.Type]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.MacroType
 		| TSKindId.AbstractType
 		| TSKindId.ReferenceType
-		| TSKindId.PointerTypeConst
-		| TSKindId.PointerTypeMut
+		| TSKindId.PointerTypeImmutable
+		| TSKindId.PointerTypeMutable
 		| TSKindId.GenericType
 		| TSKindId.TupleType
 		| TSKindId.UnitType
 		| TSKindId.ArrayType
-		| TSKindId.FunctionTypeTraitForm
-		| TSKindId.FunctionTypeFnForm
+		| TSKindId.FunctionTypeTrait
+		| TSKindId.FunctionTypePointer
 		| TSKindId.Identifier
 		| TSKindId.NeverType
 		| TSKindId.DynamicType
@@ -86,14 +84,14 @@ export interface KindMembers {
 		| TSKindId.CharKeyword
 		| TSKindId.SliceType
 		| TSKindId.ParenthesizedType;
-	[TSKindId.FunctionType]: TSKindId.FunctionTypeTraitForm | TSKindId.FunctionTypeFnForm;
-	[TSKindId.PointerType]: TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;
+	[TSKindId.FunctionType]: TSKindId.FunctionTypeTrait | TSKindId.FunctionTypePointer;
+	[TSKindId.PointerType]: TSKindId.PointerTypeImmutable | TSKindId.PointerTypeMutable;
 	[TSKindId.Expression]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.UnaryExpression
-		| TSKindId.ReferenceExpressionRawConst
-		| TSKindId.ReferenceExpressionRawMut
-		| TSKindId.ReferenceExpressionMut
+		| TSKindId.ReferenceExpressionRaw
+		| TSKindId.ReferenceExpressionRawMutable
+		| TSKindId.ReferenceExpressionMutable
 		| TSKindId.ReferenceExpressionBare
 		| TSKindId.TryExpression
 		| TSKindId.BinaryExpression
@@ -160,12 +158,12 @@ export interface KindMembers {
 		| TSKindId.RangeExpressionUpperBounded
 		| TSKindId.RangeExpressionUnbounded;
 	[TSKindId.ReferenceExpression]:
-		| TSKindId.ReferenceExpressionRawConst
-		| TSKindId.ReferenceExpressionRawMut
-		| TSKindId.ReferenceExpressionMut
+		| TSKindId.ReferenceExpressionRaw
+		| TSKindId.ReferenceExpressionRawMutable
+		| TSKindId.ReferenceExpressionMutable
 		| TSKindId.ReferenceExpressionBare;
 	[TSKindId.ArrayExpression]: TSKindId.ArrayExpressionRepeat | TSKindId.ArrayExpressionList;
-	[TSKindId.MatchArm]: TSKindId.MatchArmWithComma | TSKindId.MatchArmBlockEnding;
+	[TSKindId.MatchArm]: TSKindId.MatchArmExpression | TSKindId.MatchArmBlock;
 	[TSKindId.ClosureExpression]: TSKindId.ClosureExpressionBlock | TSKindId.ClosureExpressionExpr;
 	[TSKindId.Pattern]:
 		| TSKindId.QualifiedIdentifier
@@ -302,18 +300,18 @@ export interface KindMembers {
 		| TSKindId.CharLiteralEscapedUnicodeFixed
 		| TSKindId.CharLiteralEscapedUnicodeBraced
 		| TSKindId.CharLiteralEscapedHex;
-	[438]:
+	[436]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.MacroType
 		| TSKindId.AbstractType
 		| TSKindId.ReferenceType
-		| TSKindId.PointerTypeConst
-		| TSKindId.PointerTypeMut
+		| TSKindId.PointerTypeImmutable
+		| TSKindId.PointerTypeMutable
 		| TSKindId.GenericType
 		| TSKindId.TupleType
 		| TSKindId.UnitType
 		| TSKindId.ArrayType
-		| TSKindId.FunctionTypeTraitForm
+		| TSKindId.FunctionTypeTrait
 		| TSKindId.Identifier
 		| TSKindId.NeverType
 		| TSKindId.DynamicType
@@ -336,7 +334,7 @@ export interface KindMembers {
 		| TSKindId.CharKeyword
 		| TSKindId.SliceType
 		| TSKindId.ParenthesizedType;
-	[439]:
+	[437]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ConstPattern
 		| TSKindId.MacroPattern
@@ -369,7 +367,7 @@ export interface KindMembers {
 		| TSKindId.MutPattern
 		| TSKindId.WildcardPattern
 		| TSKindId.ParenthesizedPattern;
-	[442]:
+	[440]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ConstPattern
 		| TSKindId.MacroPattern
@@ -553,7 +551,7 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.ExpressionStatement;
 		};
-		withSemi<
+		terminated<
 			T extends {
 				readonly $type: number;
 			}
@@ -748,6 +746,22 @@ export interface IsGuards {
 		): v is T & {
 			readonly $type: TSKindId.Attribute;
 		};
+	};
+	foreignModItem<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ForeignModItem;
 	};
 	declarationList<
 		T extends
@@ -1371,7 +1385,7 @@ export interface IsGuards {
 		): v is T & {
 			readonly $type: TSKindId.VisibilityModifier | TSKindId.CrateVisibilityModifier;
 		};
-		readonly pub: {
+		readonly public: {
 			<
 				T extends {
 					readonly $type: number;
@@ -1379,7 +1393,7 @@ export interface IsGuards {
 			>(
 				v: T
 			): v is T & {
-				readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPub;
+				readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPublic;
 			};
 			readonly scope: {
 				<
@@ -1389,7 +1403,7 @@ export interface IsGuards {
 				>(
 					v: T
 				): v is T & {
-					readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPub;
+					readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPublic;
 				};
 				self<
 					T extends {
@@ -1398,7 +1412,7 @@ export interface IsGuards {
 				>(
 					v: T
 				): v is T & {
-					readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPub;
+					readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPublic;
 				};
 				super<
 					T extends {
@@ -1407,7 +1421,7 @@ export interface IsGuards {
 				>(
 					v: T
 				): v is T & {
-					readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPub;
+					readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPublic;
 				};
 				crate<
 					T extends {
@@ -1416,16 +1430,16 @@ export interface IsGuards {
 				>(
 					v: T
 				): v is T & {
-					readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPub;
+					readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPublic;
 				};
-				inPath<
+				path<
 					T extends {
 						readonly $type: number;
 					}
 				>(
 					v: T
 				): v is T & {
-					readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPub;
+					readonly $type: TSKindId.VisibilityModifier | TSKindId.VisibilityModifierPublic;
 				};
 			};
 		};
@@ -3337,7 +3351,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ClosureExpressionExpr;
 	};
-	referenceExpressionRawConst<
+	referenceExpressionRaw<
 		T extends
 			| {
 					readonly $type: number;
@@ -3351,9 +3365,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ReferenceExpressionRawConst;
+		readonly $type: TSKindId.ReferenceExpressionRaw;
 	};
-	referenceExpressionRawMut<
+	referenceExpressionRawMutable<
 		T extends
 			| {
 					readonly $type: number;
@@ -3367,9 +3381,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ReferenceExpressionRawMut;
+		readonly $type: TSKindId.ReferenceExpressionRawMutable;
 	};
-	referenceExpressionMut<
+	referenceExpressionMutable<
 		T extends
 			| {
 					readonly $type: number;
@@ -3383,7 +3397,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ReferenceExpressionMut;
+		readonly $type: TSKindId.ReferenceExpressionMutable;
 	};
 	referenceExpressionBare<
 		T extends
@@ -3433,7 +3447,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ImplItemNegativeClause;
 	};
-	visibilityModifierPubScopeInPath<
+	visibilityModifierPublicScopePath<
 		T extends
 			| {
 					readonly $type: number;
@@ -3447,9 +3461,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.VisibilityModifierPubScopeInPath;
+		readonly $type: TSKindId.VisibilityModifierPublicScopePath;
 	};
-	visibilityModifierPubScope<
+	visibilityModifierPublicScope<
 		T extends
 			| {
 					readonly $type: number;
@@ -3463,9 +3477,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.VisibilityModifierPubScope;
+		readonly $type: TSKindId.VisibilityModifierPublicScope;
 	};
-	visibilityModifierPub<
+	visibilityModifierPublic<
 		T extends
 			| {
 					readonly $type: number;
@@ -3479,9 +3493,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.VisibilityModifierPub;
+		readonly $type: TSKindId.VisibilityModifierPublic;
 	};
-	functionTypeTraitForm<
+	functionTypeTrait<
 		T extends
 			| {
 					readonly $type: number;
@@ -3495,9 +3509,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.FunctionTypeTraitForm;
+		readonly $type: TSKindId.FunctionTypeTrait;
 	};
-	functionTypeFnForm<
+	functionTypePointer<
 		T extends
 			| {
 					readonly $type: number;
@@ -3511,7 +3525,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.FunctionTypeFnForm;
+		readonly $type: TSKindId.FunctionTypePointer;
 	};
 	wherePredicateLifetime<
 		T extends
@@ -3577,7 +3591,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ModItemInline;
 	};
-	pointerTypeConst<
+	pointerTypeImmutable<
 		T extends
 			| {
 					readonly $type: number;
@@ -3591,9 +3605,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.PointerTypeConst;
+		readonly $type: TSKindId.PointerTypeImmutable;
 	};
-	pointerTypeMut<
+	pointerTypeMutable<
 		T extends
 			| {
 					readonly $type: number;
@@ -3607,7 +3621,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.PointerTypeMut;
+		readonly $type: TSKindId.PointerTypeMutable;
 	};
 	rangeExpressionBounded<
 		T extends
@@ -3673,7 +3687,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.RangeExpressionUnbounded;
 	};
-	expressionStatementWithSemi<
+	expressionStatementTerminated<
 		T extends
 			| {
 					readonly $type: number;
@@ -3687,9 +3701,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ExpressionStatementWithSemi;
+		readonly $type: TSKindId.ExpressionStatementTerminated;
 	};
-	foreignModItemSemi<
+	matchArmExpression<
 		T extends
 			| {
 					readonly $type: number;
@@ -3703,9 +3717,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ForeignModItemSemi;
+		readonly $type: TSKindId.MatchArmExpression;
 	};
-	foreignModItemBody<
+	matchArmBlock<
 		T extends
 			| {
 					readonly $type: number;
@@ -3719,39 +3733,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ForeignModItemBody;
-	};
-	matchArmWithComma<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.MatchArmWithComma;
-	};
-	matchArmBlockEnding<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.MatchArmBlockEnding;
+		readonly $type: TSKindId.MatchArmBlock;
 	};
 	lineCommentDocOuter<
 		T extends
@@ -4041,7 +4023,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.RangePatternLowerBounded;
 	};
-	structItemBrace<
+	structItemNamed<
 		T extends
 			| {
 					readonly $type: number;
@@ -4055,7 +4037,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.StructItemBrace;
+		readonly $type: TSKindId.StructItemNamed;
 	};
 	structItemTuple<
 		T extends
@@ -4655,9 +4637,8 @@ export interface IsGuards {
 			| TSKindId.InnerAttributeItem
 			| TSKindId.ModItemExternal
 			| TSKindId.ModItemInline
-			| TSKindId.ForeignModItemSemi
-			| TSKindId.ForeignModItemBody
-			| TSKindId.StructItemBrace
+			| TSKindId.ForeignModItem
+			| TSKindId.StructItemNamed
 			| TSKindId.StructItemTuple
 			| TSKindId.StructItemUnit
 			| TSKindId.UnionItem
@@ -4748,7 +4729,22 @@ export interface IsGuards {
 			readonly $type: TSKindId.InnerAttributeItem;
 		};
 		mod: IsGuards['modItem'];
-		foreignMod: IsGuards['foreignModItem'];
+		foreignMod<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ForeignModItem;
+		};
 		struct: IsGuards['structItem'];
 		union<
 			T extends
@@ -5183,49 +5179,6 @@ export interface IsGuards {
 			readonly $type: TSKindId.ModItemInline;
 		};
 	};
-	readonly foreignModItem: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is NarrowTo<T, KindMembers[TSKindId.ForeignModItem]>;
-		semi<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ForeignModItemSemi;
-		};
-		body<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ForeignModItemBody;
-		};
-	};
 	readonly structItem: {
 		<
 			T extends
@@ -5236,7 +5189,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.StructItem]>;
-		brace<
+		named<
 			T extends
 				| {
 						readonly $type: number;
@@ -5250,7 +5203,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.StructItemBrace;
+			readonly $type: TSKindId.StructItemNamed;
 		};
 		tuple<
 			T extends
@@ -5347,7 +5300,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.FunctionType]>;
-		traitForm<
+		trait<
 			T extends
 				| {
 						readonly $type: number;
@@ -5361,9 +5314,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.FunctionTypeTraitForm;
+			readonly $type: TSKindId.FunctionTypeTrait;
 		};
-		fnForm<
+		pointer<
 			T extends
 				| {
 						readonly $type: number;
@@ -5377,7 +5330,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.FunctionTypeFnForm;
+			readonly $type: TSKindId.FunctionTypePointer;
 		};
 	};
 	readonly pointerType: {
@@ -5390,7 +5343,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.PointerType]>;
-		const<
+		immutable<
 			T extends
 				| {
 						readonly $type: number;
@@ -5404,9 +5357,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.PointerTypeConst;
+			readonly $type: TSKindId.PointerTypeImmutable;
 		};
-		mut<
+		mutable<
 			T extends
 				| {
 						readonly $type: number;
@@ -5420,7 +5373,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.PointerTypeMut;
+			readonly $type: TSKindId.PointerTypeMutable;
 		};
 	};
 	expression<
@@ -5576,7 +5529,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.ReferenceExpression]>;
-		rawConst<
+		raw<
 			T extends
 				| {
 						readonly $type: number;
@@ -5590,9 +5543,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ReferenceExpressionRawConst;
+			readonly $type: TSKindId.ReferenceExpressionRaw;
 		};
-		rawMut<
+		rawMutable<
 			T extends
 				| {
 						readonly $type: number;
@@ -5606,9 +5559,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ReferenceExpressionRawMut;
+			readonly $type: TSKindId.ReferenceExpressionRawMutable;
 		};
-		mut<
+		mutable<
 			T extends
 				| {
 						readonly $type: number;
@@ -5622,7 +5575,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ReferenceExpressionMut;
+			readonly $type: TSKindId.ReferenceExpressionMutable;
 		};
 		bare<
 			T extends
@@ -5694,7 +5647,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.MatchArm]>;
-		withComma<
+		expression<
 			T extends
 				| {
 						readonly $type: number;
@@ -5708,9 +5661,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.MatchArmWithComma;
+			readonly $type: TSKindId.MatchArmExpression;
 		};
-		blockEnding<
+		block<
 			T extends
 				| {
 						readonly $type: number;
@@ -5724,7 +5677,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.MatchArmBlockEnding;
+			readonly $type: TSKindId.MatchArmBlock;
 		};
 	};
 	readonly closureExpression: {
@@ -6742,44 +6695,43 @@ export interface IsGuards {
 }
 
 const _supertype_statement_ids = new Set<number>([
-	179, 205, 256, 421, 422, 423, 178, 190, 191, 390, 391, 400, 401, 427, 428, 429, 197, 198, 207, 208, 209, 212, 213,
-	214, 222, 223, 204, 206
-]);
-const _supertype_declarationStatement_ids = new Set<number>([
-	205, 256, 421, 422, 423, 178, 190, 191, 390, 391, 400, 401, 427, 428, 429, 197, 198, 207, 208, 209, 212, 213, 214,
+	179, 205, 256, 419, 420, 421, 178, 190, 191, 390, 391, 194, 425, 426, 427, 197, 198, 207, 208, 209, 212, 213, 214,
 	222, 223, 204, 206
 ]);
-const _supertype_macroDefinition_ids = new Set<number>([421, 422, 423]);
-const _supertype_tokenTreePattern_ids = new Set<number>([410, 411, 412]);
-const _supertype_tokenTree_ids = new Set<number>([410, 411, 412]);
+const _supertype_declarationStatement_ids = new Set<number>([
+	205, 256, 419, 420, 421, 178, 190, 191, 390, 391, 194, 425, 426, 427, 197, 198, 207, 208, 209, 212, 213, 214, 222,
+	223, 204, 206
+]);
+const _supertype_macroDefinition_ids = new Set<number>([419, 420, 421]);
+const _supertype_tokenTreePattern_ids = new Set<number>([408, 409, 410]);
+const _supertype_tokenTree_ids = new Set<number>([408, 409, 410]);
 const _supertype_modItem_ids = new Set<number>([390, 391]);
-const _supertype_foreignModItem_ids = new Set<number>([400, 401]);
-const _supertype_structItem_ids = new Set<number>([427, 428, 429]);
+const _supertype_structItem_ids = new Set<number>([425, 426, 427]);
 const _supertype_wherePredicate_ids = new Set<number>([388, 389]);
 const _supertype_type_ids = new Set<number>([
-	260, 493, 252, 249, 392, 393, 243, 240, 241, 238, 386, 387, 1, 251, 253, 245, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
+	260, 491, 252, 249, 392, 393, 243, 240, 241, 238, 386, 387, 1, 251, 253, 245, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
 	71, 72, 73, 74, 75, 76, 77, 364, 362
 ]);
 const _supertype_functionType_ids = new Set<number>([386, 387]);
 const _supertype_pointerType_ids = new Set<number>([392, 393]);
 const _supertype_expression_ids = new Set<number>([
 	260, 264, 377, 378, 379, 380, 265, 267, 268, 269, 270, 273, 271, 272, 329, 330, 147, 148, 149, 150, 145, 146, 118,
-	119, 141, 142, 143, 144, 162, 1, 128, 242, 304, 305, 446, 447, 277, 256, 278, 301, 302, 303, 375, 376, 276, 279, 306,
+	119, 141, 142, 143, 144, 162, 1, 128, 242, 304, 305, 444, 445, 277, 256, 278, 301, 302, 303, 375, 376, 276, 279, 306,
 	307, 308, 309, 310, 284, 289, 294, 295, 296, 297, 395, 396, 397, 398
 ]);
-const _supertype_delimTokenTree_ids = new Set<number>([416, 417, 418]);
+const _supertype_delimTokenTree_ids = new Set<number>([414, 415, 416]);
 const _supertype_rangeExpression_ids = new Set<number>([395, 396, 397, 398]);
 const _supertype_referenceExpression_ids = new Set<number>([377, 378, 379, 380]);
-const _supertype_arrayExpression_ids = new Set<number>([446, 447]);
-const _supertype_matchArm_ids = new Set<number>([402, 403]);
+const _supertype_arrayExpression_ids = new Set<number>([444, 445]);
+const _supertype_matchArm_ids = new Set<number>([400, 401]);
 const _supertype_closureExpression_ids = new Set<number>([375, 376]);
 const _supertype_pattern_ids = new Set<number>([
-	260, 489, 492, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 318, 319, 440, 441, 425, 426, 424, 443, 444
+	260, 487, 490, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 318, 319, 438, 439, 423, 424, 422, 441, 442
 ]);
-const _supertype_fieldPattern_ids = new Set<number>([419, 420]);
-const _supertype_rangePattern_ids = new Set<number>([425, 426, 424]);
-const _supertype_orPattern_ids = new Set<number>([443, 444]);
+const _supertype_fieldPattern_ids = new Set<number>([417, 418]);
+const _supertype_rangePattern_ids = new Set<number>([423, 424, 422]);
+const _supertype_orPattern_ids = new Set<number>([441, 442]);
 const _supertype_literal_ids = new Set<number>([
 	329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162
 ]);
@@ -6791,21 +6743,21 @@ const _supertype_charLiteral_ids = new Set<number>([147, 148, 149, 150, 145, 146
 const _supertype_escapeSequence_ids = new Set<number>([151, 152, 153, 154]);
 const _supertype_comment_ids = new Set<number>([334, 337]);
 const _supertype_patternNoTopAlt_ids = new Set<number>([
-	260, 489, 492, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 318, 319, 440, 441, 425, 426, 424
+	260, 487, 490, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 318, 319, 438, 439, 423, 424, 422
 ]);
 const _supertype_charLiteralEscaped_ids = new Set<number>([147, 148, 149, 150]);
-const _supertype_438_ids = new Set<number>([
-	260, 493, 252, 249, 392, 393, 243, 240, 241, 238, 386, 1, 251, 253, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
+const _supertype_436_ids = new Set<number>([
+	260, 491, 252, 249, 392, 393, 243, 240, 241, 238, 386, 1, 251, 253, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
 	73, 74, 75, 76, 77, 364, 362
 ]);
-const _supertype_439_ids = new Set<number>([
-	260, 489, 492, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 318, 319, 440, 441
+const _supertype_437_ids = new Set<number>([
+	260, 487, 490, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 318, 319, 438, 439
 ]);
-const _supertype_442_ids = new Set<number>([
-	260, 489, 492, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 319, 425, 426, 424, 443, 444, 440, 441
+const _supertype_440_ids = new Set<number>([
+	260, 487, 490, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 319, 423, 424, 422, 441, 442, 438, 439
 ]);
 const _supertype_layout_ids = new Set<number>([168, 169, 170, 171, 172, 173, 174, 175]);
 const _members = new Map<number, ReadonlySet<number>>([
@@ -6814,7 +6766,6 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.TokenTreePattern, _supertype_tokenTreePattern_ids],
 	[TSKindId.TokenTree, _supertype_tokenTree_ids],
 	[TSKindId.ModItem, _supertype_modItem_ids],
-	[TSKindId.ForeignModItem, _supertype_foreignModItem_ids],
 	[TSKindId.StructItem, _supertype_structItem_ids],
 	[TSKindId.WherePredicate, _supertype_wherePredicate_ids],
 	[TSKindId.Type, _supertype_type_ids],
@@ -6838,9 +6789,9 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.EscapeSequence, _supertype_escapeSequence_ids],
 	[TSKindId.PatternNoTopAlt, _supertype_patternNoTopAlt_ids],
 	[TSKindId.CharLiteralEscaped, _supertype_charLiteralEscaped_ids],
-	[438, _supertype_438_ids],
-	[439, _supertype_439_ids],
-	[442, _supertype_442_ids],
+	[436, _supertype_436_ids],
+	[437, _supertype_437_ids],
+	[440, _supertype_440_ids],
 	[TSKindId.FragmentSpecifier, new Set<number>([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26])],
 	[TSKindId.BooleanLiteral, new Set<number>([118, 119])],
 	[TSKindId.PrimitiveType, new Set<number>([61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77])],
@@ -6920,6 +6871,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_EmptyStatement_guard = _mg(TSKindId.EmptyStatement);
 	const _kind_AttributeItem_guard = _g(TSKindId.AttributeItem);
 	const _kind_InnerAttributeItem_guard = _g(TSKindId.InnerAttributeItem);
+	const _kind_ForeignModItem_guard = _g(TSKindId.ForeignModItem);
 	const _kind_UnionItem_guard = _g(TSKindId.UnionItem);
 	const _kind_EnumItem_guard = _g(TSKindId.EnumItem);
 	const _kind_TypeItem_guard = _g(TSKindId.TypeItem);
@@ -6942,17 +6894,15 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_BraceTokenTreeMacro_guard = _g(TSKindId.BraceTokenTreeMacro);
 	const _kind_ModItemExternal_guard = _g(TSKindId.ModItemExternal);
 	const _kind_ModItemInline_guard = _g(TSKindId.ModItemInline);
-	const _kind_ForeignModItemSemi_guard = _g(TSKindId.ForeignModItemSemi);
-	const _kind_ForeignModItemBody_guard = _g(TSKindId.ForeignModItemBody);
-	const _kind_StructItemBrace_guard = _g(TSKindId.StructItemBrace);
+	const _kind_StructItemNamed_guard = _g(TSKindId.StructItemNamed);
 	const _kind_StructItemTuple_guard = _g(TSKindId.StructItemTuple);
 	const _kind_StructItemUnit_guard = _g(TSKindId.StructItemUnit);
 	const _kind_WherePredicateLifetime_guard = _g(TSKindId.WherePredicateLifetime);
 	const _kind_WherePredicateTypeBound_guard = _g(TSKindId.WherePredicateTypeBound);
-	const _kind_FunctionTypeTraitForm_guard = _g(TSKindId.FunctionTypeTraitForm);
-	const _kind_FunctionTypeFnForm_guard = _g(TSKindId.FunctionTypeFnForm);
-	const _kind_PointerTypeConst_guard = _g(TSKindId.PointerTypeConst);
-	const _kind_PointerTypeMut_guard = _g(TSKindId.PointerTypeMut);
+	const _kind_FunctionTypeTrait_guard = _g(TSKindId.FunctionTypeTrait);
+	const _kind_FunctionTypePointer_guard = _g(TSKindId.FunctionTypePointer);
+	const _kind_PointerTypeImmutable_guard = _g(TSKindId.PointerTypeImmutable);
+	const _kind_PointerTypeMutable_guard = _g(TSKindId.PointerTypeMutable);
 	const _kind_DelimTokenTreeParen_guard = _g(TSKindId.DelimTokenTreeParen);
 	const _kind_DelimTokenTreeBracket_guard = _g(TSKindId.DelimTokenTreeBracket);
 	const _kind_DelimTokenTreeBrace_guard = _g(TSKindId.DelimTokenTreeBrace);
@@ -6960,14 +6910,14 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_RangeExpressionLowerBounded_guard = _g(TSKindId.RangeExpressionLowerBounded);
 	const _kind_RangeExpressionUpperBounded_guard = _g(TSKindId.RangeExpressionUpperBounded);
 	const _kind_RangeExpressionUnbounded_guard = _g(TSKindId.RangeExpressionUnbounded);
-	const _kind_ReferenceExpressionRawConst_guard = _g(TSKindId.ReferenceExpressionRawConst);
-	const _kind_ReferenceExpressionRawMut_guard = _g(TSKindId.ReferenceExpressionRawMut);
-	const _kind_ReferenceExpressionMut_guard = _g(TSKindId.ReferenceExpressionMut);
+	const _kind_ReferenceExpressionRaw_guard = _g(TSKindId.ReferenceExpressionRaw);
+	const _kind_ReferenceExpressionRawMutable_guard = _g(TSKindId.ReferenceExpressionRawMutable);
+	const _kind_ReferenceExpressionMutable_guard = _g(TSKindId.ReferenceExpressionMutable);
 	const _kind_ReferenceExpressionBare_guard = _g(TSKindId.ReferenceExpressionBare);
 	const _kind_ArrayExpressionRepeat_guard = _g(TSKindId.ArrayExpressionRepeat);
 	const _kind_ArrayExpressionList_guard = _g(TSKindId.ArrayExpressionList);
-	const _kind_MatchArmWithComma_guard = _g(TSKindId.MatchArmWithComma);
-	const _kind_MatchArmBlockEnding_guard = _g(TSKindId.MatchArmBlockEnding);
+	const _kind_MatchArmExpression_guard = _g(TSKindId.MatchArmExpression);
+	const _kind_MatchArmBlock_guard = _g(TSKindId.MatchArmBlock);
 	const _kind_ClosureExpressionBlock_guard = _g(TSKindId.ClosureExpressionBlock);
 	const _kind_ClosureExpressionExpr_guard = _g(TSKindId.ClosureExpressionExpr);
 	const _kind_FieldPatternShorthand_guard = _g(TSKindId.FieldPatternShorthand);
@@ -7001,7 +6951,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_CharLiteralEscapedUnicodeBraced_guard = _g(TSKindId.CharLiteralEscapedUnicodeBraced);
 	const _kind_CharLiteralEscapedHex_guard = _g(TSKindId.CharLiteralEscapedHex);
 	const _kind_SourceFile_guard = _g(TSKindId.SourceFile);
-	const _kind_ExpressionStatementWithSemi_guard = _g(TSKindId.ExpressionStatementWithSemi);
+	const _kind_ExpressionStatementTerminated_guard = _g(TSKindId.ExpressionStatementTerminated);
 	const _kind_ExpressionStatement_guard = _g(TSKindId.ExpressionStatement);
 	const _kind_MacroRule_guard = _g(TSKindId.MacroRule);
 	const _kind_TokenBindingPattern_guard = _g(TSKindId.TokenBindingPattern);
@@ -7041,9 +6991,9 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_CrateVisibilityModifier_guard = _mg(TSKindId.CrateVisibilityModifier);
 	const _kind_VisibilityModifier_guard = _g(TSKindId.VisibilityModifier);
 	const _kind_SelfModule_guard = _mg(TSKindId.SelfModule);
-	const _kind_VisibilityModifierPubScope_guard = _g(TSKindId.VisibilityModifierPubScope);
-	const _kind_VisibilityModifierPubScopeInPath_guard = _g(TSKindId.VisibilityModifierPubScopeInPath);
-	const _kind_VisibilityModifierPub_guard = _g(TSKindId.VisibilityModifierPub);
+	const _kind_VisibilityModifierPublicScope_guard = _g(TSKindId.VisibilityModifierPublicScope);
+	const _kind_VisibilityModifierPublicScopePath_guard = _g(TSKindId.VisibilityModifierPublicScopePath);
+	const _kind_VisibilityModifierPublic_guard = _g(TSKindId.VisibilityModifierPublic);
 	const _kind_BracketedType_guard = _g(TSKindId.BracketedType);
 	const _kind_Lifetime_guard = _g(TSKindId.Lifetime);
 	const _kind_ArrayType_guard = _g(TSKindId.ArrayType);
@@ -7208,7 +7158,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		regular: _at(_kind_BlockComment_guard, 'content', _kind_BlockCommentRegular_guard)
 	});
 	const _form_ExpressionStatement_guard = _vg(_g(TSKindId.ExpressionStatement), {
-		withSemi: _at(_kind_ExpressionStatement_guard, 'content', _kind_ExpressionStatementWithSemi_guard)
+		terminated: _at(_kind_ExpressionStatement_guard, 'content', _kind_ExpressionStatementTerminated_guard)
 	});
 	const _form_NonSpecialToken_guard = _vg(_g(TSKindId.NonSpecialToken), {
 		identifier: _at(_kind_NonSpecialToken_guard, 'content', _kind_Identifier_guard),
@@ -7222,26 +7172,26 @@ export function guardsWith(test: KindTest): IsGuards {
 	});
 	const _form_VisibilityModifier_guard = _vg(_g(TSKindId.VisibilityModifier), {
 		crate: _at(_kind_VisibilityModifier_guard, 'content', _kind_CrateVisibilityModifier_guard, true),
-		pub: _at(
+		public: _at(
 			_kind_VisibilityModifier_guard,
 			'content',
-			_vg(_g(TSKindId.VisibilityModifierPub), {
+			_vg(_g(TSKindId.VisibilityModifierPublic), {
 				scope: _at(
-					_kind_VisibilityModifierPub_guard,
-					'visibilityModifierPubScope',
-					_vg(_g(TSKindId.VisibilityModifierPubScope), {
-						self: _at(_kind_VisibilityModifierPubScope_guard, 'content', _kind_SelfModule_guard, true),
-						super: _at(_kind_VisibilityModifierPubScope_guard, 'content', _kind_Super_guard, true),
-						crate: _at(_kind_VisibilityModifierPubScope_guard, 'content', _kind_Crate_guard, true),
-						inPath: _at(
-							_kind_VisibilityModifierPubScope_guard,
+					_kind_VisibilityModifierPublic_guard,
+					'visibilityModifierPublicScope',
+					_vg(_g(TSKindId.VisibilityModifierPublicScope), {
+						self: _at(_kind_VisibilityModifierPublicScope_guard, 'content', _kind_SelfModule_guard, true),
+						super: _at(_kind_VisibilityModifierPublicScope_guard, 'content', _kind_Super_guard, true),
+						crate: _at(_kind_VisibilityModifierPublicScope_guard, 'content', _kind_Crate_guard, true),
+						path: _at(
+							_kind_VisibilityModifierPublicScope_guard,
 							'content',
-							_kind_VisibilityModifierPubScopeInPath_guard,
+							_kind_VisibilityModifierPublicScopePath_guard,
 							true
 						)
 					}),
 					false,
-					'_visibility_modifier_pub_scope'
+					'_visibility_modifier_public_scope'
 				)
 			}),
 			true
@@ -7266,12 +7216,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		external: _kind_ModItemExternal_guard,
 		inline: _kind_ModItemInline_guard
 	});
-	const _supertype_foreignModItem_guard = _vg(_mg(194), {
-		semi: _kind_ForeignModItemSemi_guard,
-		body: _kind_ForeignModItemBody_guard
-	});
 	const _supertype_structItem_guard = _vg(_mg(196), {
-		brace: _kind_StructItemBrace_guard,
+		named: _kind_StructItemNamed_guard,
 		tuple: _kind_StructItemTuple_guard,
 		unit: _kind_StructItemUnit_guard
 	});
@@ -7280,12 +7226,12 @@ export function guardsWith(test: KindTest): IsGuards {
 		typeBound: _kind_WherePredicateTypeBound_guard
 	});
 	const _supertype_functionType_guard = _vg(_mg(239), {
-		traitForm: _kind_FunctionTypeTraitForm_guard,
-		fnForm: _kind_FunctionTypeFnForm_guard
+		trait: _kind_FunctionTypeTrait_guard,
+		pointer: _kind_FunctionTypePointer_guard
 	});
 	const _supertype_pointerType_guard = _vg(_mg(250), {
-		const: _kind_PointerTypeConst_guard,
-		mut: _kind_PointerTypeMut_guard
+		immutable: _kind_PointerTypeImmutable_guard,
+		mutable: _kind_PointerTypeMutable_guard
 	});
 	const _supertype_delimTokenTree_guard = _vg(_mg(257), {
 		paren: _kind_DelimTokenTreeParen_guard,
@@ -7299,9 +7245,9 @@ export function guardsWith(test: KindTest): IsGuards {
 		unbounded: _kind_RangeExpressionUnbounded_guard
 	});
 	const _supertype_referenceExpression_guard = _vg(_mg(266), {
-		rawConst: _kind_ReferenceExpressionRawConst_guard,
-		rawMut: _kind_ReferenceExpressionRawMut_guard,
-		mut: _kind_ReferenceExpressionMut_guard,
+		raw: _kind_ReferenceExpressionRaw_guard,
+		rawMutable: _kind_ReferenceExpressionRawMutable_guard,
+		mutable: _kind_ReferenceExpressionMutable_guard,
 		bare: _kind_ReferenceExpressionBare_guard
 	});
 	const _supertype_arrayExpression_guard = _vg(_mg(275), {
@@ -7309,8 +7255,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		list: _kind_ArrayExpressionList_guard
 	});
 	const _supertype_matchArm_guard = _vg(_mg(291), {
-		withComma: _kind_MatchArmWithComma_guard,
-		blockEnding: _kind_MatchArmBlockEnding_guard
+		expression: _kind_MatchArmExpression_guard,
+		block: _kind_MatchArmBlock_guard
 	});
 	const _supertype_closureExpression_guard = _vg(_mg(298), {
 		block: _kind_ClosureExpressionBlock_guard,
@@ -7359,7 +7305,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		attribute: _kind_AttributeItem_guard,
 		innerAttribute: _kind_InnerAttributeItem_guard,
 		mod: _supertype_modItem_guard,
-		foreignMod: _supertype_foreignModItem_guard,
+		foreignMod: _kind_ForeignModItem_guard,
 		struct: _supertype_structItem_guard,
 		union: _kind_UnionItem_guard,
 		enum: _kind_EnumItem_guard,
@@ -7390,6 +7336,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		attributeItem: _kind_AttributeItem_guard,
 		innerAttributeItem: _kind_InnerAttributeItem_guard,
 		attribute: _form_Attribute_guard,
+		foreignModItem: _kind_ForeignModItem_guard,
 		declarationList: _kind_DeclarationList_guard,
 		unionItem: _kind_UnionItem_guard,
 		enumItem: _kind_EnumItem_guard,
@@ -7542,32 +7489,30 @@ export function guardsWith(test: KindTest): IsGuards {
 		attributeInput: _kind_AttributeInput_guard,
 		closureExpressionBlock: _kind_ClosureExpressionBlock_guard,
 		closureExpressionExpr: _kind_ClosureExpressionExpr_guard,
-		referenceExpressionRawConst: _kind_ReferenceExpressionRawConst_guard,
-		referenceExpressionRawMut: _kind_ReferenceExpressionRawMut_guard,
-		referenceExpressionMut: _kind_ReferenceExpressionMut_guard,
+		referenceExpressionRaw: _kind_ReferenceExpressionRaw_guard,
+		referenceExpressionRawMutable: _kind_ReferenceExpressionRawMutable_guard,
+		referenceExpressionMutable: _kind_ReferenceExpressionMutable_guard,
 		referenceExpressionBare: _kind_ReferenceExpressionBare_guard,
 		implItemPositiveClause: _kind_ImplItemPositiveClause_guard,
 		implItemNegativeClause: _kind_ImplItemNegativeClause_guard,
-		visibilityModifierPubScopeInPath: _kind_VisibilityModifierPubScopeInPath_guard,
-		visibilityModifierPubScope: _kind_VisibilityModifierPubScope_guard,
-		visibilityModifierPub: _kind_VisibilityModifierPub_guard,
-		functionTypeTraitForm: _kind_FunctionTypeTraitForm_guard,
-		functionTypeFnForm: _kind_FunctionTypeFnForm_guard,
+		visibilityModifierPublicScopePath: _kind_VisibilityModifierPublicScopePath_guard,
+		visibilityModifierPublicScope: _kind_VisibilityModifierPublicScope_guard,
+		visibilityModifierPublic: _kind_VisibilityModifierPublic_guard,
+		functionTypeTrait: _kind_FunctionTypeTrait_guard,
+		functionTypePointer: _kind_FunctionTypePointer_guard,
 		wherePredicateLifetime: _kind_WherePredicateLifetime_guard,
 		wherePredicateTypeBound: _kind_WherePredicateTypeBound_guard,
 		modItemExternal: _kind_ModItemExternal_guard,
 		modItemInline: _kind_ModItemInline_guard,
-		pointerTypeConst: _kind_PointerTypeConst_guard,
-		pointerTypeMut: _kind_PointerTypeMut_guard,
+		pointerTypeImmutable: _kind_PointerTypeImmutable_guard,
+		pointerTypeMutable: _kind_PointerTypeMutable_guard,
 		rangeExpressionBounded: _kind_RangeExpressionBounded_guard,
 		rangeExpressionLowerBounded: _kind_RangeExpressionLowerBounded_guard,
 		rangeExpressionUpperBounded: _kind_RangeExpressionUpperBounded_guard,
 		rangeExpressionUnbounded: _kind_RangeExpressionUnbounded_guard,
-		expressionStatementWithSemi: _kind_ExpressionStatementWithSemi_guard,
-		foreignModItemSemi: _kind_ForeignModItemSemi_guard,
-		foreignModItemBody: _kind_ForeignModItemBody_guard,
-		matchArmWithComma: _kind_MatchArmWithComma_guard,
-		matchArmBlockEnding: _kind_MatchArmBlockEnding_guard,
+		expressionStatementTerminated: _kind_ExpressionStatementTerminated_guard,
+		matchArmExpression: _kind_MatchArmExpression_guard,
+		matchArmBlock: _kind_MatchArmBlock_guard,
 		lineCommentDocOuter: _kind_LineCommentDocOuter_guard,
 		lineCommentDocInner: _kind_LineCommentDocInner_guard,
 		blockCommentDocOuter: _kind_BlockCommentDocOuter_guard,
@@ -7586,7 +7531,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		rangePatternUpperBounded: _kind_RangePatternUpperBounded_guard,
 		rangePatternBounded: _kind_RangePatternBounded_guard,
 		rangePatternLowerBounded: _kind_RangePatternLowerBounded_guard,
-		structItemBrace: _kind_StructItemBrace_guard,
+		structItemNamed: _kind_StructItemNamed_guard,
 		structItemTuple: _kind_StructItemTuple_guard,
 		structItemUnit: _kind_StructItemUnit_guard,
 		attributedFieldDeclaration: _kind_AttributedFieldDeclaration_guard,
@@ -7634,7 +7579,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		tokenTreePattern: _supertype_tokenTreePattern_guard,
 		tokenTree: _supertype_tokenTree_guard,
 		modItem: _supertype_modItem_guard,
-		foreignModItem: _supertype_foreignModItem_guard,
 		structItem: _supertype_structItem_guard,
 		wherePredicate: _supertype_wherePredicate_guard,
 		type: _mg(235),

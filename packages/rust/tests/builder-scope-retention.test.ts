@@ -19,7 +19,7 @@ describe('an arena builder call', () => {
 			rs.release(fn);
 			return new WeakRef(name);
 		})();
-		expect(rs.render(b.expressionStatement.withSemi(b.identifier('y'))).toString()).toBe('y;');
+		expect(rs.render(b.expressionStatement.terminated(b.identifier('y'))).toString()).toBe('y;');
 		await new Promise((resolve) => setTimeout(resolve, 0));
 		gc();
 		expect(placed.deref()).toBeUndefined();

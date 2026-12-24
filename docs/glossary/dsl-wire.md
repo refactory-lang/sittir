@@ -166,7 +166,7 @@ A key that names neither a rule of the base (enrich's mints included) nor one of
  *      from `context.deposits` — the outer rule fn iterates at its
  *      base-grammar position, ahead of the minted name, and populates
  *      that deposit when its own variant patch resolves. This is how a
- *      minted arm can itself carry patches (rust's `visibility_modifier_pub`).
+ *      minted arm can itself carry patches (rust's `visibility_modifier_public`).
  *      Only minted names are ever deposited, so the lookup needs no
  *      name-shape guard.
  *   3. Otherwise use `original` (the `previous` arg tree-sitter passes —
@@ -1155,7 +1155,7 @@ their mint names (`declaredGroupMintName`).
 ```text
 /** Name of the rule currently being evaluated, for variant()'s
 	 *  auto-prefix behavior (`variant('eq')` under `assignment` →
-	 *  `_assignment_eq`). Set by the rule-fn wrapper. */
+	 *  `_assignment_untyped`). Set by the rule-fn wrapper. */
 ```
 
 ### `packages/codegen/src/dsl/wire/wire.ts::authoredRuleNames`
@@ -1199,7 +1199,7 @@ their mint names (`declaredGroupMintName`).
  *    `RustGrammar` / `TypeScriptGrammar` / `PythonGrammar` types
  *    emitted at `packages/{lang}/src/grammar.ts`. Top-level keys are
  *    the kind names (visible AND hidden, e.g. `_expression`,
- *    `_visibility_modifier_pub`). Authors write `wire<RustGrammar>(...)`.
+ *    `_visibility_modifier_public`). Authors write `wire<RustGrammar>(...)`.
  *
  * 2. **Tree-sitter native base grammar** — `typeof base` from
  *    `tree-sitter-<lang>/grammar.js`, shape `{ rules: { … } }`.
@@ -1776,7 +1776,7 @@ built it, the same object the upstream diagnostic stage reads.
 // parents populate deposits via transformFn; the minted rules read
 // those deposits when their deferred-content fn later runs. Injection
 // never overwrites a key compose installed: when a hidden name is BOTH
-// a minted arm AND itself a patched kind (e.g. `_visibility_modifier_pub`),
+// a minted arm AND itself a patched kind (e.g. `_visibility_modifier_public`),
 // the parent fn reads the outer's deposit at run time (see
 // `buildPatchedParentFn`). A kind's patch sets apply in declaration
 // order, so a variant map placed after a field map sees the fielded
@@ -1982,7 +1982,7 @@ rules (`declaredBody`). `evaluatedConfig` calls it.
 A variant patched at a position INSIDE another variant's position is minted
 inside that variant's rule, so its name composes through it:
 `{ '2/0': variant('exception'), '2/0/0': variant('as') }` mints
-`_except_clause_exception` and `_except_clause_exception_as`, not a flat
+`_except_clause_exception` and `_except_clause_exception_named`, not a flat
 `_except_clause_as` that reads as a sibling of the group it lives in. Only the
 minted rule name composes; the arm keeps its own short name, so the spelling
 nests rather than lengthening. A variant declared `{ absent: true }` encloses nothing: it names the

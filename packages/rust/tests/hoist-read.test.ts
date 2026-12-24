@@ -37,11 +37,11 @@ describe.each(['arena', 'object'] as const)('the rust hoist reads through its wr
 
 	it('reads an extern modifier as its ABI, and a bare one as undefined', async () => {
 		const abi = await firstItem('extern "C" { fn g(); }\n');
-		if (!abi.e.is.foreignModItemBody(abi.item)) throw new Error('expected a foreign module');
+		if (!abi.e.is.foreignModItem(abi.item)) throw new Error('expected a foreign module');
 		expect(String(abi.e.render(abi.item.externModifier()!))).toBe('"C"');
 		abi.e[Symbol.dispose]();
 		const bare = await firstItem('extern { fn g(); }\n');
-		if (!bare.e.is.foreignModItemBody(bare.item)) throw new Error('expected a foreign module');
+		if (!bare.e.is.foreignModItem(bare.item)) throw new Error('expected a foreign module');
 		expect(bare.item.externModifier()).toBeUndefined();
 		bare.e[Symbol.dispose]();
 	});

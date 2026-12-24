@@ -44,16 +44,16 @@ export function supertypeGuardKeepsStorage(stmt: T.Statement): boolean {
 	return true;
 }
 
-export function supertypeGuardNarrowsNumericIds(id: T.TSKindId.StructItemBrace | T.TSKindId.FunctionItem): boolean {
+export function supertypeGuardNarrowsNumericIds(id: T.TSKindId.StructItemNamed | T.TSKindId.FunctionItem): boolean {
 	if (!rs.is.structItem(id)) return false;
-	expectTrue<Equals<typeof id, T.TSKindId.StructItemBrace>>();
+	expectTrue<Equals<typeof id, T.TSKindId.StructItemNamed>>();
 	return true;
 }
 
 export function supertypeGuardNarrowsBroadNodes(node: { readonly $type: number }): boolean {
 	if (!rs.is.structItem(node)) return false;
 	expectTrue<
-		Equals<(typeof node)['$type'], T.TSKindId.StructItemBrace | T.TSKindId.StructItemTuple | T.TSKindId.StructItemUnit>
+		Equals<(typeof node)['$type'], T.TSKindId.StructItemNamed | T.TSKindId.StructItemTuple | T.TSKindId.StructItemUnit>
 	>();
 	return true;
 }

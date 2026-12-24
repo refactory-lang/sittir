@@ -9,7 +9,7 @@ export function rebuildListSeatConfigsRustGenerated() {
 			name: rs.build.identifier("main"),
 			parameters: rs.build.parameters(),
 			body: rs.build.block({
-				statements: [rs.build.expressionStatement.withSemi(rs.build.callExpression({
+				statements: [rs.build.expressionStatement.terminated(rs.build.callExpression({
 					function: rs.build.identifier("call"),
 					arguments: rs.build.arguments({
 						attributeItems: [rs.build.attributeItem(rs.build.attribute.input({

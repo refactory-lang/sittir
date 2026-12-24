@@ -11,7 +11,7 @@ export interface KindMembers {
 	[TSKindId.ExportStatement]:
 		| TSKindId.ExportStatementDefaultFrom
 		| TSKindId.ExportStatementDefaultDeclaration
-		| TSKindId.ExportStatementEqualsExport
+		| TSKindId.ExportStatementAssignment
 		| TSKindId.ExportStatementNamespaceExport;
 	[TSKindId.Declaration]:
 		| TSKindId.FunctionDeclaration
@@ -30,11 +30,11 @@ export interface KindMembers {
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.AmbientDeclaration;
-	[TSKindId.ImportSpecifier]: TSKindId.ImportSpecifierName | TSKindId.ImportSpecifierAs;
+	[TSKindId.ImportSpecifier]: TSKindId.ImportSpecifierName | TSKindId.ImportSpecifierRenamed;
 	[TSKindId.Statement]:
 		| TSKindId.ExportStatementDefaultFrom
 		| TSKindId.ExportStatementDefaultDeclaration
-		| TSKindId.ExportStatementEqualsExport
+		| TSKindId.ExportStatementAssignment
 		| TSKindId.ExportStatementNamespaceExport
 		| TSKindId.ImportStatement
 		| TSKindId.DebuggerStatement
@@ -276,13 +276,13 @@ export interface KindMembers {
 		| TSKindId.EmptyMember;
 	[TSKindId.EnumBodyElement]: TSKindId.EnumBodyElementName | TSKindId.EnumAssignment;
 	[TSKindId.ForInitializer]:
-		| TSKindId.ForInitializerLetConstKind
-		| TSKindId.ForInitializerVarKind
-		| TSKindId.ForInitializerUsingKind;
+		| TSKindId.ForInitializerBlockScoped
+		| TSKindId.ForInitializerFunctionScoped
+		| TSKindId.ForInitializerDisposable;
 	[TSKindId.ForDeclaration]:
-		| TSKindId.ForDeclarationVarKind
-		| TSKindId.ForDeclarationLetConstKind
-		| TSKindId.ForDeclarationUsingKind;
+		| TSKindId.ForDeclarationFunctionScoped
+		| TSKindId.ForDeclarationBlockScoped
+		| TSKindId.ForDeclarationDisposable;
 	[TSKindId.NumberBigint]:
 		| TSKindId.NumberBigintHex
 		| TSKindId.NumberBigintBinary
@@ -3570,7 +3570,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ImportSpecifierName;
 	};
-	importSpecifierAs<
+	importSpecifierRenamed<
 		T extends
 			| {
 					readonly $type: number;
@@ -3584,7 +3584,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ImportSpecifierAs;
+		readonly $type: TSKindId.ImportSpecifierRenamed;
 	};
 	parenthesizedExpressionTyped<
 		T extends
@@ -3618,7 +3618,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ParenthesizedExpressionSequence;
 	};
-	exportStatementEqualsExport<
+	exportStatementAssignment<
 		T extends
 			| {
 					readonly $type: number;
@@ -3632,7 +3632,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ExportStatementEqualsExport;
+		readonly $type: TSKindId.ExportStatementAssignment;
 	};
 	exportStatementNamespaceExport<
 		T extends
@@ -3827,7 +3827,7 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.ExportStatementDefaultFrom;
 		};
-		starFrom<
+		all<
 			T extends {
 				readonly $type: number;
 			}
@@ -3836,7 +3836,7 @@ export interface IsGuards {
 		): v is T & {
 			readonly $type: TSKindId.ExportStatementDefaultFrom;
 		};
-		nsFrom<
+		namespace<
 			T extends {
 				readonly $type: number;
 			}
@@ -3845,7 +3845,7 @@ export interface IsGuards {
 		): v is T & {
 			readonly $type: TSKindId.ExportStatementDefaultFrom;
 		};
-		clauseFrom<
+		named<
 			T extends {
 				readonly $type: number;
 			}
@@ -3872,7 +3872,7 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.ExportStatementDefaultDeclaration;
 		};
-		readonly defaultKw: {
+		readonly default: {
 			<
 				T extends {
 					readonly $type: number;
@@ -3893,7 +3893,7 @@ export interface IsGuards {
 			};
 		};
 	};
-	exportStatementDefaultFromStarFrom<
+	exportStatementDefaultFromAll<
 		T extends
 			| {
 					readonly $type: number;
@@ -3907,9 +3907,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ExportStatementDefaultFromStarFrom;
+		readonly $type: TSKindId.ExportStatementDefaultFromAll;
 	};
-	exportStatementDefaultFromNsFrom<
+	exportStatementDefaultFromNamespace<
 		T extends
 			| {
 					readonly $type: number;
@@ -3923,9 +3923,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ExportStatementDefaultFromNsFrom;
+		readonly $type: TSKindId.ExportStatementDefaultFromNamespace;
 	};
-	exportStatementDefaultFromClauseFrom<
+	exportStatementDefaultFromNamed<
 		T extends
 			| {
 					readonly $type: number;
@@ -3939,9 +3939,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ExportStatementDefaultFromClauseFrom;
+		readonly $type: TSKindId.ExportStatementDefaultFromNamed;
 	};
-	exportStatementDefaultDeclarationDefaultKw<
+	exportStatementDefaultDeclarationDefault<
 		T extends
 			| {
 					readonly $type: number;
@@ -3955,9 +3955,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ExportStatementDefaultDeclarationDefaultKw;
+		readonly $type: TSKindId.ExportStatementDefaultDeclarationDefault;
 	};
-	exportStatementDefaultDeclarationDefaultKwValue<
+	exportStatementDefaultDeclarationDefaultValue<
 		T extends
 			| {
 					readonly $type: number;
@@ -3971,7 +3971,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ExportStatementDefaultDeclarationDefaultKwValue;
+		readonly $type: TSKindId.ExportStatementDefaultDeclarationDefaultValue;
 	};
 	variableDeclaratorPlain<
 		T extends
@@ -4005,7 +4005,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.VariableDeclaratorDefinite;
 	};
-	forDeclarationVarKind<
+	forDeclarationFunctionScoped<
 		T extends
 			| {
 					readonly $type: number;
@@ -4019,9 +4019,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ForDeclarationVarKind;
+		readonly $type: TSKindId.ForDeclarationFunctionScoped;
 	};
-	forDeclarationLetConstKind<
+	forDeclarationBlockScoped<
 		T extends
 			| {
 					readonly $type: number;
@@ -4035,9 +4035,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ForDeclarationLetConstKind;
+		readonly $type: TSKindId.ForDeclarationBlockScoped;
 	};
-	forDeclarationUsingKind<
+	forDeclarationDisposable<
 		T extends
 			| {
 					readonly $type: number;
@@ -4051,9 +4051,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ForDeclarationUsingKind;
+		readonly $type: TSKindId.ForDeclarationDisposable;
 	};
-	forInitializerLetConstKind<
+	forInitializerBlockScoped<
 		T extends
 			| {
 					readonly $type: number;
@@ -4067,9 +4067,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ForInitializerLetConstKind;
+		readonly $type: TSKindId.ForInitializerBlockScoped;
 	};
-	forInitializerVarKind<
+	forInitializerFunctionScoped<
 		T extends
 			| {
 					readonly $type: number;
@@ -4083,9 +4083,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ForInitializerVarKind;
+		readonly $type: TSKindId.ForInitializerFunctionScoped;
 	};
-	forInitializerUsingKind<
+	forInitializerDisposable<
 		T extends
 			| {
 					readonly $type: number;
@@ -4099,7 +4099,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ForInitializerUsingKind;
+		readonly $type: TSKindId.ForInitializerDisposable;
 	};
 	unionTypePrefix<
 		T extends
@@ -4568,7 +4568,7 @@ export interface IsGuards {
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.ExportStatement]>;
 		default: IsGuards['exportStatementDefault'];
-		equalsExport<
+		assignment<
 			T extends
 				| {
 						readonly $type: number;
@@ -4582,7 +4582,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ExportStatementEqualsExport;
+			readonly $type: TSKindId.ExportStatementAssignment;
 		};
 		namespaceExport<
 			T extends
@@ -4874,7 +4874,7 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.ImportSpecifierName;
 		};
-		as<
+		renamed<
 			T extends
 				| {
 						readonly $type: number;
@@ -4888,7 +4888,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ImportSpecifierAs;
+			readonly $type: TSKindId.ImportSpecifierRenamed;
 		};
 	};
 	readonly statement: {
@@ -6208,7 +6208,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.ForInitializer]>;
-		letConstKind<
+		blockScoped<
 			T extends
 				| {
 						readonly $type: number;
@@ -6222,9 +6222,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ForInitializerLetConstKind;
+			readonly $type: TSKindId.ForInitializerBlockScoped;
 		};
-		varKind<
+		functionScoped<
 			T extends
 				| {
 						readonly $type: number;
@@ -6238,9 +6238,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ForInitializerVarKind;
+			readonly $type: TSKindId.ForInitializerFunctionScoped;
 		};
-		usingKind<
+		disposable<
 			T extends
 				| {
 						readonly $type: number;
@@ -6254,7 +6254,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ForInitializerUsingKind;
+			readonly $type: TSKindId.ForInitializerDisposable;
 		};
 	};
 	readonly forDeclaration: {
@@ -6267,7 +6267,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.ForDeclaration]>;
-		varKind<
+		functionScoped<
 			T extends
 				| {
 						readonly $type: number;
@@ -6281,9 +6281,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ForDeclarationVarKind;
+			readonly $type: TSKindId.ForDeclarationFunctionScoped;
 		};
-		letConstKind<
+		blockScoped<
 			T extends
 				| {
 						readonly $type: number;
@@ -6297,9 +6297,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ForDeclarationLetConstKind;
+			readonly $type: TSKindId.ForDeclarationBlockScoped;
 		};
-		usingKind<
+		disposable<
 			T extends
 				| {
 						readonly $type: number;
@@ -6313,7 +6313,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ForDeclarationUsingKind;
+			readonly $type: TSKindId.ForDeclarationDisposable;
 		};
 	};
 	readonly numberBigint: {
@@ -6418,7 +6418,7 @@ export interface IsGuards {
 			> & {
 				readonly $type: TSKindId.ExportStatementDefaultFrom;
 			};
-			starFrom<
+			all<
 				T extends {
 					readonly $type: number;
 				}
@@ -6427,7 +6427,7 @@ export interface IsGuards {
 			): v is T & {
 				readonly $type: TSKindId.ExportStatementDefaultFrom;
 			};
-			nsFrom<
+			namespace<
 				T extends {
 					readonly $type: number;
 				}
@@ -6436,7 +6436,7 @@ export interface IsGuards {
 			): v is T & {
 				readonly $type: TSKindId.ExportStatementDefaultFrom;
 			};
-			clauseFrom<
+			named<
 				T extends {
 					readonly $type: number;
 				}
@@ -6463,7 +6463,7 @@ export interface IsGuards {
 			> & {
 				readonly $type: TSKindId.ExportStatementDefaultDeclaration;
 			};
-			readonly defaultKw: {
+			readonly default: {
 				<
 					T extends {
 						readonly $type: number;
@@ -7014,7 +7014,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		(kinds: ReadonlySet<number>) =>
 		(v: unknown): boolean =>
 			test(v, kinds);
-	const _kind_ExportStatementEqualsExport_guard = _g(TSKindId.ExportStatementEqualsExport);
+	const _kind_ExportStatementAssignment_guard = _g(TSKindId.ExportStatementAssignment);
 	const _kind_ExportStatementNamespaceExport_guard = _g(TSKindId.ExportStatementNamespaceExport);
 	const _kind_FunctionDeclaration_guard = _g(TSKindId.FunctionDeclaration);
 	const _kind_GeneratorFunctionDeclaration_guard = _g(TSKindId.GeneratorFunctionDeclaration);
@@ -7032,7 +7032,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AmbientDeclarationGlobal_guard = _g(TSKindId.AmbientDeclarationGlobal);
 	const _kind_AmbientDeclaration_guard = _g(TSKindId.AmbientDeclaration);
 	const _kind_ImportSpecifierName_guard = _g(TSKindId.ImportSpecifierName);
-	const _kind_ImportSpecifierAs_guard = _g(TSKindId.ImportSpecifierAs);
+	const _kind_ImportSpecifierRenamed_guard = _g(TSKindId.ImportSpecifierRenamed);
 	const _kind_ImportStatementClauseFrom_guard = _g(TSKindId.ImportStatementClauseFrom);
 	const _kind_ImportStatement_guard = _g(TSKindId.ImportStatement);
 	const _kind_DebuggerStatement_guard = _g(TSKindId.DebuggerStatement);
@@ -7102,26 +7102,24 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_EmptyMember_guard = _mg(TSKindId.EmptyMember);
 	const _kind_EnumBodyElementName_guard = _g(TSKindId.EnumBodyElementName);
 	const _kind_EnumAssignment_guard = _g(TSKindId.EnumAssignment);
-	const _kind_ForInitializerLetConstKind_guard = _g(TSKindId.ForInitializerLetConstKind);
-	const _kind_ForInitializerVarKind_guard = _g(TSKindId.ForInitializerVarKind);
-	const _kind_ForInitializerUsingKind_guard = _g(TSKindId.ForInitializerUsingKind);
-	const _kind_ForDeclarationVarKind_guard = _g(TSKindId.ForDeclarationVarKind);
-	const _kind_ForDeclarationLetConstKind_guard = _g(TSKindId.ForDeclarationLetConstKind);
-	const _kind_ForDeclarationUsingKind_guard = _g(TSKindId.ForDeclarationUsingKind);
+	const _kind_ForInitializerBlockScoped_guard = _g(TSKindId.ForInitializerBlockScoped);
+	const _kind_ForInitializerFunctionScoped_guard = _g(TSKindId.ForInitializerFunctionScoped);
+	const _kind_ForInitializerDisposable_guard = _g(TSKindId.ForInitializerDisposable);
+	const _kind_ForDeclarationFunctionScoped_guard = _g(TSKindId.ForDeclarationFunctionScoped);
+	const _kind_ForDeclarationBlockScoped_guard = _g(TSKindId.ForDeclarationBlockScoped);
+	const _kind_ForDeclarationDisposable_guard = _g(TSKindId.ForDeclarationDisposable);
 	const _kind_NumberBigintHex_guard = _g(TSKindId.NumberBigintHex);
 	const _kind_NumberBigintBinary_guard = _g(TSKindId.NumberBigintBinary);
 	const _kind_NumberBigintOctal_guard = _g(TSKindId.NumberBigintOctal);
 	const _kind_NumberBigintDecimal_guard = _g(TSKindId.NumberBigintDecimal);
-	const _kind_ExportStatementDefaultFromStarFrom_guard = _g(TSKindId.ExportStatementDefaultFromStarFrom);
+	const _kind_ExportStatementDefaultFromAll_guard = _g(TSKindId.ExportStatementDefaultFromAll);
 	const _kind_ExportStatementDefaultFrom_guard = _g(TSKindId.ExportStatementDefaultFrom);
-	const _kind_ExportStatementDefaultFromNsFrom_guard = _g(TSKindId.ExportStatementDefaultFromNsFrom);
-	const _kind_ExportStatementDefaultFromClauseFrom_guard = _g(TSKindId.ExportStatementDefaultFromClauseFrom);
-	const _kind_ExportStatementDefaultDeclarationDefaultKwValue_guard = _g(
-		TSKindId.ExportStatementDefaultDeclarationDefaultKwValue
+	const _kind_ExportStatementDefaultFromNamespace_guard = _g(TSKindId.ExportStatementDefaultFromNamespace);
+	const _kind_ExportStatementDefaultFromNamed_guard = _g(TSKindId.ExportStatementDefaultFromNamed);
+	const _kind_ExportStatementDefaultDeclarationDefaultValue_guard = _g(
+		TSKindId.ExportStatementDefaultDeclarationDefaultValue
 	);
-	const _kind_ExportStatementDefaultDeclarationDefaultKw_guard = _g(
-		TSKindId.ExportStatementDefaultDeclarationDefaultKw
-	);
+	const _kind_ExportStatementDefaultDeclarationDefault_guard = _g(TSKindId.ExportStatementDefaultDeclarationDefault);
 	const _kind_ExportStatementDefaultDeclaration_guard = _g(TSKindId.ExportStatementDefaultDeclaration);
 	const _kind_Program_guard = _g(TSKindId.Program);
 	const _kind_HashBangLine_guard = _g(TSKindId.HashBangLine);
@@ -7298,19 +7296,19 @@ export function guardsWith(test: KindTest): IsGuards {
 		nonNullExpression: _at(_kind_LhsExpression_guard, 'content', _kind_NonNullExpression_guard)
 	});
 	const _form_ExportStatementDefaultFrom_guard = _vg(_g(TSKindId.ExportStatementDefaultFrom), {
-		starFrom: _at(_kind_ExportStatementDefaultFrom_guard, 'content', _kind_ExportStatementDefaultFromStarFrom_guard),
-		nsFrom: _at(_kind_ExportStatementDefaultFrom_guard, 'content', _kind_ExportStatementDefaultFromNsFrom_guard),
-		clauseFrom: _at(_kind_ExportStatementDefaultFrom_guard, 'content', _kind_ExportStatementDefaultFromClauseFrom_guard)
+		all: _at(_kind_ExportStatementDefaultFrom_guard, 'content', _kind_ExportStatementDefaultFromAll_guard),
+		namespace: _at(_kind_ExportStatementDefaultFrom_guard, 'content', _kind_ExportStatementDefaultFromNamespace_guard),
+		named: _at(_kind_ExportStatementDefaultFrom_guard, 'content', _kind_ExportStatementDefaultFromNamed_guard)
 	});
 	const _form_ExportStatementDefaultDeclaration_guard = _vg(_g(TSKindId.ExportStatementDefaultDeclaration), {
-		defaultKw: _at(
+		default: _at(
 			_kind_ExportStatementDefaultDeclaration_guard,
 			'content',
-			_vg(_g(TSKindId.ExportStatementDefaultDeclarationDefaultKw), {
+			_vg(_g(TSKindId.ExportStatementDefaultDeclarationDefault), {
 				value: _at(
-					_kind_ExportStatementDefaultDeclarationDefaultKw_guard,
+					_kind_ExportStatementDefaultDeclarationDefault_guard,
 					'content',
-					_kind_ExportStatementDefaultDeclarationDefaultKwValue_guard
+					_kind_ExportStatementDefaultDeclarationDefaultValue_guard
 				)
 			})
 		)
@@ -7361,7 +7359,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	});
 	const _supertype_importSpecifier_guard = _vg(_mg(201), {
 		name: _kind_ImportSpecifierName_guard,
-		as: _kind_ImportSpecifierAs_guard
+		renamed: _kind_ImportSpecifierRenamed_guard
 	});
 	const _supertype_variableDeclarator_guard = _vg(_mg(208), {
 		plain: _kind_VariableDeclaratorPlain_guard,
@@ -7427,14 +7425,14 @@ export function guardsWith(test: KindTest): IsGuards {
 		assignment: _kind_EnumAssignment_guard
 	});
 	const _supertype_forInitializer_guard = _vg(_mg(385), {
-		letConstKind: _kind_ForInitializerLetConstKind_guard,
-		varKind: _kind_ForInitializerVarKind_guard,
-		usingKind: _kind_ForInitializerUsingKind_guard
+		blockScoped: _kind_ForInitializerBlockScoped_guard,
+		functionScoped: _kind_ForInitializerFunctionScoped_guard,
+		disposable: _kind_ForInitializerDisposable_guard
 	});
 	const _supertype_forDeclaration_guard = _vg(_mg(399), {
-		varKind: _kind_ForDeclarationVarKind_guard,
-		letConstKind: _kind_ForDeclarationLetConstKind_guard,
-		usingKind: _kind_ForDeclarationUsingKind_guard
+		functionScoped: _kind_ForDeclarationFunctionScoped_guard,
+		blockScoped: _kind_ForDeclarationBlockScoped_guard,
+		disposable: _kind_ForDeclarationDisposable_guard
 	});
 	const _supertype_numberBigint_guard = _vg(_mg(403), {
 		hex: _kind_NumberBigintHex_guard,
@@ -7448,7 +7446,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	});
 	const _supertype_exportStatement_guard = _vg(_mg(189), {
 		default: _supertype_exportStatementDefault_guard,
-		equalsExport: _kind_ExportStatementEqualsExport_guard,
+		assignment: _kind_ExportStatementAssignment_guard,
 		namespaceExport: _kind_ExportStatementNamespaceExport_guard
 	});
 	const _supertype_declaration_guard = _vg(_mg(194), {
@@ -7681,10 +7679,10 @@ export function guardsWith(test: KindTest): IsGuards {
 		importStatementClauseFrom: _kind_ImportStatementClauseFrom_guard,
 		yieldExpressionDelegate: _kind_YieldExpressionDelegate_guard,
 		importSpecifierName: _kind_ImportSpecifierName_guard,
-		importSpecifierAs: _kind_ImportSpecifierAs_guard,
+		importSpecifierRenamed: _kind_ImportSpecifierRenamed_guard,
 		parenthesizedExpressionTyped: _kind_ParenthesizedExpressionTyped_guard,
 		parenthesizedExpressionSequence: _kind_ParenthesizedExpressionSequence_guard,
-		exportStatementEqualsExport: _kind_ExportStatementEqualsExport_guard,
+		exportStatementAssignment: _kind_ExportStatementAssignment_guard,
 		exportStatementNamespaceExport: _kind_ExportStatementNamespaceExport_guard,
 		callExpressionCall: _kind_CallExpressionCall_guard,
 		callExpressionTemplateCall: _kind_CallExpressionTemplateCall_guard,
@@ -7698,19 +7696,19 @@ export function guardsWith(test: KindTest): IsGuards {
 		importClauseDefaultImport: _kind_ImportClauseDefaultImport_guard,
 		exportStatementDefaultFrom: _form_ExportStatementDefaultFrom_guard,
 		exportStatementDefaultDeclaration: _form_ExportStatementDefaultDeclaration_guard,
-		exportStatementDefaultFromStarFrom: _kind_ExportStatementDefaultFromStarFrom_guard,
-		exportStatementDefaultFromNsFrom: _kind_ExportStatementDefaultFromNsFrom_guard,
-		exportStatementDefaultFromClauseFrom: _kind_ExportStatementDefaultFromClauseFrom_guard,
-		exportStatementDefaultDeclarationDefaultKw: _kind_ExportStatementDefaultDeclarationDefaultKw_guard,
-		exportStatementDefaultDeclarationDefaultKwValue: _kind_ExportStatementDefaultDeclarationDefaultKwValue_guard,
+		exportStatementDefaultFromAll: _kind_ExportStatementDefaultFromAll_guard,
+		exportStatementDefaultFromNamespace: _kind_ExportStatementDefaultFromNamespace_guard,
+		exportStatementDefaultFromNamed: _kind_ExportStatementDefaultFromNamed_guard,
+		exportStatementDefaultDeclarationDefault: _kind_ExportStatementDefaultDeclarationDefault_guard,
+		exportStatementDefaultDeclarationDefaultValue: _kind_ExportStatementDefaultDeclarationDefaultValue_guard,
 		variableDeclaratorPlain: _kind_VariableDeclaratorPlain_guard,
 		variableDeclaratorDefinite: _kind_VariableDeclaratorDefinite_guard,
-		forDeclarationVarKind: _kind_ForDeclarationVarKind_guard,
-		forDeclarationLetConstKind: _kind_ForDeclarationLetConstKind_guard,
-		forDeclarationUsingKind: _kind_ForDeclarationUsingKind_guard,
-		forInitializerLetConstKind: _kind_ForInitializerLetConstKind_guard,
-		forInitializerVarKind: _kind_ForInitializerVarKind_guard,
-		forInitializerUsingKind: _kind_ForInitializerUsingKind_guard,
+		forDeclarationFunctionScoped: _kind_ForDeclarationFunctionScoped_guard,
+		forDeclarationBlockScoped: _kind_ForDeclarationBlockScoped_guard,
+		forDeclarationDisposable: _kind_ForDeclarationDisposable_guard,
+		forInitializerBlockScoped: _kind_ForInitializerBlockScoped_guard,
+		forInitializerFunctionScoped: _kind_ForInitializerFunctionScoped_guard,
+		forInitializerDisposable: _kind_ForInitializerDisposable_guard,
 		unionTypePrefix: _kind_UnionTypePrefix_guard,
 		intersectionTypePrefix: _kind_IntersectionTypePrefix_guard,
 		setterParameters: _kind_SetterParameters_guard,

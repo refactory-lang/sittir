@@ -606,8 +606,8 @@ export default grammar(enrich(base), wire({
 		public_field_definition_accessor_definite: { ...decoratorsOnLines(), '"!"/before': preference('tight') },
 		function_declaration: { 'terminator:': preference('blank') },
 		generator_function_declaration: { 'terminator:': preference('blank'), '"*"/before': preference('tight') },
-		for_declaration_let_const_kind: { 'terminator:': preference('blank') },
-		for_declaration_using_kind: { 'terminator:': preference('blank') },
+		for_declaration_block_scoped: { 'terminator:': preference('blank') },
+		for_declaration_disposable: { 'terminator:': preference('blank') },
 		class_body_member_method: { ...decoratorsOnLines(), 'terminator:': preference('blank') },
 		class_body_member_method_sig: { 'terminator:': preference('function_signature_automatic_semicolon') },
 		constraint: { 'operator:': preference('extends') },
@@ -895,7 +895,7 @@ export default grammar(enrich(base), wire({
 			'0/0': field('type_keyword')
 		},
 
-		import_specifier: [{ '0/0': field('type_keyword') }, { '1/0': variant('name'), '1/1': variant('as') }],
+		import_specifier: [{ '0/0': field('type_keyword') }, { '1/0': variant('name'), '1/1': variant('renamed') }],
 
 		_parameter_name: { '2/0': field('override') },
 
@@ -929,7 +929,7 @@ export default grammar(enrich(base), wire({
 		// opportunity but not a blocking bug.
 		export_statement: {
 			0: variant('default'),
-			1: variant('equals_export'),
+			1: variant('assignment'),
 			2: variant('namespace_export')
 		},
 
@@ -968,13 +968,13 @@ export default grammar(enrich(base), wire({
 		export_statement_default: {
 			0: variant('from'),
 			'0/1': field('type'),
-			'0/2/0': variant('star_from'),
-			'0/2/1': variant('ns_from'),
-			'0/2/2': variant('clause_from'),
+			'0/2/0': variant('all'),
+			'0/2/1': variant('namespace'),
+			'0/2/2': variant('named'),
 			'0/3': field('terminator'),
 			1: variant('declaration'),
 			'1/2/0': { type: 'SYMBOL', name: '_declaration_without_using' },
-			'1/2/1': variant('default_kw'),
+			'1/2/1': variant('default'),
 			'1/2/1/1/0': { type: 'SYMBOL', name: '_declaration_after_default' },
 			'1/2/1/1/1': variant('value')
 		},
@@ -989,12 +989,12 @@ export default grammar(enrich(base), wire({
 		array_type: { 0: field('element') },
 		type_parameter: { 3: field('default') },
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
-		export_statement_equals_export: { 3: field('terminator') },
+		export_statement_assignment: { 3: field('terminator') },
 
 
-		for_declaration: { 0: variant('var_kind'), 1: variant('let_const_kind'), 2: variant('using_kind') },
+		for_declaration: { 0: variant('function_scoped'), 1: variant('block_scoped'), 2: variant('disposable') },
 
-		_for_initializer: { 0: variant('let_const_kind'), 1: variant('var_kind'), 2: variant('using_kind') },
+		_for_initializer: { 0: variant('block_scoped'), 1: variant('function_scoped'), 2: variant('disposable') },
 		union_type: { 0: variant('list', { default: true }), 1: variant('prefix') },
 		intersection_type: { 0: variant('list', { default: true }), 1: variant('prefix') }
 	},
@@ -1010,7 +1010,7 @@ export default grammar(enrich(base), wire({
 		['member', 'template_call', 'type_arguments', 'new_callee', 'instantiation'],
 		[$.union_type_prefix, $.union_type_list],
 		[$.intersection_type_prefix, $.intersection_type_list],
-		[$.for_initializer_let_const_kind, $.primary_expression]
+		[$.for_initializer_block_scoped, $.primary_expression]
 	],
 	extras: ($, previous) => [...(previous ?? [])],
 	reserved: {

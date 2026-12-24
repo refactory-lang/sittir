@@ -456,9 +456,9 @@ const fn pair(holder: &'static str, token: &'static str, source: &'static str) -
 pub fn named_fixed_pairs(name: &str) -> &'static [NamedFixedPair] {
     const RUST: [NamedFixedPair; 7] = [
         pair("self_parameter", "self", "impl S { fn f(&self) {} }\n"),
-        pair("pointer_type_mut", "mutable_specifier", "type T = *mut u8;\n"),
-        pair("reference_expression_mut", "mutable_specifier", "fn f() { let x = &mut a; }\n"),
-        pair("reference_expression_raw_mut", "mutable_specifier", "fn f() { let x = &raw mut a; }\n"),
+        pair("pointer_type_mutable", "mutable_specifier", "type T = *mut u8;\n"),
+        pair("reference_expression_mutable", "mutable_specifier", "fn f() { let x = &mut a; }\n"),
+        pair("reference_expression_raw_mutable", "mutable_specifier", "fn f() { let x = &raw mut a; }\n"),
         pair("extern_crate_declaration", "crate", "extern crate a;\n"),
         pair("mut_pattern", "mutable_specifier", "fn f() { let g = move |mut e| e; }\n"),
         pair("receiver_parameter_declaration", "self", "impl S { fn f(self: Box<Self>) {} }\n"),

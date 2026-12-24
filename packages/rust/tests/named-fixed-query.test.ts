@@ -6,9 +6,9 @@ const GRAMMAR = rust;
 
 const PAIRS = [
 	{ name: 'self_parameter > self', holder: rust.kinds.SelfParameter, token: rust.kinds.Self, source: 'impl S { fn f(&self) {} }\n' },
-	{ name: 'pointer_type_mut > mutable_specifier', holder: rust.kinds.PointerTypeMut, token: rust.kinds.MutableSpecifier, source: 'type T = *mut u8;\n' },
-	{ name: 'reference_expression_mut > mutable_specifier', holder: rust.kinds.ReferenceExpressionMut, token: rust.kinds.MutableSpecifier, source: 'fn f() { let x = &mut a; }\n' },
-	{ name: 'reference_expression_raw_mut > mutable_specifier', holder: rust.kinds.ReferenceExpressionRawMut, token: rust.kinds.MutableSpecifier, source: 'fn f() { let x = &raw mut a; }\n' },
+	{ name: 'pointer_type_mutable > mutable_specifier', holder: rust.kinds.PointerTypeMutable, token: rust.kinds.MutableSpecifier, source: 'type T = *mut u8;\n' },
+	{ name: 'reference_expression_mutable > mutable_specifier', holder: rust.kinds.ReferenceExpressionMutable, token: rust.kinds.MutableSpecifier, source: 'fn f() { let x = &mut a; }\n' },
+	{ name: 'reference_expression_raw_mutable > mutable_specifier', holder: rust.kinds.ReferenceExpressionRawMutable, token: rust.kinds.MutableSpecifier, source: 'fn f() { let x = &raw mut a; }\n' },
 	{ name: 'extern_crate_declaration > crate', holder: rust.kinds.ExternCrateDeclaration, token: rust.kinds.Crate, source: 'extern crate a;\n' },
 	{ name: 'mut_pattern > mutable_specifier', holder: rust.kinds.MutPattern, token: rust.kinds.MutableSpecifier, source: 'fn f() { let g = move |mut e| e; }\n' },
 	{ name: 'receiver_parameter_declaration > self', holder: rust.kinds.ReceiverParameterDeclaration, token: rust.kinds.Self, source: 'impl S { fn f(self: Box<Self>) {} }\n' }

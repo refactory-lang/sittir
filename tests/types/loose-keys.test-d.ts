@@ -39,7 +39,7 @@ rsStrict.build.integerLiteralDecimal({ content: 1, sufix: 'u8' });
 rs.build.attribute.input({ path: 'x', valu: 'y' });
 declare const misspelled: { readonly $type: typeof rs.kinds.Block; readonly statments: readonly [] };
 // @ts-expect-error a polymorph form builder refuses a misspelled key inside a declared value
-rs.build.expressionStatement.withSemi(misspelled);
+rs.build.expressionStatement.terminated(misspelled);
 
 // @ts-expect-error a numeric key refuses the call
 rs.build.block({ statements: [], 123: 'dropped' });

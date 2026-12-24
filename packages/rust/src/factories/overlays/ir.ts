@@ -16,6 +16,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly attributeItem: Builders['buildAttributeItem'];
 	readonly innerAttributeItem: Builders['buildInnerAttributeItem'];
 	readonly attribute: Overlay.Routes<Builders>['attribute'];
+	readonly foreignModItem: Builders['buildForeignModItem'];
 	readonly declarationList: Builders['buildDeclarationList'];
 	readonly unionItem: Builders['buildUnionItem'];
 	readonly enumItem: Builders['buildEnumItem'];
@@ -158,26 +159,24 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly charLiteralEscapedHex: Builders['buildCharLiteralEscapedHex'];
 	readonly closureExpressionBlock: Builders['buildClosureExpressionBlock'];
 	readonly closureExpressionExpr: Builders['buildClosureExpressionExpr'];
-	readonly referenceExpressionRawConst: Builders['buildReferenceExpressionRawConst'];
-	readonly referenceExpressionRawMut: Builders['buildReferenceExpressionRawMut'];
-	readonly referenceExpressionMut: Builders['buildReferenceExpressionMut'];
+	readonly referenceExpressionRaw: Builders['buildReferenceExpressionRaw'];
+	readonly referenceExpressionRawMutable: Builders['buildReferenceExpressionRawMutable'];
+	readonly referenceExpressionMutable: Builders['buildReferenceExpressionMutable'];
 	readonly referenceExpressionBare: Builders['buildReferenceExpressionBare'];
-	readonly functionTypeTraitForm: Builders['buildFunctionTypeTraitForm'];
-	readonly functionTypeFnForm: Builders['buildFunctionTypeFnForm'];
+	readonly functionTypeTrait: Builders['buildFunctionTypeTrait'];
+	readonly functionTypePointer: Builders['buildFunctionTypePointer'];
 	readonly wherePredicateLifetime: Builders['buildWherePredicateLifetime'];
 	readonly wherePredicateTypeBound: Builders['buildWherePredicateTypeBound'];
 	readonly modItemExternal: Builders['buildModItemExternal'];
 	readonly modItemInline: Builders['buildModItemInline'];
-	readonly pointerTypeConst: Builders['buildPointerTypeConst'];
-	readonly pointerTypeMut: Builders['buildPointerTypeMut'];
+	readonly pointerTypeImmutable: Builders['buildPointerTypeImmutable'];
+	readonly pointerTypeMutable: Builders['buildPointerTypeMutable'];
 	readonly rangeExpressionBounded: Overlay.Routes<Builders>['rangeExpressionBounded'];
 	readonly rangeExpressionLowerBounded: Builders['buildRangeExpressionLowerBounded'];
 	readonly rangeExpressionUpperBounded: Builders['buildRangeExpressionUpperBounded'];
 	readonly rangeExpressionUnbounded: Builders['buildRangeExpressionUnbounded'];
-	readonly foreignModItemSemi: Builders['buildForeignModItemSemi'];
-	readonly foreignModItemBody: Builders['buildForeignModItemBody'];
-	readonly matchArmWithComma: Overlay.Routes<Builders>['matchArmWithComma'];
-	readonly matchArmBlockEnding: Overlay.Routes<Builders>['matchArmBlockEnding'];
+	readonly matchArmExpression: Overlay.Routes<Builders>['matchArmExpression'];
+	readonly matchArmBlock: Overlay.Routes<Builders>['matchArmBlock'];
 	readonly delimTokenTreeParen: Builders['buildDelimTokenTreeParen'];
 	readonly delimTokenTreeBracket: Builders['buildDelimTokenTreeBracket'];
 	readonly delimTokenTreeBrace: Builders['buildDelimTokenTreeBrace'];
@@ -189,7 +188,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly rangePatternUpperBounded: Overlay.Routes<Builders>['rangePatternUpperBounded'];
 	readonly rangePatternBounded: Overlay.Routes<Builders>['rangePatternBounded'];
 	readonly rangePatternLowerBounded: Builders['buildRangePatternLowerBounded'];
-	readonly structItemBrace: Builders['buildStructItemBrace'];
+	readonly structItemNamed: Builders['buildStructItemNamed'];
 	readonly structItemTuple: Builders['buildStructItemTuple'];
 	readonly structItemUnit: Builders['buildStructItemUnit'];
 	readonly parenthesizedTraitBound: Builders['buildParenthesizedTraitBound'];
@@ -216,7 +215,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly tokenTreePattern: Overlay.Routes<Builders>['tokenTreePattern'];
 	readonly tokenTree: Overlay.Routes<Builders>['tokenTree'];
 	readonly modItem: Overlay.Routes<Builders>['modItem'];
-	readonly foreignModItem: Overlay.Routes<Builders>['foreignModItem'];
 	readonly structItem: Overlay.Routes<Builders>['structItem'];
 	readonly wherePredicate: Overlay.Routes<Builders>['wherePredicate'];
 	readonly functionType: Overlay.Routes<Builders>['functionType'];
@@ -281,8 +279,8 @@ export interface Ir<Builders extends AnyBuilders> {
 
 export function builderNamespace<Builders extends AnyBuilders>($builders: Builders, $loose: boolean): Ir<Builders> {
 	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
-	const expressionStatement$withSemi: Overlay.Routes<Builders>['expressionStatement$withSemi'] =
-		K.expressionStatement$withSemi(F.buildExpressionStatement, $at('buildExpressionStatementWithSemi'));
+	const expressionStatement$terminated: Overlay.Routes<Builders>['expressionStatement$terminated'] =
+		K.expressionStatement$terminated(F.buildExpressionStatement, $at('buildExpressionStatementTerminated'));
 	const expressionStatement$unsafeBlock: Overlay.Routes<Builders>['expressionStatement$unsafeBlock'] =
 		K.expressionStatement$unsafeBlock(F.buildExpressionStatement, $at('buildUnsafeBlock'));
 	const expressionStatement$asyncBlock: Overlay.Routes<Builders>['expressionStatement$asyncBlock'] =
@@ -309,7 +307,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$constBlock(F.buildExpressionStatement, $at('buildConstBlock'));
 	const expressionStatement: Overlay.Routes<Builders>['expressionStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildExpressionStatement')), {
-			withSemi: expressionStatement$withSemi,
+			terminated: expressionStatement$terminated,
 			unsafeBlock: expressionStatement$unsafeBlock,
 			asyncBlock: expressionStatement$asyncBlock,
 			genBlock: expressionStatement$genBlock,
@@ -365,112 +363,125 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const typeParameters: Overlay.Routes<Builders>['typeParameters'] = $at('typeParameters$seated');
 	const useWildcard: Overlay.Routes<Builders>['useWildcard'] = $at('useWildcard$seated');
-	const visibilityModifierPubScopeInPath$self: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$self'] =
-		K.visibilityModifierPubScopeInPath$self($at('buildVisibilityModifierPubScopeInPath'), TSKindId.SelfModule);
-	const visibilityModifierPubScopeInPath$super: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$super'] =
-		K.visibilityModifierPubScopeInPath$super($at('buildVisibilityModifierPubScopeInPath'), TSKindId.Super);
-	const visibilityModifierPubScopeInPath$crate: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$crate'] =
-		K.visibilityModifierPubScopeInPath$crate($at('buildVisibilityModifierPubScopeInPath'), TSKindId.Crate);
-	const visibilityModifierPubScopeInPath$identifier: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$identifier'] =
-		K.visibilityModifierPubScopeInPath$identifier(F.buildVisibilityModifierPubScopeInPath, $at('buildIdentifier'));
-	const visibilityModifierPubScopeInPath$scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$scopedIdentifier'] =
-		K.visibilityModifierPubScopeInPath$scopedIdentifier(
-			F.buildVisibilityModifierPubScopeInPath,
+	const visibilityModifierPublicScopePath$self: Overlay.Routes<Builders>['visibilityModifierPublicScopePath$self'] =
+		K.visibilityModifierPublicScopePath$self($at('buildVisibilityModifierPublicScopePath'), TSKindId.SelfModule);
+	const visibilityModifierPublicScopePath$super: Overlay.Routes<Builders>['visibilityModifierPublicScopePath$super'] =
+		K.visibilityModifierPublicScopePath$super($at('buildVisibilityModifierPublicScopePath'), TSKindId.Super);
+	const visibilityModifierPublicScopePath$crate: Overlay.Routes<Builders>['visibilityModifierPublicScopePath$crate'] =
+		K.visibilityModifierPublicScopePath$crate($at('buildVisibilityModifierPublicScopePath'), TSKindId.Crate);
+	const visibilityModifierPublicScopePath$identifier: Overlay.Routes<Builders>['visibilityModifierPublicScopePath$identifier'] =
+		K.visibilityModifierPublicScopePath$identifier(F.buildVisibilityModifierPublicScopePath, $at('buildIdentifier'));
+	const visibilityModifierPublicScopePath$scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPublicScopePath$scopedIdentifier'] =
+		K.visibilityModifierPublicScopePath$scopedIdentifier(
+			F.buildVisibilityModifierPublicScopePath,
 			$at('buildQualifiedIdentifier')
 		);
-	const visibilityModifierPubScopeInPath: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath'] = Object.freeze({
-		self: visibilityModifierPubScopeInPath$self,
-		super: visibilityModifierPubScopeInPath$super,
-		crate: visibilityModifierPubScopeInPath$crate,
-		identifier: visibilityModifierPubScopeInPath$identifier,
-		scopedIdentifier: visibilityModifierPubScopeInPath$scopedIdentifier
-	} as const);
-	const visibilityModifierPubScope$self: Overlay.Routes<Builders>['visibilityModifierPubScope$self'] =
-		K.visibilityModifierPubScope$self($at('buildVisibilityModifierPubScope'), TSKindId.SelfModule);
-	const visibilityModifierPubScope$super: Overlay.Routes<Builders>['visibilityModifierPubScope$super'] =
-		K.visibilityModifierPubScope$super($at('buildVisibilityModifierPubScope'), TSKindId.Super);
-	const visibilityModifierPubScope$crate: Overlay.Routes<Builders>['visibilityModifierPubScope$crate'] =
-		K.visibilityModifierPubScope$crate($at('buildVisibilityModifierPubScope'), TSKindId.Crate);
-	const visibilityModifierPubScope$inPath: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath'] =
-		K.visibilityModifierPubScope$inPath(
-			F.buildVisibilityModifierPubScope,
-			$at('buildVisibilityModifierPubScopeInPath')
+	const visibilityModifierPublicScopePath: Overlay.Routes<Builders>['visibilityModifierPublicScopePath'] =
+		Object.freeze({
+			self: visibilityModifierPublicScopePath$self,
+			super: visibilityModifierPublicScopePath$super,
+			crate: visibilityModifierPublicScopePath$crate,
+			identifier: visibilityModifierPublicScopePath$identifier,
+			scopedIdentifier: visibilityModifierPublicScopePath$scopedIdentifier
+		} as const);
+	const visibilityModifierPublicScope$self: Overlay.Routes<Builders>['visibilityModifierPublicScope$self'] =
+		K.visibilityModifierPublicScope$self($at('buildVisibilityModifierPublicScope'), TSKindId.SelfModule);
+	const visibilityModifierPublicScope$super: Overlay.Routes<Builders>['visibilityModifierPublicScope$super'] =
+		K.visibilityModifierPublicScope$super($at('buildVisibilityModifierPublicScope'), TSKindId.Super);
+	const visibilityModifierPublicScope$crate: Overlay.Routes<Builders>['visibilityModifierPublicScope$crate'] =
+		K.visibilityModifierPublicScope$crate($at('buildVisibilityModifierPublicScope'), TSKindId.Crate);
+	const visibilityModifierPublicScope$path: Overlay.Routes<Builders>['visibilityModifierPublicScope$path'] =
+		K.visibilityModifierPublicScope$path(
+			F.buildVisibilityModifierPublicScope,
+			$at('buildVisibilityModifierPublicScopePath')
 		);
-	const visibilityModifierPubScope$inPath$self: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self'] =
-		K.visibilityModifierPubScope$inPath$self(F.buildVisibilityModifierPubScope, visibilityModifierPubScopeInPath.self);
-	const visibilityModifierPubScope$inPath$super: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$super'] =
-		K.visibilityModifierPubScope$inPath$super(
-			F.buildVisibilityModifierPubScope,
-			visibilityModifierPubScopeInPath.super
+	const visibilityModifierPublicScope$path$self: Overlay.Routes<Builders>['visibilityModifierPublicScope$path$self'] =
+		K.visibilityModifierPublicScope$path$self(
+			F.buildVisibilityModifierPublicScope,
+			visibilityModifierPublicScopePath.self
 		);
-	const visibilityModifierPubScope$inPath$crate: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$crate'] =
-		K.visibilityModifierPubScope$inPath$crate(
-			F.buildVisibilityModifierPubScope,
-			visibilityModifierPubScopeInPath.crate
+	const visibilityModifierPublicScope$path$super: Overlay.Routes<Builders>['visibilityModifierPublicScope$path$super'] =
+		K.visibilityModifierPublicScope$path$super(
+			F.buildVisibilityModifierPublicScope,
+			visibilityModifierPublicScopePath.super
 		);
-	const visibilityModifierPubScope$inPath$identifier: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$identifier'] =
-		K.visibilityModifierPubScope$inPath$identifier(
-			F.buildVisibilityModifierPubScope,
-			visibilityModifierPubScopeInPath.identifier
+	const visibilityModifierPublicScope$path$crate: Overlay.Routes<Builders>['visibilityModifierPublicScope$path$crate'] =
+		K.visibilityModifierPublicScope$path$crate(
+			F.buildVisibilityModifierPublicScope,
+			visibilityModifierPublicScopePath.crate
 		);
-	const visibilityModifierPubScope$inPath$scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$scopedIdentifier'] =
-		K.visibilityModifierPubScope$inPath$scopedIdentifier(
-			F.buildVisibilityModifierPubScope,
-			visibilityModifierPubScopeInPath.scopedIdentifier
+	const visibilityModifierPublicScope$path$identifier: Overlay.Routes<Builders>['visibilityModifierPublicScope$path$identifier'] =
+		K.visibilityModifierPublicScope$path$identifier(
+			F.buildVisibilityModifierPublicScope,
+			visibilityModifierPublicScopePath.identifier
 		);
-	const visibilityModifierPubScope: Overlay.Routes<Builders>['visibilityModifierPubScope'] = Object.freeze({
-		self: visibilityModifierPubScope$self,
-		super: visibilityModifierPubScope$super,
-		crate: visibilityModifierPubScope$crate,
-		inPath: Object.freeze(
-			Object.assign(visibilityModifierPubScope$inPath, {
-				self: visibilityModifierPubScope$inPath$self,
-				super: visibilityModifierPubScope$inPath$super,
-				crate: visibilityModifierPubScope$inPath$crate,
-				identifier: visibilityModifierPubScope$inPath$identifier,
-				scopedIdentifier: visibilityModifierPubScope$inPath$scopedIdentifier
+	const visibilityModifierPublicScope$path$scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPublicScope$path$scopedIdentifier'] =
+		K.visibilityModifierPublicScope$path$scopedIdentifier(
+			F.buildVisibilityModifierPublicScope,
+			visibilityModifierPublicScopePath.scopedIdentifier
+		);
+	const visibilityModifierPublicScope: Overlay.Routes<Builders>['visibilityModifierPublicScope'] = Object.freeze({
+		self: visibilityModifierPublicScope$self,
+		super: visibilityModifierPublicScope$super,
+		crate: visibilityModifierPublicScope$crate,
+		path: Object.freeze(
+			Object.assign(visibilityModifierPublicScope$path, {
+				self: visibilityModifierPublicScope$path$self,
+				super: visibilityModifierPublicScope$path$super,
+				crate: visibilityModifierPublicScope$path$crate,
+				identifier: visibilityModifierPublicScope$path$identifier,
+				scopedIdentifier: visibilityModifierPublicScope$path$scopedIdentifier
 			} as const)
 		)
 	} as const);
-	const visibilityModifierPub$scope: Overlay.Routes<Builders>['visibilityModifierPub$scope'] =
-		K.visibilityModifierPub$scope(F.buildVisibilityModifierPub, $at('buildVisibilityModifierPubScope'));
-	const visibilityModifierPub$scope$self: Overlay.Routes<Builders>['visibilityModifierPub$scope$self'] =
-		K.visibilityModifierPub$scope$self(F.buildVisibilityModifierPub, visibilityModifierPubScope.self);
-	const visibilityModifierPub$scope$super: Overlay.Routes<Builders>['visibilityModifierPub$scope$super'] =
-		K.visibilityModifierPub$scope$super(F.buildVisibilityModifierPub, visibilityModifierPubScope.super);
-	const visibilityModifierPub$scope$crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$crate'] =
-		K.visibilityModifierPub$scope$crate(F.buildVisibilityModifierPub, visibilityModifierPubScope.crate);
-	const visibilityModifierPub$scope$inPath: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath'] =
-		K.visibilityModifierPub$scope$inPath(F.buildVisibilityModifierPub, visibilityModifierPubScope.inPath);
-	const visibilityModifierPub$scope$inPath$self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'] =
-		K.visibilityModifierPub$scope$inPath$self(F.buildVisibilityModifierPub, visibilityModifierPubScope.inPath.self);
-	const visibilityModifierPub$scope$inPath$super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'] =
-		K.visibilityModifierPub$scope$inPath$super(F.buildVisibilityModifierPub, visibilityModifierPubScope.inPath.super);
-	const visibilityModifierPub$scope$inPath$crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'] =
-		K.visibilityModifierPub$scope$inPath$crate(F.buildVisibilityModifierPub, visibilityModifierPubScope.inPath.crate);
-	const visibilityModifierPub$scope$inPath$identifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier'] =
-		K.visibilityModifierPub$scope$inPath$identifier(
-			F.buildVisibilityModifierPub,
-			visibilityModifierPubScope.inPath.identifier
+	const visibilityModifierPublic$scope: Overlay.Routes<Builders>['visibilityModifierPublic$scope'] =
+		K.visibilityModifierPublic$scope(F.buildVisibilityModifierPublic, $at('buildVisibilityModifierPublicScope'));
+	const visibilityModifierPublic$scope$self: Overlay.Routes<Builders>['visibilityModifierPublic$scope$self'] =
+		K.visibilityModifierPublic$scope$self(F.buildVisibilityModifierPublic, visibilityModifierPublicScope.self);
+	const visibilityModifierPublic$scope$super: Overlay.Routes<Builders>['visibilityModifierPublic$scope$super'] =
+		K.visibilityModifierPublic$scope$super(F.buildVisibilityModifierPublic, visibilityModifierPublicScope.super);
+	const visibilityModifierPublic$scope$crate: Overlay.Routes<Builders>['visibilityModifierPublic$scope$crate'] =
+		K.visibilityModifierPublic$scope$crate(F.buildVisibilityModifierPublic, visibilityModifierPublicScope.crate);
+	const visibilityModifierPublic$scope$path: Overlay.Routes<Builders>['visibilityModifierPublic$scope$path'] =
+		K.visibilityModifierPublic$scope$path(F.buildVisibilityModifierPublic, visibilityModifierPublicScope.path);
+	const visibilityModifierPublic$scope$path$self: Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$self'] =
+		K.visibilityModifierPublic$scope$path$self(
+			F.buildVisibilityModifierPublic,
+			visibilityModifierPublicScope.path.self
 		);
-	const visibilityModifierPub$scope$inPath$scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$scopedIdentifier'] =
-		K.visibilityModifierPub$scope$inPath$scopedIdentifier(
-			F.buildVisibilityModifierPub,
-			visibilityModifierPubScope.inPath.scopedIdentifier
+	const visibilityModifierPublic$scope$path$super: Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$super'] =
+		K.visibilityModifierPublic$scope$path$super(
+			F.buildVisibilityModifierPublic,
+			visibilityModifierPublicScope.path.super
 		);
-	const visibilityModifierPub: Overlay.Routes<Builders>['visibilityModifierPub'] = Object.freeze({
+	const visibilityModifierPublic$scope$path$crate: Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$crate'] =
+		K.visibilityModifierPublic$scope$path$crate(
+			F.buildVisibilityModifierPublic,
+			visibilityModifierPublicScope.path.crate
+		);
+	const visibilityModifierPublic$scope$path$identifier: Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$identifier'] =
+		K.visibilityModifierPublic$scope$path$identifier(
+			F.buildVisibilityModifierPublic,
+			visibilityModifierPublicScope.path.identifier
+		);
+	const visibilityModifierPublic$scope$path$scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$scopedIdentifier'] =
+		K.visibilityModifierPublic$scope$path$scopedIdentifier(
+			F.buildVisibilityModifierPublic,
+			visibilityModifierPublicScope.path.scopedIdentifier
+		);
+	const visibilityModifierPublic: Overlay.Routes<Builders>['visibilityModifierPublic'] = Object.freeze({
 		scope: Object.freeze(
-			Object.assign(visibilityModifierPub$scope, {
-				self: visibilityModifierPub$scope$self,
-				super: visibilityModifierPub$scope$super,
-				crate: visibilityModifierPub$scope$crate,
-				inPath: Object.freeze(
-					Object.assign(visibilityModifierPub$scope$inPath, {
-						self: visibilityModifierPub$scope$inPath$self,
-						super: visibilityModifierPub$scope$inPath$super,
-						crate: visibilityModifierPub$scope$inPath$crate,
-						identifier: visibilityModifierPub$scope$inPath$identifier,
-						scopedIdentifier: visibilityModifierPub$scope$inPath$scopedIdentifier
+			Object.assign(visibilityModifierPublic$scope, {
+				self: visibilityModifierPublic$scope$self,
+				super: visibilityModifierPublic$scope$super,
+				crate: visibilityModifierPublic$scope$crate,
+				path: Object.freeze(
+					Object.assign(visibilityModifierPublic$scope$path, {
+						self: visibilityModifierPublic$scope$path$self,
+						super: visibilityModifierPublic$scope$path$super,
+						crate: visibilityModifierPublic$scope$path$crate,
+						identifier: visibilityModifierPublic$scope$path$identifier,
+						scopedIdentifier: visibilityModifierPublic$scope$path$scopedIdentifier
 					} as const)
 				)
 			} as const)
@@ -480,53 +491,53 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		$at('buildVisibilityModifier'),
 		TSKindId.CrateVisibilityModifier
 	);
-	const visibilityModifier$pub: Overlay.Routes<Builders>['visibilityModifier$pub'] = K.visibilityModifier$pub(
+	const visibilityModifier$public: Overlay.Routes<Builders>['visibilityModifier$public'] = K.visibilityModifier$public(
 		F.buildVisibilityModifier,
-		$at('buildVisibilityModifierPub')
+		$at('buildVisibilityModifierPublic')
 	);
-	const visibilityModifier$pub$scope: Overlay.Routes<Builders>['visibilityModifier$pub$scope'] =
-		K.visibilityModifier$pub$scope(F.buildVisibilityModifier, visibilityModifierPub.scope);
-	const visibilityModifier$pub$scope$self: Overlay.Routes<Builders>['visibilityModifier$pub$scope$self'] =
-		K.visibilityModifier$pub$scope$self(F.buildVisibilityModifier, visibilityModifierPub.scope.self);
-	const visibilityModifier$pub$scope$super: Overlay.Routes<Builders>['visibilityModifier$pub$scope$super'] =
-		K.visibilityModifier$pub$scope$super(F.buildVisibilityModifier, visibilityModifierPub.scope.super);
-	const visibilityModifier$pub$scope$crate: Overlay.Routes<Builders>['visibilityModifier$pub$scope$crate'] =
-		K.visibilityModifier$pub$scope$crate(F.buildVisibilityModifier, visibilityModifierPub.scope.crate);
-	const visibilityModifier$pub$scope$inPath: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath'] =
-		K.visibilityModifier$pub$scope$inPath(F.buildVisibilityModifier, visibilityModifierPub.scope.inPath);
-	const visibilityModifier$pub$scope$inPath$self: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$self'] =
-		K.visibilityModifier$pub$scope$inPath$self(F.buildVisibilityModifier, visibilityModifierPub.scope.inPath.self);
-	const visibilityModifier$pub$scope$inPath$super: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$super'] =
-		K.visibilityModifier$pub$scope$inPath$super(F.buildVisibilityModifier, visibilityModifierPub.scope.inPath.super);
-	const visibilityModifier$pub$scope$inPath$crate: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$crate'] =
-		K.visibilityModifier$pub$scope$inPath$crate(F.buildVisibilityModifier, visibilityModifierPub.scope.inPath.crate);
-	const visibilityModifier$pub$scope$inPath$identifier: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$identifier'] =
-		K.visibilityModifier$pub$scope$inPath$identifier(
+	const visibilityModifier$public$scope: Overlay.Routes<Builders>['visibilityModifier$public$scope'] =
+		K.visibilityModifier$public$scope(F.buildVisibilityModifier, visibilityModifierPublic.scope);
+	const visibilityModifier$public$scope$self: Overlay.Routes<Builders>['visibilityModifier$public$scope$self'] =
+		K.visibilityModifier$public$scope$self(F.buildVisibilityModifier, visibilityModifierPublic.scope.self);
+	const visibilityModifier$public$scope$super: Overlay.Routes<Builders>['visibilityModifier$public$scope$super'] =
+		K.visibilityModifier$public$scope$super(F.buildVisibilityModifier, visibilityModifierPublic.scope.super);
+	const visibilityModifier$public$scope$crate: Overlay.Routes<Builders>['visibilityModifier$public$scope$crate'] =
+		K.visibilityModifier$public$scope$crate(F.buildVisibilityModifier, visibilityModifierPublic.scope.crate);
+	const visibilityModifier$public$scope$path: Overlay.Routes<Builders>['visibilityModifier$public$scope$path'] =
+		K.visibilityModifier$public$scope$path(F.buildVisibilityModifier, visibilityModifierPublic.scope.path);
+	const visibilityModifier$public$scope$path$self: Overlay.Routes<Builders>['visibilityModifier$public$scope$path$self'] =
+		K.visibilityModifier$public$scope$path$self(F.buildVisibilityModifier, visibilityModifierPublic.scope.path.self);
+	const visibilityModifier$public$scope$path$super: Overlay.Routes<Builders>['visibilityModifier$public$scope$path$super'] =
+		K.visibilityModifier$public$scope$path$super(F.buildVisibilityModifier, visibilityModifierPublic.scope.path.super);
+	const visibilityModifier$public$scope$path$crate: Overlay.Routes<Builders>['visibilityModifier$public$scope$path$crate'] =
+		K.visibilityModifier$public$scope$path$crate(F.buildVisibilityModifier, visibilityModifierPublic.scope.path.crate);
+	const visibilityModifier$public$scope$path$identifier: Overlay.Routes<Builders>['visibilityModifier$public$scope$path$identifier'] =
+		K.visibilityModifier$public$scope$path$identifier(
 			F.buildVisibilityModifier,
-			visibilityModifierPub.scope.inPath.identifier
+			visibilityModifierPublic.scope.path.identifier
 		);
-	const visibilityModifier$pub$scope$inPath$scopedIdentifier: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$scopedIdentifier'] =
-		K.visibilityModifier$pub$scope$inPath$scopedIdentifier(
+	const visibilityModifier$public$scope$path$scopedIdentifier: Overlay.Routes<Builders>['visibilityModifier$public$scope$path$scopedIdentifier'] =
+		K.visibilityModifier$public$scope$path$scopedIdentifier(
 			F.buildVisibilityModifier,
-			visibilityModifierPub.scope.inPath.scopedIdentifier
+			visibilityModifierPublic.scope.path.scopedIdentifier
 		);
 	const visibilityModifier: Overlay.Routes<Builders>['visibilityModifier'] = Object.freeze(
 		Object.assign(delegate($at('buildVisibilityModifier')), {
 			crate: visibilityModifier$crate,
-			pub: Object.freeze(
-				Object.assign(visibilityModifier$pub, {
+			public: Object.freeze(
+				Object.assign(visibilityModifier$public, {
 					scope: Object.freeze(
-						Object.assign(visibilityModifier$pub$scope, {
-							self: visibilityModifier$pub$scope$self,
-							super: visibilityModifier$pub$scope$super,
-							crate: visibilityModifier$pub$scope$crate,
-							inPath: Object.freeze(
-								Object.assign(visibilityModifier$pub$scope$inPath, {
-									self: visibilityModifier$pub$scope$inPath$self,
-									super: visibilityModifier$pub$scope$inPath$super,
-									crate: visibilityModifier$pub$scope$inPath$crate,
-									identifier: visibilityModifier$pub$scope$inPath$identifier,
-									scopedIdentifier: visibilityModifier$pub$scope$inPath$scopedIdentifier
+						Object.assign(visibilityModifier$public$scope, {
+							self: visibilityModifier$public$scope$self,
+							super: visibilityModifier$public$scope$super,
+							crate: visibilityModifier$public$scope$crate,
+							path: Object.freeze(
+								Object.assign(visibilityModifier$public$scope$path, {
+									self: visibilityModifier$public$scope$path$self,
+									super: visibilityModifier$public$scope$path$super,
+									crate: visibilityModifier$public$scope$path$crate,
+									identifier: visibilityModifier$public$scope$path$identifier,
+									scopedIdentifier: visibilityModifier$public$scope$path$scopedIdentifier
 								} as const)
 							)
 						} as const)
@@ -611,8 +622,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			legacy: rangeExpressionBounded$legacy
 		} as const)
 	);
-	const matchArmWithComma: Overlay.Routes<Builders>['matchArmWithComma'] = $at('matchArmWithComma$seated');
-	const matchArmBlockEnding: Overlay.Routes<Builders>['matchArmBlockEnding'] = $at('matchArmBlockEnding$seated');
+	const matchArmExpression: Overlay.Routes<Builders>['matchArmExpression'] = $at('matchArmExpression$seated');
+	const matchArmBlock: Overlay.Routes<Builders>['matchArmBlock'] = $at('matchArmBlock$seated');
 	const macroDefinitionParen: Overlay.Routes<Builders>['macroDefinitionParen'] = $at('macroDefinitionParen$seated');
 	const macroDefinitionBracket: Overlay.Routes<Builders>['macroDefinitionBracket'] = $at(
 		'macroDefinitionBracket$seated'
@@ -685,12 +696,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		external: $at('buildModItemExternal'),
 		inline: $at('buildModItemInline')
 	} as const);
-	const foreignModItem: Overlay.Routes<Builders>['foreignModItem'] = Object.freeze({
-		semi: $at('buildForeignModItemSemi'),
-		body: $at('buildForeignModItemBody')
-	} as const);
 	const structItem: Overlay.Routes<Builders>['structItem'] = Object.freeze({
-		brace: $at('buildStructItemBrace'),
+		named: $at('buildStructItemNamed'),
 		tuple: $at('buildStructItemTuple'),
 		unit: $at('buildStructItemUnit')
 	} as const);
@@ -701,12 +708,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const functionType: Overlay.Routes<Builders>['functionType'] = Object.freeze({
-		traitForm: $at('buildFunctionTypeTraitForm'),
-		fnForm: $at('buildFunctionTypeFnForm')
+		trait: $at('buildFunctionTypeTrait'),
+		pointer: $at('buildFunctionTypePointer')
 	} as const);
 	const pointerType: Overlay.Routes<Builders>['pointerType'] = Object.freeze({
-		const: $at('buildPointerTypeConst'),
-		mut: $at('buildPointerTypeMut')
+		immutable: $at('buildPointerTypeImmutable'),
+		mutable: $at('buildPointerTypeMutable')
 	} as const);
 	const delimTokenTree: Overlay.Routes<Builders>['delimTokenTree'] = Object.freeze(
 		Object.assign(delegate($at('buildDelimTokenTreeParen')), {
@@ -722,9 +729,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		unbounded: $at('buildRangeExpressionUnbounded')
 	} as const);
 	const referenceExpression: Overlay.Routes<Builders>['referenceExpression'] = Object.freeze({
-		rawConst: $at('buildReferenceExpressionRawConst'),
-		rawMut: $at('buildReferenceExpressionRawMut'),
-		mut: $at('buildReferenceExpressionMut'),
+		raw: $at('buildReferenceExpressionRaw'),
+		rawMutable: $at('buildReferenceExpressionRawMutable'),
+		mutable: $at('buildReferenceExpressionMutable'),
 		bare: $at('buildReferenceExpressionBare')
 	} as const);
 	const arrayExpression: Overlay.Routes<Builders>['arrayExpression'] = Object.freeze(
@@ -734,8 +741,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const matchArm: Overlay.Routes<Builders>['matchArm'] = Object.freeze({
-		withComma: matchArmWithComma,
-		blockEnding: matchArmBlockEnding
+		expression: matchArmExpression,
+		block: matchArmBlock
 	} as const);
 	const closureExpression: Overlay.Routes<Builders>['closureExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildClosureExpressionExpr')), {
@@ -791,7 +798,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		attribute: $at('buildAttributeItem'),
 		innerAttribute: $at('buildInnerAttributeItem'),
 		mod: modItem,
-		foreignMod: foreignModItem,
+		foreignMod: $at('buildForeignModItem'),
 		struct: structItem,
 		union: $at('buildUnionItem'),
 		enum: $at('buildEnumItem'),
@@ -901,6 +908,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		attributeItem: $at('buildAttributeItem'),
 		innerAttributeItem: $at('buildInnerAttributeItem'),
 		attribute: attribute,
+		foreignModItem: $at('buildForeignModItem'),
 		declarationList: $at('buildDeclarationList'),
 		unionItem: $at('buildUnionItem'),
 		enumItem: $at('buildEnumItem'),
@@ -1043,26 +1051,24 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		charLiteralEscapedHex: $at('buildCharLiteralEscapedHex'),
 		closureExpressionBlock: $at('buildClosureExpressionBlock'),
 		closureExpressionExpr: $at('buildClosureExpressionExpr'),
-		referenceExpressionRawConst: $at('buildReferenceExpressionRawConst'),
-		referenceExpressionRawMut: $at('buildReferenceExpressionRawMut'),
-		referenceExpressionMut: $at('buildReferenceExpressionMut'),
+		referenceExpressionRaw: $at('buildReferenceExpressionRaw'),
+		referenceExpressionRawMutable: $at('buildReferenceExpressionRawMutable'),
+		referenceExpressionMutable: $at('buildReferenceExpressionMutable'),
 		referenceExpressionBare: $at('buildReferenceExpressionBare'),
-		functionTypeTraitForm: $at('buildFunctionTypeTraitForm'),
-		functionTypeFnForm: $at('buildFunctionTypeFnForm'),
+		functionTypeTrait: $at('buildFunctionTypeTrait'),
+		functionTypePointer: $at('buildFunctionTypePointer'),
 		wherePredicateLifetime: $at('buildWherePredicateLifetime'),
 		wherePredicateTypeBound: $at('buildWherePredicateTypeBound'),
 		modItemExternal: $at('buildModItemExternal'),
 		modItemInline: $at('buildModItemInline'),
-		pointerTypeConst: $at('buildPointerTypeConst'),
-		pointerTypeMut: $at('buildPointerTypeMut'),
+		pointerTypeImmutable: $at('buildPointerTypeImmutable'),
+		pointerTypeMutable: $at('buildPointerTypeMutable'),
 		rangeExpressionBounded: rangeExpressionBounded,
 		rangeExpressionLowerBounded: $at('buildRangeExpressionLowerBounded'),
 		rangeExpressionUpperBounded: $at('buildRangeExpressionUpperBounded'),
 		rangeExpressionUnbounded: $at('buildRangeExpressionUnbounded'),
-		foreignModItemSemi: $at('buildForeignModItemSemi'),
-		foreignModItemBody: $at('buildForeignModItemBody'),
-		matchArmWithComma: matchArmWithComma,
-		matchArmBlockEnding: matchArmBlockEnding,
+		matchArmExpression: matchArmExpression,
+		matchArmBlock: matchArmBlock,
 		delimTokenTreeParen: $at('buildDelimTokenTreeParen'),
 		delimTokenTreeBracket: $at('buildDelimTokenTreeBracket'),
 		delimTokenTreeBrace: $at('buildDelimTokenTreeBrace'),
@@ -1074,7 +1080,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		rangePatternUpperBounded: rangePatternUpperBounded,
 		rangePatternBounded: rangePatternBounded,
 		rangePatternLowerBounded: $at('buildRangePatternLowerBounded'),
-		structItemBrace: $at('buildStructItemBrace'),
+		structItemNamed: $at('buildStructItemNamed'),
 		structItemTuple: $at('buildStructItemTuple'),
 		structItemUnit: $at('buildStructItemUnit'),
 		parenthesizedTraitBound: $at('buildParenthesizedTraitBound'),
@@ -1101,7 +1107,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		tokenTreePattern: tokenTreePattern,
 		tokenTree: tokenTree,
 		modItem: modItem,
-		foreignModItem: foreignModItem,
 		structItem: structItem,
 		wherePredicate: wherePredicate,
 		functionType: functionType,
@@ -1163,7 +1168,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			attribute: $at('buildAttributeItem'),
 			innerAttribute: $at('buildInnerAttributeItem'),
 			mod: modItem,
-			foreignMod: foreignModItem,
+			foreignMod: $at('buildForeignModItem'),
 			struct: structItem,
 			union: $at('buildUnionItem'),
 			enum: $at('buildEnumItem'),

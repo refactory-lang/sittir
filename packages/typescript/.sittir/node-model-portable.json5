@@ -5031,6 +5031,31 @@
         "list": true
       }
     },
+    "export_statement_assignment": {
+      "vocab": "statement.export",
+      "read": [
+        {
+          "vocab": "statement.export",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "value",
+          "route": "slot",
+          "slot": "value",
+          "path": [
+            {
+              "owner": "export_statement_assignment",
+              "slot": "value"
+            }
+          ]
+        }
+      ]
+    },
     "export_statement_default_declaration": {
       "vocab": "statement.export",
       "read": [
@@ -5080,7 +5105,7 @@
           "route": "slot",
           "slot": "content",
           "except": [
-            "export_statement_default_declaration_default_kw"
+            "export_statement_default_declaration_default"
           ],
           "path": [
             {
@@ -5095,12 +5120,12 @@
           "via": [
             {
               "field": null,
-              "kind": "export_statement_default_declaration_default_kw",
+              "kind": "export_statement_default_declaration_default",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "export_statement_default_declaration_default_kw",
+          "parent": "export_statement_default_declaration_default",
           "slot": "content",
           "multiple": false,
           "path": [
@@ -5109,7 +5134,7 @@
               "slot": "content"
             },
             {
-              "owner": "export_statement_default_declaration_default_kw",
+              "owner": "export_statement_default_declaration_default",
               "slot": "content"
             }
           ]
@@ -5120,18 +5145,18 @@
           "via": [
             {
               "field": null,
-              "kind": "export_statement_default_declaration_default_kw_value",
+              "kind": "export_statement_default_declaration_default_value",
               "after": null,
               "anchor": null
             },
             {
               "field": null,
-              "kind": "export_statement_default_declaration_default_kw",
+              "kind": "export_statement_default_declaration_default",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "export_statement_default_declaration_default_kw_value",
+          "parent": "export_statement_default_declaration_default_value",
           "slot": "value",
           "multiple": false,
           "path": [
@@ -5140,23 +5165,23 @@
               "slot": "content"
             },
             {
-              "owner": "export_statement_default_declaration_default_kw",
+              "owner": "export_statement_default_declaration_default",
               "slot": "content"
             },
             {
-              "owner": "export_statement_default_declaration_default_kw_value",
+              "owner": "export_statement_default_declaration_default_value",
               "slot": "value"
             }
           ]
         }
       ]
     },
-    "export_statement_default_declaration_default_kw": {
+    "export_statement_default_declaration_default": {
       "container": {
         "slot": "content",
         "kinds": [
           "_declaration_after_default",
-          "export_statement_default_declaration_default_kw_value"
+          "export_statement_default_declaration_default_value"
         ],
         "terminals": [],
         "list": false
@@ -5214,12 +5239,12 @@
           "via": [
             {
               "field": null,
-              "kind": "export_statement_default_from_clause_from",
+              "kind": "export_statement_default_from_named",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "export_statement_default_from_clause_from",
+          "parent": "export_statement_default_from_named",
           "slot": "export_clause",
           "multiple": false,
           "path": [
@@ -5228,7 +5253,7 @@
               "slot": "content"
             },
             {
-              "owner": "export_statement_default_from_clause_from",
+              "owner": "export_statement_default_from_named",
               "slot": "export_clause"
             }
           ]
@@ -5239,12 +5264,12 @@
           "via": [
             {
               "field": null,
-              "kind": "export_statement_default_from_ns_from",
+              "kind": "export_statement_default_from_namespace",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "export_statement_default_from_ns_from",
+          "parent": "export_statement_default_from_namespace",
           "slot": "namespace_export",
           "multiple": false,
           "path": [
@@ -5253,7 +5278,7 @@
               "slot": "content"
             },
             {
-              "owner": "export_statement_default_from_ns_from",
+              "owner": "export_statement_default_from_namespace",
               "slot": "namespace_export"
             }
           ]
@@ -5264,12 +5289,12 @@
           "via": [
             {
               "field": null,
-              "kind": "export_statement_default_from_clause_from",
+              "kind": "export_statement_default_from_named",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "export_statement_default_from_clause_from",
+          "parent": "export_statement_default_from_named",
           "slot": "source",
           "multiple": false,
           "path": [
@@ -5278,7 +5303,7 @@
               "slot": "content"
             },
             {
-              "owner": "export_statement_default_from_clause_from",
+              "owner": "export_statement_default_from_named",
               "slot": "source"
             }
           ]
@@ -5289,12 +5314,12 @@
           "via": [
             {
               "field": null,
-              "kind": "export_statement_default_from_ns_from",
+              "kind": "export_statement_default_from_namespace",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "export_statement_default_from_ns_from",
+          "parent": "export_statement_default_from_namespace",
           "slot": "source",
           "multiple": false,
           "path": [
@@ -5303,7 +5328,7 @@
               "slot": "content"
             },
             {
-              "owner": "export_statement_default_from_ns_from",
+              "owner": "export_statement_default_from_namespace",
               "slot": "source"
             }
           ]
@@ -5314,12 +5339,12 @@
           "via": [
             {
               "field": null,
-              "kind": "export_statement_default_from_star_from",
+              "kind": "export_statement_default_from_all",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "export_statement_default_from_star_from",
+          "parent": "export_statement_default_from_all",
           "slot": "source",
           "multiple": false,
           "path": [
@@ -5328,14 +5353,14 @@
               "slot": "content"
             },
             {
-              "owner": "export_statement_default_from_star_from",
+              "owner": "export_statement_default_from_all",
               "slot": "source"
             }
           ]
         }
       ]
     },
-    "export_statement_default_from_star_from": {
+    "export_statement_default_from_all": {
       "container": {
         "slot": "source",
         "kinds": [
@@ -5344,31 +5369,6 @@
         "terminals": [],
         "list": false
       }
-    },
-    "export_statement_equals_export": {
-      "vocab": "statement.export",
-      "read": [
-        {
-          "vocab": "statement.export",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "value",
-          "route": "slot",
-          "slot": "value",
-          "path": [
-            {
-              "owner": "export_statement_equals_export",
-              "slot": "value"
-            }
-          ]
-        }
-      ]
     },
     "export_statement_namespace_export": {
       "vocab": "statement.export",
@@ -5544,7 +5544,7 @@
         }
       ]
     },
-    "for_declaration_let_const_kind": {
+    "for_declaration_block_scoped": {
       "vocab": "declaration.variable",
       "read": [
         {
@@ -5622,14 +5622,14 @@
           "slot": "declarators",
           "path": [
             {
-              "owner": "for_declaration_let_const_kind",
+              "owner": "for_declaration_block_scoped",
               "slot": "declarators"
             }
           ]
         }
       ]
     },
-    "for_declaration_using_kind": {
+    "for_declaration_disposable": {
       "vocab": "declaration.variable",
       "read": [
         {
@@ -5647,7 +5647,7 @@
           "slot": "declarators",
           "path": [
             {
-              "owner": "for_declaration_using_kind",
+              "owner": "for_declaration_disposable",
               "slot": "declarators"
             }
           ]
@@ -5659,7 +5659,7 @@
           "token": "await",
           "path": [
             {
-              "owner": "for_declaration_using_kind",
+              "owner": "for_declaration_disposable",
               "slot": "async"
             }
           ],
@@ -5676,7 +5676,7 @@
         }
       ]
     },
-    "for_declaration_var_kind": {
+    "for_declaration_function_scoped": {
       "vocab": "declaration.variable.reassignable.function_scoped",
       "read": [
         {
@@ -5694,7 +5694,7 @@
           "slot": "declarators",
           "path": [
             {
-              "owner": "for_declaration_var_kind",
+              "owner": "for_declaration_function_scoped",
               "slot": "declarators"
             }
           ]
@@ -5847,7 +5847,7 @@
         }
       ]
     },
-    "for_initializer_let_const_kind": {
+    "for_initializer_block_scoped": {
       "vocab": "declaration.variable",
       "read": [
         {
@@ -5925,14 +5925,14 @@
           "slot": "declarators",
           "path": [
             {
-              "owner": "for_initializer_let_const_kind",
+              "owner": "for_initializer_block_scoped",
               "slot": "declarators"
             }
           ]
         }
       ]
     },
-    "for_initializer_using_kind": {
+    "for_initializer_disposable": {
       "vocab": "declaration.variable",
       "read": [
         {
@@ -5950,7 +5950,7 @@
           "slot": "declarators",
           "path": [
             {
-              "owner": "for_initializer_using_kind",
+              "owner": "for_initializer_disposable",
               "slot": "declarators"
             }
           ]
@@ -5962,7 +5962,7 @@
           "token": "await",
           "path": [
             {
-              "owner": "for_initializer_using_kind",
+              "owner": "for_initializer_disposable",
               "slot": "async"
             }
           ],
@@ -5979,7 +5979,7 @@
         }
       ]
     },
-    "for_initializer_var_kind": {
+    "for_initializer_function_scoped": {
       "vocab": "declaration.variable.reassignable.function_scoped",
       "read": [
         {
@@ -5997,7 +5997,7 @@
           "slot": "declarators",
           "path": [
             {
-              "owner": "for_initializer_var_kind",
+              "owner": "for_initializer_function_scoped",
               "slot": "declarators"
             }
           ]
@@ -7861,55 +7861,6 @@
         "list": false
       }
     },
-    "import_specifier_as": {
-      "vocab": "declaration.import.specifier",
-      "read": [
-        {
-          "vocab": "declaration.import.specifier",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "export",
-          "route": "slot",
-          "slot": "export",
-          "path": [
-            {
-              "owner": "import_specifier_as",
-              "slot": "export"
-            }
-          ]
-        },
-        {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "import_specifier_as",
-              "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "typeOnly",
-          "route": "presence",
-          "via": [],
-          "token": "type",
-          "path": [
-            {
-              "owner": "import_specifier_as",
-              "slot": "type_only"
-            }
-          ],
-          "modifier": true
-        }
-      ]
-    },
     "import_specifier_name": {
       "vocab": "declaration.import.specifier",
       "read": [
@@ -7941,6 +7892,55 @@
           "path": [
             {
               "owner": "import_specifier_name",
+              "slot": "type_only"
+            }
+          ],
+          "modifier": true
+        }
+      ]
+    },
+    "import_specifier_renamed": {
+      "vocab": "declaration.import.specifier",
+      "read": [
+        {
+          "vocab": "declaration.import.specifier",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "export",
+          "route": "slot",
+          "slot": "export",
+          "path": [
+            {
+              "owner": "import_specifier_renamed",
+              "slot": "export"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "import_specifier_renamed",
+              "slot": "name"
+            }
+          ]
+        },
+        {
+          "name": "typeOnly",
+          "route": "presence",
+          "via": [],
+          "token": "type",
+          "path": [
+            {
+              "owner": "import_specifier_renamed",
               "slot": "type_only"
             }
           ],

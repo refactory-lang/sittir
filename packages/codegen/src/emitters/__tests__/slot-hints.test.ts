@@ -52,7 +52,7 @@ describe('__slotHints__', () => {
 	});
 	it('a slot holding two kinds that each build from items stamps no list slot, as neither is the one its items build', () => {
 		for (const [grammar, kind, slot] of [
-			['typescript', 'ForDeclarationVarKind', 'declarators'],
+			['typescript', 'ForDeclarationFunctionScoped', 'declarators'],
 			['regex', 'NonCapturingGroup', 'pattern']
 		] as const) {
 			const block = interfaceBlock(typesOf(grammar), kind).replace(/\s+/g, ' ');

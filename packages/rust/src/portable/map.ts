@@ -14314,7 +14314,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.import.public.parent'>
 				| V.Read<RustMap, 'statement.import.public.restricted'>
 				| ';';
-			readonly $forms: V.Form<'extern', 'statements'> | V.Form<'extern' | 'statements'>;
+			readonly $forms: V.Form<'extern' | 'statements'>;
 		};
 		readonly 'declaration.module.private': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -36388,7 +36388,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'clause.bounds.higher_ranked': TSKindId.HigherRankedTraitBound;
 			readonly 'clause.bounds.removed': TSKindId.RemovedTraitBound;
 			readonly 'clause.bounds.use': TSKindId.UseBounds;
-			readonly 'clause.case.match': TSKindId.LastMatchArm | TSKindId.MatchArmBlockEnding | TSKindId.MatchArmWithComma;
+			readonly 'clause.case.match': TSKindId.LastMatchArm | TSKindId.MatchArmBlock | TSKindId.MatchArmExpression;
 			readonly 'clause.import.list': TSKindId.UseList;
 			readonly 'clause.import.list.scoped': TSKindId.ScopedUseList;
 			readonly 'clause.import.wildcard': TSKindId.UseWildcard;
@@ -36486,7 +36486,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.member.method.static.public.parent': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.static.public.restricted': TSKindId.MethodDeclaration;
 			readonly 'declaration.module': TSKindId.ModItemExternal | TSKindId.ModItemInline;
-			readonly 'declaration.module.foreign': TSKindId.ForeignModItemBody | TSKindId.ForeignModItemSemi;
+			readonly 'declaration.module.foreign': TSKindId.ForeignModItem;
 			readonly 'declaration.module.private': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 			readonly 'declaration.module.public': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 			readonly 'declaration.module.public.internal': TSKindId.ModItemExternal | TSKindId.ModItemInline;
@@ -36510,12 +36510,12 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.type.interface.trait.public.internal': TSKindId.TraitItem;
 			readonly 'declaration.type.interface.trait.public.parent': TSKindId.TraitItem;
 			readonly 'declaration.type.interface.trait.public.restricted': TSKindId.TraitItem;
-			readonly 'declaration.type.struct': TSKindId.StructItemBrace;
-			readonly 'declaration.type.struct.private': TSKindId.StructItemBrace;
-			readonly 'declaration.type.struct.public': TSKindId.StructItemBrace;
-			readonly 'declaration.type.struct.public.internal': TSKindId.StructItemBrace;
-			readonly 'declaration.type.struct.public.parent': TSKindId.StructItemBrace;
-			readonly 'declaration.type.struct.public.restricted': TSKindId.StructItemBrace;
+			readonly 'declaration.type.struct': TSKindId.StructItemNamed;
+			readonly 'declaration.type.struct.private': TSKindId.StructItemNamed;
+			readonly 'declaration.type.struct.public': TSKindId.StructItemNamed;
+			readonly 'declaration.type.struct.public.internal': TSKindId.StructItemNamed;
+			readonly 'declaration.type.struct.public.parent': TSKindId.StructItemNamed;
+			readonly 'declaration.type.struct.public.restricted': TSKindId.StructItemNamed;
 			readonly 'declaration.type.struct.tuple': TSKindId.StructItemTuple;
 			readonly 'declaration.type.struct.tuple.private': TSKindId.StructItemTuple;
 			readonly 'declaration.type.struct.tuple.public': TSKindId.StructItemTuple;
@@ -36610,9 +36610,9 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'expression.range.inclusive.legacy': TSKindId.RangeExpressionBounded;
 			readonly 'expression.reference':
 				| TSKindId.ReferenceExpressionBare
-				| TSKindId.ReferenceExpressionMut
-				| TSKindId.ReferenceExpressionRawConst
-				| TSKindId.ReferenceExpressionRawMut;
+				| TSKindId.ReferenceExpressionMutable
+				| TSKindId.ReferenceExpressionRaw
+				| TSKindId.ReferenceExpressionRawMutable;
 			readonly 'expression.subscript': TSKindId.IndexExpression;
 			readonly 'expression.unary.deref': TSKindId.UnaryExpression;
 			readonly 'expression.unary.negation': TSKindId.UnaryExpression;
@@ -36679,11 +36679,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'macro.token_tree.bracket': TSKindId.BracketTokenTreeMacro;
 			readonly 'macro.token_tree.paren': TSKindId.ParenTokenTreeMacro;
 			readonly 'modifier.extern': TSKindId.ExternModifier;
-			readonly 'modifier.visibility.private': TSKindId.VisibilityModifierPub;
-			readonly 'modifier.visibility.public': TSKindId.VisibilityModifierPub;
-			readonly 'modifier.visibility.public.internal': TSKindId.CrateVisibilityModifier | TSKindId.VisibilityModifierPub;
-			readonly 'modifier.visibility.public.parent': TSKindId.VisibilityModifierPub;
-			readonly 'modifier.visibility.public.restricted': TSKindId.VisibilityModifierPub;
+			readonly 'modifier.visibility.private': TSKindId.VisibilityModifierPublic;
+			readonly 'modifier.visibility.public': TSKindId.VisibilityModifierPublic;
+			readonly 'modifier.visibility.public.internal':
+				| TSKindId.CrateVisibilityModifier
+				| TSKindId.VisibilityModifierPublic;
+			readonly 'modifier.visibility.public.parent': TSKindId.VisibilityModifierPublic;
+			readonly 'modifier.visibility.public.restricted': TSKindId.VisibilityModifierPublic;
 			readonly 'pattern.declaration.variable': TSKindId.CapturedPattern | TSKindId.MutPattern | TSKindId.RefPattern;
 			readonly 'pattern.element.struct.base': TSKindId.RemainingFieldPattern;
 			readonly 'pattern.element.struct.field': TSKindId.FieldPatternNamed | TSKindId.FieldPatternShorthand;
@@ -36731,12 +36733,12 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'type.expression.collection.list': TSKindId.SliceType;
 			readonly 'type.expression.collection.list.sized': TSKindId.ArrayType;
 			readonly 'type.expression.collection.tuple': TSKindId.TupleType;
-			readonly 'type.expression.function': TSKindId.FunctionTypeFnForm | TSKindId.FunctionTypeTraitForm;
+			readonly 'type.expression.function': TSKindId.FunctionTypePointer | TSKindId.FunctionTypeTrait;
 			readonly 'type.expression.instantiation': TSKindId.GenericType;
 			readonly 'type.expression.instantiation.turbofish': TSKindId.GenericTypeWithTurbofish;
 			readonly 'type.expression.parenthesized': TSKindId.ParenthesizedTraitBound | TSKindId.ParenthesizedType;
 			readonly 'type.expression.reference': TSKindId.ReferenceType;
-			readonly 'type.expression.reference.raw': TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;
+			readonly 'type.expression.reference.raw': TSKindId.PointerTypeImmutable | TSKindId.PointerTypeMutable;
 			readonly 'type.expression.unit': TSKindId.UnitType;
 			readonly 'type.primitive.boolean': TSKindId.BoolKeyword;
 			readonly 'type.primitive.character': TSKindId.CharKeyword;

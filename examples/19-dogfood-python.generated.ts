@@ -26,13 +26,13 @@ export function rebuildPython4spaceGenerated() {
 				type: py.build.type(py.build.identifier("str")),
 			})),
 			returnType: py.build.type(py.kinds.None),
-			body: py.build.suiteBlock(py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+			body: py.build.suiteBlock(py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 				name: py.build.attribute({
 					object: py.build.identifier("self"),
 					property: py.build.identifier("user_id"),
 				}),
 				value: py.build.identifier("user_id"),
-			}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+			}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentUntyped({
 				name: py.build.attribute({
 					object: py.build.identifier("self"),
 					property: py.build.identifier("name"),

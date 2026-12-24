@@ -408,7 +408,7 @@ describe('checkRegression', () => {
 		const base = baseline();
 		base.grammars.python!.parityFixtures.leftOutByKind = { assignment: 3 };
 		const head = clone(base);
-		head.grammars.python!.parityFixtures.leftOutByKind = { assignment_eq: 3 };
+		head.grammars.python!.parityFixtures.leftOutByKind = { assignment_untyped: 3 };
 		const verdict = checkRegression(base, head);
 		expect(verdict.ok).toBe(true);
 	});

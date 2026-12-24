@@ -51,8 +51,8 @@ const FAMILIES: Readonly<Record<Grammar, readonly (readonly [kind: string, path:
 	typescript: [
 		['augmented_assignment_expression', 'expression.assignment.compound', 15, 15],
 		['binary_expression_default', 'expression.binary', 24, 24],
-		['for_declaration_let_const_kind', 'declaration.variable', 2, 2],
-		['for_initializer_let_const_kind', 'declaration.variable', 2, 2],
+		['for_declaration_block_scoped', 'declaration.variable', 2, 2],
+		['for_initializer_block_scoped', 'declaration.variable', 2, 2],
 		['lexical_declaration', 'declaration.variable', 2, 2],
 		['unary_expression', 'expression.unary', 7, 7],
 		['update_expression_postfix', 'expression.update', 2, 2],

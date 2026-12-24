@@ -12,19 +12,19 @@ const structPattern = { $type: rs.kinds.StructPattern, type: 'T' } as const;
 
 describe('a visible wrapper seated on its parent', () => {
 	it('takes the wrapped pattern where the arm takes the wrapper', () => {
-		expect(rs.build.matchArm.withComma({ pattern: structPattern, body: rs.build.block({}) }).$render()).toBe('T {} => {},');
-		expect(rs.build.matchArm.blockEnding({ pattern: structPattern, body: rs.build.block({}) }).$render()).toBe('T {} => {}');
+		expect(rs.build.matchArm.expression({ pattern: structPattern, body: rs.build.block({}) }).$render()).toBe('T {} => {},');
+		expect(rs.build.matchArm.block({ pattern: structPattern, body: rs.build.block({}) }).$render()).toBe('T {} => {}');
 		expect(rs.build.lastMatchArm({ pattern: structPattern, body: rs.build.block({}) }).$render()).toBe('T {} => {}');
 	});
 
 	it('takes the wrapper own condition beside the pattern', () => {
-		expect(rs.build.matchArm.withComma({ pattern: 'x', condition: rs.build.identifier('c'), body: rs.build.block({}) }).$render()).toBe(
+		expect(rs.build.matchArm.expression({ pattern: 'x', condition: rs.build.identifier('c'), body: rs.build.block({}) }).$render()).toBe(
 			'x if c => {},'
 		);
 	});
 
 	it('builds the strict spelling', () => {
-		const arm = rsStrict.build.matchArm.withComma({
+		const arm = rsStrict.build.matchArm.expression({
 			pattern: rsStrict.build.structPattern({ type: rsStrict.build.identifier('T') }),
 			body: rsStrict.build.block({})
 		});
@@ -32,8 +32,8 @@ describe('a visible wrapper seated on its parent', () => {
 	});
 
 	it('still builds the hand-spelled wrapper, as a config and as a built node', () => {
-		const config = rs.build.matchArm.withComma({ match: { pattern: structPattern }, body: rs.build.block({}) });
-		const built = rsStrict.build.matchArm.withComma({
+		const config = rs.build.matchArm.expression({ match: { pattern: structPattern }, body: rs.build.block({}) });
+		const built = rsStrict.build.matchArm.expression({
 			match: rsStrict.build.matchPattern({ pattern: rsStrict.build.structPattern({ type: rsStrict.build.identifier('T') }) }),
 			body: rsStrict.build.block({})
 		});
@@ -49,6 +49,6 @@ describe('a visible wrapper seated on its parent', () => {
 			.filter((n) => n.slots?.some((s) => s.values.some((v) => v.seat?.kind === 'match_pattern' && v.seat.shape === 'flatten')))
 			.map((n) => n.kind)
 			.sort();
-		expect(seated).toEqual(['last_match_arm', 'match_arm_block_ending', 'match_arm_with_comma']);
+		expect(seated).toEqual(['last_match_arm', 'match_arm_block', 'match_arm_expression']);
 	});
 });

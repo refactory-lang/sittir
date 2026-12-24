@@ -9,7 +9,7 @@ export function rebuildListSeatConfigsRustLoose() {
 			name: "main",
 			parameters: rs.build.parameters(),
 			body: rs.build.block({
-				statements: [rs.build.expressionStatement.withSemi(rs.build.callExpression({
+				statements: [rs.build.expressionStatement.terminated(rs.build.callExpression({
 					function: "call",
 					arguments: [{
 						$type: rs.kinds.Argument,

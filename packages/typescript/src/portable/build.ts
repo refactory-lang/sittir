@@ -17188,8 +17188,8 @@ const declaration_import_specifier$416_name = (value: declaration_import_specifi
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, slotWords1, 'ImportSpecifierAs.name'));
-		return b.identifier(admittedWord(value, slotWords1, 'ImportSpecifierAs.name'));
+			return b.identifier(admittedWord(value, slotWords1, 'ImportSpecifierRenamed.name'));
+		return b.identifier(admittedWord(value, slotWords1, 'ImportSpecifierRenamed.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -17200,7 +17200,7 @@ const declaration_import_specifier$416_name = (value: declaration_import_specifi
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords1, 'ImportSpecifierAs.name'));
+			return identifier$1(admittedStructure(value, slotWords1, 'ImportSpecifierRenamed.name'));
 		default:
 			return unbuilt('declaration.import.specifier.name', value);
 	}
@@ -147571,8 +147571,8 @@ const statement_export$420_value = (value: statement_export$Slots['value']) => {
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, slotWords0, 'ExportStatementEqualsExport.value'));
-				return b.identifier(admittedWord(value, slotWords0, 'ExportStatementEqualsExport.value'));
+					return b.identifier(admittedWord(value, slotWords0, 'ExportStatementAssignment.value'));
+				return b.identifier(admittedWord(value, slotWords0, 'ExportStatementAssignment.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -147838,7 +147838,7 @@ const statement_export$420_value = (value: statement_export$Slots['value']) => {
 		case 'expression.yield.delegate':
 			return expression_yield_delegate$235(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, slotWords0, 'ExportStatementEqualsExport.value'));
+			return identifier$1(admittedStructure(value, slotWords0, 'ExportStatementAssignment.value'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$280(value);
@@ -148242,8 +148242,8 @@ const statement_export_default$433_value = (value: statement_export_default$Slot
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, slotWords0, 'ExportStatementDefaultDeclarationDefaultKwValue.value'));
-				return b.identifier(admittedWord(value, slotWords0, 'ExportStatementDefaultDeclarationDefaultKwValue.value'));
+					return b.identifier(admittedWord(value, slotWords0, 'ExportStatementDefaultDeclarationDefaultValue.value'));
+				return b.identifier(admittedWord(value, slotWords0, 'ExportStatementDefaultDeclarationDefaultValue.value'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -148509,9 +148509,7 @@ const statement_export_default$433_value = (value: statement_export_default$Slot
 		case 'expression.yield.delegate':
 			return expression_yield_delegate$235(value);
 		case 'identifier':
-			return identifier$1(
-				admittedStructure(value, slotWords0, 'ExportStatementDefaultDeclarationDefaultKwValue.value')
-			);
+			return identifier$1(admittedStructure(value, slotWords0, 'ExportStatementDefaultDeclarationDefaultValue.value'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$280(value);
@@ -169087,10 +169085,10 @@ const declaration_import_specifier$415 = (
 };
 const declaration_import_specifier$416 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.specifier', 'specifier'>
-): ReturnType<typeof b.importSpecifierAs> => {
+): ReturnType<typeof b.importSpecifierRenamed> => {
 	const unroutedSlot = unroutedIn(input, ['export', 'name']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.import.specifier', unroutedSlot);
-	return b.importSpecifierAs({
+	return b.importSpecifierRenamed({
 		export:
 			input.export === undefined
 				? missing('declaration.import.specifier.export')
@@ -173582,13 +173580,13 @@ const declaration_variable$440 = (
 };
 const declaration_variable$445 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$445$Slots>
-): ReturnType<typeof b.forDeclarationUsingKind> => {
+): ReturnType<typeof b.forDeclarationDisposable> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	const declarators$only = declaration_variable$445_declarators$only(input.declarators);
 	if (declarators$only !== undefined)
-		return b.forDeclarationUsingKind({
+		return b.forDeclarationDisposable({
 			declarators: declarators$only,
 			async: (input.$modifiers ?? []).includes('async')
 		});
@@ -173596,11 +173594,11 @@ const declaration_variable$445 = (
 };
 const declaration_variable$448 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$448$Slots>
-): ReturnType<typeof b.forInitializerUsingKind> => {
+): ReturnType<typeof b.forInitializerDisposable> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
-	return b.forInitializerUsingKind({
+	return b.forInitializerDisposable({
 		declarators: atLeast(
 			'declaration.variable.declarators',
 			1,
@@ -173632,12 +173630,12 @@ const declaration_variable_constant$444 = (
 		PathInput<TypeScriptMap, 'declaration.variable.constant', 'constant'>,
 		declaration_variable_constant$444$Slots
 	>
-): ReturnType<typeof b.forDeclarationLetConstKind> => {
+): ReturnType<typeof b.forDeclarationBlockScoped> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.constant', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
 	const declarators$only = declaration_variable_constant$444_declarators$only(input.declarators);
-	if (declarators$only !== undefined) return b.forDeclarationLetConstKind({ declarators: declarators$only, kind: 12 });
+	if (declarators$only !== undefined) return b.forDeclarationBlockScoped({ declarators: declarators$only, kind: 12 });
 	throw noFormBuildsError('typescript', 'declaration.variable.constant', input, []);
 };
 const declaration_variable_constant$446 = (
@@ -173645,11 +173643,11 @@ const declaration_variable_constant$446 = (
 		PathInput<TypeScriptMap, 'declaration.variable.constant', 'constant'>,
 		declaration_variable_constant$446$Slots
 	>
-): ReturnType<typeof b.forInitializerLetConstKind> => {
+): ReturnType<typeof b.forInitializerBlockScoped> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.constant', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
-	return b.forInitializerLetConstKind({
+	return b.forInitializerBlockScoped({
 		declarators: atLeast(
 			'declaration.variable.constant.declarators',
 			1,
@@ -173705,12 +173703,12 @@ const declaration_variable_reassignable$444 = (
 		PathInput<TypeScriptMap, 'declaration.variable.reassignable', 'reassignable'>,
 		declaration_variable_reassignable$444$Slots
 	>
-): ReturnType<typeof b.forDeclarationLetConstKind> => {
+): ReturnType<typeof b.forDeclarationBlockScoped> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
 	const declarators$only = declaration_variable_reassignable$444_declarators$only(input.declarators);
-	if (declarators$only !== undefined) return b.forDeclarationLetConstKind({ declarators: declarators$only, kind: 69 });
+	if (declarators$only !== undefined) return b.forDeclarationBlockScoped({ declarators: declarators$only, kind: 69 });
 	throw noFormBuildsError('typescript', 'declaration.variable.reassignable', input, []);
 };
 const declaration_variable_reassignable$446 = (
@@ -173718,11 +173716,11 @@ const declaration_variable_reassignable$446 = (
 		PathInput<TypeScriptMap, 'declaration.variable.reassignable', 'reassignable'>,
 		declaration_variable_reassignable$446$Slots
 	>
-): ReturnType<typeof b.forInitializerLetConstKind> => {
+): ReturnType<typeof b.forInitializerBlockScoped> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
-	return b.forInitializerLetConstKind({
+	return b.forInitializerBlockScoped({
 		declarators: atLeast(
 			'declaration.variable.reassignable.declarators',
 			1,
@@ -173754,13 +173752,13 @@ const declaration_variable_reassignable_function_scoped$443 = (
 		PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'function_scoped'>,
 		declaration_variable_reassignable_function_scoped$443$Slots
 	>
-): ReturnType<typeof b.forDeclarationVarKind> => {
+): ReturnType<typeof b.forDeclarationFunctionScoped> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable.function_scoped', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return unflagged('declaration.variable.reassignable.function_scoped', 'ambient');
 	const declarators$only = declaration_variable_reassignable_function_scoped$443_declarators$only(input.declarators);
-	if (declarators$only !== undefined) return b.forDeclarationVarKind(declarators$only);
+	if (declarators$only !== undefined) return b.forDeclarationFunctionScoped(declarators$only);
 	throw noFormBuildsError('typescript', 'declaration.variable.reassignable.function_scoped', input, []);
 };
 const declaration_variable_reassignable_function_scoped$447 = (
@@ -173768,12 +173766,12 @@ const declaration_variable_reassignable_function_scoped$447 = (
 		PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'function_scoped'>,
 		declaration_variable_reassignable_function_scoped$447$Slots
 	>
-): ReturnType<typeof b.forInitializerVarKind> => {
+): ReturnType<typeof b.forInitializerFunctionScoped> => {
 	const unroutedSlot = unroutedIn(input, ['declarators']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable.function_scoped', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return unflagged('declaration.variable.reassignable.function_scoped', 'ambient');
-	return b.forInitializerVarKind(
+	return b.forInitializerFunctionScoped(
 		...atLeast(
 			'declaration.variable.reassignable.function_scoped.declarators',
 			1,
@@ -175913,11 +175911,11 @@ const statement_empty$225 = (input: PathInput<TypeScriptMap, 'statement.empty', 
 };
 const statement_export$420 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
-): ReturnType<typeof b.exportStatementEqualsExport> => {
+): ReturnType<typeof b.exportStatementAssignment> => {
 	const unroutedSlot = unroutedIn(input, ['value']);
 	if (unroutedSlot !== undefined) return unrouted('statement.export', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('typeOnly')) return unflagged('statement.export', 'typeOnly');
-	return b.exportStatementEqualsExport(
+	return b.exportStatementAssignment(
 		input.value === undefined ? missing('statement.export.value') : statement_export$420_value(input.value)
 	);
 };
@@ -175940,7 +175938,7 @@ const statement_export$432 = (
 		(input.exportClause === undefined || sitsIn(input.exportClause, ['clause.export', 'export'], [191])) &&
 		(input.module === undefined || input.exportClause !== undefined)
 	)
-		return b.exportStatementDefaultFrom.clauseFrom({
+		return b.exportStatementDefaultFrom.named({
 			exportClause:
 				input.exportClause === undefined
 					? missing('statement.export.exportClause')
@@ -175953,7 +175951,7 @@ const statement_export$432 = (
 			(input.module !== undefined && sitsIn(input.exportClause, ['clause.export.namespace', 'namespace'], [190]))) &&
 		(input.module === undefined || input.exportClause !== undefined)
 	)
-		return b.exportStatementDefaultFrom.nsFrom({
+		return b.exportStatementDefaultFrom.namespace({
 			namespaceExport:
 				input.exportClause === undefined
 					? missing('statement.export.exportClause')
@@ -175983,7 +175981,7 @@ const statement_export_all$432 = (
 ): ReturnType<typeof b.exportStatementDefaultFrom> => {
 	const unroutedSlot = unroutedIn(input, ['module']);
 	if (unroutedSlot !== undefined) return unrouted('statement.export.all', unroutedSlot);
-	return b.exportStatementDefaultFrom.starFrom({
+	return b.exportStatementDefaultFrom.all({
 		content:
 			input.module === undefined
 				? missing('statement.export.all.module')
@@ -175997,7 +175995,7 @@ const statement_export_default$433 = (
 	const unroutedSlot = unroutedIn(input, ['attributes', 'declaration', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('statement.export.default', unroutedSlot);
 	if (input.value === undefined)
-		return b.exportStatementDefaultDeclaration.defaultKw({
+		return b.exportStatementDefaultDeclaration.default({
 			attributes: (input.attributes ?? []).map(statement_export_default$433_attributes),
 			content:
 				input.declaration === undefined
@@ -176005,7 +176003,7 @@ const statement_export_default$433 = (
 					: statement_export_default$433_declaration(input.declaration)
 		});
 	if (input.declaration === undefined)
-		return b.exportStatementDefaultDeclaration.defaultKw.value({
+		return b.exportStatementDefaultDeclaration.default.value({
 			attributes: (input.attributes ?? []).map(statement_export_default$433_attributes),
 			content: [
 				input.value === undefined

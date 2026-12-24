@@ -33,7 +33,7 @@ describe('for_statement.condition', () => {
 		const built = tsStrict.build.program({
 			statements: [
 				tsStrict.build.forStatement({
-					initializer: tsStrict.build.forInitializerLetConstKind({
+					initializer: tsStrict.build.forInitializerBlockScoped({
 						kind: ts.kinds.LetKeyword,
 						declarators: [tsStrict.build.variableDeclarator.plain({ name: tsStrict.build.identifier('i'), value: tsStrict.build.number('0') })]
 					}),
@@ -83,10 +83,10 @@ describe('a classic for header declaration keeps the loop\'s `;` under either te
 	] as const;
 	const declarator = (e: typeof tsStrict) => e.build.variableDeclarator.plain({ name: e.build.identifier('i'), value: e.build.number('0') });
 	const headers = {
-		let: (e: typeof tsStrict) => e.build.forInitializerLetConstKind({ kind: ts.kinds.LetKeyword, declarators: [declarator(e)] }),
-		const: (e: typeof tsStrict) => e.build.forInitializerLetConstKind({ kind: ts.kinds.ConstKeyword, declarators: [declarator(e)] }),
-		var: (e: typeof tsStrict) => e.build.forInitializerVarKind(declarator(e)),
-		using: (e: typeof tsStrict) => e.build.forInitializerUsingKind({ declarators: [declarator(e)] })
+		let: (e: typeof tsStrict) => e.build.forInitializerBlockScoped({ kind: ts.kinds.LetKeyword, declarators: [declarator(e)] }),
+		const: (e: typeof tsStrict) => e.build.forInitializerBlockScoped({ kind: ts.kinds.ConstKeyword, declarators: [declarator(e)] }),
+		var: (e: typeof tsStrict) => e.build.forInitializerFunctionScoped(declarator(e)),
+		using: (e: typeof tsStrict) => e.build.forInitializerDisposable({ declarators: [declarator(e)] })
 	} as const;
 	const forWith = (e: typeof tsStrict, initializer: ReturnType<(typeof headers)[keyof typeof headers]>) =>
 		e.build.program({
@@ -133,7 +133,7 @@ describe('a classic for header declaration keeps the loop\'s `;` under either te
 		['for (using[x];;) {}', 'SubscriptExpression'],
 		['for (using[0];;) {}', 'SubscriptExpression'],
 		['for (using[x] = f();;) {}', 'AssignmentExpression'],
-		['for (using x = f();;) {}', 'ForInitializerUsingKind']
+		['for (using x = f();;) {}', 'ForInitializerDisposable']
 	])('reads the initializer of `%s` as %s, as a statement-level `using` does', (source, kind) => {
 		const loop = ts.parse(`${source}\n`).statements()[0] as unknown as { initializer(): Read };
 		expect(loop.initializer().$type).toBe(ts.kinds[kind as keyof typeof ts.kinds]);

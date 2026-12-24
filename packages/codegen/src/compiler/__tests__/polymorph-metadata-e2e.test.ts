@@ -13,8 +13,8 @@ describe('polymorph metadata — structural e2e', () => {
 		const structural = deriveVariantChildren(linked.rules);
 		const assignmentVariants = structural.get('assignment');
 		expect(assignmentVariants).toEqual([
-			{ kind: polymorphVisibleName('assignment', 'eq'), name: 'eq', definedBy: 'override' },
-			{ kind: polymorphVisibleName('assignment', 'type'), name: 'type', definedBy: 'override' },
+			{ kind: polymorphVisibleName('assignment', 'untyped'), name: 'untyped', definedBy: 'override' },
+			{ kind: polymorphVisibleName('assignment', 'uninitialized'), name: 'uninitialized', definedBy: 'override' },
 			{ kind: polymorphVisibleName('assignment', 'typed'), name: 'typed', definedBy: 'override' }
 		]);
 	}, FULL_PIPELINE_TIMEOUT);
