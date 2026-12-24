@@ -42,7 +42,7 @@ const outcomeOf = (run: () => string): Outcome => {
 	}
 };
 
-const generatedBuild = async (grammar: (typeof GRAMMARS)[number] | 'java'): Promise<unknown> => ((await import(`../../../${grammar}/src/portable/build.ts`)) as { readonly portableBuild: unknown }).portableBuild;
+const generatedBuild = async (grammar: (typeof GRAMMARS)[number] | 'java' | 'go'): Promise<unknown> => ((await import(`../../../${grammar}/src/portable/build.ts`)) as { readonly portableBuild: unknown }).portableBuild;
 
 const functionAt = (generated: object, path: string): unknown =>
 	path
@@ -1227,6 +1227,22 @@ describe('the generated portable build, by the engine that scopes it', () => {
 	});
 });
 
+describe.each(GRAMMARS)('the portable builds of %s, given a $value its path takes none of', (grammar) => {
+	it('refuse it in both builds', async () => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		for (const path of ['literal.string', 'literal.null']) {
+			const build = functionAt(generated, path) as PathFunction | undefined;
+			if (build === undefined) continue;
+			const structure = { $path: path, $value: 'a' };
+			expect(() => runtime.build(structure)).toThrow('has no slot $value');
+			expect(() => build(structure)).toThrow('has no slot $value');
+			expect(() => build({ $path: path })).not.toThrow('$value');
+		}
+	});
+});
+
 describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', (nodeStorage) => {
 	const forms: readonly (readonly [string, (word: string) => unknown])[] = [
 		['text', (word) => word],
@@ -1359,5 +1375,19 @@ describe.each(STORAGES)('a word a build reads before it places it, in %s storage
 	it('names the slot a reserved lambda body is stated in, in both builds', async () => {
 		using engine = await engineOf('python');
 		for (const run of await buildsOf(engine, 'python', 'lambda: zz\n', 'class')) expect(run).toThrow("Lambda.body: 'class' is a reserved word");
+	});
+});
+
+describe.each(['python', 'rust', 'typescript', 'java', 'go'] as const)('the portable builds of %s, given a boolean path with its own $value', (grammar) => {
+	it('take it in both builds', async () => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		for (const value of [true, false]) {
+			const structure = { $path: `literal.boolean.${value}`, $value: value };
+			const interpreted = engine.render(runtime.build(structure) as never).toString();
+			const build = functionAt(generated, structure.$path) as PathFunction | undefined;
+			if (build !== undefined) expect(engine.render(build(structure) as never).toString()).toBe(interpreted);
+		}
 	});
 });

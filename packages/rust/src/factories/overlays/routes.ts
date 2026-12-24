@@ -939,7 +939,7 @@ export const typeParameters$items = <
 export const useWildcard$flatten$useWildcardGroup =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> =>
-		config === undefined || _built(config)
+		config === undefined || _built(config) || 'useWildcardGroup' in Object(config)
 			? _fwd<ReturnType<PF>>(parent, config, options)
 			: _fwd<ReturnType<PF>>(parent, _c(child)(config), options);
 

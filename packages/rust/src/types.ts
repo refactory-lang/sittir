@@ -3,6 +3,7 @@ import type {
 	ConfigOf,
 	WidenSlots,
 	LooseValue,
+	BareArray,
 	NodeNs,
 	KeywordNs,
 	LayoutNs,
@@ -3730,7 +3731,7 @@ export interface UnionItem {
 		readonly body: FieldDeclarationList;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 		readonly body: NonEmptyArray<AttributedFieldDeclaration> | FieldDeclarationListElements;
@@ -3786,7 +3787,7 @@ export interface EnumItem {
 		readonly body: EnumVariantList;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 		readonly body: NonEmptyArray<AttributedEnumVariant> | EnumVariantListElements;
@@ -3872,7 +3873,8 @@ export interface EnumVariant {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
+		readonly body?: BareArray<FieldDeclarationList>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W3;
@@ -3984,7 +3986,7 @@ export interface FieldDeclaration {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W3;
@@ -4058,7 +4060,7 @@ export interface ExternCrateDeclaration {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __refusedWords__?: {
 		readonly module: _W3;
@@ -4136,7 +4138,7 @@ export interface ConstItem {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W3;
@@ -4227,7 +4229,7 @@ export interface StaticItem {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly mutable?: 'mut' | 'mut';
 	};
 	readonly __refusedWords__?: {
@@ -4320,7 +4322,7 @@ export interface TypeItem {
 		readonly type_parameters: TypeParameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 		readonly trailing_where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
@@ -4440,10 +4442,10 @@ export interface FunctionItem {
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __refusedWords__?: {
@@ -4571,10 +4573,10 @@ export interface FunctionSignatureItem {
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __refusedWords__?: {
@@ -4797,7 +4799,7 @@ export interface TraitItem {
 		readonly body: TraitInterfaceDeclarationBody;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly bounds?: NonEmptyArray<
 			Exclude<Type, BoundedType | FunctionTypeFnForm> | Lifetime | HigherRankedTraitBound | RemovedTraitBound
@@ -5468,7 +5470,8 @@ export interface UseDeclaration {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
+		readonly argument: BareArray<UseList>;
 	};
 	readonly __refusedWords__?: {
 		readonly argument: _W3;
@@ -5530,6 +5533,7 @@ export interface ScopedUseList {
 					| UseList
 					| ScopedUseList
 					| UseWildcard
+					| BareArray<UseList>
 			  >
 			| UseClauses;
 	};
@@ -5599,6 +5603,7 @@ export interface UseList {
 					| UseList
 					| ScopedUseList
 					| UseWildcard
+					| BareArray<UseList>
 			  >
 			| UseClauses;
 	};
@@ -5673,12 +5678,7 @@ export interface UseWildcard {
 		readonly _use_wildcard_group: 'useWildcardGroup';
 	};
 	readonly __looseHints__?: {
-		readonly use_wildcard_group?:
-			| UseWildcardGroup
-			| 'self'
-			| 'super'
-			| 'crate'
-			| readonly ('self' | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
+		readonly use_wildcard_group?: UseWildcardGroup | 'self' | 'super' | 'crate';
 	};
 	readonly __slotHints__?: {
 		readonly useWildcardGroup: SlotHint<T.UseWildcardGroup, true>;
@@ -5699,6 +5699,9 @@ export interface Parameters {
 	readonly _elements?: ParametersElements | ParametersElementsReceiver;
 	readonly __slotNames__?: {
 		readonly _elements: 'elements';
+	};
+	readonly __looseHints__?: {
+		readonly elements?: BareArray<ParametersElements> | readonly [];
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<T.ParametersElements | T.ParametersElementsReceiver, true>;
@@ -7293,6 +7296,9 @@ export interface ShorthandFieldInitializer {
 	readonly __wrapperHints__?: {
 		readonly attributes: AttributeItem;
 	};
+	readonly __looseHints__?: {
+		readonly attributes?: readonly (Attribute | AttributeItem)[];
+	};
 	readonly __refusedWords__?: {
 		readonly name: _W3;
 	};
@@ -7326,6 +7332,9 @@ export interface FieldInitializer {
 	};
 	readonly __wrapperHints__?: {
 		readonly attributes: AttributeItem;
+	};
+	readonly __looseHints__?: {
+		readonly attributes?: readonly (Attribute | AttributeItem)[];
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W3;
@@ -7391,9 +7400,6 @@ export interface IfExpression {
 	};
 	readonly __wrapperHints__?: {
 		readonly alternative: ElseClause;
-	};
-	readonly __looseHints__?: {
-		readonly alternative?: readonly (Block | IfExpression)[];
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W3;
@@ -7579,6 +7585,9 @@ export interface LastMatchArm {
 			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
 			| Expression;
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
+	};
+	readonly __looseHints__?: {
+		readonly trailing_comma?: TSKindId.Comma | 0 | null;
 	};
 	readonly __refusedWords__?: {
 		readonly body: _W3;
@@ -8593,6 +8602,20 @@ export interface UseClauses {
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
+	readonly __looseHints__?: {
+		readonly item: NonEmptyArray<
+			| TSKindId.SelfModule
+			| TSKindId.Super
+			| TSKindId.Crate
+			| Identifier
+			| ScopedIdentifier
+			| UseAsClause
+			| UseList
+			| ScopedUseList
+			| UseWildcard
+			| BareArray<UseList>
+		>;
+	};
 	readonly __refusedWords__?: {
 		readonly items: _W3;
 	};
@@ -9193,6 +9216,9 @@ export interface AttributedElement {
 	};
 	readonly __wrapperHints__?: {
 		readonly attributes: AttributeItem;
+	};
+	readonly __looseHints__?: {
+		readonly attributes: NonEmptyArray<Attribute | AttributeItem>;
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W3;
@@ -9964,12 +9990,7 @@ export interface VisibilityModifierPub {
 		readonly visibility_modifier_pub_scope: VisibilityModifierPubScope;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier_pub_scope?:
-			| VisibilityModifierPubScope
-			| 'self'
-			| 'super'
-			| 'crate'
-			| readonly ('self' | 'super' | 'crate' | VisibilityModifierPubScopeInPath)[];
+		readonly visibility_modifier_pub_scope?: VisibilityModifierPubScope | 'self' | 'super' | 'crate';
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifierPubScope: SlotHint<NonNullable<T.VisibilityModifierPubScope>, true>;
@@ -10039,7 +10060,7 @@ export interface FunctionTypeTraitForm {
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 	};
 	readonly __refusedWords__?: {
 		readonly trait: _W3;
@@ -10127,7 +10148,7 @@ export interface FunctionTypeFnForm {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 	};
 	readonly __refusedWords__?: {
 		readonly returnType: _W3;
@@ -10302,7 +10323,7 @@ export interface ModItemExternal {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W3;
@@ -10334,7 +10355,7 @@ export interface ModItemInline {
 		readonly body: DeclarationList;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly body: readonly DeclarationStatement[];
 	};
 	readonly __refusedWords__?: {
@@ -10491,6 +10512,9 @@ export interface RangeExpressionBounded {
 		readonly end:
 			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
 			| Expression;
+	};
+	readonly __looseHints__?: {
+		readonly operator?: TSKindId.DotDot | TSKindId.DotDotDot | TSKindId.DotDotEq;
 	};
 	readonly __refusedWords__?: {
 		readonly start: _W3;
@@ -11047,6 +11071,9 @@ export interface RangePatternUpperBounded {
 			| Identifier
 			| ScopedIdentifier;
 	};
+	readonly __looseHints__?: {
+		readonly operator?: TSKindId.DotDotEq | TSKindId.DotDot;
+	};
 	readonly __refusedWords__?: {
 		readonly end: _W3;
 	};
@@ -11110,6 +11137,9 @@ export interface RangePatternBounded {
 			| LiteralPattern
 			| Identifier
 			| ScopedIdentifier;
+	};
+	readonly __looseHints__?: {
+		readonly operator?: TSKindId.DotDotDot | TSKindId.DotDotEq | TSKindId.DotDot;
 	};
 	readonly __refusedWords__?: {
 		readonly start: _W3;
@@ -11214,7 +11244,7 @@ export interface StructItemBrace {
 		readonly body: FieldDeclarationList;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 		readonly body: NonEmptyArray<AttributedFieldDeclaration> | FieldDeclarationListElements;
@@ -11270,7 +11300,7 @@ export interface StructItemTuple {
 		readonly body: OrderedFieldDeclarationList;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly body: NonEmptyArray<AttributedOrderedField> | OrderedFieldDeclarationListElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
@@ -11323,7 +11353,7 @@ export interface StructItemUnit {
 		readonly type_parameters: TypeParameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 	};
 	readonly __refusedWords__?: {
@@ -11360,6 +11390,9 @@ export interface AttributedFieldDeclaration {
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
 	};
+	readonly __looseHints__?: {
+		readonly attribute_item?: readonly (Attribute | AttributeItem)[];
+	};
 	readonly __slotHints__?: {
 		readonly attributeItems: SlotHint<
 			Extract<
@@ -11388,6 +11421,9 @@ export interface AttributedEnumVariant {
 	};
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
+	};
+	readonly __looseHints__?: {
+		readonly attribute_item?: readonly (Attribute | AttributeItem)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeItems: SlotHint<
@@ -11459,9 +11495,6 @@ export interface AttributedParameter {
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
 	};
-	readonly __looseHints__?: {
-		readonly attribute_item?: readonly ('self' | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
-	};
 	readonly __refusedWords__?: {
 		readonly content: _W3;
 	};
@@ -11492,6 +11525,9 @@ export interface Argument {
 	};
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
+	};
+	readonly __looseHints__?: {
+		readonly attribute_item?: readonly (Attribute | AttributeItem)[];
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W3;
@@ -11570,7 +11606,8 @@ export interface AttributedOrderedField {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly attribute_item?: readonly (Attribute | AttributeItem)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W3;
@@ -11765,6 +11802,7 @@ export interface OrPatternList {
 		readonly elements: OrPatternElements;
 	};
 	readonly __looseHints__?: {
+		readonly leading_vert?: TSKindId.Pipe | 0 | null;
 		readonly elements: TwoOrMoreArray<PatternNoTopAlt>;
 	};
 	readonly __shadowedTexts__?: {
@@ -11915,6 +11953,9 @@ export interface AttributedTypeParameter {
 	};
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
+	};
+	readonly __looseHints__?: {
+		readonly attribute_item?: readonly (Attribute | AttributeItem)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeItems: SlotHint<
@@ -12100,9 +12141,6 @@ export interface AttributedParameterReceiver {
 	};
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
-	};
-	readonly __looseHints__?: {
-		readonly attribute_item?: readonly ('self' | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeItem: SlotHint<NonNullable<T.AttributedParameterReceiver.Config>['attributeItem'], true>;
@@ -12510,10 +12548,10 @@ export interface MethodDeclaration {
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __refusedWords__?: {
@@ -12641,10 +12679,10 @@ export interface SignatureMethodDeclaration {
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __refusedWords__?: {
@@ -24314,10 +24352,9 @@ export namespace DeclarationList {
 		| [children: ListItems<Admit<T.DeclarationStatement[]>>];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.DeclarationList.Loose
-					| LooseValue<T.DeclarationStatement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				)[]
+				...children:
+					| LooseValue<T.DeclarationStatement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					| [Admit<T.DeclarationList> | T.DeclarationList.LooseConfig]
 		  ]
 		| [children: ListItems<LooseValue<T.DeclarationStatement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.DeclarationList;
@@ -24801,18 +24838,19 @@ export namespace TraitBounds {
 		  ];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					| T.TraitBounds.Loose
-					| LooseValue<
-							| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
-							| T.Lifetime
-							| T.HigherRankedTraitBound
-							| T.RemovedTraitBound,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
+				...children:
+					| NonEmptyArgs<
+							LooseValue<
+								| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+								| T.Lifetime
+								| T.HigherRankedTraitBound
+								| T.RemovedTraitBound,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap
+							>
 					  >
-				>
+					| [Admit<T.TraitBounds> | T.TraitBounds.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -26270,8 +26308,8 @@ export namespace LastMatchArm {
 		readonly $snapshot: () => Snapshot<T.LastMatchArm['$type']>;
 	}
 	export type Parsed = ParsedSurface & FlatShapesOf<ParsedSurface, T.LastMatchArm, ParsedByKindId>;
-	export type Loose = OmitEach<LooseFor<TSKindId.LastMatchArm>, 'trailingComma'> | LooseConfig;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.LastMatchArm>, 'trailingComma'> & Options;
+	export type Loose = LooseFor<TSKindId.LastMatchArm>;
+	export type LooseConfig = LooseConfigFor<TSKindId.LastMatchArm>;
 	export type BuildArgs = [
 		config:
 			| WithoutGroup<
@@ -26445,10 +26483,9 @@ export namespace ClosureParameters {
 		| [children: ListItems<Admit<((T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types)[]>>];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.ClosureParameters.Loose
-					| LooseValue<T.ClosureParameter | T.Parameter, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				)[]
+				...children:
+					| LooseValue<T.ClosureParameter | T.Parameter, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					| [Admit<T.ClosureParameters> | T.ClosureParameters.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -27213,21 +27250,20 @@ export namespace MacroRules {
 				elements: ListItems<NonEmptyArgs<Admit<T.MacroRule>>>
 		  ];
 	export type LooseArgs =
-		| [
-				...elements: NonEmptyArgs<
-					T.MacroRules.Loose | LooseValue<T.MacroRule, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
+		| [...elements: NonEmptyArgs<LooseValue<T.MacroRule, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				...elements: NonEmptyArgs<
-					T.MacroRules.Loose | LooseValue<T.MacroRule, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...elements: NonEmptyArgs<LooseValue<T.MacroRule, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 		  ]
 		| [elements: ListItems<NonEmptyArgs<LooseValue<T.MacroRule, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<NonEmptyArgs<LooseValue<T.MacroRule, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
+		  ]
+		| [list: Admit<T.MacroRules> | T.MacroRules.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.MacroRules> | T.MacroRules.LooseConfig
 		  ];
 	export type Kind = TSKindId.MacroRules;
 	type NonEmptySlots = Proven<
@@ -27276,16 +27312,16 @@ export namespace EnumVariantListElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.EnumVariantListElements.Loose
 					| LooseValue<T.AttributedEnumVariant | T.EnumVariant, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| T.AttributedEnumVariant.LooseConfig
 					| T.AttributedEnumVariant.LooseArgs[0]
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.EnumVariantListElements.Loose
 					| LooseValue<T.AttributedEnumVariant | T.EnumVariant, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| T.AttributedEnumVariant.LooseConfig
 					| T.AttributedEnumVariant.LooseArgs[0]
 				>
 		  ]
@@ -27293,6 +27329,7 @@ export namespace EnumVariantListElements {
 				elements: ListItems<
 					NonEmptyArgs<
 						| LooseValue<T.AttributedEnumVariant | T.EnumVariant, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						| T.AttributedEnumVariant.LooseConfig
 						| T.AttributedEnumVariant.LooseArgs[0]
 					>
 				>
@@ -27302,9 +27339,15 @@ export namespace EnumVariantListElements {
 				elements: ListItems<
 					NonEmptyArgs<
 						| LooseValue<T.AttributedEnumVariant | T.EnumVariant, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						| T.AttributedEnumVariant.LooseConfig
 						| T.AttributedEnumVariant.LooseArgs[0]
 					>
 				>
+		  ]
+		| [list: Admit<T.EnumVariantListElements> | T.EnumVariantListElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.EnumVariantListElements> | T.EnumVariantListElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.EnumVariantListElements;
 	type NonEmptySlots = Proven<
@@ -27363,26 +27406,26 @@ export namespace FieldDeclarationListElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.FieldDeclarationListElements.Loose
 					| LooseValue<
 							T.AttributedFieldDeclaration | T.FieldDeclaration,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| T.AttributedFieldDeclaration.LooseConfig
 					| T.AttributedFieldDeclaration.LooseArgs[0]
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.FieldDeclarationListElements.Loose
 					| LooseValue<
 							T.AttributedFieldDeclaration | T.FieldDeclaration,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| T.AttributedFieldDeclaration.LooseConfig
 					| T.AttributedFieldDeclaration.LooseArgs[0]
 				>
 		  ]
@@ -27395,6 +27438,7 @@ export namespace FieldDeclarationListElements {
 								T.LeafStringMap,
 								T.NamespaceMap
 						  >
+						| T.AttributedFieldDeclaration.LooseConfig
 						| T.AttributedFieldDeclaration.LooseArgs[0]
 					>
 				>
@@ -27409,9 +27453,15 @@ export namespace FieldDeclarationListElements {
 								T.LeafStringMap,
 								T.NamespaceMap
 						  >
+						| T.AttributedFieldDeclaration.LooseConfig
 						| T.AttributedFieldDeclaration.LooseArgs[0]
 					>
 				>
+		  ]
+		| [list: Admit<T.FieldDeclarationListElements> | T.FieldDeclarationListElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.FieldDeclarationListElements> | T.FieldDeclarationListElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.FieldDeclarationListElements;
 	type NonEmptySlots = Proven<
@@ -27461,16 +27511,16 @@ export namespace OrderedFieldDeclarationListElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.OrderedFieldDeclarationListElements.Loose
 					| LooseValue<T.AttributedOrderedField | T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| T.AttributedOrderedField.LooseConfig
 					| T.AttributedOrderedField.LooseArgs[0]
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.OrderedFieldDeclarationListElements.Loose
 					| LooseValue<T.AttributedOrderedField | T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| T.AttributedOrderedField.LooseConfig
 					| T.AttributedOrderedField.LooseArgs[0]
 				>
 		  ]
@@ -27478,6 +27528,7 @@ export namespace OrderedFieldDeclarationListElements {
 				elements: ListItems<
 					NonEmptyArgs<
 						| LooseValue<T.AttributedOrderedField | T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						| T.AttributedOrderedField.LooseConfig
 						| T.AttributedOrderedField.LooseArgs[0]
 					>
 				>
@@ -27487,9 +27538,15 @@ export namespace OrderedFieldDeclarationListElements {
 				elements: ListItems<
 					NonEmptyArgs<
 						| LooseValue<T.AttributedOrderedField | T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						| T.AttributedOrderedField.LooseConfig
 						| T.AttributedOrderedField.LooseArgs[0]
 					>
 				>
+		  ]
+		| [list: Admit<T.OrderedFieldDeclarationListElements> | T.OrderedFieldDeclarationListElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.OrderedFieldDeclarationListElements> | T.OrderedFieldDeclarationListElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.OrderedFieldDeclarationListElements;
 	type NonEmptySlots = Proven<
@@ -27529,16 +27586,10 @@ export namespace WherePredicates {
 				elements: ListItems<NonEmptyArgs<Admit<T.WherePredicate>>>
 		  ];
 	export type LooseArgs =
-		| [
-				...elements: NonEmptyArgs<
-					T.WherePredicates.Loose | LooseValue<T.WherePredicate, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
+		| [...elements: NonEmptyArgs<LooseValue<T.WherePredicate, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				...elements: NonEmptyArgs<
-					T.WherePredicates.Loose | LooseValue<T.WherePredicate, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...elements: NonEmptyArgs<LooseValue<T.WherePredicate, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 		  ]
 		| [
 				elements: ListItems<
@@ -27550,6 +27601,11 @@ export namespace WherePredicates {
 				elements: ListItems<
 					NonEmptyArgs<LooseValue<T.WherePredicate, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 				>
+		  ]
+		| [list: Admit<T.WherePredicates> | T.WherePredicates.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.WherePredicates> | T.WherePredicates.LooseConfig
 		  ];
 	export type Kind = TSKindId.WherePredicates;
 	type NonEmptySlots = Proven<
@@ -27612,26 +27668,26 @@ export namespace TypeParametersElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.TypeParametersElements.Loose
 					| LooseValue<
 							T.AttributedTypeParameter | T.TypeParameter | T.LifetimeParameter | T.ConstParameter,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| T.AttributedTypeParameter.LooseConfig
 					| T.AttributedTypeParameter.LooseArgs[0]
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.TypeParametersElements.Loose
 					| LooseValue<
 							T.AttributedTypeParameter | T.TypeParameter | T.LifetimeParameter | T.ConstParameter,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| T.AttributedTypeParameter.LooseConfig
 					| T.AttributedTypeParameter.LooseArgs[0]
 				>
 		  ]
@@ -27644,6 +27700,7 @@ export namespace TypeParametersElements {
 								T.LeafStringMap,
 								T.NamespaceMap
 						  >
+						| T.AttributedTypeParameter.LooseConfig
 						| T.AttributedTypeParameter.LooseArgs[0]
 					>
 				>
@@ -27658,9 +27715,15 @@ export namespace TypeParametersElements {
 								T.LeafStringMap,
 								T.NamespaceMap
 						  >
+						| T.AttributedTypeParameter.LooseConfig
 						| T.AttributedTypeParameter.LooseArgs[0]
 					>
 				>
+		  ]
+		| [list: Admit<T.TypeParametersElements> | T.TypeParametersElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.TypeParametersElements> | T.TypeParametersElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.TypeParametersElements;
 	type NonEmptySlots = Proven<
@@ -27758,56 +27821,63 @@ export namespace UseClauses {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.UseClauses.Loose
-					| LooseValue<
-							| TSKindId.SelfModule
-							| TSKindId.Super
-							| TSKindId.Crate
-							| T.Identifier
-							| T.ScopedIdentifier
-							| T.UseAsClause
-							| T.UseList
-							| T.ScopedUseList
-							| T.UseWildcard,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					LooseValue<
+						| (
+								| TSKindId.SelfModule
+								| TSKindId.Super
+								| TSKindId.Crate
+								| T.Identifier
+								| T.ScopedIdentifier
+								| T.UseAsClause
+								| T.UseList
+								| T.ScopedUseList
+								| T.UseWildcard
+						  )
+						| BareArray<T.UseList>,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.UseClauses.Loose
-					| LooseValue<
-							| TSKindId.SelfModule
-							| TSKindId.Super
-							| TSKindId.Crate
-							| T.Identifier
-							| T.ScopedIdentifier
-							| T.UseAsClause
-							| T.UseList
-							| T.ScopedUseList
-							| T.UseWildcard,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					LooseValue<
+						| (
+								| TSKindId.SelfModule
+								| TSKindId.Super
+								| TSKindId.Crate
+								| T.Identifier
+								| T.ScopedIdentifier
+								| T.UseAsClause
+								| T.UseList
+								| T.ScopedUseList
+								| T.UseWildcard
+						  )
+						| BareArray<T.UseList>,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>
 				>
 		  ]
 		| [
 				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
-							| TSKindId.SelfModule
-							| TSKindId.Super
-							| TSKindId.Crate
-							| T.Identifier
-							| T.ScopedIdentifier
-							| T.UseAsClause
-							| T.UseList
-							| T.ScopedUseList
-							| T.UseWildcard,
+							| (
+									| TSKindId.SelfModule
+									| TSKindId.Super
+									| TSKindId.Crate
+									| T.Identifier
+									| T.ScopedIdentifier
+									| T.UseAsClause
+									| T.UseList
+									| T.ScopedUseList
+									| T.UseWildcard
+							  )
+							| BareArray<T.UseList>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
@@ -27820,21 +27890,29 @@ export namespace UseClauses {
 				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
-							| TSKindId.SelfModule
-							| TSKindId.Super
-							| TSKindId.Crate
-							| T.Identifier
-							| T.ScopedIdentifier
-							| T.UseAsClause
-							| T.UseList
-							| T.ScopedUseList
-							| T.UseWildcard,
+							| (
+									| TSKindId.SelfModule
+									| TSKindId.Super
+									| TSKindId.Crate
+									| T.Identifier
+									| T.ScopedIdentifier
+									| T.UseAsClause
+									| T.UseList
+									| T.ScopedUseList
+									| T.UseWildcard
+							  )
+							| BareArray<T.UseList>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 						>
 					>
 				>
+		  ]
+		| [list: Admit<T.UseClauses> | T.UseClauses.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.UseClauses> | T.UseClauses.LooseConfig
 		  ];
 	export type Kind = TSKindId.UseClauses;
 	type NonEmptySlots = Proven<
@@ -27897,26 +27975,26 @@ export namespace ParametersElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.ParametersElements.Loose
 					| LooseValue<
 							T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| T.AttributedParameter.LooseConfig
 					| T.AttributedParameter.LooseArgs[0]
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.ParametersElements.Loose
 					| LooseValue<
 							T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| T.AttributedParameter.LooseConfig
 					| T.AttributedParameter.LooseArgs[0]
 				>
 		  ]
@@ -27929,6 +28007,7 @@ export namespace ParametersElements {
 								T.LeafStringMap,
 								T.NamespaceMap
 						  >
+						| T.AttributedParameter.LooseConfig
 						| T.AttributedParameter.LooseArgs[0]
 					>
 				>
@@ -27943,9 +28022,15 @@ export namespace ParametersElements {
 								T.LeafStringMap,
 								T.NamespaceMap
 						  >
+						| T.AttributedParameter.LooseConfig
 						| T.AttributedParameter.LooseArgs[0]
 					>
 				>
+		  ]
+		| [list: Admit<T.ParametersElements> | T.ParametersElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.ParametersElements> | T.ParametersElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.ParametersElements;
 	type NonEmptySlots = Proven<
@@ -27987,15 +28072,13 @@ export namespace UseBoundsElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.UseBoundsElements.Loose
-					| LooseValue<T.Lifetime | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.Lifetime | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.UseBoundsElements.Loose
-					| LooseValue<T.Lifetime | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.Lifetime | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
@@ -28008,6 +28091,11 @@ export namespace UseBoundsElements {
 				elements: ListItems<
 					NonEmptyArgs<LooseValue<T.Lifetime | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 				>
+		  ]
+		| [list: Admit<T.UseBoundsElements> | T.UseBoundsElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.UseBoundsElements> | T.UseBoundsElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.UseBoundsElements;
 	type NonEmptySlots = Proven<
@@ -28070,26 +28158,26 @@ export namespace TypeArgumentsElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.TypeArgumentsElements.Loose
 					| LooseValue<
 							T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| T.TypeArgument.LooseConfig
 					| T.TypeArgument.LooseArgs[0]
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.TypeArgumentsElements.Loose
 					| LooseValue<
 							T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| T.TypeArgument.LooseConfig
 					| T.TypeArgument.LooseArgs[0]
 				>
 		  ]
@@ -28102,6 +28190,7 @@ export namespace TypeArgumentsElements {
 								T.LeafStringMap,
 								T.NamespaceMap
 						  >
+						| T.TypeArgument.LooseConfig
 						| T.TypeArgument.LooseArgs[0]
 					>
 				>
@@ -28116,9 +28205,15 @@ export namespace TypeArgumentsElements {
 								T.LeafStringMap,
 								T.NamespaceMap
 						  >
+						| T.TypeArgument.LooseConfig
 						| T.TypeArgument.LooseArgs[0]
 					>
 				>
+		  ]
+		| [list: Admit<T.TypeArgumentsElements> | T.TypeArgumentsElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.TypeArgumentsElements> | T.TypeArgumentsElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.TypeArgumentsElements;
 	type NonEmptySlots = Proven<
@@ -28160,16 +28255,16 @@ export namespace ArgumentsElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.ArgumentsElements.Loose
 					| LooseValue<T.Argument | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| T.Argument.LooseConfig
 					| T.Argument.LooseArgs[0]
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.ArgumentsElements.Loose
 					| LooseValue<T.Argument | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| T.Argument.LooseConfig
 					| T.Argument.LooseArgs[0]
 				>
 		  ]
@@ -28177,6 +28272,7 @@ export namespace ArgumentsElements {
 				elements: ListItems<
 					NonEmptyArgs<
 						| LooseValue<T.Argument | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						| T.Argument.LooseConfig
 						| T.Argument.LooseArgs[0]
 					>
 				>
@@ -28186,9 +28282,15 @@ export namespace ArgumentsElements {
 				elements: ListItems<
 					NonEmptyArgs<
 						| LooseValue<T.Argument | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						| T.Argument.LooseConfig
 						| T.Argument.LooseArgs[0]
 					>
 				>
+		  ]
+		| [list: Admit<T.ArgumentsElements> | T.ArgumentsElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.ArgumentsElements> | T.ArgumentsElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.ArgumentsElements;
 	type NonEmptySlots = Proven<
@@ -28237,25 +28339,23 @@ export namespace FieldInitializerListElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.FieldInitializerListElements.Loose
-					| LooseValue<
-							T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					LooseValue<
+						T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.FieldInitializerListElements.Loose
-					| LooseValue<
-							T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					LooseValue<
+						T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>
 				>
 		  ]
 		| [
@@ -28282,6 +28382,11 @@ export namespace FieldInitializerListElements {
 						>
 					>
 				>
+		  ]
+		| [list: Admit<T.FieldInitializerListElements> | T.FieldInitializerListElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.FieldInitializerListElements> | T.FieldInitializerListElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.FieldInitializerListElements;
 	type NonEmptySlots = Proven<
@@ -28321,21 +28426,20 @@ export namespace Patterns {
 				elements: ListItems<NonEmptyArgs<Admit<T.Pattern>>>
 		  ];
 	export type LooseArgs =
-		| [
-				...elements: NonEmptyArgs<
-					T.Patterns.Loose | LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
+		| [...elements: NonEmptyArgs<LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				...elements: NonEmptyArgs<
-					T.Patterns.Loose | LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...elements: NonEmptyArgs<LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 		  ]
 		| [elements: ListItems<NonEmptyArgs<LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<NonEmptyArgs<LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
+		  ]
+		| [list: Admit<T.Patterns> | T.Patterns.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.Patterns> | T.Patterns.LooseConfig
 		  ];
 	export type Kind = TSKindId.Patterns;
 	type NonEmptySlots = Proven<
@@ -28378,25 +28482,13 @@ export namespace StructPatternElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.StructPatternElements.Loose
-					| LooseValue<
-							T.FieldPattern | TSKindId.RemainingFieldPattern,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					LooseValue<T.FieldPattern | TSKindId.RemainingFieldPattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.StructPatternElements.Loose
-					| LooseValue<
-							T.FieldPattern | TSKindId.RemainingFieldPattern,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					LooseValue<T.FieldPattern | TSKindId.RemainingFieldPattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
@@ -28423,6 +28515,11 @@ export namespace StructPatternElements {
 						>
 					>
 				>
+		  ]
+		| [list: Admit<T.StructPatternElements> | T.StructPatternElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.StructPatternElements> | T.StructPatternElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.StructPatternElements;
 	type NonEmptySlots = Proven<
@@ -28484,7 +28581,7 @@ export namespace OrPatternElements {
 		| [
 				...children:
 					| TwoOrMoreArgs<LooseValue<T.PatternNoTopAlt, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
-					| [T.OrPatternElements.Loose]
+					| [Admit<T.OrPatternElements> | T.OrPatternElements.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -28554,9 +28651,8 @@ export namespace DynamicTypeElements {
 		  ];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					| T.DynamicTypeElements.Loose
-					| (
+				...children:
+					| NonEmptyArgs<
 							| LooseValue<
 									| T.Lifetime
 									| T.UseBounds
@@ -28572,8 +28668,8 @@ export namespace DynamicTypeElements {
 									T.NamespaceMap
 							  >
 							| T.FunctionTypeTraitForm.LooseArgs[0]
-					  )
-				>
+					  >
+					| [Admit<T.DynamicTypeElements> | T.DynamicTypeElements.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -28658,9 +28754,8 @@ export namespace AbstractTypeElements {
 		  ];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					| T.AbstractTypeElements.Loose
-					| (
+				...children:
+					| NonEmptyArgs<
 							| LooseValue<
 									| T.Lifetime
 									| T.UseBounds
@@ -28676,8 +28771,8 @@ export namespace AbstractTypeElements {
 									T.NamespaceMap
 							  >
 							| T.FunctionTypeTraitForm.LooseArgs[0]
-					  )
-				>
+					  >
+					| [Admit<T.AbstractTypeElements> | T.AbstractTypeElements.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -28762,9 +28857,8 @@ export namespace BoundedTypeElements {
 		  ];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					| T.BoundedTypeElements.Loose
-					| (
+				...children:
+					| NonEmptyArgs<
 							| LooseValue<
 									| T.Lifetime
 									| T.UseBounds
@@ -28780,8 +28874,8 @@ export namespace BoundedTypeElements {
 									T.NamespaceMap
 							  >
 							| T.FunctionTypeTraitForm.LooseArgs[0]
-					  )
-				>
+					  >
+					| [Admit<T.BoundedTypeElements> | T.BoundedTypeElements.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -28866,21 +28960,20 @@ export namespace TupleTypeElements {
 				elements: ListItems<NonEmptyArgs<Admit<T.Type>>>
 		  ];
 	export type LooseArgs =
-		| [
-				...elements: NonEmptyArgs<
-					T.TupleTypeElements.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
+		| [...elements: NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				...elements: NonEmptyArgs<
-					T.TupleTypeElements.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...elements: NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 		  ]
 		| [elements: ListItems<NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<NonEmptyArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
+		  ]
+		| [list: Admit<T.TupleTypeElements> | T.TupleTypeElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.TupleTypeElements> | T.TupleTypeElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.TupleTypeElements;
 	type NonEmptySlots = Proven<
@@ -28980,15 +29073,13 @@ export namespace ArrayExpressionListElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.ArrayExpressionListElements.Loose
-					| LooseValue<T.AttributedElement | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.AttributedElement | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.ArrayExpressionListElements.Loose
-					| LooseValue<T.AttributedElement | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.AttributedElement | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
@@ -29001,6 +29092,11 @@ export namespace ArrayExpressionListElements {
 				elements: ListItems<
 					NonEmptyArgs<LooseValue<T.AttributedElement | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 				>
+		  ]
+		| [list: Admit<T.ArrayExpressionListElements> | T.ArrayExpressionListElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.ArrayExpressionListElements> | T.ArrayExpressionListElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.ArrayExpressionListElements;
 	type NonEmptySlots = Proven<
@@ -29043,15 +29139,13 @@ export namespace TupleExpressionElements {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					| T.TupleExpressionElements.Loose
-					| LooseValue<T.AttributedElement | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.AttributedElement | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					| T.TupleExpressionElements.Loose
-					| LooseValue<T.AttributedElement | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<T.AttributedElement | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				>
 		  ]
 		| [
@@ -29064,6 +29158,11 @@ export namespace TupleExpressionElements {
 				elements: ListItems<
 					NonEmptyArgs<LooseValue<T.AttributedElement | T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 				>
+		  ]
+		| [list: Admit<T.TupleExpressionElements> | T.TupleExpressionElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.TupleExpressionElements> | T.TupleExpressionElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.TupleExpressionElements;
 	type NonEmptySlots = Proven<
@@ -30101,16 +30200,8 @@ export namespace RangeExpressionBounded {
 		>;
 		readonly $snapshot: () => Snapshot<T.RangeExpressionBounded['$type']>;
 	}
-	export type Loose =
-		| (OmitEach<LooseFor<TSKindId.RangeExpressionBounded>, 'operator'> & {
-				readonly operator?: never;
-		  })
-		| LooseFor<TSKindId.RangeExpressionBounded>;
-	export type LooseConfig =
-		| (OmitEach<LooseConfigFor<TSKindId.RangeExpressionBounded>, 'operator'> & {
-				readonly operator?: never;
-		  })
-		| LooseConfigFor<TSKindId.RangeExpressionBounded>;
+	export type Loose = LooseFor<TSKindId.RangeExpressionBounded>;
+	export type LooseConfig = LooseConfigFor<TSKindId.RangeExpressionBounded>;
 	export type BuildArgs = [
 		config:
 			| (OmitEach<ConfigOf<T.RangeExpressionBounded>, 'operator'> & { readonly operator?: never })
@@ -30487,15 +30578,14 @@ export namespace DelimTokenTreeParen {
 		| [children: ListItems<Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>>];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.DelimTokenTreeParen.Loose
+				...children:
 					| LooseValue<
 							T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
-					  >
-				)[]
+					  >[]
+					| [Admit<T.DelimTokenTreeParen> | T.DelimTokenTreeParen.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -30536,15 +30626,14 @@ export namespace DelimTokenTreeBracket {
 		| [children: ListItems<Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>>];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.DelimTokenTreeBracket.Loose
+				...children:
 					| LooseValue<
 							T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
-					  >
-				)[]
+					  >[]
+					| [Admit<T.DelimTokenTreeBracket> | T.DelimTokenTreeBracket.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -30585,15 +30674,14 @@ export namespace DelimTokenTreeBrace {
 		| [children: ListItems<Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>>];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.DelimTokenTreeBrace.Loose
+				...children:
 					| LooseValue<
 							T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
-					  >
-				)[]
+					  >[]
+					| [Admit<T.DelimTokenTreeBrace> | T.DelimTokenTreeBrace.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -30848,16 +30936,8 @@ export namespace RangePatternUpperBounded {
 		>;
 		readonly $snapshot: () => Snapshot<T.RangePatternUpperBounded['$type']>;
 	}
-	export type Loose =
-		| (OmitEach<LooseFor<TSKindId.RangePatternUpperBounded>, 'operator'> & {
-				readonly operator?: never;
-		  })
-		| LooseFor<TSKindId.RangePatternUpperBounded>;
-	export type LooseConfig =
-		| (OmitEach<LooseConfigFor<TSKindId.RangePatternUpperBounded>, 'operator'> & {
-				readonly operator?: never;
-		  })
-		| LooseConfigFor<TSKindId.RangePatternUpperBounded>;
+	export type Loose = LooseFor<TSKindId.RangePatternUpperBounded>;
+	export type LooseConfig = LooseConfigFor<TSKindId.RangePatternUpperBounded>;
 	export type BuildArgs = [value: ConfigOf<T.RangePatternUpperBounded>['end'] | ConfigOf<T.RangePatternUpperBounded>];
 	export type LooseArgs = [value: T.RangePatternUpperBounded.LooseConfig['end'] | T.RangePatternUpperBounded.Loose];
 	export type Kind = TSKindId.RangePatternUpperBounded;
@@ -30952,16 +31032,8 @@ export namespace RangePatternBounded {
 		>;
 		readonly $snapshot: () => Snapshot<T.RangePatternBounded['$type']>;
 	}
-	export type Loose =
-		| (OmitEach<LooseFor<TSKindId.RangePatternBounded>, 'operator'> & {
-				readonly operator?: never;
-		  })
-		| LooseFor<TSKindId.RangePatternBounded>;
-	export type LooseConfig =
-		| (OmitEach<LooseConfigFor<TSKindId.RangePatternBounded>, 'operator'> & {
-				readonly operator?: never;
-		  })
-		| LooseConfigFor<TSKindId.RangePatternBounded>;
+	export type Loose = LooseFor<TSKindId.RangePatternBounded>;
+	export type LooseConfig = LooseConfigFor<TSKindId.RangePatternBounded>;
 	export type BuildArgs = [
 		config:
 			| (OmitEach<ConfigOf<T.RangePatternBounded>, 'operator'> & { readonly operator?: never })
@@ -31255,10 +31327,12 @@ export namespace MatchBlockArms {
 		| [children: ListItems<[...Admit<T.MatchArm>[], Admit<T.LastMatchArm>]>];
 	export type LooseArgs =
 		| [
-				...children: [
-					...(T.MatchBlockArms.Loose | LooseValue<T.MatchArm, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[],
-					T.MatchBlockArms.Loose | LooseValue<T.LastMatchArm, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				]
+				...children:
+					| [
+							...LooseValue<T.MatchArm, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[],
+							LooseValue<T.LastMatchArm, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					  ]
+					| [Admit<T.MatchBlockArms> | T.MatchBlockArms.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -31349,8 +31423,8 @@ export namespace OrPatternList {
 		>;
 		readonly $snapshot: () => Snapshot<T.OrPatternList['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.OrPatternList>, 'leadingVert'> | LooseConfig;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.OrPatternList>, 'leadingVert'> & Options;
+	export type Loose = LooseFor<TSKindId.OrPatternList>;
+	export type LooseConfig = LooseConfigFor<TSKindId.OrPatternList>;
 	export type BuildArgs = [value: Admit<T.OrPatternElements>, options?: T.OrPatternList.Options];
 	export type LooseArgs = [value: T.OrPatternList.Loose, options?: T.OrPatternList.Options];
 	export type Kind = TSKindId.OrPatternList;
@@ -31414,21 +31488,20 @@ export namespace TuplePatternElements {
 				elements: ListItems<NonEmptyArgs<Admit<T.Pattern>>>
 		  ];
 	export type LooseArgs =
-		| [
-				...elements: NonEmptyArgs<
-					T.TuplePatternElements.Loose | LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
-		  ]
+		| [...elements: NonEmptyArgs<LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				...elements: NonEmptyArgs<
-					T.TuplePatternElements.Loose | LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...elements: NonEmptyArgs<LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
 		  ]
 		| [elements: ListItems<NonEmptyArgs<LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<NonEmptyArgs<LooseValue<T.Pattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
+		  ]
+		| [list: Admit<T.TuplePatternElements> | T.TuplePatternElements.LooseConfig]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				list: Admit<T.TuplePatternElements> | T.TuplePatternElements.LooseConfig
 		  ];
 	export type Kind = TSKindId.TuplePatternElements;
 	type NonEmptySlots = Proven<
@@ -31536,8 +31609,8 @@ export namespace RawStringLiteralStart {
 		>;
 		readonly $snapshot: () => Snapshot<T.RawStringLiteralStart['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.RawStringLiteralStart>, 'hashes'> | LooseConfig | string;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.RawStringLiteralStart>, 'hashes'> & Options;
+	export type Loose = LooseFor<TSKindId.RawStringLiteralStart> | string;
+	export type LooseConfig = LooseConfigFor<TSKindId.RawStringLiteralStart>;
 	export type BuildArgs = [value: Admit<'r' | 'br' | 'cr'>, options?: T.RawStringLiteralStart.Options];
 	export type LooseArgs = [value: T.RawStringLiteralStart.Loose, options?: T.RawStringLiteralStart.Options];
 	export type Kind = TSKindId.RawStringLiteralStart;
@@ -31565,8 +31638,8 @@ export namespace RawStringLiteralEnd {
 		>;
 		readonly $snapshot: () => Snapshot<T.RawStringLiteralEnd['$type']>;
 	}
-	export type Loose = OmitEach<LooseFor<TSKindId.RawStringLiteralEnd>, 'hashes'> | LooseConfig | string;
-	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.RawStringLiteralEnd>, 'hashes'> & Options;
+	export type Loose = LooseFor<TSKindId.RawStringLiteralEnd> | string;
+	export type LooseConfig = LooseConfigFor<TSKindId.RawStringLiteralEnd>;
 	export type BuildArgs = [
 		config?: Partial<OmitRegistered<ConfigOf<T.RawStringLiteralEnd>, 'hashes'>>,
 		options?: T.RawStringLiteralEnd.Options
@@ -31619,8 +31692,7 @@ export namespace TraitInterfaceDeclarationBody {
 		  ];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.TraitInterfaceDeclarationBody.Loose
+				...children:
 					| LooseValue<
 							| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
 							| T.MethodDeclaration
@@ -31628,8 +31700,8 @@ export namespace TraitInterfaceDeclarationBody {
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
-					  >
-				)[]
+					  >[]
+					| [Admit<T.TraitInterfaceDeclarationBody> | T.TraitInterfaceDeclarationBody.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -31672,15 +31744,14 @@ export namespace ExtensionDeclarationBody {
 		| [children: ListItems<Admit<(Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration)[]>>];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.ExtensionDeclarationBody.Loose
+				...children:
 					| LooseValue<
 							Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
-					  >
-				)[]
+					  >[]
+					| [Admit<T.ExtensionDeclarationBody> | T.ExtensionDeclarationBody.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -31901,8 +31972,7 @@ export namespace ParenTokenTreeMacro {
 		  ];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.ParenTokenTreeMacro.Loose
+				...children:
 					| LooseValue<
 							| T.TokenTree
 							| T.TokenRepetition
@@ -31914,8 +31984,8 @@ export namespace ParenTokenTreeMacro {
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
-					  >
-				)[]
+					  >[]
+					| [Admit<T.ParenTokenTreeMacro> | T.ParenTokenTreeMacro.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -31988,8 +32058,7 @@ export namespace BracketTokenTreeMacro {
 		  ];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.BracketTokenTreeMacro.Loose
+				...children:
 					| LooseValue<
 							| T.TokenTree
 							| T.TokenRepetition
@@ -32001,8 +32070,8 @@ export namespace BracketTokenTreeMacro {
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
-					  >
-				)[]
+					  >[]
+					| [Admit<T.BracketTokenTreeMacro> | T.BracketTokenTreeMacro.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
@@ -32075,8 +32144,7 @@ export namespace BraceTokenTreeMacro {
 		  ];
 	export type LooseArgs =
 		| [
-				...children: (
-					| T.BraceTokenTreeMacro.Loose
+				...children:
 					| LooseValue<
 							| T.TokenTree
 							| T.TokenRepetition
@@ -32088,8 +32156,8 @@ export namespace BraceTokenTreeMacro {
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
-					  >
-				)[]
+					  >[]
+					| [Admit<T.BraceTokenTreeMacro> | T.BraceTokenTreeMacro.LooseConfig]
 		  ]
 		| [
 				children: ListItems<

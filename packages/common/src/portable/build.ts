@@ -913,6 +913,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 					Object.assign(frame.config, spelled);
 				}
 			}
+			if (structure.$value !== undefined && arm.valueless === true) refuseKey(structure.$path, arm, '$value');
 			const text = takesTextValue(table, arm) && typeof structure.$value === 'string' ? structure.$value : undefined;
 			if (arm.content !== undefined && text === undefined) throw new Error(`portable build: ${structure.$path} takes its ${nameOf(arm.kind)} as a text $value`);
 			if (text !== undefined && arm.content === undefined) frame.input = text;

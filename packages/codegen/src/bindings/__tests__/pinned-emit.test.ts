@@ -1707,7 +1707,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 			identifier: { root: true, arms: [arm(1, 'identifier', [])] },
 			'expression.member': {
 				root: true,
-				arms: [arm(MEMBER, 'call.arm', [route('object', [{ key: 'object' }], [word(MEMBER, 'object')]), route('property', [{ key: 'property' }], [word(MEMBER, 'property')])], { mounted: { call: 'merge', key: 'content', holder: CALL } })]
+				arms: [arm(MEMBER, 'call.arm', [route('object', [{ key: 'object' }], [word(MEMBER, 'object')]), route('property', [{ key: 'property' }], [word(MEMBER, 'property')])], { valueless: true, mounted: { call: 'merge', key: 'content', holder: CALL } })]
 			},
 			'expression.call.member': {
 				root: true,

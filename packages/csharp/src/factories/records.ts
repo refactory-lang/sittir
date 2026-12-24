@@ -44,9 +44,11 @@ import {
 	describeValue,
 	restItems,
 	withOptions,
+	blankArmStored,
 	toElement,
 	admitHoles,
 	admitSplicedEnvelope,
+	coerceKindEnumStorage,
 	countStorage,
 	kindIdStorage,
 	listStorage,
@@ -595,14 +597,17 @@ function withGlobalAttribute(node: object, setter: string, args: readonly unknow
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'attributes',
 									kind: TSKindId.Attributes as const,
+									items: 'items',
 									optional: false,
 									make: buildAttributes,
 									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } }
@@ -719,8 +724,15 @@ function withAttribute(node: object, setter: string, args: readonly unknown[]): 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.AttributeArgumentList as const, optional: true, make: buildAttributeArgumentList },
+						{
+							slot: 'attributeArgumentList',
+							kind: TSKindId.AttributeArgumentList as const,
+							items: 'attributeArguments',
+							optional: true,
+							make: buildAttributeArgumentList
+						},
 						(value?: Admit<T.AttributeArgumentList>) =>
 							buildAttribute$set(node, 'attributeArgumentList', { attributeArgumentList: value })
 					)
@@ -1019,14 +1031,17 @@ function withAttributeList(node: object, setter: string, args: readonly unknown[
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'attributes',
 									kind: TSKindId.Attributes as const,
+									items: 'items',
 									optional: false,
 									make: buildAttributes,
 									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } }
@@ -1093,9 +1108,13 @@ export function buildNamespaceDeclaration<
 	NameSlot extends T.NamespaceDeclaration.Config['name'],
 	BodySlot extends T.NamespaceDeclaration.Config['body']
 >(
-	config: RefusingConfig<T.NamespaceDeclaration.Config, { name: NameSlot; body: BodySlot }, T.NamespaceDeclaration>
+	config: RefusingConfig<T.NamespaceDeclaration.Config, { name: NameSlot; body: BodySlot }, T.NamespaceDeclaration>,
+	options?: T.NamespaceDeclaration.Options
 ): T.NamespaceDeclaration.Bound;
-export function buildNamespaceDeclaration(config: T.NamespaceDeclaration.Config): T.NamespaceDeclaration.Bound {
+export function buildNamespaceDeclaration(
+	config: T.NamespaceDeclaration.Config,
+	options?: T.NamespaceDeclaration.Options
+): T.NamespaceDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.NamespaceDeclaration, [config]);
 	const _name = config.name;
 	const _body = orDefault(
@@ -1109,14 +1128,20 @@ export function buildNamespaceDeclaration(config: T.NamespaceDeclaration.Config)
 		),
 		() => buildDeclarationList()
 	);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.NamespaceDeclaration['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'namespace_declaration', { name: _name, body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'namespace_declaration', { name: _name, body: _body, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NamespaceDeclaration as const, { _name, _body });
+	handle?.verifyStored?.(TSKindId.NamespaceDeclaration as const, { _name, _body, _terminator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NamespaceDeclaration as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _body);
+		storeCell(arena, record, 4, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.NamespaceDeclaration.Bound;
 	});
@@ -1124,7 +1149,8 @@ export function buildNamespaceDeclaration(config: T.NamespaceDeclaration.Config)
 
 function buildNamespaceDeclaration$patch(
 	source: object,
-	config: T.NamespaceDeclaration.Config
+	config: T.NamespaceDeclaration.Config,
+	options?: T.NamespaceDeclaration.Options
 ): T.NamespaceDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.NamespaceDeclaration, [config]);
 	const _name = config.name;
@@ -1139,29 +1165,44 @@ function buildNamespaceDeclaration$patch(
 		),
 		() => buildDeclarationList()
 	);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.NamespaceDeclaration['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'namespace_declaration', { name: _name, body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'namespace_declaration', { name: _name, body: _body, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NamespaceDeclaration as const, { _name, _body });
+	handle?.verifyStored?.(TSKindId.NamespaceDeclaration as const, { _name, _body, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamespaceDeclaration as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.NamespaceDeclaration.Bound;
 	});
 }
 function buildNamespaceDeclaration$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.NamespaceDeclaration.Config>] | ['body', Partial<T.NamespaceDeclaration.Config>]
+	...[slot, input]:
+		| ['name', Partial<T.NamespaceDeclaration.Config>]
+		| ['body', Partial<T.NamespaceDeclaration.Config>]
+		| ['terminator', T.NamespaceDeclaration.Options]
 ): T.NamespaceDeclaration.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
 			case 'body':
-				return buildNamespaceDeclaration$patch(source, {
-					...(inputs.config as T.NamespaceDeclaration.Config),
+				return buildNamespaceDeclaration$patch(
+					source,
+					{ ...(inputs.config as T.NamespaceDeclaration.Config), ...input },
+					inputs.options as T.NamespaceDeclaration.Options
+				);
+			case 'terminator':
+				return buildNamespaceDeclaration$patch(source, inputs.config as T.NamespaceDeclaration.Config, {
+					...(inputs.options as T.NamespaceDeclaration.Options),
 					...input
 				});
 		}
@@ -1201,6 +1242,21 @@ function buildNamespaceDeclaration$set(
 				_body
 			) as unknown as T.NamespaceDeclaration.Bound;
 		}
+		case 'terminator': {
+			const options = input;
+			const _terminator = coerceKindEnumStorage<NonNullable<T.NamespaceDeclaration['_terminator']>>(
+				blankArmStored(options?.terminator),
+				[[';', TSKindId.Semi] as const]
+			);
+			return setSlot(
+				source,
+				TSKindId.NamespaceDeclaration as const,
+				'namespace_declaration',
+				2,
+				'terminator',
+				_terminator
+			) as unknown as T.NamespaceDeclaration.Bound;
+		}
 	}
 }
 function withNamespaceDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
@@ -1219,13 +1275,20 @@ function withNamespaceDeclaration(node: object, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.DeclarationList as const, optional: false, make: buildDeclarationList },
+								{
+									slot: 'body',
+									kind: TSKindId.DeclarationList as const,
+									items: 'declarations',
+									optional: false,
+									make: buildDeclarationList
+								},
 								(value: Admit<NonNullable<T.NamespaceDeclaration.Config>['body']>) =>
 									buildNamespaceDeclaration$set(node, 'body', { body: value })
 							)
@@ -1239,6 +1302,10 @@ function withNamespaceDeclaration(node: object, setter: string, args: readonly u
 							: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.DeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.Semi | null) =>
+				rebuilt(node, handle, () => buildNamespaceDeclaration$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
 	throw new Error(`namespace_declaration has no $with.${setter}`);
@@ -1940,14 +2007,17 @@ function withEnumMemberDeclarationList(node: object, setter: string, args: reado
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'elements',
 									kind: TSKindId.EnumMemberDeclarationListElements as const,
+									items: 'items',
 									optional: true,
 									make: buildEnumMemberDeclarationListElements
 								},
@@ -2148,7 +2218,12 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 				: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.TypeParameterList
 	);
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _type_parameter_constraints_clause = listStorage<
 		NonNullable<T.InterfaceDeclaration['_type_parameter_constraints_clause']>
 	>(config.typeParameterConstraintsClauses ?? []);
@@ -2211,7 +2286,12 @@ function buildInterfaceDeclaration$patch(
 				: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.TypeParameterList
 	);
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _type_parameter_constraints_clause = listStorage<
 		NonNullable<T.InterfaceDeclaration['_type_parameter_constraints_clause']>
 	>(config.typeParameterConstraintsClauses ?? []);
@@ -2342,7 +2422,12 @@ function buildInterfaceDeclaration$set(
 		}
 		case 'baseList': {
 			const config = input;
-			const _base_list = config.baseList;
+			const _base_list = wrapHoisted(
+				config.baseList,
+				(v: readonly never[]) =>
+					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.BaseList
+			);
 			return setSlot(
 				source,
 				TSKindId.InterfaceDeclaration as const,
@@ -2416,13 +2501,20 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameterList as const, optional: true, make: buildTypeParameterList },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: buildTypeParameterList
+								},
 								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['typeParameters']>) =>
 									buildInterfaceDeclaration$set(node, 'typeParameters', { typeParameters: value })
 							)
@@ -2438,8 +2530,41 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				TSKindId.TypeParameterList
 			);
 		case 'baseList':
-			return applySetter(args, (value?: Admit<T.BaseList>) =>
-				rebuilt(node, handle, () => buildInterfaceDeclaration$set(node, 'baseList', { baseList: value }))
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: buildBaseList
+								},
+								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['baseList']>) =>
+									buildInterfaceDeclaration$set(node, 'baseList', { baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.BaseList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -2783,13 +2908,20 @@ function withDelegateDeclaration(node: object, setter: string, args: readonly un
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameterList as const, optional: true, make: buildTypeParameterList },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: buildTypeParameterList
+								},
 								(value?: Admit<NonNullable<T.DelegateDeclaration.Config>['typeParameters']>) =>
 									buildDelegateDeclaration$set(node, 'typeParameters', { typeParameters: value })
 							)
@@ -2813,13 +2945,20 @@ function withDelegateDeclaration(node: object, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.DelegateDeclaration.Config>['parameters']>) =>
 									buildDelegateDeclaration$set(node, 'parameters', { parameters: value })
 							)
@@ -3301,13 +3440,20 @@ function withPrimaryConstructorBaseType(node: object, setter: string, args: read
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'argumentList',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.PrimaryConstructorBaseType.Config>['argumentList']>) =>
 									buildPrimaryConstructorBaseType$set(node, 'argumentList', { argumentList: value })
 							)
@@ -3501,91 +3647,49 @@ function withTypeParameter(node: object, setter: string, args: readonly unknown[
 	throw new Error(`type_parameter has no $with.${setter}`);
 }
 
-export function buildBaseList(): T.EmptyBaseList;
-export function buildBaseList<
-	TypesSlot extends T.BaseList.Config['types'],
-	ArgumentListSlot extends T.BaseList.Config['argumentList']
->(
-	config?: RefusingConfig<Partial<T.BaseList.Config>, { types: TypesSlot; argumentList: ArgumentListSlot }, T.BaseList>
+export function buildBaseList<A extends NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.BaseList, 'types'>>
 ): T.BaseList.Bound;
-export function buildBaseList(config: Partial<T.BaseList.Config> = {}): T.BaseList.Bound {
-	currentHandle()?.admit?.(TSKindId.BaseList, [config]);
-	const _type = listStorage<NonNullable<T.BaseList['_type']>>(config.types ?? [], kindIdStorage);
-	const _argument_list = listStorage<NonNullable<T.BaseList['_argument_list']>>(config.argumentList ?? []);
+export function buildBaseList<V extends ListItems<NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.BaseList, 'types'>>
+): T.BaseList.Bound;
+export function buildBaseList(...args: unknown[]): T.BaseList.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>;
+	currentHandle()?.admit?.(TSKindId.BaseList, children);
+	const _type = rejectBareText(children, 'BaseList.types', 'a built Type / PrimaryConstructorBaseType');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type, argumentList: _argument_list });
+	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.BaseList as const, { _type, _argument_list });
+	handle?.verifyStored?.(TSKindId.BaseList as const, { _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BaseList as const);
 		storeList(arena, record, 2, _type);
-		storeList(arena, record, 3, _argument_list);
 		const node = arena.view(record);
 		return node as unknown as T.BaseList.Bound;
 	});
 }
 
-function buildBaseList$patch(source: object, config: Partial<T.BaseList.Config> = {}): T.BaseList.Bound {
-	currentHandle()?.admit?.(TSKindId.BaseList, [config]);
-	const _type = listStorage<NonNullable<T.BaseList['_type']>>(config.types ?? [], kindIdStorage);
-	const _argument_list = listStorage<NonNullable<T.BaseList['_argument_list']>>(config.argumentList ?? []);
+function buildBaseList$patch(source: object, ...args: unknown[]): T.BaseList.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>;
+	currentHandle()?.admit?.(TSKindId.BaseList, children);
+	const _type = rejectBareText(children, 'BaseList.types', 'a built Type / PrimaryConstructorBaseType');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type, argumentList: _argument_list });
+	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.BaseList as const, { _type, _argument_list });
+	handle?.verifyStored?.(TSKindId.BaseList as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BaseList as const);
 		patchList(arena, record, 2, _type);
-		patchList(arena, record, 3, _argument_list);
 		const node = arena.view(record);
 		return node as unknown as T.BaseList.Bound;
 	});
-}
-function buildBaseList$set(
-	source: object,
-	...[slot, input]: ['types', Partial<T.BaseList.Config>] | ['argumentList', Partial<T.BaseList.Config>]
-): T.BaseList.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'types':
-			case 'argumentList':
-				return buildBaseList$patch(source, { ...(inputs.config as T.BaseList.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'types': {
-			const config = input;
-			const _type = listStorage<NonNullable<T.BaseList['_type']>>(config.types ?? [], kindIdStorage);
-			return setSlot(source, TSKindId.BaseList as const, 'base_list', 0, 'types', _type) as unknown as T.BaseList.Bound;
-		}
-		case 'argumentList': {
-			const config = input;
-			const _argument_list = listStorage<NonNullable<T.BaseList['_argument_list']>>(config.argumentList ?? []);
-			return setSlot(
-				source,
-				TSKindId.BaseList as const,
-				'base_list',
-				1,
-				'argumentList',
-				_argument_list
-			) as unknown as T.BaseList.Bound;
-		}
-	}
 }
 function withBaseList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(
-				args,
-				(
-					...values: Admit<Extract<NonNullable<NonNullable<T.BaseList.Config>['types']>, readonly unknown[]>[number][]>
-				) => rebuilt(node, handle, () => buildBaseList$set(node, 'types', { types: restItems(values) }))
-			);
-		case 'argumentList':
-			return applySetter(args, (...values: Admit<T.ArgumentList[]>) =>
-				rebuilt(node, handle, () => buildBaseList$set(node, 'argumentList', { argumentList: restItems(values) }))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>) =>
+				rebuilt(node, handle, () => buildBaseList$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`base_list has no $with.${setter}`);
@@ -4085,13 +4189,20 @@ function withOperatorDeclaration(node: object, setter: string, args: readonly un
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.OperatorDeclaration.Config>['parameters']>) =>
 									buildOperatorDeclaration$set(node, 'parameters', { parameters: value })
 							)
@@ -4451,13 +4562,20 @@ function withConversionOperatorDeclaration(node: object, setter: string, args: r
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.ConversionOperatorDeclaration.Config>['parameters']>) =>
 									buildConversionOperatorDeclaration$set(node, 'parameters', { parameters: value })
 							)
@@ -4960,13 +5078,20 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
 									buildConstructorDeclaration$set(node, 'parameters', { parameters: value })
 							)
@@ -5229,13 +5354,20 @@ function withDestructorDeclaration(node: object, setter: string, args: readonly 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.DestructorDeclaration.Config>['parameters']>) =>
 									buildDestructorDeclaration$set(node, 'parameters', { parameters: value })
 							)
@@ -5662,13 +5794,20 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameterList as const, optional: true, make: buildTypeParameterList },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: buildTypeParameterList
+								},
 								(value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
 									buildMethodDeclaration$set(node, 'typeParameters', { typeParameters: value })
 							)
@@ -5692,13 +5831,20 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
 									buildMethodDeclaration$set(node, 'parameters', { parameters: value })
 							)
@@ -5998,8 +6144,15 @@ function withEventDeclaration(node: object, setter: string, args: readonly unkno
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.AccessorList as const, optional: true, make: buildAccessorList },
+						{
+							slot: 'accessors',
+							kind: TSKindId.AccessorList as const,
+							items: 'accessorDeclarations',
+							optional: true,
+							make: buildAccessorList
+						},
 						(value?: Admit<T.AccessorList>) => buildEventDeclaration$set(node, 'accessors', { accessors: value })
 					)
 				)
@@ -6712,13 +6865,20 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.BracketedParameterList as const, optional: false, make: buildBracketedParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.BracketedParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildBracketedParameterList
+								},
 								(value: Admit<NonNullable<T.IndexerDeclaration.Config>['parameters']>) =>
 									buildIndexerDeclaration$set(node, 'parameters', { parameters: value })
 							)
@@ -6739,8 +6899,15 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.AccessorList as const, optional: true, make: buildAccessorList },
+						{
+							slot: 'accessors',
+							kind: TSKindId.AccessorList as const,
+							items: 'accessorDeclarations',
+							optional: true,
+							make: buildAccessorList
+						},
 						(value: Admit<T.AccessorList>) =>
 							fillsSlot(value)
 								? buildIndexerDeclaration$patch(node, { ...config, value: undefined, accessors: value })
@@ -7708,13 +7875,20 @@ function withConstructorInitializer(node: object, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'argumentList',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.ConstructorInitializer.Config>['argumentList']>) =>
 									buildConstructorInitializer$set(node, 'argumentList', { argumentList: value })
 							)
@@ -8426,14 +8600,17 @@ function withVariableDeclarator(node: object, setter: string, args: readonly unk
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'bracketedArgumentList',
 									kind: TSKindId.BracketedArgumentList as const,
+									items: 'arguments',
 									optional: true,
 									make: buildBracketedArgumentList,
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
@@ -8666,14 +8843,17 @@ function withBracketedArgumentList(node: object, setter: string, args: readonly 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'arguments',
 									kind: TSKindId.Arguments as const,
+									items: 'items',
 									optional: false,
 									make: buildArguments,
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
@@ -9106,13 +9286,20 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArrayRankSpecifier as const, optional: false, make: buildArrayRankSpecifier },
+								{
+									slot: 'rank',
+									kind: TSKindId.ArrayRankSpecifier as const,
+									items: 'expressions',
+									optional: false,
+									make: buildArrayRankSpecifier
+								},
 								(value: Admit<NonNullable<T.ArrayType.Config>['rank']>) =>
 									buildArrayType$set(node, 'rank', { rank: value })
 							)
@@ -9699,9 +9886,12 @@ function withCallingConvention(node: object, setter: string, args: readonly unkn
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
 						{
+							slot: 'callingConventionArm',
 							kind: TSKindId.CallingConventionArm as const,
+							items: 'elements',
 							optional: false,
 							make: buildCallingConventionArm,
 							units: [TSKindId.ManagedKeyword]
@@ -10204,13 +10394,21 @@ function withCheckedStatement(node: object, setter: string, args: readonly unkno
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'block',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.CheckedStatement.Config>['block']>) =>
 									buildCheckedStatement$set(node, 'block', { block: value })
 							)
@@ -10223,7 +10421,9 @@ function withCheckedStatement(node: object, setter: string, args: readonly unkno
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`checked_statement has no $with.${setter}`);
@@ -10678,14 +10878,17 @@ function withForStatement(node: object, setter: string, args: readonly unknown[]
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'initializer',
 									kind: TSKindId.ForStatementConditionsInitializer as const,
+									items: 'contents',
 									optional: true,
 									make: buildForStatementConditionsInitializer
 								},
@@ -11260,13 +11463,21 @@ function withTryStatement(node: object, setter: string, args: readonly unknown[]
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.TryStatement.Config>['body']>) =>
 									buildTryStatement$set(node, 'body', { body: value })
 							)
@@ -11279,7 +11490,9 @@ function withTryStatement(node: object, setter: string, args: readonly unknown[]
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 		case 'catchClauses':
 			return applySetter(args, (...values: Admit<T.CatchClause[]>) =>
@@ -11411,13 +11624,21 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.CatchClause.Config>['body']>) =>
 									buildCatchClause$set(node, 'body', { body: value })
 							)
@@ -11430,7 +11651,9 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`catch_clause has no $with.${setter}`);
@@ -11649,13 +11872,21 @@ function withFinallyClause(node: object, setter: string, args: readonly unknown[
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'block',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.Block>>) => _buildFinallyClause$patch(node, value)
 							)
 						)
@@ -11667,7 +11898,9 @@ function withFinallyClause(node: object, setter: string, args: readonly unknown[
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`finally_clause has no $with.${setter}`);
@@ -11752,13 +11985,21 @@ function withUnsafeStatement(node: object, setter: string, args: readonly unknow
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'block',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.Block>>) => _buildUnsafeStatement$patch(node, value)
 							)
 						)
@@ -11770,7 +12011,9 @@ function withUnsafeStatement(node: object, setter: string, args: readonly unknow
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`unsafe_statement has no $with.${setter}`);
@@ -13008,13 +13251,20 @@ function withLocalFunctionStatement(node: object, setter: string, args: readonly
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TypeParameterList as const, optional: true, make: buildTypeParameterList },
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: buildTypeParameterList
+								},
 								(value?: Admit<NonNullable<T.LocalFunctionStatement.Config>['typeParameters']>) =>
 									buildLocalFunctionStatement$set(node, 'typeParameters', { typeParameters: value })
 							)
@@ -13038,13 +13288,20 @@ function withLocalFunctionStatement(node: object, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ParameterList as const, optional: false, make: buildParameterList },
+								{
+									slot: 'parameters',
+									kind: TSKindId.ParameterList as const,
+									items: 'elements',
+									optional: false,
+									make: buildParameterList
+								},
 								(value: Admit<NonNullable<T.LocalFunctionStatement.Config>['parameters']>) =>
 									buildLocalFunctionStatement$set(node, 'parameters', { parameters: value })
 							)
@@ -13481,13 +13738,20 @@ function withNameInvocationPattern(node: object, setter: string, args: readonly 
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'arguments',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.NameInvocationPattern.Config>['arguments']>) =>
 									buildNameInvocationPattern$set(node, 'arguments', { arguments: value })
 							)
@@ -13652,13 +13916,20 @@ function withComplexInvocationExpression(node: object, setter: string, args: rea
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'arguments',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.ComplexInvocationExpression.Config>['arguments']>) =>
 									buildComplexInvocationExpression$set(node, 'arguments', { arguments: value })
 							)
@@ -13925,8 +14196,15 @@ function withListPattern(node: object, setter: string, args: readonly unknown[])
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ListPatternElements as const, optional: true, make: buildListPatternElements },
+						{
+							slot: 'elements',
+							kind: TSKindId.ListPatternElements as const,
+							items: 'items',
+							optional: true,
+							make: buildListPatternElements
+						},
 						(value?: Admit<T.ListPatternElements>) => buildListPattern$set(node, 'elements', { elements: value })
 					)
 				)
@@ -13940,6 +14218,8 @@ function withListPattern(node: object, setter: string, args: readonly unknown[])
 				true,
 				{
 					kind: TSKindId.ParenthesizedVariableDesignation as const,
+					items: 'variableDesignations',
+					nests: true,
 					optional: true,
 					make: buildParenthesizedVariableDesignation,
 					forms: [TSKindId.Discard, TSKindId.Identifier],
@@ -14159,8 +14439,15 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.PositionalPatternClause as const, optional: true, make: buildPositionalPatternClause },
+						{
+							slot: 'positionalPatternClause',
+							kind: TSKindId.PositionalPatternClause as const,
+							items: 'subpatterns',
+							optional: true,
+							make: buildPositionalPatternClause
+						},
 						(value?: Admit<T.PositionalPatternClause>) => (
 							fillsSlot(value) || refuseLostArm(node, handle, '_positional_pattern_clause', false),
 							buildRecursivePattern$set(node, 'positionalPatternClause', { positionalPatternClause: value })
@@ -14172,9 +14459,12 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
 						{
+							slot: 'propertyPatternClause',
 							kind: TSKindId.PropertyPatternClause as const,
+							items: 'subpatterns',
 							optional: true,
 							make: buildPropertyPatternClause,
 							element: { make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
@@ -14338,14 +14628,17 @@ function withPropertyPatternClause(node: object, setter: string, args: readonly 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'subpatterns',
 									kind: TSKindId.Subpatterns as const,
+									items: 'items',
 									optional: true,
 									make: buildSubpatterns,
 									element: { make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
@@ -15697,6 +15990,7 @@ function withQueryExpression(node: object, setter: string, args: readonly unknow
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{
 							slot: 'queryBodyGroups',
@@ -17273,13 +17567,20 @@ function withInvocationExpression(node: object, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'arguments',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.InvocationExpression.Config>['arguments']>) =>
 									buildInvocationExpression$set(node, 'arguments', { arguments: value })
 							)
@@ -17427,13 +17728,20 @@ function withSwitchExpression(node: object, setter: string, args: readonly unkno
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.SwitchExpressionArms as const, optional: true, make: buildSwitchExpressionArms },
+								{
+									slot: 'switchExpressionArms',
+									kind: TSKindId.SwitchExpressionArms as const,
+									items: 'items',
+									optional: true,
+									make: buildSwitchExpressionArms
+								},
 								(value?: Admit<NonNullable<T.SwitchExpression.Config>['switchExpressionArms']>) =>
 									buildSwitchExpression$set(node, 'switchExpressionArms', { switchExpressionArms: value })
 							)
@@ -17862,14 +18170,17 @@ function withElementAccessExpression(node: object, setter: string, args: readonl
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'subscript',
 									kind: TSKindId.BracketedArgumentList as const,
+									items: 'arguments',
 									optional: false,
 									make: buildBracketedArgumentList,
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
@@ -18844,8 +19155,15 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ArgumentList as const, optional: true, make: buildArgumentList },
+						{
+							slot: 'arguments',
+							kind: TSKindId.ArgumentList as const,
+							items: 'arguments',
+							optional: true,
+							make: buildArgumentList
+						},
 						(value?: Admit<T.ArgumentList>) =>
 							buildObjectCreationExpression$set(node, 'arguments', { arguments: value })
 					)
@@ -18855,8 +19173,16 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.InitializerExpression as const, optional: true, make: buildInitializerExpression },
+						{
+							slot: 'initializer',
+							kind: TSKindId.InitializerExpression as const,
+							items: 'expressions',
+							nests: true,
+							optional: true,
+							make: buildInitializerExpression
+						},
 						(value?: Admit<T.InitializerExpression>) =>
 							buildObjectCreationExpression$set(node, 'initializer', { initializer: value })
 					)
@@ -19291,8 +19617,16 @@ function withArrayCreationExpression(node: object, setter: string, args: readonl
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.InitializerExpression as const, optional: true, make: buildInitializerExpression },
+						{
+							slot: 'initializerExpression',
+							kind: TSKindId.InitializerExpression as const,
+							items: 'expressions',
+							nests: true,
+							optional: true,
+							make: buildInitializerExpression
+						},
 						(value?: Admit<T.InitializerExpression>) =>
 							buildArrayCreationExpression$set(node, 'initializerExpression', { initializerExpression: value })
 					)
@@ -19477,8 +19811,15 @@ function withAnonymousMethodExpression(node: object, setter: string, args: reado
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.ParameterList as const, optional: true, make: buildParameterList },
+						{
+							slot: 'parameters',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							make: buildParameterList
+						},
 						(value?: Admit<T.ParameterList>) =>
 							buildAnonymousMethodExpression$set(node, 'parameters', { parameters: value })
 					)
@@ -19493,13 +19834,21 @@ function withAnonymousMethodExpression(node: object, setter: string, args: reado
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								{
+									slot: 'block',
+									kind: TSKindId.Block as const,
+									items: 'statements',
+									nests: true,
+									optional: false,
+									make: buildBlock
+								},
 								(value: Admit<NonNullable<T.AnonymousMethodExpression.Config>['block']>) =>
 									buildAnonymousMethodExpression$set(node, 'block', { block: value })
 							)
@@ -19512,7 +19861,9 @@ function withAnonymousMethodExpression(node: object, setter: string, args: reado
 						args
 					)
 				],
-				TSKindId.Block
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`anonymous_method_expression has no $with.${setter}`);
@@ -19631,14 +19982,17 @@ function withAnonymousObjectCreationExpression(node: object, setter: string, arg
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'anonymousObjectMemberDeclarators',
 									kind: TSKindId.AnonymousObjectMemberDeclarators as const,
+									items: 'items',
 									optional: true,
 									make: buildAnonymousObjectMemberDeclarators,
 									element: { keys: ['name', 'value'], make: buildAnonymousObjectMemberDeclaratorArm }
@@ -19819,13 +20173,21 @@ function withImplicitArrayCreationExpression(node: object, setter: string, args:
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.InitializerExpression as const, optional: false, make: buildInitializerExpression },
+								{
+									slot: 'initializerExpression',
+									kind: TSKindId.InitializerExpression as const,
+									items: 'expressions',
+									nests: true,
+									optional: false,
+									make: buildInitializerExpression
+								},
 								(value: Admit<NonNullable<T.ImplicitArrayCreationExpression.Config>['initializerExpression']>) =>
 									buildImplicitArrayCreationExpression$set(node, 'initializerExpression', {
 										initializerExpression: value
@@ -19844,7 +20206,9 @@ function withImplicitArrayCreationExpression(node: object, setter: string, args:
 										: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
 								))(wholeOr(args, [TSKindId.Expressions]))
 				],
-				TSKindId.InitializerExpression
+				TSKindId.InitializerExpression,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`implicit_array_creation_expression has no $with.${setter}`);
@@ -19997,13 +20361,20 @@ function withImplicitObjectCreationExpression(node: object, setter: string, args
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								{
+									slot: 'argumentList',
+									kind: TSKindId.ArgumentList as const,
+									items: 'arguments',
+									optional: false,
+									make: buildArgumentList
+								},
 								(value: Admit<NonNullable<T.ImplicitObjectCreationExpression.Config>['argumentList']>) =>
 									buildImplicitObjectCreationExpression$set(node, 'argumentList', { argumentList: value })
 							)
@@ -20022,8 +20393,16 @@ function withImplicitObjectCreationExpression(node: object, setter: string, args
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.InitializerExpression as const, optional: true, make: buildInitializerExpression },
+						{
+							slot: 'initializerExpression',
+							kind: TSKindId.InitializerExpression as const,
+							items: 'expressions',
+							nests: true,
+							optional: true,
+							make: buildInitializerExpression
+						},
 						(value?: Admit<T.InitializerExpression>) =>
 							buildImplicitObjectCreationExpression$set(node, 'initializerExpression', { initializerExpression: value })
 					)
@@ -20136,13 +20515,21 @@ function withImplicitStackallocExpression(node: object, setter: string, args: re
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.InitializerExpression as const, optional: false, make: buildInitializerExpression },
+								{
+									slot: 'initializerExpression',
+									kind: TSKindId.InitializerExpression as const,
+									items: 'expressions',
+									nests: true,
+									optional: false,
+									make: buildInitializerExpression
+								},
 								(value: Admit<NonNullable<T.InitializerExpression>>) =>
 									_buildImplicitStackallocExpression$patch(node, value)
 							)
@@ -20159,7 +20546,9 @@ function withImplicitStackallocExpression(node: object, setter: string, args: re
 										: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
 								))(wholeOr(args, [TSKindId.Expressions]))
 				],
-				TSKindId.InitializerExpression
+				TSKindId.InitializerExpression,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`implicit_stackalloc_expression has no $with.${setter}`);
@@ -20260,7 +20649,7 @@ function withCollectionExpression(node: object, setter: string, args: readonly u
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (value?: Admit<NonNullable<T.CollectionElements>>) =>
 						rebuilt(node, handle, () => _buildCollectionExpression$patch(node, value))
@@ -20499,13 +20888,20 @@ function withInitializerExpression(node: object, setter: string, args: readonly 
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.Expressions as const, optional: true, make: buildExpressions },
+								{
+									slot: 'expressions',
+									kind: TSKindId.Expressions as const,
+									items: 'items',
+									optional: true,
+									make: buildExpressions
+								},
 								(value?: Admit<NonNullable<T.Expressions>>) => _buildInitializerExpression$patch(node, value)
 							)
 						)
@@ -20788,13 +21184,20 @@ function withWithExpression(node: object, setter: string, args: readonly unknown
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.WithInitializers as const, optional: true, make: buildWithInitializers },
+								{
+									slot: 'withInitializers',
+									kind: TSKindId.WithInitializers as const,
+									items: 'items',
+									optional: true,
+									make: buildWithInitializers
+								},
 								(value?: Admit<NonNullable<T.WithExpression.Config>['withInitializers']>) =>
 									buildWithExpression$set(node, 'withInitializers', { withInitializers: value })
 							)
@@ -21317,8 +21720,16 @@ function withStackallocExpression(node: object, setter: string, args: readonly u
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
+						node,
 						args,
-						{ kind: TSKindId.InitializerExpression as const, optional: true, make: buildInitializerExpression },
+						{
+							slot: 'initializerExpression',
+							kind: TSKindId.InitializerExpression as const,
+							items: 'expressions',
+							nests: true,
+							optional: true,
+							make: buildInitializerExpression
+						},
 						(value?: Admit<T.InitializerExpression>) =>
 							buildStackallocExpression$set(node, 'initializerExpression', { initializerExpression: value })
 					)
@@ -27235,6 +27646,7 @@ function withAttributes(node: object, setter: string, args: readonly unknown[]):
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'items', make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } },
 						(
@@ -27586,6 +27998,7 @@ function withArguments(node: object, setter: string, args: readonly unknown[]): 
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'items', make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
 						(...vs: NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>) =>
@@ -28129,6 +28542,7 @@ function withSubpatterns(node: object, setter: string, args: readonly unknown[])
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'items', make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } },
 						(...vs: NonEmptyArray<Admit<T.Subpattern | T.Pattern>>) =>
@@ -28458,6 +28872,7 @@ function withAnonymousObjectMemberDeclarators(node: object, setter: string, args
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					elementsWith(
+						node,
 						args,
 						{ slot: 'items', keys: ['name', 'value'], make: buildAnonymousObjectMemberDeclaratorArm },
 						(...vs: NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>) =>
@@ -28619,7 +29034,7 @@ function withCollectionElements(node: object, setter: string, args: readonly unk
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.CollectionElement>>) =>
 						rebuilt(node, handle, () =>
@@ -29719,13 +30134,20 @@ function withPropertyDeclarationArm(node: object, setter: string, args: readonly
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.AccessorList as const, optional: false, make: buildAccessorList },
+								{
+									slot: 'accessors',
+									kind: TSKindId.AccessorList as const,
+									items: 'accessorDeclarations',
+									optional: false,
+									make: buildAccessorList
+								},
 								(value: Admit<NonNullable<T.PropertyDeclarationArm.Config>['accessors']>) =>
 									buildPropertyDeclarationArm$set(node, 'accessors', { accessors: value })
 							)
@@ -30484,13 +30906,20 @@ function withSwitchStatementParenthesized(node: object, setter: string, args: re
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.SwitchBody as const, optional: false, make: buildSwitchBody },
+								{
+									slot: 'body',
+									kind: TSKindId.SwitchBody as const,
+									items: 'switchSections',
+									optional: false,
+									make: buildSwitchBody
+								},
 								(value: Admit<NonNullable<T.SwitchStatementParenthesized.Config>['body']>) =>
 									buildSwitchStatementParenthesized$set(node, 'body', { body: value })
 							)
@@ -30647,13 +31076,21 @@ function withSwitchStatementTuple(node: object, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.TupleExpression as const, optional: false, make: buildTupleExpression },
+								{
+									slot: 'value',
+									kind: TSKindId.TupleExpression as const,
+									items: 'arguments',
+									nests: true,
+									optional: false,
+									make: buildTupleExpression
+								},
 								(value: Admit<NonNullable<T.SwitchStatementTuple.Config>['value']>) =>
 									buildSwitchStatementTuple$set(node, 'value', { value: value })
 							)
@@ -30675,13 +31112,20 @@ function withSwitchStatementTuple(node: object, setter: string, args: readonly u
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.SwitchBody as const, optional: false, make: buildSwitchBody },
+								{
+									slot: 'body',
+									kind: TSKindId.SwitchBody as const,
+									items: 'switchSections',
+									optional: false,
+									make: buildSwitchBody
+								},
 								(value: Admit<NonNullable<T.SwitchStatementTuple.Config>['body']>) =>
 									buildSwitchStatementTuple$set(node, 'body', { body: value })
 							)
@@ -30808,10 +31252,12 @@ export function buildEnumDeclarationWithBody<
 		T.EnumDeclarationWithBody.Config,
 		{ attributeLists: AttributeListsSlot; name: NameSlot; baseList: BaseListSlot; body: BodySlot },
 		T.EnumDeclarationWithBody
-	>
+	>,
+	options?: T.EnumDeclarationWithBody.Options
 ): T.EnumDeclarationWithBody.Bound;
 export function buildEnumDeclarationWithBody(
-	config: T.EnumDeclarationWithBody.Config
+	config: T.EnumDeclarationWithBody.Config,
+	options?: T.EnumDeclarationWithBody.Options
 ): T.EnumDeclarationWithBody.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumDeclarationWithBody, [config]);
 	const _attribute_lists = listStorage<NonNullable<T.EnumDeclarationWithBody['_attribute_lists']>>(
@@ -30822,7 +31268,12 @@ export function buildEnumDeclarationWithBody(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -30838,6 +31289,10 @@ export function buildEnumDeclarationWithBody(
 		),
 		() => buildEnumMemberDeclarationList()
 	);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.EnumDeclarationWithBody['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'enum_declaration_with_body', {
@@ -30845,7 +31300,8 @@ export function buildEnumDeclarationWithBody(
 			modifiers: _modifier,
 			name: _name,
 			baseList: _base_list,
-			body: _body
+			body: _body,
+			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.EnumDeclarationWithBody as const, {
@@ -30853,7 +31309,8 @@ export function buildEnumDeclarationWithBody(
 		_modifier,
 		_name,
 		_base_list,
-		_body
+		_body,
+		_terminator
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumDeclarationWithBody as const);
@@ -30862,6 +31319,7 @@ export function buildEnumDeclarationWithBody(
 		storeCell(arena, record, 4, _name);
 		storeCell(arena, record, 5, _base_list);
 		storeCell(arena, record, 6, _body);
+		storeCell(arena, record, 7, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.EnumDeclarationWithBody.Bound;
 	});
@@ -30869,7 +31327,8 @@ export function buildEnumDeclarationWithBody(
 
 function buildEnumDeclarationWithBody$patch(
 	source: object,
-	config: T.EnumDeclarationWithBody.Config
+	config: T.EnumDeclarationWithBody.Config,
+	options?: T.EnumDeclarationWithBody.Options
 ): T.EnumDeclarationWithBody.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumDeclarationWithBody, [config]);
 	const _attribute_lists = listStorage<NonNullable<T.EnumDeclarationWithBody['_attribute_lists']>>(
@@ -30880,7 +31339,12 @@ function buildEnumDeclarationWithBody$patch(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -30896,6 +31360,10 @@ function buildEnumDeclarationWithBody$patch(
 		),
 		() => buildEnumMemberDeclarationList()
 	);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.EnumDeclarationWithBody['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'enum_declaration_with_body', {
@@ -30903,7 +31371,8 @@ function buildEnumDeclarationWithBody$patch(
 			modifiers: _modifier,
 			name: _name,
 			baseList: _base_list,
-			body: _body
+			body: _body,
+			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.EnumDeclarationWithBody as const, {
@@ -30911,7 +31380,8 @@ function buildEnumDeclarationWithBody$patch(
 		_modifier,
 		_name,
 		_base_list,
-		_body
+		_body,
+		_terminator
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumDeclarationWithBody as const);
@@ -30920,6 +31390,7 @@ function buildEnumDeclarationWithBody$patch(
 		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 5, carriedSlot(source, 'baseList', _base_list));
 		patchCell(arena, record, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 7, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.EnumDeclarationWithBody.Bound;
 	});
@@ -30932,6 +31403,7 @@ function buildEnumDeclarationWithBody$set(
 		| ['name', Partial<T.EnumDeclarationWithBody.Config>]
 		| ['baseList', Partial<T.EnumDeclarationWithBody.Config>]
 		| ['body', Partial<T.EnumDeclarationWithBody.Config>]
+		| ['terminator', T.EnumDeclarationWithBody.Options]
 ): T.EnumDeclarationWithBody.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -30941,8 +31413,14 @@ function buildEnumDeclarationWithBody$set(
 			case 'name':
 			case 'baseList':
 			case 'body':
-				return buildEnumDeclarationWithBody$patch(source, {
-					...(inputs.config as T.EnumDeclarationWithBody.Config),
+				return buildEnumDeclarationWithBody$patch(
+					source,
+					{ ...(inputs.config as T.EnumDeclarationWithBody.Config), ...input },
+					inputs.options as T.EnumDeclarationWithBody.Options
+				);
+			case 'terminator':
+				return buildEnumDeclarationWithBody$patch(source, inputs.config as T.EnumDeclarationWithBody.Config, {
+					...(inputs.options as T.EnumDeclarationWithBody.Options),
 					...input
 				});
 		}
@@ -30991,7 +31469,12 @@ function buildEnumDeclarationWithBody$set(
 		}
 		case 'baseList': {
 			const config = input;
-			const _base_list = config.baseList;
+			const _base_list = wrapHoisted(
+				config.baseList,
+				(v: readonly never[]) =>
+					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.BaseList
+			);
 			return setSlot(
 				source,
 				TSKindId.EnumDeclarationWithBody as const,
@@ -31029,6 +31512,21 @@ function buildEnumDeclarationWithBody$set(
 				_body
 			) as unknown as T.EnumDeclarationWithBody.Bound;
 		}
+		case 'terminator': {
+			const options = input;
+			const _terminator = coerceKindEnumStorage<NonNullable<T.EnumDeclarationWithBody['_terminator']>>(
+				blankArmStored(options?.terminator),
+				[[';', TSKindId.Semi] as const]
+			);
+			return setSlot(
+				source,
+				TSKindId.EnumDeclarationWithBody as const,
+				'enum_declaration_with_body',
+				5,
+				'terminator',
+				_terminator
+			) as unknown as T.EnumDeclarationWithBody.Bound;
+		}
 	}
 }
 function withEnumDeclarationWithBody(node: object, setter: string, args: readonly unknown[]): unknown {
@@ -31060,8 +31558,41 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 				rebuilt(node, handle, () => buildEnumDeclarationWithBody$set(node, 'name', { name: value }))
 			);
 		case 'baseList':
-			return applySetter(args, (value?: Admit<T.BaseList>) =>
-				rebuilt(node, handle, () => buildEnumDeclarationWithBody$set(node, 'baseList', { baseList: value }))
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: buildBaseList
+								},
+								(value?: Admit<NonNullable<T.EnumDeclarationWithBody.Config>['baseList']>) =>
+									buildEnumDeclarationWithBody$set(node, 'baseList', { baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.BaseList
 			);
 		case 'body':
 			return hoistedWith(
@@ -31072,14 +31603,17 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'body',
 									kind: TSKindId.EnumMemberDeclarationList as const,
+									items: 'elements',
 									optional: false,
 									make: buildEnumMemberDeclarationList
 								},
@@ -31102,6 +31636,10 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 								))(wholeOr(args, [TSKindId.EnumMemberDeclarationListElements]))
 				],
 				TSKindId.EnumMemberDeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.Semi | null) =>
+				rebuilt(node, handle, () => buildEnumDeclarationWithBody$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
 	throw new Error(`enum_declaration_with_body has no $with.${setter}`);
@@ -31130,7 +31668,12 @@ export function buildEnumDeclarationWithoutBody(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'enum_declaration_without_body', {
@@ -31170,7 +31713,12 @@ function buildEnumDeclarationWithoutBody$patch(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'enum_declaration_without_body', {
@@ -31261,7 +31809,12 @@ function buildEnumDeclarationWithoutBody$set(
 		}
 		case 'baseList': {
 			const config = input;
-			const _base_list = config.baseList;
+			const _base_list = wrapHoisted(
+				config.baseList,
+				(v: readonly never[]) =>
+					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.BaseList
+			);
 			return setSlot(
 				source,
 				TSKindId.EnumDeclarationWithoutBody as const,
@@ -31302,68 +31855,106 @@ function withEnumDeclarationWithoutBody(node: object, setter: string, args: read
 				rebuilt(node, handle, () => buildEnumDeclarationWithoutBody$set(node, 'name', { name: value }))
 			);
 		case 'baseList':
-			return applySetter(args, (value?: Admit<T.BaseList>) =>
-				rebuilt(node, handle, () => buildEnumDeclarationWithoutBody$set(node, 'baseList', { baseList: value }))
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: buildBaseList
+								},
+								(value?: Admit<NonNullable<T.EnumDeclarationWithoutBody.Config>['baseList']>) =>
+									buildEnumDeclarationWithoutBody$set(node, 'baseList', { baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.BaseList
 			);
 	}
 	throw new Error(`enum_declaration_without_body has no $with.${setter}`);
 }
 
 export function buildDeclarationListBodyWithBody<V extends Admit<T.DeclarationList>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildDeclarationListBodyWithBody>;
-export function buildDeclarationListBodyWithBody<A extends Admit<T.Declaration[]>>(
-	...children: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildDeclarationListBodyWithBody>;
-export function buildDeclarationListBodyWithBody<V extends ListItems<Admit<T.Declaration[]>>>(
-	children: V & RefuseUndeclared<V>
+	...value: [value?: V, options?: T.DeclarationListBodyWithBody.Options] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDeclarationListBodyWithBody>;
 export function buildDeclarationListBodyWithBody(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildDeclarationListBodyWithBody(
-			(buildDeclarationList as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
-				typeof _buildDeclarationListBodyWithBody
-			>[0]
+			buildDeclarationList() as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+			args[1] as never
 		);
 	}
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildDeclarationListBodyWithBody(args[0] as Parameters<typeof _buildDeclarationListBodyWithBody>[0]);
+	if (args[0] === undefined) {
+		return _buildDeclarationListBodyWithBody(
+			args[0] as unknown as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+			args[1] as never
+		);
 	}
-	const built =
+	const prebuilt =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
 		(args[0] as { $type?: unknown }).$type === (TSKindId.DeclarationList as const);
-	const builtSelf =
+	if (
+		args.slice(1).some((arg) => arg !== undefined) &&
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.DeclarationListBodyWithBody as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
+		(args[0] as { $type?: unknown }).$type === (TSKindId.DeclarationListBodyWithBody as const)
 	) {
 		throw new TypeError(
 			'DeclarationListBodyWithBody: a built node carries its own options; pass them when the node is built'
 		);
 	}
-	return built && args[1] === undefined
-		? _buildDeclarationListBodyWithBody(args[0] as Parameters<typeof _buildDeclarationListBodyWithBody>[0])
+	return prebuilt
+		? _buildDeclarationListBodyWithBody(
+				args[0] as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+				args[1] as never
+			)
 		: _buildDeclarationListBodyWithBody(
-				(buildDeclarationList as (...a: unknown[]) => unknown)(...args) as Parameters<
+				(buildDeclarationList as (...a: unknown[]) => unknown)(args[0]) as Parameters<
 					typeof _buildDeclarationListBodyWithBody
-				>[0]
+				>[0],
+				args[1] as never
 			);
 }
-function _buildDeclarationListBodyWithBody(value?: Admit<T.DeclarationList>): T.DeclarationListBodyWithBody.Bound {
+function _buildDeclarationListBodyWithBody(
+	value?: Admit<T.DeclarationList>,
+	options?: T.DeclarationListBodyWithBody.Options
+): T.DeclarationListBodyWithBody.Bound {
 	const _body = value;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.DeclarationListBodyWithBody['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'declaration_list_body_with_body', { body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'declaration_list_body_with_body', { body: _body, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DeclarationListBodyWithBody as const, { _body });
+	handle?.verifyStored?.(TSKindId.DeclarationListBodyWithBody as const, { _body, _terminator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DeclarationListBodyWithBody as const);
 		storeCell(arena, record, 2, _body);
+		storeCell(arena, record, 3, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.DeclarationListBodyWithBody.Bound;
 	});
@@ -31371,19 +31962,79 @@ function _buildDeclarationListBodyWithBody(value?: Admit<T.DeclarationList>): T.
 
 function _buildDeclarationListBodyWithBody$patch(
 	source: object,
-	value?: Admit<T.DeclarationList>
+	value?: Admit<T.DeclarationList>,
+	options?: T.DeclarationListBodyWithBody.Options
 ): T.DeclarationListBodyWithBody.Bound {
 	const _body = value;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.DeclarationListBodyWithBody['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'declaration_list_body_with_body', { body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'declaration_list_body_with_body', { body: _body, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DeclarationListBodyWithBody as const, { _body });
+	handle?.verifyStored?.(TSKindId.DeclarationListBodyWithBody as const, { _body, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DeclarationListBodyWithBody as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.DeclarationListBodyWithBody.Bound;
 	});
+}
+function _buildDeclarationListBodyWithBody$set(
+	source: object,
+	...[slot, input]:
+		| ['body', Admit<NonNullable<T.DeclarationList>>]
+		| ['terminator', T.DeclarationListBodyWithBody.Options]
+): T.DeclarationListBodyWithBody.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'body':
+				return _buildDeclarationListBodyWithBody$patch(
+					source,
+					input,
+					inputs.options as T.DeclarationListBodyWithBody.Options
+				);
+			case 'terminator':
+				return _buildDeclarationListBodyWithBody$patch(
+					source,
+					inputs.config['body'] as Admit<NonNullable<T.DeclarationList>>,
+					{ ...(inputs.options as T.DeclarationListBodyWithBody.Options), ...input }
+				);
+		}
+	}
+	switch (slot) {
+		case 'body': {
+			const value = input;
+			const _body = value;
+			return setSlot(
+				source,
+				TSKindId.DeclarationListBodyWithBody as const,
+				'declaration_list_body_with_body',
+				0,
+				'body',
+				_body
+			) as unknown as T.DeclarationListBodyWithBody.Bound;
+		}
+		case 'terminator': {
+			const options = input;
+			const _terminator = coerceKindEnumStorage<NonNullable<T.DeclarationListBodyWithBody['_terminator']>>(
+				blankArmStored(options?.terminator),
+				[[';', TSKindId.Semi] as const]
+			);
+			return setSlot(
+				source,
+				TSKindId.DeclarationListBodyWithBody as const,
+				'declaration_list_body_with_body',
+				1,
+				'terminator',
+				_terminator
+			) as unknown as T.DeclarationListBodyWithBody.Bound;
+		}
+	}
 }
 function withDeclarationListBodyWithBody(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
@@ -31397,14 +32048,22 @@ function withDeclarationListBodyWithBody(node: object, setter: string, args: rea
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
-								{ kind: TSKindId.DeclarationList as const, optional: false, make: buildDeclarationList },
-								(value: Admit<NonNullable<T.DeclarationList>>) => _buildDeclarationListBodyWithBody$patch(node, value)
+								{
+									slot: 'body',
+									kind: TSKindId.DeclarationList as const,
+									items: 'declarations',
+									optional: false,
+									make: buildDeclarationList
+								},
+								(value: Admit<NonNullable<T.DeclarationList>>) =>
+									_buildDeclarationListBodyWithBody$set(node, 'body', value)
 							)
 						)
 					),
@@ -31416,6 +32075,10 @@ function withDeclarationListBodyWithBody(node: object, setter: string, args: rea
 							: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.DeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.Semi | null) =>
+				rebuilt(node, handle, () => _buildDeclarationListBodyWithBody$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
 	throw new Error(`declaration_list_body_with_body has no $with.${setter}`);
@@ -31822,8 +32485,6 @@ function withUsingDirectiveAlias(node: object, setter: string, args: readonly un
 	}
 	throw new Error(`using_directive_alias has no $with.${setter}`);
 }
-
-export const buildOptionalSemi: TSKindId.OptionalSemi = TSKindId.OptionalSemi;
 
 export function buildInterpolationRegularStart(text: string): LeafLiteral<T.InterpolationRegularStart.Bound['$type']> {
 	if (typeof text !== 'string')
@@ -32375,14 +33036,17 @@ function withElementBindingExpression(node: object, setter: string, args: readon
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
 					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
 							listSlotWith(
+								node,
 								args,
 								{
+									slot: 'arguments',
 									kind: TSKindId.Arguments as const,
+									items: 'items',
 									optional: false,
 									make: buildArguments,
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
@@ -32678,7 +33342,6 @@ export type FluentKindMap = {
 	record_base_names: T.RecordBaseNames.Bound;
 	record_base_primary_constructor: T.RecordBasePrimaryConstructor.Bound;
 	using_directive_alias: T.UsingDirectiveAlias.Bound;
-	optional_semi: T.OptionalSemi;
 	interpolation_regular_start: T.InterpolationRegularStart;
 	interpolation_verbatim_start: T.InterpolationVerbatimStart;
 	interpolation_raw_start: T.InterpolationRawStart;
@@ -32976,7 +33639,6 @@ export const _factoryMap = {
 	record_base_names: buildRecordBaseNames,
 	record_base_primary_constructor: buildRecordBasePrimaryConstructor,
 	using_directive_alias: buildUsingDirectiveAlias,
-	optional_semi: buildOptionalSemi,
 	interpolation_regular_start: buildInterpolationRegularStart,
 	interpolation_verbatim_start: buildInterpolationVerbatimStart,
 	interpolation_raw_start: buildInterpolationRawStart,
@@ -33267,7 +33929,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		259: 3,
 		260: 4,
 		261: 4,
-		264: 4,
+		264: 5,
 		265: 3,
 		267: 8,
 		269: 9,
@@ -33279,7 +33941,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		283: 4,
 		285: 3,
 		286: 5,
-		287: 4,
+		287: 3,
 		288: 4,
 		291: 10,
 		292: 9,
@@ -33487,9 +34149,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		543: 4,
 		544: 4,
 		549: 3,
-		550: 7,
+		550: 8,
 		551: 6,
-		552: 3,
+		552: 4,
 		554: 3,
 		555: 3,
 		556: 3,
@@ -33810,7 +34472,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		264: [
 			[2, false, '_name'],
-			[3, false, '_body']
+			[3, false, '_body'],
+			[4, false, '_terminator']
 		],
 		265: [[2, false, '_name']],
 		267: [
@@ -33874,10 +34537,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_operator'],
 			[4, false, '_name']
 		],
-		287: [
-			[2, true, '_type'],
-			[3, true, '_argument_list']
-		],
+		287: [[2, true, '_type']],
 		288: [
 			[2, false, '_identifier'],
 			[3, true, '_type_parameter_constraint']
@@ -34621,7 +35281,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, true, '_modifier'],
 			[4, false, '_name'],
 			[5, false, '_base_list'],
-			[6, false, '_body']
+			[6, false, '_body'],
+			[7, false, '_terminator']
 		],
 		551: [
 			[2, true, '_attribute_lists'],
@@ -34629,7 +35290,10 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_name'],
 			[5, false, '_base_list']
 		],
-		552: [[2, false, '_body']],
+		552: [
+			[2, false, '_body'],
+			[3, false, '_terminator']
+		],
 		554: [[2]],
 		555: [[2, true, '_type']],
 		556: [[2, true, '_name']],

@@ -40,6 +40,8 @@ function diagnose(input: {
 	authoredRules?: Record<string, unknown>;
 	authoredWords?: Words;
 	upstreamParser?: TreeParser;
+	authoredParser?: TreeParser;
+	sentinels?: readonly string[];
 }): GrammarDiagnostic[] {
 	return diagnoseRuleCauses({
 		grammar: 'synth',
@@ -52,7 +54,8 @@ function diagnose(input: {
 				input.renderAs === undefined
 					? undefined
 					: Object.fromEntries(input.renderAs.map((n) => [n, { type: 'BLANK' } as never])),
-			externals: [...input.enriched.externalNames].map((name) => ({ type: 'SYMBOL' as const, name }))
+			externals: [...input.enriched.externalNames].map((name) => ({ type: 'SYMBOL' as const, name })),
+			externalRoles: new Map((input.sentinels ?? []).map((name) => [name, { role: 'sentinel' as const }]))
 		},
 		enriched: input.enriched,
 		upstream:
@@ -63,7 +66,8 @@ function diagnose(input: {
 			input.authoredRules === undefined
 				? undefined
 				: { rules: input.authoredRules as never, word: input.authoredWords?.word, wordMatcher: compileWordMatcher(input.authoredWords?.word, input.authoredRules as never), reserved: input.authoredWords?.reserved as never },
-		...(input.upstreamParser === undefined ? {} : { upstreamParser: input.upstreamParser })
+		...(input.upstreamParser === undefined ? {} : { upstreamParser: input.upstreamParser }),
+		...(input.authoredParser === undefined ? {} : { authoredParser: input.authoredParser })
 	});
 }
 interface Words {
@@ -1226,5 +1230,53 @@ describe("typescript's `let enum = 1;`: the word reads every text its matcher ac
 				authoredWords: { word: 'identifier', reserved: { global: [str('let'), str('enum')] } }
 			})
 		).toEqual([]);
+	});
+});
+
+describe('a narrowing the derivation cannot see, because the lexer makes it', () => {
+	const str = (value: string) => ({ type: 'STRING', value });
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const upstreamRules = { unary: { type: 'SEQ', members: [str('-'), sym('operand')] } };
+	const authoredRules = {
+		unary: { type: 'CHOICE', members: [{ type: 'SEQ', members: [str('-'), sym('operand')] }, { type: 'SEQ', members: [str('--'), sym('_never')] }] }
+	};
+	const witness = { text: '--x', counterpart: '- -x', form: ['-', { symbol: 'operand' }], kind: 'unary', production: 'the next token is the longest one' };
+	const parserRefusing = (...refused: string[]): TreeParser => ({
+		parse: (text) => {
+			const bad = refused.includes(text);
+			return { root: { isError: bad, isMissing: false, hasError: bad, children: [] } as never, [Symbol.dispose]: () => {} };
+		},
+		[Symbol.dispose]: () => {}
+	});
+	const judged = (over: { witness?: object; upstream?: TreeParser; ours?: TreeParser; sentinels?: readonly string[] } = {}) =>
+		diagnose({
+			ruleCauses: { unary: { kind: 'reauthored', causes: [{ cause: 'accepts-invalid-syntax', witnesses: [{ ...witness, ...over.witness } as never] }] } },
+			enriched: enriched({ ruleNames: new Set(['unary']) }),
+			upstreamRules,
+			authoredRules,
+			sentinels: over.sentinels ?? ['_never'],
+			upstreamParser: 'upstream' in over ? over.upstream : parserRefusing(),
+			authoredParser: 'ours' in over ? over.ours : parserRefusing('--x')
+		});
+
+	it("holds when upstream's parser reads the text and ours refuses it, and both read the counterpart", () => {
+		expect(judged()).toEqual([]);
+	});
+
+	it.each([
+		['our parser reads the text', { ours: parserRefusing() }, 'our parser reads its text without an error'],
+		["upstream's parser refuses the text", { upstream: parserRefusing('--x') }, "upstream's parser reads its text with an error"],
+		['our parser refuses the counterpart', { ours: parserRefusing('--x', '- -x') }, 'our parser reads its counterpart with an error'],
+		['no counterpart is given', { witness: { counterpart: undefined } }, 'it gives no counterpart'],
+		['the counterpart is not the text with its tokens kept apart', { witness: { counterpart: 'x' } }, 'differs from its text in more than white space'],
+		['the rule holds no arm that needs a sentinel', { sentinels: [] }, 'the authored rule still derives the witness form']
+	])('fails when %s', (_, over, reason) => {
+		const ds = judged(over as never);
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:unary']);
+		expect(ds[0]!.message).toContain(reason);
+	});
+
+	it('cannot judge without our parser', () => {
+		expect(() => judged({ ours: undefined })).toThrow(/our parser/);
 	});
 });

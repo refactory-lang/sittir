@@ -871,10 +871,6 @@
 			"name": "type"
 		},
 		{
-			"kind": "slot",
-			"name": "argument_list"
-		},
-		{
 			"kind": "seam",
 			"field": "base_list_after"
 		}
@@ -1857,6 +1853,10 @@
 		{
 			"kind": "text",
 			"text": "}"
+		},
+		{
+			"kind": "seam",
+			"field": "declaration_list_after"
 		}
 	],
 	"declaration_list_body_with_body": [
@@ -1869,8 +1869,18 @@
 			"name": "body"
 		},
 		{
-			"kind": "text",
-			"text": ";"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "terminator",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "terminator"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -2309,12 +2319,18 @@
 			"name": "body"
 		},
 		{
-			"kind": "seam",
-			"field": "semi_before"
-		},
-		{
-			"kind": "text",
-			"text": ";"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "terminator",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "terminator"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -5000,12 +5016,18 @@
 			"name": "body"
 		},
 		{
-			"kind": "seam",
-			"field": "semi_before"
-		},
-		{
-			"kind": "text",
-			"text": ";"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "terminator",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "terminator"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -7985,15 +8007,15 @@
 			"text": "return"
 		},
 		{
-			"kind": "seam",
-			"field": "return_keyword_after"
-		},
-		{
 			"kind": "if",
 			"arms": [
 				{
 					"test": "expression",
 					"body": [
+						{
+							"kind": "seam",
+							"field": "return_keyword_after"
+						},
 						{
 							"kind": "slot",
 							"name": "expression",
@@ -8004,7 +8026,8 @@
 						}
 					]
 				}
-			]
+			],
+			"padded": true
 		},
 		{
 			"kind": "seam",
@@ -9576,15 +9599,15 @@
 							"text": "="
 						},
 						{
-							"kind": "seam",
-							"field": "eq_after"
-						},
-						{
 							"kind": "if",
 							"arms": [
 								{
 									"test": "expression",
 									"body": [
+										{
+											"kind": "seam",
+											"field": "eq_after"
+										},
 										{
 											"kind": "slot",
 											"name": "expression",
@@ -9595,7 +9618,8 @@
 										}
 									]
 								}
-							]
+							],
+							"padded": true
 						}
 					]
 				}

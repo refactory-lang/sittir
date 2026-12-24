@@ -212,6 +212,11 @@ longer parse; `print` and `exec` are still admitted.
 				// parenthesized_expression | keyword_argument
 ```
 
+### `call` (`packages/python/grammar.sittir.ts`, `edits`)
+
+A call's arguments are an argument list or one generator expression. An array can only mean the list, so the list is the
+default.
+
 ### `expression_list` / `pattern_list` (`packages/python/grammar.sittir.ts`)
 
 Nothing is authored for either rule. Upstream writes them as
@@ -664,6 +669,8 @@ with two kinds, and the slot would no longer read through the `type` wrapper.
 				// it a real template, so its INDENT member renders instead of
 				// being dropped by emitChoice's union-slot routing.
 ```
+
+The block is the default, so an array where a suite goes is the block of its statements.
 
 ### `primary_expression` (`packages/python/grammar.sittir.ts`)
 

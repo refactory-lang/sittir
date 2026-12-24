@@ -7464,10 +7464,6 @@ The required, multiple and non-empty facts of a hoisted slot: required when the 
 
 Whether a hoisted slot reads as a list: the slot is multiple, its last wrapper slot admits a list kind, or any hop is a list or holds one.
 
-### `packages/codegen/src/compiler/model/wrapper-chain.ts::endsAChain`
-
-Whether `slot` is the last slot of some chain: a slot the hoisted surface reads its content from, so its own accessors keep the stored shape.
-
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::isListHop`
 
 Whether hop `hop` of a chain is a list or holds one: its wrapper is a list node or the wrapper's slot is multiple. The one per-hop list fact: `chainWrapExpr` spreads items at such a hop, `hoistedCardinality` makes the hoisted slot multiple, and `chainReadsAsList` reads the slot as a list.
@@ -8451,21 +8447,31 @@ The keyword an alias envelope displays, as its content reference and text: the a
 
 Whether a kind can take a bare string by itself — an enum, a visible fixed-text leaf or a pattern leaf with a raw factory, hidden or not. `forwardsBareString` reads it to decide whether a single-kind chain ends at a leaf.
 
+### `packages/codegen/src/compiler/model/bare-text.ts::heldGroupDefaults`
+
+The storage kind `defaultOf` names in each supertype a slot holds, in the slot's order; a supertype that names none adds
+nothing.
+
 ### `packages/codegen/src/compiler/model/bare-text.ts::defaultArmKindOf`
 
-The storage kind of the slot value an author marked `arm.default`, or
-`undefined`. The fact rides the value bag next to `variant`/`variantOf`
-(`armOf`); this is its only reader. Two flagged arms on one slot is an
-authoring error and throws here rather than emitting an arbitrary winner.
+The kind a slot takes for a value that names none: an array, or a number or boolean no literal kind claims. The first
+of these that names exactly one kind:
 
-With no default of its own, a slot takes the default of a supertype it holds, when exactly one such supertype
-declares one.
+1. the arm the slot's own option prefers;
+2. the arm preferred by a supertype the slot holds (`optionDefaultSubtype`);
+3. the slot value an author marked `arm.default`. The fact rides the value bag next to `variant`/`variantOf`
+   (`armOf`). Two flagged arms on one slot is an authoring error and throws here rather than emitting an arbitrary
+   winner;
+4. the arm flagged the default in a supertype the slot holds (`defaultVariantSubtype`), when no held supertype prefers
+   one. A choice the compiler inlines leaves its flagged arm on the slot itself and is found by the third step, so a
+   declared default holds either way: python's `while` body takes the block of its `_suite`.
 
-A slot that ends a wrapper chain (`wrapper-chain.ts::endsAChain`) beside other kinds takes the one list kind it
-lists (`isListKind`), so a bare array there builds that list: a list's own slot (java's `variable_initializers`,
-rust's `use_clauses`) as well as a compound's. Where its resolver reaches a second one, listed beside it or by a
-supertype the slot holds, neither is taken, and an array is refused until an arm is declared the default. A list kind
-only a supertype lists is never taken.
+Preferences and flagged arms are not pooled. A slot that holds typescript's `string` and `number` has the preferred
+quotes of the one and the flagged arm of the other, and keeps the string.
+
+A list beside other kinds is never taken for being the only list there. An array is refused until an arm is declared
+the default, in the grammar or by the verb that made the arms: a `lead` declares the plain list, so rust's
+`parameters` takes the elements without a receiver.
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::isAffixedLeaf`
 
@@ -8522,6 +8528,10 @@ Derives `SlotTextKinds` from the facts the bare routes read, and picks `arm` by 
 ### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
 
 Stamps the bare routes of each slot it is given once, at the end of the surface pass. `deriveSurface` gives it every node's slots and the slots of every wrapper chain, because a chain that holds two copies of one kind has a slot of its own, joined from theirs (`heldSlotOf`). Each slot derives its routes on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm. A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::itemsSlotOf`
+
+The slot a kind's items stand in, and the kind that has that slot: a list's element slot, the element slot of the list a list owner forwards to (`listViewTarget`), or the one slot of a kind whose sole slot repeats, such as a block's statements. `undefined` for a kind that is not made of items. The name of a list's own items setter, its element config and the kinds its items can be all come from here.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampBareRoutes`
 

@@ -8,6 +8,14 @@ export type IndentChar = ' ' | '\t';
 export type LineEnding = '\n' | '\r\n';
 
 /// The virtual kinds the grammar declares beside its node kinds, by the sites bound to them.
-export interface LabelOptions {}
+export interface LabelOptions {
+	readonly body?: {
+		readonly after?: LayoutKindId;
+		readonly before?: LayoutKindId;
+	};
+	readonly gap?: {
+		readonly separator?: WhitespaceKindId;
+	};
+}
 
 export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding> & LabelOptions;

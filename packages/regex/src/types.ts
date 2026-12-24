@@ -600,9 +600,6 @@ export interface LookaheadAssertion {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
-	readonly __looseHints__?: {
-		readonly pattern: readonly (Alternation | Term)[];
-	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.LookaheadAssertion.Config>['operator']>;
 		readonly pattern: SlotHint<NonNullable<T.LookaheadAssertion.Config>['pattern']>;
@@ -625,9 +622,6 @@ export interface LookbehindAssertion {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
-	};
-	readonly __looseHints__?: {
-		readonly pattern: readonly (Alternation | Term)[];
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.LookbehindAssertion.Config>['operator']>;
@@ -738,9 +732,6 @@ export interface AnonymousCapturingGroup {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
-	readonly __looseHints__?: {
-		readonly pattern: readonly (Alternation | Term)[];
-	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
 	};
@@ -764,9 +755,6 @@ export interface NamedCapturingGroup {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
-	readonly __looseHints__?: {
-		readonly pattern: readonly (Alternation | Term)[];
-	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.NamedCapturingGroup.Config>['operator']>;
 		readonly groupName: SlotHint<T.GroupName>;
@@ -788,9 +776,6 @@ export interface NonCapturingGroup {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
-	};
-	readonly __looseHints__?: {
-		readonly pattern: readonly (Alternation | Term)[];
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
@@ -1079,9 +1064,6 @@ export interface InlineFlagsGroupEnable {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
-	readonly __looseHints__?: {
-		readonly pattern?: readonly (Alternation | Term)[];
-	};
 	readonly __slotHints__?: {
 		readonly enabled: SlotHint<T.Flags>;
 		readonly pattern: SlotHint<NonNullable<T.InlineFlagsGroupEnable.Config>['pattern'], true>;
@@ -1106,9 +1088,6 @@ export interface InlineFlagsGroupToggle {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
-	readonly __looseHints__?: {
-		readonly pattern?: readonly (Alternation | Term)[];
-	};
 	readonly __slotHints__?: {
 		readonly enabled: SlotHint<T.Flags>;
 		readonly disabled: SlotHint<T.Flags>;
@@ -1132,9 +1111,6 @@ export interface InlineFlagsGroupDisable {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
-	};
-	readonly __looseHints__?: {
-		readonly pattern?: readonly (Alternation | Term)[];
 	};
 	readonly __slotHints__?: {
 		readonly disabled: SlotHint<T.Flags>;
@@ -2282,10 +2258,10 @@ export namespace Alternation {
 	export type LooseArgs =
 		| [
 				...children:
-					| TwoOrMoreArgs<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
-					| [T.Alternation.Loose]
+					| TwoOrMoreArgs<LooseValue<T.Term | null, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [Admit<T.Alternation> | T.Alternation.LooseConfig]
 		  ]
-		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Term, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Term | null, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.Alternation;
 	type NonEmptySlots = Proven<
 		[KeyRefusesEmpty<Config, 'terms'>, KeyRefusesEmpty<LooseConfig, 'terms'>, SetterRefusesEmpty<Bound, 'terms'>]
@@ -2317,10 +2293,11 @@ export namespace Term {
 		| [children: ListItems<NonEmptyArgs<Admit<T.TermGroup>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					| T.Term.Loose
-					| (LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap> | T.TermGroup.LooseArgs[0])
-				>
+				...children:
+					| NonEmptyArgs<
+							LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap> | T.TermGroup.LooseArgs[0]
+					  >
+					| [Admit<T.Term> | T.Term.LooseConfig]
 		  ]
 		| [children: ListItems<NonEmptyArgs<LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.Term;

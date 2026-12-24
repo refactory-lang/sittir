@@ -52,7 +52,8 @@ const unrouted = (owner: string, slot: string): never => {
 const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | undefined =>
 	typeof input === 'object' && input !== null
 		? Object.entries(input).find(
-				(entry) => entry[1] !== undefined && !entry[0].startsWith('$') && !routed.includes(entry[0])
+				(entry) =>
+					entry[1] !== undefined && (!entry[0].startsWith('$') || entry[0] === '$value') && !routed.includes(entry[0])
 			)?.[0]
 		: undefined;
 const unbranched = (owner: string, slot: string, needed: string): never => {
@@ -87944,7 +87945,7 @@ const clause_import_wildcard$143 = (input: PathInput<PythonMap, 'clause.import.w
 	return 143;
 };
 const comment_line$72 = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
 	const text = input.$value;
 	return b.comment(text);
@@ -90170,7 +90171,7 @@ const expression_interpolation$372 = (
 const expression_interpolation_conversion$66 = (
 	input: PathInput<PythonMap, 'expression.interpolation.conversion'>
 ): ReturnType<typeof b.typeConversion> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('expression.interpolation.conversion', unroutedSlot);
 	return b.typeConversion(typeof input === 'string' ? input : input.$value);
 };
@@ -90320,7 +90321,7 @@ const file$133 = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): Re
 	return b.module(...(input.statements ?? []).map(file$133_statements));
 };
 const identifier$1 = (input: PathInput<PythonMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
@@ -90361,12 +90362,12 @@ const identifier_qualified$319 = (
 	});
 };
 const literal_boolean_false$69 = (input: PathInput<PythonMap, 'literal.boolean.false', 'false'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
 	return 69;
 };
 const literal_boolean_true$68 = (input: PathInput<PythonMap, 'literal.boolean.true', 'true'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
 	return 68;
 };
@@ -90383,7 +90384,7 @@ const literal_null$70 = (input: PathInput<PythonMap, 'literal.null', 'null'>) =>
 const literal_number_float$101 = (
 	input: PathInput<PythonMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.floatPoint> => {
-	const unroutedSlot = unroutedIn(input, ['imaginary']);
+	const unroutedSlot = unroutedIn(input, ['$value', 'imaginary']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.float', unroutedSlot);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float', 'bigint');
 	const parts = decimalSpelling(
@@ -90411,7 +90412,7 @@ const literal_number_float$101 = (
 const literal_number_float_leading_point$102 = (
 	input: PathInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
 ): ReturnType<typeof b.floatLeadingPoint> => {
-	const unroutedSlot = unroutedIn(input, ['imaginary']);
+	const unroutedSlot = unroutedIn(input, ['$value', 'imaginary']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.float.leading_point', unroutedSlot);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.leading_point', 'bigint');
 	const parts = decimalSpelling(
@@ -90441,7 +90442,7 @@ const literal_number_float_leading_point$102 = (
 const literal_number_float_scientific$103 = (
 	input: PathInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
 ): ReturnType<typeof b.floatScientific> => {
-	const unroutedSlot = unroutedIn(input, ['imaginary']);
+	const unroutedSlot = unroutedIn(input, ['$value', 'imaginary']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.float.scientific', unroutedSlot);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.scientific', 'bigint');
 	const parts = decimalSpelling(
@@ -90461,7 +90462,7 @@ const literal_number_float_scientific$103 = (
 const literal_number_integer$100 = (
 	input: PathInput<PythonMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.integerDecimal.plain> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerDecimal.plain(value) : b.integerDecimal.plain(value);
@@ -90469,35 +90470,35 @@ const literal_number_integer$100 = (
 const literal_number_integer_big$98 = (
 	input: PathInput<PythonMap, 'literal.number.integer.big', 'big'>
 ): ReturnType<typeof b.integerDecimalLong> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big', unroutedSlot);
 	return b.integerDecimalLong(input.$value);
 };
 const literal_number_integer_big_binary$94 = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
 ): ReturnType<typeof b.integerBinaryLong> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.binary', unroutedSlot);
 	return b.integerBinaryLong(input.$value);
 };
 const literal_number_integer_big_hex$90 = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
 ): ReturnType<typeof b.integerHexLong> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.hex', unroutedSlot);
 	return b.integerHexLong(input.$value);
 };
 const literal_number_integer_big_octal$92 = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
 ): ReturnType<typeof b.integerOctalLong> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.octal', unroutedSlot);
 	return b.integerOctalLong(input.$value);
 };
 const literal_number_integer_binary$95 = (
 	input: PathInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
 ): ReturnType<typeof b.integerBinaryPlain> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.binary', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerBinaryPlain(value) : b.integerBinaryPlain(value);
@@ -90505,7 +90506,7 @@ const literal_number_integer_binary$95 = (
 const literal_number_integer_hex$91 = (
 	input: PathInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
 ): ReturnType<typeof b.integerHexPlain> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.hex', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerHexPlain(value) : b.integerHexPlain(value);
@@ -90513,7 +90514,7 @@ const literal_number_integer_hex$91 = (
 const literal_number_integer_imaginary$99 = (
 	input: PathInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
 ): ReturnType<typeof b.integerDecimal.imaginary> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.imaginary', unroutedSlot);
 	const text = statedTextOf(input);
 	if (typeof text !== 'string') return missing('literal.number.integer.imaginary.$value');
@@ -90522,7 +90523,7 @@ const literal_number_integer_imaginary$99 = (
 const literal_number_integer_octal$93 = (
 	input: PathInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
 ): ReturnType<typeof b.integerOctalPlain> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.octal', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerOctalPlain(value) : b.integerOctalPlain(value);
@@ -90559,7 +90560,7 @@ const literal_string_bytes_multiline$252 = (
 const literal_string_bytes_raw$252 = (
 	input: PathInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.bytes.raw', unroutedSlot);
 	const text = input.$value;
 	return b.string({
@@ -90570,7 +90571,7 @@ const literal_string_bytes_raw$252 = (
 const literal_string_bytes_raw_multiline$252 = (
 	input: PathInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.bytes.raw.multiline', unroutedSlot);
 	const text = input.$value;
 	return b.string(
@@ -90600,7 +90601,7 @@ const literal_string_concatenated$251 = (
 const literal_string_escape$104 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
@@ -90608,7 +90609,7 @@ const literal_string_escape$104 = (
 const literal_string_escape$105 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceUnicodeWide(text);
@@ -90616,7 +90617,7 @@ const literal_string_escape$105 = (
 const literal_string_escape$106 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceHex(text);
@@ -90624,7 +90625,7 @@ const literal_string_escape$106 = (
 const literal_string_escape$107 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceOctal> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceOctal(text);
@@ -90632,7 +90633,7 @@ const literal_string_escape$107 = (
 const literal_string_escape$108 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceLineBreak> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceLineBreak(text);
@@ -90640,7 +90641,7 @@ const literal_string_escape$108 = (
 const literal_string_escape$109 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceSimple(text);
@@ -90648,7 +90649,7 @@ const literal_string_escape$109 = (
 const literal_string_escape$110 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceNamed> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceNamed(text);
@@ -90656,7 +90657,7 @@ const literal_string_escape$110 = (
 const literal_string_escape$126 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeInterpolation> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	return b.escapeInterpolation(typeof input === 'string' ? input : input.$value);
 };
@@ -90771,7 +90772,7 @@ const literal_string_multiline$252 = (
 const literal_string_raw$252 = (
 	input: PathInput<PythonMap, 'literal.string.raw', 'string.raw'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.raw', unroutedSlot);
 	const text = input.$value;
 	return b.string({
@@ -90782,7 +90783,7 @@ const literal_string_raw$252 = (
 const literal_string_raw_multiline$252 = (
 	input: PathInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
 ): ReturnType<typeof b.string> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.raw.multiline', unroutedSlot);
 	const text = input.$value;
 	return b.string(
@@ -90796,7 +90797,7 @@ const literal_string_raw_multiline$252 = (
 const literal_string_text$125 = (
 	input: PathInput<PythonMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringFragment> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.stringFragment(typeof input === 'string' ? input : input.$value);
 };

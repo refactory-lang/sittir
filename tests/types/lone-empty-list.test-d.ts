@@ -12,7 +12,9 @@ typescriptImplementsClauseBuild(['a', 'b']);
 typescriptImplementsClauseBuild();
 // @ts-expect-error a lone empty array is the item list
 typescriptImplementsClauseBuild([]);
+// @ts-expect-error no item of this list is an array
 typescriptImplementsClauseBuild([[]]);
+// @ts-expect-error no item of this list is an array
 typescriptImplementsClauseBuild([], 'a');
 
 declare const scmParametersBuild: Seat<scmParameters.LooseArgs, unknown>;
@@ -22,7 +24,9 @@ scmParametersBuild(['a', 'b']);
 scmParametersBuild();
 // @ts-expect-error a lone empty array is the item list
 scmParametersBuild([]);
+// @ts-expect-error no item of this list is an array
 scmParametersBuild([[]]);
+// @ts-expect-error no item of this list is an array
 scmParametersBuild([], 'a');
 
 declare const pythonComprehensionClausesBuild: Seat<pythonComprehensionClauses.LooseArgs, unknown>;
@@ -32,7 +36,9 @@ pythonComprehensionClausesBuild(['a', 'b']);
 pythonComprehensionClausesBuild();
 // @ts-expect-error a lone empty array is the item list
 pythonComprehensionClausesBuild([]);
+// @ts-expect-error no item of this list is an array
 pythonComprehensionClausesBuild([[]]);
+// @ts-expect-error no item of this list is an array
 pythonComprehensionClausesBuild([], 'a');
 
 declare const pythonExceptClauseExceptionListBuild: Seat<pythonExceptClauseExceptionList.LooseArgs, unknown>;
@@ -42,7 +48,9 @@ pythonExceptClauseExceptionListBuild(['a', 'b']);
 pythonExceptClauseExceptionListBuild();
 // @ts-expect-error a lone empty array is the item list
 pythonExceptClauseExceptionListBuild([]);
+// @ts-expect-error no item of this list is an array
 pythonExceptClauseExceptionListBuild([[]]);
+// @ts-expect-error no item of this list is an array
 pythonExceptClauseExceptionListBuild([], 'a');
 
 declare const rustTraitBoundsBuild: Seat<rustTraitBounds.LooseArgs, unknown>;
@@ -52,7 +60,7 @@ rustTraitBoundsBuild(['a', 'b']);
 rustTraitBoundsBuild();
 // @ts-expect-error a lone empty array is the item list
 rustTraitBoundsBuild([]);
-// @ts-expect-error no rust item is an empty array
+// @ts-expect-error no item of this list is an array
 rustTraitBoundsBuild([[]]);
-// @ts-expect-error no rust item is an empty array
+// @ts-expect-error no item of this list is an array
 rustTraitBoundsBuild([], 'a');

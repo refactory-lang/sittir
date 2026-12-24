@@ -477,6 +477,7 @@ export default grammar(enrich(base), wire({
 		argument_list: {
 			1: field('arguments')
 		},
+		call: { 'arguments:/(argument_list)': arm.default },
 
 		class_pattern: {
 			0: field('name'),
