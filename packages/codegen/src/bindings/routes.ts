@@ -901,19 +901,23 @@ export function guaranteedBy(
 	const entry = guardedOf(given);
 	const one = new Map<string, Set<string>>();
 	const many = new Set<string>();
-	const reach = (down: readonly SlotSelector[], holder: string, path: readonly SlotStep[], i: number, visit: (key: string, selector: SlotSelector, final: boolean) => void): void => {
+	const reach = (down: readonly SlotSelector[], holder: string, path: readonly SlotStep[], i: number, visit: (at: readonly SlotStep[], selector: SlotSelector, final: boolean) => void): void => {
 		const selector = down[i];
 		const held = selector === undefined ? undefined : heldSteps(model, holder, selector);
 		const last = held?.at(-1);
 		if (selector === undefined || held === undefined || last === undefined) return;
 		const at = [...path, ...heldPath(held, slotAnchor(model, last.holder, selector))];
-		visit(pathKey(at), selector, i === down.length - 1);
+		visit(at, selector, i === down.length - 1);
 		for (const next of heldInto(model, holder, selector)?.next ?? []) reach(down, next.kind, at, i + 1, visit);
 	};
 	for (const child of entry.children)
 		if (child.subject.up === 0)
-			reach(child.subject.down, entry.kind, [], 0, (key, selector, final) => {
-				if ('exactly' in child) return;
+			reach(child.subject.down, entry.kind, [], 0, (at, selector, final) => {
+				if ('exactly' in child) {
+					if (final && child.exactly > 1) one.set(pathKey([...at.slice(0, -1), { ...at.at(-1)!, anchor: 'rest' }]), new Set(child.held));
+					return;
+				}
+				const key = pathKey(at);
 				if (!('excludes' in child)) {
 					const kinds = one.get(key) ?? one.set(key, new Set<string>()).get(key)!;
 					for (const kind of final && 'kinds' in child ? child.kinds : selector.kind === null ? [] : [selector.kind]) kinds.add(kind);
@@ -935,7 +939,7 @@ export function guaranteedBy(
 		const text = comparedText(predicate);
 		const down = predicate.subject?.down ?? [];
 		if (text === undefined || predicate.capture?.startsWith('_') !== true || predicate.subject?.up !== 0 || down.length < 2) continue;
-		reach(down, entry.kind, [], 0, (key, _, final) => void (final && pinned.set(key, text)));
+		reach(down, entry.kind, [], 0, (at, _, final) => void (final && pinned.set(pathKey(at), text)));
 	}
 	const absent = new Set((entry.absent ?? []).flatMap((slot) => heldSlot(slot).map(([key]) => key)));
 	for (const [key, slot] of (entry.present ?? []).flatMap(heldSlot)) if (!one.has(key)) one.set(key, new Set(slot.kinds));

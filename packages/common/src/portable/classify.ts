@@ -1,6 +1,6 @@
 import type { PortableFact, PortablePath, PortableReadEntry, PortableRows, PortableStep, QueryPlan, QuerySlotEntry, QuerySubject, SlotSubject } from '@sittir/types';
 import { engineOf, isLive } from '../engine-scope.ts';
-import { holds, planSubjects, reachedBy, slotItems, type PlanItems, type PlanSubjects } from '../query-holds.ts';
+import { holds, keywordsRead, planSubjects, reachedBy, slotItems, type PlanItems, type PlanSubjects } from '../query-holds.ts';
 import { storedSlotRead } from '../stored-slot.ts';
 import { treeOf } from '../tree-token.ts';
 import { sourceTextOf } from '../node-data.ts';
@@ -181,7 +181,7 @@ function rowsReader({ table, querySlots, modifiers: flags }: PortableRows): Rows
 		const items = itemsOf(node, slot).filter((item) => item !== null);
 		if (keyword === undefined) return items;
 		const present = new Keyword(keyword, keywordKind);
-		return items.flatMap((item) => (item === true ? [present] : []));
+		return items.flatMap((item) => Array.from({ length: keywordsRead(item) }, () => present));
 	};
 	const rendered = new WeakMap<object, string>();
 	const renderedText = (node: Node): string | undefined => {
@@ -206,7 +206,8 @@ function rowsReader({ table, querySlots, modifiers: flags }: PortableRows): Rows
 	};
 	const typeOf = (item: unknown): readonly number[] =>
 		item instanceof Keyword ? (item.kind === undefined ? [] : [item.kind]) : typeof item === 'number' ? [item] : hasKind(item) ? [item.$type] : [];
-	const items: PlanItems<Node> = { isNode: hasKind, itemsIn, textOf, typeOf, delimiterOf };
+	const isChild = (item: unknown): boolean => typeOf(item).length > 0;
+	const items: PlanItems<Node> = { isNode: hasKind, isChild, itemsIn, textOf, typeOf, delimiterOf };
 	const subjectsOf = (reached: readonly unknown[]): PlanSubjects => planSubjects(reached, items);
 	const entriesWhere = (keep: (entry: PortableReadEntry) => boolean): ReadonlyMap<number, readonly PortableReadEntry[]> =>
 		new Map(Object.entries(table.entries).map(([kind, entries]) => [Number(kind), readableEntries(entries).filter(keep)]));

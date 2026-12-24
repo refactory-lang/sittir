@@ -1,4 +1,4 @@
-/** Which of the nodes a step's slot holds it reaches: the first, the last, the one node when the slot holds exactly one, or all those after the first. */
+/** Which of the values a step's slot holds it reaches, nodes and units alike: the first, the last, the one value when the slot holds exactly one, or all those after the first. */
 export type StepAnchor = 'first' | 'last' | 'only' | 'rest';
 
 /** Where a read found a fact its container spells: the index of its item among the container's items, and the item's spelling as read. */
@@ -45,7 +45,8 @@ export type PortableMount =
  * only a node of those kinds there, and refuses the route for a node of another kind. A step with `empty` names the builder of the form of its
  * grammar slot that holds nothing, beside the form the step enters: an empty list, or an absent one that reads as empty, builds that form at the
  * step and nothing past it, as python's `def f():` holds `suite_empty`. A `many` step with an `anchor` enters only the first, the last or the
- * only one of the nodes its slot holds, as the bindings' `.` anchors pin them.
+ * only one of the values its slot holds, as the bindings' `.` anchors pin them. The step that ends its route takes every value after the first where
+ * its `anchor` is `rest`.
  */
 export interface PortableSlotStep {
 	readonly key: string;
@@ -412,10 +413,11 @@ export type QuerySubject = SlotSubject | SelfText;
 /**
  * A compiled condition, each comparison reading the subject `S`. A `where` condition reads slots only (the default) and is
  * evaluated by the native walk; a portable read test may also read the node's own text (`QueryPlan<QuerySubject>`), which only
- * `holds` evaluates. An `is` leaf tests the kinds of the values its slot holds, or the stamped kind of the node itself, a
- * `count` leaf holds when its slot holds at least `min` values, a `delimiter` leaf holds when the node is a list whose
- * delimiter flags hold one of `delimiter`'s (`Delimiter`), and a `child` step evaluates its condition on the nodes its slot
- * holds, narrowed by its anchor.
+ * `holds` evaluates. An `is` leaf tests the kinds of the values its slot holds, or the kind of the tested value itself: a
+ * node's stamped kind, or the id the read stores for a unit. A `count` leaf holds when its slot holds at least `min` values,
+ * a `delimiter` leaf holds when the node is a list whose delimiter flags hold one of `delimiter`'s (`Delimiter`), and a
+ * `child` step evaluates its condition on each value its slot holds that its anchor keeps, a node or a unit. The parts of a
+ * token are neither.
  */
 export type QueryPlan<S extends QuerySubject = SlotSubject> =
 	| ({ readonly op: 'eq'; readonly text: string } & S)
@@ -428,7 +430,7 @@ export type QueryPlan<S extends QuerySubject = SlotSubject> =
 	| { readonly op: 'not'; readonly of: QueryPlan<S> }
 	| { readonly op: 'and' | 'or'; readonly of: readonly QueryPlan<S>[] };
 
-/** One step of a condition: a slot by its numbers, narrowed to its first or last node when `anchor` is set, or reaching its node only when it holds exactly one (`only`). */
+/** One step of a condition: a slot by its numbers, narrowed to its first value, its last or every value after the first (`rest`) when `anchor` is set, or reaching its value only when it holds exactly one (`only`). */
 export interface PortableStep extends SlotSubject {
 	readonly anchor?: StepAnchor;
 }

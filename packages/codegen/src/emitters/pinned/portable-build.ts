@@ -1463,7 +1463,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (lead !== undefined) {
 			const item = slotFunction(owner, arm, slot, 0);
 			if (slot.seats.some((seat) => seat.final === true)) return fail(`${slot.name}, a list whose last position is its own, after a first item the arm states`);
-			if (slot.list === true) return { steps, part: { items: [lead, { spread: filled(call(dot(listOf(given), 'map'), id(item))) }] } };
+			if (slot.list ?? slot.multiple) return { steps, part: { items: [lead, { spread: filled(call(dot(listOf(given), 'map'), id(item))) }] } };
 			return { steps, part: { items: [lead, ternary(unstated, missing(), ternary(isList(), call(id(uses('unlisted')), where), call(id(item), given)))] } };
 		}
 		if (holdsRest(route)) return fail(`${route.name} holds the items after a first one that the arm does not state`);

@@ -303,7 +303,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 		readonly present: readonly PresentStep[];
 		readonly pinned: readonly string[] | undefined;
 	}
-	const chainOf = (kind: string, path: readonly SlotStep[], sure: Guaranteed): Chain | string | null => {
+	const chainOf = (kind: string, path: readonly SlotStep[], sure: Guaranteed, list: boolean): Chain | string | null => {
 		let expr = 'this[low]';
 		let optional = false;
 		let last: ModelSlot | undefined;
@@ -345,11 +345,16 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			pinned = tested !== undefined && tested.length > 0 ? tested : required || tested !== undefined ? held : undefined;
 			const final = i === path.length - 1;
 			const anchor = step.anchor;
-			const one = anchor !== undefined;
-			if (slot.multiple && (!final || one)) {
+			const tail = anchor === 'rest' && list;
+			const one = anchor !== undefined && !tail;
+			if (slot.multiple && tail) {
+				if (!final) return `steps into every one of ${step.owner}'s ${step.slot} after the first`;
+				expr = `${expr}${optional ? '?.' : '.'}slice(1)`;
+			} else if (slot.multiple && (!final || one)) {
 				if (!one) return `steps into one of ${step.owner}'s ${step.slot} with no anchor`;
-				expr = anchor === 'last' ? `${expr}${optional ? '?.' : '.'}at(-1)` : `${expr}${optional ? '?.' : ''}[0]`;
+				expr = anchor === 'last' ? `${expr}${optional ? '?.' : '.'}at(-1)` : `${expr}${optional ? '?.' : ''}[${anchor === 'rest' ? 1 : 0}]`;
 				optional = !final || tested === undefined;
+				if (!optional && (anchor === 'last' || anchor === 'rest')) expr = `${expr}!`;
 				pinned = final ? pinned : undefined;
 			}
 			last = final && one ? { ...slot, multiple: false } : slot;
@@ -375,7 +380,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 		const spelled = spelledMemberText(model, route);
 		if (spelled !== undefined) return route.list === true ? { body: `listed(${q(spelled)})`, list: true, optional: false, present: [] } : { body: q(spelled), list: false, optional: false, present: [] };
 		if (route.path === undefined) return { reason: route.route === 'presence' ? 'a presence route that is not a modifier' : `no path for its ${route.route} route` };
-		const chain = chainOf(kind, route.path, sure);
+		const chain = chainOf(kind, route.path, sure, readsList(route, route.route === 'nested' && route.multiple));
 		if (chain === null) return null;
 		if (typeof chain === 'string') return { reason: chain };
 		const { present } = chain;

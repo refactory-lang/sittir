@@ -343,7 +343,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const groups = new Map<string, number>();
 		for (const part of parts.flatMap((held) => (held.op === 'and' ? held.of : [held]))) {
 			const one =
-				part.op === 'child' && (part.anchor !== undefined || Object.entries(part.slots).every(([kind, slot]) => single(Number(kind), input.querySlots[Number(kind)]?.find(([, n]) => n === slot)?.[0] ?? '')));
+				part.op === 'child' && ((part.anchor !== undefined && part.anchor !== 'rest') || Object.entries(part.slots).every(([kind, slot]) => single(Number(kind), input.querySlots[Number(kind)]?.find(([, n]) => n === slot)?.[0] ?? '')));
 			if (part.op !== 'child' || !one) {
 				out.push(part);
 				continue;
@@ -381,6 +381,27 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		return call(dot(text, literal.start ? 'startsWith' : 'endsWith'), str(literal.text));
 	};
 
+	const holdsOnNodesAlone = (plan: Plan): boolean => {
+		switch (plan.op) {
+			case 'eq':
+			case 'match':
+			case 'is':
+				return !('self' in plan);
+			case 'present':
+			case 'delimiter':
+			case 'child':
+				return true;
+			case 'count':
+				return plan.min > 0;
+			case 'not':
+				return false;
+			case 'and':
+				return plan.of.some(holdsOnNodesAlone);
+			case 'or':
+				return plan.of.every(holdsOnNodesAlone);
+		}
+	};
+
 	const planOf = (plan: Plan, reached: Reached): Operand => {
 		switch (plan.op) {
 			case 'eq': {
@@ -414,12 +435,14 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			}
 			case 'child': {
 				const child = fresh('child');
-				const children = call(dot(subjectsOf(reached, plan), 'filter'), value('isNode'));
-				const only = reached.node === undefined ? undefined : onlyValue(reached.node, reached.kind, plan);
+				const nodes = holdsOnNodesAlone(plan.of);
+				const held = subjectsOf(reached, plan);
+				const items = anchored(nodes ? held : call(dot(held, 'filter'), lambda(binary(dot(call(value('valueKinds'), id('item')), 'length'), '>', num(0)), 'item')), plan.anchor);
+				const only = reached.node === undefined || !nodes ? undefined : onlyValue(reached.node, reached.kind, plan);
 				if (only !== undefined) scope!.standsFor.set(child, only);
 				depth++;
 				try {
-					return some(anchored(children, plan.anchor), planOf(plan.of, { node: child }), child);
+					return nodes ? some(call(dot(items, 'filter'), value('isNode')), planOf(plan.of, { node: child }), child) : some(items, planOf(plan.of, { list: t.array(id(child)) }), child);
 				} finally {
 					depth--;
 					scope?.standsFor.delete(child);

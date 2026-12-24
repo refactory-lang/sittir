@@ -1,5 +1,5 @@
 import { engineOf, isLive } from '../engine-scope.ts';
-import { slotItems } from '../query-holds.ts';
+import { keywordsRead, slotItems } from '../query-holds.ts';
 import { integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, StepAnchor, UnitSidesWire } from '@sittir/types';
 import { nodeText, parseErrorsOf, sidesOf, sourceTextOf, spanOf, unitSidesOf } from '../node-data.ts';
@@ -83,7 +83,7 @@ export const storedRead = (node: object, native: (this: object) => unknown, acce
 export const presentItems = (value: unknown): readonly unknown[] => asList(value).filter((item) => item !== null);
 
 export const keywordItems = (value: unknown, keyword: string, kind: number | undefined): readonly PresentKeyword[] =>
-	asList(value).flatMap((item) => (item === true ? [new PresentKeyword(keyword, kind)] : []));
+	asList(value).flatMap((item) => Array.from({ length: keywordsRead(item) }, () => new PresentKeyword(keyword, kind)));
 
 const followed = (at: unknown, read: (node: unknown) => unknown): unknown => (Array.isArray(at) ? at.flatMap((each) => asList(read(each) ?? each)) : (read(at) ?? at));
 

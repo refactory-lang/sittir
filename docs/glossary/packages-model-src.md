@@ -505,7 +505,7 @@ How a container reads as its element: the element slot's kinds and terminals, an
 
 ### `packages/model/src/node-model-portable.ts::SlotStep`
 
-One step of a member's build path: a slot of an owning kind, narrowed to its first, last or only node when the step is anchored (`slotAnchor`).
+One step of a member's build path: a slot of an owning kind, narrowed to its first, last or only value, a node or a unit, or to every one after the first (`rest`), when the step is anchored (`slotAnchor`).
 
 ### `packages/model/src/node-model-portable.ts::ModelSlot`
 
