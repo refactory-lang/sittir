@@ -968649,7 +968649,7 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [9721] = {.entry = {.count = 1, .reusable = false}}, SHIFT(1149),
   [9723] = {.entry = {.count = 1, .reusable = true}}, SHIFT(1149),
   [9725] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_expressions_repeat1, 2, 0, 118),
-  [9727] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_spread_element, 2, 1, 15),
+  [9727] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_spread_element, 2, 0, 15),
   [9729] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_array_rank_specifier_repeat1, 2, 0, 0),
   [9731] = {.entry = {.count = 2, .reusable = true}}, REDUCE(sym_argument, 2, 60, 45), REDUCE(sym__tuple_declaration, 2, 60, 45),
   [9734] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_attribute_argument, 2, 0, 15),

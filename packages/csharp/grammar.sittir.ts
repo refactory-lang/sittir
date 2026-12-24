@@ -57,7 +57,10 @@ const RANGE_MISREADS = [
 	{ text: 'x = [.. a ?? b];\n', form: ['..', expressionSymbol], kind: 'spread_element', nodeText: '.. a ?? b' },
 	{ text: 'x = [.. c ? a : b];\n', form: ['..', expressionSymbol], kind: 'spread_element', nodeText: '.. c ? a : b' }
 ] as const;
-const SLICED_CONSTANT_MISREAD = [{ text: 'y = x is [.. a + b];\n', form: ['..', { symbol: 'pattern' }], kind: 'binary_expression', nodeText: 'a + b' }] as const;
+const SPREAD_MISREADS = [
+	{ text: 'y = x is [.. a + b];\n', form: ['..', { symbol: 'pattern' }], kind: 'binary_expression', nodeText: 'a + b' },
+	{ text: 'x = (a)[..b, ..c];\n', form: [expressionSymbol, { symbol: 'bracketed_argument_list' }], kind: 'element_access_expression', nodeText: '(a)[..b, ..c]' }
+] as const;
 const DEREFERENCE_OPERAND = [
 	{ text: 'x = *(int*)p;\n', form: ['*', { symbol: 'cast_expression' }], kind: 'cast_expression' },
 	{ text: 'x = *-a;\n', form: ['*', { symbol: 'prefix_unary_expression' }], kind: 'prefix_unary_expression' }
@@ -431,7 +434,7 @@ export default grammar(enrich(base), wire({
 			const [start, dots, end] = edit(original.content, { 'expression2:': $._unary_operand }).members;
 			return prec(RANK.range, seq(start, prec.right(RANK.bareRange, seq(dots, optional(prec.left(RANK.range, end.members[0]))))));
 		}),
-		spread_element: reauthored('misreads-valid-syntax', SLICED_CONSTANT_MISREAD, (_$, original) => prec.dynamic(original.value, original.content.content)),
+		spread_element: reauthored('misreads-valid-syntax', SPREAD_MISREADS, (_$, original) => original.content.content),
 		_pointer_indirection_expression: reauthored('rejects-valid-syntax', DEREFERENCE_OPERAND, ($) => prec.right(RANK.unary, seq('*', field('expression', $._unary_operand)))),
 		assignment_expression: reauthored('rejects-valid-syntax', ASSIGNMENT_TARGET, ($, original) =>
 			prec.right(RANK.assignment, edit(original, { 'left:': choice($.expression, prec.dynamic(-DECISIVE, $.binary_expression), alias($.bracketed_argument_list, $.element_binding_expression)) }))

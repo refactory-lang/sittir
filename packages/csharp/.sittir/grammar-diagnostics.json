@@ -3517,6 +3517,23 @@
     "code": "conflict-dynamic-precedence-authored",
     "severity": "info",
     "grammar": "c_sharp",
+    "ownerKind": "spread_element",
+    "message": "the authored 'spread_element' changes its dynamic precedence from [1] upstream to []",
+    "canProceed": true,
+    "details": {
+      "rule": "spread_element",
+      "upstream": [
+        1
+      ],
+      "landed": [],
+      "landedIn": []
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "c_sharp",
     "ownerKind": "tuple_element",
     "message": "the authored 'tuple_element' changes its dynamic precedence from [] upstream to [2]",
     "canProceed": true,
