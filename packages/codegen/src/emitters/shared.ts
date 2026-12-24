@@ -98,7 +98,7 @@ import type { TypeExpression } from './inputs/type-expression.ts';
 import type { NumericArguments } from './interior.ts';
 import type { SignatureInput, SignatureParameter, TypeParameter } from './inputs/types.ts';
 import { printParameter, printSignatureLine, printTypeParameters } from './type-items.ts';
-import { arrayType, genericType, intersectionType, literalType, objectType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, tupleParameter, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import { parenthesizeUnion, arrayType, genericType, intersectionType, literalType, objectType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, tupleParameter, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
 import { kindIdType, kindIdRef, kindDiscriminantEntry, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -377,21 +377,6 @@ export function coercerShadow(node: AssembledNode, nodeMap: NodeMap, kindEntries
 
 export function listOptionsParam(optionsType: string): string {
 	return `ListOptions<${optionsType}>`;
-}
-
-export function hasTopLevelUnion(type: string): boolean {
-	let depth = 0;
-	for (let i = 0; i < type.length; i++) {
-		const ch = type[i]!;
-		if (ch === '<' || ch === '(' || ch === '{' || ch === '[') depth++;
-		else if (ch === '>' || ch === ')' || ch === '}' || ch === ']') depth--;
-		else if (depth === 0 && type.startsWith(' | ', i)) return true;
-	}
-	return false;
-}
-
-export function parenthesizeUnion(elemType: string): string {
-	return hasTopLevelUnion(elemType) ? `(${elemType})` : elemType;
 }
 
 export function arrayTypeExpression(minimum: 0 | 1 | 2, element: TypeExpression, form: 'readonly' | 'mutable'): TypeExpression {
@@ -952,16 +937,6 @@ export function pruneUnusedImports(lines: readonly string[], names: readonly str
 		if (kept.length === specifiers.length) return [l];
 		return kept.length === 0 ? [] : [`${m[1]}{ ${kept.join(', ')} }${m[3]}`];
 	});
-}
-
-const IDENTIFIER_KEY = /^[A-Za-z_$][\w$]*$/;
-
-export function isIdentifierKey(key: string): boolean {
-	return IDENTIFIER_KEY.test(key);
-}
-
-export function quoteKey(key: string): string {
-	return isIdentifierKey(key) ? key : asciiJson(key);
 }
 
 export interface LooseRefusal {
