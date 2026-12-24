@@ -7500,6 +7500,18 @@ The slots named as `inner` on what `holder` holds, one for each different copy, 
 
 `heldSlotsOf` as one slot, for what a slot reads as: where the holder holds different copies, the values of all of them, each read with the widest count of any (`node-map.ts::dedupeValues`), whichever copy comes first.
 
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::needsMoreWhenHeld`
+
+Whether the slot `holder` holds a copy of the kind that needs something the kind itself can do without. java's `type_arguments` can be empty, and the copy a method call holds needs a type. What a kind can be built without is then not true of it in this slot.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::canBeEmpty`
+
+Whether a node can be built with nothing in the slot: the slot is optional, or it holds a list that needs no item.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::onlyNodeKind`
+
+The one kind of a slot that holds nodes of one kind and nothing else. `undefined` when it has other kinds, or a token beside the nodes.
+
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldListItems`
 
 The list a chain ends at and its item slot, where the chain's last slot holds one list kind that is no wrapper itself, or `undefined`. The slot then reads as that list's items.
@@ -7939,6 +7951,40 @@ projects it through the token interior.
 
 The slot a kind's bare input fills: the sole slot for a direct/forwarded
 compound, the element slot for a list, nothing for anything else.
+
+### `packages/codegen/src/compiler/model/from.ts::bareNodeKindsOf`
+
+The node kinds a slot of several kinds takes besides those it holds: each that one of the slot's kinds is chosen for and that ends in a place which holds it. The kind chosen is the only one that takes the node and writes nothing of its own (`kindsTakenAlone`), else the only one that takes it bare (`bareAccepts`), else the slot's declared default when that takes it and is no list (`kindsTakenByDefault`). The builder routes such a node to that kind, whose own slot then routes it again, so both steps are asked here: a node for which no kind can be chosen, or that the chosen kind can't place in turn, is left out. TypeScript's assignment target is the second case, since a unary expression could go into an object pattern or a non-null expression, both of which a target may be. `undefined` for a slot of one kind, which wraps whatever its kind's own slot takes.
+
+### `packages/codegen/src/compiler/model/from.ts::kindsTakenAlone`
+
+For each kind, the node kinds it takes without writing anything of its own: what prints is the node's own text. It must hold all the way down, so a kind that takes a node through a second kind counts only if that one writes nothing either. C#'s `constant_pattern` takes a conditional expression only as a parenthesized one, so the parentheses rule it out there. A kind writes nothing when its render rule has no text outside its slots once only its content slot is filled; a layout token (a line break, an indent) is not text, and a list counts when one item needs no separator. The content slot is `bareContentSlot`, so a kind with optional slots beside its content counts though its own builder takes no bare value.
+
+The model asks it to choose a slot's kind for a node or a text, and the coercer has the same answer as code (`_takesAlone`), so types, routes and builders agree.
+
+### `packages/codegen/src/compiler/model/from.ts::kindsTakenByDefault`
+
+What a kind takes when it is a slot's declared default and nothing else decides: everything it takes bare, with or without text of its own. It is empty for a kind that holds a list, because such a default says which kind an array builds, not where a lone node goes.
+
+### `packages/codegen/src/compiler/model/from.ts::holdsList`
+
+Whether a kind is made of items: a list, a kind with a repeated slot, or one that holds only such a kind.
+
+### `packages/codegen/src/compiler/model/from.ts::soleKindOf`
+
+The node of the one kind a slot holds, `undefined` for a slot of several kinds or of a token.
+
+### `packages/codegen/src/compiler/model/from.ts::heldContentSlot`
+
+The slot a holder fills through a kind whose own builder takes no bare value: the one required slot beside optional ones, when the kind writes nothing of its own (python's `dotted_name`, through `name`). The kind's type row names it as `HeldBare`, and the coercer puts the value under its key (`_asContent`). `undefined` for a kind whose builder takes the value itself, and for one that would write more than the value.
+
+### `packages/codegen/src/compiler/model/from.ts::kindsTakenByContent`
+
+What the content slot of such a kind (`heldContentSlot`) takes beyond `kindsTakenAlone`: nodes that a kind further in writes something around. It counts only where the kind is all a slot holds, since the node then has nowhere else to go: C#'s `positionalPatternClause(call)` puts the call into a subpattern, whose pattern takes it as a constant in parentheses.
+
+### `packages/codegen/src/compiler/model/from.ts::bareContentSlot`
+
+The slot a bare value fills in a kind: the slot its bare input names, else the content slot of a transparent wrapper, which hands the content to its consuming factory.
 
 ### `packages/codegen/src/compiler/model/from.ts::bareAcceptClosure`
 
@@ -8459,12 +8505,12 @@ The keyword an alias envelope displays, as its content reference and text: the a
 
 Whether a kind can take a bare string by itself — an enum, a visible fixed-text leaf or a pattern leaf with a raw factory, hidden or not. `forwardsBareString` reads it to decide whether a single-kind chain ends at a leaf.
 
-### `packages/codegen/src/compiler/model/bare-text.ts::heldGroupDefaults`
+### `packages/codegen/src/compiler/model/from.ts::heldGroupDefaults`
 
 The storage kind `defaultOf` names in each supertype a slot holds, in the slot's order; a supertype that names none adds
 nothing.
 
-### `packages/codegen/src/compiler/model/bare-text.ts::defaultArmKindOf`
+### `packages/codegen/src/compiler/model/from.ts::defaultArmKindOf`
 
 The kind a slot takes for a value that names none: an array, or a number or boolean no literal kind claims. The first
 of these that names exactly one kind:
@@ -8525,13 +8571,9 @@ The two tables the run-time router consults after the text checks: `keywordBranc
 
 Derives `BareTextTables` once per node map. It reads each kind's bare-accept closure, so it runs after the surface pass has stamped every node. Two kinds that a keyword text would both build are an error (`keyword-text-ambiguous`): a bare keyword must name one branch.
 
-### `packages/codegen/src/compiler/model/bare-text.ts::bareContentSlot`
-
-The slot a bare value fills in a kind: the slot its bare input names, else the content slot of a transparent wrapper, which hands the content to its consuming factory.
-
 ### `packages/codegen/src/compiler/model/bare-text.ts::SlotTextKinds`
 
-The kinds a bare text may build at a slot: the leaves it reaches and the transparent wrappers that take their leaves' text, each as the wrapper itself since that is the node the resolver builds (`leaves`), the keyword branches that claim their own text, and the string-capable compound that takes what no leaf does (`arm`).
+The kinds a bare text may build at a slot: the leaves it reaches and the transparent wrappers that take their leaves' text, each as the wrapper itself since that is the node the resolver builds (`leaves`), the keyword branches that claim their own text, and the string-capable compound that takes what no leaf does (`arm`). `leafArms` are the branch kinds that a text can reach as the leaf it reads as, when no leaf of the slot reads it. A slot that holds the grammar's word has none: a text there is one of the slot's own leaves or refused, so the type of what a built node reads stays that name.
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::slotTextKinds`
 
@@ -8539,7 +8581,7 @@ Derives `SlotTextKinds` from the facts the bare routes read, and picks `arm` by 
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
 
-Stamps the bare routes of each slot it is given once, at the end of the surface pass. `deriveSurface` gives it every node's slots and the slots of every wrapper chain, because a chain that holds two copies of one kind has a slot of its own, joined from theirs (`heldSlotOf`). Each slot derives its routes on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm. A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
+Stamps the bare routes of each slot it is given once, at the end of the surface pass. `deriveSurface` gives it every node's slots and the slots of every wrapper chain, because a chain that holds two copies of one kind has a slot of its own, joined from theirs (`heldSlotOf`). Each slot derives its routes on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm, then the one kind that takes the leaf the text reads as and writes nothing of its own (`kindsTakenAlone`), else the default when it takes that leaf (`kindsTakenByDefault`). A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::itemsSlotOf`
 

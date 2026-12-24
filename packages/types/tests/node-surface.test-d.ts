@@ -35,7 +35,7 @@ interface Params {
 	readonly __slotHints__?: {
 		items: SlotHint<Items, true>;
 		$listView: ListViewHint<Param, { delimiter?: 0 | 2 }>;
-		$listSlots: { items: ListSlotHint<ParamRow> };
+		$listSlots: { items: ListSlotHint<ParamRow, true> };
 	};
 }
 interface Fn {
@@ -135,6 +135,13 @@ describe('BoundOf / ParsedOf', () => {
 		expectTypeOf(ps.items()).toEqualTypeOf<Items.Parsed | undefined>();
 		expectTypeOf(ps.items()!).toExtend<ReadonlyArray<Param.Parsed>>();
 		expectTypeOf(ps.delimiter).toEqualTypeOf<0 | 2 | undefined>();
+	});
+	it('an empty array clears the slot its hint says it clears, and builds an item list elsewhere', () => {
+		expectTypeOf(owner.$with.items([]).items()).toEqualTypeOf<undefined>();
+		expectTypeOf(owner.$with.items([param]).items()).toEqualTypeOf<Items.Bound>();
+		expectTypeOf(bound.$with.params([]).params()).toEqualTypeOf<Params.Bound>();
+		// @ts-expect-error a list that holds one item takes no empty array
+		lone.$with.items([]);
 	});
 	it('$with retypes only the replaced slot, and chains accumulate', () => {
 		const d1 = fn.$with.params(built);

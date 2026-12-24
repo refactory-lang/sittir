@@ -2945,6 +2945,7 @@ function withTryStatement(node: object, setter: string, args: readonly unknown[]
 					items: 'statements',
 					nests: true,
 					optional: true,
+					empty: () => buildFinallyClause(buildStatementBlock()),
 					make: buildStatementBlock
 				},
 				handle,
@@ -5918,6 +5919,7 @@ function withFunctionExpression(node: object, setter: string, args: readonly unk
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -6317,6 +6319,7 @@ function withFunctionDeclaration(node: object, setter: string, args: readonly un
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -6676,6 +6679,7 @@ function withGeneratorFunction(node: object, setter: string, args: readonly unkn
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -7075,6 +7079,7 @@ function withGeneratorFunctionDeclaration(node: object, setter: string, args: re
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -7450,6 +7455,7 @@ function withNewExpression(node: object, setter: string, args: readonly unknown[
 							kind: TSKindId.Arguments as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildArguments(),
 							make: buildArguments
 						},
 						(value?: Admit<T.Arguments>) => buildNewExpression$set(node, 'arguments', { arguments: value })
@@ -10205,6 +10211,7 @@ function withFunctionSignature(node: object, setter: string, args: readonly unkn
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -11554,6 +11561,7 @@ function withModule(node: object, setter: string, args: readonly unknown[]): unk
 							items: 'statements',
 							nests: true,
 							optional: true,
+							empty: () => buildStatementBlock(),
 							make: buildStatementBlock
 						},
 						(value?: Admit<T.StatementBlock>) => buildModule$set(node, 'body', { body: value })
@@ -11661,6 +11669,7 @@ function withInternalModule(node: object, setter: string, args: readonly unknown
 							items: 'statements',
 							nests: true,
 							optional: true,
+							empty: () => buildStatementBlock(),
 							make: buildStatementBlock
 						},
 						(value?: Admit<T.StatementBlock>) => buildInternalModule$set(node, 'body', { body: value })
@@ -13981,6 +13990,7 @@ function withConstructorType(node: object, setter: string, args: readonly unknow
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -15974,6 +15984,7 @@ function withCallSignature(node: object, setter: string, args: readonly unknown[
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -16933,6 +16944,7 @@ function withConstructSignature(node: object, setter: string, args: readonly unk
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -17567,6 +17579,7 @@ function withFunctionType(node: object, setter: string, args: readonly unknown[]
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -19517,6 +19530,7 @@ function withImportType(node: object, setter: string, args: readonly unknown[]):
 							kind: TSKindId.ImportTypeAttributes as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildImportTypeAttributes(),
 							make: buildImportTypeAttributes
 						},
 						(value?: Admit<T.ImportTypeAttributes>) => buildImportType$set(node, 'attributes', { attributes: value })
@@ -27938,6 +27952,7 @@ function withMethodDefinitionPlain(node: object, setter: string, args: readonly 
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -28939,6 +28954,7 @@ function withMethodSignaturePlain(node: object, setter: string, args: readonly u
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -30103,6 +30119,7 @@ function withAbstractMethodSignaturePlain(node: object, setter: string, args: re
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},
@@ -32151,6 +32168,7 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 					kind: TSKindId.FormalParametersElements as const,
 					items: 'items',
 					optional: false,
+					empty: () => buildFormalParameters(),
 					make: buildFormalParametersElements,
 					forms: [TSKindId.FormalParametersElementsReceiver]
 				},

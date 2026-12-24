@@ -4583,6 +4583,7 @@ function withClassDefinition(node: object, setter: string, args: readonly unknow
 							kind: TSKindId.ArgumentList as const,
 							items: 'arguments',
 							optional: true,
+							empty: () => buildArgumentList(),
 							make: buildArgumentList
 						},
 						(value?: Admit<T.ArgumentList>) => buildClassDefinition$set(node, 'bases', { bases: value })

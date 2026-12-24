@@ -295,6 +295,15 @@ describe('checkInput', () => {
 		expect(() => checkInput(led, [{}, [1, 2]])).not.toThrow();
 	});
 
+	it('reads a lone config tagged as another kind as an item, and one tagged as the list itself as the list', () => {
+		const own = 7;
+		const item = { $type: 8, statements: [1], stray: 1 };
+		expect(() => checkInput(spread, [item], undefined, undefined, own)).not.toThrow();
+		expect(() => checkInput(led, [{}, { $type: 8, items: [null] }], undefined, undefined, own)).not.toThrow();
+		expect(() => checkInput(spread, [{ ...item, $type: own }], undefined, undefined, own)).toThrow("block: undeclared config key 'stray'");
+		expect(() => checkInput(spread, [{ $type: own, statements: [null] }], undefined, undefined, own)).toThrow('block.statements: absent item at index 0');
+	});
+
 	it('checks config keys against the form keys it is given', () => {
 		expect(() => checkInput(config, [{ value: 1, stray: 1 }], ['value'])).toThrow("case: undeclared config key 'stray'");
 		expect(() => checkInput(config, [{ value: 1 }], ['value'])).not.toThrow();

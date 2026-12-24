@@ -5104,7 +5104,8 @@
             "annotations": {
               "variant": "expression",
               "variantOf": "statement",
-              "definedBy": "enrich"
+              "definedBy": "enrich",
+              "default": true
             }
           },
           {
@@ -6453,7 +6454,8 @@
           "annotations": {
             "variant": "constant",
             "variantOf": "pattern",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         },
         {

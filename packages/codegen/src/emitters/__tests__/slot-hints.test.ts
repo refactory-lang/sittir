@@ -47,8 +47,8 @@ describe('__slotHints__', () => {
 	it('a hoisted list slot stamps the build arguments of the list its setter builds, beside the wrapper its slot holds', () => {
 		const fn = interfaceBlock(rustTypes(), 'FunctionItem').replace(/\s+/g, ' ');
 		expect(fn).toContain("readonly parameters: SlotHint<NonNullable<T.FunctionItem.Config>['parameters']>;");
-		expect(fn).toContain('readonly parameters: ListSlotHint<T.ParametersElements.BuildArgs | []>;');
-		expect(fn).toContain('readonly whereClause: ListSlotHint<T.WhereClause.BuildArgs>;');
+		expect(fn).toContain('readonly parameters: ListSlotHint<T.ParametersElements.BuildArgs | [] | [readonly []]>;');
+		expect(fn).toContain('readonly whereClause: ListSlotHint<T.WhereClause.BuildArgs, true>;');
 	});
 	it('a slot holding two kinds that each build from items stamps no list slot, as neither is the one its items build', () => {
 		for (const [grammar, kind, slot] of [

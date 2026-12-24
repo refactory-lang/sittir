@@ -5,8 +5,8 @@ import rust from '../src/index.ts';
 describe.each(['object', 'arena'] as const)('a bare word no candidate of its slot builds, %s storage', (nodeStorage) => {
 	it('is refused at build, naming the kinds the slot admits', async () => {
 		using rs = await createEngine(rust, { nodeStorage });
-		expect(() => rs.build.typeParameters('T' as never)).toThrow(
-			'_resolveOne: "T" matches none of [type_parameter, lifetime_parameter, const_parameter]'
+		expect(() => rs.build.whereClause('T' as never)).toThrow(
+			'_resolveOne: "T" matches none of [where_predicate_lifetime, where_predicate_type_bound]'
 		);
 	});
 

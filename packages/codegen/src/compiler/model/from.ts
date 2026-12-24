@@ -1,12 +1,18 @@
 import type { NodeMap } from '../types.ts';
-import { foldedKindOf, canonicalSeparatedListField } from './node-map.ts';
+import { guaranteesOne } from '@sittir/model/multiplicity';
+import { CHOICE, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { RenderRule } from '@sittir/model/rule';
+import { AbstractAssembledCompound, AssembledSupertype, foldedKindOf, canonicalSeparatedListField, isMultiple, isRequired, ownedSlotsOf, slotWrittenAt, type NodeBackedRef } from './node-map.ts';
+import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
+import { onlyNodeKind } from './wrapper-chain.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import type { AssembledNode, AssembledNonterminal } from './node-map.ts';
-import { bareValueSlot, fromBareInput, transparentContentKindNames, classifyKindsForResolver } from './shared.ts';
+import { bareValueSlot, fromBareInput, isSlotBearingCompound, transparentContentKindNames, transparentWrapperContentSlot, classifyKindsForResolver } from './shared.ts';
 import { classifyFromEmission } from './shared.ts';
 import { AssembledList, AssembledEnvelope, AssembledEnum, isNodeRef, storageKindIdByNameOf, storageKindOfRef, storageNodeOf } from './node-map.ts';
 import type { NodeOrTerminal } from './node-map.ts';
 import { expandAndDedupeContentTypes, slotKindNames } from './slot-kinds.ts';
+import { RuleWalker } from '../../dsl/rule-walker.ts';
 
 export function transparentEnvelopeTextLeaves(node: AssembledNode, nodeMap: NodeMap): readonly string[] {
 	const nodeStorage = storageNodeOf(node);
@@ -19,6 +25,178 @@ export function slotResolverKinds(field: { values: readonly NodeOrTerminal[] }, 
 	return classifyKindsForResolver(expandAndDedupeContentTypes(slotKindNames(field), nodeMap, storageKindIdByNameOf(field)), nodeMap);
 }
 
+export function holdsList(kind: AssembledNode, nodeMap: NodeMap, within: ReadonlySet<AssembledNode> = new Set()): boolean {
+	const storage = storageNodeOf(kind);
+	if (storage instanceof AssembledList) return true;
+	if (!isSlotBearingCompound(storage) || within.has(kind)) return false;
+	return storage.slots.some((slot) => {
+		const only = isMultiple(slot) ? undefined : soleKindOf(slot, nodeMap);
+		return isMultiple(slot) || (only !== undefined && holdsList(only, nodeMap, new Set([...within, kind])));
+	});
+}
+
+export function soleKindOf(slot: AssembledNonterminal, nodeMap: NodeMap): AssembledNode | undefined {
+	const kind = onlyNodeKind(slot);
+	return kind === undefined ? undefined : nodeMap.nodes.get(kind);
+}
+
+interface DefaultedSlot {
+	readonly values: readonly NodeOrTerminal[];
+	readonly optionDefaultArm?: string;
+}
+
+function heldGroupDefaults(
+	field: { readonly values: readonly NodeOrTerminal[] },
+	nodeMap: NodeMap,
+	defaultOf: (group: AssembledSupertype) => NodeBackedRef | undefined
+): readonly string[] {
+	return field.values.flatMap((v) => {
+		const node = isNodeRef(v) ? nodeMap.nodes.get(storageKindOfRef(v.node)) : undefined;
+		const group = node === undefined ? undefined : storageNodeOf(node);
+		const chosen = group instanceof AssembledSupertype ? defaultOf(group) : undefined;
+		return chosen === undefined ? [] : [storageKindOfRef(chosen.node)];
+	});
+}
+
+export function defaultArmKindOf(
+	field: DefaultedSlot,
+	nodeMap: NodeMap
+): string | undefined {
+	const declared = field.optionDefaultArm;
+	if (declared !== undefined) {
+		const chosen = field.values.find((v) => isNodeRef(v) && (v.variant ?? v.resolvedKind) === declared);
+		if (chosen !== undefined && isNodeRef(chosen)) return storageKindOfRef(chosen.node);
+	}
+	const preferred = heldGroupDefaults(field, nodeMap, (group) => group.optionDefaultSubtype);
+	if (preferred.length === 1) return preferred[0];
+	const flagged = field.values.filter((v) => v.default === true && isNodeRef(v));
+	if (flagged.length > 1) {
+		const names = flagged.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
+		throw emitShapeFailure({
+			code: 'arm-default-conflict',
+			message: `${flagged.length} arms are declared the default (${names.join(', ')}); pick one`,
+			details: { arms: names }
+		});
+	}
+	const first = flagged[0];
+	if (first !== undefined && isNodeRef(first)) return storageKindOfRef(first.node);
+	const flaggedInGroups = preferred.length > 0 ? [] : heldGroupDefaults(field, nodeMap, (group) => group.defaultVariantSubtype);
+	return flaggedInGroups.length === 1 ? flaggedInGroups[0] : undefined;
+}
+
+export function bareNodeKindsOf(slot: DefaultedSlot, nodeMap: NodeMap): readonly string[] | undefined {
+	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
+	const own = new Set([...leafKinds, ...branchKinds]);
+	if (own.size < 2) return undefined;
+	const alone = kindsTakenAlone(nodeMap);
+	const defaultArm = defaultArmKindOf(slot, nodeMap);
+	const bare = new Set(branchKinds.flatMap((branch) => [...(nodeMap.nodes.get(branch)?.bareAccepts ?? []), ...(alone.get(branch) ?? [])]));
+	return [...bare].filter((kind) => {
+		const node = nodeMap.nodes.get(kind);
+		if (own.has(kind) || node === undefined || storageNodeOf(node).storage === 'kindId') return false;
+		const taker = takerOf(kind, branchKinds, defaultArm, nodeMap);
+		return taker !== undefined && placesNode(taker, kind, nodeMap, new Set());
+	});
+}
+
+function takerOf(kind: string, branches: readonly string[], defaultArm: string | undefined, nodeMap: NodeMap, entered: ReadonlySet<string> = new Set()): string | undefined {
+	const alone = branches.filter((branch) => takesAlone(branch, kind, nodeMap, entered));
+	const takers = alone.length > 0 ? alone : branches.filter((branch) => nodeMap.nodes.get(branch)?.bareAccepts?.has(kind) === true);
+	if (takers.length === 1) return takers[0];
+	return defaultArm !== undefined && !holdsList(nodeMap.nodes.get(defaultArm)!, nodeMap) && (alone.includes(defaultArm) || nodeMap.nodes.get(defaultArm)?.bareAccepts?.has(kind) === true) ? defaultArm : undefined;
+}
+
+export function kindsTakenByDefault(kind: string, nodeMap: NodeMap): ReadonlySet<string> {
+	return holdsList(nodeMap.nodes.get(kind)!, nodeMap) ? new Set() : new Set([...(nodeMap.nodes.get(kind)?.bareAccepts ?? []), ...(kindsTakenAlone(nodeMap).get(kind) ?? [])]);
+}
+
+function takesAlone(holder: string, kind: string, nodeMap: NodeMap, entered: ReadonlySet<string>): boolean {
+	if (entered.has(holder) || !addsNoText(holder, nodeMap)) return false;
+	const content = contentOf(holder, nodeMap);
+	if (content === undefined || (content.itemWrapper !== undefined && content.itemWrapper !== kind && !addsNoText(content.itemWrapper, nodeMap))) return false;
+	if (content.holds.includes(kind)) return true;
+	const next = takerOf(kind, content.within.branchKinds, content.defaultArm, nodeMap, new Set([...entered, holder]));
+	return next !== undefined && takesAlone(next, kind, nodeMap, new Set([...entered, holder]));
+}
+
+function kindsReachedFrom(holder: string, nodeMap: NodeMap): ReadonlySet<string> {
+	const reached = new Set<string>();
+	const entered = new Set<string>();
+	const enter = (kind: string): void => {
+		if (entered.has(kind) || !addsNoText(kind, nodeMap)) return;
+		entered.add(kind);
+		for (const held of nodeMap.nodes.get(kind)?.bareAccepts ?? []) reached.add(held);
+		for (const held of contentOf(kind, nodeMap)?.holds ?? []) {
+			reached.add(held);
+			enter(held);
+		}
+	};
+	enter(holder);
+	return reached;
+}
+
+const takenAloneByNodeMap = new WeakMap<NodeMap, ReadonlyMap<string, ReadonlySet<string>>>();
+
+export function kindsTakenAlone(nodeMap: NodeMap): ReadonlyMap<string, ReadonlySet<string>> {
+	const held = takenAloneByNodeMap.get(nodeMap);
+	if (held !== undefined) return held;
+	const alone = new Map<string, ReadonlySet<string>>();
+	for (const holder of nodeMap.nodes.keys()) {
+		const kinds = [...kindsReachedFrom(holder, nodeMap)].filter((kind) => takesAlone(holder, kind, nodeMap, new Set()));
+		if (kinds.length > 0) alone.set(holder, new Set(kinds));
+	}
+	takenAloneByNodeMap.set(nodeMap, alone);
+	return alone;
+}
+
+const ruleWalker = new RuleWalker<RenderRule>();
+const addsNoTextByNodeMap = new WeakMap<NodeMap, Map<string, boolean>>();
+
+function addsNoText(kind: string, nodeMap: NodeMap): boolean {
+	const known = addsNoTextByNodeMap.get(nodeMap) ?? new Map<string, boolean>();
+	addsNoTextByNodeMap.set(nodeMap, known);
+	const held = known.get(kind);
+	if (held !== undefined) return held;
+	const node = nodeMap.nodes.get(kind);
+	const storage = node === undefined ? undefined : storageNodeOf(node);
+	const content = node === undefined ? undefined : bareContentSlot(node, nodeMap);
+	const answer =
+		storage instanceof AbstractAssembledCompound &&
+		content !== undefined &&
+		(!(storage instanceof AssembledList) || writesOneItemAlone(storage)) &&
+		storage.slots.every((slot) => slot.name === content.name || !isRequired(slot)) &&
+		writesOnlySlots(nodeMap.normalizedRules[storage.kind]!, storage.slots, nodeMap.layout);
+	known.set(kind, answer);
+	return answer;
+}
+
+function writesOneItemAlone(list: AssembledList): boolean {
+	return list.minimum <= 1 && !list.terminatedSeparator && !list.singleElementNeedsTrailing && !list.singleElementNeedsLeading;
+}
+
+function writesOnlySlots(root: RenderRule, slots: readonly AssembledNonterminal[], layout: ReadonlySet<string>): boolean {
+	const owned = { owned: ownedSlotsOf(slots) };
+	const rootIsSlot = slotWrittenAt(root, owned) !== undefined;
+	const walk = (rule: RenderRule, isValue: boolean): boolean => {
+		if (!guaranteesOne(rule.multiplicity) || rule.optionalElement === true) return true;
+		if (rule !== root && slotWrittenAt(rule, owned) !== undefined) return true;
+		if (rule.type === STRING) return isValue || rule.value === '';
+		if (rule.type === SYMBOL) return isValue || rule.nonterminal !== false || layout.has(rule.name);
+		const children = ruleWalker.childrenOf(rule);
+		return children.length === 0 ? isValue : children.every((child) => walk(child, isValue && rule.type === CHOICE));
+	};
+	return walk(root, rootIsSlot);
+}
+
+function placesNode(holder: string, kind: string, nodeMap: NodeMap, entered: ReadonlySet<string>): boolean {
+	const content = contentOf(holder, nodeMap);
+	if (content?.holds.includes(kind) === true) return true;
+	if (content === undefined || entered.has(holder)) return false;
+	const { branchKinds, leafKinds } = content.within;
+	const next = branchKinds.length === 1 && leafKinds.length === 0 ? branchKinds[0] : takerOf(kind, branchKinds, content.defaultArm, nodeMap);
+	return next !== undefined && placesNode(next, kind, nodeMap, new Set([...entered, holder]));
+}
+
 export function bareSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
 	switch (fromBareInput(node, nodeMap)) {
 		case 'value':
@@ -28,6 +206,41 @@ export function bareSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNont
 		case null:
 			return undefined;
 	}
+}
+
+export function bareContentSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
+	return bareSlotOf(node, nodeMap) ?? transparentWrapperContentSlot(node.kind, nodeMap);
+}
+
+export function heldContentSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
+	return bareSlotOf(node, nodeMap) === undefined && addsNoText(node.kind, nodeMap) ? bareContentSlot(node, nodeMap) : undefined;
+}
+
+export function kindsTakenByContent(node: AssembledNode, nodeMap: NodeMap): ReadonlySet<string> {
+	const content = heldContentSlot(node, nodeMap);
+	const alone = kindsTakenAlone(nodeMap).get(node.kind);
+	return new Set(content === undefined ? [] : bareNodeKindsOf(content, nodeMap)?.filter((kind) => alone?.has(kind) !== true));
+}
+
+interface ContentOf {
+	readonly holds: readonly string[];
+	readonly itemWrapper: string | undefined;
+	readonly defaultArm: string | undefined;
+	readonly within: ReturnType<typeof classifyKindsForResolver>;
+}
+
+function contentOf(kind: string, nodeMap: NodeMap): ContentOf | undefined {
+	const node = nodeMap.nodes.get(kind);
+	const slot = node === undefined ? undefined : bareContentSlot(node, nodeMap);
+	if (slot === undefined) return undefined;
+	const kinds = slotKindNames(slot);
+	const itemContent = storageNodeOf(node) instanceof AssembledList && kinds.length === 1 ? transparentWrapperContentSlot(kinds[0]!, nodeMap) : undefined;
+	return {
+		holds: bareSlotKinds(kind, nodeMap) ?? expandAndDedupeContentTypes(kinds, nodeMap),
+		itemWrapper: itemContent === undefined ? undefined : kinds[0],
+		defaultArm: defaultArmKindOf(itemContent ?? slot, nodeMap),
+		within: slotResolverKinds(itemContent ?? slot, nodeMap)
+	};
 }
 
 export function bareSlotKinds(kind: string, nodeMap: NodeMap): readonly string[] | undefined {

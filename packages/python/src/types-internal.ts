@@ -2,6 +2,7 @@
 import type { NonEmptyArray } from '@sittir/types';
 import type {
 	ExpressionList,
+	DottedName,
 	CasePattern,
 	Yield,
 	Attribute,
@@ -82,7 +83,7 @@ export interface FoldFacts {
 		readonly [TSKindId.DottedName]: {
 			readonly qualifier: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: DottedName;
 			};
 			readonly name: {
 				readonly texts: {};
@@ -109,7 +110,8 @@ export interface FoldFacts {
 					| IntegerDecimalLong
 					| FloatPoint
 					| FloatLeadingPoint
-					| FloatScientific;
+					| FloatScientific
+					| DottedName;
 			};
 		};
 		readonly [TSKindId.BareTuplePattern]: {

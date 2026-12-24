@@ -7,10 +7,10 @@
 
 import csharp from '../src/index.ts';
 import { createEngine } from '@sittir/common';
-import type { Expect, FormTakesRow } from '../../types/tests/support/row-is-the-call.ts';
+import type { Expect, FormReads } from '../../types/tests/support/row-is-the-call.ts';
 import type { ir as looseIr } from '../src/ir.ts';
 import type { ir as strictIr } from '../src/ir-strict.ts';
-import type * as T from '../src/types.ts';
+import type { TSKindId } from '../src/kinds.ts';
 
 const loose = await createEngine(csharp);
 const strict = await createEngine(csharp, { api: 'strict' });
@@ -72,12 +72,7 @@ export function refusals(): unknown[] {
 	];
 }
 
-export type EveryStrictFormTakesItsRow = [
-	Expect<FormTakesRow<typeof strictIr.ordering.ascending, T.Ordering.Ascending.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.ordering.descending, T.Ordering.Descending.BuildArgs>>
-];
-
-export type EveryLooseFormTakesItsRow = [
-	Expect<FormTakesRow<typeof looseIr.ordering.ascending, T.Ordering.Ascending.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.ordering.descending, T.Ordering.Descending.LooseArgs>>
+export type EveryFormReadsWhatItSets = [
+	Expect<FormReads<typeof strictIr.ordering.ascending, 'direction', TSKindId.AscendingKeyword>>,
+	Expect<FormReads<typeof looseIr.ordering.descending, 'direction', TSKindId.DescendingKeyword>>
 ];

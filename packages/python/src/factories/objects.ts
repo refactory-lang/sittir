@@ -3901,6 +3901,7 @@ function buildClassDefinition$with(node: Held, setter: string, args: readonly un
 							kind: TSKindId.ArgumentList as const,
 							items: 'arguments',
 							optional: true,
+							empty: () => buildArgumentList(),
 							make: buildArgumentList
 						},
 						(value?: Admit<T.ArgumentList>) => buildClassDefinition({ ...config, bases: value })

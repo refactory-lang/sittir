@@ -502,6 +502,7 @@ function wrapAttribute$with(node: Held, setter: string, args: readonly unknown[]
 							kind: TSKindId.AttributeArgumentList as const,
 							items: 'attributeArguments',
 							optional: true,
+							empty: () => RAW.buildAttributeArgumentList(),
 							make: RAW.buildAttributeArgumentList
 						},
 						(v: NonNullable<T.Attribute['_attribute_argument_list']>) =>
@@ -3399,6 +3400,7 @@ function wrapEventDeclaration$with(node: Held, setter: string, args: readonly un
 							kind: TSKindId.AccessorList as const,
 							items: 'accessorDeclarations',
 							optional: true,
+							empty: () => RAW.buildAccessorList(),
 							make: RAW.buildAccessorList
 						},
 						(v: NonNullable<T.EventDeclaration['_accessors']>) =>
@@ -3794,6 +3796,7 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 							kind: TSKindId.AccessorList as const,
 							items: 'accessorDeclarations',
 							optional: true,
+							empty: () => RAW.buildAccessorList(),
 							make: RAW.buildAccessorList
 						},
 						(v: NonNullable<T.IndexerDeclaration['_accessors']>) =>
@@ -8222,6 +8225,7 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 							kind: TSKindId.PositionalPatternClause as const,
 							items: 'subpatterns',
 							optional: true,
+							empty: () => RAW.buildPositionalPatternClause(),
 							make: RAW.buildPositionalPatternClause
 						},
 						(v: NonNullable<T.RecursivePattern['_positional_pattern_clause']>) => (
@@ -8248,6 +8252,7 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 							kind: TSKindId.PropertyPatternClause as const,
 							items: 'subpatterns',
 							optional: true,
+							empty: () => RAW.buildPropertyPatternClause(),
 							make: RAW.buildPropertyPatternClause,
 							element: { make: RAW.buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
 						},
@@ -11443,6 +11448,7 @@ function wrapObjectCreationExpression$with(node: Held, setter: string, args: rea
 							kind: TSKindId.ArgumentList as const,
 							items: 'arguments',
 							optional: true,
+							empty: () => RAW.buildArgumentList(),
 							make: RAW.buildArgumentList
 						},
 						(v: NonNullable<T.ObjectCreationExpression['_arguments']>) =>
@@ -11465,6 +11471,7 @@ function wrapObjectCreationExpression$with(node: Held, setter: string, args: rea
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => RAW.buildInitializerExpression(),
 							make: RAW.buildInitializerExpression
 						},
 						(v: NonNullable<T.ObjectCreationExpression['_initializer']>) =>
@@ -11751,6 +11758,7 @@ function wrapArrayCreationExpression$with(node: Held, setter: string, args: read
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => RAW.buildInitializerExpression(),
 							make: RAW.buildInitializerExpression
 						},
 						(v: NonNullable<T.ArrayCreationExpression['_initializer_expression']>) =>
@@ -11846,6 +11854,7 @@ function wrapAnonymousMethodExpression$with(node: Held, setter: string, args: re
 							kind: TSKindId.ParameterList as const,
 							items: 'elements',
 							optional: true,
+							empty: () => RAW.buildParameterList(),
 							make: RAW.buildParameterList
 						},
 						(v: NonNullable<T.AnonymousMethodExpression['_parameters']>) =>
@@ -12273,6 +12282,7 @@ function wrapImplicitObjectCreationExpression$with(node: Held, setter: string, a
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => RAW.buildInitializerExpression(),
 							make: RAW.buildInitializerExpression
 						},
 						(v: NonNullable<T.ImplicitObjectCreationExpression['_initializer_expression']>) =>
@@ -13396,6 +13406,7 @@ function wrapStackallocExpression$with(node: Held, setter: string, args: readonl
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => RAW.buildInitializerExpression(),
 							make: RAW.buildInitializerExpression
 						},
 						(v: NonNullable<T.StackallocExpression['_initializer_expression']>) =>

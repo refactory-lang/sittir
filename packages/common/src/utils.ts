@@ -542,6 +542,7 @@ interface ListSlotSpec {
 	readonly items: string;
 	readonly nests?: boolean;
 	readonly optional: boolean;
+	readonly empty?: () => unknown;
 	readonly make: (...args: never[]) => unknown;
 	readonly element?: ElementConfig;
 	readonly forms?: readonly number[];
@@ -717,9 +718,10 @@ const convertElements = (args: readonly unknown[], element: ElementConfig | unde
 };
 
 /**
- * A list slot's `$with` setter: no arguments clear an optional slot or build the empty list, one
- * argument that is the list itself (or `undefined`) sets it as it is, anything else is the list's
- * items, set on the list the slot holds or, where it holds none, building one.
+ * A list slot's `$with` setter. No arguments clear an optional slot or build the empty list; an empty
+ * array does the same, except that it builds the empty form (`empty`) of an optional slot whose list has
+ * one. One argument that is the list itself (or `undefined`) sets it as it is. Anything else is the
+ * list's items, set on the list the slot holds or, where it holds none, building one.
  */
 export function listSlotWith(
 	node: object,
@@ -728,8 +730,12 @@ export function listSlotWith(
 	set: (...args: never[]) => unknown
 ): unknown {
 	const run = set as (...args: unknown[]) => unknown;
-	return args.length === 0 && spec.optional ? run() : run(listSlotValue(args, spec, node, spec.slot));
+	return (args.length === 0 && spec.optional) || leavesOut(args, spec) ? run() : run(listSlotValue(args, spec, node, spec.slot));
 }
+
+const isEmptyArray = (args: readonly unknown[]): boolean => args.length === 1 && Array.isArray(args[0]) && args[0].length === 0;
+
+const leavesOut = (args: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'>): boolean => spec.optional && spec.empty === undefined && isEmptyArray(args);
 
 function isWholeListSlotValue(value: unknown, spec: Omit<ListSlotSpec, 'slot'>): boolean {
 	if (value === undefined) return true;
@@ -1011,7 +1017,7 @@ export function hoistedWith(
 	nests = false
 ): unknown {
 	try {
-		return hoistedWithUnchecked(node, accessor, storage, slot, optional, list, handle, args, apply, place, wrap, kind, inner, nests);
+		return hoistedWithUnchecked(node, accessor, storage, slot, optional, list, handle, list !== undefined && leavesOut(args, list) ? [] : args, apply, place, wrap, kind, inner, nests);
 	} catch (error) {
 		throw new TypeError(`$with.${accessor} takes the items of the slot, its list node or a wrapper on its chain; this value was refused: ${(error as Error).message}`, { cause: error });
 	}
@@ -1040,14 +1046,16 @@ function hoistedWithUnchecked(
 	if (isWhole(given) && !(nests && couldHold(node, given[0]))) return put(given[0]);
 	const existing = clears ? undefined : storedSlotRead(node, accessor, storage, false);
 	const wrapper = existing == null || Array.isArray(existing) ? undefined : (existing as object);
-	const args = Array.isArray(existing) ? inOwnWrappers(given, handle?.arena, () => ({ wrappers: storedSlotRead(node, accessor, storage, true) as readonly unknown[], contents: readSlot(node, accessor) as readonly unknown[] }), node) : given;
+	const emptied = list?.empty !== undefined && isEmptyArray(given);
+	const built = <R>(build: () => R): R => (handle === undefined ? build() : inEngine(handle, build));
+	if (emptied && wrapper === undefined) return put(built(list.empty!));
+	const args = Array.isArray(existing) ? inOwnWrappers(given, handle?.arena, () => ({ wrappers: storedSlotRead(node, accessor, storage, true) as readonly unknown[], contents: readSlot(node, accessor) as readonly unknown[] }), node) : emptied ? [] : given;
 	if (wrapper !== undefined && args.length === 1 && couldHold(node, args[0])) {
 		const content = readSlot(wrapper, slot);
 		if (isSameItem(content, args[0], handle?.arena)) return put(wrapper);
 		if (isWhole(args) && !givesItem(content, args[0], handle?.arena)) return put(args[0]);
 	} else if (isWhole(args)) return put(args[0]);
 	const setters = wrapper === undefined ? undefined : settersOf(wrapper);
-	const built = <R>(build: () => R): R => (handle === undefined ? build() : inEngine(handle, build));
 	const through = inner !== undefined && list === undefined && !clears && args.length > 0;
 	if (setters?.[slot] !== undefined) {
 		const placed = through ? built(() => inner(args as readonly never[])) : list?.forms === undefined || args.length === 0 ? args : [built(() => listSlotValue(args, list, wrapper, slot))];

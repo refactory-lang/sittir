@@ -688,6 +688,7 @@ function buildAttribute$with(node: Held, setter: string, args: readonly unknown[
 							kind: TSKindId.AttributeArgumentList as const,
 							items: 'attributeArguments',
 							optional: true,
+							empty: () => buildAttributeArgumentList(),
 							make: buildAttributeArgumentList
 						},
 						(value?: Admit<T.AttributeArgumentList>) => buildAttribute({ ...config, attributeArgumentList: value })
@@ -4436,6 +4437,7 @@ function buildEventDeclaration$with(node: Held, setter: string, args: readonly u
 							kind: TSKindId.AccessorList as const,
 							items: 'accessorDeclarations',
 							optional: true,
+							empty: () => buildAccessorList(),
 							make: buildAccessorList
 						},
 						(value?: Admit<T.AccessorList>) => buildEventDeclaration({ ...config, accessors: value })
@@ -4954,6 +4956,7 @@ function buildIndexerDeclaration$with(node: Held, setter: string, args: readonly
 							kind: TSKindId.AccessorList as const,
 							items: 'accessorDeclarations',
 							optional: true,
+							empty: () => buildAccessorList(),
 							make: buildAccessorList
 						},
 						(value: Admit<T.AccessorList>) =>
@@ -10531,6 +10534,7 @@ function buildRecursivePattern$with(node: Held, setter: string, args: readonly u
 							kind: TSKindId.PositionalPatternClause as const,
 							items: 'subpatterns',
 							optional: true,
+							empty: () => buildPositionalPatternClause(),
 							make: buildPositionalPatternClause
 						},
 						(value?: Admit<T.PositionalPatternClause>) => (
@@ -10551,6 +10555,7 @@ function buildRecursivePattern$with(node: Held, setter: string, args: readonly u
 							kind: TSKindId.PropertyPatternClause as const,
 							items: 'subpatterns',
 							optional: true,
+							empty: () => buildPropertyPatternClause(),
 							make: buildPropertyPatternClause,
 							element: { make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
 						},
@@ -14386,6 +14391,7 @@ function buildObjectCreationExpression$with(node: Held, setter: string, args: re
 							kind: TSKindId.ArgumentList as const,
 							items: 'arguments',
 							optional: true,
+							empty: () => buildArgumentList(),
 							make: buildArgumentList
 						},
 						(value?: Admit<T.ArgumentList>) => buildObjectCreationExpression({ ...config, arguments: value })
@@ -14404,6 +14410,7 @@ function buildObjectCreationExpression$with(node: Held, setter: string, args: re
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) => buildObjectCreationExpression({ ...config, initializer: value })
@@ -14743,6 +14750,7 @@ function buildArrayCreationExpression$with(node: Held, setter: string, args: rea
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>
@@ -14859,6 +14867,7 @@ function buildAnonymousMethodExpression$with(node: Held, setter: string, args: r
 							kind: TSKindId.ParameterList as const,
 							items: 'elements',
 							optional: true,
+							empty: () => buildParameterList(),
 							make: buildParameterList
 						},
 						(value?: Admit<T.ParameterList>) => buildAnonymousMethodExpression({ ...config, parameters: value })
@@ -15382,6 +15391,7 @@ function buildImplicitObjectCreationExpression$with(node: Held, setter: string, 
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>
@@ -16688,6 +16698,7 @@ function buildStackallocExpression$with(node: Held, setter: string, args: readon
 							items: 'expressions',
 							nests: true,
 							optional: true,
+							empty: () => buildInitializerExpression(),
 							make: buildInitializerExpression
 						},
 						(value?: Admit<T.InitializerExpression>) =>

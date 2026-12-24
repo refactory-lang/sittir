@@ -8,10 +8,9 @@
 import { ir } from '../src/ir.ts';
 import rust from '../src/index.ts';
 
-export function aListWhoseItemsNoWordBuildsRefusesABareWord(): void {
+export function aListTakesTheWordItsOneItemKindIsBuiltFrom(): void {
 	ir.typeParameters(ir.typeParameter({ name: 'T' }), ir.typeParameter({ name: 'U' }));
-	// @ts-expect-error no candidate of a type parameter list's item is built from a bare word
-	ir.typeParameters('T');
+	ir.typeParameters('T', 'U');
 }
 
 export function aSlotWhoseOnlyCandidateIsAffixedRefusesABareString(): void {
