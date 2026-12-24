@@ -427,6 +427,8 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		const crateDir = nativeCrateDir(grammar);
 		const scaffoldCrate = !existsSync(join(crateDir, 'Cargo.toml'));
 		for (const file of nativeCrateFiles(grammar, parserNameOf(grammarPackage(grammar)))) await writeFile(join(crateDir, file.path), file.contents);
+		await writeFile(join(crateDir, 'build.rs'), result.buildRs);
+		await writeFile(join(crateDir, 'src/lib.rs'), result.libRs);
 		if (scaffoldCrate) {
 			console.log(`  → scaffolded native crate ${nativeCrateRelDir(grammar)}`);
 			execSync('pnpm install --prefer-offline', { stdio: 'inherit', cwd: process.cwd() });

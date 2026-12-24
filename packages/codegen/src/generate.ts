@@ -1,3 +1,4 @@
+import { nativeCrateInput } from './emitters/native-crate.ts';
 import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { join, relative } from 'node:path';
 import { computeNodeSCC } from './compiler/scc.ts';
@@ -9,7 +10,7 @@ import { assertPackageBindingsFresh } from './bindings/module.ts';
 import { kindIdsEmitInput } from './emitters/kind-id-rust.ts';
 import { fieldIdsEmitInput } from './emitters/field-id-rust.ts';
 import { configEmitInput } from './emitters/config.ts';
-import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from './grammars.ts';
+import { grammarPackage, isStableGrammar, nativeCrateDir, parserNameOf, REPO_ROOT, type GrammarPackage } from './grammars.ts';
 import { emitEnrichedShapeSource } from './grammar-shapes/emit-grammar-shape.ts';
 import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
@@ -82,6 +83,8 @@ export interface GeneratedFiles {
 	kindIds: string;
 	fieldIds: string;
 	renderMod: string;
+	buildRs: string;
+	libRs: string;
 	nodeMap: NodeMap;
 	generatedIdTables: GeneratedIdTables;
 	renderModule?: RenderModuleBundle;
@@ -290,6 +293,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			(Object.entries(emitted.overlayModules) as [OverlayModulePath, TypesEmitInput][]).map(async ([path, input]) => [path, await moduleText(`src/${path}`, path, input)] as const)
 		);
 
+		const nativeCrate = nativeCrateInput(cfg.grammar, parserNameOf(grammarPackage(cfg.grammar)));
 		const result: GeneratedFiles = {
 			renderEngine,
 			api,
@@ -323,6 +327,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			is,
 			kindIds: await moduleText('src/render/kind_ids.rs', join(renderModuleSrcDir(cfg.grammar), 'kind_ids.rs'), kindIdsEmitInput({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables })),
 			fieldIds: await moduleText('src/render/field_ids.rs', join(renderModuleSrcDir(cfg.grammar), 'field_ids.rs'), fieldIdsEmitInput(cfg.grammar, generatedIdTables)),
+			buildRs: await moduleText('build.rs', join(nativeCrateDir(cfg.grammar), 'build.rs'), nativeCrate),
+			libRs: await moduleText('src/lib.rs', join(nativeCrateDir(cfg.grammar), 'src/lib.rs'), nativeCrate),
 			renderMod: await moduleText('src/render/mod.rs', join(renderModuleSrcDir(cfg.grammar), 'mod.rs'), { grammar: cfg.grammar }),
 			nodeMap,
 			generatedIdTables,
