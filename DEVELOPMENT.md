@@ -45,11 +45,12 @@ pnpm exec tsx packages/cli/src/cli.ts bootstrap  # build the pinned reader and w
 
 ## Running on Bun
 
-Node is what CI and releases run on. The runtime, the CLI, the generator and the
+Node is what releases run on. The runtime, the CLI, the generator and the
 test suites also run on Bun 1.5 or later, from the same install and the same
 native bindings; pnpm stays the package manager. `engines.bun` in `package.json`
-declares that version, and the CLI refuses an older one. This has been tested
-only with Bun 1.5.0 on Linux x64 (glibc), and CI has no Bun job.
+declares that version, and the CLI refuses an older one. CI runs
+the test suites on that version too, on Linux x64 (glibc); no other platform has
+been tested.
 
 ```bash
 bun packages/cli/src/cli.ts gen --grammar rust --all --output packages/rust/src

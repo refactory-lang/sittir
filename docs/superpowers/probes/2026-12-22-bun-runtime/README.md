@@ -100,4 +100,4 @@ The tested build uses napi-rs (`napi` 3.16.1, Node-API 10). Bun supplies its own
 | [workspace-build](https://github.com/refactory-lang/sittir/actions/runs/51184097180/artifacts/17602143927) | `569a7616c74374a1c8586a3169e250e8203808c4e80aca10e690fac948ed6fb4` |
 | [bindings-x86_64-unknown-linux-gnu](https://github.com/refactory-lang/sittir/actions/runs/51184097180/artifacts/17603315351) | `354af900d310b019b4c1e0b55cbdc41ae9d848400df40e8235ac6ce32ded0673` |
 
-The measurements use that build of the native API, and the compiler and command line of the current checkout. `bun install`, macOS, Windows, musl and ARM64 remain untested, and CI has no Bun job. `tool paired-refs` needs Node.
+The measurements use that build of the native API, and the compiler and command line of the current checkout. `bun install`, macOS, Windows, musl and ARM64 remain untested. `tool paired-refs` needs Node.
