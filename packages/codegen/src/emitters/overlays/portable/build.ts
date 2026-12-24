@@ -361,8 +361,14 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const [held, other] = [slotOf(x.owner, x.slot)?.arms, slotOf(y.owner, y.slot)?.arms];
 		return held !== undefined && other !== undefined && held.choice === other.choice && !held.held.some(({ arm }) => other.held.some((own) => own.arm === arm));
 	};
-	const formsOf = (fills: readonly { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }[]): readonly (readonly number[])[] =>
-		ownersOf(fills.map((fill) => fill.slot), (i, j) => inApartArms(fills[i]!.site.path, fills[j]!.site.path));
+	const formsOf = (fills: readonly { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }[], required: ReadonlySet<string>): readonly (readonly number[])[] => {
+		const forms = ownersOf(fills.map((fill) => fill.slot), (i, j) => inApartArms(fills[i]!.site.path, fills[j]!.site.path));
+		const namesIn = (form: readonly number[]): ReadonlySet<string> => new Set(form.map((i) => fills[i]!.slot.name));
+		const needed = [...required].filter((name) => fills.some(({ slot }) => slot.name === name));
+		const able = forms.filter((form) => needed.every((name) => namesIn(form).has(name)));
+		const buildable = new Set(able.flatMap((form) => [...namesIn(form)]));
+		return forms.filter((form) => able.includes(form) || [...namesIn(form)].some((name) => !buildable.has(name)));
+	};
 	const storageName = (kind: string): string => modelNode(model, kind)?.kind ?? kind;
 	const flagSites = new Map<string, Set<string> | 'any'>();
 	for (const slots of routes.slots.values())
@@ -986,9 +992,9 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		});
 		return defaults.includes(storageName(path[at]!.owner));
 	};
-	const tiedForms = <F extends { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }>(fills: readonly F[]): ReadonlySet<F> => {
+	const unbuiltFills = <F extends { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }>(fills: readonly F[], required: ReadonlySet<string>): ReadonlySet<F> => {
 		const slots = fills.map((fill) => fill.slot);
-		const owners = formsOf(fills);
+		const owners = formsOf(fills, required);
 		const covers = (i: number, j: number): boolean =>
 			slots[i]!.name === slots[j]!.name &&
 			JSON.stringify(slots[i]!.requires ?? []) === JSON.stringify(slots[j]!.requires ?? []) &&
@@ -1554,10 +1560,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			}
 			const valued = completed.find(({ slot }) => slot.name === VALUE)?.slot;
 			const building = completed.filter((fill) => fill.slot !== valued && fill.readOnly !== true);
-			const tied = tiedForms(building);
-			const armFills = building.filter((fill) => !tied.has(fill));
+			const unbuilt = unbuiltFills(building, required);
+			const armFills = building.filter((fill) => !unbuilt.has(fill));
 			const armSlots = armFills.map((fill) => fill.slot);
-			const readOnly = completed.flatMap((fill) => (fill.readOnly === true || tied.has(fill) ? [fill.slot] : []));
+			const readOnly = completed.flatMap((fill) => (fill.readOnly === true || unbuilt.has(fill) ? [fill.slot] : []));
 			const lexed =
 				valued === undefined && contentSlot !== undefined && storageNodeOf(node) instanceof AssembledLexedPattern && armSlots.length === 0 && shape === undefined && builder !== undefined && builders.get(builder) === 'direct'
 					? { name: VALUE, steps: [{ key: contentSlot.propertyName }], multiple: false, list: false, seats: [{ at: [builtId, contentSlot.propertyName] as const, kinds: [], text: true as const }] }
@@ -1571,7 +1577,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const unread = unreadListItems(completed.map((fill) => fill.slot), heldAt);
 			if (unread !== undefined)
 				throw new Error(`portable build: ${kind}'s ${unread.route.name} reads only some of the items its step ${unread.route.steps[unread.step]!.key} holds, and no other route of ${entry.vocab} reads the rest; route the other items, or read their holder whole`);
-			const owners = formsOf(armFills);
+			const owners = formsOf(armFills, required);
 			const anchoring = anchoredIn([...armSlots, ...readOnly]);
 			const anchoredSlots = armSlots.map(anchoring);
 			const splitting = splitIn(anchoredSlots, owners, entry.vocab, declares);

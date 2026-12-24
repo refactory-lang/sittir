@@ -1006,14 +1006,6 @@
   {
     "scope": "grammar",
     "grammar": "rust",
-    "code": "portable-owner-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method: method_declaration takes extern, name, typeParameters, returnType, parameters, statements, trailingExpression, bounds through two forms with the same slots and kinds; nothing in the input tells them apart"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
     "code": "portable-integer-partial",
     "severity": "warning",
     "canProceed": true,

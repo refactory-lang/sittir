@@ -2962,7 +2962,7 @@ Set where the route reaches its list through a container that may be left out an
 
 ### `packages/model/src/portable-table.ts::PortableBuildArm::readOnly`
 
-The member steps the read takes beside `slots` and no build takes: a form of a list slot that holds one node, such as a loop's bare statement beside the block it builds; and a form that holds a list but loses every tie to its grammar slot's default subtype, which takes every list it takes, such as python's inline suite beside the indented block.
+The member steps the read takes beside `slots` and no build takes: a form of a list slot that holds one node, such as a loop's bare statement beside the block it builds; a form with no place for a slot the arm requires, where the other forms hold all its slots, such as rust's parameter list without a receiver on a method; and a form that holds a list but loses every tie to its grammar slot's default subtype, which takes every list it takes, such as python's inline suite beside the indented block.
 
 ### `packages/model/src/portable-table.ts::PortableSlotStep::kinds`
 

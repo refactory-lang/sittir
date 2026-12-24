@@ -1621,7 +1621,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const tested = new Map<PortableSlotRoute, Set<PortableSlotRoute>>();
 		const apart = (route: PortableSlotRoute, other: PortableSlotRoute): void => void (tested.get(route) ?? tested.set(route, new Set()).get(route)!).add(other);
 		const routeIn = (owner: readonly number[], name: string): PortableSlotRoute | undefined => owner.map((i) => arm.slots[i]!).find((route) => route.name === name && !buildsOnlyItem(route));
-		const owners = formsOf(arm) ?? [];
+		const owners = arm.owners ?? [];
 		for (const [at, a] of owners.entries())
 			for (const b of owners.slice(at + 1)) {
 				const names = new Set(a.map((i) => arm.slots[i]!.name).filter((name) => b.some((j) => arm.slots[j]!.name === name)));
@@ -1668,10 +1668,6 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			return mounts.length === 0 ? [] : [{ flag, mounts, set: routes.some((route) => route.steps.some((at) => at.mounted !== undefined && mounts.includes(at.builder!))) }];
 		});
 	const mountTests = (arm: PortableBuildArm, routes: readonly PortableSlotRoute[], value: Primary): Operand[] => mountsSet(arm, routes).map(({ flag, set }) => (set ? flagged(value, flag) : not(flagged(value, flag))));
-	const formsOf = (arm: PortableBuildArm): readonly (readonly number[])[] | undefined => {
-		const required = arm.when.flatMap((test) => ('absent' in test ? test.required : []));
-		return arm.owners?.filter((owner) => required.every((name) => !arm.slots.some((route) => route.name === name) || owner.some((i) => arm.slots[i]!.name === name)));
-	};
 	const listGuards = (path: string, arm: PortableBuildArm, value: Primary): Statement[] =>
 		Object.entries(arm.modifiers).flatMap(([flag, step]) => {
 			if (step.list === undefined) return [];
@@ -1777,7 +1773,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const onlyItem = (i: number): boolean => buildsOnlyItem(arm.slots[i]!);
 		const { undecided, tested } = formChoiceOf(path, arm);
 		if (undecided !== undefined) return fail(`arm ${arm.kind} builds ${undecided} through more than one form`);
-		const forms = formsOf(arm)!;
+		const forms = arm.owners;
 		for (const route of arm.slots) if (exactOf(path, arm, route.name) === undefined) return fail(`${route.name} has no exact set`);
 		const statements: Statement[] = listGuards(path, arm, input());
 		for (const owner of [...forms.filter((owner) => owner.some(onlyItem)), ...forms.filter((owner) => !owner.some(onlyItem))]) {

@@ -27045,167 +27045,6 @@
 								},
 								{
 									"key": "elements",
-									"builder": "parametersElements",
-									"kinds": [
-										346
-									]
-								},
-								{
-									"key": "items"
-								}
-							],
-							"multiple": true,
-							"list": true,
-							"seats": [
-								{
-									"at": [
-										346,
-										"items"
-									],
-									"kinds": [
-										432
-									],
-									"refined": [
-										432
-									],
-									"many": true
-								},
-								{
-									"at": [
-										432,
-										"content"
-									],
-									"kinds": [
-										1,
-										61,
-										62,
-										63,
-										64,
-										65,
-										66,
-										67,
-										68,
-										69,
-										70,
-										71,
-										72,
-										73,
-										74,
-										75,
-										76,
-										77,
-										136,
-										231,
-										232,
-										235,
-										238,
-										239,
-										240,
-										241,
-										243,
-										245,
-										249,
-										250,
-										251,
-										252,
-										253,
-										262,
-										338,
-										362,
-										364,
-										386,
-										387,
-										392,
-										393,
-										493
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 3,
-									"tokens": {
-										"!": 251,
-										"()": 241,
-										"_": 136,
-										"bool": 75,
-										"char": 77,
-										"f32": 73,
-										"f64": 74,
-										"i128": 70,
-										"i16": 64,
-										"i32": 66,
-										"i64": 68,
-										"i8": 62,
-										"isize": 71,
-										"str": 76,
-										"u128": 69,
-										"u16": 63,
-										"u32": 65,
-										"u64": 67,
-										"u8": 61,
-										"usize": 72
-									},
-									"pattern": {
-										"source": "^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									},
-									"within": [
-										{
-											"key": "content",
-											"slots": [
-												{
-													"name": "attributes",
-													"steps": [
-														{
-															"key": "attributeItem",
-															"stored": "_attribute_item",
-															"optional": true
-														}
-													],
-													"multiple": false,
-													"list": true,
-													"seats": [
-														{
-															"at": [
-																432,
-																"attributeItem"
-															],
-															"kinds": []
-														},
-														{
-															"at": [
-																190,
-																"attribute"
-															],
-															"kinds": [
-																192
-															],
-															"within": [
-																{
-																	"builder": "attributeItem",
-																	"key": "attribute"
-																}
-															]
-														}
-													]
-												}
-											]
-										}
-									]
-								}
-							]
-						},
-						{
-							"name": "parameters",
-							"steps": [
-								{
-									"key": "parameters",
-									"stored": "_parameters",
-									"builder": "parameters"
-								},
-								{
-									"key": "elements",
 									"builder": "parametersElementsReceiver",
 									"kinds": [
 										453
@@ -27755,28 +27594,168 @@
 							]
 						}
 					],
-					"owners": [
-						[
-							0,
-							1,
-							2,
-							3,
-							4,
-							6,
-							7,
-							8,
-							9
-						],
-						[
-							0,
-							1,
-							2,
-							3,
-							5,
-							7,
-							8,
-							9
-						]
+					"readOnly": [
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "parameters"
+								},
+								{
+									"key": "elements",
+									"builder": "parametersElements",
+									"kinds": [
+										346
+									]
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										346,
+										"items"
+									],
+									"kinds": [
+										432
+									],
+									"refined": [
+										432
+									],
+									"many": true
+								},
+								{
+									"at": [
+										432,
+										"content"
+									],
+									"kinds": [
+										1,
+										61,
+										62,
+										63,
+										64,
+										65,
+										66,
+										67,
+										68,
+										69,
+										70,
+										71,
+										72,
+										73,
+										74,
+										75,
+										76,
+										77,
+										136,
+										231,
+										232,
+										235,
+										238,
+										239,
+										240,
+										241,
+										243,
+										245,
+										249,
+										250,
+										251,
+										252,
+										253,
+										262,
+										338,
+										362,
+										364,
+										386,
+										387,
+										392,
+										393,
+										493
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 3,
+									"tokens": {
+										"!": 251,
+										"()": 241,
+										"_": 136,
+										"bool": 75,
+										"char": 77,
+										"f32": 73,
+										"f64": 74,
+										"i128": 70,
+										"i16": 64,
+										"i32": 66,
+										"i64": 68,
+										"i8": 62,
+										"isize": 71,
+										"str": 76,
+										"u128": 69,
+										"u16": 63,
+										"u32": 65,
+										"u64": 67,
+										"u8": 61,
+										"usize": 72
+									},
+									"pattern": {
+										"source": "^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
+										"flags": "u"
+									},
+									"within": [
+										{
+											"key": "content",
+											"slots": [
+												{
+													"name": "attributes",
+													"steps": [
+														{
+															"key": "attributeItem",
+															"stored": "_attribute_item",
+															"optional": true
+														}
+													],
+													"multiple": false,
+													"list": true,
+													"seats": [
+														{
+															"at": [
+																432,
+																"attributeItem"
+															],
+															"kinds": []
+														},
+														{
+															"at": [
+																190,
+																"attribute"
+															],
+															"kinds": [
+																192
+															],
+															"within": [
+																{
+																	"builder": "attributeItem",
+																	"key": "attribute"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
 					],
 					"presets": [
 						{

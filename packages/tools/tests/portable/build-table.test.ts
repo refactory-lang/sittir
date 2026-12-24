@@ -373,8 +373,7 @@ describe('the portable build table', () => {
 			...['repetition.one_or_more', 'repetition.zero_or_more', 'repetition.zero_or_one', 'token_tree.brace', 'token_tree.bracket', 'token_tree.paren', 'token_tree'].flatMap((path) =>
 				DELIMITERS.map(() => `portable-narrowing-intersected macro.${path}.tokens`)
 			),
-			'portable-narrowing-intersected pattern.expression.call.construct.type',
-			'portable-owner-undecided declaration.member.method'
+			'portable-narrowing-intersected pattern.expression.call.construct.type'
 		],
 		typescript: ['portable-kind-unclaimed clause.extends.types', 'portable-kind-unclaimed expression.instantiation.function']
 	};

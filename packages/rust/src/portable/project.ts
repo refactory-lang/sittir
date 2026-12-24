@@ -1921,10 +1921,10 @@ const route53 = (node: any): any => {
 			? 0
 			: parameters_c1 !== undefined && parameters_f1
 				? 1
-				: parameters_c1 !== undefined
-					? 1
-					: parameters_c0 !== undefined
-						? 0
+				: parameters_c0 !== undefined
+					? 0
+					: parameters_c1 !== undefined
+						? 1
 						: undefined;
 	const parameters_seated =
 		parameters_at === 0

@@ -8341,7 +8341,7 @@ type declaration_member_field_public_restricted$434$Slots = {
 };
 type declaration_member_method$Slots = {
 	readonly bounds: declaration_member_method$494_bounds$Item;
-	readonly parameters: declaration_member_method$494_parameters$1$Item;
+	readonly parameters: declaration_member_method$494_parameters$Item;
 	readonly receiver: declaration_member_method$494_receiver$Item;
 	readonly returnType: declaration_member_method$494_returnType$Item;
 	readonly statements: declaration_member_method$494_statements$Item;
@@ -43261,10 +43261,10 @@ const declaration_member_method$494_name = (value: declaration_member_method$494
 			return unbuilt('declaration.member.method.name', value);
 	}
 };
-type declaration_member_method$494_parameters$1$Item =
+type declaration_member_method$494_parameters$Item =
 	| _I20
 	| RustMap['narrowings']['declaration.member.method']['parameters']['identifier.qualified'];
-const declaration_member_method$494_parameters$1 = (value: declaration_member_method$Slots['parameters']) => {
+const declaration_member_method$494_parameters = (value: declaration_member_method$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -164760,8 +164760,8 @@ const declaration_member_method$494 = (
 						? undefined
 						: [
 								b.parametersElements(
-									declaration_member_method$494_parameters$1(parameters$first),
-									...parameters$rest.map(declaration_member_method$494_parameters$1)
+									declaration_member_method$494_parameters(parameters$first),
+									...parameters$rest.map(declaration_member_method$494_parameters)
 								)
 							]
 			})
