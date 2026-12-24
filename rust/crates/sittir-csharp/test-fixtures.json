@@ -106089,7 +106089,7 @@
     "wrappedText": "ConstantValue.Value();\n"
   },
   {
-    "expectedOutput": "\nvar a = p is var(x, y);\nvar c = p is (var x, var y) { x : 0 };\n",
+    "expectedOutput": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x : 0 };\n",
     "grammar": "csharp",
     "input": {
       "$errors": [],
@@ -106235,16 +106235,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier)))))))) top_level_items: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier))) (subpattern pattern: (declaration_pattern type: (implicit_type) (identifier)))) property_pattern_clause: (property_pattern_clause (subpatterns item: (subpattern (subpattern_arm identifier: (identifier)) pattern: (constant_pattern expression: (integer_literal_arm1))))))))))))",
-    "expectedSourceOut": "\nvar a = p is var(x, y);\nvar c = p is (var x, var y) { x : 0 };\n",
+    "expectedSourceOut": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x : 0 };\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x: 0 };\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nvar a = p is var(x, y);\nvar c = p is (var x, var y) { x : 0 };\n"
+    "wrappedText": "\nvar a = p is var (x, y);\nvar c = p is (var x, var y) { x : 0 };\n"
   },
   {
-    "expectedOutput": "var a = p is var(x, y);",
+    "expectedOutput": "var a = p is var (x, y);",
     "grammar": "csharp",
     "input": {
       "$type": 255,
@@ -106299,13 +106299,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier))))))))",
-    "expectedSourceOut": "var a = p is var(x, y);",
+    "expectedSourceOut": "var a = p is var (x, y);",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "global_statement",
     "sourceIn": "var a = p is var (x, y);",
     "wrappedOffset": 0,
-    "wrappedText": "var a = p is var(x, y);\n"
+    "wrappedText": "var a = p is var (x, y);\n"
   },
   {
     "expectedOutput": "var c = p is (var x, var y) { x : 0 };",
@@ -106411,7 +106411,7 @@
     "wrappedText": "var c = p is (var x, var y) { x : 0 };\n"
   },
   {
-    "expectedOutput": "var a = p is var(x, y);",
+    "expectedOutput": "var a = p is var (x, y);",
     "grammar": "csharp",
     "input": {
       "$type": 378,
@@ -106463,13 +106463,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier)))))))",
-    "expectedSourceOut": "var a = p is var(x, y);",
+    "expectedSourceOut": "var a = p is var (x, y);",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "local_declaration_statement",
     "sourceIn": "var a = p is var (x, y);",
     "wrappedOffset": 0,
-    "wrappedText": "var a = p is var(x, y);\n"
+    "wrappedText": "var a = p is var (x, y);\n"
   },
   {
     "expectedOutput": "var c = p is (var x, var y) { x : 0 };",
@@ -106572,7 +106572,7 @@
     "wrappedText": "var c = p is (var x, var y) { x : 0 };\n"
   },
   {
-    "expectedOutput": "var a = p is var(x, y)",
+    "expectedOutput": "var a = p is var (x, y)",
     "grammar": "csharp",
     "input": {
       "$type": 319,
@@ -106618,13 +106618,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier))))))",
-    "expectedSourceOut": "var a = p is var(x, y)",
+    "expectedSourceOut": "var a = p is var (x, y)",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "variable_declaration",
     "sourceIn": "var a = p is var (x, y)",
     "wrappedOffset": 0,
-    "wrappedText": "var a = p is var(x, y);\n"
+    "wrappedText": "var a = p is var (x, y);\n"
   },
   {
     "expectedOutput": "var c = p is (var x, var y) { x : 0 }",
@@ -106721,7 +106721,7 @@
     "wrappedText": "var c = p is (var x, var y) { x : 0 };\n"
   },
   {
-    "expectedOutput": "a = p is var(x, y)",
+    "expectedOutput": "a = p is var (x, y)",
     "grammar": "csharp",
     "input": {
       "$type": 321,
@@ -106761,13 +106761,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declarator name: (identifier) expression: (is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier)))))",
-    "expectedSourceOut": "a = p is var(x, y)",
+    "expectedSourceOut": "a = p is var (x, y)",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "variable_declarator",
     "sourceIn": "a = p is var (x, y)",
     "wrappedOffset": 4,
-    "wrappedText": "int a = p is var(x, y);\n"
+    "wrappedText": "int a = p is var (x, y);\n"
   },
   {
     "expectedOutput": "c = p is (var x, var y) { x : 0 }",
@@ -106858,7 +106858,7 @@
     "wrappedText": "int c = p is (var x, var y) { x : 0 };\n"
   },
   {
-    "expectedOutput": "p is var(x, y)",
+    "expectedOutput": "p is var (x, y)",
     "grammar": "csharp",
     "input": {
       "$type": 426,
@@ -106891,13 +106891,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(is_pattern_expression expression: (identifier) pattern: (declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier))))",
-    "expectedSourceOut": "p is var(x, y)",
+    "expectedSourceOut": "p is var (x, y)",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "is_pattern_expression",
     "sourceIn": "p is var (x, y)",
     "wrappedOffset": 4,
-    "wrappedText": "if (p is var(x, y)) {}\n"
+    "wrappedText": "if (p is var (x, y)) {}\n"
   },
   {
     "expectedOutput": "p is (var x, var y) { x : 0 }",
@@ -106981,7 +106981,7 @@
     "wrappedText": "if (p is (var x, var y) { x : 0 }) {}\n"
   },
   {
-    "expectedOutput": "var(x, y)",
+    "expectedOutput": "var (x, y)",
     "grammar": "csharp",
     "input": {
       "$type": 396,
@@ -107007,13 +107007,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(declaration_pattern type: (implicit_type) (parenthesized_variable_designation variable_designation: (identifier) variable_designation: (identifier)))",
-    "expectedSourceOut": "var(x, y)",
+    "expectedSourceOut": "var (x, y)",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "declaration_pattern",
     "sourceIn": "var (x, y)",
     "wrappedOffset": 9,
-    "wrappedText": "if (s is var(x, y)) {}\n"
+    "wrappedText": "if (s is var (x, y)) {}\n"
   },
   {
     "expectedOutput": "var x",

@@ -137,6 +137,7 @@ export default grammar(enrich(base), wire({
 		type_argument_list: { before: preference('tight'), '"<"/after': preference('tight'), '">"/before': preference('tight') },
 		block: { before: preference('newline') },
 		declaration_list: { before: preference('newline') },
+		parenthesized_variable_designation: { before: preference('space') },
 		for_statement: { '"("/before': preference('space') },
 		if_statement: { '"("/before': preference('space'), '"else"/before': preference('newline') },
 		foreach_statement: { '"("/before': preference('space') },

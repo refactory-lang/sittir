@@ -21,4 +21,10 @@ describe.each(Object.entries(engines))('the names a pattern declares, in %s stor
 		expect(designation!.variableDesignations()).toHaveLength(names.length);
 		expect(engine.diagnostics.renderTemplates(designation!)).toBe(`(${names.join(', ')})`);
 	});
+
+	it.each(['x is var (a, b)', 'x is var ((a, b), c)', 'x is A(var (a, b))'])('builds %s again, spaced as dotnet format writes it', (pattern) => {
+		const root = engine.parse(`if (${pattern}) { }`);
+		const [test] = [...engine.query(root).$descendants.ofType(engine.kinds.IsPatternExpression)];
+		expect(engine.diagnostics.renderTemplates(test!)).toBe(pattern);
+	});
 });
