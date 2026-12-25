@@ -32,6 +32,7 @@ import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { layoutNodes, makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { emitRenderModule } from '../render-module.ts';
+import { nodeRsText } from './node-rs-text.ts';
 
 function makeMemberNodeMap(rule: SeparatedListElementRule, opts: { separatorRule: RenderRule | undefined }, kindEntries: readonly GeneratedKindEntry[]) {
 	const nodes = new Map<string, AssembledNode>();
@@ -112,7 +113,7 @@ const GENERATED_ID_TABLES: GeneratedIdTables = { folds: new Map(),
 };
 
 describe('renderNodeDataStruct — separatedList sibling fields', () => {
-	it('emits delimiter/separator_kind for a nonterminal separator with both flanks optional', () => {
+	it('emits delimiter/separator_kind for a nonterminal separator with both flanks optional', async () => {
 		const sepChoice: RenderRule = {
 			type: CHOICE,
 			members: [
@@ -127,7 +128,7 @@ describe('renderNodeDataStruct — separatedList sibling fields', () => {
 			separator: { value: sepChoice, trailing: 'optional', leading: 'optional' }
 		};
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: sepChoice }, kindEntries)).nodeMap;
-		const emitted = emitRenderModule('rust', emittedTemplates({}), nodeMap, GENERATED_ID_TABLES, { joins: NO_JOINS }).nodeRs.contents;
+		const emitted = await nodeRsText(emitRenderModule('rust', emittedTemplates({}), nodeMap, GENERATED_ID_TABLES, { joins: NO_JOINS }));
 
 		expect(emitted).toContain('pub delimiter: Option<::sittir_core::types::Delimiter>,');
 		expect(emitted).toContain('pub separator_kind: Option<KindId>,');
@@ -135,7 +136,7 @@ describe('renderNodeDataStruct — separatedList sibling fields', () => {
 		expect(emitted).toContain('wire(key = "_separator")');
 	});
 
-	it('omits separator_kind for a literal-separator node with only an optional trailing flank', () => {
+	it('omits separator_kind for a literal-separator node with only an optional trailing flank', async () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -143,13 +144,13 @@ describe('renderNodeDataStruct — separatedList sibling fields', () => {
 			separator: { value: { type: STRING, value: ',', resolvedKindId: 3 }, trailing: 'optional' }
 		};
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries)).nodeMap;
-		const emitted = emitRenderModule('rust', emittedTemplates({}), nodeMap, GENERATED_ID_TABLES, { joins: NO_JOINS }).nodeRs.contents;
+		const emitted = await nodeRsText(emitRenderModule('rust', emittedTemplates({}), nodeMap, GENERATED_ID_TABLES, { joins: NO_JOINS }));
 
 		expect(emitted).not.toContain('pub separator_kind:');
 		expect(emitted).toContain('pub delimiter: Option<::sittir_core::types::Delimiter>,');
 	});
 
-	it('emits no sibling fields at all for a mandatory (non-optional) literal separator', () => {
+	it('emits no sibling fields at all for a mandatory (non-optional) literal separator', async () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -157,7 +158,7 @@ describe('renderNodeDataStruct — separatedList sibling fields', () => {
 			separator: { value: { type: STRING, value: ',', resolvedKindId: 3 } }
 		};
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries)).nodeMap;
-		const emitted = emitRenderModule('rust', emittedTemplates({}), nodeMap, GENERATED_ID_TABLES, { joins: NO_JOINS }).nodeRs.contents;
+		const emitted = await nodeRsText(emitRenderModule('rust', emittedTemplates({}), nodeMap, GENERATED_ID_TABLES, { joins: NO_JOINS }));
 
 		expect(emitted).not.toContain('pub separator_kind:');
 		expect(emitted).not.toContain('pub delimiter:');
@@ -165,7 +166,7 @@ describe('renderNodeDataStruct — separatedList sibling fields', () => {
 });
 
 describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
-	it('resolves leading/trailing from the node-struct fields and separator via a KindId match, for a nonterminal separator with both flanks optional', () => {
+	it('resolves leading/trailing from the node-struct fields and separator via a KindId match, for a nonterminal separator with both flanks optional', async () => {
 		const sepChoice: RenderRule = {
 			type: CHOICE,
 			members: [
@@ -180,13 +181,13 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			separator: { value: sepChoice, trailing: 'optional', leading: 'optional' }
 		};
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: sepChoice }, kindEntries)).nodeMap;
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ member_list: slot('member') }),
 			nodeMap,
 			GENERATED_ID_TABLES,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(emitted).toContain('leading: ::sittir_core::view::Leading::Written.if_asked(node.delimiter()),');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::of(node.delimiter()),');
@@ -195,7 +196,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		expect(emitted).not.toContain('separators:');
 	});
 
-	it('fills separator_kind from the declared separator site and falls back to the declared token', () => {
+	it('fills separator_kind from the declared separator site and falls back to the declared token', async () => {
 		const sepChoice: RenderRule = {
 			type: CHOICE,
 			members: [
@@ -212,11 +213,11 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: sepChoice }, kindEntries)).nodeMap;
 		const options = { member_list: { 'member:/separator/kind': preference('semi') } } as never;
 		registerOptions({ nodeMap, kindEntries: collectGeneratedKindEntries(GENERATED_ID_TABLES), options });
-		const emitted = emitRenderModule('rust', emittedTemplates({ member_list: slot('member') }), nodeMap, GENERATED_ID_TABLES, {
+		const emitted = await nodeRsText(emitRenderModule('rust', emittedTemplates({ member_list: slot('member') }), nodeMap, GENERATED_ID_TABLES, {
 			renderRules: { rules: {} },
 			options,
 			joins: NO_JOINS
-		}).nodeRs.contents;
+		}));
 
 		expect(emitted).toContain('::sittir_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, ctx.options.site_arm(options::SITE_MEMBER_LIST_MEMBER_SEPARATOR).arm);');
 		expect(emitted).not.toContain('SlotTarget::separators');
@@ -224,7 +225,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		expect(emitted).toContain('_ => ";" };');
 	});
 
-	it('always writes a mandatory leading flank while trailing still reads the wire-captured optional flank', () => {
+	it('always writes a mandatory leading flank while trailing still reads the wire-captured optional flank', async () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -232,13 +233,13 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			separator: { value: { type: STRING, value: ',', resolvedKindId: 3 }, leading: 'mandatory', trailing: 'optional' }
 		};
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries)).nodeMap;
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ member_list: slot('member') }),
 			nodeMap,
 			GENERATED_ID_TABLES,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(emitted).toContain('leading: ::sittir_core::view::Leading::Written,');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::of(node.delimiter()),');
@@ -246,7 +247,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		expect(emitted).toContain('pub delimiter: Option<::sittir_core::types::Delimiter>,');
 	});
 
-	it('emits literal false/false and the plain literal separator for a mandatory literal separator (no capture fields)', () => {
+	it('emits literal false/false and the plain literal separator for a mandatory literal separator (no capture fields)', async () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -254,13 +255,13 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			separator: { value: { type: STRING, value: ',', resolvedKindId: 3 } }
 		};
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries)).nodeMap;
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ member_list: slot('member') }),
 			nodeMap,
 			GENERATED_ID_TABLES,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(emitted).toContain('leading: ::sittir_core::view::Leading::No,');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::No,');
@@ -268,7 +269,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		expect(emitted).not.toContain('separator: match node.separator_kind');
 	});
 
-	it('resolves only trailing from the node-struct field for a literal separator with an optional trailing flank', () => {
+	it('resolves only trailing from the node-struct field for a literal separator with an optional trailing flank', async () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -276,19 +277,19 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			separator: { value: { type: STRING, value: ',', resolvedKindId: 3 }, trailing: 'optional' }
 		};
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries)).nodeMap;
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ member_list: slot('member') }),
 			nodeMap,
 			GENERATED_ID_TABLES,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(emitted).toContain('leading: ::sittir_core::view::Leading::No,');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::of(node.delimiter()),');
 	});
 
-	it('resolves only leading from the node-struct field for a literal separator with an optional leading flank (mirror of the trailing-only case)', () => {
+	it('resolves only leading from the node-struct field for a literal separator with an optional leading flank (mirror of the trailing-only case)', async () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -296,27 +297,27 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			separator: { value: { type: STRING, value: ',', resolvedKindId: 3 }, leading: 'optional' }
 		};
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries)).nodeMap;
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ member_list: slot('member') }),
 			nodeMap,
 			GENERATED_ID_TABLES,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(emitted).toContain('leading: ::sittir_core::view::Leading::Written.if_asked(node.delimiter()),');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::No,');
 	});
 
-	it("gives a plain branch kind's list-shaped field without a separator leading:false/trailing:false and no list-kind fields", () => {
+	it("gives a plain branch kind's list-shaped field without a separator leading:false/trailing:false and no list-kind fields", async () => {
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeBranchWithListFieldNodeMap(kindEntries)).nodeMap;
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ branch_with_list_field: slot('items') }),
 			nodeMap,
 			GENERATED_ID_TABLES,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(emitted).not.toContain('pub delimiter:');
 		expect(emitted).not.toContain('pub separator_kind:');
