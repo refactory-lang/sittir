@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
-import { formatSource } from '../../../run-codegen.ts';
+import { formatSource } from '../../../format-source.ts';
 import type { KindsEmitInput } from '../../inputs/kinds.ts';
 import { emitThroughPin } from './support.ts';
 

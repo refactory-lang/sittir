@@ -43,14 +43,6 @@ The ERROR and MISSING nodes of a parse, found by descending only into nodes that
  */
 ```
 
-### `packages/codegen/src/run-codegen.ts::formatSource`
-
-`content` as the project formats it. `.ts` output goes through oxfmt with the project's own config (`OXFMT_EFFECTIVE_CONFIG`, from `./oxfmt-config.ts`; the repo-root `oxfmt.config.ts` derives from that module rather than the other way around, since a package's `src/` can't reach outside its own `tsconfig.build.json` rootDir once only `dist` is packaged). Generated `.ts` therefore already matches `pnpm run format`'s output, and no formatter ever runs over generated code (oxfmt must never run over `packages/*/src/*` directly; only codegen writes there). If oxfmt reports errors, it warns and returns the content unformatted.
-
-Anything that is not `.ts` comes back unchanged. That includes `node-model.json5`, although it falls in `pnpm run format`'s scope. `loadNodeModel` in `packages/tools/src/validate/common.ts` parses it with strict `JSON.parse`, and oxfmt rewrites JSON5 idiomatically (unquoted keys, single-quoted strings), which is valid JSON5 but not valid JSON. The fix belongs in `loadNodeModel` (a real JSON5 parser) before the file can be formatted too.
-
-A generator outside codegen that compares its output with a committed file, such as the vocabulary feature tool, formats through it as well, so both sides of the comparison are formatted the same way.
-
 ### `packages/codegen/src/run-codegen.ts::writeFile`
 
 Writes `content` to `path`, formatted by `formatSource`, creating parent directories as needed. Formatted content holding a character past ASCII is refused (`assertAsciiSource`) before anything is written.
@@ -1269,6 +1261,14 @@ An emit diagnostic as one line: the path and slot it names, or its module, then 
 
 One module's text from its pinned emitter (`emitModule`). A pinned gap throws `GrammarDiagnosticError`, so a grammar is never left half written: `generate` returns nothing for its caller to write. An emit with no text and no gap is a bug of the emitter and throws an error naming the module.
 
-### `packages/codegen/src/emit-generated.ts::formattedSource`
+### `packages/codegen/src/emit-generated.ts::emitFormatted`
 
-A generated TypeScript module's text, formatted for the path it is written to. A text the formatter can't read throws, and so does a character past ASCII (`assertAsciiSource`).
+One module's text from its pinned emitter (`emitGenerated`), formatted for the path it is written to (`formatSource`). A character past ASCII is refused (`assertAsciiSource`). The generators outside `gen` write through it: the grammar shapes, the bindings modules and the rebuilds.
+
+### `packages/codegen/src/format-source.ts::formatSource`
+
+`content` as the project formats it. `.ts` output goes through oxfmt with the project's own config (`OXFMT_EFFECTIVE_CONFIG`, from `./oxfmt-config.ts`; the repo-root `oxfmt.config.ts` derives from that module rather than the other way around, since a package's `src/` can't reach outside its own `tsconfig.build.json` rootDir once only `dist` is packaged). Generated `.ts` therefore already matches `pnpm run format`'s output, and no formatter ever runs over generated code (oxfmt must never run over `packages/*/src/*` directly; only codegen writes there). Content oxfmt can't read throws, with its messages: a generated module that doesn't parse is a bug of its emitter.
+
+Anything that is not `.ts` comes back unchanged. That includes `node-model.json5`, although it falls in `pnpm run format`'s scope. `loadNodeModel` in `packages/tools/src/validate/common.ts` parses it with strict `JSON.parse`, and oxfmt rewrites JSON5 idiomatically (unquoted keys, single-quoted strings), which is valid JSON5 but not valid JSON. The fix belongs in `loadNodeModel` (a real JSON5 parser) before the file can be formatted too.
+
+A generator outside codegen that compares its output with a committed file, such as the vocabulary feature tool, formats through it as well, so both sides of the comparison are formatted the same way.

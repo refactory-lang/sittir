@@ -5,6 +5,7 @@ import { emitFactorySourceText } from '../../src/emit/factory-source.ts';
 import { GENERATED_REBUILDS, REBUILD_SETS } from '../../src/emit/dogfood-targets.ts';
 import { expectWithinTypecheckCeiling, typeCheckErrorLines } from '../../../codegen/src/__tests__/helpers/typecheck-ceiling.ts';
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
+import { withoutLayout } from './expect-printed.ts';
 
 vi.mock('@sittir/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
 afterAll(releaseTrackedEngines);
@@ -15,8 +16,7 @@ describe('generated rebuilds', () => {
 		it(`${file} is a fresh ${surface} emit of ${source} (modulo formatting)`, async () => {
 			const fresh = await emitFactorySourceText(grammar, readFileSync(ROOT + source, 'utf8'), exportName, { surface });
 			const checkedIn = readFileSync(ROOT + file, 'utf8');
-			const norm = (s: string) => s.replace(/\s+/g, '').replace(/,([)\]}])/g, '$1');
-			expect(norm(checkedIn)).toBe(norm(fresh));
+			expect(withoutLayout(checkedIn)).toBe(withoutLayout(fresh));
 		});
 	}
 	for (const set of REBUILD_SETS) {

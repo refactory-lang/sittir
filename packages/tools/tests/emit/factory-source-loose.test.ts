@@ -2,12 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
 	Printed,
 	printingFactoryMap,
-	printValue,
 	type ModelFacts,
 	type PrintContext
 } from '../../src/emit/factory-source.ts';
 import { withSeatKind } from '../../src/validate/common.ts';
-import { expectPrinted } from './expect-printed.ts';
+import { expectPrinted, printedAs, printedText, rebuiltText } from './expect-printed.ts';
 
 const attributed = <C extends Record<string, unknown>>(config: C): C => withSeatKind(config, 'attributed');
 const holder = <C extends Record<string, unknown>>(config: C): C => withSeatKind(config, 'holder');
@@ -105,7 +104,7 @@ const ctx: PrintContext = {
 	slotNameOf: (_kind, slot) => slot,
 	kindNameFromId: (id) => names[id],
 	memberNameOfId: (id) => (names[id] === undefined ? undefined : pascal(names[id]!)),
-	irPathOfKind: (kind) => `ir.${camel(kind)}`,
+	builderPathOf: (kind) => [camel(kind)],
 	delimiterArmOfId: (id) => ({ 7: 'Delimiter.None', 8: 'Delimiter.Trailing' })[id],
 	slotKinds: {
 		function_item: { name: ['identifier'], body: ['block'], params: ['arguments'] },
@@ -132,48 +131,48 @@ const mapFor = (context: PrintContext) => printingFactoryMap(shapes, (k) => ids[
 describe('loose surface printing', () => {
 	const map = mapFor(ctx);
 	it('spells the bundle call, a text leaf bare at a one-pattern slot, and an empty config as a bare call', () => {
-		expect(expectPrinted(map.function_item!({ name: map.identifier!('main') })).source).toBe('ir.functionItem({\n\tname: "main",\n})');
-		expect(expectPrinted(map.call_expression!({ function: map.identifier!('foo') })).source).toBe(
-			'ir.callExpression({\n\tfunction: "foo",\n})'
+		expect(printedText(map.function_item!({ name: map.identifier!('main') }))).toBe("rs.build.functionItem({ name: 'main' })");
+		expect(printedText(map.call_expression!({ function: map.identifier!('foo') }))).toBe(
+			"rs.build.callExpression({ function: 'foo' })"
 		);
-		expect(expectPrinted(map.block!({})).source).toBe('ir.block()');
+		expect(printedText(map.block!({}))).toBe('rs.build.block()');
 	});
 	it('spells a list envelope as its bare element or array when its options are the declared default, each element loosened at the element slot', () => {
-		expect(expectPrinted(map.function_item!({ params: map.arguments!(map.identifier!('x')) })).source).toBe(
-			'ir.functionItem({\n\tparams: "x",\n})'
+		expect(printedText(map.function_item!({ params: map.arguments!(map.identifier!('x')) }))).toBe(
+			"rs.build.functionItem({ params: 'x' })"
 		);
-		expect(expectPrinted(map.function_item!({ params: map.arguments!({ delimiter: 7 }, map.identifier!('x')) })).source).toBe(
-			'ir.functionItem({\n\tparams: "x",\n})'
+		expect(printedText(map.function_item!({ params: map.arguments!({ delimiter: 7 }, map.identifier!('x')) }))).toBe(
+			"rs.build.functionItem({ params: 'x' })"
 		);
-		expect(expectPrinted(map.function_item!({ params: map.arguments!(map.identifier!('x'), map.identifier!('y')) })).source).toBe(
-			'ir.functionItem({\n\tparams: ["x", "y"],\n})'
+		expect(printedText(map.function_item!({ params: map.arguments!(map.identifier!('x'), map.identifier!('y')) }))).toBe(
+			"rs.build.functionItem({ params: ['x', 'y'] })"
 		);
-		expect(expectPrinted(map.function_item!({ params: map.arguments!({ delimiter: 8 }, map.identifier!('x')) })).source).toBe(
-			'ir.functionItem({\n\tparams: ir.arguments({ delimiter: Delimiter.Trailing }, "x"),\n})'
+		expect(printedText(map.function_item!({ params: map.arguments!({ delimiter: 8 }, map.identifier!('x')) }))).toBe(
+			"rs.build.functionItem({ params: rs.build.arguments({ delimiter: Delimiter.Trailing }, 'x') })"
 		);
 	});
 	it('spells the declared default list bare at a two-list slot and names the other', () => {
-		expect(expectPrinted(map.choice!({ value: map.arguments!(map.identifier!('x')) })).source).toBe('ir.choice({\n\tvalue: "x",\n})');
-		expect(expectPrinted(map.choice!({ value: map.elements!(map.identifier!('x')) })).source).toBe(
-			'ir.choice({\n\tvalue: ir.elements("x"),\n})'
+		expect(printedText(map.choice!({ value: map.arguments!(map.identifier!('x')) }))).toBe("rs.build.choice({ value: 'x' })");
+		expect(printedText(map.choice!({ value: map.elements!(map.identifier!('x')) }))).toBe(
+			"rs.build.choice({ value: rs.build.elements('x') })"
 		);
 	});
 	it('drops a single-slot wrapper the slot alone admits, down to the bare text it holds', () => {
-		expect(expectPrinted(map.holder!({ item: map.wrapper!(map.identifier!('x')) })).source).toBe('ir.holder({\n\titem: "x",\n})');
-		expect(expectPrinted(map.block!({ statements: [map.wrapper!(map.identifier!('x'))] })).source).toBe(
-			'ir.block({\n\tstatements: [ir.identifier("x")],\n})'
+		expect(printedText(map.holder!({ item: map.wrapper!(map.identifier!('x')) }))).toBe("rs.build.holder({ item: 'x' })");
+		expect(printedText(map.block!({ statements: [map.wrapper!(map.identifier!('x'))] }))).toBe(
+			"rs.build.block({ statements: [rs.build.identifier('x')] })"
 		);
 	});
 	it('keeps a wrapper two arms would claim, loosening only its interior', () => {
-		expect(expectPrinted(map.pair!({ item: map.wrapper!(map.identifier!('x')) })).source).toBe(
-			'ir.pair({\n\titem: ir.wrapper("x"),\n})'
+		expect(printedText(map.pair!({ item: map.wrapper!(map.identifier!('x')) }))).toBe(
+			"rs.build.pair({ item: rs.build.wrapper('x') })"
 		);
 	});
 	it('writes the trivia of a leaf it holds through its accessor, and returns the holder', () => {
 		const leaf = map.identifier!('main') as Printed;
-		leaf.$_layout = { trivia: { leading: [new Printed(3, 'ir.lineComment(" a")', 'line_comment')] } } as never;
-		expect(expectPrinted(map.function_item!({ name: leaf })).source).toBe(
-			'((node) => (node.name().$trivia.leading(ir.lineComment(" a")), node))(ir.functionItem({\n\tname: ir.identifier("main"),\n}))'
+		leaf.$_layout = { trivia: { leading: [printedAs(3, "rs.build.lineComment(' a')", 'line_comment')] } } as never;
+		expect(printedText(map.function_item!({ name: leaf }))).toBe(
+			"((node) => (node.name().$trivia.leading(rs.build.lineComment(' a')), node))(rs.build.functionItem({ name: rs.build.identifier('main') }))"
 		);
 	});
 	it('keeps a wrapper whose inner kind an alias of the slot already admits by id', () => {
@@ -186,52 +185,51 @@ describe('loose surface printing', () => {
 				kindIdOfName: (k) => (k === 'alias' ? 3 : ids[k])
 			}
 		});
-		expect(expectPrinted(aliased.holder!({ item: map.wrapper!(map.identifier!('x')) })).source).toBe(
-			'ir.holder({\n\titem: ir.wrapper("x"),\n})'
+		expect(printedText(aliased.holder!({ item: map.wrapper!(map.identifier!('x')) }))).toBe(
+			"rs.build.holder({ item: rs.build.wrapper('x') })"
 		);
 	});
 	it('drops a wrapper around a kind-id leaf when the wrapper alone takes it, and keeps it beside an enum the slot admits', () => {
-		expect(expectPrinted(map.holder!({ item: map.wrapper!(4) })).source).toBe('ir.holder({\n\titem: rs.kinds.Comma,\n})');
-		expect(expectPrinted(map.sized!({ item: map.wrapper!(4) })).source).toBe('ir.sized({\n\titem: ir.wrapper(rs.kinds.Comma),\n})');
+		expect(printedText(map.holder!({ item: map.wrapper!(4) }))).toBe('rs.build.holder({ item: rs.kinds.Comma })');
+		expect(printedText(map.sized!({ item: map.wrapper!(4) }))).toBe('rs.build.sized({ item: rs.build.wrapper(rs.kinds.Comma) })');
 	});
 	it("loosens the elements of a bare array against the list's element slot", () => {
-		expect(expectPrinted(map.holder2!({ args: map.args!(attributed({ expression: map.identifier!('x') })) })).source).toBe(
-			'ir.holder2({\n\targs: "x",\n})'
+		expect(printedText(map.holder2!({ args: map.args!(attributed({ expression: map.identifier!('x') })) }))).toBe(
+			"rs.build.holder2({ args: 'x' })"
 		);
 		expect(
-			expectPrinted(
+			printedText(
 				map.holder2!({
 					args: map.args!(attributed({ expression: map.identifier!('x') }), attributed({ expression: map.identifier!('y') }))
 				})
-			).source
-		).toBe('ir.holder2({\n\targs: ["x", "y"],\n})');
+			)
+		).toBe("rs.build.holder2({ args: ['x', 'y'] })");
 	});
 	it("loosens the slots of a seat config that sets more than its required slot, and names its kind where the element slot also takes the hoisted value bare", () => {
 		expect(
-			expectPrinted(map.holder2!({ args: map.args!(attributed({ attrs: map.identifier!('a'), expression: map.identifier!('x') })) })).source
-		).toBe('ir.holder2({\n\targs: [{\n\t\t$type: rs.kinds.Attributed,\n\t\tattrs: "a",\n\t\texpression: "x",\n\t}],\n})');
+			printedText(map.holder2!({ args: map.args!(attributed({ attrs: map.identifier!('a'), expression: map.identifier!('x') })) }))
+		).toBe("rs.build.holder2({ args: [{ $type: rs.kinds.Attributed, attrs: 'a', expression: 'x' }] })");
 	});
 	it("names the seat's kind on a config that sits beside a hoisted bare element", () => {
 		expect(
-			expectPrinted(
+			printedText(
 				map.holder2!({
 					args: map.args!(attributed({ attrs: map.identifier!('a'), expression: map.identifier!('x') }), attributed({ expression: map.identifier!('y') }))
 				})
-			).source
-		).toBe('ir.holder2({\n\targs: [{\n\t\t$type: rs.kinds.Attributed,\n\t\tattrs: "a",\n\t\texpression: "x",\n\t}, "y"],\n})');
+			)
+		).toBe("rs.build.holder2({ args: [{ $type: rs.kinds.Attributed, attrs: 'a', expression: 'x' }, 'y'] })");
 	});
 	it("leaves a seat config untagged where its seat has no required slot to hoist", () => {
 		const unhoisted = mapFor({ ...ctx, facts: { ...facts, slotRequired: { attributed: { attrs: false, expression: false } } } });
 		expect(
-			expectPrinted(unhoisted.holder2!({ args: unhoisted.args!(attributed({ attrs: unhoisted.identifier!('a'), expression: unhoisted.identifier!('x') })) }))
-				.source
-		).toBe('ir.holder2({\n\targs: [{\n\t\tattrs: "a",\n\t\texpression: "x",\n\t}],\n})');
+			printedText(unhoisted.holder2!({ args: unhoisted.args!(attributed({ attrs: unhoisted.identifier!('a'), expression: unhoisted.identifier!('x') })) }))
+		).toBe("rs.build.holder2({ args: [{ attrs: 'a', expression: 'x' }] })");
 	});
 	it("tests a text under a transparent wrapper against the wrapper's content slot before the transitive set", () => {
 		// `field_identifier` collides with `identifier` transitively, but the
 		// content slot admits `identifier` alone, which is where the runtime resolves.
-		expect(expectPrinted(map.holder2!({ args: map.args!({ delimiter: 8 }, attributed({ expression: map.identifier!('x') })) })).source).toBe(
-			'ir.holder2({\n\targs: ir.args({ delimiter: Delimiter.Trailing }, "x"),\n})'
+		expect(printedText(map.holder2!({ args: map.args!({ delimiter: 8 }, attributed({ expression: map.identifier!('x') })) }))).toBe(
+			"rs.build.holder2({ args: rs.build.args({ delimiter: Delimiter.Trailing }, 'x') })"
 		);
 	});
 	it("drops a tuple seat's options bag when it restates the list default", () => {
@@ -239,11 +237,11 @@ describe('loose surface printing', () => {
 			...ctx,
 			seats: { function_item: { params: { arguments: { kind: 'arguments', shape: 'tuple' } } } }
 		});
-		expect(expectPrinted(seated.function_item!({ params: [{ delimiter: 7 }, map.identifier!('x')] })).source).toBe(
-			'ir.functionItem({\n\tparams: [ir.identifier("x")],\n})'
+		expect(printedText(seated.function_item!({ params: [{ delimiter: 7 }, map.identifier!('x')] }))).toBe(
+			"rs.build.functionItem({ params: [rs.build.identifier('x')] })"
 		);
-		expect(expectPrinted(seated.function_item!({ params: [{ delimiter: 8 }, map.identifier!('x')] })).source).toBe(
-			'ir.functionItem({\n\tparams: [{ delimiter: Delimiter.Trailing }, ir.identifier("x")],\n})'
+		expect(printedText(seated.function_item!({ params: [{ delimiter: 8 }, map.identifier!('x')] }))).toBe(
+			"rs.build.functionItem({ params: [{ delimiter: Delimiter.Trailing }, rs.build.identifier('x')] })"
 		);
 	});
 	it("hoists a seated element that sets only the seat's required slot", () => {
@@ -252,15 +250,15 @@ describe('loose surface printing', () => {
 			seats: { arguments: { '*': { holder: { kind: 'holder', shape: 'elements' } } } },
 			facts: { ...facts, slotRequired: { holder: { item: true } } }
 		});
-		expect(expectPrinted(seated.arguments!(holder({ item: map.identifier!('x') }))).source).toBe('ir.arguments(ir.identifier("x"))');
-		expect(expectPrinted(seated.arguments!(holder({ item: map.identifier!('x'), other: true }))).source).toBe(
-			'ir.arguments({\n\t$type: rs.kinds.Holder,\n\titem: "x",\n\tother: true,\n})'
+		expect(printedText(seated.arguments!(holder({ item: map.identifier!('x') })))).toBe("rs.build.arguments(rs.build.identifier('x'))");
+		expect(printedText(seated.arguments!(holder({ item: map.identifier!('x'), other: true })))).toBe(
+			"rs.build.arguments({ $type: rs.kinds.Holder, item: 'x', other: true })"
 		);
 	});
 	it('spreads a child list only when the canonical forwarding fact names it', () => {
 		const absorbing = mapFor({ ...ctx, facts: { ...facts, forwardsTo: { wrapper: 'elements' } } });
-		expect(expectPrinted(absorbing.wrapper!(absorbing.elements!(map.identifier!('x'), map.identifier!('y')))).source).toBe(
-			'ir.wrapper("x", "y")'
+		expect(printedText(absorbing.wrapper!(absorbing.elements!(map.identifier!('x'), map.identifier!('y'))))).toBe(
+			"rs.build.wrapper('x', 'y')"
 		);
 	});
 	it('keeps a seated list node when a direct choice owner does not forward to it', () => {
@@ -268,11 +266,11 @@ describe('loose surface printing', () => {
 			...ctx,
 			facts: { ...facts, forwardsTo: {} }
 		});
-		expect(expectPrinted(choice.wrapper!(choice.elements!(map.identifier!('x')))).source).toBe('ir.wrapper(ir.elements("x"))');
+		expect(printedText(choice.wrapper!(choice.elements!(map.identifier!('x'))))).toBe("rs.build.wrapper(rs.build.elements('x'))");
 	});
 	it('prints a read leaf bare where the slot admits one pattern kind', () => {
-		expect(printValue(map.function_item!({ name: { $type: 3, $text: 'main' } }), ctx, 0)).toBe(
-			'ir.functionItem({\n\tname: "main",\n})'
+		expect(rebuiltText(map.function_item!({ name: { $type: 3, $text: 'main' } }), ctx)).toBe(
+			"rs.build.functionItem({ name: 'main' })"
 		);
 	});
 });
@@ -280,17 +278,17 @@ describe('loose surface printing', () => {
 describe('loose surface printing with nested configs', () => {
 	const map = mapFor({ ...ctx, nested: 'configs' });
 	it('prints a nested compound as a keyless config at a one-kind slot and a keyed one elsewhere', () => {
-		expect(expectPrinted(map.function_item!({ body: map.block!({ statements: [map.identifier!('x')] }) })).source).toBe(
-			'ir.functionItem({\n\tbody: {\n\t\tstatements: [ir.identifier("x")],\n\t},\n})'
+		expect(printedText(map.function_item!({ body: map.block!({ statements: [map.identifier!('x')] }) }))).toBe(
+			"rs.build.functionItem({ body: { statements: [rs.build.identifier('x')] } })"
 		);
 		// One branch kind beside a leaf kind still names the config's kind on its own.
-		expect(expectPrinted(map.call_expression!({ function: map.call_expression!({ function: map.identifier!('f') }) })).source).toBe(
-			'ir.callExpression({\n\tfunction: {\n\t\tfunction: "f",\n\t},\n})'
+		expect(printedText(map.call_expression!({ function: map.call_expression!({ function: map.identifier!('f') }) }))).toBe(
+			"rs.build.callExpression({ function: { function: 'f' } })"
 		);
-		expect(expectPrinted(map.block!({ statements: [map.call_expression!({ function: map.identifier!('f') })] })).source).toBe(
-			'ir.block({\n\tstatements: [{\n\t\t$type: rs.kinds.CallExpression,\n\t\tfunction: "f",\n\t}],\n})'
+		expect(printedText(map.block!({ statements: [map.call_expression!({ function: map.identifier!('f') })] }))).toBe(
+			"rs.build.block({ statements: [{ $type: rs.kinds.CallExpression, function: 'f' }] })"
 		);
-		expect(expectPrinted(map.function_item!({ body: map.block!({}) })).source).toBe('ir.functionItem({\n\tbody: {},\n})');
+		expect(printedText(map.function_item!({ body: map.block!({}) }))).toBe('rs.build.functionItem({ body: {  } })');
 	});
 });
 
@@ -300,19 +298,19 @@ describe('hoisted routes, on both surfaces', () => {
 	const loose = mapFor({ ...ctx, facts: owning });
 
 	it('an owner takes the arguments of the list it forwards to', () => {
-		expect(expectPrinted(strict.wrapper!(strict.elements!(strict.identifier!('x'), strict.identifier!('y')))).source).toBe(
-			'ir.wrapper(ir.identifier("x"), ir.identifier("y"))'
+		expect(printedText(strict.wrapper!(strict.elements!(strict.identifier!('x'), strict.identifier!('y'))))).toBe(
+			"rs.build.wrapper(rs.build.identifier('x'), rs.build.identifier('y'))"
 		);
-		expect(expectPrinted(loose.wrapper!(loose.elements!(loose.identifier!('x'), loose.identifier!('y')))).source).toBe(
-			'ir.wrapper("x", "y")'
+		expect(printedText(loose.wrapper!(loose.elements!(loose.identifier!('x'), loose.identifier!('y'))))).toBe(
+			"rs.build.wrapper('x', 'y')"
 		);
 	});
 	it("a list's options bag that restates its default delimiter is dropped", () => {
-		expect(expectPrinted(strict.elements!({ delimiter: 7 }, strict.identifier!('x'))).source).toBe(
-			'ir.elements(ir.identifier("x"))'
+		expect(printedText(strict.elements!({ delimiter: 7 }, strict.identifier!('x')))).toBe(
+			"rs.build.elements(rs.build.identifier('x'))"
 		);
-		expect(expectPrinted(strict.elements!({ delimiter: 8 }, strict.identifier!('x'))).source).toBe(
-			'ir.elements({ delimiter: Delimiter.Trailing }, ir.identifier("x"))'
+		expect(printedText(strict.elements!({ delimiter: 8 }, strict.identifier!('x')))).toBe(
+			"rs.build.elements({ delimiter: Delimiter.Trailing }, rs.build.identifier('x'))"
 		);
 	});
 	it("a seated element that sets only the seat's required slot is that slot's value, on the strict surface too", () => {
@@ -322,14 +320,14 @@ describe('hoisted routes, on both surfaces', () => {
 			seats: { arguments: { '*': { holder: { kind: 'holder', shape: 'elements' } } } },
 			facts: { ...facts, slotRequired: { holder: { item: true } } }
 		});
-		expect(expectPrinted(seated.arguments!(holder({ item: seated.identifier!('x') }))).source).toBe(
-			'ir.arguments(ir.identifier("x"))'
+		expect(printedText(seated.arguments!(holder({ item: seated.identifier!('x') })))).toBe(
+			"rs.build.arguments(rs.build.identifier('x'))"
 		);
 	});
 	it('an owner keeps its list call when the list carries trivia of its own', () => {
 		const list = expectPrinted(strict.elements!(strict.identifier!('x')));
 		list.$_layout = { trivia: { leading: [{ $type: 3, $text: 'c' }] } } as never;
-		expect(expectPrinted(strict.wrapper!(list)).source).toMatch(/^ir\.wrapper\(ir\.elements\(/);
+		expect(printedText(strict.wrapper!(list))).toMatch(/^rs\.build\.wrapper\(rs\.build\.elements\(/);
 	});
 	it('an owner takes a seat config element of its list', () => {
 		const seated = mapFor({
@@ -339,16 +337,16 @@ describe('hoisted routes, on both surfaces', () => {
 			facts: owning
 		});
 		const list = seated.elements!(attributed({ attrs: seated.identifier!('a'), expression: seated.identifier!('x') }));
-		expect(expectPrinted(seated.wrapper!(list)).source).toMatch(/^ir\.wrapper\(\{/);
+		expect(printedText(seated.wrapper!(list))).toMatch(/^rs\.build\.wrapper\(\{/);
 	});
 	it('a loose owner takes the options its list has to pass', () => {
-		expect(expectPrinted(loose.wrapper!(loose.elements!({ delimiter: 8 }, loose.identifier!('x')))).source).toBe(
-			'ir.wrapper({ delimiter: Delimiter.Trailing }, "x")'
+		expect(printedText(loose.wrapper!(loose.elements!({ delimiter: 8 }, loose.identifier!('x'))))).toBe(
+			"rs.build.wrapper({ delimiter: Delimiter.Trailing }, 'x')"
 		);
 	});
 	it('an empty list is never spelled as a bare array', () => {
 		const built = loose.choice!({ value: loose.arguments!() });
-		expect(expectPrinted(built).source).toBe('ir.choice({\n\tvalue: ir.arguments(),\n})');
+		expect(printedText(built)).toBe('rs.build.choice({ value: rs.build.arguments() })');
 	});
 });
 
@@ -356,7 +354,7 @@ describe('hoisted routes, on both surfaces', () => {
 describe('the trivia of the leaves a list or holder holds', () => {
 	const commented = (map: ReturnType<typeof mapFor>, text: string): Printed => {
 		const leaf = map.identifier!(text) as Printed;
-		leaf.$_layout = { trivia: { leading: [new Printed(3, 'ir.lineComment(" a")', 'line_comment')] } } as never;
+		leaf.$_layout = { trivia: { leading: [printedAs(3, "rs.build.lineComment(' a')", 'line_comment')] } } as never;
 		return leaf;
 	};
 	const listed = {
@@ -373,22 +371,22 @@ describe('the trivia of the leaves a list or holder holds', () => {
 			seats: { elements: { '*': { attributed: { kind: 'attributed', shape: 'elements' } } } }
 		});
 		const list = seated.elements!(attributed({ attrs: seated.identifier!('a'), expression: seated.identifier!('x') }), commented(seated, 'y'));
-		expect(expectPrinted(list).source).toMatch(/^\(\(node\) => \(node\.items\(\)\[1\]\.\$trivia\.leading\(/);
+		expect(printedText(list)).toMatch(/^\(\(node\) => \(node\.items\(\)\[1\]\.\$trivia\.leading\(/);
 	});
 	it('stays with its list when an owner forwards to that list', () => {
 		const owning = mapFor({ ...ctx, surface: 'strict', slotKinds: listed, facts: { ...facts, forwardsTo: { ...facts.forwardsTo, wrapper: 'elements' } } });
-		expect(expectPrinted(owning.wrapper!(owning.elements!(commented(owning, 'x')))).source).toContain('$trivia.leading(ir.lineComment(" a"))');
+		expect(printedText(owning.wrapper!(owning.elements!(commented(owning, 'x'))))).toContain("$trivia.leading(rs.build.lineComment(' a'))");
 	});
 	it('stays with its list where a loose slot would take the list as a bare array', () => {
 		const loose = mapFor({ ...ctx, slotKinds: listed });
-		expect(expectPrinted(loose.function_item!({ params: loose.arguments!(commented(loose, 'x')) })).source).toContain(
-			'$trivia.leading(ir.lineComment(" a"))'
+		expect(printedText(loose.function_item!({ params: loose.arguments!(commented(loose, 'x')) }))).toContain(
+			"$trivia.leading(rs.build.lineComment(' a'))"
 		);
 	});
 	it('stays with its holder where a nested config would take the holder as its config', () => {
 		const configs = mapFor({ ...ctx, nested: 'configs' });
-		expect(expectPrinted(configs.function_item!({ body: configs.block!({ statements: [commented(configs, 'x')] }) })).source).toContain(
-			'$trivia.leading(ir.lineComment(" a"))'
+		expect(printedText(configs.function_item!({ body: configs.block!({ statements: [commented(configs, 'x')] }) }))).toContain(
+			"$trivia.leading(rs.build.lineComment(' a'))"
 		);
 	});
 });

@@ -63,6 +63,24 @@
 			"import": "./dist/bindings/index.js",
 			"default": "./dist/bindings/index.js"
 		},
+		"./emit-generated": {
+			"types": "./src/emit-generated.ts",
+			"source": "./src/emit-generated.ts",
+			"import": "./dist/emit-generated.js",
+			"default": "./dist/emit-generated.js"
+		},
+		"./format-source": {
+			"types": "./src/format-source.ts",
+			"source": "./src/format-source.ts",
+			"import": "./dist/format-source.js",
+			"default": "./dist/format-source.js"
+		},
+		"./value-expression": {
+			"types": "./src/emitters/value-expression.ts",
+			"source": "./src/emitters/value-expression.ts",
+			"import": "./dist/emitters/value-expression.js",
+			"default": "./dist/emitters/value-expression.js"
+		},
 		"./envelope-claims": {
 			"types": "./src/emitters/envelope-claims.ts",
 			"source": "./src/emitters/envelope-claims.ts",
