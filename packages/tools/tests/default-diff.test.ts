@@ -90,12 +90,22 @@ describe('optionsOf', () => {
 });
 
 describe('sitesOf', () => {
-	it('keeps every address a shared option leaf controls', () => {
-		const sites = sitesOf('rust');
+	it('keeps every address a shared option leaf controls', async () => {
+		const sites = await sitesOf('rust');
 		expect(sites.length).toBeGreaterThan(0);
 		const shared = sites.filter((site) => site.paths.length > 1);
 		expect(shared.length).toBeGreaterThan(0);
 		for (const site of sites) expect(site.paths.length).toBeGreaterThan(0);
+	});
+
+	it('reads the address tree whatever its line breaks, with each path unescaped', async () => {
+		const optionsRs = `pub static ADDRESSES: &[N] = &[N::Branch { key: "a", path: "(a)", children: &[
+    N::Spacing { key: "before", sites: &[S { site: X, path: "(a)/\\"q\\"" }, S { site: Y, path: "(a)/b" }] }] }];`;
+		expect(await sitesOf('rust', optionsRs)).toEqual([{ keys: ['a', 'before'], paths: ['(a)/"q"', '(a)/b'] }]);
+	});
+
+	it('fails when it finds no address', async () => {
+		await expect(sitesOf('rust', 'pub static OTHER: u8 = 1;')).rejects.toThrow(/no address/);
 	});
 });
 
