@@ -90,7 +90,9 @@ type _I1 =
 	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'attribute'>, attribute$Slots>
 	| JavaMap['nodes']['attribute']
 	| BuildInput<JavaMap, 'expression.assignment'>
@@ -418,7 +420,9 @@ type _I3 =
 	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'argument.named'>, argument_named$Slots>
 	| ArmInput<TailInput<JavaMap, 'argument.named', 'named'>, argument_named$Slots>
 	| JavaMap['nodes']['argument.named']
@@ -811,7 +815,9 @@ type _I7 =
 	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
+	| false
 	| number
+	| true
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
 	| JavaMap['nodes']['expression.assignment']
@@ -1185,7 +1191,9 @@ type _I11 =
 	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
+	| false
 	| number
+	| true
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
 	| JavaMap['nodes']['expression.assignment']
@@ -1499,7 +1507,9 @@ type _I13 =
 	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call'>, expression_call$Slots>
 	| JavaMap['nodes']['expression.call']
@@ -1592,12 +1602,30 @@ type _I15 =
 	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
+	| false
 	| number
+	| true
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
 	| BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>
 	| TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>
 	| JavaMap['nodes']['identifier.qualified']
+	| {
+			readonly $path: 'literal.boolean.false';
+			readonly $value: false;
+	  }
+	| {
+			readonly $path: 'false';
+			readonly $value: false;
+	  }
+	| {
+			readonly $path: 'literal.boolean.true';
+			readonly $value: true;
+	  }
+	| {
+			readonly $path: 'true';
+			readonly $value: true;
+	  }
 	| {
 			readonly $path: 'literal.number.integer';
 			readonly $value: number;
@@ -1632,7 +1660,9 @@ type _I17 =
 	| Text<JavaMap, 'type.primitive.integral.int32'>
 	| Text<JavaMap, 'type.primitive.integral.int64'>
 	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| false
 	| number
+	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call'>, expression_call$Slots>
 	| JavaMap['nodes']['expression.call']
@@ -1778,7 +1808,9 @@ type _I22 =
 	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
+	| false
 	| number
+	| true
 	| BuildInput<JavaMap, 'declaration.module'>
 	| TailInput<JavaMap, 'declaration.module', 'module'>
 	| JavaMap['nodes']['declaration.module']
@@ -2381,6 +2413,10 @@ const argument_named$238_value = (value: argument_named$Slots['value']) => {
 		}
 		return unnumbered('argument.named.value', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -2647,6 +2683,10 @@ const attribute$236_arguments$item = (value: attribute$Slots['arguments']) => {
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('attribute.arguments', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -3398,6 +3438,10 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		}
 		return unnumbered('expression.assignment.compound.add.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -3676,6 +3720,10 @@ const expression_assignment_compound_bitwise_and$174_right = (
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.assignment.compound.bitwise_and.right', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -3956,6 +4004,10 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		}
 		return unnumbered('expression.assignment.compound.bitwise_or.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -4235,6 +4287,10 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		}
 		return unnumbered('expression.assignment.compound.bitwise_xor.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -4509,6 +4565,10 @@ const expression_assignment_compound_divide$174_right = (
 		}
 		return unnumbered('expression.assignment.compound.divide.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -4782,6 +4842,10 @@ const expression_assignment_compound_modulo$174_right = (
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.assignment.compound.modulo.right', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -5062,6 +5126,10 @@ const expression_assignment_compound_multiply$174_right = (
 		}
 		return unnumbered('expression.assignment.compound.multiply.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -5341,6 +5409,10 @@ const expression_assignment_compound_shift_left$174_right = (
 		}
 		return unnumbered('expression.assignment.compound.shift_left.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -5619,6 +5691,10 @@ const expression_assignment_compound_shift_right$174_right = (
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.assignment.compound.shift_right.right', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -5900,6 +5976,10 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		}
 		return unnumbered('expression.assignment.compound.shift_right_unsigned.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -6180,6 +6260,10 @@ const expression_assignment_compound_subtract$174_right = (
 		}
 		return unnumbered('expression.assignment.compound.subtract.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -6415,6 +6499,10 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.arithmetic.add.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -6652,6 +6740,10 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		}
 		return unnumbered('expression.binary.arithmetic.add.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -6887,6 +6979,10 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.arithmetic.divide.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -7124,6 +7220,10 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		}
 		return unnumbered('expression.binary.arithmetic.divide.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -7359,6 +7459,10 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.arithmetic.modulo.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -7596,6 +7700,10 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		}
 		return unnumbered('expression.binary.arithmetic.modulo.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -7831,6 +7939,10 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.arithmetic.multiply.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -8070,6 +8182,10 @@ const expression_binary_arithmetic_multiply$175_right = (
 		}
 		return unnumbered('expression.binary.arithmetic.multiply.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -8305,6 +8421,10 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.arithmetic.subtract.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -8544,6 +8664,10 @@ const expression_binary_arithmetic_subtract$175_right = (
 		}
 		return unnumbered('expression.binary.arithmetic.subtract.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -8779,6 +8903,10 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.bitwise.and.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -9016,6 +9144,10 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		}
 		return unnumbered('expression.binary.bitwise.and.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -9251,6 +9383,10 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.bitwise.or.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -9488,6 +9624,10 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		}
 		return unnumbered('expression.binary.bitwise.or.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -9723,6 +9863,10 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.bitwise.xor.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -9960,6 +10104,10 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		}
 		return unnumbered('expression.binary.bitwise.xor.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -10195,6 +10343,10 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.comparison.equal.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -10432,6 +10584,10 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		}
 		return unnumbered('expression.binary.comparison.equal.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -10668,6 +10824,10 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		}
 		return unnumbered('expression.binary.comparison.greater.left', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -10903,6 +11063,10 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.comparison.greater.right', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -11142,6 +11306,10 @@ const expression_binary_comparison_greater_equal$175_left = (
 		}
 		return unnumbered('expression.binary.comparison.greater_equal.left', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -11380,6 +11548,10 @@ const expression_binary_comparison_greater_equal$175_right = (
 		}
 		return unnumbered('expression.binary.comparison.greater_equal.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -11616,6 +11788,10 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		}
 		return unnumbered('expression.binary.comparison.less.left', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -11851,6 +12027,10 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.comparison.less.right', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -12090,6 +12270,10 @@ const expression_binary_comparison_less_equal$175_left = (
 		}
 		return unnumbered('expression.binary.comparison.less_equal.left', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -12327,6 +12511,10 @@ const expression_binary_comparison_less_equal$175_right = (
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.comparison.less_equal.right', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -12566,6 +12754,10 @@ const expression_binary_comparison_not_equal$175_left = (
 		}
 		return unnumbered('expression.binary.comparison.not_equal.left', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -12804,6 +12996,10 @@ const expression_binary_comparison_not_equal$175_right = (
 		}
 		return unnumbered('expression.binary.comparison.not_equal.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -13039,6 +13235,10 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.logical.and.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -13276,6 +13476,10 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		}
 		return unnumbered('expression.binary.logical.and.right', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -13512,6 +13716,10 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		}
 		return unnumbered('expression.binary.logical.or.left', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -13747,6 +13955,10 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.logical.or.right', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -13985,6 +14197,10 @@ const expression_binary_membership_instanceof$176_left = (
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.binary.membership.instanceof.left', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -14287,6 +14503,11 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 		}
 		return unnumbered('expression.call.arguments', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return b.argumentList(literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.argumentList(literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value }));
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -14522,6 +14743,10 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.call.arguments', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -14781,6 +15006,11 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 		}
 		return unnumbered('expression.call.member.arguments', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return b.argumentList(literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.argumentList(literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value }));
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -15016,6 +15246,10 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.call.member.arguments', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -15325,6 +15559,10 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 		}
 		return unnumbered('expression.collection.list.elements', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -15566,6 +15804,10 @@ const expression_conditional$179_alternative = (value: expression_conditional$Sl
 		}
 		return unnumbered('expression.conditional.alternative', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -15801,6 +16043,10 @@ const expression_conditional$179_condition = (value: expression_conditional$Slot
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.conditional.condition', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -16038,6 +16284,10 @@ const expression_conditional$179_consequence = (value: expression_conditional$Sl
 		}
 		return unnumbered('expression.conditional.consequence', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -16274,6 +16524,10 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		}
 		return unnumbered('expression.interpolation.expression', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -16509,6 +16763,10 @@ const expression_lambda$177_body = (value: expression_lambda$Slots['body']) => {
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.lambda.body', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -16809,6 +17067,10 @@ const expression_member$189_object = (value: expression_member$325_326_189$Slots
 		}
 		return unnumbered('expression.member.object', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -16945,6 +17207,10 @@ const expression_member$318$192_object = (value: expression_member$318$192$Slots
 		}
 		return unnumbered('expression.member.object', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -17068,6 +17334,9 @@ const expression_member$325_object = (value: expression_member$325_326_189$Slots
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (typeof value === 'boolean') {
+		throw new Error('portable build: expression.member.object builds no boolean');
+	}
 	if (isNode(value)) {
 		if (seated(value, [1, 273])) return value;
 		return unseated('expression.member.object', value);
@@ -17092,6 +17361,9 @@ const expression_member$326_object = (value: expression_member$325_326_189$Slots
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (typeof value === 'boolean') {
+		throw new Error('portable build: expression.member.object builds no boolean');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 273])) return value;
@@ -17178,6 +17450,10 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.member_reference.object', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -17347,6 +17623,10 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('expression.parenthesized.expression', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -17831,6 +18111,12 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 		}
 		return unnumbered('statement.block.statements', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.expressionStatement(literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.expressionStatement(literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value }));
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -18219,6 +18505,10 @@ const statement_return$218_expression = (value: statement_return$Slots['expressi
 		}
 		return unnumbered('statement.return.expression', 'float');
 	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
+	}
 	if (isNode(value)) {
 		if (
 			seated(
@@ -18454,6 +18744,10 @@ const statement_throw$221_expression = (value: statement_throw$Slots['expression
 			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
 		}
 		return unnumbered('statement.throw.expression', 'float');
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$5({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$6({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -20362,6 +20656,13 @@ const type_primitive_void = (input: PathInput<JavaMap, 'type.primitive.void'>) =
 	refuseOtherPath('type.primitive.void', input);
 	return type_primitive_void$110(input);
 };
+const literal_boolean = (input: PathInput<JavaMap, 'literal.boolean'>) => {
+	refuseOtherPath('literal.boolean', input);
+	refuseUnheld('literal.boolean', input, ['$value']);
+	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
+	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
+	throw noFormBuildsError('java', 'literal.boolean', input, []);
+};
 const literal_number = (input: PathInput<JavaMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
@@ -20433,7 +20734,7 @@ export const portableBuild = {
 	},
 	identifier: Object.assign(identifier, { receiver: identifier_receiver, super: identifier_super }),
 	literal: {
-		boolean: { false: literal_boolean_false, true: literal_boolean_true },
+		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		character: literal_character,
 		class: literal_class,
 		null: literal_null,

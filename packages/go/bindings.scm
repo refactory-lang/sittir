@@ -169,8 +169,8 @@
 (escape_sequence) @literal.string.escape
 (interpreted_string_literal_content) @literal.string.text
 (raw_string_literal_content) @literal.string.text
-(true) @literal.boolean.true
-(false) @literal.boolean.false
+((true) @literal.boolean.true (#set! value true))
+((false) @literal.boolean.false (#set! value false))
 (nil) @literal.null
 
 ; ── identifier ─────────────────────────────────────────────────────────────────

@@ -5671,6 +5671,8 @@ export interface GoMap extends V.GrammarMap {
 	};
 	readonly inputs: {
 		readonly identifier: string;
+		readonly 'literal.boolean.false': false;
+		readonly 'literal.boolean.true': true;
 		readonly 'literal.number.float': string;
 		readonly 'literal.number.integer': string;
 		readonly 'literal.number.integer.binary': string | number;

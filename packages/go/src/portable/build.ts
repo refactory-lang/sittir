@@ -3809,6 +3809,13 @@ const type_expression_parenthesized = (
 	refuseOtherPath('type.expression.parenthesized', input);
 	return type_expression_parenthesized$156(input);
 };
+const literal_boolean = (input: PathInput<GoMap, 'literal.boolean'>) => {
+	refuseOtherPath('literal.boolean', input);
+	refuseUnheld('literal.boolean', input, ['$value']);
+	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
+	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
+	throw noFormBuildsError('go', 'literal.boolean', input, []);
+};
 export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: comment_block, line: comment_line },
@@ -3819,7 +3826,7 @@ export const portableBuild = {
 	},
 	identifier: identifier,
 	literal: {
-		boolean: { false: literal_boolean_false, true: literal_boolean_true },
+		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		character: literal_character,
 		null: literal_null,
 		number: {
