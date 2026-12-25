@@ -2587,22 +2587,11 @@ that once returned a compound's `$text` when every slot was empty
 returned before the body's `dedent`, and leaked depth for the rest of the
 render.
 
-### `packages/codegen/src/emitters/render-module.ts::emitHashFiles`
-
-```text
-/**
- * Emit `hash.rs` + `hash.ts` for a single grammar: the render-module hash
- * over the generated render sources, baked into the native crate and
- * mirrored on the TS side so the backend shim can tell a binary built
- * from older generated code apart from the current package.
- */
-```
-
 ### `packages/codegen/src/emitters/render-module.ts::emitRenderModule`
 
 Emits the render module for a grammar: `node.rs` (the node
 types, their `Display` impls and the per-kind render functions), the
-input of the options module, and `records.ts` (`recordsTs`),
+inputs of the options module and of `records.ts`,
 the record layouts the node structs stamp. Takes the emitted bodies —
 the per-kind bodies are what the render functions and the validators'
 sidecar are both read from — the assembled node map, and the parser's
@@ -5609,7 +5598,7 @@ The module's interner, passed through every resolver emitter call: called with a
 
 ### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleEmit`
 
-`recordsTs` is `packages/<lang>/src/records.ts` (`recordsTs`). `helperSlotReads` lists the slots the templates name that only a hidden helper's field holds (`helperSlotReadsOf`); it is not a file, and the CLI refuses on it before writing.
+`recordsTs` is `packages/<lang>/src/records.ts`. `helperSlotReads` lists the slots the templates name that only a hidden helper's field holds (`helperSlotReadsOf`); it is not a file, and the CLI refuses on it before writing.
 
 ```text
 /**
@@ -5620,18 +5609,6 @@ The module's interner, passed through every resolver emitter call: called with a
  * `nodeRs` carries the per-kind view structs and render bodies
  * as well as the nodes; there is no separate template file.
  */
-```
-
-### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleEmit::hashRs`
-
-```text
-/** `rust/crates/sittir-{lang}/src/render/hash.rs` */
-```
-
-### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleEmit::hashTs`
-
-```text
-/** `packages/{lang}/src/hash.ts` */
 ```
 
 ### `packages/codegen/src/emitters/render-module.ts::nodeRs`
@@ -12721,14 +12698,6 @@ A spacing row's seam address, for a row that must be a seam: a kind's edge
 or one of its edge arms. A row without one is malformed and fails generation,
 naming the site.
 
-### `packages/codegen/src/emitters/render-module.ts::recordsTs`
-
-`records.ts` for a grammar: `RECORD_HEADER_WORDS` and `records`, each struct's
-words and its fields' places by Rust field name (a cell's word, with
-`run: true` for a list's; a presence's word and bit; a count's word), the
-same numbers `node.rs` stamps. JavaScript reads a record through these
-literal offsets and never computes one.
-
 ### `packages/codegen/src/emitters/render-module.ts::prepareEdgesLine`
 
 The prepare line that fills a kind's unset base edges from its edge row
@@ -15034,4 +15003,28 @@ The render module before `options.rs` and the hash files are written, with the g
 
 ### `packages/codegen/src/emitters/render-module.ts::completeRenderModule`
 
-Adds `options.rs` and the two hash files to a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
+Writes `options.rs`, the two hash files and `records.ts` for a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RenderHashEmitInput`
+
+What the two hash files are written from: the grammar, its render module's directory and the hash.
+
+### `packages/codegen/src/emitters/inputs/render-module.ts::RecordsEmitInput`
+
+What `packages/<lang>/src/records.ts` is written from: each node's record layout and the header's word count.
+
+### `packages/codegen/src/emitters/pinned/native-modules.ts::emitHashRs`
+
+Writes `src/render/hash.rs` through the pinned Rust builders. The native module exports the hash as `SittirEngine.renderModuleHash`, and the package's backend compares it with its own copy to detect a binary built from older generated code.
+
+### `packages/codegen/src/emitters/pinned/render-module-files.ts::emitHashTs`
+
+Writes `packages/<lang>/src/hash.ts`, the TypeScript copy of the render module hash, through the pinned builders.
+
+### `packages/codegen/src/emitters/pinned/render-module-files.ts::emitRecords`
+
+Writes `packages/<lang>/src/records.ts` through the pinned builders: `RECORD_HEADER_WORDS` and `records`, each struct's words and its fields' places by Rust field name (a cell's word, with `run: true` for a list's; a presence's word and bit; a count's word), the same numbers `node.rs` stamps. JavaScript reads a record through these literal offsets and never computes one.
+
+### `packages/codegen/src/emitters/render-module.ts::ModuleWriter`
+
+Writes one module's text from its emit input, as `generate.ts` does through the pinned builders.

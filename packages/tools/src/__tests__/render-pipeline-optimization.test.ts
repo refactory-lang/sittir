@@ -222,12 +222,12 @@ function assertRustRenderRuntimeBehavior(): void {
 }
 
 describe('render pipeline optimization — retained baseline convergence', () => {
-	it('emits native render artifacts under rust/crates/sittir-{lang}/src/render', () => {
+	it('emits native render artifacts under rust/crates/sittir-{lang}/src/render', async () => {
 		const files = emittedTemplates({ function_item: slot('name') });
 
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap);
 		const emitted = emitRenderModule('rust', files, nodeMap, generatedIdTables, { joins: NO_JOINS });
-		const complete = completeRenderModule('rust', emitted, '');
+		const complete = await completeRenderModule('rust', emitted, async () => '');
 		expect(complete.hashRs.path).toBe('rust/crates/sittir-rust/src/render/hash.rs');
 		expect(complete.hashTs.path).toBe('packages/rust/src/hash.ts');
 		expect(emitted.nodeRs.path).toBe('rust/crates/sittir-rust/src/render/node.rs');

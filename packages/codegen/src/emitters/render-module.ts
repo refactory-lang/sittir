@@ -1,3 +1,5 @@
+import type { EmitInputs, EmitModule } from './inputs/index.ts';
+import type { RecordsEmitInput } from './inputs/render-module.ts';
 import type { RenderOptionsEmitInput } from './inputs/render-options.ts';
 import { generatedNotice } from '../util/generated-source.ts';
 import { rustCharLiteral, rustStringLiteral } from '../util/string-literal.ts';
@@ -52,7 +54,7 @@ import {
 	type TightSlotArms
 } from '../compiler/model/node-map.ts';
 import { assertNever } from '../polymorph-variant.ts';
-import { computeBundleHash, type BundleFile } from './bundle-hash.ts';
+import { computeBundleHash } from './bundle-hash.ts';
 import { renderModuleSrcDir } from './render-module-paths.ts';
 import {
 	assertOneUntaggedSlot,
@@ -142,12 +144,13 @@ import { countLeastOf } from '../compiler/model/field-storage.ts';
 
 export interface RustRenderModuleParts {
 	nodeRs: { path: string; contents: string };
-	recordsTs: { path: string; contents: string };
+	recordsInput: RecordsEmitInput;
 	helperSlotReads: readonly HelperSlotRead[];
 	optionsInput: RenderOptionsEmitInput;
 }
 
-export interface RustRenderModuleEmit extends Omit<RustRenderModuleParts, 'optionsInput'> {
+export interface RustRenderModuleEmit extends Omit<RustRenderModuleParts, 'optionsInput' | 'recordsInput'> {
+	recordsTs: { path: string; contents: string };
 	hashRs: { path: string; contents: string };
 	hashTs: { path: string; contents: string };
 	optionsRs: { path: string; contents: string };
@@ -157,20 +160,32 @@ export interface RenderModuleBundle {
 	emit: RustRenderModuleEmit;
 }
 
+export type ModuleWriter = <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]) => Promise<string>;
+
+export async function completeRenderModule(lang: GrammarName, { optionsInput, recordsInput, ...parts }: RustRenderModuleParts, write: ModuleWriter): Promise<RustRenderModuleEmit> {
+	const renderDir = renderModuleSrcDir(lang);
+	const file = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]) => ({ path, contents: await write(module, path, input) });
+	const optionsRs = await file('src/render/options.rs', `${renderDir}/options.rs`, optionsInput);
+	const hashInput = {
+		grammar: lang,
+		renderDir,
+		hash: computeBundleHash([
+			{ filename: 'node.rs', content: parts.nodeRs.contents },
+			{ filename: 'options.rs', content: optionsRs.contents }
+		])
+	};
+	return {
+		...parts,
+		optionsRs,
+		hashRs: await file('src/render/hash.rs', `${renderDir}/hash.rs`, hashInput),
+		hashTs: await file('src/hash.ts', `packages/${lang}/src/hash.ts`, hashInput),
+		recordsTs: await file('src/records.ts', `packages/${lang}/src/records.ts`, recordsInput)
+	};
+}
+
 export interface RenderModuleDraft {
 	grammar: GrammarName;
 	emit: RustRenderModuleParts;
-}
-
-export function completeRenderModule(lang: GrammarName, { optionsInput: _, ...parts }: RustRenderModuleParts, optionsRs: string): RustRenderModuleEmit {
-	return {
-		...parts,
-		...emitHashFiles(lang, [
-			{ filename: 'node.rs', content: parts.nodeRs.contents },
-			{ filename: 'options.rs', content: optionsRs }
-		]),
-		optionsRs: { path: `${renderModuleSrcDir(lang)}/options.rs`, contents: optionsRs }
-	};
 }
 
 export interface RenderOptionsInputs {
@@ -233,26 +248,6 @@ export class RenderModuleEmitter implements CodegenEmitter<RenderModuleDraft, Em
 			...this.#options
 		});
 	}
-}
-
-function hashRsHeader(lang: GrammarName): string {
-	return `${generatedHeader(lang)}
-//
-// The SHA-256 digest of this render module's generated sources at codegen
-// time. The grammar-owned \`sittir-${lang}\` native module exports it as
-// \`SittirEngine.renderModuleHash\`; the backend shim
-// (packages/${lang}/src/backend.ts) compares it against the TS-side copy to
-// detect a native binary built from older generated code.
-`;
-}
-
-function hashTsHeader(lang: GrammarName): string {
-	return `${generatedHeader(lang)}
-//
-// Companion to ${renderModuleSrcDir(lang)}/hash.rs; the two must agree at
-// runtime for the native backend to be picked. A mismatch means the native
-// binary predates the last regeneration.
-`;
 }
 
 function generatedHeader(lang: GrammarName): string {
@@ -1013,26 +1008,6 @@ function rustKindIdSlice(
 	return rustKindIds([...ids]);
 }
 
-export function emitHashFiles(
-	lang: GrammarName,
-	sources: readonly BundleFile[]
-): {
-	hashRs: RustRenderModuleEmit['hashRs'];
-	hashTs: RustRenderModuleEmit['hashTs'];
-} {
-	const hash = computeBundleHash(sources);
-	return {
-		hashRs: {
-			path: `${renderModuleSrcDir(lang)}/hash.rs`,
-			contents: `${hashRsHeader(lang)}\npub const RENDER_MODULE_HASH: &str = "${hash}";\n`
-		},
-		hashTs: {
-			path: `packages/${lang}/src/hash.ts`,
-			contents: `${hashTsHeader(lang)}\nexport const RENDER_MODULE_HASH = '${hash}'\n`
-		}
-	};
-}
-
 type RenderPlan = RenderOptionsPlan;
 
 interface PlannedRenderOptions {
@@ -1141,9 +1116,11 @@ export function emitRenderModule(
 			path: `${renderModuleSrcDir(lang)}/node.rs`,
 			contents: nodeRs
 		},
-		recordsTs: {
-			path: `packages/${lang}/src/records.ts`,
-			contents: recordsTs(lang, support.records)
+		recordsInput: {
+			grammar: lang,
+			renderDir: renderModuleSrcDir(lang),
+			headerWords: RECORD_HEADER_WORDS,
+			records: [...support.records].map(([name, { words, places }]) => ({ name, words, places }))
 		},
 		helperSlotReads: structs.flatMap(helperSlotReadsOf)
 	};
@@ -1323,31 +1300,6 @@ function boundaryFieldsOf(slot: AssembledNonterminal, facts: BoundaryFacts): rea
 
 function delimitingOf(mode: string | undefined): BoundaryDelimiting {
 	return mode === 'mandatory' || mode === 'optional' ? mode : 'none';
-}
-
-function recordsTs(lang: GrammarName, records: ReadonlyMap<string, RecordLayout>): string {
-	const entries = [...records].map(([name, layout]) => {
-		const places = layout.places.map((place) => {
-			const at =
-				'count' in place
-					? `word: ${place.word}, count: true`
-					: 'bit' in place
-					? `word: ${place.word}, bit: ${place.bit}`
-					: `word: ${place.word}${place.run ? ', run: true' : ''}`;
-			return ` ${place.field}: { ${at} },`;
-		});
-		return `\t${name}: {${[` words: ${layout.words},`, ...places].join('')} },`;
-	});
-	return `${generatedHeader(lang)}
-//
-// Each node's record layout, as ${renderModuleSrcDir(lang)}/node.rs stamps it.
-
-export const RECORD_HEADER_WORDS = ${RECORD_HEADER_WORDS};
-
-export const records = {
-${entries.join('\n')}
-} as const;
-`;
 }
 
 interface ReadPrint {
