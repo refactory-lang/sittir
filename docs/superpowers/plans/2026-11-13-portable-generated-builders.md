@@ -453,7 +453,7 @@ The same check, a read printed as a literal and judged by the compiler, found th
 - [x] **Step 1: The failing tests.** `engine.build.file(engine.parse(source))` type-checks in python and typescript; and one type test per example above, at the narrow place and at the wide one.
 - [x] **Step 2: Implement** on the shared derivation, and regenerate.
 - [x] **Step 3: Prove the reads still fit their types:** over each corpus and the real files Task 6 used, every path and arm read at a slot is one the slot's type lists.
-- [ ] **Step 4: Three-way verification,** the type-check times against the baseline, and the PR with its API rows: each narrowed read type, before and after.
+- [x] **Step 4: Three-way verification,** the type-check times against the baseline, and the PR with its API rows: each narrowed read type, before and after.
 
 ## Follow-ups
 
