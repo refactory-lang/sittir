@@ -30,7 +30,7 @@ A part of a parsed file that nobody edited is **copied**: its source text stands
 Everything else is **written**: built nodes, and what an edit changed. There the options decide every gap.
 
 - **No builder takes layout, and a built node stores none.** What a caller puts beside a node with `$trivia`, a comment or a blank line, is content and is written.
-- **From the source, a written part keeps** its comments with their line breaks, the blank lines after an item of a list, and the source's choice where the grammar offers equal forms: a list's separator, its trailing comma ([section 10](#10-a-trailing-separator-only-when-broken) says when that one goes), a statement's `;`. It remembers no other gap.
+- **From the source, a written part keeps** its comments with their line breaks, the blank lines after an item of a list, and the source's choice where the grammar offers equal forms: a list's separator (the one most of its gaps had, written in all of them, since an item owns none: the user, 2026-11-21), its trailing comma ([section 10](#10-a-trailing-separator-only-when-broken) says when that one goes), a statement's `;`. It remembers no other gap.
 - **Some whitespace is content,** and no option reaches it: the inside of a string, a template, a regular expression or a comment, and the gaps between the tokens of a macro (the user, 2026-12-13: "Content, like string text").
 
 ## 2. Options

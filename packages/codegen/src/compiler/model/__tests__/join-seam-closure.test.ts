@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SeamClosure } from '../join-seams/closure.ts';
 import { ENTRY, SeamWalk } from '../join-seams/walk.ts';
+import { Witnesses } from '../join-seams/witnesses.ts';
 
 const STATES = 16;
 const SYMBOLS = 4;
@@ -35,20 +36,47 @@ function closureOf(prev: Readonly<Record<number, readonly (readonly [number, num
 
 describe('the end-prev of a cycle of through edges', () => {
 	it('holds every pair the cycle reaches, and a pair an edge resolves from its callee entry', () => {
-		const { closure, pair } = closureOf(
-			{ 1: [[4, 0]], 2: [[5, 0]], 3: [[ENTRY, 2], [7, 1]] },
-			[
-				{ from: 1, callee: 2 },
-				{ from: 2, callee: 1 },
-				{ from: 2, callee: 3, context: new Map([[9, 0]]) }
-			],
-			1
-		);
-		const reached = [pair(4, 0), pair(5, 0), pair(7, 1), pair(9, 2)];
-		const [seam] = closure.concreteSeams();
-		expect(new Set(seam!.pairs)).toEqual(new Set(reached));
-		expect(new Set(closure.endPrev(1))).toEqual(new Set(reached));
-		expect(new Set(closure.endPrev(2))).toEqual(new Set(reached));
-		expect(new Set(closure.endPrev(3))).toEqual(new Set([pair(ENTRY, 2), pair(7, 1)]));
+		const pairsAfter = (seamCallee: number): [number, number][] => {
+			const { closure } = closureOf(
+				{ 1: [[4, 0]], 2: [[5, 0]], 3: [[ENTRY, 2], [7, 1]] },
+				[
+					{ from: 1, callee: 2 },
+					{ from: 2, callee: 1 },
+					{ from: 2, callee: 3, context: new Map([[9, 0]]) }
+				],
+				seamCallee
+			);
+			const [seam] = closure.concreteSeams();
+			return [...seam!.pairs].map((pair): [number, number] => [closure.walk.sourceOfPair(pair), closure.walk.symbolOfPair(pair)]).sort(([a], [b]) => a - b);
+		};
+		const reached = [[4, 0], [5, 0], [7, 1], [9, 2]];
+		expect(pairsAfter(1)).toEqual(reached);
+		expect(pairsAfter(2)).toEqual(reached);
+		expect(pairsAfter(3)).toEqual([[7, 1]]);
+	});
+
+	it('gives two seams that share a scope the same pairs', () => {
+		const { closure, pair } = closureOf({ 1: [[4, 0]], 2: [[5, 0]] }, [{ from: 1, callee: 2 }], 1);
+		const [first] = closure.concreteSeams();
+		const [again] = closure.concreteSeams();
+		expect(new Set(first!.pairs)).toEqual(new Set([pair(4, 0), pair(5, 0)]));
+		expect(again!.pairs).toEqual(first!.pairs);
+	});
+});
+
+describe('the calls of a scope', () => {
+	it('keep the cheapest witness of each source and leave the entries they were given alone', () => {
+		const witnesses = new Witnesses();
+		const [dear, cheap] = [witnesses.withToken(0, 0, 5), witnesses.withToken(0, 0, 1)];
+		const walk = Object.create(SeamWalk.prototype) as SeamWalk;
+		Object.assign(walk, { witnesses, calls: new Map(), current: 8 });
+		const first = new Map([[1, dear], [2, cheap]]);
+		const second = new Map([[1, cheap], [2, dear], [3, dear]]);
+		walk['recordCall'](7, dear, first, 0);
+		walk['recordCall'](7, dear, second, 0);
+		walk['recordCall'](7, dear, new Map([[3, cheap]]), 0);
+		expect(walk.calls.get(7)!.get(8)!.lex).toEqual(new Map([[1, cheap], [2, cheap], [3, cheap]]));
+		expect(first).toEqual(new Map([[1, dear], [2, cheap]]));
+		expect(second).toEqual(new Map([[1, cheap], [2, dear], [3, dear]]));
 	});
 });

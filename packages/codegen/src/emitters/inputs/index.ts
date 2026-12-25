@@ -1,6 +1,7 @@
 import type { NodeRsEmitInput, RecordsEmitInput, RenderHashEmitInput } from './render-module.ts';
 import type { RenderOptionsEmitInput } from './render-options.ts';
 import type { PortableBuildTable } from '@sittir/model/portable-table';
+import type { GrammarBindingsEmitInput } from './grammar-bindings.ts';
 import type { GrammarShapeEmitInput } from './grammar-shape.ts';
 import type { KindsEmitInput } from './kinds.ts';
 import type { NativeCrateEmitInput, RenderModEmitInput } from './native-modules.ts';
@@ -49,6 +50,7 @@ export interface EmitInputs {
 	'src/ir.ts': TypesEmitInput;
 	'src/ir-strict.ts': TypesEmitInput;
 	'grammar-shape.ts': GrammarShapeEmitInput;
+	'grammar.bindings.ts': GrammarBindingsEmitInput;
 	'src/render/field_ids.rs': FieldIdsEmitInput;
 	'src/render/kind_ids.rs': KindIdsEmitInput;
 	'src/render/mod.rs': RenderModEmitInput;

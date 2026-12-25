@@ -523,7 +523,7 @@ May split into two PRs (objects and records, then raw) if the diff passes review
 
 **Status:** not started. It waits for two changes of sittir-engine-api, since both edit the same emitter: one-slot kinds inside a slot (`fix/one-slot-kinds-inside-a-slot`), then the follow-up that places a node no single kind of the slot takes, in the slot's declared default or in a list of one (issue 1556). It comes before Task 15.
 
-**Ruled** (the user, 2026-12-23): "I don't like using generated tables at run time", then, for this module, "Close it, generate code". The portable builders already follow the rule ("Nothing interprets a table at run time", `docs/superpowers/specs/2026-11-13-portable-generated-builders-design.md`). It replaces Task 13's **Tables** and Task 14's shared copy of the fixed helpers, which still read them.
+**Ruled** (the user, 2026-12-23): "I don't like using generated tables at run time", then, for this module, "Close it, generate code". The portable builders already follow the rule ([portable API spec, section 9](../specs/2026-12-25-portable-api-design.md#9-the-generated-code)). It replaces Task 13's **Tables** and Task 14's shared copy of the fixed helpers, which still read them.
 
 **Today.** A loose builder turns a value's kind id into a kind name and looks for the name in the slot's list. If it isn't there, a second table says which one-slot kind of the slot takes it. The builder is then found by name in a third. The generator knows each of these answers when it writes the call.
 
@@ -655,6 +655,8 @@ Done. The eight shapes hold the same tokens as before; the render writes a short
 **Out** (the user, 2026-12-10, "Leave it out"). The vocabulary generator's emitters seeded the vocabulary; the tool keeps writing and checking its 209 files as it does today (spec, Non-goals).
 
 ### Task 22b: The bindings modules
+
+**Status:** done, in its PR. The five files are formatted like every other generated module (ruled 2026-12-25): the builders break lines in other places than the old writer did, so the unformatted text could not stay byte-identical at any width. Old and new, both formatted, differ by one blank line after the imports, and all eight grammars regenerate with no change.
 
 The recipe, for `packages/<g>/grammar.bindings.ts` in go, java, python, rust and typescript (`packages/tools/src/inventory/index.ts::bindingsModule`, run by `sittir tool bindings-inventory --write`). Module key: `grammar.bindings.ts`. The tool calls `emitModule`, which this task exports from `packages/codegen/src/bindings/index.ts` (`@sittir/codegen/bindings`).
 - tree-sitter's CLI runs the file through `.sittir/grammar.js`, with Node stripping its types, so it keeps to erasable syntax. Byte-identical output already holds it there.

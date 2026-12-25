@@ -111,7 +111,7 @@ export async function bindingsModule(grammar: GrammarName): Promise<BindingsModu
 		model: input.model
 	});
 	await invoke('grammarDiagnostics', 'assertGatePasses', diagnostics, undefined);
-	return { text: printBindingsModule(bindings, grammarBindingsHash(grammar)), bindings, report };
+	return { text: await printBindingsModule(grammar, bindings, grammarBindingsHash(grammar)), bindings, report };
 }
 
 export async function generatedLayerFixpoint(grammar: GrammarName): Promise<readonly GrammarDiagnostic[]> {

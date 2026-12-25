@@ -2,7 +2,7 @@
 
 Status: approved by the maintainer (2026-11-10). Plan: `docs/superpowers/plans/2026-11-10-native-file-io-and-format-batch.md`.
 
-**Query amendment approved 2026-12-22.** The [query design](2026-10-08-one-query-evaluator.md) governs evaluation. The [native query plan](../plans/2026-12-22-native-queries.md) owns the query changes below, including guard updates. File I/O can ship independently.
+**Query amendment approved 2026-12-22.** The [queries spec](2026-12-25-queries-design.md#9-how-a-query-runs) governs evaluation. The [native query plan](../plans/2026-12-22-native-queries.md) owns the query changes below, including guard updates. File I/O can ship independently.
 
 **Formatting files on several threads,** `engine.applyStyle` and `engine.checkStyle`, is in the [formatting spec](2026-12-25-formatting-design.md#13-formatting-files).
 

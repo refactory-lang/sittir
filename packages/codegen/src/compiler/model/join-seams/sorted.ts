@@ -11,22 +11,6 @@ function indexIn(keys: Int32Array, key: number, from = 0, to = keys.length): num
 	return -1;
 }
 
-export class SortedSet implements Iterable<number> {
-	private readonly values: Int32Array;
-
-	constructor(source: Iterable<number>) {
-		this.values = Int32Array.from(source).sort();
-	}
-
-	has(value: number): boolean {
-		return indexIn(this.values, value) !== -1;
-	}
-
-	[Symbol.iterator](): Iterator<number> {
-		return this.values.values();
-	}
-}
-
 export class SortedRows {
 	private readonly starts = new Map<number, number>();
 	private readonly ends = new Map<number, number>();
