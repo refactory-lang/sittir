@@ -406,7 +406,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
                 text_refs,
                 ..SideRecord::default()
             };
-            let own = encoded(&SideRecord::of_read(parsed.source, sittir_core::arena::read_breaks_lf(arena, parsed.read).expect("the read's line breaks"))).len() as u64;
+            let own = encoded(&SideRecord::of_read(parsed.source, sittir_core::arena::read_breaks(arena, parsed.read).expect("the source's line breaks"))).len() as u64;
             let spans = encoded(&spans_and_starts).len() as u64;
             tally.read_sides.add(own + spans);
             allocated(&mut tally, read, own);

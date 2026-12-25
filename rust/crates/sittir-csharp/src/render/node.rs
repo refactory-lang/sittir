@@ -35009,7 +35009,7 @@ fn prepare_string_literal<N: StringLiteralPrepare + ?Sized>(node: &mut N, overla
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::STRING_LITERAL_CONTENT, text, words = 2, fields = StringLiteralContentFields, prepare = StringLiteralContentPrepare, view = StringLiteralContentNodeRecord, prepare_fn = prepare_string_literal_content)]
+#[node(kind = kind::STRING_LITERAL_CONTENT, text, swallows_cr, words = 2, fields = StringLiteralContentFields, prepare = StringLiteralContentPrepare, view = StringLiteralContentNodeRecord, prepare_fn = prepare_string_literal_content)]
 pub struct StringLiteralContentNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -36842,7 +36842,7 @@ fn prepare_preproc_elif_in_attribute_list<N: PreprocElifInAttributeListPrepare +
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PREPROC_ARG, text, words = 2, fields = PreprocArgFields, prepare = PreprocArgPrepare, view = PreprocArgNodeRecord, prepare_fn = prepare_preproc_arg)]
+#[node(kind = kind::PREPROC_ARG, text, swallows_cr, words = 2, fields = PreprocArgFields, prepare = PreprocArgPrepare, view = PreprocArgNodeRecord, prepare_fn = prepare_preproc_arg)]
 pub struct PreprocArgNode {
     #[wire(key = "$_layout")]
     #[layout]

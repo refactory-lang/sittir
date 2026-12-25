@@ -723,7 +723,7 @@ macro_rules! napi_engine {
                     $render_parts(node, &ctx).map(|(_, canonical)| canonical)
                 })
                 .map_err(|e| ::napi::Error::from_reason(format!("render_node failed: {e}")))?;
-                Ok($crate::boundary::RenderedText($crate::line_endings::spell(canonical, &table.newline)))
+                Ok($crate::boundary::RenderedText(canonical))
             })
         }
 
@@ -760,7 +760,7 @@ macro_rules! napi_engine {
                     $render_parts($crate::SlotValue::Coord(coord.with_changed($crate::slot::ChangedEdges { leading, trailing })), &ctx).map(|(_, canonical)| canonical).map_err(|e| e.to_string())
                 })
                 .map_err(|e| ::napi::Error::from_reason(format!("render_at failed: {e}")))?;
-                Ok($crate::boundary::RenderedText($crate::line_endings::spell(canonical, &table.newline)))
+                Ok($crate::boundary::RenderedText(canonical))
             })
         }
 
@@ -1041,7 +1041,7 @@ macro_rules! napi_engine {
             /// arena alone (`Engine::render_at`), with the sides `owner`
             /// holds: the engine that built the arena, which its records'
             /// side writes went to. Its options are `options` over this
-            /// engine's. Its line endings are spelled. `read` is the read the
+            /// engine's; its layout's line breaks take their newline. `read` is the read the
             /// record's route starts at (`RouteRead`). Refuses an address
             /// naming no record its words admit, a read that did not write
             /// the record (`refuse_other_read`), a `source` no read wrote,
@@ -1059,7 +1059,7 @@ macro_rules! napi_engine {
                 let canonical = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| owner.render_at(built, at, changed, &table, false, $crate::napi_engine::admit_entry::<$grammar>)))
                     .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "arena_render panicked")))?
                     .map_err(|e| ::napi::Error::from_reason(format!("arena_render failed: {e}")))?;
-                Ok($crate::boundary::RenderedText($crate::line_endings::spell(canonical, &table.newline)))
+                Ok($crate::boundary::RenderedText(canonical))
             }
 
             /// Runs `f` on the node the key `node` names (`NodeId::key`) in
@@ -1107,7 +1107,7 @@ macro_rules! napi_engine {
                     let canonical = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| engine.render_at(&built, $crate::arena::Address(name.address()), changed, &table, templates == Some(true), $crate::napi_engine::admit_entry::<$grammar>)))
                         .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "render_at panicked")))?
                         .map_err(|e| ::napi::Error::from_reason(format!("render_at failed: {e}")))?;
-                    return Ok($crate::boundary::RenderedText($crate::line_endings::spell(canonical, &table.newline)));
+                    return Ok($crate::boundary::RenderedText(canonical));
                 }
                 let trees = $crate::engine::SourceRecords::new(&engine, &built, $crate::napi_engine::admit_entry::<$grammar>);
                 let read = $crate::engine::ReadSources::over(&trees);
@@ -1119,7 +1119,7 @@ macro_rules! napi_engine {
                 let ctx = $crate::prepare::RenderContext::new(&table, sources);
                 let canonical = <$grammar as $crate::arena::RecordGrammar>::render_source(engine.grammar(), at, &ctx)
                     .map_err(|e| ::napi::Error::from_reason(format!("render_at failed: {e}")))?;
-                Ok($crate::boundary::RenderedText($crate::line_endings::spell(canonical, &table.newline)))
+                Ok($crate::boundary::RenderedText(canonical))
             }
 
             /// `snapshotLayouts` for the node a read left that the key
@@ -1346,7 +1346,7 @@ macro_rules! napi_engine {
                             .map_err(|e| ::napi::Error::from_reason(format!("render_built_leaf failed: {e}")))
                     })
                 };
-                Ok($crate::boundary::RenderedText($crate::line_endings::spell(canonical?, &table.newline)))
+                Ok($crate::boundary::RenderedText(canonical?))
             }
 
             /// `render_built_leaf`'s text written to `path`
@@ -2330,8 +2330,8 @@ where
         std::ptr::addr_eq(self.table(one), self.table(other)) && self.table(one).same_source(one, other)
     }
 
-    fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.table(at).breaks_spelled_lf(at)
+    fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
+        self.table(at).breaks_spelled(at)
     }
 
     fn kind_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::KindId> {
@@ -2344,6 +2344,10 @@ where
 
     fn line_starts_inside_tokens(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
         self.table(at).line_starts_inside_tokens(at)
+    }
+
+    fn token_breaks(&self, at: crate::slot::NodeIdOrCoordinate<'_>, layout: &dyn Fn(crate::types::KindId) -> bool) -> Vec<u32> {
+        self.table(at).token_breaks(at, layout)
     }
 
     fn list_delimiter(&self, at: crate::slot::NodeIdOrCoordinate<'_>, kind: crate::types::KindId) -> Option<crate::types::Delimiter> {

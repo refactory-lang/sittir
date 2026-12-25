@@ -430,6 +430,42 @@ fn line_starts_agree_from_the_stamped_bit() {
     every_grammar!(check);
 }
 
+/// The line breaks that are bytes of a token under each node of `source`, as
+/// its tree and its records answer them (`SourceTable::token_breaks`), the
+/// kinds whose text ends in layout read from the grammar's options
+/// (`KindFlags::LAYOUT_BREAKS`); how many nodes held one.
+fn token_breaks_agree<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions, source: &str) -> usize {
+    use sittir_core::options::KindFlags;
+    let resolved = options();
+    let layout = |kind: KindId| resolved.kind_has(kind, KindFlags::LAYOUT_BREAKS);
+    let mut held_breaks = 0;
+    over_tree_and_records::<G, N>(grammar, options, source, |tree, records| {
+        let (whole, held, ctx) = (tree.seating(), records.seating(), tree.read_ctx());
+        for (same, kid) in same_nodes::<G, _>(tree, records) {
+            let Some(id) = records.node_names().and_then(|names| names.name(kid.index)) else { continue };
+            let coordinate = ctx.coordinate_of(&same);
+            let breaks = whole.token_breaks((&coordinate).into(), &layout);
+            assert_eq!(breaks, held.token_breaks(NodeIdOrCoordinate::of(id), &layout), "{name} {source:?}: at {kid:?}");
+            held_breaks += usize::from(!breaks.is_empty());
+        }
+    });
+    held_breaks
+}
+
+#[test]
+fn breaks_inside_tokens_agree_in_both_storages() {
+    fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) {
+        let sources = read_fixtures(name).into_iter().flat_map(|source| {
+            let crlf = source.replace('\n', "\r\n");
+            let broken_off = crlf[..crlf.floor_char_boundary(crlf.len() * 2 / 3)].to_owned();
+            [crlf, broken_off]
+        });
+        let held: usize = sources.map(|source| token_breaks_agree::<G, N>(name, grammar, options, &source)).sum();
+        eprintln!("{name}: {held} nodes hold a line break inside a token, alike in both storages");
+    }
+    every_grammar!(check);
+}
+
 /// The lines of `source` that start inside a token, as its tree and its
 /// records both answer for its root.
 fn lines_inside_tokens<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> Vec<&str> {

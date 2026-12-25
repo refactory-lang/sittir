@@ -317,8 +317,13 @@ impl TriviaText {
     /// Write an entry of `kind` with `text` and no adjacency, as a built
     /// entry renders: an `ERROR` as its text between the seams the options
     /// write beside it, its last token joining what follows; any other
-    /// between its kind's edges, holding the line end its kind leaves.
+    /// between its kind's edges, holding the line end its kind leaves. Such
+    /// an entry's text ends its line, so the line breaks that end it are
+    /// layout (`RenderSink::layout_text_bytes`), and an `ERROR`'s are its own.
+    /// A `\r` that ends the text of either belongs to the break after it
+    /// (`line_endings::without_swallowed_cr`).
     pub(crate) fn write(kind: KindId, text: &[u8], w: &mut dyn RenderSink) -> RenderResult {
+        let text = crate::line_endings::without_swallowed_cr(text);
         if kind == KindId::ERROR {
             if !text.is_empty() {
                 w.join_arm(crate::render::JoinArm::NEXT);
@@ -326,7 +331,7 @@ impl TriviaText {
             return w.text(text);
         }
         w.edge(kind, Side::Before, None);
-        w.text(text)?;
+        w.layout_text(text)?;
         w.edge(kind, Side::After, None);
         w.end_line_after(kind);
         Ok(())
@@ -336,7 +341,8 @@ impl TriviaText {
 impl Render for TriviaText {
     fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
         if self.verbatim() {
-            return w.verbatim(self.before.as_deref().map(str::as_bytes), self.text.as_bytes(), self.after.as_deref().map(str::as_bytes));
+            let text = crate::line_endings::without_swallowed_cr(self.text.as_bytes());
+            return w.with_swallow_cr(self.kind != KindId::ERROR, |w| w.verbatim(self.before.as_deref().map(str::as_bytes), text, self.after.as_deref().map(str::as_bytes)));
         }
         Self::write(self.kind, self.text.as_bytes(), w)
     }
@@ -608,19 +614,20 @@ impl FramedTrivia for ThroughTemplate {
 /// through its template, whose seams an inner side's are.
 ///
 /// `line` is where the node whose side it is starts, whose line a line the
-/// writer breaks inside the hole indents to; `ends_in` the kind that node's
-/// bytes end in, where the text before a trailing side's hole is that
-/// kind's. `node` names that node, and `from` the first node of its line
-/// within the sliced node when that is another node: a line the writer
-/// breaks inside the hole indents one unit more for each level the
-/// templates from `from` down to `node` open.
+/// writer breaks inside the hole indents to; `after_node` whether the text
+/// before the hole is that node's, so the line end it holds is kept
+/// (`RenderSink::end_lines_after`): a trailing side's, save a unit's, whose
+/// hole follows the unit's own text. `node` names that node, and `from` the
+/// first node of its line within the sliced node when that is another node:
+/// a line the writer breaks inside the hole indents one unit more for each
+/// level the templates from `from` down to `node` open.
 #[derive(Debug)]
 pub struct Hole {
     pub range: std::ops::Range<u32>,
     pub side: crate::trivia_table::TriviaSide,
     pub fill: Box<dyn FramedTrivia>,
     pub line: u32,
-    pub ends_in: Option<KindId>,
+    pub after_node: bool,
     pub node: crate::slot::NodeIdOrOwnedCoordinate,
     pub from: Option<crate::slot::NodeIdOrOwnedCoordinate>,
 }

@@ -24,6 +24,7 @@ import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';
 import { canonicalSeparatedListField, fieldTypeComponents, slotDropKindIds } from './shared.ts';
 import { isTextLeaf } from '../compiler/model/shared.ts';
+import { carriageReturnKinds } from '../compiler/model/trivia.ts';
 import { affixedInterior } from './interior.ts';
 import { interiorOf } from '../compiler/model/interior.ts';
 import { ruleListParts } from '../dsl/rule-patterns.ts';
@@ -312,7 +313,8 @@ export function nodeArgs(
 	].join(', ');
 	if (isTextLeaf(node)) {
 		const fixed = kindIdText(node);
-		return fixed === undefined ? `${kind}, text` : `${kind}, text = ${rustStringLiteral(fixed)}`;
+		if (fixed !== undefined) return `${kind}, text = ${rustStringLiteral(fixed)}`;
+		return carriageReturnKinds(ctx.nodeMap).has(node.kind) ? `${kind}, text, swallows_cr` : `${kind}, text`;
 	}
 	const interior = interiorOf(node);
 	if (interior !== undefined) {

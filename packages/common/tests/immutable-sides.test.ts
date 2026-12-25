@@ -198,7 +198,7 @@ describe('a comment of a read that is placed on another node or carried by an ed
 			const made = [placed(engine, commentOf(from)), from.$with.name(engine.build.identifier('h'))];
 			const printed = made.map(String);
 			engine.release(root);
-			expect(printed[1]).toBe(`${text.replaceAll('\r', '')}\nfn h() {}`);
+			expect(printed[1]).toBe(`${text.replace(/\r$/, '')}\nfn h() {}`);
 			expect([made.map((node) => read(commentOf(node))), made.map(String)]).toEqual([[was, was], printed]);
 		});
 

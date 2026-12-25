@@ -180,8 +180,8 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
 pub trait RecordGrammar: EngineGrammar<Trivia: super::WriteCell<<Self as EngineGrammar>::Trivia>> {
     /// Renders the record `root` names, prepared into a fresh overlay over
     /// the parsed trees' arenas `trees`, the built arena `built` and the
-    /// store of written sides `store`, and answers its text before its line
-    /// endings are spelled.
+    /// store of written sides `store`, and answers its text, its layout
+    /// spelled with the newline of `ctx`'s options.
     ///
     /// # Errors
     ///
@@ -200,8 +200,8 @@ pub trait RecordGrammar: EngineGrammar<Trivia: super::WriteCell<<Self as EngineG
     fn render_entry(self, root: CellAt, reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<Self::Trivia>, ctx: &RenderContext<'_>, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult;
 
     /// Renders the node a read left that `at` names as a render root, its
-    /// source bytes between its kind's edges, and answers its text before
-    /// its line endings are spelled.
+    /// source bytes between its kind's edges, and answers its text, as
+    /// `render_record` does.
     ///
     /// # Errors
     ///

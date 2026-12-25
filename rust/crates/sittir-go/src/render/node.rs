@@ -15511,7 +15511,7 @@ fn prepare_raw_string_literal_content<N: RawStringLiteralContentPrepare + ?Sized
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_INTERPRETED_STRING_LITERAL_CONTENT, text, words = 2, fields = InterpretedStringLiteralContentFields, prepare = InterpretedStringLiteralContentPrepare, view = InterpretedStringLiteralContentNodeRecord, prepare_fn = prepare_interpreted_string_literal_content)]
+#[node(kind = kind::_INTERPRETED_STRING_LITERAL_CONTENT, text, swallows_cr, words = 2, fields = InterpretedStringLiteralContentFields, prepare = InterpretedStringLiteralContentPrepare, view = InterpretedStringLiteralContentNodeRecord, prepare_fn = prepare_interpreted_string_literal_content)]
 pub struct InterpretedStringLiteralContentNode {
     #[wire(key = "$_layout")]
     #[layout]

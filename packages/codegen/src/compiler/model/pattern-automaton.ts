@@ -469,6 +469,49 @@ export function endsWithLineBreak(dfa: PatternDfa, breaks: CharSet): boolean {
 	return into.length > 0 && into.every((edge) => breaks.covers(edge.set));
 }
 
+export function breaksStandAlone(dfa: PatternDfa, breaks: CharSet): boolean {
+	const live = coaccessible(dfa);
+	const seen = new Set<string>();
+	const stack: (readonly [at: number, broken: boolean, other: boolean])[] = [[0, false, false]];
+	let alone = false;
+	while (stack.length > 0) {
+		const [at, broken, other] = stack.pop()!;
+		if (broken && other) return false;
+		const key = `${at} ${broken} ${other}`;
+		if (seen.has(key)) continue;
+		seen.add(key);
+		alone ||= broken && dfa.states[at]!.accepting;
+		for (const { set, to } of dfa.states[at]!.edges) {
+			if (!live.has(to)) continue;
+			if (set.meets(breaks)) stack.push([to, true, other]);
+			if (!breaks.covers(set)) stack.push([to, broken, true]);
+		}
+	}
+	return alone;
+}
+
+export interface CarriageReturns {
+	readonly swallowed: boolean;
+	readonly held: boolean;
+}
+
+export function carriageReturnsOf(dfa: PatternDfa): CarriageReturns {
+	const live = coaccessible(dfa);
+	const taken = (at: number, char: string): number | undefined => {
+		const to = readFrom(dfa, at, char);
+		return to !== undefined && live.has(to) ? to : undefined;
+	};
+	const takesLineFeed = (at: number): boolean => taken(at, '\n') !== undefined;
+	const beforeSplit = [...reachableFrom(dfa, [0], () => true)].filter((at) => {
+		const after = taken(at, '\r');
+		return after !== undefined && dfa.states[after]!.accepting && !takesLineFeed(after);
+	});
+	return {
+		swallowed: beforeSplit.some((at) => dfa.states[at]!.accepting && !takesLineFeed(at)),
+		held: beforeSplit.some(takesLineFeed)
+	};
+}
+
 export function admitsInside(dfa: PatternDfa, literal: string): boolean {
 	const live = coaccessible(dfa);
 	return [...reachableFrom(dfa, [0], () => true)].some((start) => {

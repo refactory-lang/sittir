@@ -34,7 +34,7 @@ export const _leafRe_buildRegexFlags = /^(?:(?:[a-z]+))$/u;
 export const _leafRe_buildIdentifier =
 	/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u;
 export const _leafRe_buildNumberDecimal = /^(?:(?:[0-9](_?[0-9])*))$/u;
-export const _leafRe_buildHtmlComment = /^(?:(?:<!--[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]*?-->))$/u;
+export const _leafRe_buildHtmlComment = /^(?:(?:(<!--|-->)[^\n\u2028\u2029]*))$/u;
 export const _leafRe_buildJsxText = /^(?:(?:[^{}<>]+))$/u;
 export const _leafRe_buildTemplateChars = /^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u;
 export const _slotRe_buildHashBangLine_content = /^(?:[^\x0A]*)$/u;

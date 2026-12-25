@@ -29,6 +29,10 @@ pub struct KindAttrs {
     /// it reads as when its span is empty or its tokens do not tile it.
     #[allow(clippy::option_option, reason = "the attribute's three spellings: absent, bare `text`, and `text = \"…\"`")]
     pub text: Option<Option<LitStr>>,
+    /// `swallows_cr`, beside `text`: the leaf's text takes the `\r` of a
+    /// `\r\n` after it, which a built holder writes with the line break
+    /// (`options::KindFlags::SWALLOWS_CR`).
+    pub swallows_cr: bool,
     pub interior: Option<LitStr>,
     /// `affixes = ("open", "close")`, beside `interior`: the interior is its
     /// one capture between these fixed texts, so a matching text's capture
@@ -329,6 +333,7 @@ pub fn kind_attrs(attrs: &[Attribute]) -> syn::Result<KindAttrs> {
                 "shown_as" => out.shown_as = paths(meta.value()?)?,
                 "content_list" => out.content_list = true,
                 "text" => out.text = Some(if meta.input.peek(Token![=]) { Some(meta.value()?.parse()?) } else { None }),
+                "swallows_cr" => out.swallows_cr = true,
                 "interior" => out.interior = Some(meta.value()?.parse()?),
                 "affixes" => out.affixes = Some(affixes(meta.value()?)?),
                 "scanned" => out.scanned = true,

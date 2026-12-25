@@ -33982,7 +33982,7 @@ fn prepare_match_arm_block<N: MatchArmBlockPrepare + ?Sized>(node: &mut N, overl
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LINE_COMMENT_EXTRA_SLASHES, text, words = 2, fields = LineCommentExtraSlashesFields, prepare = LineCommentExtraSlashesPrepare, view = LineCommentExtraSlashesNodeRecord, prepare_fn = prepare_line_comment_extra_slashes)]
+#[node(kind = kind::LINE_COMMENT_EXTRA_SLASHES, text, swallows_cr, words = 2, fields = LineCommentExtraSlashesFields, prepare = LineCommentExtraSlashesPrepare, view = LineCommentExtraSlashesNodeRecord, prepare_fn = prepare_line_comment_extra_slashes)]
 pub struct LineCommentExtraSlashesNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -34201,7 +34201,7 @@ fn prepare_line_comment_doc_inner<N: LineCommentDocInnerPrepare + ?Sized>(node: 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LINE_COMMENT_REGULAR, text, words = 2, fields = LineCommentRegularFields, prepare = LineCommentRegularPrepare, view = LineCommentRegularNodeRecord, prepare_fn = prepare_line_comment_regular)]
+#[node(kind = kind::LINE_COMMENT_REGULAR, text, swallows_cr, words = 2, fields = LineCommentRegularFields, prepare = LineCommentRegularPrepare, view = LineCommentRegularNodeRecord, prepare_fn = prepare_line_comment_regular)]
 pub struct LineCommentRegularNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -37360,7 +37360,7 @@ impl ::sittir_core::delimiters::DelimiterToken for RawStringLiteralEndNodeRecord
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_DOC_COMMENT, text, words = 2, fields = DocCommentFields, prepare = DocCommentPrepare, view = DocCommentNodeRecord, prepare_fn = prepare_doc_comment)]
+#[node(kind = kind::_DOC_COMMENT, text, swallows_cr, words = 2, fields = DocCommentFields, prepare = DocCommentPrepare, view = DocCommentNodeRecord, prepare_fn = prepare_doc_comment)]
 pub struct DocCommentNode {
     #[wire(key = "$_layout")]
     #[layout]

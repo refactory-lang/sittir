@@ -70,6 +70,15 @@ impl Kid {
         self.extra || self.error()
     }
 
+    /// Whether the run of line breaks that ends the node's text is layout:
+    /// an extra's ends its line, as does the text of a kind `layout` names
+    /// (`options::KindFlags::LAYOUT_BREAKS`), asked of the symbol that parsed
+    /// it, whose pattern the text fits, whatever kind it is shown as. An
+    /// `ERROR` with no node in it keeps every byte.
+    pub(crate) fn ends_in_layout(&self, layout: &dyn Fn(KindId) -> bool) -> bool {
+        !self.error() && (self.extra || layout(self.grammar))
+    }
+
     /// Whether the node is a leaf: no entry, and no node under it, read from
     /// its count, so a node met with none (count 0) is never one here: its
     /// backer answers whether it has children (`Nodes::has_children`).

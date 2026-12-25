@@ -223,7 +223,7 @@ export declare function arenaRelease(engine: object, batch: Float64Array): Array
  * r" arena alone (`Engine::render_at`), with the sides `owner`
  * r" holds: the engine that built the arena, which its records'
  * r" side writes went to. Its options are `options` over this
- * r" engine's. Its line endings are spelled. `read` is the read the
+ * r" engine's; its layout's line breaks take their newline. `read` is the read the
  * r" record's route starts at (`RouteRead`). Refuses an address
  * r" naming no record its words admit, a read that did not write
  * r" the record (`refuse_other_read`), a `source` no read wrote,

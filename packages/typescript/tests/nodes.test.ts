@@ -5087,10 +5087,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('html_comment', () => {
 		it('factory produces correct type', () => {
-			const node = ir.htmlComment('<!-- ?-->');
+			const node = ir.htmlComment('<!--a');
 			expect(node.$type).toBe(TSKindId.HtmlComment);
 			expectBuiltNode(node);
-			expect(node.$text()).toBe('<!-- ?-->');
+			expect(node.$text()).toBe('<!--a');
 		});
 	});
 

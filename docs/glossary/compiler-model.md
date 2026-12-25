@@ -3305,7 +3305,7 @@ seams, exactly as a text leaf does.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::lineTerminatedKinds`
 
-The kinds whose text ends only at a line break (`lineTerminated`) and that are not the end of another such kind: the outermost of each chain of line-ending kinds. A kind reached through the end edge (`lineEnds`) of a line-terminated kind is its tail, so the break belongs after the enclosing kind, not twice. rust `line_comment` is in the set and its `line_comment_regular`, `line_comment_doc_*`, `line_comment_extra_slashes` and `doc_comment` tails are not; typescript has `comment_line` and `hash_bang_line`; python and scm have `comment`. Trivia and non-trivia kinds are one set: a `hash_bang_line` ends its line exactly as a comment does. Memoised per node map.
+The kinds whose text ends only at a line break (`lineTerminated`) and that are not the end of another such kind: the outermost of each chain of line-ending kinds. A kind reached through the end edge (`lineEnds`) of a line-terminated kind is its tail, so the break belongs after the enclosing kind, not twice. rust `line_comment` is in the set and its `line_comment_regular`, `line_comment_doc_*`, `line_comment_extra_slashes` and `doc_comment` tails are not; typescript has `comment_line`, `hash_bang_line` and `html_comment`; python and scm have `comment`. Trivia and non-trivia kinds are one set: a `hash_bang_line` ends its line exactly as a comment does. Memoised per node map.
 
 Such a kind's after edge admits only the line-breaking arms and defaults to the narrowest of them. Anything written after it on its row would be read as its text.
 
@@ -4396,7 +4396,7 @@ The runtime's reading of loose whitespace text: `run`, the lexical-extras regex,
 
 ### `packages/codegen/src/compiler/model/trivia.ts::lineTerminated`
 
-Whether a kind's text always ends its line, so the next token must start on a new line: `true` when every arm ends in an open pattern (`lineEnds`, with symbol arms resolved through the node map), `false` when any arm ends in a literal, a closed pattern or nothing, and `undefined` when an arm ends in a kind with no rule to read. An external token is read through its render-only rule. Examples: rust `line_comment` reaches `_line_doc_content` (`.*\n?`) through its doc arms and is true; block comments, typescript `html_comment` and both python line continuations are false. Memoised per node map and kind. An undetermined trivia kind is the `trivia-line-end-undetermined` grammar diagnostic.
+Whether a kind's text always ends its line, so the next token must start on a new line: `true` when every arm ends in an open pattern (`lineEnds`, with symbol arms resolved through the node map), `false` when any arm ends in a literal, a closed pattern or nothing, and `undefined` when an arm ends in a kind with no rule to read. An external token is read through its render-only rule. Examples: rust `line_comment` reaches `_line_doc_content` (`.*\n?`) through its doc arms and is true, and so is typescript's `html_comment`, which its scanner reads to the end of the line whether or not a `-->` closes it. Block comments and both python line continuations are false. Memoised per node map and kind. An undetermined trivia kind is the `trivia-line-end-undetermined` grammar diagnostic.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::lineBreakTerminated`
 
@@ -4879,6 +4879,29 @@ content and is never one.
 
 The trivia kinds that are a line continuation. A kind is one when its default arm is a pattern whose every text ends at a line break (`endsWithLineBreak`) and cannot be all space (`requiresNonSpace`), and then every arm of that kind is one: python's `line_continuation` is layout in both arms, `newline` (`\` then a line break) and `nul` (`\` then NUL). Both facts are read off the pattern's automaton, so no kind name or text is matched. Whitespace trivia is merged into its gap as a seam; a continuation is the same kind of fact (layout the source carried between two tokens) with a backslash in it, so the render module answers its text as a seam too; the writer then extends the held trivia seam with it (several continuations in a row, or one after a space entry, keep all of their text), and a root edge leaves a held continuation standing since it already ends the line. Without that, an own-line trailing entry was joined by a line break written before its backslash, which ended the statement.
 
+### `packages/codegen/src/compiler/model/trivia.ts::isLineBreakText`
+
+Whether a text is line breaks and nothing else: one or more characters, each one that the grammar's line endings break a line with (`lineEndingsOf(nodeMap).breaks`). `kindFlagsOf` asks it of a kind entry's literal too: java's `_line_terminator`, the `"\n"` after a text block's opening delimiter, has no node of its own in the node map and is known only by its entry's literal.
+
+### `packages/codegen/src/compiler/model/trivia.ts::layoutBreakKinds`
+
+The kinds whose text ends in layout: the run of line breaks that ends it takes the newline option, where any other line break in a token or a comment keeps its bytes.
+
+- the layout trivia kinds (`layoutTriviaKinds`), python's `newline` token among them;
+- a token each of whose texts is line breaks or holds none, read off its pattern's automaton (`breaksStandAlone`) or an enum's values: go's statement terminator `source_file_text` and its `import_spec_list_arm` (`\n+`, `;` or the end of the file), C#'s `preproc_if_text2`. A character class that holds line breaks among other characters is content, so regex's `class_character` is none;
+- a token whose own last piece is a literal line break (`endTerminals`), which its render body writes as a seam: rust's `shebang`. An immediate token continues the token before it, so its break is content: python's `escape_sequence_line_break` stands inside a string;
+- a kind whose text ends only at a line break (`lineTerminated`), at any level: a line comment and each part of it that runs to the end of the line. The break that ends such a text is its line's, whether it is the `\r` the text swallows of the `\r\n` after it or the break rust's doc comment content ends with. A lone `\r` further inside is a byte of the comment.
+
+An entry of a side ends in layout whatever its kind, which the engine knows from its place (`Kid::ends_in_layout`, `TriviaText::write`): C#'s directives are extras of several tokens, the last one their line's break. The fact is stamped once, as `KindFlags::LAYOUT_BREAKS` (`kindFlagsOf`). The writer never reads it from a text. Cached per node map.
+
+### `packages/codegen/src/compiler/model/trivia.ts::carriageReturnKinds`
+
+The kinds whose text can take the `\r` of a `\r\n` that is no part of it: a line-terminated kind (`lineTerminated`), at any level, and a token whose pattern stops at a line feed and not at the carriage return before it (`carriageReturnsOf`), such as C#'s `preproc_arg` or the string contents of C#, go and scm, which hold no `\n`. A `\r` that ends such a text, with a `\n` after it in the source, belongs to the line break after the text, so a slice of the text leaves it to that break.
+
+A token that takes either character there keeps its `\r`, as an escape does. A pattern can have places of both sorts. Then the kind's own place decides: inside an extra (`triviaInterior`) the break is the line's, and anywhere else the character stays. C#'s `preproc_arg` is the one such pattern, since its `/` takes any character but `*` after it.
+
+The fact is stamped once, as `KindFlags::SWALLOWS_CR` (`kindFlagsOf`). Cached per node map.
+
 ### `packages/codegen/src/compiler/model/trivia.ts::innerRegions`
 
 The slots inside each kind's inner gap, keyed by kind id: the `slots` of its `innerSite`, sorted by kind id. Emitted as `TriviaFacts.innerRegions` (`emitTriviaFacts`). A built node is empty when nothing that owns sides is stored there (`storesNothingIn`), the stored counterpart of the parsed rule that no child holds sides. So a slot outside the gap, such as a terminator after the closing brace, never makes a node non-empty. `inner-region-parity.test.ts` holds the two rules to the same answer over every corpus.
@@ -4890,6 +4913,18 @@ What the inner-side facts read (`innerKinds`, `innerRegions`, `emptyForms`, and 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::endsWithLineBreak`
 
 Whether every text the pattern accepts ends with a line terminator: the start state does not accept and every edge into an accepting state is in `breaks`, the grammar's line-break characters. An accepting state may have edges out (`(?:x\n)+`): it is only entered by a line terminator, so every accepted text still ends in one.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::breaksStandAlone`
+
+Whether each text the pattern accepts is line breaks or holds none, `breaks` the grammar's line-break characters, and at least one text is line breaks: `\n+`, `(?:\n+)|;|\0`, and a class of single characters that has a line break among them. False for a pattern that accepts a line break beside another character (`\\\r?\n`). `layoutBreakKinds` asks it of a token's pattern.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::CarriageReturns`
+
+What a pattern does with a `\r` where its text can stop before the `\n` after it (`carriageReturnsOf`): `swallowed`, that a text that could end takes it and takes no `\n` there; `held`, that a text takes a `\n` there too.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::carriageReturnsOf`
+
+How the pattern takes a `\r` where its text can stop between it and a `\n`: the state after the `\r` accepts and takes no `\n`. Where the state before it accepts and takes no `\n` either, the `\r` is swallowed: in a source that spells its line breaks `\n` the same text ends there (`//[^\n]*`). Where that state takes a `\n` too, the `\r` is held: the character is the token's own, whichever it is (`\\[^xu]`). A state that neither accepts nor takes a `\n` tells neither (`\\.`). `carriageReturnKinds` reads both answers.
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::requiresNonSpace`
 

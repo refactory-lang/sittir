@@ -1214,7 +1214,7 @@ pub(super) mod tests {
         use crate::arena::ParsedWriter;
         let source = arena.intern(text).expect("a source");
         let mut writer = ParsedWriter::new(arena);
-        let read = writer.open_read(source, true).expect("its side record");
+        let read = writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
         let len = u32::try_from(text.len()).expect("a length");
         let written = (0..refs).map(|n| writer.text_ref(&slice(source, n % len)).expect("a TextRef")).collect();
         writer.chunks_mut().hold(read).expect("a holder of the read");
@@ -1258,7 +1258,7 @@ pub(super) mod tests {
         let source = arena.intern(&long).expect("a source");
         let short = arena.intern("alpha").expect("another text, its count its caller's");
         let mut writer = ParsedWriter::new(&mut arena);
-        let read = writer.open_read(source, true).expect("its side record");
+        let read = writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
         let refs = [
             TextRef::Whole { kind: LEAF, entry: short },
             TextRef::Slice { kind: LEAF, entry: short, offset: 1, len: 2 },
@@ -1328,7 +1328,7 @@ pub(super) mod tests {
         let mut arena = ArenaChunks::new(shape);
         let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
-        let read = writer.open_read(source, true).expect("its side record");
+        let read = writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
         let written = writer.text_ref(&slice(source, 0)).expect("a TextRef");
         let side = SideRecord { read: Some(read), ..SideRecord::default() }.write_in(&mut writer).expect("the root's side record");
         writer.names_read();
@@ -1347,7 +1347,7 @@ pub(super) mod tests {
         let mut arena = ArenaChunks::new(shape);
         let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
-        writer.open_read(source, true).expect("its side record");
+        writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
         let written = writer.text_ref(&slice(source, 0)).expect("a TextRef");
         writer.abandon(source).expect("abandoned");
         assert!(arena.freed(written.chunk()) && arena.freed(source.chunk()));
@@ -1368,7 +1368,7 @@ pub(super) mod tests {
         let mut arena = ArenaChunks::new(shape);
         let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
-        let read = writer.open_read(source, true).expect("its side record");
+        let read = writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
         let written = writer.text_ref(&slice(source, 0)).expect("a TextRef");
         let (_, used) = writer.chunks_mut().reads.expect("the read's open records chunk");
         writer.alloc(CHUNK_WORDS - used).expect("the rest of the read's records chunk");
@@ -1384,7 +1384,7 @@ pub(super) mod tests {
         let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
         assert_eq!(writer.text_ref(&slice(source, 0)), Err(ArenaError::Unwritable("a TextRef no read counts")), "no read is open");
-        writer.open_read(source, true).expect("its side record");
+        writer.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("its side record");
         writer.chunks_mut().chunks.resize_with(MAX_BUILT_CHUNKS as usize, || None);
         assert_eq!(writer.text_ref(&slice(source, 0)), Err(ArenaError::Full), "no chunk number is left for a TextRef chunk");
     }

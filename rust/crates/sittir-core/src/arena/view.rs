@@ -236,6 +236,24 @@ impl<'a, T> RecordCtx<'a, T> {
         self.arena.resolve_text(text)
     }
 
+    /// The text `text` names (`text`), less the `\r` that ends it before a
+    /// `\n` of its entry: the text of a leaf of a kind that swallows it
+    /// (`options::KindFlags::SWALLOWS_CR`). The two are one line break, which
+    /// is written with what holds its `\n`, as a slice of the leaf leaves it
+    /// (`SpacingWriter::at_whole_breaks`).
+    ///
+    /// # Errors
+    ///
+    /// What resolving the `TextRef` refuses.
+    pub fn text_at_whole_breaks(self, text: Address) -> Result<&'a [u8], ArenaError> {
+        let named = self.arena.text_ref_at(text)?;
+        let bytes = self.arena.text_of(named)?;
+        let super::TextRef::Slice { entry, offset, len, .. } = named else { return Ok(bytes) };
+        let end = (offset + len) as usize;
+        let swallowed = len > 0 && crate::line_endings::break_start(self.arena.entry_text(entry)?, end) < end;
+        Ok(&bytes[..bytes.len() - usize::from(swallowed)])
+    }
+
     /// The text a parsed cell's span names in its tree's source.
     ///
     /// # Errors
@@ -967,6 +985,18 @@ mod tests {
         let ctx = fixture.ctx();
         let slot = WordSlot::of_shape(ctx, site(0), &holding(text), Address(1), SLOT);
         assert_eq!(rendered(&slot).expect("rendered, not refused"), "a\u{FFFD}b\u{FFFD}");
+    }
+
+    #[test]
+    fn a_leaf_s_text_leaves_out_the_carriage_return_of_the_line_break_after_it_alone() {
+        let mut fixture = Fixture::new();
+        let entry = fixture.arena.entry("ab\r\nc\rd\r");
+        let mut slice = |offset, len| fixture.arena.text_ref(&crate::arena::TextRef::Slice { kind: WORD, entry, offset, len });
+        let texts = [slice(0, 3), slice(0, 2), slice(4, 2), slice(4, 4), slice(3, 0), slice(2, 1)];
+        let whole = fixture.arena.text_ref(&crate::arena::TextRef::Whole { kind: WORD, entry });
+        let ctx = fixture.ctx();
+        assert_eq!(texts.map(|text| ctx.text_at_whole_breaks(text).expect("its text")), [&b"ab"[..], b"ab", b"c\r", b"c\rd\r", b"", b""]);
+        assert_eq!(ctx.text_at_whole_breaks(whole), ctx.text(whole));
     }
 
     #[test]

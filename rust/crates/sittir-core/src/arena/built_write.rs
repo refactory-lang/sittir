@@ -71,16 +71,16 @@ impl<'a> ParsedWriter<'a> {
         self.naming += 1;
     }
 
-    /// Writes the read's own side record, naming the source's entry
-    /// `source`, before any record of the read (`SideRecord::of_read`), and
-    /// answers its address. It takes the count `ArenaChunks::intern` took of
-    /// the entry.
+    /// Writes the source side record, naming the source's entry `source` and
+    /// how it spells its line breaks outside tokens, before any record parsed
+    /// from it (`SideRecord::of_read`), and answers its address. It takes the
+    /// count `ArenaChunks::intern` took of the entry.
     ///
     /// # Errors
     ///
     /// What the arena refuses the side record's words for.
-    pub fn open_read(&mut self, source: Address, breaks_lf: bool) -> Result<Address, ArenaError> {
-        let read = super::SideRecord::of_read(source, breaks_lf).write_in(self)?;
+    pub fn open_read(&mut self, source: Address, breaks: crate::line_endings::BreakSpelling) -> Result<Address, ArenaError> {
+        let read = super::SideRecord::of_read(source, breaks).write_in(self)?;
         self.read = Some(read);
         self.source = Some(source);
         Ok(read)

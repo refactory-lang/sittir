@@ -19,7 +19,7 @@ use std::ops::Range;
 
 use super::borrowed::{set_side_of, side_in};
 use super::cell::{header_of, CellWord, ListCell, RELEASED};
-use super::side::{copied_fields, fill_replaced, read_breaks_lf, read_entry_starts, read_source, read_spans, replaced_list_of_read, Replaced, RowFields, SideFacts};
+use super::side::{copied_fields, fill_replaced, read_breaks, read_entry_starts, read_source, read_spans, replaced_list_of_read, Replaced, RowFields, SideFacts};
 use super::{text_span, Address, ArenaChunks, ArenaError, ArenaRead, ChunkKind, ParsedWriter, RecordSpace, RunNodes};
 use crate::record::HEADER_WORDS;
 use crate::slot::ChangedEdges;
@@ -102,13 +102,13 @@ impl ArenaChunks {
     /// is as it was.
     pub(super) fn copy_parsed(&mut self, from: Address, asked: &[Address]) -> Result<ParsedCopies, ArenaError> {
         let source = read_source(self, from)?;
-        let breaks_lf = read_breaks_lf(self, from)?;
+        let breaks = read_breaks(self, from)?;
         let spans = read_spans(self, from)?;
         let mut replaced = replaced_list_of_read(self, from)?.map_or(Ok(Vec::new()), |(_, list)| Replaced::read(self, list))?;
         replaced.sort_by_key(|range| range.node.address());
         self.hold_text(source)?;
         let mut writer = ParsedWriter::new(self);
-        let to = match writer.open_read(source, breaks_lf) {
+        let to = match writer.open_read(source, breaks) {
             Ok(to) => to,
             Err(refusal) => return writer.abandon(source).and(Err(refusal)),
         };
@@ -484,7 +484,7 @@ pub(super) mod tests {
     fn parse_with(arena: &mut ArenaChunks, text: &str, root: &Node, sides: &[(usize, TriviaSide, &[Entry])], starts: Option<&[u32]>) -> Parsed {
         let source = arena.intern(text).expect("a source");
         let mut writer = ParsedWriter::new(arena);
-        let read = writer.open_read(source, !text.contains('\r')).expect("its side record");
+        let read = writer.open_read(source, crate::line_endings::BreakSpelling::of_breaks(text.as_bytes(), &[])).expect("its side record");
         let mut records = Vec::new();
         let at = write_node(&mut writer, root, read, None, &mut records);
         for &(holder, side, entries) in sides {
@@ -786,13 +786,14 @@ pub(super) mod tests {
     #[test]
     fn a_copy_keeps_the_entry_starts_within_its_nodes_and_how_the_source_breaks_its_lines() {
         assert_eq!(starts_in(&[0, 5, 9, 22, 31, 38], &mut [Span { start: 31, end: 35 }, Span { start: 5, end: 22 }, Span { start: 9, end: 12 }]), [5, 9, 22, 31]);
-        for (text, starts, kept) in [(TEXT, Some(&[0, 5, 9, 22, 31, 38][..]), Some(&[0, 5, 9, 22, 31][..])), (TEXT, None, None), ("a\r\nbcdefg 123456789 123456789 123456789 1234", Some(&[38][..]), Some(&[][..]))] {
+        let other = "a\rbcdefg 123456789 123456789\n123456789 1234";
+        for (text, starts, kept) in [(TEXT, Some(&[0, 5, 9, 22, 31, 38][..]), Some(&[0, 5, 9, 22, 31][..])), (TEXT, None, None), ("a\r\nbcdefg 123456789 123456789 123456789 1234", Some(&[38][..]), Some(&[][..])), (other, Some(&[38][..]), Some(&[][..]))] {
             let mut arena = Builder::new().arena;
             let Parsed { side, records } = parse_with(&mut arena, text, &tree(), SIDES, starts);
             let copy = arena.copy_parsed(side, &[records[NODE]]).expect("copied").records[0];
             let made = RunNodes::read_of(&arena, copy).expect("a source side record");
             assert_eq!(read_entry_starts(&arena, made).expect("its starts"), kept);
-            assert_eq!(read_breaks_lf(&arena, made), Ok(!text.contains('\r')));
+            assert_eq!(read_breaks(&arena, made), Ok(crate::line_endings::BreakSpelling::of_breaks(text.as_bytes(), &[])), "{text:?}");
         }
     }
 

@@ -142,7 +142,7 @@ describe('trivia model facts', () => {
 		expect(lineTerminated(python, 'line_continuation_nul')).toBe(false);
 		const typescript = await nodeMapOf('typescript');
 		expect(lineTerminated(typescript, 'comment_line')).toBe(true);
-		expect(lineTerminated(typescript, 'html_comment')).toBe(false);
+		expect(lineTerminated(typescript, 'html_comment')).toBe(true);
 	});
 
 	it('derives inner gaps from optional and repeat slots between the tokens, in render order, each with the slots inside it', async () => {

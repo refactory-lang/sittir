@@ -29,4 +29,20 @@ describe('hash_bang_line', () => {
 		expect(rebuilt.$render()).toBe('#!/usr/bin/env node\nlet x = 2;\n');
 		expect(ts.render(rebuilt).toString()).toBe(rebuilt.$render());
 	});
+
+	describe.each(['object', 'arena'] as const)('a comment written behind it, in %s storage', (nodeStorage) => {
+		it.each([
+			['/* c */', '\n'],
+			['// c', '\n'],
+			['/* c */', '\r\n'],
+			['// c', '\r\n']
+		] as const)('starts a line of its own: %s in a file whose lines end in %j', async (comment, newline) => {
+			using engine = await createEngine(typescript, { nodeStorage, render: { layout: { newline } } });
+			const program = engine.parse(['#!/usr/bin/env node', 'let x = 1;', ''].join(newline));
+			program.shebang()!.$trivia.trailing(comment);
+			const text = String(engine.render(program));
+			expect(text).toBe(['#!/usr/bin/env node', comment, 'let x = 1;', ''].join(newline));
+			expect(String(engine.parse(text).shebang()!.content()).trimEnd()).toBe('/usr/bin/env node');
+		});
+	});
 });

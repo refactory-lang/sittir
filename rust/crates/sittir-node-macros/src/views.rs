@@ -328,6 +328,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
     let (members_decl, from_cell) = if text_leaf {
         let text = fields.iter().find(|field| matches!(field.role, Role::Text)).map(|field| field.ident).ok_or_else(|| syn::Error::new_spanned(ident, "a text leaf has a `#[text]` field"))?;
         let refused = malformed("leaf cell");
+        let built_text = if attrs.swallows_cr { quote!(ctx.text_at_whole_breaks(text)?) } else { quote!(ctx.text(text)?) };
         (
             quote!(#common #(#members)*),
             quote! {
@@ -344,7 +345,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                         let place = ::sittir_core::arena::built_leaf_place(site)?;
                         ::core::result::Result::Ok(Self {
                             __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), changed, ::core::option::Option::None),
-                            #text: ctx.text(text)?,
+                            #text: #built_text,
                             #(#inits)*
                         })
                     }
@@ -1052,6 +1053,25 @@ mod tests {
         assert!(has(&out, "let place = ::sittir_core::arena::built_leaf_place(site)?;"));
         assert!(has(&out, "text: ctx.text(text)?,"));
         assert!(has(&out, "fn text(&self) -> ::sittir_core::utf8::Text<'_> { ::sittir_core::utf8::Text::Bytes(self.text) }"));
+        assert!(!has(&out, "text_at_whole_breaks"));
+    }
+
+    #[test]
+    fn a_leaf_that_swallows_a_carriage_return_is_read_at_whole_line_breaks_from_the_cell_of_a_built_record() {
+        let out = expand(&parse_quote! {
+            #[node(kind = kind::PREPROC_ARG, text, swallows_cr, words = 2, fields = PreprocArgFields, view = PreprocArgNodeRecord, prepare_fn = prepare_preproc_arg)]
+            pub struct PreprocArgNode {
+                #[wire(key = "$_layout")]
+                #[layout]
+                pub layout: Option<Box<NodeLayout>>,
+                #[wire(key = "$text")]
+                #[text]
+                pub text: String,
+            }
+        })
+        .expect("expands");
+        assert!(has(&out, "changed, ::core::option::Option::None), text: ctx.text_at_whole_breaks(text)?,"));
+        assert!(has(&out, "::sittir_core::slot::ChangedEdges::default(), ::core::option::Option::None), text: ctx.text(text)?,"));
     }
 
     #[test]

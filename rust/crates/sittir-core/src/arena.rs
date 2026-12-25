@@ -72,7 +72,7 @@ pub use view::{built_leaf_place, checked_record, held_changed, leaf_place, place
 pub use write::{LayoutField, Link, Linked, RecordSink, WriteCell, captured_cell, coordinate_cell, leaf_cell, write_list, write_record, write_slot};
 pub use run_nodes::{slot_into, slots_into, NodeSite, RunNodes, RunTable, SlotNode, SIDES_KEPT};
 pub use text_ref::TextRef;
-pub use side::{read_breaks_lf, read_entry_starts, read_source, replaced_list_of_read, read_spans, replaced_list, Replaced, RowFields, SideRecord, SideSlot, Sides};
+pub use side::{read_breaks, read_entry_starts, read_source, replaced_list_of_read, read_spans, replaced_list, Replaced, RowFields, SideRecord, SideSlot, Sides};
 
 /// A native node type's view over its records: a struct's is its
 /// `…Record<'a>`, a choice's an enum over its variants' views, chosen by the
@@ -111,7 +111,7 @@ fn entry_by_word<S>(entries: &mut Vec<S>, word: u32, word_of: impl Fn(&S) -> u32
 /// and what a chunk's metadata counts. It rises with each change of what one
 /// of them means, here and in `record-cell.ts`, whose engine starts on no
 /// other version.
-pub const CODEC_VERSION: u32 = 1;
+pub const CODEC_VERSION: u32 = 2;
 
 /// The bits of a packed address or string offset below its chunk.
 pub const CHUNK_SHIFT: u32 = 14;
@@ -1327,7 +1327,7 @@ mod tests {
         let mut arena = ArenaChunks::new(|_| None);
         let entry = arena.intern("x").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
-        let read = writer.open_read(entry, true).expect("its side record");
+        let read = writer.open_read(entry, crate::line_endings::BreakSpelling::Lf).expect("its side record");
         let text = TextRef::Slice { kind: crate::types::KindId(1), entry, offset: 0, len: 1 };
         for _ in 0..CHUNK_WORDS {
             writer.text_ref(&text).expect("a TextRef");
@@ -1365,7 +1365,7 @@ mod tests {
             let mut written = Vec::new();
             for (n, &entry) in entries.iter().enumerate() {
                 let mut writer = ParsedWriter::new(&mut arena);
-                let read = writer.open_read(entry, true).expect("its side record");
+                let read = writer.open_read(entry, crate::line_endings::BreakSpelling::Lf).expect("its side record");
                 for &(source, offset, len) in refs.iter().filter(|(source, ..)| *source == n) {
                     let text = if offset == u32::MAX { TextRef::Whole { kind: KIND, entry: entries[source] } } else { TextRef::Slice { kind: KIND, entry: entries[source], offset, len } };
                     written.push(writer.text_ref(&text).expect("a TextRef"));

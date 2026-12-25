@@ -154,6 +154,24 @@ impl KindFlags {
     /// of its list ends with (an empty statement): no line break goes
     /// before it, whatever the options' arm for the list's gaps.
     pub const TERMINATOR_ONLY: Self = Self(1 << 5);
+    /// A kind whose text ends in layout: the run of line breaks that ends it
+    /// takes the render's newline, where any other line break in a token or a
+    /// comment keeps its bytes. A layout trivia kind (a whitespace member, a
+    /// depth member, a line continuation), a token that is either line breaks
+    /// or holds none (go's statement terminator, java's line terminator after
+    /// a text block's opening delimiter), a token whose own last piece is its
+    /// line's break (rust's shebang), and a kind whose text ends only at a
+    /// line break, a line comment and each part of it that runs to the end of
+    /// the line. The text of any entry of a side ends so, whatever its kind
+    /// (`TriviaText::write`).
+    pub const LAYOUT_BREAKS: Self = Self(1 << 6);
+    /// A kind whose text can stop between the two bytes of a `\r\n` that is
+    /// its line's: its pattern takes a `\r` where it takes no `\n`. A `\r`
+    /// that ends it with a `\n` after it in the source begins the line break
+    /// after it, and is written with that break (a line comment, C#'s
+    /// directive argument). A token that takes either there, an escape, keeps
+    /// its `\r`: the token after it holds the `\n`.
+    pub const SWALLOWS_CR: Self = Self(1 << 7);
 
     /// Whether the set holds any flag of `other`.
     #[must_use]

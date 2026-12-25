@@ -6,7 +6,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
-use sittir_core::arena::{read_breaks_lf, source, HydrateNode, RunNodes, RunTable};
+use sittir_core::arena::{read_breaks, source, HydrateNode, RunNodes, RunTable};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::nodes::{Nodes, Step, Visit};
 use sittir_core::options::ResolvedOptions;
@@ -22,7 +22,13 @@ fn nodes_left<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, engine: &mut 
     let built = engine.written().built();
     let text = source::text(&*built, parse.source).unwrap_or_else(|refusal| panic!("{name} {source:?}: its source entry: {refusal}"));
     assert_eq!(text, source.as_bytes(), "{name}: the source reads back from its entry");
-    assert_eq!(read_breaks_lf(&*built, parse.read), Ok(!source.contains('\r')), "{name} {source:?}");
+    let breaks = read_breaks(&*built, parse.read);
+    if !source.contains('\r') {
+        assert_eq!(breaks, Ok(sittir_core::line_endings::BreakSpelling::Lf), "{name} {source:?}");
+    }
+    if let Some(tree) = beside {
+        assert_eq!(breaks, Ok(tree.breaks()), "{name} {source:?}: both storages stamp the source alike");
+    }
     let Some(root) = parse.root else { return 0 };
     let table = RunTable::default();
     let mut nodes = RunNodes::holding(&*built, text, root, &table, <G as EngineGrammar>::read_shape()).unwrap_or_else(|refusal| panic!("{name} {source:?}: its root: {refusal}"));

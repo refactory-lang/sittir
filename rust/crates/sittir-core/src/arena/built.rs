@@ -196,11 +196,10 @@ impl<G: RecordGrammar> Engine<G> {
     }
 
     /// The built record at `at`, of the arena `arena`, rendered as a
-    /// render root whose `changed` edges have no neighbour, under `ctx`, its
-    /// line endings unspelled. The records it reaches are admitted first;
-    /// each parsed tree a cell links is held from `trees` for the render,
-    /// and every tree's source and every trivia entry's record are read
-    /// through `ctx`'s table.
+    /// render root whose `changed` edges have no neighbour, under `ctx`.
+    /// The records it reaches are admitted first; each parsed tree a cell
+    /// links is held from `trees` for the render, and every tree's source
+    /// and every trivia entry's record are read through `ctx`'s table.
     ///
     /// # Errors
     ///
@@ -220,8 +219,7 @@ impl<G: RecordGrammar> Engine<G> {
     }
     /// The record at `at` of the engine's built arena `built`, a built one
     /// or one a read left, rendered under `options` as a render root whose
-    /// `changed` edges have no neighbour, its line endings unspelled, from
-    /// the arena alone: a built
+    /// `changed` edges have no neighbour, from the arena alone: a built
     /// record is admitted first, and the tree over each source the render
     /// reaches is made for the call; through the sources' templates when
     /// `templates`.
@@ -242,10 +240,10 @@ impl<G: RecordGrammar> Engine<G> {
 
     /// The lone built leaf of `kind` whose `TextRef` is at `text` in the
     /// engine's built arena `built`, rendered under `options` as a render
-    /// root whose `changed` edges have no neighbour, its line endings
-    /// unspelled, with the sides `store` holds for it: a root has no site,
-    /// so its sides come with the call (`TriviaStore::root_leaf`). The tree
-    /// over each source a side's entry reaches is made for the call.
+    /// root whose `changed` edges have no neighbour, with the sides `store`
+    /// holds for it: a root has no site, so its sides come with the call
+    /// (`TriviaStore::root_leaf`). The tree over each source a side's entry
+    /// reaches is made for the call.
     ///
     /// # Errors
     ///

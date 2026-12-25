@@ -690,7 +690,7 @@ mod tests {
         let facts = crate::arena::side::NodeFacts { kind: NAME, field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
         let source = chunks.intern(&format!("{}abc{}", " ".repeat(70), " ".repeat(17))).expect("a source");
         let mut read = crate::arena::ParsedWriter::new(chunks);
-        read.open_read(source, true).expect("a read");
+        read.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("a read");
         let text = read.read_text_ref(NAME, Span { start: 70, end: 73 }).expect("its TextRef");
         let row = crate::arena::side::RunEntry::Row { facts, span: Span { start: 70, end: 73 }, inner: 0, site: Some(crate::arena::site::CellSite { word: 3, item: 0 }) };
         let side = SideRecord { at: Some(read.slice(KindId::BLANK, Span { start: 0, end: 90 }).expect("its span")), run: vec![row], ..SideRecord::default() }
@@ -963,7 +963,7 @@ mod tests {
         use crate::arena::RecordSpace;
         let source = chunks.intern(&format!("{}abc{}", " ".repeat(70), " ".repeat(17))).expect("a source");
         let mut read = crate::arena::ParsedWriter::new(chunks);
-        read.open_read(source, true).expect("a read");
+        read.open_read(source, crate::line_endings::BreakSpelling::Lf).expect("a read");
         let text = read.read_text_ref(NAME, Span { start: 70, end: 73 }).expect("its TextRef");
         let side = SideRecord { at: Some(read.slice(KindId::BLANK, Span { start: 70, end: 73 }).expect("its span")), at_site: Some(crate::arena::site::CellSite { word: 3, item: 0 }), ..SideRecord::default() }
             .write(&mut |words| read.push(words))

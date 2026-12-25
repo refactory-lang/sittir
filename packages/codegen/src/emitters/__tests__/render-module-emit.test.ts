@@ -860,6 +860,10 @@ describe('node read facts', () => {
 		expect(args('IdentifierNode')).toBe('kind = kind::IDENTIFIER, text');
 	});
 
+	it('marks a leaf whose text takes the carriage return of a line break after it', () => {
+		expect(args('LineCommentRegularNode')).toBe('kind = kind::LINE_COMMENT_REGULAR, text, swallows_cr');
+	});
+
 	it('reads as text exactly the kinds whose node holds text', async () => {
 		const src = await getRustTemplatesRs();
 		const holdsText = new Map(

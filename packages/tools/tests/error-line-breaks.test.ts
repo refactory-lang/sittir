@@ -1,0 +1,87 @@
+// The line breaks of a source that doesn't parse. Those between the tokens an
+// ERROR holds are layout and take the render's line ending, as those between
+// any other tokens do, and a token in it keeps the breaks inside it. A string
+// that is never closed takes the carriage return of the CRLF its line ends
+// with; that byte belongs to the line break after the string, which is written
+// once and whole, and the blank line after it stays.
+//
+// An ERROR that an edit carries, or that a template writes, is its text and
+// nothing else: which of its breaks lie in a token isn't known there, and all
+// of them keep their bytes.
+import { afterAll, describe, expect, it, vi } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { languageByName } from '../src/languages.ts';
+import { releaseTrackedEngines } from './helpers/track-engines.ts';
+
+vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+afterAll(releaseTrackedEngines);
+
+const NEWLINES = ['\n', '\r\n'] as const;
+const SPELLINGS = NEWLINES.flatMap((own) => NEWLINES.map((newline) => [own, newline] as const));
+
+/** Each source, `n` where layout breaks a line and `t` where a token does. */
+const HOLDING_TOKENS = {
+	rust: (n: string, t: string) => ['fn a() {}', 'fn f() {', '    b(;', `    let s = "p${t}q";`, '    c();', 'fn g() {}', ''].join(n),
+	typescript: (n: string, t: string) => ['let a = 1;', 'let s = {', `  a: \`p${t}q\`,`, '  b: (', ''].join(n),
+	python: (n: string, t: string) => ['a = 1', 'x = f(', `    """p${t}q""",`, '    1', 'd = 2', ''].join(n),
+	java: (n: string, t: string) => ['class A {', '    int x = (1', '    int y;', `    /* p${t} q */ int z;`, ''].join(n),
+	csharp: (n: string, t: string) => ['class A {', '    void F( {', `        var s = @"p${t}q";`, ''].join(n),
+	go: (n: string, t: string) => ['package main', '', 'func f() {', '\tg(;', `\ts := \`p${t}q\``, '', 'func h() {}', ''].join(n)
+} as const;
+
+const UNCLOSED = {
+	go: {
+		source: 'package a\n"abc\n\nvar t = 1\nvar u = 2\n',
+		edit: (root: any) => {
+			const [clause, t, u] = root.elements();
+			return root.$with.elements(clause, u, t);
+		},
+		edited: 'package a\nvar u = 2\n"abc\n\nvar t = 1\n'
+	},
+	csharp: {
+		source: '"abc\n\nint a;\nint b;\n',
+		edit: (root: any) => root.$with.topLevelItems(...[...root.topLevelItems()].toReversed()),
+		edited: 'int b;\n"abc\n\nint a;\n'
+	}
+} as const;
+
+describe.each(['object', 'arena'] as const)('a source that does not parse, in %s storage', (nodeStorage) => {
+	const open = async (grammar: string, newline: (typeof NEWLINES)[number]) => (await createEngine(await languageByName(grammar), { nodeStorage, render: { layout: { newline } } })) as any;
+
+	describe.each(Object.entries(HOLDING_TOKENS))("%s's tokens in an ERROR", (grammar, source) => {
+		it.each(SPELLINGS)('are parted by the line ending and keep their own breaks, read with %j and written with %j', async (own, newline) => {
+			const engine = await open(grammar, newline);
+			const text = source(own, own);
+			const root = engine.parse(text);
+			const errors = root.$errors.filter((error: { kind: string }) => error.kind === 'error').map(({ span }: { span: { start: number; end: number } }) => text.slice(span.start, span.end));
+			expect(errors.some((error: string) => error.includes(own))).toBe(true);
+			expect(String(engine.render(root))).toBe(source(newline, own));
+		});
+	});
+
+	describe('an ERROR that holds tokens, carried by an edit and through the templates', () => {
+		const write = async (own: string, newline: (typeof NEWLINES)[number]) => {
+			const engine = await open('python', newline);
+			const root = engine.parse(HOLDING_TOKENS.python(own, own));
+			return [String(engine.render(root.$with.statements(...root.statements()))), engine.diagnostics.renderTemplates(root)];
+		};
+		const written = (own: string, newline: string) => [HOLDING_TOKENS.python(newline, own), HOLDING_TOKENS.python(newline, own)];
+
+		it.each(NEWLINES)("stands as its source spells it where that is the render's line ending, %j", async (newline) => {
+			expect(await write(newline, newline)).toEqual(written(newline, newline));
+		});
+
+		it.fails.each(SPELLINGS.filter(([own, newline]) => own !== newline))('has its tokens parted by the line ending, read with %j and written with %j', async (own, newline) => {
+			expect(await write(own, newline)).toEqual(written(own, newline));
+		});
+	});
+
+	describe.each(Object.entries(UNCLOSED))("%s's string that is never closed", (grammar, { source, edit, edited }) => {
+		it.each(SPELLINGS)('ends its line with the line ending, whole, through the templates and in a changed copy, read with %j and written with %j', async (own, newline) => {
+			const engine = await open(grammar, newline);
+			const root = engine.parse(source.replaceAll('\n', own));
+			expect(root.$errors.length).toBeGreaterThan(0);
+			expect([String(engine.render(root)), engine.diagnostics.renderTemplates(root), String(engine.render(edit(root)))]).toEqual([source, source, edited].map((text) => text.replaceAll('\n', newline)));
+		});
+	});
+});

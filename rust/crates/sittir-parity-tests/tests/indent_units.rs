@@ -1,10 +1,10 @@
 //! The whitespace a writer writes of its own holds no carriage return, so
-//! its output spells every break `\n` before the render's newline replaces
-//! them (`line_endings::spell`): each grammar's default indentation unit and
-//! the unit each round-trip fixture source infers hold no line break at all,
-//! and each grammar's gap texts spell theirs `\n`. A line's indentation is
-//! then that many copies of its unit, which a recording render tallies by
-//! count (`SpacingWriter::with_indent`).
+//! it spells every break `\n`, and the output spells it with the render's
+//! newline as it appends it (`Output::text`): each grammar's default
+//! indentation unit and the unit each round-trip fixture source infers hold
+//! no line break at all, and each grammar's gap texts spell theirs `\n`. A
+//! line's indentation is then that many copies of its unit, which a
+//! recording render tallies by count (`SpacingWriter::with_indent`).
 
 use sittir_core::engine::EngineGrammar;
 use sittir_core::options::ResolvedOptions;
