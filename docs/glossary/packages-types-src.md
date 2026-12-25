@@ -1120,7 +1120,7 @@ The refusals a row adds to `RefusingInput`: `RefuseLoneList` and `RefuseNumericF
 
 ### `packages/types/src/node-surface.ts::LeafLiteral`
 
-The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the source mark (`HoldsSource`), so a slot admits it (`Admit`) as it admits a built node of the kind, and only the members a node has before it is placed: no `$trivia`, `$equals` or `$with`. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written. `Text` is the literal a word builder was given (its text parameter is `const`), which `WordRefusals` reads against the slot's words; text known only at run time leaves it `string`.
+The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the source mark (`HoldsSource`), so a slot admits it (`Admit`) as it admits a built node of the kind, and only the members a node has before it is placed: no `$trivia`, `$equals` or `$with`. `$type` and `$text` are read-only here, since the object itself isn't frozen; `$update` alone changes the text, so a `Text` literal says what the leaf was built with. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written. `Text` is the literal a word builder was given (its text parameter is `const`), which `WordRefusals` reads against the slot's words; text known only at run time leaves it `string`.
 
 ### `packages/types/src/node-surface.ts::LeafLiteral::toString`
 

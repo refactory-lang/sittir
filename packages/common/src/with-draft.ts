@@ -7,7 +7,8 @@ import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type
 import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
 import { draftArray, DraftList, isKeptRun, ListChange, UNREAD, type DraftPlace, type ListPiece } from './draft-list.ts';
 import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
-import { changeCount, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
+import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
+import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
 import { CopyTokens, couldHold, inOwnWrappers, isSameItem, joinedUnits, nodeIdentity, nodeText, realignedUnits, unitSidesOf, type KnownOrigins } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
@@ -42,6 +43,7 @@ export class DraftItem {
 	hopped = false;
 	view: object | undefined;
 	sides: TriviaSides<unknown> | undefined;
+	text: string | undefined;
 	readonly kind: number;
 	readonly base: DraftBase;
 
@@ -147,6 +149,10 @@ class DraftLeafView extends DraftView {
 		return DraftView.editOf(this).textOf(this);
 	}
 
+	set text(text: string) {
+		DraftView.editOf(this).setText(this, text);
+	}
+
 	get $text(): string | undefined {
 		return DraftView.editOf(this).isGiven(this) ? this.text : undefined;
 	}
@@ -157,13 +163,18 @@ const CHANGED = 'a draft was given a node that was then updated or placed elsewh
 const EMPTIED: unique symbol = Symbol('sittir.emptied');
 const NEW_SLOTS: Slots = Object.freeze({});
 const SIDES: readonly string[] = TRIVIA_SIDES;
+const LEAF_SIDES = ['leading', 'trailing'] as const;
+const NO_ITEM = -1;
 
 const isSide = (key: string): key is TriviaSideName => SIDES.includes(key);
 
 const viewClasses = new WeakMap<object, Map<number, new (token: DraftToken) => DraftView>>();
 
-function viewClassOf(names: Iterable<string>): new (token: DraftToken) => DraftView {
+function viewClassOf(names: ReadonlySet<string>): new (token: DraftToken) => DraftView {
 	class KindView extends DraftView {}
+	if (!names.has('text')) Object.defineProperty(KindView.prototype, 'text', { set(this: DraftView) {
+		DraftView.editOf(this).refuseText(this);
+	} });
 	for (const name of names) {
 		Object.defineProperty(KindView.prototype, name, {
 			enumerable: true,
@@ -233,6 +244,10 @@ export class DraftEdit implements PartEdit {
 		return this.#isExpired;
 	}
 
+	get writtenText(): string | undefined {
+		return this.#receiver.text;
+	}
+
 	owns(value: object): boolean {
 		return value instanceof DraftView || value instanceof DraftNode || Array.isArray(value);
 	}
@@ -258,10 +273,24 @@ export class DraftEdit implements PartEdit {
 	}
 
 	textOf(view: object): string {
-		const { base } = this.itemOf(view);
+		const { base, text: written } = this.itemOf(view);
+		if (written !== undefined) return written;
 		const text = base.form === 'leaf' ? base.text : base.form === 'node' ? nodeText(base.stored.node) : undefined;
 		if (text === undefined) throw new Error('this draft holds no text');
 		return text;
+	}
+
+	setText(view: object, text: string): void {
+		const item = this.itemOf(view);
+		const checked = this.#session.leafText(item.kind, text);
+		if (checked === this.textOf(view)) return;
+		item.text = checked;
+		this.#writes++;
+	}
+
+	refuseText(view: object): never {
+		const { kind } = this.itemOf(view);
+		throw new TypeError(`${this.#kindName(kind)}: its text is made of its parts, so write those: ${this.#rows(kind).map(([slot]) => `draft.${slot}`).join(', ')}`);
 	}
 
 	get(view: object, name: string): unknown {
@@ -302,7 +331,7 @@ export class DraftEdit implements PartEdit {
 		const entry = this.#entry;
 		if (this.#placesHeld) this.#findRepeated();
 		if (entry !== undefined && this.#changed(entry.item)) entry.holder.sides = { ...entry.holder.sides, [entry.side]: entry.entries.toSpliced(entry.at, 1, this.#made(entry.item)) };
-		if (root.sides !== undefined && this.#isLeaf(root)) throw new TypeError(`${this.#kindName(root.kind)} holds no comments until it is placed; edit the node that holds it`);
+		if (root.sides !== undefined && this.#isLeaf(root)) throw new TypeError(`${this.#kindName(root.kind)} holds no comments until it is placed: put it in a node first`);
 		const made = this.#node(root);
 		if (made === EMPTIED) throw new TypeError(`${this.#kindName(root.kind)} requires at least one item`);
 		return made;
@@ -847,7 +876,7 @@ export class DraftEdit implements PartEdit {
 		if (seen.has(value)) return false;
 		seen.add(value);
 		if (value instanceof DraftList) return value.changed || [...value.touched()].some((item) => this.#changed(item, seen));
-		return value instanceof DraftItem && (value.sides !== undefined || value.written.size > 0 || [...value.cells.values()].some((held) => this.#changed(held, seen)));
+		return value instanceof DraftItem && (value.text !== undefined || value.sides !== undefined || value.written.size > 0 || [...value.cells.values()].some((held) => this.#changed(held, seen)));
 	}
 
 	#findRepeated(): void {
@@ -979,14 +1008,14 @@ export class DraftEdit implements PartEdit {
 	#written(item: DraftItem, changes: ReadonlyMap<string, unknown>, copies: CopyTokens | undefined): unknown {
 		const { base, kind } = item;
 		if (base.form === 'unit') return kind;
-		if (base.form === 'leaf') return this.#session.literal(base, this.#handle);
+		if (base.form === 'leaf') return this.#session.literal(item.text === undefined ? base : { ...base, text: item.text }, this.#handle);
 		if (base.form !== 'slots') {
-			if (base.form === 'node' && base.given === undefined && item !== this.#root && item.sides === undefined && changes.size === 0) return base.stored.kept(copies);
+			if (base.form === 'node' && base.given === undefined && item !== this.#root && item.sides === undefined && item.text === undefined && changes.size === 0) return base.stored.kept(copies);
 			if (item !== this.#root && !(this.#isExpired && base.given === undefined)) refuseChanged(base.form === 'node' ? base.stored.node : base.node, base.given);
 			const node = base.form === 'node' ? base.stored.node : this.#optioned(base);
-			if (item.sides === undefined) return changes.size === 0 ? node : this.#rewritten(node, item, changes, copies !== undefined);
-			if (this.#isLeaf(item)) return this.#session.literal({ form: 'leaf', kind, text: nodeText(node)! }, this.#handle);
-			const inner = item.sides.inner === undefined ? undefined : this.#storedSide(item, 'inner');
+			if (item.sides === undefined && item.text === undefined) return changes.size === 0 ? node : this.#rewritten(node, item, changes, copies !== undefined);
+			if (this.#isLeaf(item)) return this.#session.literal({ form: 'leaf', kind, text: item.text ?? nodeText(node)! }, this.#handle);
+			const inner = item.sides!.inner === undefined ? undefined : this.#storedSide(item, 'inner');
 			return this.#sided(item, this.#rewritten(node, item, changes, copies !== undefined), inner);
 		}
 		const changed = this.#keyed(kind, changes);
@@ -1047,12 +1076,13 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#hasLeafSides(held: unknown): held is DraftItem {
-		return held instanceof DraftItem && held.sides !== undefined && !isUnit(held) && this.#isLeaf(held);
+		if (!(held instanceof DraftItem) || isUnit(held) || !this.#isLeaf(held)) return false;
+		return held.sides !== undefined || (held.text !== undefined && LEAF_SIDES.some((side) => this.#storedSide(held, side).length > 0));
 	}
 
 	#setLeafSides(leaf: DraftItem, placed: unknown): void {
 		if (!isNode(placed) || placed.$type !== leaf.kind) throw new TypeError(`${this.#kindName(leaf.kind)}: its place holds no comments`);
-		const kept = Object.fromEntries((['leading', 'trailing'] as const).map((side) => [side, leaf.sides?.[side] ?? this.#storedSide(leaf, side)]));
+		const kept = Object.fromEntries(LEAF_SIDES.map((side) => [side, leaf.sides?.[side] ?? this.#storedSide(leaf, side)]));
 		setSides(placed, this.#handle, this.#sideEntries(kept));
 	}
 
@@ -1235,6 +1265,7 @@ interface TreeStorage {
 	refuseUpdateInBuild(): void;
 	rootOfView(node: object): object | undefined;
 	routeTo(node: object): TreeRoute;
+	leafRoute(place: LeafPlace): TreeRoute;
 	refuseStaleRoute(node: object): void;
 	rootOf(route: TreeRoute): object;
 	updating<T>(route: TreeRoute, publish: () => T): T;
@@ -1295,20 +1326,23 @@ interface HeldTree {
 
 function heldTree(storage: TreeStorage, node: AnyUntypedNode): HeldTree {
 	const route = storage.routeTo(node);
-	const whole = route.steps.length === 0;
+	return routedTree(storage, route, () => storage.refuseStaleRoute(node), route.steps.length === 0 ? node : undefined);
+}
+
+function routedTree(storage: TreeStorage, route: TreeRoute, check: () => void, whole?: AnyUntypedNode): HeldTree {
 	return {
 		key: route.start,
-		root: whole ? node : (storage.rootOf(route) as AnyUntypedNode | StoredNode),
+		root: whole ?? (storage.rootOf(route) as AnyUntypedNode | StoredNode),
 		steps: route.steps,
-		check: () => storage.refuseStaleRoute(node),
+		check,
 		publish: (make) =>
 			storage.updating(route, () => {
 				const made = make();
-				storage.refuseStaleRoute(node);
+				check();
 				storage.replaceRoot(route, made);
-				if (whole) {
-					resolveRoot(node);
-					takeMembers(node, made);
+				if (whole !== undefined) {
+					resolveRoot(whole);
+					takeMembers(whole, made);
 				}
 				return made;
 			})
@@ -1316,20 +1350,53 @@ function heldTree(storage: TreeStorage, node: AnyUntypedNode): HeldTree {
 }
 
 const LONE_LIST = '$update: this list stands alone, and its items have no way back to it: update the list, list.$update((draft) => …)';
-const LONE_LEAF = '$update: a leaf built on its own has no way to the places it was put in: update the node that holds it, node.$update((draft) => …)';
+const PLACE_GONE = '$update: the place this leaf was first put in is gone, by a release or another edit of its tree: update the node that holds it, node.$update((draft) => …)';
 
 const BEING_EDITED = '$update: a callback is editing this tree: make the change through its draft, or update the tree once the callback has ended';
 
 export function updateDraft(node: AnyUntypedNode, callback: DraftCallback): void {
-	if (isLeafLiteral(node)) throw new Error(LONE_LEAF);
 	resolveRoot(node);
 	editorOf(node).updateDraft(node, callback);
 }
 
-export function draftUpdate({ session, build, handle }: OpenDraft, node: object, callback: unknown): void {
-	const storage = storageOf(handle);
+export function draftUpdate(open: OpenDraft, node: object, callback: unknown): void {
+	const storage = storageOf(open.handle);
 	storage.refuseUpdateInBuild();
-	const tree = heldTree(storage, node as AnyUntypedNode);
+	if (isLeafLiteral(node)) updateLeaf(open, storage, node, callback);
+	else updateTree(open, heldTree(storage, node as AnyUntypedNode), callback);
+}
+
+function updateLeaf(open: OpenDraft, storage: TreeStorage, leaf: LeafLiteral, callback: unknown): void {
+	const place = placeOf(leaf);
+	const route = place === undefined ? undefined : routeOfPlace(storage, place);
+	const edit = updateTree(open, route === undefined ? loneLeaf(leaf) : routedTree(storage, route, () => void storage.leafRoute(place!)), callback);
+	if (edit.writes === 0) return;
+	leaf[LEAF_TEXT] = edit.writtenText ?? leaf[LEAF_TEXT];
+	noteChange(leaf);
+	if (route !== undefined) notePlace(leaf, currentStartOf(route.start), route.steps, NO_ITEM);
+}
+
+function routeOfPlace(storage: TreeStorage, place: LeafPlace): TreeRoute {
+	try {
+		return storage.leafRoute(place);
+	} catch (cause) {
+		throw new Error(PLACE_GONE, { cause });
+	}
+}
+
+function loneLeaf(leaf: LeafLiteral): HeldTree {
+	return {
+		key: leaf,
+		root: leaf as unknown as AnyUntypedNode,
+		steps: [],
+		check: () => {
+			if (isPlaced(leaf)) throw new Error(PLACED_WHILE_UPDATED);
+		},
+		publish: (make) => void make()
+	};
+}
+
+function updateTree({ session, build, handle }: OpenDraft, tree: HeldTree, callback: unknown): DraftEdit {
 	if (isBeingEdited(tree.key)) throw new Error(BEING_EDITED);
 	const edit = new DraftEdit(handle, session, tree.root, tree.steps);
 	if (tree.steps.length > 0 && edit.holdsItems()) throw new Error(LONE_LIST);
@@ -1343,6 +1410,7 @@ export function draftUpdate({ session, build, handle }: OpenDraft, node: object,
 				if (edit.writes > 0) tree.publish(() => edit.published() as object);
 			}
 		);
+		return edit;
 	} finally {
 		edit.end();
 	}

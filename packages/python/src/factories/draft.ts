@@ -3759,6 +3759,26 @@ export const draftKinds: DraftKinds = {
 	}
 };
 
+export function leafText(kind: number, text: string): string | undefined {
+	switch (kind) {
+		case 65 /* FormatSpecifierText */:
+			return D.buildFormatSpecifierText$text(text);
+		case 66 /* TypeConversion */:
+			return D.buildTypeConversion$text(text);
+		case 1 /* Identifier */:
+			return D.buildIdentifier$text(text);
+		case 100 /* IntegerDecimalPlain */:
+			return D.buildIntegerDecimalPlain$text(text);
+		case 111 /* LineContinuationNewline */:
+			return D.buildLineContinuationNewline$text(text);
+		case 125 /* StringFragment */:
+			return D.buildStringFragment$text(text);
+		case 126 /* EscapeInterpolation */:
+			return D.buildEscapeInterpolation$text(text);
+	}
+	return undefined;
+}
+
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
 		case 72 /* Comment */:

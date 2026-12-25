@@ -122,8 +122,11 @@ editRust<FunctionItem>((draft, build) => {
 	void draft.nothing;
 	// @ts-expect-error a list takes an array of its items
 	draft.parameters = draft.body;
-	// @ts-expect-error a leaf's text is read, and a new leaf assigned
 	draft.name.text = 'x';
+	// @ts-expect-error a leaf's text is a string
+	draft.name.text = 7;
+	// @ts-expect-error a leaf's text is not cleared
+	draft.name.text = undefined;
 	// @ts-expect-error the kind of a part does not change
 	draft.$type = rust.kinds.Block;
 	// @ts-expect-error only a name takes its text

@@ -486,6 +486,40 @@ export const draftKinds: DraftKinds = {
 	}
 };
 
+export function leafText(kind: number, text: string): string | undefined {
+	switch (kind) {
+		case 12 /* PatternCharacter */:
+			return D.buildPatternCharacter$text(text);
+		case 60 /* PosixClassName */:
+			return D.buildPosixClassName$text(text);
+		case 20 /* ClassCharacter */:
+			return D.buildClassCharacter$text(text);
+		case 66 /* Flags */:
+			return D.buildFlags$text(text);
+		case 34 /* DecimalEscape */:
+			return D.buildDecimalEscape$text(text);
+		case 35 /* CharacterClassEscapeText1 */:
+			return D.buildCharacterClassEscapeText1$text(text);
+		case 36 /* CharacterClassEscapeText2 */:
+			return D.buildCharacterClassEscapeText2$text(text);
+		case 74 /* UnicodeCharacterEscape */:
+			return D.buildUnicodeCharacterEscape$text(text);
+		case 39 /* UnicodePropertyValue */:
+			return D.buildUnicodePropertyValue$text(text);
+		case 76 /* ControlEscape */:
+			return D.buildControlEscape$text(text);
+		case 42 /* ControlLetterEscape */:
+			return D.buildControlLetterEscape$text(text);
+		case 44 /* GroupName */:
+			return D.buildGroupName$text(text);
+		case 45 /* DecimalDigits */:
+			return D.buildDecimalDigits$text(text);
+		case 90 /* UnicodePropertyName */:
+			return D.buildUnicodePropertyName$text(text);
+	}
+	return undefined;
+}
+
 export function triviaInterior(_kind: number): boolean {
 	return false;
 }

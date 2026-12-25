@@ -96,7 +96,7 @@ interface DraftUnit<Kind extends number> extends DraftKind<Kind> {
 
 type DraftSlotsOf<N, S = SlotsHint<N>> = [S] extends [never]
 	? N extends { $text(): string }
-		? { readonly text: string }
+		? { text: string }
 		: unknown
 	: IntersectionOf<S[Extract<keyof S, SlotNames<N> | keyof SlotHintsOf<N> | FlatKeyNames<N>>]>;
 
@@ -113,7 +113,8 @@ type DraftOfKind<N> = N extends number
  *
  * Each slot of the node is a property under the name of the node's accessor. Reading it gives the part or parts the slot
  * holds, assigning it replaces them, and assigning `undefined` clears a slot that may be empty. A repeated slot is an
- * array of its items ({@link DraftArray}). A leaf has its `text`. A property takes a node of the slot's kinds, a part of
+ * array of its items ({@link DraftArray}). A leaf has its `text`; assigning another keeps the comments beside it, and a
+ * text the leaf's kind can't have is refused. A property takes a node of the slot's kinds, a part of
  * the same draft or what the callback's `build` returns, and what the accessor gives where that is no node: a kind id, a
  * boolean or a text. A `name` that is an identifier takes its text. `$type` narrows a union of parts as it narrows a
  * union of nodes, and `$trivia` reads and sets the comments beside the part.

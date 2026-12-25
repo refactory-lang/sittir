@@ -24,7 +24,7 @@ import { isKeptRun, ListChange, type KeptRun } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseReleasedLeaf, siteOf, type ArenaRecordRef } from './built-ref.ts';
-import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
+import { isPlaced, leafLiteral, notePlace, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { cacheOf, freedRecord, linkUnder, parsedLeaf, parsedPosition } from './record-view.ts';
 import { memberIn } from './spelled.ts';
 import { CALLBACK_IN_BUILD, endRoot, HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_READ_ROUTES, NO_STEP, noteChange, OTHER_READ, OWN_LINK, ownStartOf, PLACED_WHILE_UPDATED, refuseExpiredLink, RELEASE_COUNT, replaceStart, resolveRoot, RETURNED_ROOT, SCOPE_IN_BUILD, takeMembers, UPDATE_IN_BUILD, type LeafHandle, type LeafMaker, type LeafSite, type Link, type NoReadRoute, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TreeOwner } from './handle.ts';
@@ -581,6 +581,8 @@ export class Arena {
 	readonly #minted: number[] = [];
 	readonly #mintedWords: (WritableWords | undefined)[] = [];
 	readonly #published: MintedRange[] = [];
+	readonly #notedLeaves: (LeafLiteral | undefined)[] = [];
+	#notedLeafCount = 0;
 	#mintedCount = 0;
 	#scopeStart = 0;
 	readonly #commits: CommitMark[] = [];
@@ -774,11 +776,13 @@ export class Arena {
 		const pairs = this.#pairs.length;
 		const left = this.#left.length;
 		const survivors = this.#survivors.length;
+		const notedLeaves = this.#notedLeafCount;
 		if (this.#scopes === 0) this.#scopeStart = minted;
 		this.#scopes++;
 		try {
 			const built = build();
 			if (publishes) {
+				if (this.#notedLeafCount !== notedLeaves) this.#settleNotedLeaves(notedLeaves, true);
 				if (this.#claims.length !== claims || this.#sharedAt.length !== shared || this.#movedCount !== moved) this.#settlePlaces(built, claims, shared, moved);
 				if (this.#scopes > 1) this.#keepPublished(minted);
 			}
@@ -786,6 +790,7 @@ export class Arena {
 		} catch (error) {
 			this.#claims.length = claims;
 			this.#sharedAt.length = shared;
+			this.#settleNotedLeaves(notedLeaves, false);
 			if (this.#updated !== undefined) this.#unborrow(minted, pairs, left, survivors);
 			this.#abandon(minted, moved);
 			throw error;
@@ -1003,8 +1008,9 @@ export class Arena {
 		if (from === undefined || (live === undefined && !this.parsed(from)) || change.length > 2 ** this.format.nodeId.itemBits || this.#sitesIn(from, word)) return false;
 		const items = this.#rowCells(this.words(from, word + 1)[wordOf(from, this.format) + word]!);
 		return this.placingLeaves(() => {
+			const survivors = this.#survivors.length;
 			const values = live === undefined ? undefined : this.#valueCells(record, word, change);
-			if (values !== undefined && unchangedRun(change, items, values)) return true;
+			if (values !== undefined && this.#survivors.length === survivors && unchangedRun(change, items, values)) return true;
 			if (live === undefined) this.dropCell(record.data[record.base + word]!, true);
 			record.data[record.base + word] = 0;
 			(record.patched ??= []).push([word, change]);
@@ -1279,6 +1285,28 @@ export class Arena {
 		own.word = OWN_LINK;
 		own.item = -1;
 		own.root = own;
+	}
+
+	noteLeaf(leaf: LeafLiteral, record: BuiltDraft, word: number, item: number): void {
+		if (leaf[HANDLE] !== this.#handle) return;
+		notePlace(leaf, this.#startIn(record), word, item);
+		this.#notedLeaves[this.#notedLeafCount++] = leaf;
+	}
+
+	#settleNotedLeaves(from: number, kept: boolean): void {
+		for (let n = from; n < this.#notedLeafCount; n++) {
+			if (!kept) notePlace(this.#notedLeaves[n]!, undefined, 0, -1);
+			this.#notedLeaves[n] = undefined;
+		}
+		this.#notedLeafCount = from;
+	}
+
+	leafRoute({ holder, at, item }: LeafPlace): OwnerRoute {
+		this.#crossReleases();
+		const link = holder as RouteRoot;
+		refuseExpiredLink(link);
+		this.#refuseOtherHolder(link);
+		return this.#routeUp(link, [typeof at === 'object' ? at : this.#stepsAt(link.at, at as number, item)]);
 	}
 
 	#startIn(record: BuiltDraft): RouteRoot {
@@ -3733,6 +3761,7 @@ function cellOf(arena: Arena, value: unknown, record: BuiltDraft, word: number, 
 	if (typeof value === 'object' && ref?.arena !== arena) refuseOtherEngine(BUILT_RECORD, value, arena.owner);
 	if (isLeafLiteral(value)) {
 		arena.refuseOtherLanguage(value);
+		if (!isPlaced(value)) arena.noteLeaf(value, record, word, item);
 		return builtCell(arena.textRef(value.$type, value[LEAF_TEXT]));
 	}
 	if (ref === undefined && typeof value === 'object') return isRecordPosition(value) ? builtCell(arena.placeKept(value, record, word, item)) : parsedCell(arena, value, record, word, item);

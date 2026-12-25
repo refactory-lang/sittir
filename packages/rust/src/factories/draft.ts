@@ -5217,6 +5217,38 @@ export const draftKinds: DraftKinds = {
 	}
 };
 
+export function leafText(kind: number, text: string): string | undefined {
+	switch (kind) {
+		case 11 /* TokenRepetitionPatternText */:
+			return D.buildTokenRepetitionPatternText$text(text);
+		case 117 /* StringOpen */:
+			return D.buildStringOpen$text(text);
+		case 1 /* Identifier */:
+			return D.buildIdentifier$text(text);
+		case 146 /* CharLiteralEmpty */:
+			return D.buildCharLiteralEmpty$text(text);
+		case 402 /* LineCommentExtraSlashes */:
+			return D.buildLineCommentExtraSlashes$text(text);
+		case 155 /* LineCommentRegular */:
+			return D.buildLineCommentRegular$text(text);
+		case 407 /* BlockCommentRegular */:
+			return D.buildBlockCommentRegular$text(text);
+		case 162 /* FloatLiteral */:
+			return D.buildFloatLiteral$text(text);
+		case 157 /* StringContent */:
+			return D.buildStringContent$text(text);
+		case 160 /* RawStringLiteralContent */:
+			return D.buildRawStringLiteralContent$text(text);
+		case 166 /* DocComment */:
+			return D.buildDocComment$text(text);
+		case 165 /* BlockCommentContent */:
+			return D.buildBlockCommentContent$text(text);
+		case 167 /* ErrorSentinel */:
+			return D.buildErrorSentinel$text(text);
+	}
+	return undefined;
+}
+
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
 		case 334 /* LineComment */:

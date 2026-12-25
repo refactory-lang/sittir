@@ -155,8 +155,11 @@ describe('Factory shape — leaf node', () => {
 		expect((leaf as unknown as Record<string, unknown>)['$fields']).toBeUndefined();
 	});
 
-	it('leaf: Object.isFrozen() returns true', () => {
-		expect(Object.isFrozen(leaf)).toBe(true);
+	it('leaf: $update writes its text, so it is not frozen, and its own keys stay the kind and the text', () => {
+		const own = rs.build.identifier('x42');
+		own.$update((draft) => void (draft.text = 'x43'));
+		expect(own.$text()).toBe('x43');
+		expect(Object.keys(own)).toEqual(['$type', '$text']);
 	});
 });
 

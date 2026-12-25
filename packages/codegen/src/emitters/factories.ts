@@ -21,10 +21,10 @@ import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wor
 import { foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
 import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
-import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
+import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import { genericType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
-import { kindIdRef, kindIdType, kindDiscriminantExpr, kindDiscriminantType as kindDiscriminantTypeExpression, findKindEntryForLiteral } from './kind-discriminant.ts';
+import { kindEnumEntryOf, kindIdRef, kindIdType, kindDiscriminantExpr, kindDiscriminantType as kindDiscriminantTypeExpression, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { stringValue, valueOfKindType } from './value-expression.ts';
 import type { ValueExpression } from './inputs/value-expression.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -3972,6 +3972,7 @@ function emitSeparatedListFactory(
 
 interface TextFactoryNode {
 	readonly kind: string;
+	readonly kindEntry?: GeneratedKindEntry | undefined;
 	readonly typeName: string;
 	readonly rawFactoryName?: string;
 }
@@ -4028,6 +4029,7 @@ function textFactoryFunction(
 	const literal = leafLiteralTypeOf(node.typeName, typeParams === WORD_TEXT_PARAMS ? 'W' : undefined);
 	const body = [`export function ${fn}${typeParams}(${params}): ${literal} {`];
 	const textExpr = backend.data.text(backend.name, fn, textType, guard);
+	if (backend.name === 'drafts' && fn === node.rawFactoryName) backend.kinds.addLeaf(kindEnumEntryOf(node.kindEntry!, kindEntries), textExpr);
 	body.push(`  return ${backend.name === 'drafts' ? 'stageLeaf' : 'leafLiteral'}(${typeExpr}, ${textExpr}) as unknown as ${literal};`, '}');
 	return body;
 }

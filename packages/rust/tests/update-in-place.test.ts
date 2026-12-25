@@ -801,3 +801,23 @@ describe('the sides of a node an $update in arena storage writes over', () => {
 		expect(released(rs, root)).toEqual(EMPTY);
 	});
 });
+
+describe('an $update in arena storage that puts a node back where it stood while the draft moves a child of it elsewhere', () => {
+	it('leaves a copy there and the census of the same tree made afresh, and its release frees everything', async () => {
+		using rs = await opened();
+		const b = rs.build;
+		const file = (bb: any, fns: readonly (readonly [string, readonly string[]])[]): any => bb.sourceFile({ statements: fns.map(([name, calls]) => fnOf(bb, named(name, calls))) });
+		const root = file(b, [['f0', ['a']], ['f1', []], ['f2', ['x', 'y']]]);
+		const last = root.statements()[2];
+		update(root, (draft) => {
+			const popped = draft.statements.pop();
+			draft.statements.push(last);
+			draft.statements[1].body.statements.push(popped.body.statements[0]);
+		});
+		using fresh = await opened();
+		const want = file(fresh.build, [['f0', ['a']], ['f1', ['x']], ['f2', ['x', 'y']]]);
+		expect(String(rs.render(root))).toBe(String(fresh.render(want)));
+		expect(comparable('built', root, true)).toEqual(comparable('built', want, true));
+		expect(released(rs, root)).toEqual(EMPTY);
+	});
+});

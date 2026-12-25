@@ -2547,6 +2547,32 @@ export const draftKinds: DraftKinds = {
 	}
 };
 
+export function leafText(kind: number, text: string): string | undefined {
+	switch (kind) {
+		case 2 /* SourceFileText */:
+			return D.buildSourceFileText$text(text);
+		case 1 /* Identifier */:
+			return D.buildIdentifier$text(text);
+		case 73 /* RawStringLiteralContent */:
+			return D.buildRawStringLiteralContent$text(text);
+		case 74 /* InterpretedStringLiteralContent */:
+			return D.buildInterpretedStringLiteralContent$text(text);
+		case 80 /* IntLiteralArm1 */:
+			return D.buildIntLiteralArm1$text(text);
+		case 82 /* IntLiteralArm3 */:
+			return D.buildIntLiteralArm3$text(text);
+		case 83 /* IntLiteralArm4 */:
+			return D.buildIntLiteralArm4$text(text);
+		case 84 /* IntLiteralArm5 */:
+			return D.buildIntLiteralArm5$text(text);
+		case 86 /* FloatLiteralArm2 */:
+			return D.buildFloatLiteralArm2$text(text);
+		case 251 /* ImportSpecListArm */:
+			return D.buildImportSpecListArm$text(text);
+	}
+	return undefined;
+}
+
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
 		case 102 /* CommentArm1 */:

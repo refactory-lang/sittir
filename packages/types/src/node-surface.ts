@@ -43,10 +43,11 @@ export interface HoldsSource {
 }
 
 /**
- * What a leaf builder returns, as `build.identifier('x')` does: the leaf's kind and text, frozen, until a builder places
- * it in a slot. A builder takes it as it takes the leaf's text, from any engine of its language. It holds no trivia and
- * has no address, so it is never `$equals` a node; the leaf read back from its holder is the kind's node, and trivia
- * written through that read stays at that site.
+ * What a leaf builder returns, as `build.identifier('x')` does: the leaf's kind and text, a value to use in as many
+ * nodes as wanted. A builder takes it as it takes the leaf's text, from any engine of its language, and each use is a
+ * copy. It keeps its own text when a node it was put in is edited or released; {@link LeafLiteral.$update} changes it
+ * together with the first place it was put in. It holds no trivia and has no address, so it is never `$equals` a node;
+ * the leaf read back from its holder is the kind's node, and trivia written through that read stays at that site.
  */
 export interface LeafLiteral<Kind extends number = number, Text extends string = string> extends HoldsSource {
 	/** The leaf's kind id. */
@@ -56,7 +57,7 @@ export interface LeafLiteral<Kind extends number = number, Text extends string =
 	 *
 	 * @returns The text the builder was given, typed as the literal it was given when the builder saw one.
 	 */
-	$text(): Text;
+	readonly $text: () => Text;
 	/**
 	 * The leaf's rendered text.
 	 *
@@ -72,6 +73,16 @@ export interface LeafLiteral<Kind extends number = number, Text extends string =
 	 * @throws As `$render()` does.
 	 */
 	toString(): string;
+	/**
+	 * Changes the leaf's text, and the first place it was put in with it: `id.$update((draft) => { draft.text = 'y'; })`.
+	 * Other places keep what they have. A comment goes to that place alone.
+	 *
+	 * @param callback - Gets a draft of the leaf as it stands at that place.
+	 * @throws When that place is gone, because its tree was released or changed by another edit: update the node that
+	 *   holds the leaf then. When a leaf that is in no node yet is given a comment. When its kind can't have the text.
+	 *   When a build, or a callback that edits the same tree, is running. An `$update` that throws changes nothing.
+	 */
+	$update<Self>(this: Self, callback: DraftCallback<Self, unknown>): void;
 }
 
 export type NarrowTo<T, D extends number> = T extends number

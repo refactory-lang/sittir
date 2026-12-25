@@ -12282,11 +12282,15 @@ One kind's draft facts as source text: its kind discriminant, its `build` and th
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable`
 
-Collects one pass's draft facts for `factories/draft.ts`: a table by kind, and each distinct set of refused words once.
+Collects one pass's draft facts for `factories/draft.ts`: a table by kind, each distinct set of refused words once, and the check of each leaf kind's text.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::add`
 
 Adds a kind. Two builders of one kind fail generation, since a draft of the kind would have two ways to be built.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::addLeaf`
+
+Adds a leaf kind with the call that checks its text (`DataConstructors.text`). `lines` writes them as one function, `leafText(kind, text)`, a `switch` on the kind id whose arms call the checks directly; it answers `undefined` for a kind no builder makes a leaf of (`DraftSession::leafText`). A guarded word kind is added with the builder that refuses reserved words, not with its unguarded one.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::words`
 

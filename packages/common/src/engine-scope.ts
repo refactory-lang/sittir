@@ -217,7 +217,10 @@ export function handleOf(node: object): EngineHandle | undefined {
 }
 
 export function editorOf(node: object): DraftEditors {
-	const handle = handleOf(node);
+	return editorsOf(handleOf(node));
+}
+
+export function editorsOf(handle: EngineHandle | undefined): DraftEditors {
 	if (handle === undefined) throw new Error(NOT_EDITABLE);
 	if (!isLive(handle.current)) throw new Error(ENGINE_DISPOSED);
 	if (handle.editors === undefined) throw new Error(NOT_EDITABLE);

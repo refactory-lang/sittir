@@ -46,6 +46,10 @@ What an engine edits a node with, held on its handle (`EngineHandle.editors`): `
 
 The editors of the engine `node` belongs to (`DraftEditors`), asked once per edit, before anything else: a node of no engine is refused (`NOT_EDITABLE`), and a node of a disposed engine with `ENGINE_DISPOSED`, the text a render, a builder and a setter of that engine give, so `$update`, `$withEdits` and `$trivia.with` say what every other call says after `engine.dispose()` rather than what a freed record or a missing session would.
 
+### `packages/common/src/engine-scope.ts::editorsOf`
+
+The editors of the engine `handle` belongs to, with the refusals `editorOf` describes. A leaf literal asks with the handle it carries.
+
 ### `packages/common/src/engine-scope.ts::ENGINE_DISPOSED`
 
 The refusal of a call on a node of a disposed engine, one text for `renderText` and `editorOf`.
@@ -1595,6 +1599,10 @@ The records stay where they are when a draft changed the root at its first place
 
 A build that throws has moved nothing: each root it took stands alone again. When the call ends without an error the moves are final, and the draft whose callback is running learns of them (`noteChange`).
 
+### `packages/common/src/built-arena.ts::Arena::noteLeaf`
+
+Notes the cell a leaf literal of this engine is written to as the leaf's first place, under the start of the drafted record (`#startIn`). The storage keeps the leaves noted since a build began, so a build that fails takes their notes back and one that is published lets them go.
+
 ### `packages/common/src/built-arena.ts::Arena::placeCopy`
 
 The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it.
@@ -1869,7 +1877,7 @@ Whether the record at `at`, in the chunk `words` is the words view of, is still 
 
 Makes the link the record view `holder` gives its children: its own last step, its address, the allocation identity of the chunk it lies in, and what its route is read under and starts at. A root gives its own start (`RouteRoot`). `null` for a holder no route reached, whose children no route reaches either. `holderLink` keeps what it answers.
 
-The built roots of one commit scope share a frozen start. A root gets its own when a record is placed in it or a child of it is first read, so the start of a node that holds only leaves costs nothing.
+The built roots of one commit scope share a frozen start. A root gets its own when a record is placed in it, a child of it is first read, or when a leaf literal notes its first place in it (`noteLeaf`), so the start of a node that holds only strings and leaves used before costs nothing.
 
 ### `packages/common/src/built-arena.ts::Arena::linkTo`
 
@@ -1898,6 +1906,10 @@ It refuses a view read before an edit changed its tree, a view no route reached,
 ### `packages/common/src/built-arena.ts::Arena::routeTo`
 
 The route an edit follows down to a view from the root its owner holds. It makes the checks `refuseStaleRoute` describes on its way up from the view, and records the step at each holder, so every step it returns was found to name what it says. A unit's side is two steps: the unit's slot and item, then the entry.
+
+### `packages/common/src/built-arena.ts::Arena::leafRoute`
+
+The route an edit follows down to the place a leaf literal noted (`LeafPlace`), with the checks `routeTo` makes on its way up. The cell itself isn't compared: every edit of the tree replaces its start, so a start that still stands holds what the builder wrote.
 
 ### `packages/common/src/built-arena.ts::OwnerRoute`
 
@@ -2521,7 +2533,7 @@ Whether an addressed view `nodeEquals` matched is still live in arena storage: t
 
 ### `packages/common/src/leaf-literal.ts::leafLiteral`
 
-What a leaf builder returns in either storage: a frozen literal (`LeafLiteral`) of the leaf's kind and text. It keeps the engine handle it was built under (the current build scope's unless one is given; an arena reading a side entry gives its own). It holds no trivia and has no address. Its `$text` is a placed leaf's (`leafText`), which answers a literal's own text (`LEAF_TEXT`) before any arena read, so a read site that meets literals and views calls one function. A builder places it as it places the leaf's text: arena storage interns the text into the holder's cell, object storage stores data of the leaf's kind and text (`placeSlot`), and what is read back is a view of that place. Trivia is written through the leaf read back from its holder, at that place only.
+What a leaf builder returns in either storage: a literal (`LeafLiteral`) of the leaf's kind and text. It keeps the engine handle it was built under (the current build scope's unless one is given; an arena reading a side entry gives its own). It holds no trivia and has no address, but it notes the first place a builder of its own engine puts it in (`notePlace`), which its `$update` writes into. Its `$text` is a placed leaf's (`leafText`), which answers a literal's own text (`LEAF_TEXT`) before any arena read, so a read site that meets literals and views calls one function. A builder places it as it places the leaf's text: arena storage interns the text into the holder's cell, object storage stores data of the leaf's kind and text (`placeSlot`), and what is read back is a view of that place. Trivia is written through the leaf read back from its holder, at that place only.
 
 ### `packages/common/src/leaf-literal.ts::leafText`
 
@@ -2529,11 +2541,13 @@ The `$text` of a built leaf, a literal (`leafLiteral`) and a placed leaf's view 
 
 ### `packages/common/src/leaf-literal.ts::LeafLiteral`
 
-A leaf literal (`leafLiteral`): the public members (`@sittir/types`' `LeafLiteral`), with its text and engine handle under symbols. `$type` and `$text` are its own members, since node data is read from own keys and `$text` among them marks a leaf; `$render`, `toString` and `$engine` stand on the prototype, which makes a leaf smaller and faster to build than own members would, and a leaf is built for every name and literal a builder places.
+A leaf literal (`leafLiteral`): the public members (`@sittir/types`' `LeafLiteral`), with its text and engine handle under symbols. `$type` and `$text` are its own members, since node data is read from own keys and `$text` among them marks a leaf; `$render`, `toString`, `$engine` and `$update` stand on the prototype, which makes a leaf smaller and faster to build than own members would, and a leaf is built for every name and literal a builder places.
+
+The place it notes is in three private fields rather than one object, so noting it allocates nothing, and private rather than under symbols, so two leaves of one text are as equal for a comparison of members whether or not they were placed. The functions that read and write them (`placeOf`, `isPlaced`, `notePlace`) are assigned in the class's static block, the one place that can reach the fields. The leaf isn't frozen: freezing cost more instructions than the note does.
 
 ### `packages/common/src/leaf-literal.ts::LeafLiteral::constructor`
 
-Writes every field a literal has, in one order, so all literals share one shape. `leafLiteral` freezes what it makes.
+Writes every field a literal has, in one order, so all literals share one shape. The place starts empty.
 
 ### `packages/common/src/leaf-literal.ts::LeafLiteral::$render`
 
@@ -2546,6 +2560,28 @@ What `$render` gives, so a string that takes the literal takes its text. A place
 ### `packages/common/src/leaf-literal.ts::LeafLiteral::$engine`
 
 The engine the literal was built under, or `undefined` when it was built with none.
+
+### `packages/common/src/leaf-literal.ts::LeafLiteral::$update`
+
+`leaf.$update(callback)`: hands the leaf to the editors of the engine it was built under (`editorsOf`), whose `draftUpdate` tells it from a node of a tree (`updateLeaf`). Reads never ask for the place, so `$text` and `$render` answer from the leaf's own text whatever happened to a tree it was put in.
+
+### `packages/common/src/leaf-literal.ts::LeafPlace`
+
+The first place a leaf literal was put in. `holder` is where the route to it goes on upwards: the start of the record that holds it (`RouteRoot`) in arena storage, and the holder's link (`ObjectLink`) in object storage. `at` and `item` name the slot there, a cell's word or a storage key, as a link does. After an `$update` of the leaf itself `holder` is the start of the changed tree and `at` the whole way down from it, so the next `$update` needs no other lookup.
+
+Neither holder reaches what the tree stores: a start holds its root's data weakly (`ObjectStorage::keep`), so a leaf that is kept keeps no tree.
+
+### `packages/common/src/leaf-literal.ts::placeOf`
+
+The place a leaf literal has noted, or `undefined` for a leaf that was never placed. The place it names may be gone since: the storage's `leafRoute` finds out.
+
+### `packages/common/src/leaf-literal.ts::isPlaced`
+
+Whether a leaf literal has noted a place. Both storages ask at each placement of a leaf, so only the first one is noted, also once its place is gone.
+
+### `packages/common/src/leaf-literal.ts::notePlace`
+
+Notes a place in a leaf literal, or with no holder takes the note back, as a build that fails does (`#settleNotedLeaves`).
 
 ### `packages/common/src/handle.ts::isLeafLiteral`
 
@@ -2585,7 +2621,7 @@ Runs one setter of a `$with` object: its receiving node (`receiverOf`, which ref
 
 ### `packages/common/src/utils.ts::handleUpdate`
 
-`node.$update(callback)` on every node of both storages, a placed or parsed leaf included: the node it was called on (`calledOn`), handed to its engine's `updateDraft` (`editorOf`). It returns nothing. A leaf built on its own has no such member: its type and its class declare none.
+`node.$update(callback)` on every node of both storages, a placed or parsed leaf included: the node it was called on (`calledOn`), handed to its engine's `updateDraft` (`editorOf`). It returns nothing. A leaf built on its own has a member of its own (`LeafLiteral::$update`), since it carries its engine itself.
 
 ### `packages/common/src/utils.ts::handleWithEdits`
 
@@ -3080,6 +3116,10 @@ The draft facts of a kind, or `undefined` for one no draft builder makes.
 
 Whether a kind holds no comments: a comment, or a node it is made of. The grammar's draft module answers it with a generated `switch` on the kind id (`triviaInteriorLines`), from the same model fact that leaves those kinds' views without `$trivia`.
 
+### `packages/common/src/draft.ts::DraftSession::leafText`
+
+The text a leaf of `kind` gets, checked as the kind's builder checks it. The grammar's draft module answers with a generated `switch` on the kind id (`DraftKindTable::addLeaf`) that calls the builder's own check, so a draft's `text` and `build.identifier(…)` refuse the same texts in the same words. A leaf no builder makes keeps the text it has.
+
 ### `packages/common/src/draft.ts::DraftSession::withOptions`
 
 `value` with options set. A value this session made is built again with them, through its kind's `build`. For an ordinary node or a part of the draft the node and the options are kept together (`DraftOptionsData`): a node's own setter would make a node, and a part's would change the part where it stands. An option the value has no setter for is refused at once, and the option's own value when the node is made.
@@ -3150,6 +3190,10 @@ Whether the callback of some draft is running. While an edit inside it commits, 
 
 What names the root `view` is a handle of, for a note about it (`noteChange`): the start its handles share, and the handle itself when there is none. A root nothing was read from has only the start all such roots of its scope share, and its first change gives it one of its own or makes it a view inside a tree. A view inside a tree answers with itself.
 
+### `packages/common/src/handle.ts::currentStartOf`
+
+The start that stands for a tree now: the one an edit replaced `start` with (`replaceStart`), or `start` itself when none did.
+
 ### `packages/common/src/handle.ts::noteChange`
 
 Notes that the root `start` names (`ownStartOf`) was placed or updated, with the number of the change, if a draft's callback is running. An open draft may have been given the root before, and refuses it then (`isChangedSince`). Outside a callback there is no such draft and nothing is noted.
@@ -3206,7 +3250,7 @@ The copying editor itself, on a draft opened by the engine (`DraftEditors.open`)
 
 ### `packages/common/src/with-draft.ts::updateDraft`
 
-The editor's update entry for code inside common and for tests: a leaf built on its own is refused with the text of `LONE_LEAF` before anything else, and every other node goes to the engine's `updateDraft` (`editorOf`), which `node.$update(callback)` reaches the same way.
+The editor's update entry for code inside common and for tests: it hands `node` to its engine's `updateDraft` (`editorOf`), as `node.$update(callback)` does.
 
 It edits the tree `node` belongs to, at the place `node` stands in it, and returns nothing. The draft opens on the whole tree and goes down the view's route to the item the callback gets, so publishing rebuilds each holder above it as an edit of the root would. The result replaces what the tree's owner holds (`replaceRoot`, of `Arena` or `ObjectStorage`). Every view of the tree is then out of date: the next edit refuses it, and in arena storage the next read does. A caller reads again from the root, whose handle catches up by itself.
 
@@ -3216,7 +3260,6 @@ Refused before the callback runs:
 
 - a view read before an earlier change, and a node no route reaches;
 - a child whose tree was collected since, in object storage;
-- a leaf built on its own: it is a value, copied into each place it is put in, so it has no tree to change and no way to those places;
 - a tree a callback is editing already, by either editor: the inner commit would take the tree away from under the outer draft;
 - an item of a list that stands alone. The list holds its items as plain properties, so after the commit `list[0]` would still be the old item, and a link from the items to the list would keep everything read of it alive. Updating the list itself does the same job.
 
@@ -3224,7 +3267,9 @@ A callback that throws, writes nothing or leaves something that cannot be made c
 
 ### `packages/common/src/with-draft.ts::draftUpdate`
 
-The updating editor itself, on a draft opened by the engine: what the entry of `updateDraft` describes from the route on.
+The updating editor itself, on a draft opened by the engine: what the entry of `updateDraft` describes from the route on. Every update runs in one function (`updateTree`), which gets a way to the tree and to what publishes.
+
+A leaf built on its own is told apart first (`updateLeaf`). When it was placed, the way starts at the place it noted (the storage's `leafRoute`), and a place that is gone is refused with the text of `PLACE_GONE` before the callback, whatever the storage's own reason, which stays as the error's cause. Once the tree is published the new text is written into the leaf too, and the leaf notes the same place under the changed tree's start, so it can be updated again where a view of that place would have expired. A leaf that was never placed is its own tree: the callback edits a draft of it, a comment is refused as on any leaf without a holder (`DraftEdit::published`), and a leaf that a call inside the callback placed is refused, as a root is. Whether it was placed or not, the leaf is noted as changed (`noteChange`), so a draft that was given it before refuses it.
 
 ### `packages/common/src/with-draft.ts::DraftEdit`
 
@@ -3286,7 +3331,19 @@ What a slot of a part itself holds, where the part's property goes on through a 
 
 ### `packages/common/src/with-draft.ts::DraftEdit::textOf`
 
-The text of a leaf's view: the text written, or the stored node's.
+The text of a leaf's view: the text this draft wrote (`DraftEdit::setText`), else the one the draft leaf was built with, else the stored node's.
+
+### `packages/common/src/with-draft.ts::DraftEdit::setText`
+
+Writes the text of a leaf's view, checked as the kind's builder checks it (`DraftSession::leafText`). The text the leaf has already counts as no write. The leaf is made anew at its place when the draft is published, and comments the place holds are written beside it again unless the draft changed them (`#placeLeafSides`).
+
+### `packages/common/src/with-draft.ts::DraftEdit::refuseText`
+
+The refusal of a text written to a part that isn't a leaf, such as a number with its suffix or a string with its prefix: it names the parts to write instead. Every view class of a kind with slots has it as the setter of `text` (`viewClassOf`), unless a slot of the kind is named so.
+
+### `packages/common/src/with-draft.ts::DraftEdit::writtenText`
+
+The text the draft wrote to the part its callback got, when that part is a leaf and its text was written; `updateLeaf` takes it for the leaf itself.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::get`
 
@@ -3658,7 +3715,7 @@ A node of the tree an `$update` is changing goes on at its place with the childr
 
 ### `packages/common/src/built-arena.ts::Arena::placeRuns`
 
-Writes a list cell of the drafted `record` from a `ListChange`, answering whether it could: a run of its final length, each value put in placed as `storeList` places an item, each kept run's cells copied. A record the update writes over in place keeps the live record's run where the list keeps its length, each kept run its indexes and each value the cell the live run holds there, as an item rewritten in place does: nothing is written, and the commit leaves the cell as it is. For a record the update writes over in place, the cells are copied as they are, borrowed as `placeKept` borrows them; a run that lands at other indexes than it stood at is noted once, for its whole length, and the commit clears those cells of the live record. For a copy of a parsed record each record a kept cell names is held once more, and each leaf is placed as `placeKept` would place it. It writes nothing and answers false for any other copy, for a list past the items a node's name can hold, and where the record's sides hold a row beside an item of that list, which goes item by item.
+Writes a list cell of the drafted `record` from a `ListChange`, answering whether it could: a run of its final length, each value put in placed as `storeList` places an item, each kept run's cells copied. A record the update writes over in place keeps the live record's run where the list keeps its length, each kept run its indexes and each value the cell the live run holds there, as an item rewritten in place does: nothing is written, and the commit leaves the cell as it is. It writes the run after all when one of the values is a node of the tree itself, put back where it stood (`#placeSurvivor`): its copy may be written through the record's run later, and in the live run that copy would push out the original, which nothing would release. For a record the update writes over in place, the cells are copied as they are, borrowed as `placeKept` borrows them; a run that lands at other indexes than it stood at is noted once, for its whole length, and the commit clears those cells of the live record. For a copy of a parsed record each record a kept cell names is held once more, and each leaf is placed as `placeKept` would place it. It writes nothing and answers false for any other copy, for a list past the items a node's name can hold, and where the record's sides hold a row beside an item of that list, which goes item by item.
 
 ### `packages/common/src/built-arena.ts::patchList`
 
@@ -3752,6 +3809,10 @@ What a holder's slot or side gets for `node`, a view.
 
 A root that would move is refused while the callback of its `$update` runs. A view read before an edit changed its tree is refused, and so is one of a tree that was released. Only the `$with` of a released node takes that node's own parts: a changed copy of it can still be made, and its children belong to the copy.
 
+### `packages/common/src/object-storage.ts::ObjectStorage::noteLeaf`
+
+Notes the slot a leaf literal of this engine is put in as the leaf's first place. A build that noted one keeps its root's data as one that moved a node does (`keep`), since the leaf reaches it through the root's start alone. The leaves noted since a build began are kept with it, as in arena storage (`Arena::noteLeaf`).
+
 ### `packages/common/src/object-storage.ts::ObjectStorage::copyOf`
 
 A copy of built data and of everything below it and on its sides, and of a parsed node as `place` copies it. The parsed nodes among them hold the tokens of `tokens`, one for each tree they are of. It keeps its own list of what is still to copy, so a deep tree cannot overflow the stack.
@@ -3798,6 +3859,10 @@ See `Arena::rootOfView`.
 
 The route an edit follows down to a view, checked against what the tree holds now. Refused: a node no route reaches, a view read before an edit changed its tree, a view whose data no longer stands at its place, and a child whose tree was collected, whose refusal says to keep the root.
 
+### `packages/common/src/object-storage.ts::ObjectStorage::leafRoute`
+
+The route an edit follows down to the place a leaf literal noted (`LeafPlace`): the steps its holder's link names, then its own slot. Refused as `routeTo` refuses: a tree another edit changed or a release ended, and a tree that was collected.
+
 ### `packages/common/src/object-storage.ts::ObjectStorage::refuseStaleRoute`
 
 Refuses what `routeTo` refuses.
@@ -3820,7 +3885,7 @@ A start for a root that is about to be made (`ObjectRoot`). Builders, setters an
 
 ### `packages/common/src/object-storage.ts::placeSlot`
 
-What a builder or a setter stores in a slot: a node as `ObjectStorage::place` gives it, a leaf literal as data of its kind and text, and any other value as it is. A list becomes an array of its own, so a caller's array is never kept. A node that is not this engine's is checked first (`admitChild`). Generated builders call it only for slots that can hold nodes.
+What a builder or a setter stores in a slot: a node as `ObjectStorage::place` gives it, a leaf literal as data of its kind and text, its first place noted (`ObjectStorage::noteLeaf`), and any other value as it is. A list becomes an array of its own, so a caller's array is never kept. A node that is not this engine's is checked first (`admitChild`). Generated builders call it only for slots that can hold nodes.
 
 ### `packages/common/src/object-storage.ts::objectDispose`
 

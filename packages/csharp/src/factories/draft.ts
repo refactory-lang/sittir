@@ -5129,6 +5129,68 @@ export const draftKinds: DraftKinds = {
 	}
 };
 
+export function leafText(kind: number, text: string): string | undefined {
+	switch (kind) {
+		case 264 /* AttributeTargetSpecifier */:
+			return D.buildAttributeTargetSpecifier$text(text);
+		case 443 /* InterpolationFormatClause */:
+			return D.buildInterpolationFormatClause$text(text);
+		case 166 /* CharacterLiteralContent */:
+			return D.buildCharacterLiteralContent$text(text);
+		case 168 /* StringLiteralContent */:
+			return D.buildStringLiteralContent$text(text);
+		case 169 /* StringLiteralEncoding */:
+			return D.buildStringLiteralEncoding$text(text);
+		case 171 /* RawStringLiteralText */:
+			return D.buildRawStringLiteralText$text(text);
+		case 1 /* Identifier */:
+			return D.buildIdentifier$text(text);
+		case 175 /* PreprocIfText2 */:
+			return D.buildPreprocIfText2$text(text);
+		case 179 /* PreprocArg */:
+			return D.buildPreprocArg$text(text);
+		case 197 /* IntegerLiteralArm1 */:
+			return D.buildIntegerLiteralArm1$text(text);
+		case 198 /* IntegerLiteralArm2 */:
+			return D.buildIntegerLiteralArm2$text(text);
+		case 199 /* IntegerLiteralArm3 */:
+			return D.buildIntegerLiteralArm3$text(text);
+		case 204 /* EscapeSequenceArm1 */:
+			return D.buildEscapeSequenceArm1$text(text);
+		case 205 /* EscapeSequenceArm2 */:
+			return D.buildEscapeSequenceArm2$text(text);
+		case 206 /* EscapeSequenceArm3 */:
+			return D.buildEscapeSequenceArm3$text(text);
+		case 207 /* EscapeSequenceArm4 */:
+			return D.buildEscapeSequenceArm4$text(text);
+		case 547 /* TypeParameterConstraintClass */:
+			return D.buildTypeParameterConstraintClass$text(text);
+		case 234 /* InterpolationRegularStart */:
+			return D.buildInterpolationRegularStart$text(text);
+		case 235 /* InterpolationVerbatimStart */:
+			return D.buildInterpolationVerbatimStart$text(text);
+		case 236 /* InterpolationRawStart */:
+			return D.buildInterpolationRawStart$text(text);
+		case 237 /* InterpolationStartQuote */:
+			return D.buildInterpolationStartQuote$text(text);
+		case 238 /* InterpolationEndQuote */:
+			return D.buildInterpolationEndQuote$text(text);
+		case 239 /* InterpolationOpenBrace */:
+			return D.buildInterpolationOpenBrace$text(text);
+		case 240 /* InterpolationCloseBrace */:
+			return D.buildInterpolationCloseBrace$text(text);
+		case 241 /* StringContent */:
+			return D.buildStringContent$text(text);
+		case 242 /* RawStringStart */:
+			return D.buildRawStringStart$text(text);
+		case 243 /* RawStringEnd */:
+			return D.buildRawStringEnd$text(text);
+		case 244 /* RawStringContent */:
+			return D.buildRawStringContent$text(text);
+	}
+	return undefined;
+}
+
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
 		case 482 /* StringLiteral */:

@@ -175,6 +175,10 @@ export function ownStartOf(view: object): object {
 	return link == null || ('at' in link && word !== OWN_LINK) ? view : link;
 }
 
+export function currentStartOf(start: object): object {
+	return (start as AnyRoot).owner?.start ?? start;
+}
+
 export function noteChange(start: object): void {
 	if (isInCallback()) lastChanges.set(start, ++changes);
 }

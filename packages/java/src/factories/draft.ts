@@ -3018,6 +3018,32 @@ export const draftKinds: DraftKinds = {
 	}
 };
 
+export function leafText(kind: number, text: string): string | undefined {
+	switch (kind) {
+		case 2 /* HexIntegerLiteral */:
+			return D.buildHexIntegerLiteral$text(text);
+		case 10 /* StringFragment */:
+			return D.buildStringFragment$text(text);
+		case 168 /* MultilineStringFragment */:
+			return D.buildMultilineStringFragment$text(text);
+		case 1 /* Identifier */:
+			return D.buildIdentifier$text(text);
+		case 120 /* DecimalIntegerLiteralArm1 */:
+			return D.buildDecimalIntegerLiteralArm1$text(text);
+		case 121 /* DecimalIntegerLiteralArm2 */:
+			return D.buildDecimalIntegerLiteralArm2$text(text);
+		case 126 /* DecimalFloatingPointLiteralArm4Arm1 */:
+			return D.buildDecimalFloatingPointLiteralArm4Arm1$text(text);
+		case 127 /* DecimalFloatingPointLiteralArm4Arm2 */:
+			return D.buildDecimalFloatingPointLiteralArm4Arm2$text(text);
+		case 128 /* HexFloatingPointLiteralArm1 */:
+			return D.buildHexFloatingPointLiteralArm1$text(text);
+		case 147 /* TextBlockWhiteSpace */:
+			return D.buildTextBlockWhiteSpace$text(text);
+	}
+	return undefined;
+}
+
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
 		case 117 /* LineComment */:

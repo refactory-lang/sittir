@@ -5039,6 +5039,34 @@ export const draftKinds: DraftKinds = {
 	}
 };
 
+export function leafText(kind: number, text: string): string | undefined {
+	switch (kind) {
+		case 102 /* UnescapedDoubleStringFragment */:
+			return D.buildUnescapedDoubleStringFragment$text(text);
+		case 103 /* UnescapedSingleStringFragment */:
+			return D.buildUnescapedSingleStringFragment$text(text);
+		case 109 /* RegexPattern */:
+			return D.buildRegexPattern$text(text);
+		case 110 /* RegexFlags */:
+			return D.buildRegexFlags$text(text);
+		case 1 /* Identifier */:
+			return D.buildIdentifier$text(text);
+		case 136 /* NumberDecimal */:
+			return D.buildNumberDecimal$text(text);
+		case 174 /* HtmlComment */:
+			return D.buildHtmlComment$text(text);
+		case 175 /* JsxText */:
+			return D.buildJsxText$text(text);
+		case 172 /* TemplateChars */:
+			return D.buildTemplateChars$text(text);
+		case 173 /* TernaryQmark */:
+			return D.buildTernaryQmark$text(text);
+		case 177 /* ErrorRecovery */:
+			return D.buildErrorRecovery$text(text);
+	}
+	return undefined;
+}
+
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
 		case 129 /* CommentLine */:

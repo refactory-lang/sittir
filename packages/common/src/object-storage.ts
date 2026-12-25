@@ -32,6 +32,7 @@ import {
 	type RouteStep,
 	type TreeOwner
 } from './handle.ts';
+import { isPlaced, notePlace, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import {
 	carryParsed,
 	carryPlace,
@@ -188,6 +189,8 @@ export class ObjectStorage {
 	readonly #moved: (ObjectRoot | undefined)[] = [];
 	readonly #held: (ObjectRoot | undefined)[] = [];
 	readonly #claims: Claim[] = [];
+	readonly #notedLeaves: (LeafLiteral | undefined)[] = [];
+	#notedLeafCount = 0;
 	#commitCount = 0;
 	#movedCount = 0;
 	#heldCount = 0;
@@ -216,16 +219,21 @@ export class ObjectStorage {
 	#run<T>(build: () => T, publishes: boolean, standing?: ObjectRoot): T {
 		const moved = this.#movedCount;
 		const claims = this.#claims.length;
+		const notedLeaves = this.#notedLeafCount;
 		if (this.#scopes === 0) this.time++;
 		this.#scopes++;
 		try {
 			const built = build();
-			const start = this.#movedCount > moved ? unplacedStartOf(built) : undefined;
+			const start = this.#movedCount > moved || this.#notedLeafCount > notedLeaves ? unplacedStartOf(built) : undefined;
 			if (start !== undefined) this.keep(start, (built as unknown as Held)[INPUT]);
-			if (publishes) this.#publish(built, claims, moved);
+			if (publishes) {
+				if (this.#notedLeafCount > notedLeaves) this.#settleNotedLeaves(notedLeaves, true);
+				this.#publish(built, claims, moved);
+			}
 			return built;
 		} catch (error) {
 			this.#claims.length = claims;
+			this.#settleNotedLeaves(notedLeaves, false);
 			this.#abandon(moved, standing);
 			throw error;
 		} finally {
@@ -238,6 +246,28 @@ export class ObjectStorage {
 		this.#settleMoved(moved);
 		this.#registerMade(built);
 		if (this.#scopes > 1) this.time++;
+	}
+
+	noteLeaf(leaf: LeafLiteral, holder: ObjectLink, key: string, item: number): void {
+		notePlace(leaf, holder, key, item);
+		this.#notedLeaves[this.#notedLeafCount++] = leaf;
+	}
+
+	#settleNotedLeaves(from: number, kept: boolean): void {
+		for (let n = from; n < this.#notedLeafCount; n++) {
+			if (!kept) notePlace(this.#notedLeaves[n]!, undefined, 0, -1);
+			this.#notedLeaves[n] = undefined;
+		}
+		this.#notedLeafCount = from;
+	}
+
+	leafRoute({ holder, at, item }: LeafPlace): ObjectRoute {
+		const link = holder as ObjectLink;
+		refuseExpiredLink(link);
+		const { top, steps } = pathOf(link);
+		const data = heldDataOf(top);
+		if (data === undefined) throw new Error(NOT_KEPT);
+		return { start: top, steps: [...steps, ...(typeof at === 'object' ? at : [{ key: at as string, item }])], data };
 	}
 
 	#settleMoved(from: number): void {
@@ -877,6 +907,7 @@ function placeOne(handle: EngineHandle | undefined, kind: string | number, slot:
 	if (!own && handle !== undefined) admitChild(handle.current, undefined, kind, slot, value);
 	if (node[INPUT] === undefined) {
 		const text = node[LEAF_TEXT];
+		if (text !== undefined && own && holder !== null && !isPlaced(value as LeafLiteral)) objectsOf(handle).noteLeaf(value as LeafLiteral, holder, key, item);
 		return text === undefined ? objectsOf(handle).givenData(value) : { $type: node.$type, $text: text, $_layout: undefined, [SOURCE]: Source.Factory };
 	}
 	return objectsOf(handle).place(node as Held, holder, key, item, own);

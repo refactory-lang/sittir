@@ -76,6 +76,7 @@ fn.$with(() => undefined);
 
 name.$update((draft) => {
 	const spelled: string = draft.text;
+	draft.text = `${spelled}1`;
 	draft.$trivia.with({ leading: ['/* c */'] });
 	return spelled;
 });
@@ -86,8 +87,26 @@ void name.$withEdits;
 // @ts-expect-error a leaf's sides change through $update
 name.$trivia.with({ leading: [] });
 name.$trivia.leading();
-// @ts-expect-error a leaf built on its own has no place to update
-rust.build.identifier('x').$update(() => undefined);
+
+const lone = rust.build.identifier('x');
+const relabelled = lone.$update((draft) => {
+	const kind: typeof rust.kinds.Identifier = draft.$type;
+	draft.text += '1';
+	draft.$trivia.with({ leading: ['/* c */'] });
+	// @ts-expect-error a leaf's text is a string
+	draft.text = kind;
+	// @ts-expect-error the kind of a part does not change
+	draft.$type = kind;
+});
+same<Same<typeof relabelled, void>>();
+// @ts-expect-error a built leaf's kind is read
+lone.$type = rust.kinds.Identifier;
+// @ts-expect-error a built leaf's text changes through $update
+lone.$text = () => 'x';
+// @ts-expect-error a leaf built on its own holds no comments
+void lone.$trivia;
+// @ts-expect-error a leaf has no slot to set, so no $withEdits
+void lone.$withEdits;
 
 fn.$trivia.with({ leading: ['// c'], trailing: [] }) satisfies FunctionItem.Parsed;
 fn.$trivia.with({});

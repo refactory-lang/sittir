@@ -4,7 +4,6 @@ import type { Engine } from '@sittir/types';
 import { recordOf } from '@sittir/common/utils';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
-import { updateDraft } from '../src/with-draft.ts';
 import { promiseLike } from './support/promise-like.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -72,24 +71,6 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		update(root.statements()[0].name(), (draft) => draft.$trivia.with({ trailing: ['/* t */'] }));
 		update(root.statements()[1], renamed('z'));
 		expect(text(root)).toBe(FILE.replace('fn f', 'fn /* n */ f /* t */').replace('fn h', 'fn z'));
-	});
-
-	it.each([
-		['on its own', () => build.identifier('x')],
-		[
-			'on its own, once it is placed',
-			() => {
-				const leaf = build.identifier('x');
-				build.callExpression({ function: leaf, arguments: build.arguments(leaf) });
-				return leaf;
-			}
-		]
-	])('refuses a leaf built %s before its callback runs, and names the way to change it', (_, make) => {
-		const leaf = make();
-		const callback = vi.fn();
-		expect(() => updateDraft(leaf, callback)).toThrow('$update: a leaf built on its own has no way to the places it was put in: update the node that holds it, node.$update((draft) => …)');
-		expect(callback).not.toHaveBeenCalled();
-		expect(leaf.$text()).toBe('x');
 	});
 
 	it('changes the comments of a leaf where it stands in what was built', () => {

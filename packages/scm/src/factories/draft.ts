@@ -348,6 +348,18 @@ export const draftKinds: DraftKinds = {
 	}
 };
 
+export function leafText(kind: number, text: string): string | undefined {
+	switch (kind) {
+		case 5 /* Identifier */:
+			return D.buildIdentifier$text(text);
+		case 6 /* ImmediateIdentifier */:
+			return D.buildImmediateIdentifier$text(text);
+		case 11 /* StringContentText */:
+			return D.buildStringContentText$text(text);
+	}
+	return undefined;
+}
+
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
 		case 12 /* Comment */:

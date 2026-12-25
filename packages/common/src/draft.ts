@@ -86,11 +86,15 @@ export class DraftNode {
 Object.setPrototypeOf(DraftNode.prototype, members);
 
 const interiorOfNone = (): boolean => false;
+const textOfNone = (): undefined => undefined;
+
+type LeafTextCheck = (kind: number, text: string) => string | undefined;
 
 export class DraftSession {
 	readonly #querySlots: QuerySlots;
 	readonly #kinds: DraftKinds;
 	readonly #triviaInterior: (kind: number) => boolean;
+	readonly #leafText: LeafTextCheck;
 	readonly #handle: DraftHandle;
 	readonly #refuseTexts: TextCheck | undefined;
 	#engine: EngineHandle | undefined;
@@ -104,6 +108,7 @@ export class DraftSession {
 		this.#querySlots = engine.querySlots;
 		this.#kinds = (builders as { readonly draftKinds?: DraftKinds }).draftKinds ?? {};
 		this.#triviaInterior = (builders as { readonly triviaInterior?: (kind: number) => boolean }).triviaInterior ?? interiorOfNone;
+		this.#leafText = (builders as { readonly leafText?: LeafTextCheck }).leafText ?? textOfNone;
 		const live = (): EngineHandle => this.#live();
 		this.#handle = {
 			session: this,
@@ -173,6 +178,12 @@ export class DraftSession {
 
 	triviaInterior(kind: number): boolean {
 		return this.#triviaInterior(kind);
+	}
+
+	leafText(kind: number, text: string): string {
+		const checked = this.#leafText(kind, text);
+		if (checked === undefined) throw new TypeError(`${this.#live().current.trivia.kindName(kind)} has no builder, so its text can't be changed`);
+		return checked;
 	}
 
 	withOptions(value: unknown, options: object): unknown {
