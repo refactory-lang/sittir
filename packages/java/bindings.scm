@@ -74,21 +74,18 @@
 (enum_constant (modifiers [(annotation) (marker_annotation)] @attributes))
 
 ; ── declaration: methods and constructors ──────────────────────────────────────
-; A method without a body is a signature, and a native one is a method whose body stands elsewhere.
+; A method without a body is a signature, a native one included: its body stands elsewhere.
 (method_declaration) @declaration.member.method
-((method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes (native_modifier) @extern "static" "public") !body) @declaration.member.method.static.public)
-((method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes (native_modifier) @extern "static" "protected") !body) @declaration.member.method.static.protected)
-((method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes (native_modifier) @extern "static" "private") !body) @declaration.member.method.static.private)
-((method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes (native_modifier) @extern "static") !body) @declaration.member.method.static)
-((method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes (native_modifier) @extern "public") !body) @declaration.member.method.public)
-((method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes (native_modifier) @extern "protected") !body) @declaration.member.method.protected)
-((method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes (native_modifier) @extern "private") !body) @declaration.member.method.private)
-((method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes (native_modifier) @extern) !body) @declaration.member.method)
 ((method_declaration (modifiers "abstract" "public") !body) @declaration.member.method.signature.abstract.public)
 ((method_declaration (modifiers "abstract" "protected") !body) @declaration.member.method.signature.abstract.protected)
 ((method_declaration (modifiers "abstract") !body) @declaration.member.method.signature.abstract)
+((method_declaration (modifiers "static" "public") !body) @declaration.member.method.signature.static.public)
+((method_declaration (modifiers "static" "protected") !body) @declaration.member.method.signature.static.protected)
+((method_declaration (modifiers "static" "private") !body) @declaration.member.method.signature.static.private)
+((method_declaration (modifiers "static") !body) @declaration.member.method.signature.static)
 ((method_declaration (modifiers "public") !body) @declaration.member.method.signature.public)
 ((method_declaration (modifiers "protected") !body) @declaration.member.method.signature.protected)
+((method_declaration (modifiers "private") !body) @declaration.member.method.signature.private)
 ((method_declaration !body) @declaration.member.method.signature)
 ((method_declaration (modifiers "static" "public") body: (block)) @declaration.member.method.static.public)
 ((method_declaration (modifiers "static" "protected") body: (block)) @declaration.member.method.static.protected)
@@ -105,7 +102,7 @@
 (method_declaration dimensions: (dimensions (dimension) @dimensions))
 (method_declaration thrown: (_) @thrown)
 (method_declaration body: (block statements: (_) @statements))
-(method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes))
+(method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes (native_modifier)? @extern))
 (method_declaration (modifiers "default" @default))
 (method_declaration (modifiers "final" @final))
 (method_declaration (modifiers "synchronized" @synchronized))

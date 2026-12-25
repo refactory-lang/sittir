@@ -2408,6 +2408,15 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
 	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.private'>,
+			declaration_member_method_signature_private$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.private', 'signature.private'>,
+			declaration_member_method_signature_private$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.private']
+	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.protected'>,
 			declaration_member_method_signature_protected$Slots
 	  >
@@ -2425,15 +2434,54 @@ type _I17 =
 			declaration_member_method_signature_public$292$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.public']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static'>,
+			declaration_member_method_signature_static$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static', 'signature.static'>,
+			declaration_member_method_signature_static$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.private'>,
+			declaration_member_method_signature_static_private$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
+			declaration_member_method_signature_static_private$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.private']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected'>,
+			declaration_member_method_signature_static_protected$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
+			declaration_member_method_signature_static_protected$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.protected']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
+			declaration_member_method_signature_static_public$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
+			declaration_member_method_signature_static_public$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.public']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-	| ArmInput<TailInput<JavaMap, 'declaration.member.method.static', 'static'>, declaration_member_method_static$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.static', 'method.static'>,
+			declaration_member_method_static$Slots
+	  >
 	| JavaMap['nodes']['declaration.member.method.static']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.private', 'static.private'>,
+			TailInput<JavaMap, 'declaration.member.method.static.private', 'method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.private']
@@ -2442,7 +2490,7 @@ type _I17 =
 			declaration_member_method_static_protected$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.protected', 'static.protected'>,
+			TailInput<JavaMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
 			declaration_member_method_static_protected$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.protected']
@@ -2451,7 +2499,7 @@ type _I17 =
 			declaration_member_method_static_public$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.public', 'static.public'>,
+			TailInput<JavaMap, 'declaration.member.method.static.public', 'method.static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.public']
@@ -2771,6 +2819,15 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
 	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.private'>,
+			declaration_member_method_signature_private$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.private', 'signature.private'>,
+			declaration_member_method_signature_private$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.private']
+	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.protected'>,
 			declaration_member_method_signature_protected$Slots
 	  >
@@ -2788,15 +2845,54 @@ type _I22 =
 			declaration_member_method_signature_public$292$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.public']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static'>,
+			declaration_member_method_signature_static$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static', 'signature.static'>,
+			declaration_member_method_signature_static$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.private'>,
+			declaration_member_method_signature_static_private$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
+			declaration_member_method_signature_static_private$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.private']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected'>,
+			declaration_member_method_signature_static_protected$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
+			declaration_member_method_signature_static_protected$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.protected']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
+			declaration_member_method_signature_static_public$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
+			declaration_member_method_signature_static_public$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.public']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-	| ArmInput<TailInput<JavaMap, 'declaration.member.method.static', 'static'>, declaration_member_method_static$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.static', 'method.static'>,
+			declaration_member_method_static$Slots
+	  >
 	| JavaMap['nodes']['declaration.member.method.static']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.private', 'static.private'>,
+			TailInput<JavaMap, 'declaration.member.method.static.private', 'method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.private']
@@ -2805,7 +2901,7 @@ type _I22 =
 			declaration_member_method_static_protected$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.protected', 'static.protected'>,
+			TailInput<JavaMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
 			declaration_member_method_static_protected$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.protected']
@@ -2814,7 +2910,7 @@ type _I22 =
 			declaration_member_method_static_public$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.public', 'static.public'>,
+			TailInput<JavaMap, 'declaration.member.method.static.public', 'method.static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.public']
@@ -3002,6 +3098,15 @@ type _I23 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
 	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.private'>,
+			declaration_member_method_signature_private$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.private', 'signature.private'>,
+			declaration_member_method_signature_private$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.private']
+	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.protected'>,
 			declaration_member_method_signature_protected$Slots
 	  >
@@ -3019,15 +3124,54 @@ type _I23 =
 			declaration_member_method_signature_public$292$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.public']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static'>,
+			declaration_member_method_signature_static$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static', 'signature.static'>,
+			declaration_member_method_signature_static$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.private'>,
+			declaration_member_method_signature_static_private$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
+			declaration_member_method_signature_static_private$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.private']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected'>,
+			declaration_member_method_signature_static_protected$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
+			declaration_member_method_signature_static_protected$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.protected']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
+			declaration_member_method_signature_static_public$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
+			declaration_member_method_signature_static_public$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.public']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-	| ArmInput<TailInput<JavaMap, 'declaration.member.method.static', 'static'>, declaration_member_method_static$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.static', 'method.static'>,
+			declaration_member_method_static$Slots
+	  >
 	| JavaMap['nodes']['declaration.member.method.static']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.private', 'static.private'>,
+			TailInput<JavaMap, 'declaration.member.method.static.private', 'method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.private']
@@ -3036,7 +3180,7 @@ type _I23 =
 			declaration_member_method_static_protected$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.protected', 'static.protected'>,
+			TailInput<JavaMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
 			declaration_member_method_static_protected$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.protected']
@@ -3045,7 +3189,7 @@ type _I23 =
 			declaration_member_method_static_public$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.public', 'static.public'>,
+			TailInput<JavaMap, 'declaration.member.method.static.public', 'method.static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.public']
@@ -6069,6 +6213,15 @@ type _I49 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
 	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.private'>,
+			declaration_member_method_signature_private$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.private', 'signature.private'>,
+			declaration_member_method_signature_private$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.private']
+	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.protected'>,
 			declaration_member_method_signature_protected$Slots
 	  >
@@ -6086,15 +6239,54 @@ type _I49 =
 			declaration_member_method_signature_public$292$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.public']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static'>,
+			declaration_member_method_signature_static$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static', 'signature.static'>,
+			declaration_member_method_signature_static$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.private'>,
+			declaration_member_method_signature_static_private$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
+			declaration_member_method_signature_static_private$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.private']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected'>,
+			declaration_member_method_signature_static_protected$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
+			declaration_member_method_signature_static_protected$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.protected']
+	| ArmInput<
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
+			declaration_member_method_signature_static_public$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
+			declaration_member_method_signature_static_public$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.signature.static.public']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-	| ArmInput<TailInput<JavaMap, 'declaration.member.method.static', 'static'>, declaration_member_method_static$Slots>
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.static', 'method.static'>,
+			declaration_member_method_static$Slots
+	  >
 	| JavaMap['nodes']['declaration.member.method.static']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.private', 'static.private'>,
+			TailInput<JavaMap, 'declaration.member.method.static.private', 'method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.private']
@@ -6103,7 +6295,7 @@ type _I49 =
 			declaration_member_method_static_protected$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.protected', 'static.protected'>,
+			TailInput<JavaMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
 			declaration_member_method_static_protected$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.protected']
@@ -6112,7 +6304,7 @@ type _I49 =
 			declaration_member_method_static_public$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.public', 'static.public'>,
+			TailInput<JavaMap, 'declaration.member.method.static.public', 'method.static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.public']
@@ -6851,114 +7043,62 @@ type declaration_member_field_public$Slots = {
 	readonly type: declaration_member_field_public$262_type$Item;
 };
 type declaration_member_method$Slots = {
-	readonly attributes:
-		| declaration_member_method$292$1_attributes$Item
-		| declaration_member_method$292$1_attributes$1$Item
-		| declaration_member_method$292_attributes$Item
-		| declaration_member_method$292_attributes$1$Item;
-	readonly dimensions: declaration_member_method$292$1_dimensions$Item | declaration_member_method$292_dimensions$Item;
-	readonly parameters:
-		| declaration_member_method$292$1_parameters$Item
-		| declaration_member_method$292$1_parameters$1$Item
-		| declaration_member_method$292_parameters$Item
-		| declaration_member_method$292_parameters$1$Item;
-	readonly receiver: declaration_member_method$292$1_receiver$Item | declaration_member_method$292_receiver$Item;
-	readonly returnType: declaration_member_method$292$1_returnType$Item | declaration_member_method$292_returnType$Item;
-	readonly statements: declaration_member_method$292$1_statements$Item;
-	readonly thrown: declaration_member_method$292$1_thrown$item$Item | declaration_member_method$292_thrown$item$Item;
+	readonly attributes: declaration_member_method$292_attributes$Item | declaration_member_method$292_attributes$1$Item;
+	readonly dimensions: declaration_member_method$292_dimensions$Item;
+	readonly parameters: declaration_member_method$292_parameters$Item | declaration_member_method$292_parameters$1$Item;
+	readonly receiver: declaration_member_method$292_receiver$Item;
+	readonly returnType: declaration_member_method$292_returnType$Item;
+	readonly statements: declaration_member_method$292_statements$Item;
+	readonly thrown: declaration_member_method$292_thrown$item$Item;
 	readonly typeParameters:
-		| declaration_member_method$292$1_typeParameters$Item
-		| declaration_member_method$292$1_typeParameters$item$Item
 		| declaration_member_method$292_typeParameters$Item
 		| declaration_member_method$292_typeParameters$item$Item;
 };
 type declaration_member_method_private$Slots = {
 	readonly attributes:
-		| declaration_member_method_private$292$1_attributes$Item
-		| declaration_member_method_private$292$1_attributes$1$Item
 		| declaration_member_method_private$292_attributes$Item
 		| declaration_member_method_private$292_attributes$1$Item;
-	readonly dimensions:
-		| declaration_member_method_private$292$1_dimensions$Item
-		| declaration_member_method_private$292_dimensions$Item;
+	readonly dimensions: declaration_member_method_private$292_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_private$292$1_parameters$Item
-		| declaration_member_method_private$292$1_parameters$1$Item
 		| declaration_member_method_private$292_parameters$Item
 		| declaration_member_method_private$292_parameters$1$Item;
-	readonly receiver:
-		| declaration_member_method_private$292$1_receiver$Item
-		| declaration_member_method_private$292_receiver$Item;
-	readonly returnType:
-		| declaration_member_method_private$292$1_returnType$Item
-		| declaration_member_method_private$292_returnType$Item;
-	readonly statements: declaration_member_method_private$292$1_statements$Item;
-	readonly thrown:
-		| declaration_member_method_private$292$1_thrown$item$Item
-		| declaration_member_method_private$292_thrown$item$Item;
+	readonly receiver: declaration_member_method_private$292_receiver$Item;
+	readonly returnType: declaration_member_method_private$292_returnType$Item;
+	readonly statements: declaration_member_method_private$292_statements$Item;
+	readonly thrown: declaration_member_method_private$292_thrown$item$Item;
 	readonly typeParameters:
-		| declaration_member_method_private$292$1_typeParameters$Item
-		| declaration_member_method_private$292$1_typeParameters$item$Item
 		| declaration_member_method_private$292_typeParameters$Item
 		| declaration_member_method_private$292_typeParameters$item$Item;
 };
 type declaration_member_method_protected$Slots = {
 	readonly attributes:
-		| declaration_member_method_protected$292$1_attributes$Item
-		| declaration_member_method_protected$292$1_attributes$1$Item
 		| declaration_member_method_protected$292_attributes$Item
 		| declaration_member_method_protected$292_attributes$1$Item;
-	readonly dimensions:
-		| declaration_member_method_protected$292$1_dimensions$Item
-		| declaration_member_method_protected$292_dimensions$Item;
+	readonly dimensions: declaration_member_method_protected$292_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_protected$292$1_parameters$Item
-		| declaration_member_method_protected$292$1_parameters$1$Item
 		| declaration_member_method_protected$292_parameters$Item
 		| declaration_member_method_protected$292_parameters$1$Item;
-	readonly receiver:
-		| declaration_member_method_protected$292$1_receiver$Item
-		| declaration_member_method_protected$292_receiver$Item;
-	readonly returnType:
-		| declaration_member_method_protected$292$1_returnType$Item
-		| declaration_member_method_protected$292_returnType$Item;
-	readonly statements: declaration_member_method_protected$292$1_statements$Item;
-	readonly thrown:
-		| declaration_member_method_protected$292$1_thrown$item$Item
-		| declaration_member_method_protected$292_thrown$item$Item;
+	readonly receiver: declaration_member_method_protected$292_receiver$Item;
+	readonly returnType: declaration_member_method_protected$292_returnType$Item;
+	readonly statements: declaration_member_method_protected$292_statements$Item;
+	readonly thrown: declaration_member_method_protected$292_thrown$item$Item;
 	readonly typeParameters:
-		| declaration_member_method_protected$292$1_typeParameters$Item
-		| declaration_member_method_protected$292$1_typeParameters$item$Item
 		| declaration_member_method_protected$292_typeParameters$Item
 		| declaration_member_method_protected$292_typeParameters$item$Item;
 };
 type declaration_member_method_public$Slots = {
 	readonly attributes:
-		| declaration_member_method_public$292$1_attributes$Item
-		| declaration_member_method_public$292$1_attributes$1$Item
 		| declaration_member_method_public$292_attributes$Item
 		| declaration_member_method_public$292_attributes$1$Item;
-	readonly dimensions:
-		| declaration_member_method_public$292$1_dimensions$Item
-		| declaration_member_method_public$292_dimensions$Item;
+	readonly dimensions: declaration_member_method_public$292_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_public$292$1_parameters$Item
-		| declaration_member_method_public$292$1_parameters$1$Item
 		| declaration_member_method_public$292_parameters$Item
 		| declaration_member_method_public$292_parameters$1$Item;
-	readonly receiver:
-		| declaration_member_method_public$292$1_receiver$Item
-		| declaration_member_method_public$292_receiver$Item;
-	readonly returnType:
-		| declaration_member_method_public$292$1_returnType$Item
-		| declaration_member_method_public$292_returnType$Item;
-	readonly statements: declaration_member_method_public$292$1_statements$Item;
-	readonly thrown:
-		| declaration_member_method_public$292$1_thrown$item$Item
-		| declaration_member_method_public$292_thrown$item$Item;
+	readonly receiver: declaration_member_method_public$292_receiver$Item;
+	readonly returnType: declaration_member_method_public$292_returnType$Item;
+	readonly statements: declaration_member_method_public$292_statements$Item;
+	readonly thrown: declaration_member_method_public$292_thrown$item$Item;
 	readonly typeParameters:
-		| declaration_member_method_public$292$1_typeParameters$Item
-		| declaration_member_method_public$292$1_typeParameters$item$Item
 		| declaration_member_method_public$292_typeParameters$Item
 		| declaration_member_method_public$292_typeParameters$item$Item;
 };
@@ -7032,6 +7172,19 @@ type declaration_member_method_signature_abstract_public$292$Slots = {
 	readonly thrown: declaration_member_method_signature_abstract_public$292_thrown$item$Item;
 	readonly typeParameters: declaration_member_method_signature_abstract_public$292_typeParameters$item$Item;
 };
+type declaration_member_method_signature_private$Slots = {
+	readonly attributes:
+		| declaration_member_method_signature_private$292_attributes$Item
+		| declaration_member_method_signature_private$292_attributes$1$Item;
+	readonly dimensions: declaration_member_method_signature_private$292_dimensions$Item;
+	readonly parameters:
+		| declaration_member_method_signature_private$292_parameters$Item
+		| declaration_member_method_signature_private$292_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_private$292_receiver$Item;
+	readonly returnType: declaration_member_method_signature_private$292_returnType$Item;
+	readonly thrown: declaration_member_method_signature_private$292_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_signature_private$292_typeParameters$item$Item;
+};
 type declaration_member_method_signature_protected$Slots = {
 	readonly attributes:
 		| declaration_member_method_signature_protected$292_attributes$Item
@@ -7064,123 +7217,119 @@ type declaration_member_method_signature_public$292$Slots = {
 	readonly thrown: declaration_member_method_signature_public$292_thrown$item$Item;
 	readonly typeParameters: declaration_member_method_signature_public$292_typeParameters$item$Item;
 };
+type declaration_member_method_signature_static$Slots = {
+	readonly attributes:
+		| declaration_member_method_signature_static$292_attributes$Item
+		| declaration_member_method_signature_static$292_attributes$1$Item;
+	readonly dimensions: declaration_member_method_signature_static$292_dimensions$Item;
+	readonly parameters:
+		| declaration_member_method_signature_static$292_parameters$Item
+		| declaration_member_method_signature_static$292_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_static$292_receiver$Item;
+	readonly returnType: declaration_member_method_signature_static$292_returnType$Item;
+	readonly thrown: declaration_member_method_signature_static$292_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_signature_static$292_typeParameters$item$Item;
+};
+type declaration_member_method_signature_static_private$Slots = {
+	readonly attributes:
+		| declaration_member_method_signature_static_private$292_attributes$Item
+		| declaration_member_method_signature_static_private$292_attributes$1$Item;
+	readonly dimensions: declaration_member_method_signature_static_private$292_dimensions$Item;
+	readonly parameters:
+		| declaration_member_method_signature_static_private$292_parameters$Item
+		| declaration_member_method_signature_static_private$292_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_static_private$292_receiver$Item;
+	readonly returnType: declaration_member_method_signature_static_private$292_returnType$Item;
+	readonly thrown: declaration_member_method_signature_static_private$292_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_signature_static_private$292_typeParameters$item$Item;
+};
+type declaration_member_method_signature_static_protected$Slots = {
+	readonly attributes:
+		| declaration_member_method_signature_static_protected$292_attributes$Item
+		| declaration_member_method_signature_static_protected$292_attributes$1$Item;
+	readonly dimensions: declaration_member_method_signature_static_protected$292_dimensions$Item;
+	readonly parameters:
+		| declaration_member_method_signature_static_protected$292_parameters$Item
+		| declaration_member_method_signature_static_protected$292_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_static_protected$292_receiver$Item;
+	readonly returnType: declaration_member_method_signature_static_protected$292_returnType$Item;
+	readonly thrown: declaration_member_method_signature_static_protected$292_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_signature_static_protected$292_typeParameters$item$Item;
+};
+type declaration_member_method_signature_static_public$Slots = {
+	readonly attributes:
+		| declaration_member_method_signature_static_public$292_attributes$Item
+		| declaration_member_method_signature_static_public$292_attributes$1$Item;
+	readonly dimensions: declaration_member_method_signature_static_public$292_dimensions$Item;
+	readonly parameters:
+		| declaration_member_method_signature_static_public$292_parameters$Item
+		| declaration_member_method_signature_static_public$292_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_static_public$292_receiver$Item;
+	readonly returnType: declaration_member_method_signature_static_public$292_returnType$Item;
+	readonly thrown: declaration_member_method_signature_static_public$292_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_signature_static_public$292_typeParameters$item$Item;
+};
 type declaration_member_method_static$Slots = {
 	readonly attributes:
-		| declaration_member_method_static$292$1_attributes$Item
-		| declaration_member_method_static$292$1_attributes$1$Item
 		| declaration_member_method_static$292_attributes$Item
 		| declaration_member_method_static$292_attributes$1$Item;
-	readonly dimensions:
-		| declaration_member_method_static$292$1_dimensions$Item
-		| declaration_member_method_static$292_dimensions$Item;
+	readonly dimensions: declaration_member_method_static$292_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_static$292$1_parameters$Item
-		| declaration_member_method_static$292$1_parameters$1$Item
 		| declaration_member_method_static$292_parameters$Item
 		| declaration_member_method_static$292_parameters$1$Item;
-	readonly receiver:
-		| declaration_member_method_static$292$1_receiver$Item
-		| declaration_member_method_static$292_receiver$Item;
-	readonly returnType:
-		| declaration_member_method_static$292$1_returnType$Item
-		| declaration_member_method_static$292_returnType$Item;
-	readonly statements: declaration_member_method_static$292$1_statements$Item;
-	readonly thrown:
-		| declaration_member_method_static$292$1_thrown$item$Item
-		| declaration_member_method_static$292_thrown$item$Item;
+	readonly receiver: declaration_member_method_static$292_receiver$Item;
+	readonly returnType: declaration_member_method_static$292_returnType$Item;
+	readonly statements: declaration_member_method_static$292_statements$Item;
+	readonly thrown: declaration_member_method_static$292_thrown$item$Item;
 	readonly typeParameters:
-		| declaration_member_method_static$292$1_typeParameters$Item
-		| declaration_member_method_static$292$1_typeParameters$item$Item
 		| declaration_member_method_static$292_typeParameters$Item
 		| declaration_member_method_static$292_typeParameters$item$Item;
 };
 type declaration_member_method_static_private$Slots = {
 	readonly attributes:
-		| declaration_member_method_static_private$292$1_attributes$Item
-		| declaration_member_method_static_private$292$1_attributes$1$Item
 		| declaration_member_method_static_private$292_attributes$Item
 		| declaration_member_method_static_private$292_attributes$1$Item;
-	readonly dimensions:
-		| declaration_member_method_static_private$292$1_dimensions$Item
-		| declaration_member_method_static_private$292_dimensions$Item;
+	readonly dimensions: declaration_member_method_static_private$292_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_static_private$292$1_parameters$Item
-		| declaration_member_method_static_private$292$1_parameters$1$Item
 		| declaration_member_method_static_private$292_parameters$Item
 		| declaration_member_method_static_private$292_parameters$1$Item;
-	readonly receiver:
-		| declaration_member_method_static_private$292$1_receiver$Item
-		| declaration_member_method_static_private$292_receiver$Item;
-	readonly returnType:
-		| declaration_member_method_static_private$292$1_returnType$Item
-		| declaration_member_method_static_private$292_returnType$Item;
-	readonly statements: declaration_member_method_static_private$292$1_statements$Item;
-	readonly thrown:
-		| declaration_member_method_static_private$292$1_thrown$item$Item
-		| declaration_member_method_static_private$292_thrown$item$Item;
+	readonly receiver: declaration_member_method_static_private$292_receiver$Item;
+	readonly returnType: declaration_member_method_static_private$292_returnType$Item;
+	readonly statements: declaration_member_method_static_private$292_statements$Item;
+	readonly thrown: declaration_member_method_static_private$292_thrown$item$Item;
 	readonly typeParameters:
-		| declaration_member_method_static_private$292$1_typeParameters$Item
-		| declaration_member_method_static_private$292$1_typeParameters$item$Item
 		| declaration_member_method_static_private$292_typeParameters$Item
 		| declaration_member_method_static_private$292_typeParameters$item$Item;
 };
 type declaration_member_method_static_protected$Slots = {
 	readonly attributes:
-		| declaration_member_method_static_protected$292$1_attributes$Item
-		| declaration_member_method_static_protected$292$1_attributes$1$Item
 		| declaration_member_method_static_protected$292_attributes$Item
 		| declaration_member_method_static_protected$292_attributes$1$Item;
-	readonly dimensions:
-		| declaration_member_method_static_protected$292$1_dimensions$Item
-		| declaration_member_method_static_protected$292_dimensions$Item;
+	readonly dimensions: declaration_member_method_static_protected$292_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_static_protected$292$1_parameters$Item
-		| declaration_member_method_static_protected$292$1_parameters$1$Item
 		| declaration_member_method_static_protected$292_parameters$Item
 		| declaration_member_method_static_protected$292_parameters$1$Item;
-	readonly receiver:
-		| declaration_member_method_static_protected$292$1_receiver$Item
-		| declaration_member_method_static_protected$292_receiver$Item;
-	readonly returnType:
-		| declaration_member_method_static_protected$292$1_returnType$Item
-		| declaration_member_method_static_protected$292_returnType$Item;
-	readonly statements: declaration_member_method_static_protected$292$1_statements$Item;
-	readonly thrown:
-		| declaration_member_method_static_protected$292$1_thrown$item$Item
-		| declaration_member_method_static_protected$292_thrown$item$Item;
+	readonly receiver: declaration_member_method_static_protected$292_receiver$Item;
+	readonly returnType: declaration_member_method_static_protected$292_returnType$Item;
+	readonly statements: declaration_member_method_static_protected$292_statements$Item;
+	readonly thrown: declaration_member_method_static_protected$292_thrown$item$Item;
 	readonly typeParameters:
-		| declaration_member_method_static_protected$292$1_typeParameters$Item
-		| declaration_member_method_static_protected$292$1_typeParameters$item$Item
 		| declaration_member_method_static_protected$292_typeParameters$Item
 		| declaration_member_method_static_protected$292_typeParameters$item$Item;
 };
 type declaration_member_method_static_public$Slots = {
 	readonly attributes:
-		| declaration_member_method_static_public$292$1_attributes$Item
-		| declaration_member_method_static_public$292$1_attributes$1$Item
 		| declaration_member_method_static_public$292_attributes$Item
 		| declaration_member_method_static_public$292_attributes$1$Item;
-	readonly dimensions:
-		| declaration_member_method_static_public$292$1_dimensions$Item
-		| declaration_member_method_static_public$292_dimensions$Item;
+	readonly dimensions: declaration_member_method_static_public$292_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_static_public$292$1_parameters$Item
-		| declaration_member_method_static_public$292$1_parameters$1$Item
 		| declaration_member_method_static_public$292_parameters$Item
 		| declaration_member_method_static_public$292_parameters$1$Item;
-	readonly receiver:
-		| declaration_member_method_static_public$292$1_receiver$Item
-		| declaration_member_method_static_public$292_receiver$Item;
-	readonly returnType:
-		| declaration_member_method_static_public$292$1_returnType$Item
-		| declaration_member_method_static_public$292_returnType$Item;
-	readonly statements: declaration_member_method_static_public$292$1_statements$Item;
-	readonly thrown:
-		| declaration_member_method_static_public$292$1_thrown$item$Item
-		| declaration_member_method_static_public$292_thrown$item$Item;
+	readonly receiver: declaration_member_method_static_public$292_receiver$Item;
+	readonly returnType: declaration_member_method_static_public$292_returnType$Item;
+	readonly statements: declaration_member_method_static_public$292_statements$Item;
+	readonly thrown: declaration_member_method_static_public$292_thrown$item$Item;
 	readonly typeParameters:
-		| declaration_member_method_static_public$292$1_typeParameters$Item
-		| declaration_member_method_static_public$292$1_typeParameters$item$Item
 		| declaration_member_method_static_public$292_typeParameters$Item
 		| declaration_member_method_static_public$292_typeParameters$item$Item;
 };
@@ -15171,44 +15320,16 @@ const declaration_member_enum_member$245_members = (value: declaration_member_en
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -15221,52 +15342,39 @@ const declaration_member_enum_member$245_members = (value: declaration_member_en
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -15693,8 +15801,8 @@ const declaration_member_field_public$262_type = (value: declaration_member_fiel
 			return unbuilt('declaration.member.field.public.type', value);
 	}
 };
-type declaration_member_method$292$1_attributes$Item = _I7;
-const declaration_member_method$292$1_attributes = (value: declaration_member_method$Slots['attributes']) => {
+type declaration_member_method$292_attributes$Item = _I7;
+const declaration_member_method$292_attributes = (value: declaration_member_method$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.attributes', value);
 	}
@@ -15709,8 +15817,8 @@ const declaration_member_method$292$1_attributes = (value: declaration_member_me
 	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
 	return unbuilt('declaration.member.method.attributes', value);
 };
-type declaration_member_method$292$1_attributes$1$Item = _I7;
-const declaration_member_method$292$1_attributes$1 = (value: declaration_member_method$Slots['attributes']) => {
+type declaration_member_method$292_attributes$1$Item = _I7;
+const declaration_member_method$292_attributes$1 = (value: declaration_member_method$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.attributes', value);
 	}
@@ -15725,8 +15833,8 @@ const declaration_member_method$292$1_attributes$1 = (value: declaration_member_
 	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
 	return unbuilt('declaration.member.method.attributes', value);
 };
-type declaration_member_method$292$1_dimensions$Item = _I18;
-const declaration_member_method$292$1_dimensions = (value: declaration_member_method$Slots['dimensions']) => {
+type declaration_member_method$292_dimensions$Item = _I18;
+const declaration_member_method$292_dimensions = (value: declaration_member_method$Slots['dimensions']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.dimensions', value);
 	}
@@ -15739,8 +15847,8 @@ const declaration_member_method$292$1_dimensions = (value: declaration_member_me
 	}
 	return type_element_dimension$311(value);
 };
-type declaration_member_method$292$1_extern$Item = _I19;
-const declaration_member_method$292$1_extern = (value: declaration_member_method$292$1_extern$Item) => {
+type declaration_member_method$292_extern$Item = _I19;
+const declaration_member_method$292_extern = (value: declaration_member_method$292_extern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'native':
@@ -15758,8 +15866,8 @@ const declaration_member_method$292$1_extern = (value: declaration_member_method
 	}
 	throw new Error('declaration.member.method.extern takes no structure');
 };
-type declaration_member_method$292$1_name$Item = _I0;
-const declaration_member_method$292$1_name = (value: declaration_member_method$292$1_name$Item) => {
+type declaration_member_method$292_name$Item = _I0;
+const declaration_member_method$292_name = (value: declaration_member_method$292_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
@@ -15779,8 +15887,8 @@ const declaration_member_method$292$1_name = (value: declaration_member_method$2
 			return unbuilt('declaration.member.method.name', value);
 	}
 };
-type declaration_member_method$292$1_parameters$Item = _I12;
-const declaration_member_method$292$1_parameters = (value: declaration_member_method$Slots['parameters']) => {
+type declaration_member_method$292_parameters$Item = _I12;
+const declaration_member_method$292_parameters = (value: declaration_member_method$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.parameters', value);
 	}
@@ -15808,8 +15916,8 @@ const declaration_member_method$292$1_parameters = (value: declaration_member_me
 			return unbuilt('declaration.member.method.parameters', value);
 	}
 };
-type declaration_member_method$292$1_parameters$1$Item = _I12;
-const declaration_member_method$292$1_parameters$1 = (value: declaration_member_method$Slots['parameters']) => {
+type declaration_member_method$292_parameters$1$Item = _I12;
+const declaration_member_method$292_parameters$1 = (value: declaration_member_method$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.parameters', value);
 	}
@@ -15837,8 +15945,8 @@ const declaration_member_method$292$1_parameters$1 = (value: declaration_member_
 			return unbuilt('declaration.member.method.parameters', value);
 	}
 };
-type declaration_member_method$292$1_receiver$Item = _I13;
-const declaration_member_method$292$1_receiver = (value: declaration_member_method$Slots['receiver']) => {
+type declaration_member_method$292_receiver$Item = _I13;
+const declaration_member_method$292_receiver = (value: declaration_member_method$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.receiver', value);
 	}
@@ -15851,8 +15959,8 @@ const declaration_member_method$292$1_receiver = (value: declaration_member_meth
 	}
 	return declaration_parameter_receiver$288(value);
 };
-type declaration_member_method$292$1_returnType$Item = _I20;
-const declaration_member_method$292$1_returnType = (value: declaration_member_method$Slots['returnType']) => {
+type declaration_member_method$292_returnType$Item = _I20;
+const declaration_member_method$292_returnType = (value: declaration_member_method$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'boolean':
@@ -15907,8 +16015,8 @@ const declaration_member_method$292$1_returnType = (value: declaration_member_me
 			return unbuilt('declaration.member.method.returnType', value);
 	}
 };
-type declaration_member_method$292$1_statements$Item = _I6;
-const declaration_member_method$292$1_statements = (value: declaration_member_method$Slots['statements']) => {
+type declaration_member_method$292_statements$Item = _I6;
+const declaration_member_method$292_statements = (value: declaration_member_method$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -16143,303 +16251,6 @@ const declaration_member_method$292$1_statements = (value: declaration_member_me
 			return unbuilt('declaration.member.method.statements', value);
 	}
 };
-type declaration_member_method$292$1_thrown$item$Item = _I15;
-const declaration_member_method$292$1_thrown$item = (value: declaration_member_method$Slots['thrown']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.thrown', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
-			return value;
-		return unseated('declaration.member.method.thrown', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'attributed':
-		case 'type.element.attributed':
-			return type_element_attributed$278(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.thrown', value);
-	}
-};
-type declaration_member_method$292$1_typeParameters$Item = _I16;
-const declaration_member_method$292$1_typeParameters = (value: declaration_member_method$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.typeParameters', value);
-	}
-	return b.typeParameters(declaration_type_parameter$249(value));
-};
-type declaration_member_method$292$1_typeParameters$item$Item = _I16;
-const declaration_member_method$292$1_typeParameters$item = (
-	value: declaration_member_method$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.typeParameters', value);
-	}
-	return declaration_type_parameter$249(value);
-};
-type declaration_member_method$292_attributes$Item = _I7;
-const declaration_member_method$292_attributes = (value: declaration_member_method$Slots['attributes']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.attributes', value);
-};
-type declaration_member_method$292_attributes$1$Item = _I7;
-const declaration_member_method$292_attributes$1 = (value: declaration_member_method$Slots['attributes']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.attributes', value);
-};
-type declaration_member_method$292_dimensions$Item = _I18;
-const declaration_member_method$292_dimensions = (value: declaration_member_method$Slots['dimensions']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.dimensions', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.dimensions', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [311])) return value;
-		return unseated('declaration.member.method.dimensions', value);
-	}
-	return type_element_dimension$311(value);
-};
-type declaration_member_method$292_extern$Item = _I19;
-const declaration_member_method$292_extern = (value: declaration_member_method$292_extern$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'native':
-				return 132;
-			default:
-				return untexted('declaration.member.method.extern', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.extern', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [132])) return value;
-		return unseated('declaration.member.method.extern', value);
-	}
-	throw new Error('declaration.member.method.extern takes no structure');
-};
-type declaration_member_method$292_name$Item = _I0;
-const declaration_member_method$292_name = (value: declaration_member_method$292_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
-		default:
-			return unbuilt('declaration.member.method.name', value);
-	}
-};
-type declaration_member_method$292_parameters$Item = _I12;
-const declaration_member_method$292_parameters = (value: declaration_member_method$Slots['parameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.parameters', value);
-	}
-};
-type declaration_member_method$292_parameters$1$Item = _I12;
-const declaration_member_method$292_parameters$1 = (value: declaration_member_method$Slots['parameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.parameters', value);
-	}
-};
-type declaration_member_method$292_receiver$Item = _I13;
-const declaration_member_method$292_receiver = (value: declaration_member_method$Slots['receiver']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.receiver', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [288])) return value;
-		return unseated('declaration.member.method.receiver', value);
-	}
-	return declaration_parameter_receiver$288(value);
-};
-type declaration_member_method$292_returnType$Item = _I20;
-const declaration_member_method$292_returnType = (value: declaration_member_method$Slots['returnType']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			case 'void':
-				return 111;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
-					if (value === 'void') return 111;
-					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-				}
-				if (value === 'void') return 111;
-				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.returnType', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
-		return unseated('declaration.member.method.returnType', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return statesOnly(value, 'void')
-				? 111
-				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.returnType', value);
-	}
-};
 type declaration_member_method$292_thrown$item$Item = _I15;
 const declaration_member_method$292_thrown$item = (value: declaration_member_method$Slots['thrown']) => {
 	if (typeof value === 'string') {
@@ -16520,586 +16331,6 @@ const declaration_member_method$292_typeParameters$item = (
 	if (isNode(value)) {
 		if (seated(value, [249])) return value;
 		return unseated('declaration.member.method.typeParameters', value);
-	}
-	return declaration_type_parameter$249(value);
-};
-type declaration_member_method_private$292$1_attributes$Item = _I7;
-const declaration_member_method_private$292$1_attributes = (
-	value: declaration_member_method_private$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.attributes',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.private.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.private.attributes', value);
-};
-type declaration_member_method_private$292$1_attributes$1$Item = _I7;
-const declaration_member_method_private$292$1_attributes$1 = (
-	value: declaration_member_method_private$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.attributes',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.private.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.private.attributes', value);
-};
-type declaration_member_method_private$292$1_dimensions$Item = _I18;
-const declaration_member_method_private$292$1_dimensions = (
-	value: declaration_member_method_private$Slots['dimensions']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.dimensions', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.dimensions',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [311])) return value;
-		return unseated('declaration.member.method.private.dimensions', value);
-	}
-	return type_element_dimension$311(value);
-};
-type declaration_member_method_private$292$1_extern$Item = _I19;
-const declaration_member_method_private$292$1_extern = (value: declaration_member_method_private$292$1_extern$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'native':
-				return 132;
-			default:
-				return untexted('declaration.member.method.private.extern', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.private.extern', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [132])) return value;
-		return unseated('declaration.member.method.private.extern', value);
-	}
-	throw new Error('declaration.member.method.private.extern takes no structure');
-};
-type declaration_member_method_private$292$1_name$Item = _I0;
-const declaration_member_method_private$292$1_name = (value: declaration_member_method_private$292$1_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.private.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.private.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
-		default:
-			return unbuilt('declaration.member.method.private.name', value);
-	}
-};
-type declaration_member_method_private$292$1_parameters$Item = _I12;
-const declaration_member_method_private$292$1_parameters = (
-	value: declaration_member_method_private$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.parameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.private.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.private.parameters', value);
-	}
-};
-type declaration_member_method_private$292$1_parameters$1$Item = _I12;
-const declaration_member_method_private$292$1_parameters$1 = (
-	value: declaration_member_method_private$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.parameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.private.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.private.parameters', value);
-	}
-};
-type declaration_member_method_private$292$1_receiver$Item = _I13;
-const declaration_member_method_private$292$1_receiver = (
-	value: declaration_member_method_private$Slots['receiver']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.receiver', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.private.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [288])) return value;
-		return unseated('declaration.member.method.private.receiver', value);
-	}
-	return declaration_parameter_receiver$288(value);
-};
-type declaration_member_method_private$292$1_returnType$Item = _I20;
-const declaration_member_method_private$292$1_returnType = (
-	value: declaration_member_method_private$Slots['returnType']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			case 'void':
-				return 111;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
-					if (value === 'void') return 111;
-					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-				}
-				if (value === 'void') return 111;
-				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.returnType',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
-		return unseated('declaration.member.method.private.returnType', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return statesOnly(value, 'void')
-				? 111
-				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.private.returnType', value);
-	}
-};
-type declaration_member_method_private$292$1_statements$Item = _I6;
-const declaration_member_method_private$292$1_statements = (
-	value: declaration_member_method_private$Slots['statements']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case ';':
-				return 301;
-			default:
-				return untexted('declaration.member.method.private.statements', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.statements',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					198, 199, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 215, 218, 219, 220, 221, 229, 230, 240, 242, 246,
-					263, 264, 268, 291, 301, 328, 329, 334
-				]
-			)
-		)
-			return value;
-		if (seated(value, [165, 172, 183, 300, 330, 331])) return b.expressionStatement(value);
-		if (seated(value, [179, 324])) return b.expressionStatement(b.objectCreationExpression(value));
-		return unseated('declaration.member.method.private.statements', value);
-	}
-	switch (value.$path) {
-		case 'module':
-		case 'declaration.module':
-			return declaration_module$230(value);
-		case 'class':
-		case 'declaration.type.class':
-			return declaration_type_class$246(value);
-		case 'class.private':
-		case 'declaration.type.class.private':
-			return declaration_type_class_private$246(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$246(value);
-		case 'class.public':
-		case 'declaration.type.class.public':
-			return declaration_type_class_public$246(value);
-		case 'record':
-		case 'declaration.type.class.record':
-			return declaration_type_class_record$263(value);
-		case 'record.private':
-		case 'declaration.type.class.record.private':
-			return declaration_type_class_record_private$263(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$263(value);
-		case 'record.public':
-		case 'declaration.type.class.record.public':
-			return declaration_type_class_record_public$263(value);
-		case 'enum':
-		case 'declaration.type.enum':
-			return declaration_type_enum$242(value);
-		case 'enum.private':
-		case 'declaration.type.enum.private':
-			return declaration_type_enum_private$242(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$242(value);
-		case 'enum.public':
-		case 'declaration.type.enum.public':
-			return declaration_type_enum_public$242(value);
-		case 'interface':
-		case 'declaration.type.interface':
-			return declaration_type_interface$268(value);
-		case 'annotation':
-		case 'declaration.type.interface.annotation':
-			return declaration_type_interface_annotation$264(value);
-		case 'annotation.private':
-		case 'declaration.type.interface.annotation.private':
-			return declaration_type_interface_annotation_private$264(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$264(value);
-		case 'annotation.public':
-		case 'declaration.type.interface.annotation.public':
-			return declaration_type_interface_annotation_public$264(value);
-		case 'interface.private':
-		case 'declaration.type.interface.private':
-			return declaration_type_interface_private$268(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$268(value);
-		case 'interface.public':
-		case 'declaration.type.interface.public':
-			return declaration_type_interface_public$268(value);
-		case 'variable':
-		case 'declaration.variable':
-			if (
-				value.declarators !== undefined &&
-				value.type !== undefined &&
-				value.dimensions === undefined &&
-				value.name === undefined &&
-				value.value === undefined
-			)
-				return declaration_variable$291(value);
-			return unbuilt('declaration.member.method.private.statements', value);
-		case 'constant':
-		case 'declaration.variable.constant':
-			if (
-				value.declarators !== undefined &&
-				value.type !== undefined &&
-				value.dimensions === undefined &&
-				value.name === undefined &&
-				value.value === undefined
-			)
-				return declaration_variable_constant$291(value);
-			return unbuilt('declaration.member.method.private.statements', value);
-		case 'assignment':
-		case 'expression.assignment':
-			return b.expressionStatement(expression_assignment$165(value));
-		case 'add':
-		case 'expression.assignment.compound.add':
-			return b.expressionStatement(expression_assignment_compound_add$165(value));
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return b.expressionStatement(expression_assignment_compound_bitwise_and$165(value));
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return b.expressionStatement(expression_assignment_compound_bitwise_or$165(value));
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return b.expressionStatement(expression_assignment_compound_bitwise_xor$165(value));
-		case 'divide':
-		case 'expression.assignment.compound.divide':
-			return b.expressionStatement(expression_assignment_compound_divide$165(value));
-		case 'modulo':
-		case 'expression.assignment.compound.modulo':
-			return b.expressionStatement(expression_assignment_compound_modulo$165(value));
-		case 'multiply':
-		case 'expression.assignment.compound.multiply':
-			return b.expressionStatement(expression_assignment_compound_multiply$165(value));
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return b.expressionStatement(expression_assignment_compound_shift_left$165(value));
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return b.expressionStatement(expression_assignment_compound_shift_right$165(value));
-		case 'shift_right_unsigned':
-		case 'expression.assignment.compound.shift_right_unsigned':
-			return b.expressionStatement(expression_assignment_compound_shift_right_unsigned$165(value));
-		case 'subtract':
-		case 'expression.assignment.compound.subtract':
-			return b.expressionStatement(expression_assignment_compound_subtract$165(value));
-		case 'call':
-		case 'expression.call':
-			return b.expressionStatement(expression_call$183(value));
-		case 'construct':
-		case 'expression.call.construct':
-			if (value.callee !== undefined && value.object === undefined)
-				return b.expressionStatement(b.objectCreationExpression(expression_call_construct$179(value)));
-			return b.expressionStatement(expression_call_construct$324$178(value));
-		case 'member':
-		case 'expression.call.member':
-			return b.expressionStatement(expression_call_member$183(value));
-		case 'decrement':
-		case 'expression.update.decrement':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return b.expressionStatement(expression_update_decrement$331(value));
-			return b.expressionStatement(expression_update_decrement$330(value));
-		case 'increment':
-		case 'expression.update.increment':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return b.expressionStatement(expression_update_increment$331(value));
-			return b.expressionStatement(expression_update_increment$330(value));
-		case 'assert':
-		case 'statement.assert':
-			return statement_assert$202(value);
-		case 'block':
-		case 'statement.block':
-			return statement_block$199(value);
-		case 'break':
-		case 'statement.break':
-			if (value.expression === undefined) return statement_break$204(value);
-			return statement_break$207(value);
-		case 'continue':
-		case 'statement.continue':
-			return statement_continue$205(value);
-		case 'if':
-		case 'statement.if':
-			return statement_if$218(value);
-		case 'import':
-		case 'statement.import':
-			return statement_import$240(value);
-		case 'labeled':
-		case 'statement.labeled':
-			return statement_labeled$201(value);
-		case 'lock':
-		case 'statement.lock':
-			return statement_lock$208(value);
-		case 'counted':
-		case 'statement.loop.counted':
-			if (
-				(value.initializers ?? []).length > 0 &&
-				(value.initializers ?? []).every((item) =>
-					[291].includes(statement_loop_counted$220_initializers$kind(item) ?? -1)
-				)
-			)
-				return statement_loop_counted$220(value);
-			return statement_loop_counted$220$1(value);
-		case 'do_while':
-		case 'statement.loop.do_while':
-			return statement_loop_do_while$203(value);
-		case 'for_each':
-		case 'statement.loop.for_each':
-			return statement_loop_for_each$221(value);
-		case 'while':
-		case 'statement.loop.while':
-			return statement_loop_while$219(value);
-		case 'resource':
-		case 'statement.resource':
-			return statement_resource$215(value);
-		case 'return':
-		case 'statement.return':
-			return statement_return$206(value);
-		case 'switch':
-		case 'statement.switch':
-			return statement_switch$334(value);
-		case 'throw':
-		case 'statement.throw':
-			return statement_throw$209(value);
-		case 'try':
-		case 'statement.try':
-			if (value.finalizer === undefined) return statement_try$328(value);
-			if (value.finalizer !== undefined) return statement_try$329(value);
-			return unbuilt('declaration.member.method.private.statements', value);
-		default:
-			return unbuilt('declaration.member.method.private.statements', value);
-	}
-};
-type declaration_member_method_private$292$1_thrown$item$Item = _I15;
-const declaration_member_method_private$292$1_thrown$item = (
-	value: declaration_member_method_private$Slots['thrown']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.private.thrown', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
-			return value;
-		return unseated('declaration.member.method.private.thrown', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'attributed':
-		case 'type.element.attributed':
-			return type_element_attributed$278(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.private.thrown', value);
-	}
-};
-type declaration_member_method_private$292$1_typeParameters$Item = _I16;
-const declaration_member_method_private$292$1_typeParameters = (
-	value: declaration_member_method_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.private.typeParameters', value);
-	}
-	return b.typeParameters(declaration_type_parameter$249(value));
-};
-type declaration_member_method_private$292$1_typeParameters$item$Item = _I16;
-const declaration_member_method_private$292$1_typeParameters$item = (
-	value: declaration_member_method_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.private.typeParameters', value);
 	}
 	return declaration_type_parameter$249(value);
 };
@@ -17347,365 +16578,21 @@ const declaration_member_method_private$292_returnType = (
 			return unbuilt('declaration.member.method.private.returnType', value);
 	}
 };
-type declaration_member_method_private$292_thrown$item$Item = _I15;
-const declaration_member_method_private$292_thrown$item = (
-	value: declaration_member_method_private$Slots['thrown']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.private.thrown', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
-			return value;
-		return unseated('declaration.member.method.private.thrown', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'attributed':
-		case 'type.element.attributed':
-			return type_element_attributed$278(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.private.thrown', value);
-	}
-};
-type declaration_member_method_private$292_typeParameters$Item = _I16;
-const declaration_member_method_private$292_typeParameters = (
-	value: declaration_member_method_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.private.typeParameters', value);
-	}
-	return b.typeParameters(declaration_type_parameter$249(value));
-};
-type declaration_member_method_private$292_typeParameters$item$Item = _I16;
-const declaration_member_method_private$292_typeParameters$item = (
-	value: declaration_member_method_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.private.typeParameters', value);
-	}
-	return declaration_type_parameter$249(value);
-};
-type declaration_member_method_protected$292$1_attributes$Item = _I7;
-const declaration_member_method_protected$292$1_attributes = (
-	value: declaration_member_method_protected$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.protected.attributes',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.protected.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.protected.attributes', value);
-};
-type declaration_member_method_protected$292$1_attributes$1$Item = _I7;
-const declaration_member_method_protected$292$1_attributes$1 = (
-	value: declaration_member_method_protected$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.protected.attributes',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.protected.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.protected.attributes', value);
-};
-type declaration_member_method_protected$292$1_dimensions$Item = _I18;
-const declaration_member_method_protected$292$1_dimensions = (
-	value: declaration_member_method_protected$Slots['dimensions']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.dimensions', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.protected.dimensions',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [311])) return value;
-		return unseated('declaration.member.method.protected.dimensions', value);
-	}
-	return type_element_dimension$311(value);
-};
-type declaration_member_method_protected$292$1_extern$Item = _I19;
-const declaration_member_method_protected$292$1_extern = (
-	value: declaration_member_method_protected$292$1_extern$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'native':
-				return 132;
-			default:
-				return untexted('declaration.member.method.protected.extern', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.protected.extern', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [132])) return value;
-		return unseated('declaration.member.method.protected.extern', value);
-	}
-	throw new Error('declaration.member.method.protected.extern takes no structure');
-};
-type declaration_member_method_protected$292$1_name$Item = _I0;
-const declaration_member_method_protected$292$1_name = (value: declaration_member_method_protected$292$1_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.protected.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.protected.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
-		default:
-			return unbuilt('declaration.member.method.protected.name', value);
-	}
-};
-type declaration_member_method_protected$292$1_parameters$Item = _I12;
-const declaration_member_method_protected$292$1_parameters = (
-	value: declaration_member_method_protected$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.protected.parameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.protected.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.protected.parameters', value);
-	}
-};
-type declaration_member_method_protected$292$1_parameters$1$Item = _I12;
-const declaration_member_method_protected$292$1_parameters$1 = (
-	value: declaration_member_method_protected$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.protected.parameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.protected.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.protected.parameters', value);
-	}
-};
-type declaration_member_method_protected$292$1_receiver$Item = _I13;
-const declaration_member_method_protected$292$1_receiver = (
-	value: declaration_member_method_protected$Slots['receiver']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.receiver', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.protected.receiver',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [288])) return value;
-		return unseated('declaration.member.method.protected.receiver', value);
-	}
-	return declaration_parameter_receiver$288(value);
-};
-type declaration_member_method_protected$292$1_returnType$Item = _I20;
-const declaration_member_method_protected$292$1_returnType = (
-	value: declaration_member_method_protected$Slots['returnType']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			case 'void':
-				return 111;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
-					if (value === 'void') return 111;
-					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-				}
-				if (value === 'void') return 111;
-				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.protected.returnType',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
-		return unseated('declaration.member.method.protected.returnType', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return statesOnly(value, 'void')
-				? 111
-				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.protected.returnType', value);
-	}
-};
-type declaration_member_method_protected$292$1_statements$Item = _I6;
-const declaration_member_method_protected$292$1_statements = (
-	value: declaration_member_method_protected$Slots['statements']
+type declaration_member_method_private$292_statements$Item = _I6;
+const declaration_member_method_private$292_statements = (
+	value: declaration_member_method_private$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 301;
 			default:
-				return untexted('declaration.member.method.protected.statements', value);
+				return untexted('declaration.member.method.private.statements', value);
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.statements',
+			'declaration.member.method.private.statements',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
@@ -17722,7 +16609,7 @@ const declaration_member_method_protected$292$1_statements = (
 			return value;
 		if (seated(value, [165, 172, 183, 300, 330, 331])) return b.expressionStatement(value);
 		if (seated(value, [179, 324])) return b.expressionStatement(b.objectCreationExpression(value));
-		return unseated('declaration.member.method.protected.statements', value);
+		return unseated('declaration.member.method.private.statements', value);
 	}
 	switch (value.$path) {
 		case 'module':
@@ -17798,7 +16685,7 @@ const declaration_member_method_protected$292$1_statements = (
 				value.value === undefined
 			)
 				return declaration_variable$291(value);
-			return unbuilt('declaration.member.method.protected.statements', value);
+			return unbuilt('declaration.member.method.private.statements', value);
 		case 'constant':
 		case 'declaration.variable.constant':
 			if (
@@ -17809,7 +16696,7 @@ const declaration_member_method_protected$292$1_statements = (
 				value.value === undefined
 			)
 				return declaration_variable_constant$291(value);
-			return unbuilt('declaration.member.method.protected.statements', value);
+			return unbuilt('declaration.member.method.private.statements', value);
 		case 'assignment':
 		case 'expression.assignment':
 			return b.expressionStatement(expression_assignment$165(value));
@@ -17927,14 +16814,14 @@ const declaration_member_method_protected$292$1_statements = (
 		case 'statement.try':
 			if (value.finalizer === undefined) return statement_try$328(value);
 			if (value.finalizer !== undefined) return statement_try$329(value);
-			return unbuilt('declaration.member.method.protected.statements', value);
+			return unbuilt('declaration.member.method.private.statements', value);
 		default:
-			return unbuilt('declaration.member.method.protected.statements', value);
+			return unbuilt('declaration.member.method.private.statements', value);
 	}
 };
-type declaration_member_method_protected$292$1_thrown$item$Item = _I15;
-const declaration_member_method_protected$292$1_thrown$item = (
-	value: declaration_member_method_protected$Slots['thrown']
+type declaration_member_method_private$292_thrown$item$Item = _I15;
+const declaration_member_method_private$292_thrown$item = (
+	value: declaration_member_method_private$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -17961,12 +16848,12 @@ const declaration_member_method_protected$292$1_thrown$item = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.protected.thrown', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('declaration.member.method.private.thrown', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
 			return value;
-		return unseated('declaration.member.method.protected.thrown', value);
+		return unseated('declaration.member.method.private.thrown', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -17984,44 +16871,44 @@ const declaration_member_method_protected$292$1_thrown$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$280(value);
 		default:
-			return unbuilt('declaration.member.method.protected.thrown', value);
+			return unbuilt('declaration.member.method.private.thrown', value);
 	}
 };
-type declaration_member_method_protected$292$1_typeParameters$Item = _I16;
-const declaration_member_method_protected$292$1_typeParameters = (
-	value: declaration_member_method_protected$Slots['typeParameters']
+type declaration_member_method_private$292_typeParameters$Item = _I16;
+const declaration_member_method_private$292_typeParameters = (
+	value: declaration_member_method_private$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.typeParameters', value);
+		return untexted('declaration.member.method.private.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.typeParameters',
+			'declaration.member.method.private.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.protected.typeParameters', value);
+		return unseated('declaration.member.method.private.typeParameters', value);
 	}
 	return b.typeParameters(declaration_type_parameter$249(value));
 };
-type declaration_member_method_protected$292$1_typeParameters$item$Item = _I16;
-const declaration_member_method_protected$292$1_typeParameters$item = (
-	value: declaration_member_method_protected$Slots['typeParameters']
+type declaration_member_method_private$292_typeParameters$item$Item = _I16;
+const declaration_member_method_private$292_typeParameters$item = (
+	value: declaration_member_method_private$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.typeParameters', value);
+		return untexted('declaration.member.method.private.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.typeParameters',
+			'declaration.member.method.private.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.protected.typeParameters', value);
+		return unseated('declaration.member.method.private.typeParameters', value);
 	}
 	return declaration_type_parameter$249(value);
 };
@@ -18274,6 +17161,247 @@ const declaration_member_method_protected$292_returnType = (
 			return unbuilt('declaration.member.method.protected.returnType', value);
 	}
 };
+type declaration_member_method_protected$292_statements$Item = _I6;
+const declaration_member_method_protected$292_statements = (
+	value: declaration_member_method_protected$Slots['statements']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case ';':
+				return 301;
+			default:
+				return untexted('declaration.member.method.protected.statements', value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.protected.statements',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					198, 199, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 215, 218, 219, 220, 221, 229, 230, 240, 242, 246,
+					263, 264, 268, 291, 301, 328, 329, 334
+				]
+			)
+		)
+			return value;
+		if (seated(value, [165, 172, 183, 300, 330, 331])) return b.expressionStatement(value);
+		if (seated(value, [179, 324])) return b.expressionStatement(b.objectCreationExpression(value));
+		return unseated('declaration.member.method.protected.statements', value);
+	}
+	switch (value.$path) {
+		case 'module':
+		case 'declaration.module':
+			return declaration_module$230(value);
+		case 'class':
+		case 'declaration.type.class':
+			return declaration_type_class$246(value);
+		case 'class.private':
+		case 'declaration.type.class.private':
+			return declaration_type_class_private$246(value);
+		case 'class.protected':
+		case 'declaration.type.class.protected':
+			return declaration_type_class_protected$246(value);
+		case 'class.public':
+		case 'declaration.type.class.public':
+			return declaration_type_class_public$246(value);
+		case 'record':
+		case 'declaration.type.class.record':
+			return declaration_type_class_record$263(value);
+		case 'record.private':
+		case 'declaration.type.class.record.private':
+			return declaration_type_class_record_private$263(value);
+		case 'record.protected':
+		case 'declaration.type.class.record.protected':
+			return declaration_type_class_record_protected$263(value);
+		case 'record.public':
+		case 'declaration.type.class.record.public':
+			return declaration_type_class_record_public$263(value);
+		case 'enum':
+		case 'declaration.type.enum':
+			return declaration_type_enum$242(value);
+		case 'enum.private':
+		case 'declaration.type.enum.private':
+			return declaration_type_enum_private$242(value);
+		case 'enum.protected':
+		case 'declaration.type.enum.protected':
+			return declaration_type_enum_protected$242(value);
+		case 'enum.public':
+		case 'declaration.type.enum.public':
+			return declaration_type_enum_public$242(value);
+		case 'interface':
+		case 'declaration.type.interface':
+			return declaration_type_interface$268(value);
+		case 'annotation':
+		case 'declaration.type.interface.annotation':
+			return declaration_type_interface_annotation$264(value);
+		case 'annotation.private':
+		case 'declaration.type.interface.annotation.private':
+			return declaration_type_interface_annotation_private$264(value);
+		case 'annotation.protected':
+		case 'declaration.type.interface.annotation.protected':
+			return declaration_type_interface_annotation_protected$264(value);
+		case 'annotation.public':
+		case 'declaration.type.interface.annotation.public':
+			return declaration_type_interface_annotation_public$264(value);
+		case 'interface.private':
+		case 'declaration.type.interface.private':
+			return declaration_type_interface_private$268(value);
+		case 'interface.protected':
+		case 'declaration.type.interface.protected':
+			return declaration_type_interface_protected$268(value);
+		case 'interface.public':
+		case 'declaration.type.interface.public':
+			return declaration_type_interface_public$268(value);
+		case 'variable':
+		case 'declaration.variable':
+			if (
+				value.declarators !== undefined &&
+				value.type !== undefined &&
+				value.dimensions === undefined &&
+				value.name === undefined &&
+				value.value === undefined
+			)
+				return declaration_variable$291(value);
+			return unbuilt('declaration.member.method.protected.statements', value);
+		case 'constant':
+		case 'declaration.variable.constant':
+			if (
+				value.declarators !== undefined &&
+				value.type !== undefined &&
+				value.dimensions === undefined &&
+				value.name === undefined &&
+				value.value === undefined
+			)
+				return declaration_variable_constant$291(value);
+			return unbuilt('declaration.member.method.protected.statements', value);
+		case 'assignment':
+		case 'expression.assignment':
+			return b.expressionStatement(expression_assignment$165(value));
+		case 'add':
+		case 'expression.assignment.compound.add':
+			return b.expressionStatement(expression_assignment_compound_add$165(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.expressionStatement(expression_assignment_compound_bitwise_and$165(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.expressionStatement(expression_assignment_compound_bitwise_or$165(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.expressionStatement(expression_assignment_compound_bitwise_xor$165(value));
+		case 'divide':
+		case 'expression.assignment.compound.divide':
+			return b.expressionStatement(expression_assignment_compound_divide$165(value));
+		case 'modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.expressionStatement(expression_assignment_compound_modulo$165(value));
+		case 'multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.expressionStatement(expression_assignment_compound_multiply$165(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.expressionStatement(expression_assignment_compound_shift_left$165(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.expressionStatement(expression_assignment_compound_shift_right$165(value));
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return b.expressionStatement(expression_assignment_compound_shift_right_unsigned$165(value));
+		case 'subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.expressionStatement(expression_assignment_compound_subtract$165(value));
+		case 'call':
+		case 'expression.call':
+			return b.expressionStatement(expression_call$183(value));
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.callee !== undefined && value.object === undefined)
+				return b.expressionStatement(b.objectCreationExpression(expression_call_construct$179(value)));
+			return b.expressionStatement(expression_call_construct$324$178(value));
+		case 'member':
+		case 'expression.call.member':
+			return b.expressionStatement(expression_call_member$183(value));
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.expressionStatement(expression_update_decrement$331(value));
+			return b.expressionStatement(expression_update_decrement$330(value));
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.expressionStatement(expression_update_increment$331(value));
+			return b.expressionStatement(expression_update_increment$330(value));
+		case 'assert':
+		case 'statement.assert':
+			return statement_assert$202(value);
+		case 'block':
+		case 'statement.block':
+			return statement_block$199(value);
+		case 'break':
+		case 'statement.break':
+			if (value.expression === undefined) return statement_break$204(value);
+			return statement_break$207(value);
+		case 'continue':
+		case 'statement.continue':
+			return statement_continue$205(value);
+		case 'if':
+		case 'statement.if':
+			return statement_if$218(value);
+		case 'import':
+		case 'statement.import':
+			return statement_import$240(value);
+		case 'labeled':
+		case 'statement.labeled':
+			return statement_labeled$201(value);
+		case 'lock':
+		case 'statement.lock':
+			return statement_lock$208(value);
+		case 'counted':
+		case 'statement.loop.counted':
+			if (
+				(value.initializers ?? []).length > 0 &&
+				(value.initializers ?? []).every((item) =>
+					[291].includes(statement_loop_counted$220_initializers$kind(item) ?? -1)
+				)
+			)
+				return statement_loop_counted$220(value);
+			return statement_loop_counted$220$1(value);
+		case 'do_while':
+		case 'statement.loop.do_while':
+			return statement_loop_do_while$203(value);
+		case 'for_each':
+		case 'statement.loop.for_each':
+			return statement_loop_for_each$221(value);
+		case 'while':
+		case 'statement.loop.while':
+			return statement_loop_while$219(value);
+		case 'resource':
+		case 'statement.resource':
+			return statement_resource$215(value);
+		case 'return':
+		case 'statement.return':
+			return statement_return$206(value);
+		case 'switch':
+		case 'statement.switch':
+			return statement_switch$334(value);
+		case 'throw':
+		case 'statement.throw':
+			return statement_throw$209(value);
+		case 'try':
+		case 'statement.try':
+			if (value.finalizer === undefined) return statement_try$328(value);
+			if (value.finalizer !== undefined) return statement_try$329(value);
+			return unbuilt('declaration.member.method.protected.statements', value);
+		default:
+			return unbuilt('declaration.member.method.protected.statements', value);
+	}
+};
 type declaration_member_method_protected$292_thrown$item$Item = _I15;
 const declaration_member_method_protected$292_thrown$item = (
 	value: declaration_member_method_protected$Slots['thrown']
@@ -18367,8 +17495,8 @@ const declaration_member_method_protected$292_typeParameters$item = (
 	}
 	return declaration_type_parameter$249(value);
 };
-type declaration_member_method_public$292$1_attributes$Item = _I7;
-const declaration_member_method_public$292$1_attributes = (
+type declaration_member_method_public$292_attributes$Item = _I7;
+const declaration_member_method_public$292_attributes = (
 	value: declaration_member_method_public$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -18385,8 +17513,8 @@ const declaration_member_method_public$292$1_attributes = (
 	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
 	return unbuilt('declaration.member.method.public.attributes', value);
 };
-type declaration_member_method_public$292$1_attributes$1$Item = _I7;
-const declaration_member_method_public$292$1_attributes$1 = (
+type declaration_member_method_public$292_attributes$1$Item = _I7;
+const declaration_member_method_public$292_attributes$1 = (
 	value: declaration_member_method_public$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -18403,8 +17531,8 @@ const declaration_member_method_public$292$1_attributes$1 = (
 	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
 	return unbuilt('declaration.member.method.public.attributes', value);
 };
-type declaration_member_method_public$292$1_dimensions$Item = _I18;
-const declaration_member_method_public$292$1_dimensions = (
+type declaration_member_method_public$292_dimensions$Item = _I18;
+const declaration_member_method_public$292_dimensions = (
 	value: declaration_member_method_public$Slots['dimensions']
 ) => {
 	if (typeof value === 'string') {
@@ -18419,8 +17547,8 @@ const declaration_member_method_public$292$1_dimensions = (
 	}
 	return type_element_dimension$311(value);
 };
-type declaration_member_method_public$292$1_extern$Item = _I19;
-const declaration_member_method_public$292$1_extern = (value: declaration_member_method_public$292$1_extern$Item) => {
+type declaration_member_method_public$292_extern$Item = _I19;
+const declaration_member_method_public$292_extern = (value: declaration_member_method_public$292_extern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'native':
@@ -18438,8 +17566,8 @@ const declaration_member_method_public$292$1_extern = (value: declaration_member
 	}
 	throw new Error('declaration.member.method.public.extern takes no structure');
 };
-type declaration_member_method_public$292$1_name$Item = _I0;
-const declaration_member_method_public$292$1_name = (value: declaration_member_method_public$292$1_name$Item) => {
+type declaration_member_method_public$292_name$Item = _I0;
+const declaration_member_method_public$292_name = (value: declaration_member_method_public$292_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
@@ -18459,8 +17587,8 @@ const declaration_member_method_public$292$1_name = (value: declaration_member_m
 			return unbuilt('declaration.member.method.public.name', value);
 	}
 };
-type declaration_member_method_public$292$1_parameters$Item = _I12;
-const declaration_member_method_public$292$1_parameters = (
+type declaration_member_method_public$292_parameters$Item = _I12;
+const declaration_member_method_public$292_parameters = (
 	value: declaration_member_method_public$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -18490,8 +17618,8 @@ const declaration_member_method_public$292$1_parameters = (
 			return unbuilt('declaration.member.method.public.parameters', value);
 	}
 };
-type declaration_member_method_public$292$1_parameters$1$Item = _I12;
-const declaration_member_method_public$292$1_parameters$1 = (
+type declaration_member_method_public$292_parameters$1$Item = _I12;
+const declaration_member_method_public$292_parameters$1 = (
 	value: declaration_member_method_public$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -18521,8 +17649,8 @@ const declaration_member_method_public$292$1_parameters$1 = (
 			return unbuilt('declaration.member.method.public.parameters', value);
 	}
 };
-type declaration_member_method_public$292$1_receiver$Item = _I13;
-const declaration_member_method_public$292$1_receiver = (value: declaration_member_method_public$Slots['receiver']) => {
+type declaration_member_method_public$292_receiver$Item = _I13;
+const declaration_member_method_public$292_receiver = (value: declaration_member_method_public$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.public.receiver', value);
 	}
@@ -18535,8 +17663,8 @@ const declaration_member_method_public$292$1_receiver = (value: declaration_memb
 	}
 	return declaration_parameter_receiver$288(value);
 };
-type declaration_member_method_public$292$1_returnType$Item = _I20;
-const declaration_member_method_public$292$1_returnType = (
+type declaration_member_method_public$292_returnType$Item = _I20;
+const declaration_member_method_public$292_returnType = (
 	value: declaration_member_method_public$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
@@ -18593,8 +17721,8 @@ const declaration_member_method_public$292$1_returnType = (
 			return unbuilt('declaration.member.method.public.returnType', value);
 	}
 };
-type declaration_member_method_public$292$1_statements$Item = _I6;
-const declaration_member_method_public$292$1_statements = (
+type declaration_member_method_public$292_statements$Item = _I6;
+const declaration_member_method_public$292_statements = (
 	value: declaration_member_method_public$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -18829,325 +17957,6 @@ const declaration_member_method_public$292$1_statements = (
 			return unbuilt('declaration.member.method.public.statements', value);
 		default:
 			return unbuilt('declaration.member.method.public.statements', value);
-	}
-};
-type declaration_member_method_public$292$1_thrown$item$Item = _I15;
-const declaration_member_method_public$292$1_thrown$item = (
-	value: declaration_member_method_public$Slots['thrown']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.public.thrown', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
-			return value;
-		return unseated('declaration.member.method.public.thrown', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'attributed':
-		case 'type.element.attributed':
-			return type_element_attributed$278(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.public.thrown', value);
-	}
-};
-type declaration_member_method_public$292$1_typeParameters$Item = _I16;
-const declaration_member_method_public$292$1_typeParameters = (
-	value: declaration_member_method_public$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.public.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.public.typeParameters', value);
-	}
-	return b.typeParameters(declaration_type_parameter$249(value));
-};
-type declaration_member_method_public$292$1_typeParameters$item$Item = _I16;
-const declaration_member_method_public$292$1_typeParameters$item = (
-	value: declaration_member_method_public$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.public.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.public.typeParameters', value);
-	}
-	return declaration_type_parameter$249(value);
-};
-type declaration_member_method_public$292_attributes$Item = _I7;
-const declaration_member_method_public$292_attributes = (
-	value: declaration_member_method_public$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.public.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.public.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.public.attributes', value);
-};
-type declaration_member_method_public$292_attributes$1$Item = _I7;
-const declaration_member_method_public$292_attributes$1 = (
-	value: declaration_member_method_public$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.public.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.public.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.public.attributes', value);
-};
-type declaration_member_method_public$292_dimensions$Item = _I18;
-const declaration_member_method_public$292_dimensions = (
-	value: declaration_member_method_public$Slots['dimensions']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.dimensions', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.public.dimensions', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [311])) return value;
-		return unseated('declaration.member.method.public.dimensions', value);
-	}
-	return type_element_dimension$311(value);
-};
-type declaration_member_method_public$292_extern$Item = _I19;
-const declaration_member_method_public$292_extern = (value: declaration_member_method_public$292_extern$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'native':
-				return 132;
-			default:
-				return untexted('declaration.member.method.public.extern', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.public.extern', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [132])) return value;
-		return unseated('declaration.member.method.public.extern', value);
-	}
-	throw new Error('declaration.member.method.public.extern takes no structure');
-};
-type declaration_member_method_public$292_name$Item = _I0;
-const declaration_member_method_public$292_name = (value: declaration_member_method_public$292_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.public.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.public.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
-		default:
-			return unbuilt('declaration.member.method.public.name', value);
-	}
-};
-type declaration_member_method_public$292_parameters$Item = _I12;
-const declaration_member_method_public$292_parameters = (
-	value: declaration_member_method_public$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.public.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.public.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.public.parameters', value);
-	}
-};
-type declaration_member_method_public$292_parameters$1$Item = _I12;
-const declaration_member_method_public$292_parameters$1 = (
-	value: declaration_member_method_public$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.public.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.public.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.public.parameters', value);
-	}
-};
-type declaration_member_method_public$292_receiver$Item = _I13;
-const declaration_member_method_public$292_receiver = (value: declaration_member_method_public$Slots['receiver']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.receiver', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.public.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [288])) return value;
-		return unseated('declaration.member.method.public.receiver', value);
-	}
-	return declaration_parameter_receiver$288(value);
-};
-type declaration_member_method_public$292_returnType$Item = _I20;
-const declaration_member_method_public$292_returnType = (
-	value: declaration_member_method_public$Slots['returnType']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			case 'void':
-				return 111;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
-					if (value === 'void') return 111;
-					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-				}
-				if (value === 'void') return 111;
-				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.public.returnType', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
-		return unseated('declaration.member.method.public.returnType', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return statesOnly(value, 'void')
-				? 111
-				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.public.returnType', value);
 	}
 };
 type declaration_member_method_public$292_thrown$item$Item = _I15;
@@ -21734,6 +20543,342 @@ const declaration_member_method_signature_abstract_public$292_typeParameters$ite
 	}
 	return declaration_type_parameter$249(value);
 };
+type declaration_member_method_signature_private$292_attributes$Item = _I7;
+const declaration_member_method_signature_private$292_attributes = (
+	value: declaration_member_method_signature_private$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.private.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [223, 224])) return value;
+		return unseated('declaration.member.method.signature.private.attributes', value);
+	}
+	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
+	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
+	return unbuilt('declaration.member.method.signature.private.attributes', value);
+};
+type declaration_member_method_signature_private$292_attributes$1$Item = _I7;
+const declaration_member_method_signature_private$292_attributes$1 = (
+	value: declaration_member_method_signature_private$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.private.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [223, 224])) return value;
+		return unseated('declaration.member.method.signature.private.attributes', value);
+	}
+	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
+	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
+	return unbuilt('declaration.member.method.signature.private.attributes', value);
+};
+type declaration_member_method_signature_private$292_dimensions$Item = _I18;
+const declaration_member_method_signature_private$292_dimensions = (
+	value: declaration_member_method_signature_private$Slots['dimensions']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.private.dimensions', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.dimensions',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [311])) return value;
+		return unseated('declaration.member.method.signature.private.dimensions', value);
+	}
+	return type_element_dimension$311(value);
+};
+type declaration_member_method_signature_private$292_extern$Item = _I19;
+const declaration_member_method_signature_private$292_extern = (
+	value: declaration_member_method_signature_private$292_extern$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'native':
+				return 132;
+			default:
+				return untexted('declaration.member.method.signature.private.extern', value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.extern',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [132])) return value;
+		return unseated('declaration.member.method.signature.private.extern', value);
+	}
+	throw new Error('declaration.member.method.signature.private.extern takes no structure');
+};
+type declaration_member_method_signature_private$292_name$Item = _I0;
+const declaration_member_method_signature_private$292_name = (
+	value: declaration_member_method_signature_private$292_name$Item
+) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.member.method.signature.private.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
+		default:
+			return unbuilt('declaration.member.method.signature.private.name', value);
+	}
+};
+type declaration_member_method_signature_private$292_parameters$Item = _I12;
+const declaration_member_method_signature_private$292_parameters = (
+	value: declaration_member_method_signature_private$Slots['parameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.private.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.parameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 289])) return value;
+		return unseated('declaration.member.method.signature.private.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return declaration_parameter$287(value);
+		case 'parameter.constant':
+		case 'declaration.parameter.constant':
+			return declaration_parameter_constant$287(value);
+		case 'variadic':
+		case 'declaration.parameter.variadic':
+			return declaration_parameter_variadic$289(value);
+		case 'variadic.constant':
+		case 'declaration.parameter.variadic.constant':
+			return declaration_parameter_variadic_constant$289(value);
+		default:
+			return unbuilt('declaration.member.method.signature.private.parameters', value);
+	}
+};
+type declaration_member_method_signature_private$292_parameters$1$Item = _I12;
+const declaration_member_method_signature_private$292_parameters$1 = (
+	value: declaration_member_method_signature_private$Slots['parameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.private.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.parameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 289])) return value;
+		return unseated('declaration.member.method.signature.private.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return declaration_parameter$287(value);
+		case 'parameter.constant':
+		case 'declaration.parameter.constant':
+			return declaration_parameter_constant$287(value);
+		case 'variadic':
+		case 'declaration.parameter.variadic':
+			return declaration_parameter_variadic$289(value);
+		case 'variadic.constant':
+		case 'declaration.parameter.variadic.constant':
+			return declaration_parameter_variadic_constant$289(value);
+		default:
+			return unbuilt('declaration.member.method.signature.private.parameters', value);
+	}
+};
+type declaration_member_method_signature_private$292_receiver$Item = _I13;
+const declaration_member_method_signature_private$292_receiver = (
+	value: declaration_member_method_signature_private$Slots['receiver']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.private.receiver', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.receiver',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [288])) return value;
+		return unseated('declaration.member.method.signature.private.receiver', value);
+	}
+	return declaration_parameter_receiver$288(value);
+};
+type declaration_member_method_signature_private$292_returnType$Item = _I20;
+const declaration_member_method_signature_private$292_returnType = (
+	value: declaration_member_method_signature_private$Slots['returnType']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 110;
+			case 'byte':
+				return 103;
+			case 'char':
+				return 107;
+			case 'double':
+				return 109;
+			case 'float':
+				return 108;
+			case 'int':
+				return 105;
+			case 'long':
+				return 106;
+			case 'short':
+				return 104;
+			case 'void':
+				return 111;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
+					if (value === 'void') return 111;
+					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
+				}
+				if (value === 'void') return 111;
+				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.returnType',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
+		return unseated('declaration.member.method.signature.private.returnType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return statesOnly(value, 'void')
+				? 111
+				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$279(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$281(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$280(value);
+		default:
+			return unbuilt('declaration.member.method.signature.private.returnType', value);
+	}
+};
+type declaration_member_method_signature_private$292_thrown$item$Item = _I15;
+const declaration_member_method_signature_private$292_thrown$item = (
+	value: declaration_member_method_signature_private$Slots['thrown']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 110;
+			case 'byte':
+				return 103;
+			case 'char':
+				return 107;
+			case 'double':
+				return 109;
+			case 'float':
+				return 108;
+			case 'int':
+				return 105;
+			case 'long':
+				return 106;
+			case 'short':
+				return 104;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.thrown',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
+			return value;
+		return unseated('declaration.member.method.signature.private.thrown', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$279(value);
+		case 'attributed':
+		case 'type.element.attributed':
+			return type_element_attributed$278(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$281(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$280(value);
+		default:
+			return unbuilt('declaration.member.method.signature.private.thrown', value);
+	}
+};
+type declaration_member_method_signature_private$292_typeParameters$item$Item = _I16;
+const declaration_member_method_signature_private$292_typeParameters$item = (
+	value: declaration_member_method_signature_private$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.private.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [249])) return value;
+		return unseated('declaration.member.method.signature.private.typeParameters', value);
+	}
+	return declaration_type_parameter$249(value);
+};
 type declaration_member_method_signature_protected$292_attributes$Item = _I7;
 const declaration_member_method_signature_protected$292_attributes = (
 	value: declaration_member_method_signature_protected$Slots['attributes']
@@ -22795,8 +21940,1352 @@ const declaration_member_method_signature_public$292_typeParameters$item = (
 	}
 	return declaration_type_parameter$249(value);
 };
-type declaration_member_method_static$292$1_attributes$Item = _I7;
-const declaration_member_method_static$292$1_attributes = (
+type declaration_member_method_signature_static$292_attributes$Item = _I7;
+const declaration_member_method_signature_static$292_attributes = (
+	value: declaration_member_method_signature_static$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [223, 224])) return value;
+		return unseated('declaration.member.method.signature.static.attributes', value);
+	}
+	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
+	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
+	return unbuilt('declaration.member.method.signature.static.attributes', value);
+};
+type declaration_member_method_signature_static$292_attributes$1$Item = _I7;
+const declaration_member_method_signature_static$292_attributes$1 = (
+	value: declaration_member_method_signature_static$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [223, 224])) return value;
+		return unseated('declaration.member.method.signature.static.attributes', value);
+	}
+	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
+	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
+	return unbuilt('declaration.member.method.signature.static.attributes', value);
+};
+type declaration_member_method_signature_static$292_dimensions$Item = _I18;
+const declaration_member_method_signature_static$292_dimensions = (
+	value: declaration_member_method_signature_static$Slots['dimensions']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.dimensions', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.dimensions',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [311])) return value;
+		return unseated('declaration.member.method.signature.static.dimensions', value);
+	}
+	return type_element_dimension$311(value);
+};
+type declaration_member_method_signature_static$292_extern$Item = _I19;
+const declaration_member_method_signature_static$292_extern = (
+	value: declaration_member_method_signature_static$292_extern$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'native':
+				return 132;
+			default:
+				return untexted('declaration.member.method.signature.static.extern', value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.extern',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [132])) return value;
+		return unseated('declaration.member.method.signature.static.extern', value);
+	}
+	throw new Error('declaration.member.method.signature.static.extern takes no structure');
+};
+type declaration_member_method_signature_static$292_name$Item = _I0;
+const declaration_member_method_signature_static$292_name = (
+	value: declaration_member_method_signature_static$292_name$Item
+) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.member.method.signature.static.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
+		default:
+			return unbuilt('declaration.member.method.signature.static.name', value);
+	}
+};
+type declaration_member_method_signature_static$292_parameters$Item = _I12;
+const declaration_member_method_signature_static$292_parameters = (
+	value: declaration_member_method_signature_static$Slots['parameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.parameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 289])) return value;
+		return unseated('declaration.member.method.signature.static.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return declaration_parameter$287(value);
+		case 'parameter.constant':
+		case 'declaration.parameter.constant':
+			return declaration_parameter_constant$287(value);
+		case 'variadic':
+		case 'declaration.parameter.variadic':
+			return declaration_parameter_variadic$289(value);
+		case 'variadic.constant':
+		case 'declaration.parameter.variadic.constant':
+			return declaration_parameter_variadic_constant$289(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.parameters', value);
+	}
+};
+type declaration_member_method_signature_static$292_parameters$1$Item = _I12;
+const declaration_member_method_signature_static$292_parameters$1 = (
+	value: declaration_member_method_signature_static$Slots['parameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.parameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 289])) return value;
+		return unseated('declaration.member.method.signature.static.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return declaration_parameter$287(value);
+		case 'parameter.constant':
+		case 'declaration.parameter.constant':
+			return declaration_parameter_constant$287(value);
+		case 'variadic':
+		case 'declaration.parameter.variadic':
+			return declaration_parameter_variadic$289(value);
+		case 'variadic.constant':
+		case 'declaration.parameter.variadic.constant':
+			return declaration_parameter_variadic_constant$289(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.parameters', value);
+	}
+};
+type declaration_member_method_signature_static$292_receiver$Item = _I13;
+const declaration_member_method_signature_static$292_receiver = (
+	value: declaration_member_method_signature_static$Slots['receiver']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.receiver', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.receiver',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [288])) return value;
+		return unseated('declaration.member.method.signature.static.receiver', value);
+	}
+	return declaration_parameter_receiver$288(value);
+};
+type declaration_member_method_signature_static$292_returnType$Item = _I20;
+const declaration_member_method_signature_static$292_returnType = (
+	value: declaration_member_method_signature_static$Slots['returnType']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 110;
+			case 'byte':
+				return 103;
+			case 'char':
+				return 107;
+			case 'double':
+				return 109;
+			case 'float':
+				return 108;
+			case 'int':
+				return 105;
+			case 'long':
+				return 106;
+			case 'short':
+				return 104;
+			case 'void':
+				return 111;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
+					if (value === 'void') return 111;
+					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
+				}
+				if (value === 'void') return 111;
+				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.returnType',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
+		return unseated('declaration.member.method.signature.static.returnType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return statesOnly(value, 'void')
+				? 111
+				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$279(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$281(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$280(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.returnType', value);
+	}
+};
+type declaration_member_method_signature_static$292_thrown$item$Item = _I15;
+const declaration_member_method_signature_static$292_thrown$item = (
+	value: declaration_member_method_signature_static$Slots['thrown']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 110;
+			case 'byte':
+				return 103;
+			case 'char':
+				return 107;
+			case 'double':
+				return 109;
+			case 'float':
+				return 108;
+			case 'int':
+				return 105;
+			case 'long':
+				return 106;
+			case 'short':
+				return 104;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.thrown',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
+			return value;
+		return unseated('declaration.member.method.signature.static.thrown', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$279(value);
+		case 'attributed':
+		case 'type.element.attributed':
+			return type_element_attributed$278(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$281(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$280(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.thrown', value);
+	}
+};
+type declaration_member_method_signature_static$292_typeParameters$item$Item = _I16;
+const declaration_member_method_signature_static$292_typeParameters$item = (
+	value: declaration_member_method_signature_static$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [249])) return value;
+		return unseated('declaration.member.method.signature.static.typeParameters', value);
+	}
+	return declaration_type_parameter$249(value);
+};
+type declaration_member_method_signature_static_private$292_attributes$Item = _I7;
+const declaration_member_method_signature_static_private$292_attributes = (
+	value: declaration_member_method_signature_static_private$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.private.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [223, 224])) return value;
+		return unseated('declaration.member.method.signature.static.private.attributes', value);
+	}
+	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
+	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
+	return unbuilt('declaration.member.method.signature.static.private.attributes', value);
+};
+type declaration_member_method_signature_static_private$292_attributes$1$Item = _I7;
+const declaration_member_method_signature_static_private$292_attributes$1 = (
+	value: declaration_member_method_signature_static_private$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.private.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [223, 224])) return value;
+		return unseated('declaration.member.method.signature.static.private.attributes', value);
+	}
+	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
+	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
+	return unbuilt('declaration.member.method.signature.static.private.attributes', value);
+};
+type declaration_member_method_signature_static_private$292_dimensions$Item = _I18;
+const declaration_member_method_signature_static_private$292_dimensions = (
+	value: declaration_member_method_signature_static_private$Slots['dimensions']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.private.dimensions', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.dimensions',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [311])) return value;
+		return unseated('declaration.member.method.signature.static.private.dimensions', value);
+	}
+	return type_element_dimension$311(value);
+};
+type declaration_member_method_signature_static_private$292_extern$Item = _I19;
+const declaration_member_method_signature_static_private$292_extern = (
+	value: declaration_member_method_signature_static_private$292_extern$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'native':
+				return 132;
+			default:
+				return untexted('declaration.member.method.signature.static.private.extern', value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.extern',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [132])) return value;
+		return unseated('declaration.member.method.signature.static.private.extern', value);
+	}
+	throw new Error('declaration.member.method.signature.static.private.extern takes no structure');
+};
+type declaration_member_method_signature_static_private$292_name$Item = _I0;
+const declaration_member_method_signature_static_private$292_name = (
+	value: declaration_member_method_signature_static_private$292_name$Item
+) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.member.method.signature.static.private.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
+		default:
+			return unbuilt('declaration.member.method.signature.static.private.name', value);
+	}
+};
+type declaration_member_method_signature_static_private$292_parameters$Item = _I12;
+const declaration_member_method_signature_static_private$292_parameters = (
+	value: declaration_member_method_signature_static_private$Slots['parameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.private.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.parameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 289])) return value;
+		return unseated('declaration.member.method.signature.static.private.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return declaration_parameter$287(value);
+		case 'parameter.constant':
+		case 'declaration.parameter.constant':
+			return declaration_parameter_constant$287(value);
+		case 'variadic':
+		case 'declaration.parameter.variadic':
+			return declaration_parameter_variadic$289(value);
+		case 'variadic.constant':
+		case 'declaration.parameter.variadic.constant':
+			return declaration_parameter_variadic_constant$289(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.private.parameters', value);
+	}
+};
+type declaration_member_method_signature_static_private$292_parameters$1$Item = _I12;
+const declaration_member_method_signature_static_private$292_parameters$1 = (
+	value: declaration_member_method_signature_static_private$Slots['parameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.private.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.parameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 289])) return value;
+		return unseated('declaration.member.method.signature.static.private.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return declaration_parameter$287(value);
+		case 'parameter.constant':
+		case 'declaration.parameter.constant':
+			return declaration_parameter_constant$287(value);
+		case 'variadic':
+		case 'declaration.parameter.variadic':
+			return declaration_parameter_variadic$289(value);
+		case 'variadic.constant':
+		case 'declaration.parameter.variadic.constant':
+			return declaration_parameter_variadic_constant$289(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.private.parameters', value);
+	}
+};
+type declaration_member_method_signature_static_private$292_receiver$Item = _I13;
+const declaration_member_method_signature_static_private$292_receiver = (
+	value: declaration_member_method_signature_static_private$Slots['receiver']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.private.receiver', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.receiver',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [288])) return value;
+		return unseated('declaration.member.method.signature.static.private.receiver', value);
+	}
+	return declaration_parameter_receiver$288(value);
+};
+type declaration_member_method_signature_static_private$292_returnType$Item = _I20;
+const declaration_member_method_signature_static_private$292_returnType = (
+	value: declaration_member_method_signature_static_private$Slots['returnType']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 110;
+			case 'byte':
+				return 103;
+			case 'char':
+				return 107;
+			case 'double':
+				return 109;
+			case 'float':
+				return 108;
+			case 'int':
+				return 105;
+			case 'long':
+				return 106;
+			case 'short':
+				return 104;
+			case 'void':
+				return 111;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
+					if (value === 'void') return 111;
+					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
+				}
+				if (value === 'void') return 111;
+				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.returnType',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
+		return unseated('declaration.member.method.signature.static.private.returnType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return statesOnly(value, 'void')
+				? 111
+				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$279(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$281(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$280(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.private.returnType', value);
+	}
+};
+type declaration_member_method_signature_static_private$292_thrown$item$Item = _I15;
+const declaration_member_method_signature_static_private$292_thrown$item = (
+	value: declaration_member_method_signature_static_private$Slots['thrown']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 110;
+			case 'byte':
+				return 103;
+			case 'char':
+				return 107;
+			case 'double':
+				return 109;
+			case 'float':
+				return 108;
+			case 'int':
+				return 105;
+			case 'long':
+				return 106;
+			case 'short':
+				return 104;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.thrown',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
+			return value;
+		return unseated('declaration.member.method.signature.static.private.thrown', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$279(value);
+		case 'attributed':
+		case 'type.element.attributed':
+			return type_element_attributed$278(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$281(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$280(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.private.thrown', value);
+	}
+};
+type declaration_member_method_signature_static_private$292_typeParameters$item$Item = _I16;
+const declaration_member_method_signature_static_private$292_typeParameters$item = (
+	value: declaration_member_method_signature_static_private$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.private.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.private.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [249])) return value;
+		return unseated('declaration.member.method.signature.static.private.typeParameters', value);
+	}
+	return declaration_type_parameter$249(value);
+};
+type declaration_member_method_signature_static_protected$292_attributes$Item = _I7;
+const declaration_member_method_signature_static_protected$292_attributes = (
+	value: declaration_member_method_signature_static_protected$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.protected.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [223, 224])) return value;
+		return unseated('declaration.member.method.signature.static.protected.attributes', value);
+	}
+	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
+	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
+	return unbuilt('declaration.member.method.signature.static.protected.attributes', value);
+};
+type declaration_member_method_signature_static_protected$292_attributes$1$Item = _I7;
+const declaration_member_method_signature_static_protected$292_attributes$1 = (
+	value: declaration_member_method_signature_static_protected$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.protected.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [223, 224])) return value;
+		return unseated('declaration.member.method.signature.static.protected.attributes', value);
+	}
+	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
+	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
+	return unbuilt('declaration.member.method.signature.static.protected.attributes', value);
+};
+type declaration_member_method_signature_static_protected$292_dimensions$Item = _I18;
+const declaration_member_method_signature_static_protected$292_dimensions = (
+	value: declaration_member_method_signature_static_protected$Slots['dimensions']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.protected.dimensions', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.dimensions',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [311])) return value;
+		return unseated('declaration.member.method.signature.static.protected.dimensions', value);
+	}
+	return type_element_dimension$311(value);
+};
+type declaration_member_method_signature_static_protected$292_extern$Item = _I19;
+const declaration_member_method_signature_static_protected$292_extern = (
+	value: declaration_member_method_signature_static_protected$292_extern$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'native':
+				return 132;
+			default:
+				return untexted('declaration.member.method.signature.static.protected.extern', value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.extern',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [132])) return value;
+		return unseated('declaration.member.method.signature.static.protected.extern', value);
+	}
+	throw new Error('declaration.member.method.signature.static.protected.extern takes no structure');
+};
+type declaration_member_method_signature_static_protected$292_name$Item = _I0;
+const declaration_member_method_signature_static_protected$292_name = (
+	value: declaration_member_method_signature_static_protected$292_name$Item
+) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.member.method.signature.static.protected.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
+		default:
+			return unbuilt('declaration.member.method.signature.static.protected.name', value);
+	}
+};
+type declaration_member_method_signature_static_protected$292_parameters$Item = _I12;
+const declaration_member_method_signature_static_protected$292_parameters = (
+	value: declaration_member_method_signature_static_protected$Slots['parameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.protected.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.parameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 289])) return value;
+		return unseated('declaration.member.method.signature.static.protected.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return declaration_parameter$287(value);
+		case 'parameter.constant':
+		case 'declaration.parameter.constant':
+			return declaration_parameter_constant$287(value);
+		case 'variadic':
+		case 'declaration.parameter.variadic':
+			return declaration_parameter_variadic$289(value);
+		case 'variadic.constant':
+		case 'declaration.parameter.variadic.constant':
+			return declaration_parameter_variadic_constant$289(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
+	}
+};
+type declaration_member_method_signature_static_protected$292_parameters$1$Item = _I12;
+const declaration_member_method_signature_static_protected$292_parameters$1 = (
+	value: declaration_member_method_signature_static_protected$Slots['parameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.protected.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.parameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 289])) return value;
+		return unseated('declaration.member.method.signature.static.protected.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return declaration_parameter$287(value);
+		case 'parameter.constant':
+		case 'declaration.parameter.constant':
+			return declaration_parameter_constant$287(value);
+		case 'variadic':
+		case 'declaration.parameter.variadic':
+			return declaration_parameter_variadic$289(value);
+		case 'variadic.constant':
+		case 'declaration.parameter.variadic.constant':
+			return declaration_parameter_variadic_constant$289(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
+	}
+};
+type declaration_member_method_signature_static_protected$292_receiver$Item = _I13;
+const declaration_member_method_signature_static_protected$292_receiver = (
+	value: declaration_member_method_signature_static_protected$Slots['receiver']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.protected.receiver', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.receiver',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [288])) return value;
+		return unseated('declaration.member.method.signature.static.protected.receiver', value);
+	}
+	return declaration_parameter_receiver$288(value);
+};
+type declaration_member_method_signature_static_protected$292_returnType$Item = _I20;
+const declaration_member_method_signature_static_protected$292_returnType = (
+	value: declaration_member_method_signature_static_protected$Slots['returnType']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 110;
+			case 'byte':
+				return 103;
+			case 'char':
+				return 107;
+			case 'double':
+				return 109;
+			case 'float':
+				return 108;
+			case 'int':
+				return 105;
+			case 'long':
+				return 106;
+			case 'short':
+				return 104;
+			case 'void':
+				return 111;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
+					if (value === 'void') return 111;
+					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
+				}
+				if (value === 'void') return 111;
+				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.returnType',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
+		return unseated('declaration.member.method.signature.static.protected.returnType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return statesOnly(value, 'void')
+				? 111
+				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$279(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$281(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$280(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.protected.returnType', value);
+	}
+};
+type declaration_member_method_signature_static_protected$292_thrown$item$Item = _I15;
+const declaration_member_method_signature_static_protected$292_thrown$item = (
+	value: declaration_member_method_signature_static_protected$Slots['thrown']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 110;
+			case 'byte':
+				return 103;
+			case 'char':
+				return 107;
+			case 'double':
+				return 109;
+			case 'float':
+				return 108;
+			case 'int':
+				return 105;
+			case 'long':
+				return 106;
+			case 'short':
+				return 104;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.thrown',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
+			return value;
+		return unseated('declaration.member.method.signature.static.protected.thrown', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$279(value);
+		case 'attributed':
+		case 'type.element.attributed':
+			return type_element_attributed$278(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$281(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$280(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.protected.thrown', value);
+	}
+};
+type declaration_member_method_signature_static_protected$292_typeParameters$item$Item = _I16;
+const declaration_member_method_signature_static_protected$292_typeParameters$item = (
+	value: declaration_member_method_signature_static_protected$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.protected.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.protected.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [249])) return value;
+		return unseated('declaration.member.method.signature.static.protected.typeParameters', value);
+	}
+	return declaration_type_parameter$249(value);
+};
+type declaration_member_method_signature_static_public$292_attributes$Item = _I7;
+const declaration_member_method_signature_static_public$292_attributes = (
+	value: declaration_member_method_signature_static_public$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.public.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [223, 224])) return value;
+		return unseated('declaration.member.method.signature.static.public.attributes', value);
+	}
+	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
+	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
+	return unbuilt('declaration.member.method.signature.static.public.attributes', value);
+};
+type declaration_member_method_signature_static_public$292_attributes$1$Item = _I7;
+const declaration_member_method_signature_static_public$292_attributes$1 = (
+	value: declaration_member_method_signature_static_public$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.public.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [223, 224])) return value;
+		return unseated('declaration.member.method.signature.static.public.attributes', value);
+	}
+	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
+	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
+	return unbuilt('declaration.member.method.signature.static.public.attributes', value);
+};
+type declaration_member_method_signature_static_public$292_dimensions$Item = _I18;
+const declaration_member_method_signature_static_public$292_dimensions = (
+	value: declaration_member_method_signature_static_public$Slots['dimensions']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.public.dimensions', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.dimensions',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [311])) return value;
+		return unseated('declaration.member.method.signature.static.public.dimensions', value);
+	}
+	return type_element_dimension$311(value);
+};
+type declaration_member_method_signature_static_public$292_extern$Item = _I19;
+const declaration_member_method_signature_static_public$292_extern = (
+	value: declaration_member_method_signature_static_public$292_extern$Item
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'native':
+				return 132;
+			default:
+				return untexted('declaration.member.method.signature.static.public.extern', value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.extern',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [132])) return value;
+		return unseated('declaration.member.method.signature.static.public.extern', value);
+	}
+	throw new Error('declaration.member.method.signature.static.public.extern takes no structure');
+};
+type declaration_member_method_signature_static_public$292_name$Item = _I0;
+const declaration_member_method_signature_static_public$292_name = (
+	value: declaration_member_method_signature_static_public$292_name$Item
+) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.member.method.signature.static.public.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.name', value);
+	}
+};
+type declaration_member_method_signature_static_public$292_parameters$Item = _I12;
+const declaration_member_method_signature_static_public$292_parameters = (
+	value: declaration_member_method_signature_static_public$Slots['parameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.public.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.parameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 289])) return value;
+		return unseated('declaration.member.method.signature.static.public.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return declaration_parameter$287(value);
+		case 'parameter.constant':
+		case 'declaration.parameter.constant':
+			return declaration_parameter_constant$287(value);
+		case 'variadic':
+		case 'declaration.parameter.variadic':
+			return declaration_parameter_variadic$289(value);
+		case 'variadic.constant':
+		case 'declaration.parameter.variadic.constant':
+			return declaration_parameter_variadic_constant$289(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.parameters', value);
+	}
+};
+type declaration_member_method_signature_static_public$292_parameters$1$Item = _I12;
+const declaration_member_method_signature_static_public$292_parameters$1 = (
+	value: declaration_member_method_signature_static_public$Slots['parameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.public.parameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.parameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 289])) return value;
+		return unseated('declaration.member.method.signature.static.public.parameters', value);
+	}
+	switch (value.$path) {
+		case 'parameter':
+		case 'declaration.parameter':
+			return declaration_parameter$287(value);
+		case 'parameter.constant':
+		case 'declaration.parameter.constant':
+			return declaration_parameter_constant$287(value);
+		case 'variadic':
+		case 'declaration.parameter.variadic':
+			return declaration_parameter_variadic$289(value);
+		case 'variadic.constant':
+		case 'declaration.parameter.variadic.constant':
+			return declaration_parameter_variadic_constant$289(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.parameters', value);
+	}
+};
+type declaration_member_method_signature_static_public$292_receiver$Item = _I13;
+const declaration_member_method_signature_static_public$292_receiver = (
+	value: declaration_member_method_signature_static_public$Slots['receiver']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.public.receiver', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.receiver',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [288])) return value;
+		return unseated('declaration.member.method.signature.static.public.receiver', value);
+	}
+	return declaration_parameter_receiver$288(value);
+};
+type declaration_member_method_signature_static_public$292_returnType$Item = _I20;
+const declaration_member_method_signature_static_public$292_returnType = (
+	value: declaration_member_method_signature_static_public$Slots['returnType']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 110;
+			case 'byte':
+				return 103;
+			case 'char':
+				return 107;
+			case 'double':
+				return 109;
+			case 'float':
+				return 108;
+			case 'int':
+				return 105;
+			case 'long':
+				return 106;
+			case 'short':
+				return 104;
+			case 'void':
+				return 111;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
+					if (value === 'void') return 111;
+					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
+				}
+				if (value === 'void') return 111;
+				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.returnType',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
+		return unseated('declaration.member.method.signature.static.public.returnType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return statesOnly(value, 'void')
+				? 111
+				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$279(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$281(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$280(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.returnType', value);
+	}
+};
+type declaration_member_method_signature_static_public$292_thrown$item$Item = _I15;
+const declaration_member_method_signature_static_public$292_thrown$item = (
+	value: declaration_member_method_signature_static_public$Slots['thrown']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 110;
+			case 'byte':
+				return 103;
+			case 'char':
+				return 107;
+			case 'double':
+				return 109;
+			case 'float':
+				return 108;
+			case 'int':
+				return 105;
+			case 'long':
+				return 106;
+			case 'short':
+				return 104;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.thrown',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
+			return value;
+		return unseated('declaration.member.method.signature.static.public.thrown', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$279(value);
+		case 'attributed':
+		case 'type.element.attributed':
+			return type_element_attributed$278(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$281(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$280(value);
+		default:
+			return unbuilt('declaration.member.method.signature.static.public.thrown', value);
+	}
+};
+type declaration_member_method_signature_static_public$292_typeParameters$item$Item = _I16;
+const declaration_member_method_signature_static_public$292_typeParameters$item = (
+	value: declaration_member_method_signature_static_public$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.static.public.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.static.public.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [249])) return value;
+		return unseated('declaration.member.method.signature.static.public.typeParameters', value);
+	}
+	return declaration_type_parameter$249(value);
+};
+type declaration_member_method_static$292_attributes$Item = _I7;
+const declaration_member_method_static$292_attributes = (
 	value: declaration_member_method_static$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -22813,8 +23302,8 @@ const declaration_member_method_static$292$1_attributes = (
 	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
 	return unbuilt('declaration.member.method.static.attributes', value);
 };
-type declaration_member_method_static$292$1_attributes$1$Item = _I7;
-const declaration_member_method_static$292$1_attributes$1 = (
+type declaration_member_method_static$292_attributes$1$Item = _I7;
+const declaration_member_method_static$292_attributes$1 = (
 	value: declaration_member_method_static$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -22831,8 +23320,8 @@ const declaration_member_method_static$292$1_attributes$1 = (
 	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
 	return unbuilt('declaration.member.method.static.attributes', value);
 };
-type declaration_member_method_static$292$1_dimensions$Item = _I18;
-const declaration_member_method_static$292$1_dimensions = (
+type declaration_member_method_static$292_dimensions$Item = _I18;
+const declaration_member_method_static$292_dimensions = (
 	value: declaration_member_method_static$Slots['dimensions']
 ) => {
 	if (typeof value === 'string') {
@@ -22847,8 +23336,8 @@ const declaration_member_method_static$292$1_dimensions = (
 	}
 	return type_element_dimension$311(value);
 };
-type declaration_member_method_static$292$1_extern$Item = _I19;
-const declaration_member_method_static$292$1_extern = (value: declaration_member_method_static$292$1_extern$Item) => {
+type declaration_member_method_static$292_extern$Item = _I19;
+const declaration_member_method_static$292_extern = (value: declaration_member_method_static$292_extern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'native':
@@ -22866,8 +23355,8 @@ const declaration_member_method_static$292$1_extern = (value: declaration_member
 	}
 	throw new Error('declaration.member.method.static.extern takes no structure');
 };
-type declaration_member_method_static$292$1_name$Item = _I0;
-const declaration_member_method_static$292$1_name = (value: declaration_member_method_static$292$1_name$Item) => {
+type declaration_member_method_static$292_name$Item = _I0;
+const declaration_member_method_static$292_name = (value: declaration_member_method_static$292_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
@@ -22887,8 +23376,8 @@ const declaration_member_method_static$292$1_name = (value: declaration_member_m
 			return unbuilt('declaration.member.method.static.name', value);
 	}
 };
-type declaration_member_method_static$292$1_parameters$Item = _I12;
-const declaration_member_method_static$292$1_parameters = (
+type declaration_member_method_static$292_parameters$Item = _I12;
+const declaration_member_method_static$292_parameters = (
 	value: declaration_member_method_static$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -22918,8 +23407,8 @@ const declaration_member_method_static$292$1_parameters = (
 			return unbuilt('declaration.member.method.static.parameters', value);
 	}
 };
-type declaration_member_method_static$292$1_parameters$1$Item = _I12;
-const declaration_member_method_static$292$1_parameters$1 = (
+type declaration_member_method_static$292_parameters$1$Item = _I12;
+const declaration_member_method_static$292_parameters$1 = (
 	value: declaration_member_method_static$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -22949,8 +23438,8 @@ const declaration_member_method_static$292$1_parameters$1 = (
 			return unbuilt('declaration.member.method.static.parameters', value);
 	}
 };
-type declaration_member_method_static$292$1_receiver$Item = _I13;
-const declaration_member_method_static$292$1_receiver = (value: declaration_member_method_static$Slots['receiver']) => {
+type declaration_member_method_static$292_receiver$Item = _I13;
+const declaration_member_method_static$292_receiver = (value: declaration_member_method_static$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.static.receiver', value);
 	}
@@ -22963,8 +23452,8 @@ const declaration_member_method_static$292$1_receiver = (value: declaration_memb
 	}
 	return declaration_parameter_receiver$288(value);
 };
-type declaration_member_method_static$292$1_returnType$Item = _I20;
-const declaration_member_method_static$292$1_returnType = (
+type declaration_member_method_static$292_returnType$Item = _I20;
+const declaration_member_method_static$292_returnType = (
 	value: declaration_member_method_static$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
@@ -23021,8 +23510,8 @@ const declaration_member_method_static$292$1_returnType = (
 			return unbuilt('declaration.member.method.static.returnType', value);
 	}
 };
-type declaration_member_method_static$292$1_statements$Item = _I6;
-const declaration_member_method_static$292$1_statements = (
+type declaration_member_method_static$292_statements$Item = _I6;
+const declaration_member_method_static$292_statements = (
 	value: declaration_member_method_static$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -23259,325 +23748,6 @@ const declaration_member_method_static$292$1_statements = (
 			return unbuilt('declaration.member.method.static.statements', value);
 	}
 };
-type declaration_member_method_static$292$1_thrown$item$Item = _I15;
-const declaration_member_method_static$292$1_thrown$item = (
-	value: declaration_member_method_static$Slots['thrown']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.static.thrown', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
-			return value;
-		return unseated('declaration.member.method.static.thrown', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'attributed':
-		case 'type.element.attributed':
-			return type_element_attributed$278(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.static.thrown', value);
-	}
-};
-type declaration_member_method_static$292$1_typeParameters$Item = _I16;
-const declaration_member_method_static$292$1_typeParameters = (
-	value: declaration_member_method_static$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.static.typeParameters', value);
-	}
-	return b.typeParameters(declaration_type_parameter$249(value));
-};
-type declaration_member_method_static$292$1_typeParameters$item$Item = _I16;
-const declaration_member_method_static$292$1_typeParameters$item = (
-	value: declaration_member_method_static$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.static.typeParameters', value);
-	}
-	return declaration_type_parameter$249(value);
-};
-type declaration_member_method_static$292_attributes$Item = _I7;
-const declaration_member_method_static$292_attributes = (
-	value: declaration_member_method_static$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.static.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.static.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.static.attributes', value);
-};
-type declaration_member_method_static$292_attributes$1$Item = _I7;
-const declaration_member_method_static$292_attributes$1 = (
-	value: declaration_member_method_static$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.static.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.static.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.static.attributes', value);
-};
-type declaration_member_method_static$292_dimensions$Item = _I18;
-const declaration_member_method_static$292_dimensions = (
-	value: declaration_member_method_static$Slots['dimensions']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.dimensions', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.static.dimensions', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [311])) return value;
-		return unseated('declaration.member.method.static.dimensions', value);
-	}
-	return type_element_dimension$311(value);
-};
-type declaration_member_method_static$292_extern$Item = _I19;
-const declaration_member_method_static$292_extern = (value: declaration_member_method_static$292_extern$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'native':
-				return 132;
-			default:
-				return untexted('declaration.member.method.static.extern', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.static.extern', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [132])) return value;
-		return unseated('declaration.member.method.static.extern', value);
-	}
-	throw new Error('declaration.member.method.static.extern takes no structure');
-};
-type declaration_member_method_static$292_name$Item = _I0;
-const declaration_member_method_static$292_name = (value: declaration_member_method_static$292_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.static.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.static.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
-		default:
-			return unbuilt('declaration.member.method.static.name', value);
-	}
-};
-type declaration_member_method_static$292_parameters$Item = _I12;
-const declaration_member_method_static$292_parameters = (
-	value: declaration_member_method_static$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.static.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.static.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.static.parameters', value);
-	}
-};
-type declaration_member_method_static$292_parameters$1$Item = _I12;
-const declaration_member_method_static$292_parameters$1 = (
-	value: declaration_member_method_static$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.static.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.static.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.static.parameters', value);
-	}
-};
-type declaration_member_method_static$292_receiver$Item = _I13;
-const declaration_member_method_static$292_receiver = (value: declaration_member_method_static$Slots['receiver']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.receiver', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.static.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [288])) return value;
-		return unseated('declaration.member.method.static.receiver', value);
-	}
-	return declaration_parameter_receiver$288(value);
-};
-type declaration_member_method_static$292_returnType$Item = _I20;
-const declaration_member_method_static$292_returnType = (
-	value: declaration_member_method_static$Slots['returnType']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			case 'void':
-				return 111;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
-					if (value === 'void') return 111;
-					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-				}
-				if (value === 'void') return 111;
-				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.static.returnType', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
-		return unseated('declaration.member.method.static.returnType', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return statesOnly(value, 'void')
-				? 111
-				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.static.returnType', value);
-	}
-};
 type declaration_member_method_static$292_thrown$item$Item = _I15;
 const declaration_member_method_static$292_thrown$item = (value: declaration_member_method_static$Slots['thrown']) => {
 	if (typeof value === 'string') {
@@ -23666,602 +23836,6 @@ const declaration_member_method_static$292_typeParameters$item = (
 	if (isNode(value)) {
 		if (seated(value, [249])) return value;
 		return unseated('declaration.member.method.static.typeParameters', value);
-	}
-	return declaration_type_parameter$249(value);
-};
-type declaration_member_method_static_private$292$1_attributes$Item = _I7;
-const declaration_member_method_static_private$292$1_attributes = (
-	value: declaration_member_method_static_private$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.attributes',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.static.private.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.static.private.attributes', value);
-};
-type declaration_member_method_static_private$292$1_attributes$1$Item = _I7;
-const declaration_member_method_static_private$292$1_attributes$1 = (
-	value: declaration_member_method_static_private$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.attributes',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.static.private.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.static.private.attributes', value);
-};
-type declaration_member_method_static_private$292$1_dimensions$Item = _I18;
-const declaration_member_method_static_private$292$1_dimensions = (
-	value: declaration_member_method_static_private$Slots['dimensions']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.dimensions', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.dimensions',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [311])) return value;
-		return unseated('declaration.member.method.static.private.dimensions', value);
-	}
-	return type_element_dimension$311(value);
-};
-type declaration_member_method_static_private$292$1_extern$Item = _I19;
-const declaration_member_method_static_private$292$1_extern = (
-	value: declaration_member_method_static_private$292$1_extern$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'native':
-				return 132;
-			default:
-				return untexted('declaration.member.method.static.private.extern', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.extern',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [132])) return value;
-		return unseated('declaration.member.method.static.private.extern', value);
-	}
-	throw new Error('declaration.member.method.static.private.extern takes no structure');
-};
-type declaration_member_method_static_private$292$1_name$Item = _I0;
-const declaration_member_method_static_private$292$1_name = (
-	value: declaration_member_method_static_private$292$1_name$Item
-) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.name',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.static.private.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
-		default:
-			return unbuilt('declaration.member.method.static.private.name', value);
-	}
-};
-type declaration_member_method_static_private$292$1_parameters$Item = _I12;
-const declaration_member_method_static_private$292$1_parameters = (
-	value: declaration_member_method_static_private$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.parameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.static.private.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.static.private.parameters', value);
-	}
-};
-type declaration_member_method_static_private$292$1_parameters$1$Item = _I12;
-const declaration_member_method_static_private$292$1_parameters$1 = (
-	value: declaration_member_method_static_private$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.parameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.static.private.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.static.private.parameters', value);
-	}
-};
-type declaration_member_method_static_private$292$1_receiver$Item = _I13;
-const declaration_member_method_static_private$292$1_receiver = (
-	value: declaration_member_method_static_private$Slots['receiver']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.receiver', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.receiver',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [288])) return value;
-		return unseated('declaration.member.method.static.private.receiver', value);
-	}
-	return declaration_parameter_receiver$288(value);
-};
-type declaration_member_method_static_private$292$1_returnType$Item = _I20;
-const declaration_member_method_static_private$292$1_returnType = (
-	value: declaration_member_method_static_private$Slots['returnType']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			case 'void':
-				return 111;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
-					if (value === 'void') return 111;
-					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-				}
-				if (value === 'void') return 111;
-				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.returnType',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
-		return unseated('declaration.member.method.static.private.returnType', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return statesOnly(value, 'void')
-				? 111
-				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.static.private.returnType', value);
-	}
-};
-type declaration_member_method_static_private$292$1_statements$Item = _I6;
-const declaration_member_method_static_private$292$1_statements = (
-	value: declaration_member_method_static_private$Slots['statements']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case ';':
-				return 301;
-			default:
-				return untexted('declaration.member.method.static.private.statements', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.statements',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					198, 199, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 215, 218, 219, 220, 221, 229, 230, 240, 242, 246,
-					263, 264, 268, 291, 301, 328, 329, 334
-				]
-			)
-		)
-			return value;
-		if (seated(value, [165, 172, 183, 300, 330, 331])) return b.expressionStatement(value);
-		if (seated(value, [179, 324])) return b.expressionStatement(b.objectCreationExpression(value));
-		return unseated('declaration.member.method.static.private.statements', value);
-	}
-	switch (value.$path) {
-		case 'module':
-		case 'declaration.module':
-			return declaration_module$230(value);
-		case 'class':
-		case 'declaration.type.class':
-			return declaration_type_class$246(value);
-		case 'class.private':
-		case 'declaration.type.class.private':
-			return declaration_type_class_private$246(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$246(value);
-		case 'class.public':
-		case 'declaration.type.class.public':
-			return declaration_type_class_public$246(value);
-		case 'record':
-		case 'declaration.type.class.record':
-			return declaration_type_class_record$263(value);
-		case 'record.private':
-		case 'declaration.type.class.record.private':
-			return declaration_type_class_record_private$263(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$263(value);
-		case 'record.public':
-		case 'declaration.type.class.record.public':
-			return declaration_type_class_record_public$263(value);
-		case 'enum':
-		case 'declaration.type.enum':
-			return declaration_type_enum$242(value);
-		case 'enum.private':
-		case 'declaration.type.enum.private':
-			return declaration_type_enum_private$242(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$242(value);
-		case 'enum.public':
-		case 'declaration.type.enum.public':
-			return declaration_type_enum_public$242(value);
-		case 'interface':
-		case 'declaration.type.interface':
-			return declaration_type_interface$268(value);
-		case 'annotation':
-		case 'declaration.type.interface.annotation':
-			return declaration_type_interface_annotation$264(value);
-		case 'annotation.private':
-		case 'declaration.type.interface.annotation.private':
-			return declaration_type_interface_annotation_private$264(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$264(value);
-		case 'annotation.public':
-		case 'declaration.type.interface.annotation.public':
-			return declaration_type_interface_annotation_public$264(value);
-		case 'interface.private':
-		case 'declaration.type.interface.private':
-			return declaration_type_interface_private$268(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$268(value);
-		case 'interface.public':
-		case 'declaration.type.interface.public':
-			return declaration_type_interface_public$268(value);
-		case 'variable':
-		case 'declaration.variable':
-			if (
-				value.declarators !== undefined &&
-				value.type !== undefined &&
-				value.dimensions === undefined &&
-				value.name === undefined &&
-				value.value === undefined
-			)
-				return declaration_variable$291(value);
-			return unbuilt('declaration.member.method.static.private.statements', value);
-		case 'constant':
-		case 'declaration.variable.constant':
-			if (
-				value.declarators !== undefined &&
-				value.type !== undefined &&
-				value.dimensions === undefined &&
-				value.name === undefined &&
-				value.value === undefined
-			)
-				return declaration_variable_constant$291(value);
-			return unbuilt('declaration.member.method.static.private.statements', value);
-		case 'assignment':
-		case 'expression.assignment':
-			return b.expressionStatement(expression_assignment$165(value));
-		case 'add':
-		case 'expression.assignment.compound.add':
-			return b.expressionStatement(expression_assignment_compound_add$165(value));
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return b.expressionStatement(expression_assignment_compound_bitwise_and$165(value));
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return b.expressionStatement(expression_assignment_compound_bitwise_or$165(value));
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return b.expressionStatement(expression_assignment_compound_bitwise_xor$165(value));
-		case 'divide':
-		case 'expression.assignment.compound.divide':
-			return b.expressionStatement(expression_assignment_compound_divide$165(value));
-		case 'modulo':
-		case 'expression.assignment.compound.modulo':
-			return b.expressionStatement(expression_assignment_compound_modulo$165(value));
-		case 'multiply':
-		case 'expression.assignment.compound.multiply':
-			return b.expressionStatement(expression_assignment_compound_multiply$165(value));
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return b.expressionStatement(expression_assignment_compound_shift_left$165(value));
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return b.expressionStatement(expression_assignment_compound_shift_right$165(value));
-		case 'shift_right_unsigned':
-		case 'expression.assignment.compound.shift_right_unsigned':
-			return b.expressionStatement(expression_assignment_compound_shift_right_unsigned$165(value));
-		case 'subtract':
-		case 'expression.assignment.compound.subtract':
-			return b.expressionStatement(expression_assignment_compound_subtract$165(value));
-		case 'call':
-		case 'expression.call':
-			return b.expressionStatement(expression_call$183(value));
-		case 'construct':
-		case 'expression.call.construct':
-			if (value.callee !== undefined && value.object === undefined)
-				return b.expressionStatement(b.objectCreationExpression(expression_call_construct$179(value)));
-			return b.expressionStatement(expression_call_construct$324$178(value));
-		case 'member':
-		case 'expression.call.member':
-			return b.expressionStatement(expression_call_member$183(value));
-		case 'decrement':
-		case 'expression.update.decrement':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return b.expressionStatement(expression_update_decrement$331(value));
-			return b.expressionStatement(expression_update_decrement$330(value));
-		case 'increment':
-		case 'expression.update.increment':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return b.expressionStatement(expression_update_increment$331(value));
-			return b.expressionStatement(expression_update_increment$330(value));
-		case 'assert':
-		case 'statement.assert':
-			return statement_assert$202(value);
-		case 'block':
-		case 'statement.block':
-			return statement_block$199(value);
-		case 'break':
-		case 'statement.break':
-			if (value.expression === undefined) return statement_break$204(value);
-			return statement_break$207(value);
-		case 'continue':
-		case 'statement.continue':
-			return statement_continue$205(value);
-		case 'if':
-		case 'statement.if':
-			return statement_if$218(value);
-		case 'import':
-		case 'statement.import':
-			return statement_import$240(value);
-		case 'labeled':
-		case 'statement.labeled':
-			return statement_labeled$201(value);
-		case 'lock':
-		case 'statement.lock':
-			return statement_lock$208(value);
-		case 'counted':
-		case 'statement.loop.counted':
-			if (
-				(value.initializers ?? []).length > 0 &&
-				(value.initializers ?? []).every((item) =>
-					[291].includes(statement_loop_counted$220_initializers$kind(item) ?? -1)
-				)
-			)
-				return statement_loop_counted$220(value);
-			return statement_loop_counted$220$1(value);
-		case 'do_while':
-		case 'statement.loop.do_while':
-			return statement_loop_do_while$203(value);
-		case 'for_each':
-		case 'statement.loop.for_each':
-			return statement_loop_for_each$221(value);
-		case 'while':
-		case 'statement.loop.while':
-			return statement_loop_while$219(value);
-		case 'resource':
-		case 'statement.resource':
-			return statement_resource$215(value);
-		case 'return':
-		case 'statement.return':
-			return statement_return$206(value);
-		case 'switch':
-		case 'statement.switch':
-			return statement_switch$334(value);
-		case 'throw':
-		case 'statement.throw':
-			return statement_throw$209(value);
-		case 'try':
-		case 'statement.try':
-			if (value.finalizer === undefined) return statement_try$328(value);
-			if (value.finalizer !== undefined) return statement_try$329(value);
-			return unbuilt('declaration.member.method.static.private.statements', value);
-		default:
-			return unbuilt('declaration.member.method.static.private.statements', value);
-	}
-};
-type declaration_member_method_static_private$292$1_thrown$item$Item = _I15;
-const declaration_member_method_static_private$292$1_thrown$item = (
-	value: declaration_member_method_static_private$Slots['thrown']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.thrown',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
-			return value;
-		return unseated('declaration.member.method.static.private.thrown', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'attributed':
-		case 'type.element.attributed':
-			return type_element_attributed$278(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.static.private.thrown', value);
-	}
-};
-type declaration_member_method_static_private$292$1_typeParameters$Item = _I16;
-const declaration_member_method_static_private$292$1_typeParameters = (
-	value: declaration_member_method_static_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.static.private.typeParameters', value);
-	}
-	return b.typeParameters(declaration_type_parameter$249(value));
-};
-type declaration_member_method_static_private$292$1_typeParameters$item$Item = _I16;
-const declaration_member_method_static_private$292$1_typeParameters$item = (
-	value: declaration_member_method_static_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.static.private.typeParameters', value);
 	}
 	return declaration_type_parameter$249(value);
 };
@@ -24524,376 +24098,21 @@ const declaration_member_method_static_private$292_returnType = (
 			return unbuilt('declaration.member.method.static.private.returnType', value);
 	}
 };
-type declaration_member_method_static_private$292_thrown$item$Item = _I15;
-const declaration_member_method_static_private$292_thrown$item = (
-	value: declaration_member_method_static_private$Slots['thrown']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.thrown',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
-			return value;
-		return unseated('declaration.member.method.static.private.thrown', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'attributed':
-		case 'type.element.attributed':
-			return type_element_attributed$278(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.static.private.thrown', value);
-	}
-};
-type declaration_member_method_static_private$292_typeParameters$Item = _I16;
-const declaration_member_method_static_private$292_typeParameters = (
-	value: declaration_member_method_static_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.static.private.typeParameters', value);
-	}
-	return b.typeParameters(declaration_type_parameter$249(value));
-};
-type declaration_member_method_static_private$292_typeParameters$item$Item = _I16;
-const declaration_member_method_static_private$292_typeParameters$item = (
-	value: declaration_member_method_static_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.static.private.typeParameters', value);
-	}
-	return declaration_type_parameter$249(value);
-};
-type declaration_member_method_static_protected$292$1_attributes$Item = _I7;
-const declaration_member_method_static_protected$292$1_attributes = (
-	value: declaration_member_method_static_protected$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.attributes',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.static.protected.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.static.protected.attributes', value);
-};
-type declaration_member_method_static_protected$292$1_attributes$1$Item = _I7;
-const declaration_member_method_static_protected$292$1_attributes$1 = (
-	value: declaration_member_method_static_protected$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.attributes',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.static.protected.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.static.protected.attributes', value);
-};
-type declaration_member_method_static_protected$292$1_dimensions$Item = _I18;
-const declaration_member_method_static_protected$292$1_dimensions = (
-	value: declaration_member_method_static_protected$Slots['dimensions']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.dimensions', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.dimensions',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [311])) return value;
-		return unseated('declaration.member.method.static.protected.dimensions', value);
-	}
-	return type_element_dimension$311(value);
-};
-type declaration_member_method_static_protected$292$1_extern$Item = _I19;
-const declaration_member_method_static_protected$292$1_extern = (
-	value: declaration_member_method_static_protected$292$1_extern$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'native':
-				return 132;
-			default:
-				return untexted('declaration.member.method.static.protected.extern', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.extern',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [132])) return value;
-		return unseated('declaration.member.method.static.protected.extern', value);
-	}
-	throw new Error('declaration.member.method.static.protected.extern takes no structure');
-};
-type declaration_member_method_static_protected$292$1_name$Item = _I0;
-const declaration_member_method_static_protected$292$1_name = (
-	value: declaration_member_method_static_protected$292$1_name$Item
-) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.name',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.static.protected.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
-		default:
-			return unbuilt('declaration.member.method.static.protected.name', value);
-	}
-};
-type declaration_member_method_static_protected$292$1_parameters$Item = _I12;
-const declaration_member_method_static_protected$292$1_parameters = (
-	value: declaration_member_method_static_protected$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.parameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.static.protected.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.static.protected.parameters', value);
-	}
-};
-type declaration_member_method_static_protected$292$1_parameters$1$Item = _I12;
-const declaration_member_method_static_protected$292$1_parameters$1 = (
-	value: declaration_member_method_static_protected$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.parameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.static.protected.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.static.protected.parameters', value);
-	}
-};
-type declaration_member_method_static_protected$292$1_receiver$Item = _I13;
-const declaration_member_method_static_protected$292$1_receiver = (
-	value: declaration_member_method_static_protected$Slots['receiver']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.receiver', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.receiver',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [288])) return value;
-		return unseated('declaration.member.method.static.protected.receiver', value);
-	}
-	return declaration_parameter_receiver$288(value);
-};
-type declaration_member_method_static_protected$292$1_returnType$Item = _I20;
-const declaration_member_method_static_protected$292$1_returnType = (
-	value: declaration_member_method_static_protected$Slots['returnType']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			case 'void':
-				return 111;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
-					if (value === 'void') return 111;
-					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-				}
-				if (value === 'void') return 111;
-				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.returnType',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
-		return unseated('declaration.member.method.static.protected.returnType', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return statesOnly(value, 'void')
-				? 111
-				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.static.protected.returnType', value);
-	}
-};
-type declaration_member_method_static_protected$292$1_statements$Item = _I6;
-const declaration_member_method_static_protected$292$1_statements = (
-	value: declaration_member_method_static_protected$Slots['statements']
+type declaration_member_method_static_private$292_statements$Item = _I6;
+const declaration_member_method_static_private$292_statements = (
+	value: declaration_member_method_static_private$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 301;
 			default:
-				return untexted('declaration.member.method.static.protected.statements', value);
+				return untexted('declaration.member.method.static.private.statements', value);
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.statements',
+			'declaration.member.method.static.private.statements',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
@@ -24910,7 +24129,7 @@ const declaration_member_method_static_protected$292$1_statements = (
 			return value;
 		if (seated(value, [165, 172, 183, 300, 330, 331])) return b.expressionStatement(value);
 		if (seated(value, [179, 324])) return b.expressionStatement(b.objectCreationExpression(value));
-		return unseated('declaration.member.method.static.protected.statements', value);
+		return unseated('declaration.member.method.static.private.statements', value);
 	}
 	switch (value.$path) {
 		case 'module':
@@ -24986,7 +24205,7 @@ const declaration_member_method_static_protected$292$1_statements = (
 				value.value === undefined
 			)
 				return declaration_variable$291(value);
-			return unbuilt('declaration.member.method.static.protected.statements', value);
+			return unbuilt('declaration.member.method.static.private.statements', value);
 		case 'constant':
 		case 'declaration.variable.constant':
 			if (
@@ -24997,7 +24216,7 @@ const declaration_member_method_static_protected$292$1_statements = (
 				value.value === undefined
 			)
 				return declaration_variable_constant$291(value);
-			return unbuilt('declaration.member.method.static.protected.statements', value);
+			return unbuilt('declaration.member.method.static.private.statements', value);
 		case 'assignment':
 		case 'expression.assignment':
 			return b.expressionStatement(expression_assignment$165(value));
@@ -25115,14 +24334,14 @@ const declaration_member_method_static_protected$292$1_statements = (
 		case 'statement.try':
 			if (value.finalizer === undefined) return statement_try$328(value);
 			if (value.finalizer !== undefined) return statement_try$329(value);
-			return unbuilt('declaration.member.method.static.protected.statements', value);
+			return unbuilt('declaration.member.method.static.private.statements', value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.statements', value);
+			return unbuilt('declaration.member.method.static.private.statements', value);
 	}
 };
-type declaration_member_method_static_protected$292$1_thrown$item$Item = _I15;
-const declaration_member_method_static_protected$292$1_thrown$item = (
-	value: declaration_member_method_static_protected$Slots['thrown']
+type declaration_member_method_static_private$292_thrown$item$Item = _I15;
+const declaration_member_method_static_private$292_thrown$item = (
+	value: declaration_member_method_static_private$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25150,14 +24369,14 @@ const declaration_member_method_static_protected$292$1_thrown$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.thrown',
+			'declaration.member.method.static.private.thrown',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
 			return value;
-		return unseated('declaration.member.method.static.protected.thrown', value);
+		return unseated('declaration.member.method.static.private.thrown', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -25175,44 +24394,44 @@ const declaration_member_method_static_protected$292$1_thrown$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$280(value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.thrown', value);
+			return unbuilt('declaration.member.method.static.private.thrown', value);
 	}
 };
-type declaration_member_method_static_protected$292$1_typeParameters$Item = _I16;
-const declaration_member_method_static_protected$292$1_typeParameters = (
-	value: declaration_member_method_static_protected$Slots['typeParameters']
+type declaration_member_method_static_private$292_typeParameters$Item = _I16;
+const declaration_member_method_static_private$292_typeParameters = (
+	value: declaration_member_method_static_private$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.typeParameters', value);
+		return untexted('declaration.member.method.static.private.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.typeParameters',
+			'declaration.member.method.static.private.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.static.protected.typeParameters', value);
+		return unseated('declaration.member.method.static.private.typeParameters', value);
 	}
 	return b.typeParameters(declaration_type_parameter$249(value));
 };
-type declaration_member_method_static_protected$292$1_typeParameters$item$Item = _I16;
-const declaration_member_method_static_protected$292$1_typeParameters$item = (
-	value: declaration_member_method_static_protected$Slots['typeParameters']
+type declaration_member_method_static_private$292_typeParameters$item$Item = _I16;
+const declaration_member_method_static_private$292_typeParameters$item = (
+	value: declaration_member_method_static_private$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.typeParameters', value);
+		return untexted('declaration.member.method.static.private.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.typeParameters',
+			'declaration.member.method.static.private.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.static.protected.typeParameters', value);
+		return unseated('declaration.member.method.static.private.typeParameters', value);
 	}
 	return declaration_type_parameter$249(value);
 };
@@ -25475,376 +24694,21 @@ const declaration_member_method_static_protected$292_returnType = (
 			return unbuilt('declaration.member.method.static.protected.returnType', value);
 	}
 };
-type declaration_member_method_static_protected$292_thrown$item$Item = _I15;
-const declaration_member_method_static_protected$292_thrown$item = (
-	value: declaration_member_method_static_protected$Slots['thrown']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-				return b.identifier(admittedWord(value, refusedWords0, 'Throws.types'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.thrown',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
-			return value;
-		return unseated('declaration.member.method.static.protected.thrown', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'attributed':
-		case 'type.element.attributed':
-			return type_element_attributed$278(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.static.protected.thrown', value);
-	}
-};
-type declaration_member_method_static_protected$292_typeParameters$Item = _I16;
-const declaration_member_method_static_protected$292_typeParameters = (
-	value: declaration_member_method_static_protected$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.static.protected.typeParameters', value);
-	}
-	return b.typeParameters(declaration_type_parameter$249(value));
-};
-type declaration_member_method_static_protected$292_typeParameters$item$Item = _I16;
-const declaration_member_method_static_protected$292_typeParameters$item = (
-	value: declaration_member_method_static_protected$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.static.protected.typeParameters', value);
-	}
-	return declaration_type_parameter$249(value);
-};
-type declaration_member_method_static_public$292$1_attributes$Item = _I7;
-const declaration_member_method_static_public$292$1_attributes = (
-	value: declaration_member_method_static_public$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.attributes',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.static.public.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.static.public.attributes', value);
-};
-type declaration_member_method_static_public$292$1_attributes$1$Item = _I7;
-const declaration_member_method_static_public$292$1_attributes$1 = (
-	value: declaration_member_method_static_public$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.attributes',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [223, 224])) return value;
-		return unseated('declaration.member.method.static.public.attributes', value);
-	}
-	if (value.path !== undefined && value.arguments === undefined) return attribute$223(value);
-	if (value.arguments !== undefined && value.path !== undefined) return attribute$224(value);
-	return unbuilt('declaration.member.method.static.public.attributes', value);
-};
-type declaration_member_method_static_public$292$1_dimensions$Item = _I18;
-const declaration_member_method_static_public$292$1_dimensions = (
-	value: declaration_member_method_static_public$Slots['dimensions']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.dimensions', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.dimensions',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [311])) return value;
-		return unseated('declaration.member.method.static.public.dimensions', value);
-	}
-	return type_element_dimension$311(value);
-};
-type declaration_member_method_static_public$292$1_extern$Item = _I19;
-const declaration_member_method_static_public$292$1_extern = (
-	value: declaration_member_method_static_public$292$1_extern$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'native':
-				return 132;
-			default:
-				return untexted('declaration.member.method.static.public.extern', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.extern',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [132])) return value;
-		return unseated('declaration.member.method.static.public.extern', value);
-	}
-	throw new Error('declaration.member.method.static.public.extern takes no structure');
-};
-type declaration_member_method_static_public$292$1_name$Item = _I0;
-const declaration_member_method_static_public$292$1_name = (
-	value: declaration_member_method_static_public$292$1_name$Item
-) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.name',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.static.public.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
-		default:
-			return unbuilt('declaration.member.method.static.public.name', value);
-	}
-};
-type declaration_member_method_static_public$292$1_parameters$Item = _I12;
-const declaration_member_method_static_public$292$1_parameters = (
-	value: declaration_member_method_static_public$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.parameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.static.public.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.static.public.parameters', value);
-	}
-};
-type declaration_member_method_static_public$292$1_parameters$1$Item = _I12;
-const declaration_member_method_static_public$292$1_parameters$1 = (
-	value: declaration_member_method_static_public$Slots['parameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.parameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.parameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [287, 289])) return value;
-		return unseated('declaration.member.method.static.public.parameters', value);
-	}
-	switch (value.$path) {
-		case 'parameter':
-		case 'declaration.parameter':
-			return declaration_parameter$287(value);
-		case 'parameter.constant':
-		case 'declaration.parameter.constant':
-			return declaration_parameter_constant$287(value);
-		case 'variadic':
-		case 'declaration.parameter.variadic':
-			return declaration_parameter_variadic$289(value);
-		case 'variadic.constant':
-		case 'declaration.parameter.variadic.constant':
-			return declaration_parameter_variadic_constant$289(value);
-		default:
-			return unbuilt('declaration.member.method.static.public.parameters', value);
-	}
-};
-type declaration_member_method_static_public$292$1_receiver$Item = _I13;
-const declaration_member_method_static_public$292$1_receiver = (
-	value: declaration_member_method_static_public$Slots['receiver']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.receiver', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.receiver',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [288])) return value;
-		return unseated('declaration.member.method.static.public.receiver', value);
-	}
-	return declaration_parameter_receiver$288(value);
-};
-type declaration_member_method_static_public$292$1_returnType$Item = _I20;
-const declaration_member_method_static_public$292$1_returnType = (
-	value: declaration_member_method_static_public$Slots['returnType']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'boolean':
-				return 110;
-			case 'byte':
-				return 103;
-			case 'char':
-				return 107;
-			case 'double':
-				return 109;
-			case 'float':
-				return 108;
-			case 'int':
-				return 105;
-			case 'long':
-				return 106;
-			case 'short':
-				return 104;
-			case 'void':
-				return 111;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) {
-					if (value === 'void') return 111;
-					return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-				}
-				if (value === 'void') return 111;
-				return b.identifier(admittedWord(value, refusedWords1, 'MethodDeclaration.returnType'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.returnType',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 111, 277, 279, 280, 281, 282, 283])) return value;
-		return unseated('declaration.member.method.static.public.returnType', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return statesOnly(value, 'void')
-				? 111
-				: identifier$1(admittedStructure(value, refusedWords1, 'MethodDeclaration.returnType'));
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$279(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$281(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$280(value);
-		default:
-			return unbuilt('declaration.member.method.static.public.returnType', value);
-	}
-};
-type declaration_member_method_static_public$292$1_statements$Item = _I6;
-const declaration_member_method_static_public$292$1_statements = (
-	value: declaration_member_method_static_public$Slots['statements']
+type declaration_member_method_static_protected$292_statements$Item = _I6;
+const declaration_member_method_static_protected$292_statements = (
+	value: declaration_member_method_static_protected$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 301;
 			default:
-				return untexted('declaration.member.method.static.public.statements', value);
+				return untexted('declaration.member.method.static.protected.statements', value);
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.public.statements',
+			'declaration.member.method.static.protected.statements',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
@@ -25861,7 +24725,7 @@ const declaration_member_method_static_public$292$1_statements = (
 			return value;
 		if (seated(value, [165, 172, 183, 300, 330, 331])) return b.expressionStatement(value);
 		if (seated(value, [179, 324])) return b.expressionStatement(b.objectCreationExpression(value));
-		return unseated('declaration.member.method.static.public.statements', value);
+		return unseated('declaration.member.method.static.protected.statements', value);
 	}
 	switch (value.$path) {
 		case 'module':
@@ -25937,7 +24801,7 @@ const declaration_member_method_static_public$292$1_statements = (
 				value.value === undefined
 			)
 				return declaration_variable$291(value);
-			return unbuilt('declaration.member.method.static.public.statements', value);
+			return unbuilt('declaration.member.method.static.protected.statements', value);
 		case 'constant':
 		case 'declaration.variable.constant':
 			if (
@@ -25948,7 +24812,7 @@ const declaration_member_method_static_public$292$1_statements = (
 				value.value === undefined
 			)
 				return declaration_variable_constant$291(value);
-			return unbuilt('declaration.member.method.static.public.statements', value);
+			return unbuilt('declaration.member.method.static.protected.statements', value);
 		case 'assignment':
 		case 'expression.assignment':
 			return b.expressionStatement(expression_assignment$165(value));
@@ -26066,14 +24930,14 @@ const declaration_member_method_static_public$292$1_statements = (
 		case 'statement.try':
 			if (value.finalizer === undefined) return statement_try$328(value);
 			if (value.finalizer !== undefined) return statement_try$329(value);
-			return unbuilt('declaration.member.method.static.public.statements', value);
+			return unbuilt('declaration.member.method.static.protected.statements', value);
 		default:
-			return unbuilt('declaration.member.method.static.public.statements', value);
+			return unbuilt('declaration.member.method.static.protected.statements', value);
 	}
 };
-type declaration_member_method_static_public$292$1_thrown$item$Item = _I15;
-const declaration_member_method_static_public$292$1_thrown$item = (
-	value: declaration_member_method_static_public$Slots['thrown']
+type declaration_member_method_static_protected$292_thrown$item$Item = _I15;
+const declaration_member_method_static_protected$292_thrown$item = (
+	value: declaration_member_method_static_protected$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -26101,14 +24965,14 @@ const declaration_member_method_static_public$292$1_thrown$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.public.thrown',
+			'declaration.member.method.static.protected.thrown',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 103, 104, 105, 106, 107, 108, 109, 110, 276, 277, 278, 279, 280, 281, 282, 283]))
 			return value;
-		return unseated('declaration.member.method.static.public.thrown', value);
+		return unseated('declaration.member.method.static.protected.thrown', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -26126,44 +24990,44 @@ const declaration_member_method_static_public$292$1_thrown$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$280(value);
 		default:
-			return unbuilt('declaration.member.method.static.public.thrown', value);
+			return unbuilt('declaration.member.method.static.protected.thrown', value);
 	}
 };
-type declaration_member_method_static_public$292$1_typeParameters$Item = _I16;
-const declaration_member_method_static_public$292$1_typeParameters = (
-	value: declaration_member_method_static_public$Slots['typeParameters']
+type declaration_member_method_static_protected$292_typeParameters$Item = _I16;
+const declaration_member_method_static_protected$292_typeParameters = (
+	value: declaration_member_method_static_protected$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.typeParameters', value);
+		return untexted('declaration.member.method.static.protected.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.public.typeParameters',
+			'declaration.member.method.static.protected.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [249])) return b.typeParameters(value);
-		return unseated('declaration.member.method.static.public.typeParameters', value);
+		return unseated('declaration.member.method.static.protected.typeParameters', value);
 	}
 	return b.typeParameters(declaration_type_parameter$249(value));
 };
-type declaration_member_method_static_public$292$1_typeParameters$item$Item = _I16;
-const declaration_member_method_static_public$292$1_typeParameters$item = (
-	value: declaration_member_method_static_public$Slots['typeParameters']
+type declaration_member_method_static_protected$292_typeParameters$item$Item = _I16;
+const declaration_member_method_static_protected$292_typeParameters$item = (
+	value: declaration_member_method_static_protected$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.typeParameters', value);
+		return untexted('declaration.member.method.static.protected.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.public.typeParameters',
+			'declaration.member.method.static.protected.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [249])) return value;
-		return unseated('declaration.member.method.static.public.typeParameters', value);
+		return unseated('declaration.member.method.static.protected.typeParameters', value);
 	}
 	return declaration_type_parameter$249(value);
 };
@@ -26424,6 +25288,247 @@ const declaration_member_method_static_public$292_returnType = (
 			return type_expression_instantiation$280(value);
 		default:
 			return unbuilt('declaration.member.method.static.public.returnType', value);
+	}
+};
+type declaration_member_method_static_public$292_statements$Item = _I6;
+const declaration_member_method_static_public$292_statements = (
+	value: declaration_member_method_static_public$Slots['statements']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case ';':
+				return 301;
+			default:
+				return untexted('declaration.member.method.static.public.statements', value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.static.public.statements',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					198, 199, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 215, 218, 219, 220, 221, 229, 230, 240, 242, 246,
+					263, 264, 268, 291, 301, 328, 329, 334
+				]
+			)
+		)
+			return value;
+		if (seated(value, [165, 172, 183, 300, 330, 331])) return b.expressionStatement(value);
+		if (seated(value, [179, 324])) return b.expressionStatement(b.objectCreationExpression(value));
+		return unseated('declaration.member.method.static.public.statements', value);
+	}
+	switch (value.$path) {
+		case 'module':
+		case 'declaration.module':
+			return declaration_module$230(value);
+		case 'class':
+		case 'declaration.type.class':
+			return declaration_type_class$246(value);
+		case 'class.private':
+		case 'declaration.type.class.private':
+			return declaration_type_class_private$246(value);
+		case 'class.protected':
+		case 'declaration.type.class.protected':
+			return declaration_type_class_protected$246(value);
+		case 'class.public':
+		case 'declaration.type.class.public':
+			return declaration_type_class_public$246(value);
+		case 'record':
+		case 'declaration.type.class.record':
+			return declaration_type_class_record$263(value);
+		case 'record.private':
+		case 'declaration.type.class.record.private':
+			return declaration_type_class_record_private$263(value);
+		case 'record.protected':
+		case 'declaration.type.class.record.protected':
+			return declaration_type_class_record_protected$263(value);
+		case 'record.public':
+		case 'declaration.type.class.record.public':
+			return declaration_type_class_record_public$263(value);
+		case 'enum':
+		case 'declaration.type.enum':
+			return declaration_type_enum$242(value);
+		case 'enum.private':
+		case 'declaration.type.enum.private':
+			return declaration_type_enum_private$242(value);
+		case 'enum.protected':
+		case 'declaration.type.enum.protected':
+			return declaration_type_enum_protected$242(value);
+		case 'enum.public':
+		case 'declaration.type.enum.public':
+			return declaration_type_enum_public$242(value);
+		case 'interface':
+		case 'declaration.type.interface':
+			return declaration_type_interface$268(value);
+		case 'annotation':
+		case 'declaration.type.interface.annotation':
+			return declaration_type_interface_annotation$264(value);
+		case 'annotation.private':
+		case 'declaration.type.interface.annotation.private':
+			return declaration_type_interface_annotation_private$264(value);
+		case 'annotation.protected':
+		case 'declaration.type.interface.annotation.protected':
+			return declaration_type_interface_annotation_protected$264(value);
+		case 'annotation.public':
+		case 'declaration.type.interface.annotation.public':
+			return declaration_type_interface_annotation_public$264(value);
+		case 'interface.private':
+		case 'declaration.type.interface.private':
+			return declaration_type_interface_private$268(value);
+		case 'interface.protected':
+		case 'declaration.type.interface.protected':
+			return declaration_type_interface_protected$268(value);
+		case 'interface.public':
+		case 'declaration.type.interface.public':
+			return declaration_type_interface_public$268(value);
+		case 'variable':
+		case 'declaration.variable':
+			if (
+				value.declarators !== undefined &&
+				value.type !== undefined &&
+				value.dimensions === undefined &&
+				value.name === undefined &&
+				value.value === undefined
+			)
+				return declaration_variable$291(value);
+			return unbuilt('declaration.member.method.static.public.statements', value);
+		case 'constant':
+		case 'declaration.variable.constant':
+			if (
+				value.declarators !== undefined &&
+				value.type !== undefined &&
+				value.dimensions === undefined &&
+				value.name === undefined &&
+				value.value === undefined
+			)
+				return declaration_variable_constant$291(value);
+			return unbuilt('declaration.member.method.static.public.statements', value);
+		case 'assignment':
+		case 'expression.assignment':
+			return b.expressionStatement(expression_assignment$165(value));
+		case 'add':
+		case 'expression.assignment.compound.add':
+			return b.expressionStatement(expression_assignment_compound_add$165(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.expressionStatement(expression_assignment_compound_bitwise_and$165(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.expressionStatement(expression_assignment_compound_bitwise_or$165(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.expressionStatement(expression_assignment_compound_bitwise_xor$165(value));
+		case 'divide':
+		case 'expression.assignment.compound.divide':
+			return b.expressionStatement(expression_assignment_compound_divide$165(value));
+		case 'modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.expressionStatement(expression_assignment_compound_modulo$165(value));
+		case 'multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.expressionStatement(expression_assignment_compound_multiply$165(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.expressionStatement(expression_assignment_compound_shift_left$165(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.expressionStatement(expression_assignment_compound_shift_right$165(value));
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return b.expressionStatement(expression_assignment_compound_shift_right_unsigned$165(value));
+		case 'subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.expressionStatement(expression_assignment_compound_subtract$165(value));
+		case 'call':
+		case 'expression.call':
+			return b.expressionStatement(expression_call$183(value));
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.callee !== undefined && value.object === undefined)
+				return b.expressionStatement(b.objectCreationExpression(expression_call_construct$179(value)));
+			return b.expressionStatement(expression_call_construct$324$178(value));
+		case 'member':
+		case 'expression.call.member':
+			return b.expressionStatement(expression_call_member$183(value));
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.expressionStatement(expression_update_decrement$331(value));
+			return b.expressionStatement(expression_update_decrement$330(value));
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.expressionStatement(expression_update_increment$331(value));
+			return b.expressionStatement(expression_update_increment$330(value));
+		case 'assert':
+		case 'statement.assert':
+			return statement_assert$202(value);
+		case 'block':
+		case 'statement.block':
+			return statement_block$199(value);
+		case 'break':
+		case 'statement.break':
+			if (value.expression === undefined) return statement_break$204(value);
+			return statement_break$207(value);
+		case 'continue':
+		case 'statement.continue':
+			return statement_continue$205(value);
+		case 'if':
+		case 'statement.if':
+			return statement_if$218(value);
+		case 'import':
+		case 'statement.import':
+			return statement_import$240(value);
+		case 'labeled':
+		case 'statement.labeled':
+			return statement_labeled$201(value);
+		case 'lock':
+		case 'statement.lock':
+			return statement_lock$208(value);
+		case 'counted':
+		case 'statement.loop.counted':
+			if (
+				(value.initializers ?? []).length > 0 &&
+				(value.initializers ?? []).every((item) =>
+					[291].includes(statement_loop_counted$220_initializers$kind(item) ?? -1)
+				)
+			)
+				return statement_loop_counted$220(value);
+			return statement_loop_counted$220$1(value);
+		case 'do_while':
+		case 'statement.loop.do_while':
+			return statement_loop_do_while$203(value);
+		case 'for_each':
+		case 'statement.loop.for_each':
+			return statement_loop_for_each$221(value);
+		case 'while':
+		case 'statement.loop.while':
+			return statement_loop_while$219(value);
+		case 'resource':
+		case 'statement.resource':
+			return statement_resource$215(value);
+		case 'return':
+		case 'statement.return':
+			return statement_return$206(value);
+		case 'switch':
+		case 'statement.switch':
+			return statement_switch$334(value);
+		case 'throw':
+		case 'statement.throw':
+			return statement_throw$209(value);
+		case 'try':
+		case 'statement.try':
+			if (value.finalizer === undefined) return statement_try$328(value);
+			if (value.finalizer !== undefined) return statement_try$329(value);
+			return unbuilt('declaration.member.method.static.public.statements', value);
+		default:
+			return unbuilt('declaration.member.method.static.public.statements', value);
 	}
 };
 type declaration_member_method_static_public$292_thrown$item$Item = _I15;
@@ -27543,44 +26648,16 @@ const declaration_type_class$246_members$item = (value: declaration_type_class$S
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -27593,52 +26670,39 @@ const declaration_type_class$246_members$item = (value: declaration_type_class$S
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -27991,44 +27055,16 @@ const declaration_type_class_private$246_members$item = (value: declaration_type
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -28041,52 +27077,39 @@ const declaration_type_class_private$246_members$item = (value: declaration_type
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -28455,44 +27478,16 @@ const declaration_type_class_protected$246_members$item = (
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -28505,52 +27500,39 @@ const declaration_type_class_protected$246_members$item = (
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -28915,44 +27897,16 @@ const declaration_type_class_public$246_members$item = (value: declaration_type_
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -28965,52 +27919,39 @@ const declaration_type_class_public$246_members$item = (value: declaration_type_
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -29322,44 +28263,16 @@ const declaration_type_class_record$263_members$item = (value: declaration_type_
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -29372,52 +28285,39 @@ const declaration_type_class_record$263_members$item = (value: declaration_type_
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -29716,44 +28616,16 @@ const declaration_type_class_record_private$263_members$item = (
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -29766,52 +28638,39 @@ const declaration_type_class_record_private$263_members$item = (
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -30115,44 +28974,16 @@ const declaration_type_class_record_protected$263_members$item = (
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -30165,52 +28996,39 @@ const declaration_type_class_record_protected$263_members$item = (
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -30519,44 +29337,16 @@ const declaration_type_class_record_public$263_members$item = (
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -30569,52 +29359,39 @@ const declaration_type_class_record_public$263_members$item = (
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -30923,22 +29700,37 @@ const declaration_type_enum$242_members = (value: declaration_type_enum$Slots['m
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return unbuilt('declaration.type.enum.members', value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return unbuilt('declaration.type.enum.members', value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return unbuilt('declaration.type.enum.members', value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return unbuilt('declaration.type.enum.members', value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return unbuilt('declaration.type.enum.members', value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return unbuilt('declaration.type.enum.members', value);
+		case 'method.static':
 		case 'declaration.member.method.static':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'static.private':
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'static.protected':
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'static.public':
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'static_block':
@@ -31070,44 +29862,16 @@ const declaration_type_enum$242_members$1 = (value: declaration_type_enum$Slots[
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -31120,52 +29884,39 @@ const declaration_type_enum$242_members$1 = (value: declaration_type_enum$Slots[
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -31404,22 +30155,37 @@ const declaration_type_enum_private$242_members = (value: declaration_type_enum_
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return unbuilt('declaration.type.enum.private.members', value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return unbuilt('declaration.type.enum.private.members', value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return unbuilt('declaration.type.enum.private.members', value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return unbuilt('declaration.type.enum.private.members', value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return unbuilt('declaration.type.enum.private.members', value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return unbuilt('declaration.type.enum.private.members', value);
+		case 'method.static':
 		case 'declaration.member.method.static':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'static.private':
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'static.protected':
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'static.public':
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'static_block':
@@ -31551,44 +30317,16 @@ const declaration_type_enum_private$242_members$1 = (value: declaration_type_enu
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -31601,52 +30339,39 @@ const declaration_type_enum_private$242_members$1 = (value: declaration_type_enu
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -31885,22 +30610,37 @@ const declaration_type_enum_protected$242_members = (value: declaration_type_enu
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return unbuilt('declaration.type.enum.protected.members', value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return unbuilt('declaration.type.enum.protected.members', value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return unbuilt('declaration.type.enum.protected.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return unbuilt('declaration.type.enum.protected.members', value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return unbuilt('declaration.type.enum.protected.members', value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return unbuilt('declaration.type.enum.protected.members', value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return unbuilt('declaration.type.enum.protected.members', value);
+		case 'method.static':
 		case 'declaration.member.method.static':
 			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'static.private':
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'static.protected':
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
 			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'static.public':
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return unbuilt('declaration.type.enum.protected.members', value);
 		case 'static_block':
@@ -32032,44 +30772,16 @@ const declaration_type_enum_protected$242_members$1 = (value: declaration_type_e
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -32082,52 +30794,39 @@ const declaration_type_enum_protected$242_members$1 = (value: declaration_type_e
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -32364,22 +31063,37 @@ const declaration_type_enum_public$242_members = (value: declaration_type_enum_p
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return unbuilt('declaration.type.enum.public.members', value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return unbuilt('declaration.type.enum.public.members', value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return unbuilt('declaration.type.enum.public.members', value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return unbuilt('declaration.type.enum.public.members', value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return unbuilt('declaration.type.enum.public.members', value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return unbuilt('declaration.type.enum.public.members', value);
+		case 'method.static':
 		case 'declaration.member.method.static':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'static.private':
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'static.protected':
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'static.public':
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'static_block':
@@ -32511,44 +31225,16 @@ const declaration_type_enum_public$242_members$1 = (value: declaration_type_enum
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -32561,52 +31247,39 @@ const declaration_type_enum_public$242_members$1 = (value: declaration_type_enum
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -32793,44 +31466,16 @@ const declaration_type_interface$268_members$item = (value: declaration_type_int
 			return declaration_constant_public$271(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -32843,52 +31488,39 @@ const declaration_type_interface$268_members$item = (value: declaration_type_int
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'class':
 		case 'declaration.type.class':
 			return declaration_type_class$246(value);
@@ -33702,44 +32334,16 @@ const declaration_type_interface_private$268_members$item = (
 			return declaration_constant_public$271(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -33752,52 +32356,39 @@ const declaration_type_interface_private$268_members$item = (
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'class':
 		case 'declaration.type.class':
 			return declaration_type_class$246(value);
@@ -34070,44 +32661,16 @@ const declaration_type_interface_protected$268_members$item = (
 			return declaration_constant_public$271(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -34120,52 +32683,39 @@ const declaration_type_interface_protected$268_members$item = (
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'class':
 		case 'declaration.type.class':
 			return declaration_type_class$246(value);
@@ -34432,44 +32982,16 @@ const declaration_type_interface_public$268_members$item = (
 			return declaration_constant_public$271(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -34482,52 +33004,39 @@ const declaration_type_interface_public$268_members$item = (
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'class':
 		case 'declaration.type.class':
 			return declaration_type_class$246(value);
@@ -51327,44 +49836,16 @@ const expression_call_construct$179_members = (value: expression_call_construct$
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -51377,52 +49858,39 @@ const expression_call_construct$179_members = (value: expression_call_construct$
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -51923,44 +50391,16 @@ const expression_call_construct$324$178_members = (value: expression_call_constr
 			return declaration_member_field_public$262(value);
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -51973,52 +50413,39 @@ const expression_call_construct$324$178_members = (value: expression_call_constr
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'static_block':
 		case 'declaration.member.static_block':
 			return declaration_member_static_block$256(value);
@@ -60166,44 +58593,16 @@ const file$153_statements = (value: file$Slots['statements']) => {
 	switch (value.$path) {
 		case 'method':
 		case 'declaration.member.method':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method$292(value);
-			return declaration_member_method$292$1(value);
+			return declaration_member_method$292(value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_private$292(value);
-			return declaration_member_method_private$292$1(value);
+			return declaration_member_method_private$292(value);
 		case 'method.protected':
 		case 'declaration.member.method.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_protected$292(value);
-			return declaration_member_method_protected$292$1(value);
+			return declaration_member_method_protected$292(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_public$292(value);
-			return declaration_member_method_public$292$1(value);
+			return declaration_member_method_public$292(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$292(value);
@@ -60216,52 +58615,39 @@ const file$153_statements = (value: file$Slots['statements']) => {
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$292(value);
+		case 'signature.private':
+		case 'declaration.member.method.signature.private':
+			return declaration_member_method_signature_private$292(value);
 		case 'signature.protected':
 		case 'declaration.member.method.signature.protected':
 			return declaration_member_method_signature_protected$292(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$292(value);
-		case 'static':
+		case 'signature.static':
+		case 'declaration.member.method.signature.static':
+			return declaration_member_method_signature_static$292(value);
+		case 'signature.static.private':
+		case 'declaration.member.method.signature.static.private':
+			return declaration_member_method_signature_static_private$292(value);
+		case 'signature.static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return declaration_member_method_signature_static_protected$292(value);
+		case 'signature.static.public':
+		case 'declaration.member.method.signature.static.public':
+			return declaration_member_method_signature_static_public$292(value);
+		case 'method.static':
 		case 'declaration.member.method.static':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static$292(value);
-			return declaration_member_method_static$292$1(value);
-		case 'static.private':
+			return declaration_member_method_static$292(value);
+		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_private$292(value);
-			return declaration_member_method_static_private$292$1(value);
-		case 'static.protected':
+			return declaration_member_method_static_private$292(value);
+		case 'method.static.protected':
 		case 'declaration.member.method.static.protected':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_protected$292(value);
-			return declaration_member_method_static_protected$292$1(value);
-		case 'static.public':
+			return declaration_member_method_static_protected$292(value);
+		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			if (
-				value.extern !== undefined &&
-				value.name !== undefined &&
-				value.returnType !== undefined &&
-				value.statements === undefined
-			)
-				return declaration_member_method_static_public$292(value);
-			return declaration_member_method_static_public$292$1(value);
+			return declaration_member_method_static_public$292(value);
 		case 'module':
 		case 'declaration.module':
 			return declaration_module$230(value);
@@ -68562,10 +66948,7 @@ const clause_case_switch$190 = (
 				statements: (input.statements ?? []).map(clause_case_switch$190_statements)
 			});
 	}
-	if (
-		((input.labels ?? []).length === 0 || input.labels !== undefined) &&
-		(input.guard === undefined || input.labels !== undefined)
-	)
+	if (input.guard === undefined || input.labels !== undefined)
 		return b.switchBlockStatementGroup({
 			statements: (input.statements ?? []).map(clause_case_switch$190_statements),
 			switchLabel: b.caseLabel({
@@ -68628,11 +67011,7 @@ const clause_case_switch_rule$302 = (
 							)
 			});
 	}
-	if (
-		input.body === undefined &&
-		((input.labels ?? []).length === 0 || input.labels !== undefined) &&
-		(input.guard === undefined || input.labels !== undefined)
-	) {
+	if (input.body === undefined && (input.guard === undefined || input.labels !== undefined)) {
 		const statements$only = clause_case_switch_rule$302_statements$only(input.statements);
 		if (statements$only !== undefined)
 			return b.switchExpressionRule({
@@ -68651,11 +67030,7 @@ const clause_case_switch_rule$302 = (
 				})
 			});
 	}
-	if (
-		(input.statements ?? []).length === 0 &&
-		((input.labels ?? []).length === 0 || input.labels !== undefined) &&
-		(input.guard === undefined || input.labels !== undefined)
-	)
+	if ((input.statements ?? []).length === 0 && (input.guard === undefined || input.labels !== undefined))
 		return b.switchExpressionRule({
 			body:
 				input.body === undefined
@@ -68674,11 +67049,7 @@ const clause_case_switch_rule$302 = (
 				guard: input.guard === undefined ? undefined : b.guard(clause_case_switch_rule$302_guard(input.guard))
 			})
 		});
-	if (
-		input.body === undefined &&
-		((input.labels ?? []).length === 0 || input.labels !== undefined) &&
-		(input.guard === undefined || input.labels !== undefined)
-	)
+	if (input.body === undefined && (input.guard === undefined || input.labels !== undefined))
 		return b.switchExpressionRule({
 			switchLabel: b.caseLabel({
 				labels: atLeast(
@@ -68736,10 +67107,7 @@ const clause_case_switch_rule$303 = (
 							)
 			});
 	}
-	if (
-		((input.labels ?? []).length === 0 || input.labels !== undefined) &&
-		(input.guard === undefined || input.labels !== undefined)
-	) {
+	if (input.guard === undefined || input.labels !== undefined) {
 		const statements$only = clause_case_switch_rule$303_statements$only(input.statements);
 		if (statements$only !== undefined)
 			return b.switchStatementRule({
@@ -68758,10 +67126,7 @@ const clause_case_switch_rule$303 = (
 				})
 			});
 	}
-	if (
-		((input.labels ?? []).length === 0 || input.labels !== undefined) &&
-		(input.guard === undefined || input.labels !== undefined)
-	)
+	if (input.guard === undefined || input.labels !== undefined)
 		return b.switchStatementRule({
 			switchLabel: b.caseLabel({
 				labels: atLeast(
@@ -69839,151 +68204,6 @@ const declaration_member_method$292 = (
 			'receiver',
 			'returnType',
 			'split',
-			'thrown',
-			'typeParameters'
-		],
-		['default', 'final', 'strictfp', 'synchronized']
-	);
-	const attributes$divided = dividedAt('declaration.member.method.split', input.attributes ?? [], input.split);
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
-	const thrown$first = (input.thrown ?? [])[0];
-	const thrown$rest = (input.thrown ?? []).slice(1);
-	const parameters$first = (input.parameters ?? [])[0];
-	const parameters$rest = (input.parameters ?? []).slice(1);
-	const dimensions$first = (input.dimensions ?? [])[0];
-	const dimensions$rest = (input.dimensions ?? []).slice(1);
-	if (input.receiver === undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method$292_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method$292_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method$292_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method$292_attributes),
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.extern')
-						: declaration_member_method$292_extern(input.extern)
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.returnType')
-					: declaration_member_method$292_returnType(input.returnType),
-			name: declaration_member_method$292_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method$292_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method$292_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method$292_attributes$1),
-			parameters: b.formalParameters(
-				parameters$first === undefined
-					? undefined
-					: b.formalParametersElements(
-							declaration_member_method$292_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method$292_parameters)
-						)
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method$292_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method$292_dimensions)
-						)
-		});
-	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method$292_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method$292_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method$292_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method$292_attributes),
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.extern')
-						: declaration_member_method$292_extern(input.extern)
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.returnType')
-					: declaration_member_method$292_returnType(input.returnType),
-			name: declaration_member_method$292_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method$292_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method$292_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method$292_attributes$1),
-			parameters: b.formalParameters(
-				input.receiver === undefined
-					? undefined
-					: b.formalParametersElementsReceiver({
-							formalParametersElementsReceiverGroup:
-								parameters$first === undefined
-									? undefined
-									: [
-											b.formalParametersElements(
-												declaration_member_method$292_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method$292_parameters$1)
-											)
-										],
-							receiver: declaration_member_method$292_receiver(input.receiver)
-						})
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method$292_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method$292_dimensions)
-						)
-		});
-	throw noFormBuildsError('java', 'declaration.member.method', input, []);
-};
-const declaration_member_method$292$1 = (
-	input: ArmInput<PathInput<JavaMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld(
-		'declaration.member.method',
-		input,
-		[
-			'attributes',
-			'dimensions',
-			'extern',
-			'name',
-			'parameters',
-			'receiver',
-			'returnType',
-			'split',
 			'statements',
 			'thrown',
 			'typeParameters'
@@ -70007,12 +68227,12 @@ const declaration_member_method$292$1 = (
 				? typeParameters$first === undefined
 					? undefined
 					: b.typeParameters(
-							declaration_member_method$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method$292$1_typeParameters$item)
+							declaration_member_method$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method$292_typeParameters$item)
 						)
 				: input.typeParameters === undefined
 					? undefined
-					: declaration_member_method$292$1_typeParameters(input.typeParameters),
+					: declaration_member_method$292_typeParameters(input.typeParameters),
 			modifiers:
 				attributes$leading$first === undefined &&
 				input.extern === undefined &&
@@ -70026,48 +68246,48 @@ const declaration_member_method$292$1 = (
 								...(attributes$leading$first === undefined
 									? []
 									: [
-											declaration_member_method$292$1_attributes(attributes$leading$first),
-											...attributes$leading$rest.map(declaration_member_method$292$1_attributes)
+											declaration_member_method$292_attributes(attributes$leading$first),
+											...attributes$leading$rest.map(declaration_member_method$292_attributes)
 										]),
 								...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
 								...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 								...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 								...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-								...(input.extern === undefined ? [] : [declaration_member_method$292$1_extern(input.extern)])
+								...(input.extern === undefined ? [] : [declaration_member_method$292_extern(input.extern)])
 							])
 						),
 			returnType:
 				input.returnType === undefined
 					? missing('declaration.member.method.returnType')
-					: declaration_member_method$292$1_returnType(input.returnType),
-			name: declaration_member_method$292$1_name(input.name),
+					: declaration_member_method$292_returnType(input.returnType),
+			name: declaration_member_method$292_name(input.name),
 			thrown:
 				thrown$first === undefined
 					? undefined
 					: b.throws(
-							declaration_member_method$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method$292$1_thrown$item)
+							declaration_member_method$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method$292$1_attributes$1),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method$292$1_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method$292$1_parameters)
+							declaration_member_method$292_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method$292_parameters)
 						)
 			),
 			dimensions:
 				dimensions$first === undefined
 					? undefined
 					: b.dimensions(
-							declaration_member_method$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method$292$1_dimensions)
+							declaration_member_method$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method$292_dimensions)
 						),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method$292$1_statements))
+					: b.block(...(input.statements ?? []).map(declaration_member_method$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -70075,12 +68295,12 @@ const declaration_member_method$292$1 = (
 				? typeParameters$first === undefined
 					? undefined
 					: b.typeParameters(
-							declaration_member_method$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method$292$1_typeParameters$item)
+							declaration_member_method$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method$292_typeParameters$item)
 						)
 				: input.typeParameters === undefined
 					? undefined
-					: declaration_member_method$292$1_typeParameters(input.typeParameters),
+					: declaration_member_method$292_typeParameters(input.typeParameters),
 			modifiers:
 				attributes$leading$first === undefined &&
 				input.extern === undefined &&
@@ -70094,29 +68314,28 @@ const declaration_member_method$292$1 = (
 								...(attributes$leading$first === undefined
 									? []
 									: [
-											declaration_member_method$292$1_attributes(attributes$leading$first),
-											...attributes$leading$rest.map(declaration_member_method$292$1_attributes)
+											declaration_member_method$292_attributes(attributes$leading$first),
+											...attributes$leading$rest.map(declaration_member_method$292_attributes)
 										]),
 								...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
 								...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 								...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 								...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-								...(input.extern === undefined ? [] : [declaration_member_method$292$1_extern(input.extern)])
+								...(input.extern === undefined ? [] : [declaration_member_method$292_extern(input.extern)])
 							])
 						),
 			returnType:
 				input.returnType === undefined
 					? missing('declaration.member.method.returnType')
-					: declaration_member_method$292$1_returnType(input.returnType),
-			name: declaration_member_method$292$1_name(input.name),
+					: declaration_member_method$292_returnType(input.returnType),
+			name: declaration_member_method$292_name(input.name),
 			thrown:
 				thrown$first === undefined
 					? undefined
 					: b.throws(
-							declaration_member_method$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method$292$1_thrown$item)
+							declaration_member_method$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method$292$1_attributes$1),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -70126,24 +68345,25 @@ const declaration_member_method$292$1 = (
 									? undefined
 									: [
 											b.formalParametersElements(
-												declaration_member_method$292$1_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method$292$1_parameters$1)
+												declaration_member_method$292_parameters$1(parameters$first),
+												...parameters$rest.map(declaration_member_method$292_parameters$1)
 											)
 										],
-							receiver: declaration_member_method$292$1_receiver(input.receiver)
+							receiver: declaration_member_method$292_receiver(input.receiver)
 						})
 			),
 			dimensions:
 				dimensions$first === undefined
 					? undefined
 					: b.dimensions(
-							declaration_member_method$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method$292$1_dimensions)
+							declaration_member_method$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method$292_dimensions)
 						),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method$292$1_statements))
+					: b.block(...(input.statements ?? []).map(declaration_member_method$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method', input, []);
 };
@@ -70165,6 +68385,7 @@ const declaration_member_method_private$292 = (
 			'receiver',
 			'returnType',
 			'split',
+			'statements',
 			'thrown',
 			'typeParameters'
 		],
@@ -70199,9 +68420,7 @@ const declaration_member_method_private$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.private.extern')
-						: declaration_member_method_private$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_private$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -70216,7 +68435,6 @@ const declaration_member_method_private$292 = (
 							declaration_member_method_private$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_private$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_private$292_attributes$1),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -70231,7 +68449,12 @@ const declaration_member_method_private$292 = (
 					: b.dimensions(
 							declaration_member_method_private$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_private$292_dimensions)
-						)
+						),
+			body:
+				input.statements === undefined
+					? b.block()
+					: b.block(...(input.statements ?? []).map(declaration_member_method_private$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_private$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -70253,9 +68476,7 @@ const declaration_member_method_private$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.private.extern')
-						: declaration_member_method_private$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_private$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -70270,7 +68491,6 @@ const declaration_member_method_private$292 = (
 							declaration_member_method_private$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_private$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_private$292_attributes$1),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -70293,162 +68513,12 @@ const declaration_member_method_private$292 = (
 					: b.dimensions(
 							declaration_member_method_private$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_private$292_dimensions)
-						)
-		});
-	throw noFormBuildsError('java', 'declaration.member.method.private', input, []);
-};
-const declaration_member_method_private$292$1 = (
-	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.private', 'method.private'>,
-		declaration_member_method_private$Slots
-	>
-): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld(
-		'declaration.member.method.private',
-		input,
-		[
-			'attributes',
-			'dimensions',
-			'extern',
-			'name',
-			'parameters',
-			'receiver',
-			'returnType',
-			'split',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['default', 'final', 'strictfp', 'synchronized']
-	);
-	const attributes$divided = dividedAt('declaration.member.method.private.split', input.attributes ?? [], input.split);
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
-	const thrown$first = (input.thrown ?? [])[0];
-	const thrown$rest = (input.thrown ?? []).slice(1);
-	const parameters$first = (input.parameters ?? [])[0];
-	const parameters$rest = (input.parameters ?? []).slice(1);
-	const dimensions$first = (input.dimensions ?? [])[0];
-	const dimensions$rest = (input.dimensions ?? []).slice(1);
-	if (input.receiver === undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_private$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_private$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_private$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_private$292$1_attributes),
-					125,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_private$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.private.returnType')
-					: declaration_member_method_private$292$1_returnType(input.returnType),
-			name: declaration_member_method_private$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_private$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_private$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_private$292$1_attributes$1),
-			parameters: b.formalParameters(
-				parameters$first === undefined
-					? undefined
-					: b.formalParametersElements(
-							declaration_member_method_private$292$1_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_private$292$1_parameters)
-						)
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_private$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_private$292$1_dimensions)
 						),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_private$292$1_statements))
-		});
-	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_private$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_private$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_private$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_private$292$1_attributes),
-					125,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_private$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.private.returnType')
-					: declaration_member_method_private$292$1_returnType(input.returnType),
-			name: declaration_member_method_private$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_private$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_private$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_private$292$1_attributes$1),
-			parameters: b.formalParameters(
-				input.receiver === undefined
-					? undefined
-					: b.formalParametersElementsReceiver({
-							formalParametersElementsReceiverGroup:
-								parameters$first === undefined
-									? undefined
-									: [
-											b.formalParametersElements(
-												declaration_member_method_private$292$1_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_private$292$1_parameters$1)
-											)
-										],
-							receiver: declaration_member_method_private$292$1_receiver(input.receiver)
-						})
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_private$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_private$292$1_dimensions)
-						),
-			body:
-				input.statements === undefined
-					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_private$292$1_statements))
+					: b.block(...(input.statements ?? []).map(declaration_member_method_private$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_private$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.private', input, []);
 };
@@ -70470,6 +68540,7 @@ const declaration_member_method_protected$292 = (
 			'receiver',
 			'returnType',
 			'split',
+			'statements',
 			'thrown',
 			'typeParameters'
 		],
@@ -70508,9 +68579,7 @@ const declaration_member_method_protected$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.protected.extern')
-						: declaration_member_method_protected$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_protected$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -70525,7 +68594,6 @@ const declaration_member_method_protected$292 = (
 							declaration_member_method_protected$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_protected$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_protected$292_attributes$1),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -70540,7 +68608,12 @@ const declaration_member_method_protected$292 = (
 					: b.dimensions(
 							declaration_member_method_protected$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_protected$292_dimensions)
-						)
+						),
+			body:
+				input.statements === undefined
+					? b.block()
+					: b.block(...(input.statements ?? []).map(declaration_member_method_protected$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_protected$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -70562,9 +68635,7 @@ const declaration_member_method_protected$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.protected.extern')
-						: declaration_member_method_protected$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_protected$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -70579,7 +68650,6 @@ const declaration_member_method_protected$292 = (
 							declaration_member_method_protected$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_protected$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_protected$292_attributes$1),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -70602,166 +68672,12 @@ const declaration_member_method_protected$292 = (
 					: b.dimensions(
 							declaration_member_method_protected$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_protected$292_dimensions)
-						)
-		});
-	throw noFormBuildsError('java', 'declaration.member.method.protected', input, []);
-};
-const declaration_member_method_protected$292$1 = (
-	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.protected', 'method.protected'>,
-		declaration_member_method_protected$Slots
-	>
-): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld(
-		'declaration.member.method.protected',
-		input,
-		[
-			'attributes',
-			'dimensions',
-			'extern',
-			'name',
-			'parameters',
-			'receiver',
-			'returnType',
-			'split',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['default', 'final', 'strictfp', 'synchronized']
-	);
-	const attributes$divided = dividedAt(
-		'declaration.member.method.protected.split',
-		input.attributes ?? [],
-		input.split
-	);
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
-	const thrown$first = (input.thrown ?? [])[0];
-	const thrown$rest = (input.thrown ?? []).slice(1);
-	const parameters$first = (input.parameters ?? [])[0];
-	const parameters$rest = (input.parameters ?? []).slice(1);
-	const dimensions$first = (input.dimensions ?? [])[0];
-	const dimensions$rest = (input.dimensions ?? []).slice(1);
-	if (input.receiver === undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_protected$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_protected$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_protected$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_protected$292$1_attributes),
-					124,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_protected$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.protected.returnType')
-					: declaration_member_method_protected$292$1_returnType(input.returnType),
-			name: declaration_member_method_protected$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_protected$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_protected$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_protected$292$1_attributes$1),
-			parameters: b.formalParameters(
-				parameters$first === undefined
-					? undefined
-					: b.formalParametersElements(
-							declaration_member_method_protected$292$1_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_protected$292$1_parameters)
-						)
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_protected$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_protected$292$1_dimensions)
 						),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_protected$292$1_statements))
-		});
-	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_protected$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_protected$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_protected$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_protected$292$1_attributes),
-					124,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_protected$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.protected.returnType')
-					: declaration_member_method_protected$292$1_returnType(input.returnType),
-			name: declaration_member_method_protected$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_protected$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_protected$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_protected$292$1_attributes$1),
-			parameters: b.formalParameters(
-				input.receiver === undefined
-					? undefined
-					: b.formalParametersElementsReceiver({
-							formalParametersElementsReceiverGroup:
-								parameters$first === undefined
-									? undefined
-									: [
-											b.formalParametersElements(
-												declaration_member_method_protected$292$1_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_protected$292$1_parameters$1)
-											)
-										],
-							receiver: declaration_member_method_protected$292$1_receiver(input.receiver)
-						})
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_protected$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_protected$292$1_dimensions)
-						),
-			body:
-				input.statements === undefined
-					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_protected$292$1_statements))
+					: b.block(...(input.statements ?? []).map(declaration_member_method_protected$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_protected$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.protected', input, []);
 };
@@ -70783,6 +68699,7 @@ const declaration_member_method_public$292 = (
 			'receiver',
 			'returnType',
 			'split',
+			'statements',
 			'thrown',
 			'typeParameters'
 		],
@@ -70817,9 +68734,7 @@ const declaration_member_method_public$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.public.extern')
-						: declaration_member_method_public$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_public$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -70834,7 +68749,6 @@ const declaration_member_method_public$292 = (
 							declaration_member_method_public$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_public$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_public$292_attributes$1),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -70849,7 +68763,12 @@ const declaration_member_method_public$292 = (
 					: b.dimensions(
 							declaration_member_method_public$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_public$292_dimensions)
-						)
+						),
+			body:
+				input.statements === undefined
+					? b.block()
+					: b.block(...(input.statements ?? []).map(declaration_member_method_public$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_public$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -70871,9 +68790,7 @@ const declaration_member_method_public$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.public.extern')
-						: declaration_member_method_public$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_public$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -70888,7 +68805,6 @@ const declaration_member_method_public$292 = (
 							declaration_member_method_public$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_public$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_public$292_attributes$1),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -70911,162 +68827,12 @@ const declaration_member_method_public$292 = (
 					: b.dimensions(
 							declaration_member_method_public$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_public$292_dimensions)
-						)
-		});
-	throw noFormBuildsError('java', 'declaration.member.method.public', input, []);
-};
-const declaration_member_method_public$292$1 = (
-	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.public', 'method.public'>,
-		declaration_member_method_public$Slots
-	>
-): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld(
-		'declaration.member.method.public',
-		input,
-		[
-			'attributes',
-			'dimensions',
-			'extern',
-			'name',
-			'parameters',
-			'receiver',
-			'returnType',
-			'split',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['default', 'final', 'strictfp', 'synchronized']
-	);
-	const attributes$divided = dividedAt('declaration.member.method.public.split', input.attributes ?? [], input.split);
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
-	const thrown$first = (input.thrown ?? [])[0];
-	const thrown$rest = (input.thrown ?? []).slice(1);
-	const parameters$first = (input.parameters ?? [])[0];
-	const parameters$rest = (input.parameters ?? []).slice(1);
-	const dimensions$first = (input.dimensions ?? [])[0];
-	const dimensions$rest = (input.dimensions ?? []).slice(1);
-	if (input.receiver === undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_public$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_public$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_public$292$1_attributes),
-					123,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_public$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.public.returnType')
-					: declaration_member_method_public$292$1_returnType(input.returnType),
-			name: declaration_member_method_public$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_public$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_public$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_public$292$1_attributes$1),
-			parameters: b.formalParameters(
-				parameters$first === undefined
-					? undefined
-					: b.formalParametersElements(
-							declaration_member_method_public$292$1_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_public$292$1_parameters)
-						)
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_public$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_public$292$1_dimensions)
 						),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_public$292$1_statements))
-		});
-	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_public$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_public$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_public$292$1_attributes),
-					123,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_public$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.public.returnType')
-					: declaration_member_method_public$292$1_returnType(input.returnType),
-			name: declaration_member_method_public$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_public$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_public$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_public$292$1_attributes$1),
-			parameters: b.formalParameters(
-				input.receiver === undefined
-					? undefined
-					: b.formalParametersElementsReceiver({
-							formalParametersElementsReceiverGroup:
-								parameters$first === undefined
-									? undefined
-									: [
-											b.formalParametersElements(
-												declaration_member_method_public$292$1_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_public$292$1_parameters$1)
-											)
-										],
-							receiver: declaration_member_method_public$292$1_receiver(input.receiver)
-						})
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_public$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_public$292$1_dimensions)
-						),
-			body:
-				input.statements === undefined
-					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_public$292$1_statements))
+					: b.block(...(input.statements ?? []).map(declaration_member_method_public$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_public$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.public', input, []);
 };
@@ -71195,7 +68961,6 @@ const declaration_member_method_signature$292 = (
 							declaration_member_method_signature$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature$292_attributes$1),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -71210,7 +68975,8 @@ const declaration_member_method_signature$292 = (
 					: b.dimensions(
 							declaration_member_method_signature$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -71256,7 +69022,6 @@ const declaration_member_method_signature$292 = (
 							declaration_member_method_signature$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature$292_attributes$1),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -71279,7 +69044,8 @@ const declaration_member_method_signature$292 = (
 					: b.dimensions(
 							declaration_member_method_signature$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature', input, []);
 };
@@ -71398,9 +69164,6 @@ const declaration_member_method_signature_abstract$292 = (
 							declaration_member_method_signature_abstract$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature_abstract$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_abstract$292_attributes$1
-			),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -71415,7 +69178,8 @@ const declaration_member_method_signature_abstract$292 = (
 					: b.dimensions(
 							declaration_member_method_signature_abstract$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature_abstract$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature_abstract$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -71449,9 +69213,6 @@ const declaration_member_method_signature_abstract$292 = (
 							declaration_member_method_signature_abstract$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature_abstract$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_abstract$292_attributes$1
-			),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -71474,7 +69235,8 @@ const declaration_member_method_signature_abstract$292 = (
 					: b.dimensions(
 							declaration_member_method_signature_abstract$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature_abstract$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature_abstract$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature.abstract', input, []);
 };
@@ -71551,9 +69313,6 @@ const declaration_member_method_signature_abstract_protected$292 = (
 							declaration_member_method_signature_abstract_protected$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature_abstract_protected$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_abstract_protected$292_attributes$1
-			),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -71568,7 +69327,10 @@ const declaration_member_method_signature_abstract_protected$292 = (
 					: b.dimensions(
 							declaration_member_method_signature_abstract_protected$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature_abstract_protected$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_abstract_protected$292_attributes$1
+			)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -71607,9 +69369,6 @@ const declaration_member_method_signature_abstract_protected$292 = (
 							declaration_member_method_signature_abstract_protected$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature_abstract_protected$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_abstract_protected$292_attributes$1
-			),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -71632,7 +69391,10 @@ const declaration_member_method_signature_abstract_protected$292 = (
 					: b.dimensions(
 							declaration_member_method_signature_abstract_protected$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature_abstract_protected$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_abstract_protected$292_attributes$1
+			)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature.abstract.protected', input, []);
 };
@@ -71755,9 +69517,6 @@ const declaration_member_method_signature_abstract_public$292 = (
 							declaration_member_method_signature_abstract_public$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature_abstract_public$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_abstract_public$292_attributes$1
-			),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -71772,7 +69531,10 @@ const declaration_member_method_signature_abstract_public$292 = (
 					: b.dimensions(
 							declaration_member_method_signature_abstract_public$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature_abstract_public$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_abstract_public$292_attributes$1
+			)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -71809,9 +69571,6 @@ const declaration_member_method_signature_abstract_public$292 = (
 							declaration_member_method_signature_abstract_public$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature_abstract_public$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_abstract_public$292_attributes$1
-			),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -71834,9 +69593,156 @@ const declaration_member_method_signature_abstract_public$292 = (
 					: b.dimensions(
 							declaration_member_method_signature_abstract_public$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature_abstract_public$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_abstract_public$292_attributes$1
+			)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature.abstract.public', input, []);
+};
+const declaration_member_method_signature_private$292 = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.signature.private', 'signature.private'>,
+		declaration_member_method_signature_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	refuseUnheld(
+		'declaration.member.method.signature.private',
+		input,
+		[
+			'attributes',
+			'dimensions',
+			'extern',
+			'name',
+			'parameters',
+			'receiver',
+			'returnType',
+			'split',
+			'thrown',
+			'typeParameters'
+		],
+		['default', 'final', 'strictfp', 'synchronized']
+	);
+	const attributes$divided = dividedAt(
+		'declaration.member.method.signature.private.split',
+		input.attributes ?? [],
+		input.split
+	);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const thrown$first = (input.thrown ?? [])[0];
+	const thrown$rest = (input.thrown ?? []).slice(1);
+	const parameters$first = (input.parameters ?? [])[0];
+	const parameters$rest = (input.parameters ?? []).slice(1);
+	const dimensions$first = (input.dimensions ?? [])[0];
+	const dimensions$rest = (input.dimensions ?? []).slice(1);
+	if (input.receiver === undefined)
+		return b.methodDeclaration({
+			typeParameters:
+				typeParameters$first === undefined
+					? undefined
+					: b.typeParameters(
+							declaration_member_method_signature_private$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_private$292_typeParameters$item)
+						),
+			modifiers: b.modifiers(
+				...atLeast('elements', 1, [
+					...(attributes$divided.leading ?? []).map(declaration_member_method_signature_private$292_attributes),
+					125,
+					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
+					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
+					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
+					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
+					...(input.extern === undefined ? [] : [declaration_member_method_signature_private$292_extern(input.extern)])
+				])
+			),
+			returnType:
+				input.returnType === undefined
+					? missing('declaration.member.method.signature.private.returnType')
+					: declaration_member_method_signature_private$292_returnType(input.returnType),
+			name: declaration_member_method_signature_private$292_name(input.name),
+			thrown:
+				thrown$first === undefined
+					? undefined
+					: b.throws(
+							declaration_member_method_signature_private$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method_signature_private$292_thrown$item)
+						),
+			parameters: b.formalParameters(
+				parameters$first === undefined
+					? undefined
+					: b.formalParametersElements(
+							declaration_member_method_signature_private$292_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_private$292_parameters)
+						)
+			),
+			dimensions:
+				dimensions$first === undefined
+					? undefined
+					: b.dimensions(
+							declaration_member_method_signature_private$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method_signature_private$292_dimensions)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature_private$292_attributes$1)
+		});
+	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
+		return b.methodDeclaration({
+			typeParameters:
+				typeParameters$first === undefined
+					? undefined
+					: b.typeParameters(
+							declaration_member_method_signature_private$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_private$292_typeParameters$item)
+						),
+			modifiers: b.modifiers(
+				...atLeast('elements', 1, [
+					...(attributes$divided.leading ?? []).map(declaration_member_method_signature_private$292_attributes),
+					125,
+					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
+					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
+					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
+					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
+					...(input.extern === undefined ? [] : [declaration_member_method_signature_private$292_extern(input.extern)])
+				])
+			),
+			returnType:
+				input.returnType === undefined
+					? missing('declaration.member.method.signature.private.returnType')
+					: declaration_member_method_signature_private$292_returnType(input.returnType),
+			name: declaration_member_method_signature_private$292_name(input.name),
+			thrown:
+				thrown$first === undefined
+					? undefined
+					: b.throws(
+							declaration_member_method_signature_private$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method_signature_private$292_thrown$item)
+						),
+			parameters: b.formalParameters(
+				input.receiver === undefined
+					? undefined
+					: b.formalParametersElementsReceiver({
+							formalParametersElementsReceiverGroup:
+								parameters$first === undefined
+									? undefined
+									: [
+											b.formalParametersElements(
+												declaration_member_method_signature_private$292_parameters$1(parameters$first),
+												...parameters$rest.map(declaration_member_method_signature_private$292_parameters$1)
+											)
+										],
+							receiver: declaration_member_method_signature_private$292_receiver(input.receiver)
+						})
+			),
+			dimensions:
+				dimensions$first === undefined
+					? undefined
+					: b.dimensions(
+							declaration_member_method_signature_private$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method_signature_private$292_dimensions)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature_private$292_attributes$1)
+		});
+	throw noFormBuildsError('java', 'declaration.member.method.signature.private', input, []);
 };
 const declaration_member_method_signature_protected$292 = (
 	input: ArmInput<
@@ -71908,9 +69814,6 @@ const declaration_member_method_signature_protected$292 = (
 							declaration_member_method_signature_protected$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature_protected$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_protected$292_attributes$1
-			),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -71925,7 +69828,10 @@ const declaration_member_method_signature_protected$292 = (
 					: b.dimensions(
 							declaration_member_method_signature_protected$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature_protected$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_protected$292_attributes$1
+			)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -71961,9 +69867,6 @@ const declaration_member_method_signature_protected$292 = (
 							declaration_member_method_signature_protected$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature_protected$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_protected$292_attributes$1
-			),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -71986,7 +69889,10 @@ const declaration_member_method_signature_protected$292 = (
 					: b.dimensions(
 							declaration_member_method_signature_protected$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature_protected$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_protected$292_attributes$1
+			)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature.protected', input, []);
 };
@@ -72105,7 +70011,6 @@ const declaration_member_method_signature_public$292 = (
 							declaration_member_method_signature_public$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature_public$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature_public$292_attributes$1),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -72120,7 +70025,8 @@ const declaration_member_method_signature_public$292 = (
 					: b.dimensions(
 							declaration_member_method_signature_public$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature_public$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature_public$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -72154,7 +70060,6 @@ const declaration_member_method_signature_public$292 = (
 							declaration_member_method_signature_public$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_signature_public$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature_public$292_attributes$1),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -72177,13 +70082,624 @@ const declaration_member_method_signature_public$292 = (
 					: b.dimensions(
 							declaration_member_method_signature_public$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_signature_public$292_dimensions)
-						)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature_public$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature.public', input, []);
 };
+const declaration_member_method_signature_static$292 = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.signature.static', 'signature.static'>,
+		declaration_member_method_signature_static$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	refuseUnheld(
+		'declaration.member.method.signature.static',
+		input,
+		[
+			'attributes',
+			'dimensions',
+			'extern',
+			'name',
+			'parameters',
+			'receiver',
+			'returnType',
+			'split',
+			'thrown',
+			'typeParameters'
+		],
+		['default', 'final', 'strictfp', 'synchronized']
+	);
+	const attributes$divided = dividedAt(
+		'declaration.member.method.signature.static.split',
+		input.attributes ?? [],
+		input.split
+	);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const thrown$first = (input.thrown ?? [])[0];
+	const thrown$rest = (input.thrown ?? []).slice(1);
+	const parameters$first = (input.parameters ?? [])[0];
+	const parameters$rest = (input.parameters ?? []).slice(1);
+	const dimensions$first = (input.dimensions ?? [])[0];
+	const dimensions$rest = (input.dimensions ?? []).slice(1);
+	if (input.receiver === undefined)
+		return b.methodDeclaration({
+			typeParameters:
+				typeParameters$first === undefined
+					? undefined
+					: b.typeParameters(
+							declaration_member_method_signature_static$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_static$292_typeParameters$item)
+						),
+			modifiers: b.modifiers(
+				...atLeast('elements', 1, [
+					...(attributes$divided.leading ?? []).map(declaration_member_method_signature_static$292_attributes),
+					87,
+					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
+					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
+					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
+					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
+					...(input.extern === undefined ? [] : [declaration_member_method_signature_static$292_extern(input.extern)])
+				])
+			),
+			returnType:
+				input.returnType === undefined
+					? missing('declaration.member.method.signature.static.returnType')
+					: declaration_member_method_signature_static$292_returnType(input.returnType),
+			name: declaration_member_method_signature_static$292_name(input.name),
+			thrown:
+				thrown$first === undefined
+					? undefined
+					: b.throws(
+							declaration_member_method_signature_static$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method_signature_static$292_thrown$item)
+						),
+			parameters: b.formalParameters(
+				parameters$first === undefined
+					? undefined
+					: b.formalParametersElements(
+							declaration_member_method_signature_static$292_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_static$292_parameters)
+						)
+			),
+			dimensions:
+				dimensions$first === undefined
+					? undefined
+					: b.dimensions(
+							declaration_member_method_signature_static$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method_signature_static$292_dimensions)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature_static$292_attributes$1)
+		});
+	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
+		return b.methodDeclaration({
+			typeParameters:
+				typeParameters$first === undefined
+					? undefined
+					: b.typeParameters(
+							declaration_member_method_signature_static$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_static$292_typeParameters$item)
+						),
+			modifiers: b.modifiers(
+				...atLeast('elements', 1, [
+					...(attributes$divided.leading ?? []).map(declaration_member_method_signature_static$292_attributes),
+					87,
+					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
+					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
+					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
+					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
+					...(input.extern === undefined ? [] : [declaration_member_method_signature_static$292_extern(input.extern)])
+				])
+			),
+			returnType:
+				input.returnType === undefined
+					? missing('declaration.member.method.signature.static.returnType')
+					: declaration_member_method_signature_static$292_returnType(input.returnType),
+			name: declaration_member_method_signature_static$292_name(input.name),
+			thrown:
+				thrown$first === undefined
+					? undefined
+					: b.throws(
+							declaration_member_method_signature_static$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method_signature_static$292_thrown$item)
+						),
+			parameters: b.formalParameters(
+				input.receiver === undefined
+					? undefined
+					: b.formalParametersElementsReceiver({
+							formalParametersElementsReceiverGroup:
+								parameters$first === undefined
+									? undefined
+									: [
+											b.formalParametersElements(
+												declaration_member_method_signature_static$292_parameters$1(parameters$first),
+												...parameters$rest.map(declaration_member_method_signature_static$292_parameters$1)
+											)
+										],
+							receiver: declaration_member_method_signature_static$292_receiver(input.receiver)
+						})
+			),
+			dimensions:
+				dimensions$first === undefined
+					? undefined
+					: b.dimensions(
+							declaration_member_method_signature_static$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method_signature_static$292_dimensions)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_signature_static$292_attributes$1)
+		});
+	throw noFormBuildsError('java', 'declaration.member.method.signature.static', input, []);
+};
+const declaration_member_method_signature_static_private$292 = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
+		declaration_member_method_signature_static_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	refuseUnheld(
+		'declaration.member.method.signature.static.private',
+		input,
+		[
+			'attributes',
+			'dimensions',
+			'extern',
+			'name',
+			'parameters',
+			'receiver',
+			'returnType',
+			'split',
+			'thrown',
+			'typeParameters'
+		],
+		['default', 'final', 'strictfp', 'synchronized']
+	);
+	const attributes$divided = dividedAt(
+		'declaration.member.method.signature.static.private.split',
+		input.attributes ?? [],
+		input.split
+	);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const thrown$first = (input.thrown ?? [])[0];
+	const thrown$rest = (input.thrown ?? []).slice(1);
+	const parameters$first = (input.parameters ?? [])[0];
+	const parameters$rest = (input.parameters ?? []).slice(1);
+	const dimensions$first = (input.dimensions ?? [])[0];
+	const dimensions$rest = (input.dimensions ?? []).slice(1);
+	if (input.receiver === undefined)
+		return b.methodDeclaration({
+			typeParameters:
+				typeParameters$first === undefined
+					? undefined
+					: b.typeParameters(
+							declaration_member_method_signature_static_private$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_static_private$292_typeParameters$item)
+						),
+			modifiers: b.modifiers(
+				...atLeast('elements', 1, [
+					...(attributes$divided.leading ?? []).map(declaration_member_method_signature_static_private$292_attributes),
+					125,
+					87,
+					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
+					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
+					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
+					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
+					...(input.extern === undefined
+						? []
+						: [declaration_member_method_signature_static_private$292_extern(input.extern)])
+				])
+			),
+			returnType:
+				input.returnType === undefined
+					? missing('declaration.member.method.signature.static.private.returnType')
+					: declaration_member_method_signature_static_private$292_returnType(input.returnType),
+			name: declaration_member_method_signature_static_private$292_name(input.name),
+			thrown:
+				thrown$first === undefined
+					? undefined
+					: b.throws(
+							declaration_member_method_signature_static_private$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method_signature_static_private$292_thrown$item)
+						),
+			parameters: b.formalParameters(
+				parameters$first === undefined
+					? undefined
+					: b.formalParametersElements(
+							declaration_member_method_signature_static_private$292_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_static_private$292_parameters)
+						)
+			),
+			dimensions:
+				dimensions$first === undefined
+					? undefined
+					: b.dimensions(
+							declaration_member_method_signature_static_private$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method_signature_static_private$292_dimensions)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_static_private$292_attributes$1
+			)
+		});
+	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
+		return b.methodDeclaration({
+			typeParameters:
+				typeParameters$first === undefined
+					? undefined
+					: b.typeParameters(
+							declaration_member_method_signature_static_private$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_static_private$292_typeParameters$item)
+						),
+			modifiers: b.modifiers(
+				...atLeast('elements', 1, [
+					...(attributes$divided.leading ?? []).map(declaration_member_method_signature_static_private$292_attributes),
+					125,
+					87,
+					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
+					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
+					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
+					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
+					...(input.extern === undefined
+						? []
+						: [declaration_member_method_signature_static_private$292_extern(input.extern)])
+				])
+			),
+			returnType:
+				input.returnType === undefined
+					? missing('declaration.member.method.signature.static.private.returnType')
+					: declaration_member_method_signature_static_private$292_returnType(input.returnType),
+			name: declaration_member_method_signature_static_private$292_name(input.name),
+			thrown:
+				thrown$first === undefined
+					? undefined
+					: b.throws(
+							declaration_member_method_signature_static_private$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method_signature_static_private$292_thrown$item)
+						),
+			parameters: b.formalParameters(
+				input.receiver === undefined
+					? undefined
+					: b.formalParametersElementsReceiver({
+							formalParametersElementsReceiverGroup:
+								parameters$first === undefined
+									? undefined
+									: [
+											b.formalParametersElements(
+												declaration_member_method_signature_static_private$292_parameters$1(parameters$first),
+												...parameters$rest.map(declaration_member_method_signature_static_private$292_parameters$1)
+											)
+										],
+							receiver: declaration_member_method_signature_static_private$292_receiver(input.receiver)
+						})
+			),
+			dimensions:
+				dimensions$first === undefined
+					? undefined
+					: b.dimensions(
+							declaration_member_method_signature_static_private$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method_signature_static_private$292_dimensions)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_static_private$292_attributes$1
+			)
+		});
+	throw noFormBuildsError('java', 'declaration.member.method.signature.static.private', input, []);
+};
+const declaration_member_method_signature_static_protected$292 = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
+		declaration_member_method_signature_static_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	refuseUnheld(
+		'declaration.member.method.signature.static.protected',
+		input,
+		[
+			'attributes',
+			'dimensions',
+			'extern',
+			'name',
+			'parameters',
+			'receiver',
+			'returnType',
+			'split',
+			'thrown',
+			'typeParameters'
+		],
+		['default', 'final', 'strictfp', 'synchronized']
+	);
+	const attributes$divided = dividedAt(
+		'declaration.member.method.signature.static.protected.split',
+		input.attributes ?? [],
+		input.split
+	);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const thrown$first = (input.thrown ?? [])[0];
+	const thrown$rest = (input.thrown ?? []).slice(1);
+	const parameters$first = (input.parameters ?? [])[0];
+	const parameters$rest = (input.parameters ?? []).slice(1);
+	const dimensions$first = (input.dimensions ?? [])[0];
+	const dimensions$rest = (input.dimensions ?? []).slice(1);
+	if (input.receiver === undefined)
+		return b.methodDeclaration({
+			typeParameters:
+				typeParameters$first === undefined
+					? undefined
+					: b.typeParameters(
+							declaration_member_method_signature_static_protected$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_static_protected$292_typeParameters$item)
+						),
+			modifiers: b.modifiers(
+				...atLeast('elements', 1, [
+					...(attributes$divided.leading ?? []).map(
+						declaration_member_method_signature_static_protected$292_attributes
+					),
+					124,
+					87,
+					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
+					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
+					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
+					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
+					...(input.extern === undefined
+						? []
+						: [declaration_member_method_signature_static_protected$292_extern(input.extern)])
+				])
+			),
+			returnType:
+				input.returnType === undefined
+					? missing('declaration.member.method.signature.static.protected.returnType')
+					: declaration_member_method_signature_static_protected$292_returnType(input.returnType),
+			name: declaration_member_method_signature_static_protected$292_name(input.name),
+			thrown:
+				thrown$first === undefined
+					? undefined
+					: b.throws(
+							declaration_member_method_signature_static_protected$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method_signature_static_protected$292_thrown$item)
+						),
+			parameters: b.formalParameters(
+				parameters$first === undefined
+					? undefined
+					: b.formalParametersElements(
+							declaration_member_method_signature_static_protected$292_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_static_protected$292_parameters)
+						)
+			),
+			dimensions:
+				dimensions$first === undefined
+					? undefined
+					: b.dimensions(
+							declaration_member_method_signature_static_protected$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method_signature_static_protected$292_dimensions)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_static_protected$292_attributes$1
+			)
+		});
+	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
+		return b.methodDeclaration({
+			typeParameters:
+				typeParameters$first === undefined
+					? undefined
+					: b.typeParameters(
+							declaration_member_method_signature_static_protected$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_static_protected$292_typeParameters$item)
+						),
+			modifiers: b.modifiers(
+				...atLeast('elements', 1, [
+					...(attributes$divided.leading ?? []).map(
+						declaration_member_method_signature_static_protected$292_attributes
+					),
+					124,
+					87,
+					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
+					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
+					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
+					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
+					...(input.extern === undefined
+						? []
+						: [declaration_member_method_signature_static_protected$292_extern(input.extern)])
+				])
+			),
+			returnType:
+				input.returnType === undefined
+					? missing('declaration.member.method.signature.static.protected.returnType')
+					: declaration_member_method_signature_static_protected$292_returnType(input.returnType),
+			name: declaration_member_method_signature_static_protected$292_name(input.name),
+			thrown:
+				thrown$first === undefined
+					? undefined
+					: b.throws(
+							declaration_member_method_signature_static_protected$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method_signature_static_protected$292_thrown$item)
+						),
+			parameters: b.formalParameters(
+				input.receiver === undefined
+					? undefined
+					: b.formalParametersElementsReceiver({
+							formalParametersElementsReceiverGroup:
+								parameters$first === undefined
+									? undefined
+									: [
+											b.formalParametersElements(
+												declaration_member_method_signature_static_protected$292_parameters$1(parameters$first),
+												...parameters$rest.map(declaration_member_method_signature_static_protected$292_parameters$1)
+											)
+										],
+							receiver: declaration_member_method_signature_static_protected$292_receiver(input.receiver)
+						})
+			),
+			dimensions:
+				dimensions$first === undefined
+					? undefined
+					: b.dimensions(
+							declaration_member_method_signature_static_protected$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method_signature_static_protected$292_dimensions)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_static_protected$292_attributes$1
+			)
+		});
+	throw noFormBuildsError('java', 'declaration.member.method.signature.static.protected', input, []);
+};
+const declaration_member_method_signature_static_public$292 = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
+		declaration_member_method_signature_static_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	refuseUnheld(
+		'declaration.member.method.signature.static.public',
+		input,
+		[
+			'attributes',
+			'dimensions',
+			'extern',
+			'name',
+			'parameters',
+			'receiver',
+			'returnType',
+			'split',
+			'thrown',
+			'typeParameters'
+		],
+		['default', 'final', 'strictfp', 'synchronized']
+	);
+	const attributes$divided = dividedAt(
+		'declaration.member.method.signature.static.public.split',
+		input.attributes ?? [],
+		input.split
+	);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const thrown$first = (input.thrown ?? [])[0];
+	const thrown$rest = (input.thrown ?? []).slice(1);
+	const parameters$first = (input.parameters ?? [])[0];
+	const parameters$rest = (input.parameters ?? []).slice(1);
+	const dimensions$first = (input.dimensions ?? [])[0];
+	const dimensions$rest = (input.dimensions ?? []).slice(1);
+	if (input.receiver === undefined)
+		return b.methodDeclaration({
+			typeParameters:
+				typeParameters$first === undefined
+					? undefined
+					: b.typeParameters(
+							declaration_member_method_signature_static_public$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_static_public$292_typeParameters$item)
+						),
+			modifiers: b.modifiers(
+				...atLeast('elements', 1, [
+					...(attributes$divided.leading ?? []).map(declaration_member_method_signature_static_public$292_attributes),
+					123,
+					87,
+					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
+					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
+					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
+					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
+					...(input.extern === undefined
+						? []
+						: [declaration_member_method_signature_static_public$292_extern(input.extern)])
+				])
+			),
+			returnType:
+				input.returnType === undefined
+					? missing('declaration.member.method.signature.static.public.returnType')
+					: declaration_member_method_signature_static_public$292_returnType(input.returnType),
+			name: declaration_member_method_signature_static_public$292_name(input.name),
+			thrown:
+				thrown$first === undefined
+					? undefined
+					: b.throws(
+							declaration_member_method_signature_static_public$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method_signature_static_public$292_thrown$item)
+						),
+			parameters: b.formalParameters(
+				parameters$first === undefined
+					? undefined
+					: b.formalParametersElements(
+							declaration_member_method_signature_static_public$292_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_static_public$292_parameters)
+						)
+			),
+			dimensions:
+				dimensions$first === undefined
+					? undefined
+					: b.dimensions(
+							declaration_member_method_signature_static_public$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method_signature_static_public$292_dimensions)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_static_public$292_attributes$1
+			)
+		});
+	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
+		return b.methodDeclaration({
+			typeParameters:
+				typeParameters$first === undefined
+					? undefined
+					: b.typeParameters(
+							declaration_member_method_signature_static_public$292_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_static_public$292_typeParameters$item)
+						),
+			modifiers: b.modifiers(
+				...atLeast('elements', 1, [
+					...(attributes$divided.leading ?? []).map(declaration_member_method_signature_static_public$292_attributes),
+					123,
+					87,
+					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
+					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
+					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
+					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
+					...(input.extern === undefined
+						? []
+						: [declaration_member_method_signature_static_public$292_extern(input.extern)])
+				])
+			),
+			returnType:
+				input.returnType === undefined
+					? missing('declaration.member.method.signature.static.public.returnType')
+					: declaration_member_method_signature_static_public$292_returnType(input.returnType),
+			name: declaration_member_method_signature_static_public$292_name(input.name),
+			thrown:
+				thrown$first === undefined
+					? undefined
+					: b.throws(
+							declaration_member_method_signature_static_public$292_thrown$item(thrown$first),
+							...thrown$rest.map(declaration_member_method_signature_static_public$292_thrown$item)
+						),
+			parameters: b.formalParameters(
+				input.receiver === undefined
+					? undefined
+					: b.formalParametersElementsReceiver({
+							formalParametersElementsReceiverGroup:
+								parameters$first === undefined
+									? undefined
+									: [
+											b.formalParametersElements(
+												declaration_member_method_signature_static_public$292_parameters$1(parameters$first),
+												...parameters$rest.map(declaration_member_method_signature_static_public$292_parameters$1)
+											)
+										],
+							receiver: declaration_member_method_signature_static_public$292_receiver(input.receiver)
+						})
+			),
+			dimensions:
+				dimensions$first === undefined
+					? undefined
+					: b.dimensions(
+							declaration_member_method_signature_static_public$292_dimensions(dimensions$first),
+							...dimensions$rest.map(declaration_member_method_signature_static_public$292_dimensions)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_signature_static_public$292_attributes$1
+			)
+		});
+	throw noFormBuildsError('java', 'declaration.member.method.signature.static.public', input, []);
+};
 const declaration_member_method_static$292 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.static', 'static'>,
+		PathInput<JavaMap, 'declaration.member.method.static', 'method.static'>,
 		declaration_member_method_static$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
@@ -72199,6 +70715,7 @@ const declaration_member_method_static$292 = (
 			'receiver',
 			'returnType',
 			'split',
+			'statements',
 			'thrown',
 			'typeParameters'
 		],
@@ -72233,9 +70750,7 @@ const declaration_member_method_static$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.static.extern')
-						: declaration_member_method_static$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_static$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -72250,7 +70765,6 @@ const declaration_member_method_static$292 = (
 							declaration_member_method_static$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_static$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static$292_attributes$1),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -72265,7 +70779,12 @@ const declaration_member_method_static$292 = (
 					: b.dimensions(
 							declaration_member_method_static$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_static$292_dimensions)
-						)
+						),
+			body:
+				input.statements === undefined
+					? b.block()
+					: b.block(...(input.statements ?? []).map(declaration_member_method_static$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -72287,9 +70806,7 @@ const declaration_member_method_static$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.static.extern')
-						: declaration_member_method_static$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_static$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -72304,7 +70821,6 @@ const declaration_member_method_static$292 = (
 							declaration_member_method_static$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_static$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static$292_attributes$1),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -72327,168 +70843,18 @@ const declaration_member_method_static$292 = (
 					: b.dimensions(
 							declaration_member_method_static$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_static$292_dimensions)
-						)
-		});
-	throw noFormBuildsError('java', 'declaration.member.method.static', input, []);
-};
-const declaration_member_method_static$292$1 = (
-	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.static', 'static'>,
-		declaration_member_method_static$Slots
-	>
-): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld(
-		'declaration.member.method.static',
-		input,
-		[
-			'attributes',
-			'dimensions',
-			'extern',
-			'name',
-			'parameters',
-			'receiver',
-			'returnType',
-			'split',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['default', 'final', 'strictfp', 'synchronized']
-	);
-	const attributes$divided = dividedAt('declaration.member.method.static.split', input.attributes ?? [], input.split);
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
-	const thrown$first = (input.thrown ?? [])[0];
-	const thrown$rest = (input.thrown ?? []).slice(1);
-	const parameters$first = (input.parameters ?? [])[0];
-	const parameters$rest = (input.parameters ?? []).slice(1);
-	const dimensions$first = (input.dimensions ?? [])[0];
-	const dimensions$rest = (input.dimensions ?? []).slice(1);
-	if (input.receiver === undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_static$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_static$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_static$292$1_attributes),
-					87,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_static$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.static.returnType')
-					: declaration_member_method_static$292$1_returnType(input.returnType),
-			name: declaration_member_method_static$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_static$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_static$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static$292$1_attributes$1),
-			parameters: b.formalParameters(
-				parameters$first === undefined
-					? undefined
-					: b.formalParametersElements(
-							declaration_member_method_static$292$1_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static$292$1_parameters)
-						)
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_static$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_static$292$1_dimensions)
 						),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_static$292$1_statements))
-		});
-	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_static$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_static$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_static$292$1_attributes),
-					87,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_static$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.static.returnType')
-					: declaration_member_method_static$292$1_returnType(input.returnType),
-			name: declaration_member_method_static$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_static$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_static$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static$292$1_attributes$1),
-			parameters: b.formalParameters(
-				input.receiver === undefined
-					? undefined
-					: b.formalParametersElementsReceiver({
-							formalParametersElementsReceiverGroup:
-								parameters$first === undefined
-									? undefined
-									: [
-											b.formalParametersElements(
-												declaration_member_method_static$292$1_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_static$292$1_parameters$1)
-											)
-										],
-							receiver: declaration_member_method_static$292$1_receiver(input.receiver)
-						})
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_static$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_static$292$1_dimensions)
-						),
-			body:
-				input.statements === undefined
-					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_static$292$1_statements))
+					: b.block(...(input.statements ?? []).map(declaration_member_method_static$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.static', input, []);
 };
 const declaration_member_method_static_private$292 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.static.private', 'static.private'>,
+		PathInput<JavaMap, 'declaration.member.method.static.private', 'method.static.private'>,
 		declaration_member_method_static_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
@@ -72504,6 +70870,7 @@ const declaration_member_method_static_private$292 = (
 			'receiver',
 			'returnType',
 			'split',
+			'statements',
 			'thrown',
 			'typeParameters'
 		],
@@ -72543,9 +70910,7 @@ const declaration_member_method_static_private$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.static.private.extern')
-						: declaration_member_method_static_private$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_static_private$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -72560,7 +70925,6 @@ const declaration_member_method_static_private$292 = (
 							declaration_member_method_static_private$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_static_private$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_private$292_attributes$1),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -72575,7 +70939,12 @@ const declaration_member_method_static_private$292 = (
 					: b.dimensions(
 							declaration_member_method_static_private$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_static_private$292_dimensions)
-						)
+						),
+			body:
+				input.statements === undefined
+					? b.block()
+					: b.block(...(input.statements ?? []).map(declaration_member_method_static_private$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_private$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -72598,9 +70967,7 @@ const declaration_member_method_static_private$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.static.private.extern')
-						: declaration_member_method_static_private$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_static_private$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -72615,7 +70982,6 @@ const declaration_member_method_static_private$292 = (
 							declaration_member_method_static_private$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_static_private$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_private$292_attributes$1),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -72638,174 +71004,18 @@ const declaration_member_method_static_private$292 = (
 					: b.dimensions(
 							declaration_member_method_static_private$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_static_private$292_dimensions)
-						)
-		});
-	throw noFormBuildsError('java', 'declaration.member.method.static.private', input, []);
-};
-const declaration_member_method_static_private$292$1 = (
-	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.static.private', 'static.private'>,
-		declaration_member_method_static_private$Slots
-	>
-): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld(
-		'declaration.member.method.static.private',
-		input,
-		[
-			'attributes',
-			'dimensions',
-			'extern',
-			'name',
-			'parameters',
-			'receiver',
-			'returnType',
-			'split',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['default', 'final', 'strictfp', 'synchronized']
-	);
-	const attributes$divided = dividedAt(
-		'declaration.member.method.static.private.split',
-		input.attributes ?? [],
-		input.split
-	);
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
-	const thrown$first = (input.thrown ?? [])[0];
-	const thrown$rest = (input.thrown ?? []).slice(1);
-	const parameters$first = (input.parameters ?? [])[0];
-	const parameters$rest = (input.parameters ?? []).slice(1);
-	const dimensions$first = (input.dimensions ?? [])[0];
-	const dimensions$rest = (input.dimensions ?? []).slice(1);
-	if (input.receiver === undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_static_private$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_static_private$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_private$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_static_private$292$1_attributes),
-					125,
-					87,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_static_private$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.static.private.returnType')
-					: declaration_member_method_static_private$292$1_returnType(input.returnType),
-			name: declaration_member_method_static_private$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_static_private$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_static_private$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_private$292$1_attributes$1),
-			parameters: b.formalParameters(
-				parameters$first === undefined
-					? undefined
-					: b.formalParametersElements(
-							declaration_member_method_static_private$292$1_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static_private$292$1_parameters)
-						)
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_static_private$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_static_private$292$1_dimensions)
 						),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_static_private$292$1_statements))
-		});
-	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_static_private$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_static_private$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_private$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_static_private$292$1_attributes),
-					125,
-					87,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_static_private$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.static.private.returnType')
-					: declaration_member_method_static_private$292$1_returnType(input.returnType),
-			name: declaration_member_method_static_private$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_static_private$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_static_private$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_private$292$1_attributes$1),
-			parameters: b.formalParameters(
-				input.receiver === undefined
-					? undefined
-					: b.formalParametersElementsReceiver({
-							formalParametersElementsReceiverGroup:
-								parameters$first === undefined
-									? undefined
-									: [
-											b.formalParametersElements(
-												declaration_member_method_static_private$292$1_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_static_private$292$1_parameters$1)
-											)
-										],
-							receiver: declaration_member_method_static_private$292$1_receiver(input.receiver)
-						})
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_static_private$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_static_private$292$1_dimensions)
-						),
-			body:
-				input.statements === undefined
-					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_static_private$292$1_statements))
+					: b.block(...(input.statements ?? []).map(declaration_member_method_static_private$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_private$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.static.private', input, []);
 };
 const declaration_member_method_static_protected$292 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.static.protected', 'static.protected'>,
+		PathInput<JavaMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
 		declaration_member_method_static_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
@@ -72821,6 +71031,7 @@ const declaration_member_method_static_protected$292 = (
 			'receiver',
 			'returnType',
 			'split',
+			'statements',
 			'thrown',
 			'typeParameters'
 		],
@@ -72860,9 +71071,7 @@ const declaration_member_method_static_protected$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.static.protected.extern')
-						: declaration_member_method_static_protected$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_static_protected$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -72877,7 +71086,6 @@ const declaration_member_method_static_protected$292 = (
 							declaration_member_method_static_protected$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_static_protected$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_protected$292_attributes$1),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -72892,7 +71100,12 @@ const declaration_member_method_static_protected$292 = (
 					: b.dimensions(
 							declaration_member_method_static_protected$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_static_protected$292_dimensions)
-						)
+						),
+			body:
+				input.statements === undefined
+					? b.block()
+					: b.block(...(input.statements ?? []).map(declaration_member_method_static_protected$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_protected$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -72915,9 +71128,7 @@ const declaration_member_method_static_protected$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.static.protected.extern')
-						: declaration_member_method_static_protected$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_static_protected$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -72932,7 +71143,6 @@ const declaration_member_method_static_protected$292 = (
 							declaration_member_method_static_protected$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_static_protected$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_protected$292_attributes$1),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -72955,178 +71165,18 @@ const declaration_member_method_static_protected$292 = (
 					: b.dimensions(
 							declaration_member_method_static_protected$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_static_protected$292_dimensions)
-						)
-		});
-	throw noFormBuildsError('java', 'declaration.member.method.static.protected', input, []);
-};
-const declaration_member_method_static_protected$292$1 = (
-	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.static.protected', 'static.protected'>,
-		declaration_member_method_static_protected$Slots
-	>
-): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld(
-		'declaration.member.method.static.protected',
-		input,
-		[
-			'attributes',
-			'dimensions',
-			'extern',
-			'name',
-			'parameters',
-			'receiver',
-			'returnType',
-			'split',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['default', 'final', 'strictfp', 'synchronized']
-	);
-	const attributes$divided = dividedAt(
-		'declaration.member.method.static.protected.split',
-		input.attributes ?? [],
-		input.split
-	);
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
-	const thrown$first = (input.thrown ?? [])[0];
-	const thrown$rest = (input.thrown ?? []).slice(1);
-	const parameters$first = (input.parameters ?? [])[0];
-	const parameters$rest = (input.parameters ?? []).slice(1);
-	const dimensions$first = (input.dimensions ?? [])[0];
-	const dimensions$rest = (input.dimensions ?? []).slice(1);
-	if (input.receiver === undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_static_protected$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_static_protected$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_protected$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_static_protected$292$1_attributes),
-					124,
-					87,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_static_protected$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.static.protected.returnType')
-					: declaration_member_method_static_protected$292$1_returnType(input.returnType),
-			name: declaration_member_method_static_protected$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_static_protected$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_static_protected$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_static_protected$292$1_attributes$1
-			),
-			parameters: b.formalParameters(
-				parameters$first === undefined
-					? undefined
-					: b.formalParametersElements(
-							declaration_member_method_static_protected$292$1_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static_protected$292$1_parameters)
-						)
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_static_protected$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_static_protected$292$1_dimensions)
 						),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_static_protected$292$1_statements))
-		});
-	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_static_protected$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_static_protected$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_protected$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_static_protected$292$1_attributes),
-					124,
-					87,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_static_protected$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.static.protected.returnType')
-					: declaration_member_method_static_protected$292$1_returnType(input.returnType),
-			name: declaration_member_method_static_protected$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_static_protected$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_static_protected$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_static_protected$292$1_attributes$1
-			),
-			parameters: b.formalParameters(
-				input.receiver === undefined
-					? undefined
-					: b.formalParametersElementsReceiver({
-							formalParametersElementsReceiverGroup:
-								parameters$first === undefined
-									? undefined
-									: [
-											b.formalParametersElements(
-												declaration_member_method_static_protected$292$1_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_static_protected$292$1_parameters$1)
-											)
-										],
-							receiver: declaration_member_method_static_protected$292$1_receiver(input.receiver)
-						})
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_static_protected$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_static_protected$292$1_dimensions)
-						),
-			body:
-				input.statements === undefined
-					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_static_protected$292$1_statements))
+					: b.block(...(input.statements ?? []).map(declaration_member_method_static_protected$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_protected$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.static.protected', input, []);
 };
 const declaration_member_method_static_public$292 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.static.public', 'static.public'>,
+		PathInput<JavaMap, 'declaration.member.method.static.public', 'method.static.public'>,
 		declaration_member_method_static_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
@@ -73142,6 +71192,7 @@ const declaration_member_method_static_public$292 = (
 			'receiver',
 			'returnType',
 			'split',
+			'statements',
 			'thrown',
 			'typeParameters'
 		],
@@ -73181,9 +71232,7 @@ const declaration_member_method_static_public$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.static.public.extern')
-						: declaration_member_method_static_public$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_static_public$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -73198,7 +71247,6 @@ const declaration_member_method_static_public$292 = (
 							declaration_member_method_static_public$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_static_public$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_public$292_attributes$1),
 			parameters: b.formalParameters(
 				parameters$first === undefined
 					? undefined
@@ -73213,7 +71261,12 @@ const declaration_member_method_static_public$292 = (
 					: b.dimensions(
 							declaration_member_method_static_public$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_static_public$292_dimensions)
-						)
+						),
+			body:
+				input.statements === undefined
+					? b.block()
+					: b.block(...(input.statements ?? []).map(declaration_member_method_static_public$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_public$292_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
@@ -73236,9 +71289,7 @@ const declaration_member_method_static_public$292 = (
 					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
 					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
 					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					input.extern === undefined
-						? missing('declaration.member.method.static.public.extern')
-						: declaration_member_method_static_public$292_extern(input.extern)
+					...(input.extern === undefined ? [] : [declaration_member_method_static_public$292_extern(input.extern)])
 				])
 			),
 			returnType:
@@ -73253,7 +71304,6 @@ const declaration_member_method_static_public$292 = (
 							declaration_member_method_static_public$292_thrown$item(thrown$first),
 							...thrown$rest.map(declaration_member_method_static_public$292_thrown$item)
 						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_public$292_attributes$1),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -73276,168 +71326,12 @@ const declaration_member_method_static_public$292 = (
 					: b.dimensions(
 							declaration_member_method_static_public$292_dimensions(dimensions$first),
 							...dimensions$rest.map(declaration_member_method_static_public$292_dimensions)
-						)
-		});
-	throw noFormBuildsError('java', 'declaration.member.method.static.public', input, []);
-};
-const declaration_member_method_static_public$292$1 = (
-	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.static.public', 'static.public'>,
-		declaration_member_method_static_public$Slots
-	>
-): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld(
-		'declaration.member.method.static.public',
-		input,
-		[
-			'attributes',
-			'dimensions',
-			'extern',
-			'name',
-			'parameters',
-			'receiver',
-			'returnType',
-			'split',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['default', 'final', 'strictfp', 'synchronized']
-	);
-	const attributes$divided = dividedAt(
-		'declaration.member.method.static.public.split',
-		input.attributes ?? [],
-		input.split
-	);
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
-	const thrown$first = (input.thrown ?? [])[0];
-	const thrown$rest = (input.thrown ?? []).slice(1);
-	const parameters$first = (input.parameters ?? [])[0];
-	const parameters$rest = (input.parameters ?? []).slice(1);
-	const dimensions$first = (input.dimensions ?? [])[0];
-	const dimensions$rest = (input.dimensions ?? []).slice(1);
-	if (input.receiver === undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_static_public$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_static_public$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_static_public$292$1_attributes),
-					123,
-					87,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_static_public$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.static.public.returnType')
-					: declaration_member_method_static_public$292$1_returnType(input.returnType),
-			name: declaration_member_method_static_public$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_static_public$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_static_public$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_public$292$1_attributes$1),
-			parameters: b.formalParameters(
-				parameters$first === undefined
-					? undefined
-					: b.formalParametersElements(
-							declaration_member_method_static_public$292$1_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static_public$292$1_parameters)
-						)
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_static_public$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_static_public$292$1_dimensions)
 						),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_static_public$292$1_statements))
-		});
-	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
-		return b.methodDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParameters(
-							declaration_member_method_static_public$292$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_static_public$292$1_typeParameters$item)
-						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public$292$1_typeParameters(input.typeParameters),
-			modifiers: b.modifiers(
-				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_static_public$292$1_attributes),
-					123,
-					87,
-					...((input.$modifiers ?? []).includes('final') ? ([120] as const) : []),
-					...((input.$modifiers ?? []).includes('strictfp') ? ([127] as const) : []),
-					...((input.$modifiers ?? []).includes('default') ? ([101] as const) : []),
-					...((input.$modifiers ?? []).includes('synchronized') ? ([76] as const) : []),
-					...(input.extern === undefined ? [] : [declaration_member_method_static_public$292$1_extern(input.extern)])
-				])
-			),
-			returnType:
-				input.returnType === undefined
-					? missing('declaration.member.method.static.public.returnType')
-					: declaration_member_method_static_public$292$1_returnType(input.returnType),
-			name: declaration_member_method_static_public$292$1_name(input.name),
-			thrown:
-				thrown$first === undefined
-					? undefined
-					: b.throws(
-							declaration_member_method_static_public$292$1_thrown$item(thrown$first),
-							...thrown$rest.map(declaration_member_method_static_public$292$1_thrown$item)
-						),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_public$292$1_attributes$1),
-			parameters: b.formalParameters(
-				input.receiver === undefined
-					? undefined
-					: b.formalParametersElementsReceiver({
-							formalParametersElementsReceiverGroup:
-								parameters$first === undefined
-									? undefined
-									: [
-											b.formalParametersElements(
-												declaration_member_method_static_public$292$1_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_static_public$292$1_parameters$1)
-											)
-										],
-							receiver: declaration_member_method_static_public$292$1_receiver(input.receiver)
-						})
-			),
-			dimensions:
-				dimensions$first === undefined
-					? undefined
-					: b.dimensions(
-							declaration_member_method_static_public$292$1_dimensions(dimensions$first),
-							...dimensions$rest.map(declaration_member_method_static_public$292$1_dimensions)
-						),
-			body:
-				input.statements === undefined
-					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_static_public$292$1_statements))
+					: b.block(...(input.statements ?? []).map(declaration_member_method_static_public$292_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_public$292_attributes$1)
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.static.public', input, []);
 };
@@ -77344,55 +75238,27 @@ const declaration_member_field_public = (
 };
 const declaration_member_method = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.method'>, declaration_member_method$Slots>
-): ReturnType<typeof b.methodDeclaration> | ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method', input);
-	if (
-		input.extern !== undefined &&
-		input.name !== undefined &&
-		input.returnType !== undefined &&
-		input.statements === undefined
-	)
-		return declaration_member_method$292(input);
-	return declaration_member_method$292$1(input);
+	return declaration_member_method$292(input);
 };
 const declaration_member_method_private = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
-): ReturnType<typeof b.methodDeclaration> | ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.private', input);
-	if (
-		input.extern !== undefined &&
-		input.name !== undefined &&
-		input.returnType !== undefined &&
-		input.statements === undefined
-	)
-		return declaration_member_method_private$292(input);
-	return declaration_member_method_private$292$1(input);
+	return declaration_member_method_private$292(input);
 };
 const declaration_member_method_protected = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
-): ReturnType<typeof b.methodDeclaration> | ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.protected', input);
-	if (
-		input.extern !== undefined &&
-		input.name !== undefined &&
-		input.returnType !== undefined &&
-		input.statements === undefined
-	)
-		return declaration_member_method_protected$292(input);
-	return declaration_member_method_protected$292$1(input);
+	return declaration_member_method_protected$292(input);
 };
 const declaration_member_method_public = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
-): ReturnType<typeof b.methodDeclaration> | ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.public', input);
-	if (
-		input.extern !== undefined &&
-		input.name !== undefined &&
-		input.returnType !== undefined &&
-		input.statements === undefined
-	)
-		return declaration_member_method_public$292(input);
-	return declaration_member_method_public$292$1(input);
+	return declaration_member_method_public$292(input);
 };
 const declaration_member_method_signature_abstract_protected = (
 	input: ArmInput<
@@ -77403,6 +75269,15 @@ const declaration_member_method_signature_abstract_protected = (
 	refuseOtherPath('declaration.member.method.signature.abstract.protected', input);
 	return declaration_member_method_signature_abstract_protected$292(input);
 };
+const declaration_member_method_signature_private = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.signature.private'>,
+		declaration_member_method_signature_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	refuseOtherPath('declaration.member.method.signature.private', input);
+	return declaration_member_method_signature_private$292(input);
+};
 const declaration_member_method_signature_protected = (
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.protected'>,
@@ -77412,66 +75287,74 @@ const declaration_member_method_signature_protected = (
 	refuseOtherPath('declaration.member.method.signature.protected', input);
 	return declaration_member_method_signature_protected$292(input);
 };
+const declaration_member_method_signature_static = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.signature.static'>,
+		declaration_member_method_signature_static$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	refuseOtherPath('declaration.member.method.signature.static', input);
+	return declaration_member_method_signature_static$292(input);
+};
+const declaration_member_method_signature_static_private = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.signature.static.private'>,
+		declaration_member_method_signature_static_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	refuseOtherPath('declaration.member.method.signature.static.private', input);
+	return declaration_member_method_signature_static_private$292(input);
+};
+const declaration_member_method_signature_static_protected = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.signature.static.protected'>,
+		declaration_member_method_signature_static_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	refuseOtherPath('declaration.member.method.signature.static.protected', input);
+	return declaration_member_method_signature_static_protected$292(input);
+};
+const declaration_member_method_signature_static_public = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.signature.static.public'>,
+		declaration_member_method_signature_static_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	refuseOtherPath('declaration.member.method.signature.static.public', input);
+	return declaration_member_method_signature_static_public$292(input);
+};
 const declaration_member_method_static = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-): ReturnType<typeof b.methodDeclaration> | ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static', input);
-	if (
-		input.extern !== undefined &&
-		input.name !== undefined &&
-		input.returnType !== undefined &&
-		input.statements === undefined
-	)
-		return declaration_member_method_static$292(input);
-	return declaration_member_method_static$292$1(input);
+	return declaration_member_method_static$292(input);
 };
 const declaration_member_method_static_private = (
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.static.private'>,
 		declaration_member_method_static_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> | ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.private', input);
-	if (
-		input.extern !== undefined &&
-		input.name !== undefined &&
-		input.returnType !== undefined &&
-		input.statements === undefined
-	)
-		return declaration_member_method_static_private$292(input);
-	return declaration_member_method_static_private$292$1(input);
+	return declaration_member_method_static_private$292(input);
 };
 const declaration_member_method_static_protected = (
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.static.protected'>,
 		declaration_member_method_static_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> | ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.protected', input);
-	if (
-		input.extern !== undefined &&
-		input.name !== undefined &&
-		input.returnType !== undefined &&
-		input.statements === undefined
-	)
-		return declaration_member_method_static_protected$292(input);
-	return declaration_member_method_static_protected$292$1(input);
+	return declaration_member_method_static_protected$292(input);
 };
 const declaration_member_method_static_public = (
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.static.public'>,
 		declaration_member_method_static_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> | ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.public', input);
-	if (
-		input.extern !== undefined &&
-		input.name !== undefined &&
-		input.returnType !== undefined &&
-		input.statements === undefined
-	)
-		return declaration_member_method_static_public$292(input);
-	return declaration_member_method_static_public$292$1(input);
+	return declaration_member_method_static_public$292(input);
 };
 const declaration_member_static_block = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.static_block'>, declaration_member_static_block$Slots>
@@ -78450,7 +76333,13 @@ export const portableBuild = {
 				public: declaration_member_method_public,
 				signature: {
 					abstract: { protected: declaration_member_method_signature_abstract_protected },
-					protected: declaration_member_method_signature_protected
+					private: declaration_member_method_signature_private,
+					protected: declaration_member_method_signature_protected,
+					static: Object.assign(declaration_member_method_signature_static, {
+						private: declaration_member_method_signature_static_private,
+						protected: declaration_member_method_signature_static_protected,
+						public: declaration_member_method_signature_static_public
+					})
 				},
 				static: Object.assign(declaration_member_method_static, {
 					private: declaration_member_method_static_private,

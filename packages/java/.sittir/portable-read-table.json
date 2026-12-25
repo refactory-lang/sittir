@@ -312,6 +312,11 @@
 				292
 			]
 		},
+		"declaration.member.method.signature.private": {
+			"ids": [
+				292
+			]
+		},
 		"declaration.member.method.signature.protected": {
 			"ids": [
 				292
@@ -320,6 +325,26 @@
 		"declaration.member.method.signature.public": {
 			"ids": [
 				266,
+				292
+			]
+		},
+		"declaration.member.method.signature.static": {
+			"ids": [
+				292
+			]
+		},
+		"declaration.member.method.signature.static.private": {
+			"ids": [
+				292
+			]
+		},
+		"declaration.member.method.signature.static.protected": {
+			"ids": [
+				292
+			]
+		},
+		"declaration.member.method.signature.static.public": {
+			"ids": [
 				292
 			]
 		},
@@ -4538,57 +4563,6 @@
 			{
 				"path": "declaration.member.method",
 				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"292": 8
-								}
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								247
-							],
-							"slots": {
-								"292": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								132
-							],
-							"slots": {
-								"247": 0
-							}
-						}
-					}
-				]
-			},
-			{
-				"path": "declaration.member.method",
-				"within": [],
 				"test": []
 			},
 			{
@@ -4805,276 +4779,6 @@
 				]
 			},
 			{
-				"path": "declaration.member.method.static.public",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"292": 8
-								}
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								247
-							],
-							"slots": {
-								"292": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								132
-							],
-							"slots": {
-								"247": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "static",
-							"slots": {
-								"247": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "public",
-							"slots": {
-								"247": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.method",
-					"declaration.member.method.static",
-					"declaration.member.method.public"
-				]
-			},
-			{
-				"path": "declaration.member.method.static.protected",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"292": 8
-								}
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								247
-							],
-							"slots": {
-								"292": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								132
-							],
-							"slots": {
-								"247": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "static",
-							"slots": {
-								"247": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "protected",
-							"slots": {
-								"247": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.method",
-					"declaration.member.method.static",
-					"declaration.member.method.protected"
-				]
-			},
-			{
-				"path": "declaration.member.method.static.private",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"292": 8
-								}
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								247
-							],
-							"slots": {
-								"292": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								132
-							],
-							"slots": {
-								"247": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "static",
-							"slots": {
-								"247": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "private",
-							"slots": {
-								"247": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.method",
-					"declaration.member.method.static",
-					"declaration.member.method.private"
-				]
-			},
-			{
 				"path": "declaration.member.method.static",
 				"within": [],
 				"test": [
@@ -5274,290 +4978,6 @@
 							],
 							"slots": {
 								"292": 8
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.method"
-				]
-			},
-			{
-				"path": "declaration.member.method.static",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"292": 8
-								}
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								247
-							],
-							"slots": {
-								"292": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								132
-							],
-							"slots": {
-								"247": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "static",
-							"slots": {
-								"247": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.method"
-				]
-			},
-			{
-				"path": "declaration.member.method.public",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"292": 8
-								}
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								247
-							],
-							"slots": {
-								"292": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								132
-							],
-							"slots": {
-								"247": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "public",
-							"slots": {
-								"247": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.method"
-				]
-			},
-			{
-				"path": "declaration.member.method.protected",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"292": 8
-								}
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								247
-							],
-							"slots": {
-								"292": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								132
-							],
-							"slots": {
-								"247": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "protected",
-							"slots": {
-								"247": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.method"
-				]
-			},
-			{
-				"path": "declaration.member.method.private",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "not",
-							"of": {
-								"op": "present",
-								"slots": {
-									"292": 8
-								}
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								247
-							],
-							"slots": {
-								"292": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "is",
-							"types": [
-								132
-							],
-							"slots": {
-								"247": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"292": 0
-								}
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "private",
-							"slots": {
-								"247": 0
 							}
 						}
 					}
@@ -5713,6 +5133,231 @@
 				]
 			},
 			{
+				"path": "declaration.member.method.signature.static.public",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "not",
+							"of": {
+								"op": "present",
+								"slots": {
+									"292": 8
+								}
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								247
+							],
+							"slots": {
+								"292": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"292": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "static",
+							"slots": {
+								"247": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"292": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "public",
+							"slots": {
+								"247": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.member.method.static.public",
+					"declaration.member.method.static",
+					"declaration.member.method.public",
+					"declaration.member.method.signature.static",
+					"declaration.member.method.signature.public",
+					"declaration.member.method.signature"
+				]
+			},
+			{
+				"path": "declaration.member.method.signature.static.protected",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "not",
+							"of": {
+								"op": "present",
+								"slots": {
+									"292": 8
+								}
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								247
+							],
+							"slots": {
+								"292": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"292": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "static",
+							"slots": {
+								"247": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"292": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "protected",
+							"slots": {
+								"247": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.member.method.static.protected",
+					"declaration.member.method.static",
+					"declaration.member.method.protected",
+					"declaration.member.method.signature.static",
+					"declaration.member.method.signature.protected",
+					"declaration.member.method.signature"
+				]
+			},
+			{
+				"path": "declaration.member.method.signature.static.private",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "not",
+							"of": {
+								"op": "present",
+								"slots": {
+									"292": 8
+								}
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								247
+							],
+							"slots": {
+								"292": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"292": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "static",
+							"slots": {
+								"247": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"292": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "private",
+							"slots": {
+								"247": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.member.method.static.private",
+					"declaration.member.method.static",
+					"declaration.member.method.private",
+					"declaration.member.method.signature.static",
+					"declaration.member.method.signature.private",
+					"declaration.member.method.signature"
+				]
+			},
+			{
 				"path": "declaration.member.method.signature.abstract",
 				"within": [],
 				"test": [
@@ -5762,6 +5407,60 @@
 				],
 				"refines": [
 					"declaration.member.method",
+					"declaration.member.method.signature"
+				]
+			},
+			{
+				"path": "declaration.member.method.signature.static",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "not",
+							"of": {
+								"op": "present",
+								"slots": {
+									"292": 8
+								}
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								247
+							],
+							"slots": {
+								"292": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"292": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "static",
+							"slots": {
+								"247": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.member.method.static",
 					"declaration.member.method.signature"
 				]
 			},
@@ -5870,6 +5569,60 @@
 				"refines": [
 					"declaration.member.method",
 					"declaration.member.method.protected",
+					"declaration.member.method.signature"
+				]
+			},
+			{
+				"path": "declaration.member.method.signature.private",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "not",
+							"of": {
+								"op": "present",
+								"slots": {
+									"292": 8
+								}
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								247
+							],
+							"slots": {
+								"292": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"292": 0
+								}
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "private",
+							"slots": {
+								"247": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.member.method.private",
 					"declaration.member.method.signature"
 				]
 			},
