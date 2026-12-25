@@ -9,14 +9,14 @@ The aim: code from a builder looks as the language's own formatter would write i
 | section | state |
 | --- | --- |
 | [1. What a render copies and what it writes](#1-what-a-render-copies-and-what-it-writes) | built |
-| [2. Options](#2-options) | built, except that a spelling such as `0x` or `0X` is no render option yet |
+| [2. Options](#2-options) | built, except that a spelling such as `0x` or `0X` is no render option yet, and that a choice isn't taken over through a token or a repetition |
 | [3. Addresses](#3-addresses) | built. Some gaps in rust, typescript and scm still have two addresses, and some places in C#, Java, Go and Rust have none |
 | [4. What a gap holds by default](#4-what-a-gap-holds-by-default) | built |
 | [5. Where several marks meet](#5-where-several-marks-meet) | built |
 | [6. Spaces the language needs](#6-spaces-the-language-needs) | built |
 | [7. What an option may not do](#7-what-an-option-may-not-do) | built for gaps that take no whitespace and for what a token's own text refuses. Not built for line breaks that mean something |
 | [8. Blank lines between groups](#8-blank-lines-between-groups) | built. Only rust declares the addresses |
-| [9. Line width](#9-line-width) | built in rust and typescript |
+| [9. Line width](#9-line-width) | built in rust and typescript. A copied item of a broken list keeps its other lines at the old depth |
 | [10. A trailing separator only when broken](#10-a-trailing-separator-only-when-broken) | built, and rust's default |
 | [11. Reformat](#11-reformat) | not built, no plan |
 | [12. A style taken from files](#12-a-style-taken-from-files) | `adoptStyle` takes the indentation and the file's two ends. The rest isn't built, no plan |
@@ -57,6 +57,7 @@ There is no level for a file or a parse: an engine doesn't know files, and a nod
 | a choice among equal forms | `statements: { terminator: kinds.AutomaticSemicolon }` | the kinds of the forms; `null` for an optional token that isn't written; a `Delimiter` for a separator before the first or after the last item |
 
 - **A choice is an option only where the grammar declares a `preference` for it.** An arm that a bare value means, `arm.default`, is something else: a bare trait clause is the positive one, and that isn't formatting.
+- **A choice belongs to the rule that declares it.** Every rule that refers to that rule takes over its values, its default and what the caller set, also through other rules, a repetition or a token, unless it declares something for its own place (the user, 2026-10-07). Where the other rule is a node of its own, that is so already, because an address belongs to a kind ([section 3](#3-addresses)). *Through a repetition or a token it isn't built. The line ending, the only place that needed it so far, is built in another way.*
 - **No option changes what a node is.** A node carries its form as its kind. Turning one statement into another is an edit.
 - **No option changes what the code says** ([section 7](#7-what-an-option-may-not-do)).
 - **A choice nobody made takes the default.** No builder requires it, and a builder's own argument for it is worth more than any option.
@@ -224,9 +225,13 @@ render: {
 
 **Which gaps may break:** the one before the first item, the one after a separator, and the one after the last item. A list without separators, such as a file's statements, isn't concerned. The gap has text on both sides, takes a line break, and nobody set it: neither the caller's options nor whitespace beside the node.
 
-**Which nodes:** everything the writer writes, a node rendered on its own from column 0 included (the user, 2026-12-13). A copied list stays as it is. [Reformat](#11-reformat) breaks it.
+A list that no bracket encloses follows the same rule. *So a long `let x = …;` in typescript becomes `let⏎  x = …⏎;`, which no formatter writes ([section 16](#16-later)).*
 
-A grammar takes part by declaring `layout: { newline: 'lists' }`. Python can't yet, because outside brackets its line break needs a `\` (section 7).
+**What stays long:** a chain of calls, operators between expressions, the contents of a macro, a long string. The width counts characters: a wide or a combining one is one column.
+
+**Which nodes:** everything the writer writes, a node rendered on its own from column 0 included (the user, 2026-12-13). A copied list stays as it is. [Reformat](#11-reformat) breaks it. A copied item of a list that breaks moves one level deeper with it. *Today only its first line does.*
+
+A grammar takes part by declaring `layout: { newline: 'lists' }`. Python can't yet, because outside brackets its line break needs a `\` ([section 7](#7-what-an-option-may-not-do)). When it does, only its lists inside brackets break: a width never writes a `\` (the user, 2026-10-09).
 
 ## 10. A trailing separator only when broken
 
@@ -337,7 +342,7 @@ Considered and dropped:
 
 ## 16. Later
 
-- Lists: `fill` (as many items on a line as fit), a single item that hugs its brackets, operators first when a long `+` or `&&` breaks. The option that chooses between rules comes with the second rule (the user, 2026-12-13).
+- Lists: `fill` (as many items on a line as fit), a single item that hugs its brackets, a single item without brackets that stays on its line, operators first when a long `+` or `&&` breaks. The option that chooses between rules comes with the second rule (the user, 2026-12-13).
 - Columns that line up, as in macros and comments.
 - Python: a body on one line, `def f(): pass`, as an option.
 - Labels and the facts of section 7 as captures in `bindings.scm`, beside the vocabulary's.
