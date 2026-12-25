@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { cellFormatOf, wordOf } from '@sittir/common/engine';
 import { builtRecordOf } from '@sittir/common/utils';
+import { Arena } from '../../common/src/built-arena.ts';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { updateDraft } from '../../common/src/with-draft.ts';
 import { getActiveBackend } from '../src/backend.ts';
@@ -220,6 +221,22 @@ describe('a long run, in arena storage', () => {
 		const changed = after.flatMap(([, , , items], f) => items.flatMap((item, s) => (item === before[f]![3][s] ? [] : [[f, s]])));
 		expect(changed).toEqual(EIGHT.map(site));
 		expect(String(rs.render(root.statements()[3].body().statements()[5]))).toBe('h1();');
+	});
+
+	it.each(WAYS)('a list of 6,400 items whose items change only in place writes no run through %s, and one for an item it replaces', async (_, inOne) => {
+		using rs = await opened();
+		const b = rs.build;
+		const root = b.sourceFile({ statements: Array.from({ length: 6400 }, (_, n) => b.functionItem({ name: b.identifier(`f${n}`), parameters: [], body: b.block() })) });
+		const runs = vi.spyOn(Arena.prototype, 'run');
+		try {
+			updated(root, inOne, (draft, _, n) => void (draft.statements[n].name = `g${n}`));
+			const renamed = runs.mock.calls.filter(([cells]) => cells > 1).length;
+			updated(root, inOne, (draft, build, n) => void (draft.statements[n] = build.functionItem({ name: `h${n}`, parameters: [], body: build.block() })));
+			expect([renamed, runs.mock.calls.filter(([cells]) => cells > 1).length]).toEqual([0, inOne ? 1 : 8]);
+		} finally {
+			runs.mockRestore();
+		}
+		expect(root.statements().map((fn: any) => fn.name().$text()).filter((name: string) => name.startsWith('h'))).toEqual(EIGHT.map((n) => `h${n}`));
 	});
 
 	it.each(WAYS)("a list of 6,400 items keeps its run, every item and every other text through %s of a leaf's text", async (_, inOne) => {

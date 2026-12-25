@@ -502,6 +502,42 @@ describe.each(['built', 'parsed'] as const)('an $update that fails in arena stor
 	});
 });
 
+const MOVED_FAILURES: readonly (readonly [title: string, edit: Callback, refusal: string])[] = [
+	[
+		"leaves a hole after an item whose list's items it moved",
+		(draft, build) => {
+			draft.statements[0].body.statements.unshift(callOf(build, 'q'));
+			draft.statements.unshift(fnOf(build, named('u')));
+			delete draft.statements[3];
+		},
+		'has no item at 3'
+	],
+	[
+		'leaves a hole after the items it moved by removing one before them',
+		(draft) => {
+			draft.statements[0].body.statements.shift();
+			draft.statements.splice(1, 1);
+			delete draft.statements[4];
+		},
+		'has no item at 4'
+	]
+];
+
+describe.each(['built', 'parsed'] as const)('an $update that fails in arena storage after it moved items of a list, on a tree %s, in an engine that verifies nothing', (origin) => {
+	it.each(MOVED_FAILURES)('%s, and leaves every word of the tree and every count', async (_, edit, refusal) => {
+		using rs = await opened();
+		const { root } = grown(rs, origin);
+		const [text, words, census] = [String(rs.render(root)), wordsOf(root), censusOf(root)];
+		expect(() => update(root, edit)).toThrow(refusal);
+		expect(wordsLeft(root, words)).toEqual(words);
+		expect(censusOf(root)).toEqual(census);
+		expect(String(rs.render(root))).toBe(text);
+		update(root, (draft, build) => void draft.statements.unshift(fnOf(build, named('w'))));
+		expect(root.statements().map(nameOf)).toEqual(['w', ...text.match(/fn (\w+)/g)!.map((fn) => fn.slice(3))]);
+		expect(released(rs, root)).toEqual(EMPTY);
+	});
+});
+
 const EXPIRED = 'this node was read before an edit changed its tree: read it again from its root';
 
 describe.each(['built', 'parsed'] as const)('the views an $update in arena storage ends, on a tree %s', (origin) => {
@@ -555,6 +591,28 @@ const XY = [
 	['x', true],
 	['y', false]
 ] as const;
+
+type Leaf = readonly [name: string, commented: boolean];
+const LEAVES: readonly Leaf[] = Array.from({ length: 64 }, (_, at) => [`x${at}`, false] as const);
+const LEAF_EDITS: readonly (readonly [title: string, edit: (items: any, build: any) => void, expected: (was: readonly Leaf[]) => readonly Leaf[]])[] = [
+	['inserts one at its front', (items, build) => void items.unshift(build.identifier('y')), (was) => [['y', false], ...was]],
+	['removes one', (items) => void items.splice(2, 1), (was) => was.toSpliced(2, 1)],
+	['replaces one', (items, build) => void (items[3] = build.identifier('y')), (was) => was.with(3, ['y', false])],
+	['pops one', (items) => void items.pop(), (was) => was.slice(0, -1)]
+];
+
+describe.each(['built', 'parsed'] as const)('an $update in arena storage of a list of leaves, on a tree %s', (origin) => {
+	it.each(LEAF_EDITS)('that %s twice renders and counts as the same tree made afresh', async (_, edit, expected) => {
+		using rs = await opened();
+		const root = origin === 'built' ? tupleFile(rs.build, 'a', LEAVES) : parsedFile(rs, (b) => tupleFile(b, 'a', LEAVES));
+		for (let n = 0; n < 2; n++) update(root, (draft, build) => edit(draft.statements[0].body.statements[1].content.expression.elements, build));
+		using fresh = await opened();
+		const want = tupleFile(fresh.build, 'a', expected(expected(LEAVES)));
+		expect(String(rs.render(root))).toBe(String(fresh.render(want)));
+		if (origin === 'built') expect(comparable(origin, root)).toEqual(comparable(origin, want));
+		expect(released(rs, root)).toEqual(EMPTY);
+	});
+});
 
 const COMMENTS: readonly (readonly [title: string, tree: (b: any, first: string) => any, edit: Callback, want: (b: any) => any, kept: readonly (readonly [from: Path, to: Path])[]])[] = [
 	[

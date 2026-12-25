@@ -1,5 +1,6 @@
 import type { AnyUntypedNode, CommitScope, UnitSidesWire } from '@sittir/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
+import { ListChange } from './draft-list.ts';
 import { admitChild, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import {
 	CALLBACK_IN_BUILD,
@@ -536,6 +537,10 @@ export class ObjectStorage {
 		if (tokens !== undefined) for (const key in from) if (isStorageKey(key) && !changes.some((change) => change.key === key)) made[key] = this.#ownCopy(from[key], tokens);
 		for (const { key, value } of changes) {
 			const held = from[key];
+			if (value instanceof ListChange) {
+				made[key] = value.assembled(Array.isArray(held) ? held : held === undefined || held === null ? [] : [held], (given, item) => placeItem(handle, kind, key, start, key, item, given));
+				continue;
+			}
 			if (typeof value === 'string' && typeof held === 'string' && memberIn(handle.querySlots[kind], key, held) === value) continue;
 			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps && !isObjectNode(value) ? held : this.#ownCopy(held, tokens);
 			else made[key] = placeSlot(handle, kind, key, start, key, value);
@@ -858,11 +863,12 @@ export function placeSlot(handle: EngineHandle | undefined, kind: string | numbe
 	if (typeof value !== 'object' || value === null) return value;
 	if (!Array.isArray(value)) return placeOne(handle, kind, slot, holder, key, -1, value);
 	const items: unknown[] = [...value];
-	for (let item = 0; item < items.length; item++) {
-		const given = items[item];
-		if (typeof given === 'object' && given !== null) items[item] = placeOne(handle, kind, slot, holder, key, item, given);
-	}
+	for (let item = 0; item < items.length; item++) items[item] = placeItem(handle, kind, slot, holder, key, item, items[item]);
 	return items;
+}
+
+function placeItem(handle: EngineHandle | undefined, kind: string | number, slot: string, holder: ObjectLink, key: string, item: number, given: unknown): unknown {
+	return typeof given === 'object' && given !== null ? placeOne(handle, kind, slot, holder, key, item, given) : given;
 }
 
 function placeOne(handle: EngineHandle | undefined, kind: string | number, slot: string, holder: ObjectLink | null, key: string, item: number, value: object): unknown {

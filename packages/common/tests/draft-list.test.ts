@@ -129,6 +129,36 @@ describe("a draft's list", () => {
 		expect([...list.places()].filter((place) => place?.value === UNREAD)).toHaveLength(6399 - 8 - 2);
 	});
 
+	it('hands on its final order as runs of originals and places, cut only where an item was put in, replaced, or read and not kept, reading nothing', () => {
+		const { proxy: draft, list, seen } = open(items(6400));
+		const read = [draft[10], draft[20]];
+		draft.unshift({ id: -1 });
+		draft[3001] = { id: -2 };
+		draft.splice(6000, 2);
+		seen.reads.length = 0;
+		const parts = [...list.parts((value) => value === read[0])];
+		expect(seen.reads).toEqual([]);
+		expect(parts).toEqual([
+			{ original: undefined, value: { id: -1 } },
+			{ start: 0, length: 20 },
+			{ original: 20, value: { id: 20 } },
+			{ start: 21, length: 2979 },
+			{ original: undefined, value: { id: -2 } },
+			{ start: 3001, length: 2998 },
+			{ start: 6001, length: 399 }
+		]);
+		const unfolded = parts.flatMap((part) => (part !== undefined && 'start' in part ? Array.from({ length: part.length }, (_, at) => part.start + at) : [part?.original ?? part]));
+		expect(unfolded).toEqual([...list.places()].map((place) => (place?.original === undefined ? place : place.original)));
+	});
+
+	it('hands on a hole as an absent part, and every read item as a place when none is kept', () => {
+		const { proxy: draft, list } = open(items(5));
+		void draft[1];
+		delete draft[3];
+		expect([...list.parts(() => false)]).toEqual([{ start: 0, length: 1 }, { original: 1, value: { id: 1 } }, { start: 2, length: 1 }, undefined, { start: 4, length: 1 }]);
+		expect([...list.touched()]).toEqual([{ id: 1 }]);
+	});
+
 	it('records no change for pop and shift on an empty list', () => {
 		const { proxy: draft, seen } = open([]);
 		expect([draft.pop(), draft.shift()]).toEqual([undefined, undefined]);

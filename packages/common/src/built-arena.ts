@@ -20,6 +20,7 @@ import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
 import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSides, decodeSideSpan, headerGapCodes, headerGapKinds, headerKind, headerSideBits, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, siteIndexIn, siteKey, type BuiltSide, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type SideSpan, type RecordCell } from './record-cell.ts';
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
+import { isKeptRun, ListChange, type KeptRun } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseReleasedLeaf, siteOf, type ArenaRecordRef } from './built-ref.ts';
@@ -981,29 +982,79 @@ export class Arena {
 	placeKept(position: RecordPosition, record: BuiltDraft, word: number, item: number): number {
 		const { $at: at, $link: link = null, $cellWord: from = NO_STEP, $item: index = -1 } = position;
 		if (link !== null && link.at === record.live) {
-			if (from !== word || index !== item) this.#leave(link, from, index);
+			if (from !== word || index !== item) this.#leave(link.at, link, from, index);
 			return at;
 		}
 		if (link === null || this.#updated === undefined || this.parsed(link.at) || heldRootOf(link) !== this.#updated) {
 			this.hold(at);
 			return at;
 		}
-		this.#leave(link, from, index);
+		this.#leave(link.at, link, from, index);
 		return at;
 	}
 
-	#leave(holder: Link, word: number, item: number): void {
-		this.#left.push(holder.at, word, item);
-		this.#leftLinks.push(holder);
+	placeRuns(record: BuiltDraft, word: number, change: ListChange): boolean {
+		const { copyOf: from, live } = record;
+		if (from === undefined || (live === undefined && !this.parsed(from)) || change.length > 2 ** this.format.nodeId.itemBits || this.#sitesIn(from, word)) return false;
+		const items = this.#rowCells(this.words(from, word + 1)[wordOf(from, this.format) + word]!);
+		return this.placingLeaves(() => {
+			const values = live === undefined ? undefined : this.#valueCells(record, word, change);
+			if (values !== undefined && unchangedRun(change, items, values)) return true;
+			if (live === undefined) this.dropCell(record.data[record.base + word]!, true);
+			record.data[record.base + word] = 0;
+			(record.patched ??= []).push([word, change]);
+			if (change.length === 0) return true;
+			const run = this.run(change.length);
+			record.data[record.base + word] = builtCell(run.at);
+			let [at, next] = [0, 0];
+			for (const piece of change.pieces) {
+				if (isKeptRun(piece)) {
+					this.#keepRun(record, word, change, piece, items, run, at);
+					if (live !== undefined && at !== piece.start) this.#leave(live, this.#pairLinks[this.#pairOf.get(record.at)!]!, word, piece.start, piece.length);
+					at += piece.length;
+				} else
+					for (const value of piece) {
+						run.data[run.base + 1 + at] = values === undefined ? cellOf(this, value, record, word, at) : values[next++]!;
+						at++;
+					}
+			}
+			return true;
+		});
+	}
+
+	#valueCells(record: BuiltDraft, word: number, change: ListChange): number[] {
+		const cells: number[] = [];
+		let at = 0;
+		for (const piece of change.pieces) {
+			if (isKeptRun(piece)) at += piece.length;
+			else for (const value of piece) cells.push(cellOf(this, value, record, word, at++));
+		}
+		return cells;
+	}
+
+	#keepRun(record: BuiltDraft, word: number, change: ListChange, { start, length }: KeptRun, items: ChunkWords, { data, base }: BuiltPlace, at: number): void {
+		const to = base + 1 + at;
+		if (record.live !== undefined) return data.set(items.subarray(start, start + length), to);
+		for (let n = 0; n < length; n++) {
+			const found = decodeCell(this, items[start + n]!);
+			if (found.form === 'child') this.hold(found.at);
+			data[to + n] = found.form === 'child' ? builtCell(found.at) : found.form === 'absent' || found.form === 'unit' ? items[start + n]! : cellOf(this, change.item(start + n), record, word, at + n);
+		}
+	}
+
+	#sitesIn(at: number, word: number): boolean {
+		return this.#sidesAt(at).rows.sites.some(([key]) => siteOfKey(key, this.format).word === word);
+	}
+
+	#leave(holder: number, link: Link | null, word: number, item: number, count = 1): void {
+		this.#left.push(holder, word, item, count);
+		this.#leftLinks.push(link);
 	}
 
 	#placePair(node: RecordHandle, pair: number, record: BuiltDraft, word: number, item: number): number {
 		const sites = this.#pairSites;
 		const [holder, from, index] = [sites[pair * 3]!, sites[pair * 3 + 1]!, sites[pair * 3 + 2]!];
-		if (holder !== record.live || from !== word || index !== item) {
-			this.#left.push(holder, from, index);
-			this.#leftLinks.push(this.#pairLinks[pair]!);
-		}
+		if (holder !== record.live || from !== word || index !== item) this.#leave(holder, this.#pairLinks[pair]!, from, index);
 		this.#linkUnder(node, this.#startIn(record), word, item);
 		return this.#pairs[pair]!.live!;
 	}
@@ -2838,10 +2889,10 @@ export class Arena {
 		start.owner ??= { start, follow: this.#follows, refusal: undefined };
 		this.#settleSurvivors(next);
 		const left = this.#left;
-		for (let n = 0; n < left.length; n += 3) {
+		for (let n = 0; n < left.length; n += 4) {
 			const [words, at] = this.#cellOf(left[n]!, left[n + 1]!, left[n + 2]!);
 			this.#leftWords.push(words);
-			this.#leftAt.push(at);
+			this.#leftAt.push(at, at + left[n + 3]!);
 		}
 		for (const { data, base, words: width, live } of this.#pairs) this.#unshare(this.#chunk(live!, width), wordOf(live!, this.format) + 1, data[base + 1]!, this.#noteWrite);
 		this.#reserve(this.#pairs.length);
@@ -2867,7 +2918,7 @@ export class Arena {
 
 	#commit({ start, next }: Prepared): void {
 		const left = this.#leftWords;
-		for (let n = 0; n < left.length; n++) left[n]![this.#leftAt[n]!] = 0;
+		for (let n = 0; n < left.length; n++) left[n]!.fill(0, this.#leftAt[n * 2]!, this.#leftAt[n * 2 + 1]!);
 		for (const [words, at, value] of this.#unshared) words[at] = value;
 		for (const record of this.#pairs) this.#commitPair(record);
 		this.#replaceStart(start, next);
@@ -2941,7 +2992,10 @@ export class Arena {
 		const leaving = (link: Link | null): void => {
 			for (let step = link; step !== null && !under.has(step.at); step = step.link) under.add(step.at);
 		};
-		this.#leftLinks.forEach(leaving);
+		this.#leftLinks.forEach((link, n) => {
+			leaving(link);
+			under.add(this.#left[n * 4]!);
+		});
 		const claims = Map.groupBy(this.#survivors, ({ node }) => node.$at);
 		for (const [at, placed] of claims) {
 			const { $link: link, $cellWord: word = NO_STEP, $item: item = -1 } = placed[0]!.node;
@@ -2958,14 +3012,14 @@ export class Arena {
 			const copy = cells[cellAt]!;
 			cells[cellAt] = builtCell(at, copy & 3);
 			this.drop(copy >>> 2, this.format.held.record);
-			this.#leave(link!, word, item);
+			this.#leave(holder, link!, word, item);
 			leaving(link!);
 		}
 	}
 
 	#leaves(holder: number, word: number, item: number): boolean {
 		const left = this.#left;
-		for (let n = 0; n < left.length; n += 3) if (left[n] === holder && left[n + 1] === word && left[n + 2] === item) return true;
+		for (let n = 0; n < left.length; n += 4) if (left[n] === holder && left[n + 1] === word && item >= left[n + 2]! && item < left[n + 2]! + left[n + 3]!) return true;
 		return false;
 	}
 
@@ -2987,9 +3041,9 @@ export class Arena {
 
 	#unborrow(minted: number, pairs: number, left: number, survivors: number): void {
 		const moved = new Set<number>();
-		for (let n = 0; n < this.#left.length; n += 3) {
+		for (let n = 0; n < this.#left.length; n += 4) {
 			const [words, at] = this.#cellOf(this.#left[n]!, this.#left[n + 1]!, this.#left[n + 2]!);
-			moved.add(words[at]! >>> 2);
+			for (let item = at; item < at + this.#left[n + 3]!; item++) moved.add(words[item]! >>> 2);
 		}
 		for (let n = this.#mintedCount - 1; n >= minted; n--) {
 			const at = this.#minted[n]!;
@@ -3038,7 +3092,7 @@ export class Arena {
 		this.#pairSites.length = pairs * 3;
 		this.#pairLinks.length = pairs;
 		this.#left.length = left;
-		this.#leftLinks.length = left / 3;
+		this.#leftLinks.length = left / 4;
 		this.#survivors.length = survivors;
 		this.#leftWords.length = 0;
 		this.#unshared.length = 0;
@@ -3734,6 +3788,18 @@ function foreignValue(value: unknown): string {
 	return `an object node of kind ${kind}`;
 }
 
+function unchangedRun(change: ListChange, items: ChunkWords, values: readonly number[]): boolean {
+	if (change.length !== items.length) return false;
+	let [at, next] = [0, 0];
+	for (const piece of change.pieces) {
+		if (!isKeptRun(piece)) {
+			for (let n = 0; n < piece.length; n++) if (values[next++] !== items[at++]) return false;
+		} else if (piece.start !== at) return false;
+		else at += piece.length;
+	}
+	return true;
+}
+
 /** Writes the list cell at `cell` of the drafted `record`: a run of `items.length` one-word cells after their number. */
 export function storeList(arena: Arena, record: BuiltDraft, cell: number, items: readonly unknown[]): void {
 	if (items.length === 0) return;
@@ -3766,7 +3832,9 @@ export function patchCell(arena: Arena, record: BuiltDraft, word: number, value:
 	if (record.live === undefined) arena.dropCell(replaced, false);
 }
 
-export function patchList(arena: Arena, record: BuiltDraft, word: number, items: readonly unknown[]): void {
+export function patchList(arena: Arena, record: BuiltDraft, word: number, change: readonly unknown[] | ListChange): void {
+	if (change instanceof ListChange && arena.placeRuns(record, word, change)) return;
+	const items = change instanceof ListChange ? change.items() : change;
 	const kept = record.keeps ? undefined : record.kept?.[word];
 	if (Array.isArray(kept) && kept.length === items.length && items.every((item, n) => item === kept[n])) return;
 	if (record.live === undefined) arena.dropCell(record.data[record.base + word]!, true);

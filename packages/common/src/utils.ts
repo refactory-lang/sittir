@@ -20,6 +20,7 @@ import { refuseJSON } from './json-refusal.ts';
 import { nodeEquals } from './equals.ts';
 import { cacheOf, chosenSeparatorOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { draftInScope } from './draft.ts';
+import type { ListChange } from './draft-list.ts';
 import { dataOf, HANDLE, INPUT, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, refuseExpired, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, isVerbatimPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
@@ -440,7 +441,7 @@ function setPlace(arena: Arena, record: BuiltDraft, place: BuiltPlaceRow, value:
 	else if (isFlagPlace(place)) patchFlag(record, place[0], 2 ** place[1], value);
 	else if (place[0] !== 'side') {
 		if (!place[1]) patchCell(arena, record, place[0], value);
-		else patchList(arena, record, place[0], value as readonly unknown[]);
+		else patchList(arena, record, place[0], value as readonly unknown[] | ListChange);
 	}
 }
 

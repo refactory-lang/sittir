@@ -17,6 +17,53 @@ export interface DraftPlace {
 
 export const UNREAD: unique symbol = Symbol('sittir.unread');
 
+export interface KeptRun {
+	readonly start: number;
+	readonly length: number;
+}
+
+export type ListPiece = KeptRun | readonly unknown[];
+
+export const isKeptRun = (piece: ListPiece | DraftPlace | undefined): piece is KeptRun => piece !== undefined && 'start' in piece;
+
+export class ListChange {
+	readonly length: number;
+	readonly pieces: readonly ListPiece[];
+	readonly #read: (original: number) => unknown;
+
+	constructor(length: number, pieces: readonly ListPiece[], read: (original: number) => unknown) {
+		this.length = length;
+		this.pieces = pieces;
+		this.#read = read;
+	}
+
+	values(): unknown[] {
+		return this.pieces.flatMap((piece) => (isKeptRun(piece) ? [] : piece));
+	}
+
+	withValues(values: readonly unknown[]): ListChange {
+		let next = 0;
+		return new ListChange(this.length, this.pieces.map((piece) => (isKeptRun(piece) ? piece : values.slice(next, (next += piece.length)))), this.#read);
+	}
+
+	item(original: number): unknown {
+		return this.#read(original);
+	}
+
+	items(): unknown[] {
+		return this.assembled(undefined, (value) => value);
+	}
+
+	assembled(original: readonly unknown[] | undefined, place: (value: unknown, at: number) => unknown): unknown[] {
+		const items: unknown[] = [];
+		for (const piece of this.pieces) {
+			if (!isKeptRun(piece)) for (const value of piece) items.push(place(value, items.length));
+			else for (let at = piece.start; at < piece.start + piece.length; at++) items.push(original === undefined ? this.#read(at) : original[at]);
+		}
+		return items;
+	}
+}
+
 interface Run {
 	start: number;
 	length: number;
@@ -68,6 +115,10 @@ export class DraftOrder {
 
 	*entries(): Generator<Entry> {
 		for (const piece of this.#pieces) for (let at = 0; at < piece.length; at++) yield entryIn(piece, at);
+	}
+
+	*spans(): Generator<KeptRun | readonly { readonly value: unknown }[]> {
+		yield* this.#pieces;
 	}
 
 	splice(start: number, count: number, entries: readonly Entry[]): void {
@@ -225,13 +276,39 @@ export class DraftList {
 	*touched(): Generator<unknown> {
 		yield* this.#read.values();
 		yield* this.#replaced.values();
-		if (this.#order !== undefined) for (const entry of this.#order.entries()) if (entry instanceof Added) yield entry.value;
+		if (this.#order !== undefined) for (const span of this.#order.spans()) if (Array.isArray(span)) for (const added of span) yield added.value;
 	}
 
 	*places(): Generator<DraftPlace | undefined> {
 		const order = this.#order;
 		if (order === undefined) for (let index = 0; index < this.#items.length; index++) yield this.#placeOf(index);
 		else for (const entry of order.entries()) yield this.#placeOf(entry);
+	}
+
+	*parts(stays: (value: unknown) => boolean): Generator<KeptRun | DraftPlace | undefined> {
+		const leaving = [...this.#read].filter(([, value]) => !stays(value)).map(([at]) => at);
+		const cuts = [...new Set([...this.#replaced.keys(), ...leaving])].sort((one, other) => one - other);
+		const spans = this.#order === undefined ? [{ start: 0, length: this.#items.length }] : this.#order.spans();
+		for (const span of spans) {
+			if (Array.isArray(span)) {
+				for (const added of span) yield { original: undefined, value: added.value };
+				continue;
+			}
+			const { start, length } = span as KeptRun;
+			if (start === HOLES) {
+				for (let at = 0; at < length; at++) yield undefined;
+				continue;
+			}
+			const end = start + length;
+			let from = start;
+			for (let cut = firstAtLeast(cuts, start); cut < cuts.length && cuts[cut]! < end; cut++) {
+				const at = cuts[cut]!;
+				if (at > from) yield { start: from, length: at - from };
+				yield this.#placeOf(at);
+				from = at + 1;
+			}
+			if (from < end) yield { start: from, length: end - from };
+		}
 	}
 
 	#write(): void {
@@ -267,6 +344,16 @@ export class DraftList {
 		if (this.#replaced.has(entry)) return { original: undefined, value: this.#replaced.get(entry) };
 		return { original: entry, value: this.#read.has(entry) ? this.#read.get(entry) : UNREAD };
 	}
+}
+
+function firstAtLeast(sorted: readonly number[], least: number): number {
+	let [low, high] = [0, sorted.length];
+	while (low < high) {
+		const middle = (low + high) >>> 1;
+		if (sorted[middle]! < least) low = middle + 1;
+		else high = middle;
+	}
+	return low;
 }
 
 function byText(values: ReadonlyMap<Entry, unknown>): (a: Entry, b: Entry) => number {

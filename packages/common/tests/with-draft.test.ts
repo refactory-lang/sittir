@@ -444,6 +444,103 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				}
 			}
 		});
+
+		describe.runIf(editor === '$update').each(['read from source', 'built'] as const)('in the whole update of one %s', (origin) => {
+			type Opened = { readonly node: any; readonly after: () => any };
+			const opened = (text: string, built: () => any, whole = false): Opened => {
+				if (origin === 'built') {
+					const node = built();
+					return { node, after: () => node };
+				}
+				const root = engine.parse(text) as any;
+				const node = (): any => (whole ? root : root.statements()[0]);
+				return { node: node(), after: node };
+			};
+			const params = (names: readonly string[], trailing = false): Opened =>
+				opened(`fn foo(${names.map((name) => `${name}: T`).join(', ')}${trailing ? ',' : ''}) {}`, () => {
+					const { build } = engine as any;
+					const items = names.map((name) => build.parameter({ name, type: 'T' }));
+					return build.functionItem({ name: 'foo', parameters: trailing ? build.parametersElements({ delimiter: Delimiter.Trailing }, items) : items, body: build.block() });
+				});
+			const counted = ({ node, after }: Opened, holder: (draft: any) => any, operation: Callback, item: number): { readonly items: readonly number[] | string; readonly views: number; readonly edited: any } => {
+				const Stored = nodeStorage === 'arena' ? RecordNode : ObjectNode;
+				const positions = [vi.spyOn(Stored.prototype, 'item'), ...(nodeStorage === 'object' ? [vi.spyOn(ObjectNode.prototype, 'keptItem')] : [])];
+				const views = vi.spyOn(Stored.prototype, 'node', 'get');
+				let seen: { items: readonly number[] | string; views: number };
+				try {
+					updateDraft(node, (draft, build) => {
+						const list = holder(draft);
+						for (const spy of [...positions, views]) spy.mockClear();
+						operation(list, build);
+					});
+					const items = positions.flatMap((spy) => spy.mock.calls.map(([, at]) => at as number)).sort((a, b) => a - b);
+					seen = { items: items.length > 8 ? `${items.length} positions` : items, views: new Set(views.mock.contexts.filter((stored) => (stored as RecordNode).kind === item)).size };
+				} finally {
+					vi.restoreAllMocks();
+				}
+				return { ...seen, edited: after() };
+			};
+			const kinds = (): any => (engine as any).kinds;
+			const operations: readonly (readonly [label: string, operation: Callback, items: readonly number[], views: number, names: (names: readonly string[]) => readonly string[]])[] = [
+				['replaces one', (xs, build) => void (xs[3200] = x(build)), [], 0, (names) => names.with(3200, 'x')],
+				['pushes one', (xs, build) => void xs.push(x(build)), [], 0, (names) => [...names, 'x']],
+				['pops one', (xs) => void xs.pop(), [COUNT - 1], 0, (names) => names.slice(0, -1)],
+				['inserts one at the front', (xs, build) => void xs.unshift(x(build)), [], 0, (names) => ['x', ...names]],
+				['removes one', (xs) => void xs.splice(1, 1), [1], 0, (names) => names.toSpliced(1, 1)],
+				['replaces eight', (xs, build) => Array.from({ length: 8 }, (_, at) => (xs[at * 800] = x(build))), [], 0, (names) => names.map((name, at) => (at % 800 === 0 ? 'x' : name))],
+				["changes one item's leaf", (xs) => void (xs[5].name = 'y'), [5], 1, (names) => names.with(5, 'y')]
+			];
+
+			it.each(operations)('of 6,400 parameters %s, making an item view or position only for what the callback reads and the item it changes', (_, operation, items, views, expected) => {
+				const made = counted(params(original), (draft) => draft.parameters, operation, kinds().Parameter);
+				expect([made.items, made.views]).toEqual([items, views]);
+				expect(names(made.edited)).toEqual(expected(original));
+			});
+
+			it.each(operations.filter(([label]) => ['replaces one', 'removes one', 'inserts one at the front', "changes one item's leaf"].includes(label)))('of 6,400 parameters with a trailing separator %s alike, and keeps the separator', (_, operation, items, views, expected) => {
+				const made = counted(params(original, true), (draft) => draft.parameters, operation, kinds().Parameter);
+				expect([made.items, made.views]).toEqual([items, views]);
+				expect(names(made.edited)).toEqual(expected(original));
+				expect(text(made.edited)).toMatch(/: T,\) \{\}$/);
+			});
+
+			it("of 6,400 functions reads only the function whose list it changes, and makes a view of that function only", () => {
+				const fns = original.map((name) => `fn ${name}(a: T) {}`);
+				const file = opened(fns.join('\n'), () => {
+					const { build } = engine as any;
+					return build.sourceFile({ statements: original.map((name) => build.functionItem({ name, parameters: [build.parameter({ name: 'a', type: 'T' })], body: build.block() })) });
+				}, true);
+				const made = counted(file, (draft) => draft.statements, (fs, build) => void fs[3200].parameters.push(x(build)), kinds().FunctionItem);
+				expect([made.items, made.views]).toEqual([[3200], 1]);
+				const statements = made.edited.statements();
+				expect([statements.length, text(statements[3200]), text(statements[3199]), text(statements[3201])]).toEqual([COUNT, 'fn a3200(a: T, x: X) {}', 'fn a3199(a: T) {}', 'fn a3201(a: T) {}']);
+			});
+
+			it('of 6,400 parameters reads one and changes the name: the list is not touched', () => {
+				const made = counted(params(original), (draft) => draft, (draft) => void (draft.parameters[5].name.text, (draft.name = 'bar')), kinds().Parameter);
+				expect([made.items, made.views]).toEqual([[5], 0]);
+				expect([made.edited.name().$text(), names(made.edited)]).toEqual(['bar', original]);
+			});
+
+			it.each([
+				['a text', (xs: any) => void (xs[3200] = 'zz'), 'parameters_elements.items takes a node of its kinds, not string'],
+				['a hole', (xs: any) => void delete xs[3200], 'parameters_elements.items has no item at 3200'],
+				['an item past its end', (xs: any, build: any) => void (xs[COUNT + 5] = x(build)), `parameters_elements.items has no item at ${COUNT}`]
+			] as const)('of 6,400 parameters refuses %s put among the unread items, and leaves the function as it was', (_, operation, message) => {
+				const list = params(original);
+				expect(() => updateDraft(list.node, (draft: any) => operation(draft.parameters, (engine as any).build))).toThrow(message);
+				expect(names(list.after())).toEqual(original);
+			});
+
+			it('of 6,400 parameters refuses a node of a kind its list does not take, in an engine that verifies what it stores', async () => {
+				using checking = await rust.createEngine({ nodeStorage, verifyStructure: 'runtime' });
+				const root = checking.parse(source) as any;
+				expect(() => updateDraft(root.statements()[0], (draft: any, build: any) => void (draft.parameters[3200] = build.block()))).toThrow(
+					'AttributedParameter.content: a strict factory takes a built Parameter / VariadicParameter / Type, not a node of kind 310 (block); the slot admits variadic_parameter / parameter / _type'
+				);
+				expect(root.statements()[0].parameters().map((item: any) => item.name().$text())).toEqual(original);
+			});
+		});
 	});
 
 	it('renames without reading the name it replaces, and reads the new one when asked', () => {

@@ -6,7 +6,7 @@ import { openDraft, type OpenDraft } from './create-engine.ts';
 import { Delimiter } from './delimiter.ts';
 import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
 import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
-import { draftArray, DraftList, UNREAD, type DraftPlace } from './draft-list.ts';
+import { draftArray, DraftList, isKeptRun, ListChange, UNREAD, type DraftPlace, type ListPiece } from './draft-list.ts';
 import { admitEngines, engineOf, hydrateStored, inEngine, Part, type EngineHandle, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
 import { changeCount, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, NOT_EDITABLE, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
@@ -848,7 +848,7 @@ export class DraftEdit implements PartEdit {
 		while (open.length > 0) {
 			const value = open.pop();
 			if (value instanceof DraftList) {
-				for (const place of value.places()) if (place !== undefined && place.value !== UNREAD) open.push(place.value);
+				for (const part of value.parts(() => false)) if (part !== undefined && !isKeptRun(part)) open.push(part.value);
 				continue;
 			}
 			const item = value instanceof DraftItem ? value : value instanceof DraftNode || this.#session.partOf(value) !== undefined ? (this.#held(value) as DraftItem) : undefined;
@@ -888,8 +888,8 @@ export class DraftEdit implements PartEdit {
 			const given = this.#readParts(item);
 			for (const [slot, held] of item.cells) {
 				if (!item.written.has(slot) && !this.#changed(held)) continue;
-				const made = held instanceof DraftList ? this.#itemsMade(item, slot, held, copies) : this.#made(held);
-				if (made === EMPTIED ? this.#requires(item.kind, slot) : Array.isArray(made) && made.length === 0 && this.#requiresItems(item.kind, slot)) {
+				const made = held instanceof DraftList ? (this.#keepsRuns(item, slot, held, copies) ? this.#listMade(item, slot, held) : this.#itemsMade(item, slot, held, copies)) : this.#made(held);
+				if (made === EMPTIED ? this.#requires(item.kind, slot) : (made instanceof ListChange || Array.isArray(made)) && made.length === 0 && this.#requiresItems(item.kind, slot)) {
 					if (item.hopped) return EMPTIED;
 					throw new TypeError(`${this.#label(item.kind, slot)} requires at least one item`);
 				}
@@ -927,12 +927,40 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#itemsMade(item: DraftItem, slot: string, list: DraftList, copies: CopyTokens | undefined): unknown[] {
-		return Array.from(list.places(), (place, at) => {
-			if (place === undefined) throw new TypeError(`${this.#label(item.kind, slot)} has no item at ${at}`);
-			const made = place.value === UNREAD ? this.#unread(item, slot, place.original!, copies) : this.#made(place.value);
-			if (made === EMPTIED) throw new TypeError(`${this.#label(item.kind, slot)}: the item at ${at} requires at least one item`);
-			return made;
-		});
+		return Array.from(list.places(), (place, at) => this.#placeMade(item, slot, place, at, copies));
+	}
+
+	#placeMade(item: DraftItem, slot: string, place: DraftPlace | undefined, at: number, copies: CopyTokens | undefined): unknown {
+		if (place === undefined) throw new TypeError(`${this.#label(item.kind, slot)} has no item at ${at}`);
+		const made = place.value === UNREAD ? this.#unread(item, slot, place.original!, copies) : this.#made(place.value);
+		if (made === EMPTIED) throw new TypeError(`${this.#label(item.kind, slot)}: the item at ${at} requires at least one item`);
+		return made;
+	}
+
+	#keepsRuns(item: DraftItem, slot: string, list: DraftList, copies: CopyTokens | undefined): boolean {
+		return copies === undefined && item.base.form === 'node' && this.#handle.verifyStored === undefined && (!this.#holdsUnits(item.kind, slot) || !this.#placesUnitSides(item, slot, list, this.#storedUnits(item)));
+	}
+
+	#listMade(item: DraftItem, slot: string, list: DraftList): ListChange {
+		const pieces: ListPiece[] = [];
+		let added: unknown[] | undefined;
+		let at = 0;
+		for (const part of list.parts((value) => this.#stays(value))) {
+			if (isKeptRun(part)) {
+				pieces.push(part);
+				added = undefined;
+				at += part.length;
+				continue;
+			}
+			const made = this.#placeMade(item, slot, part, at++, undefined);
+			if (added === undefined) pieces.push((added = []));
+			added.push(made);
+		}
+		return new ListChange(at, pieces, (original) => this.#unread(item, slot, original, undefined));
+	}
+
+	#stays(value: unknown): boolean {
+		return value instanceof DraftItem && value.base.form === 'node' && value.base.given === undefined && !this.#repeated.has(value) && !this.#changed(value);
 	}
 
 	#unread(item: DraftItem, slot: string, at: number, copies: CopyTokens | undefined): unknown {
@@ -1020,11 +1048,21 @@ export class DraftEdit implements PartEdit {
 		setSides(placed, this.#handle, this.#sideEntries(kept));
 	}
 
+	#storedUnits(holder: DraftItem): readonly UnitSidesWire[] {
+		const from = this.#storedHolder(holder);
+		return from === undefined ? [] : (unitSidesOf(from) ?? []);
+	}
+
+	#placesUnitSides(holder: DraftItem, slot: string, held: unknown, stored: readonly UnitSidesWire[]): boolean {
+		const key = this.#keyOf(holder.kind, slot);
+		return stored.some((unit) => unit.slot === key) || (held instanceof DraftList ? [...held.touched()].some(isUnit) : isUnit(held));
+	}
+
 	#placeUnitSides(holder: DraftItem, made: unknown, parts: readonly string[], changes: ReadonlyMap<string, unknown>): void {
 		const slots = [...new Set([...parts, ...changes.keys()])].filter((slot) => this.#holdsUnits(holder.kind, slot));
 		if (slots.length === 0) return;
 		const from = this.#storedHolder(holder);
-		const stored = from === undefined ? [] : (unitSidesOf(from) ?? []);
+		const stored = this.#storedUnits(holder);
 		const known = new Map<string, KnownOrigins>();
 		const given: Record<string, readonly unknown[]> = {};
 		const placed: UnitSidesWire[] = [];
@@ -1032,7 +1070,7 @@ export class DraftEdit implements PartEdit {
 		for (const slot of slots) {
 			const held = holder.cells.get(slot);
 			const key = this.#keyOf(holder.kind, slot);
-			if (!stored.some((unit) => unit.slot === key) && !(held instanceof DraftList ? [...held.touched()].some(isUnit) : isUnit(held))) continue;
+			if (!this.#placesUnitSides(holder, slot, held, stored)) continue;
 			const places: readonly (DraftPlace | undefined)[] = held instanceof DraftList ? [...held.places()] : [{ original: undefined, value: held }];
 			const change = changes.get(slot);
 			const items = Array.isArray(change) ? (change as readonly unknown[]) : [change];
@@ -1116,24 +1154,47 @@ export class DraftEdit implements PartEdit {
 
 	#restaged(node: AnyUntypedNode, item: DraftItem, changes: ReadonlyMap<string, unknown>): ReadonlyMap<string, unknown> {
 		const { kind } = item;
-		const given = new Set(Array.from(changes.keys(), (slot) => this.#keyOf(kind, slot)));
-		refusePartOfOpaque(node, (key) => given.has(key));
+		const keys = new Set(Array.from(changes.keys(), (slot) => this.#keyOf(kind, slot)));
+		refusePartOfOpaque(node, (key) => keys.has(key));
 		const { texts = [], counts = [], branch } = this.#kindOf(kind)!;
 		const joined = branch?.slots.some((slot) => changes.has(slot)) === true ? branch.slots : [];
 		const unchanged = [...texts, ...counts, ...joined].filter((slot) => !changes.has(slot));
-		const staged = this.#staged(kind, this.#keyed(kind, [...unchanged.map((slot) => [slot, this.#made(this.#cell(item, slot))] as const), ...changes]));
-		const stored = new Map(Array.from(new Set([...changes.keys(), ...joined]), (slot) => [slot, this.#settledSlot(staged[this.#keyOf(kind, slot)])] as const));
+		const given = [...unchanged.map((slot) => [slot, this.#made(this.#cell(item, slot))] as const), ...changes];
+		const stored = this.#storedChanges(kind, given, new Set([...changes.keys(), ...joined]));
 		this.#refuseUnfilled(item, this.#keyed(kind, stored));
 		return stored;
+	}
+
+	#storedChanges(kind: number, given: readonly (readonly [slot: string, value: unknown])[], slots: ReadonlySet<string>): Map<string, unknown> {
+		const runs = new Map(given.filter((entry): entry is readonly [string, ListChange] => entry[1] instanceof ListChange));
+		const sparse = runs.size > 0 && given.every(([slot]) => this.#settingKey(kind, slot) === undefined) ? this.#stagedValues(kind, given, runs, slots) : undefined;
+		if (sparse !== undefined) return sparse;
+		const staged = this.#staged(kind, this.#keyed(kind, given.map(([slot, value]) => [slot, value instanceof ListChange ? value.items() : value] as const)));
+		return new Map(Array.from(slots, (slot) => [slot, this.#settledSlot(staged[this.#keyOf(kind, slot)])] as const));
+	}
+
+	#stagedValues(kind: number, given: readonly (readonly [slot: string, value: unknown])[], runs: ReadonlyMap<string, ListChange>, slots: ReadonlySet<string>): Map<string, unknown> | undefined {
+		const values = new Map(Array.from(runs, ([slot, change]) => [slot, change.values()] as const));
+		if ([...slots].every((slot) => values.get(slot)?.length === 0)) return new Map(runs);
+		let staged: Slots;
+		try {
+			staged = this.#staged(kind, this.#keyed(kind, given.map(([slot, value]) => [slot, values.get(slot) ?? value] as const)));
+		} catch {
+			return undefined;
+		}
+		const made = (slot: string): unknown => staged[this.#keyOf(kind, slot)];
+		if ([...values].some(([slot, put]) => !Array.isArray(made(slot)) || (made(slot) as readonly unknown[]).length !== put.length)) return undefined;
+		return new Map(Array.from(slots, (slot) => [slot, runs.get(slot)?.withValues(this.#settledSlot(made(slot)) as readonly unknown[]) ?? this.#settledSlot(made(slot))] as const));
 	}
 
 	#refuseUnfilled(item: DraftItem, stored: Slots): void {
 		const row = this.#shape(item.kind);
 		if (row === undefined) return;
-		checkFilled(stored, row, (key) => key in stored);
+		checkFilled(stored, row, (key) => key in stored && !(stored[key] instanceof ListChange));
 		if (row.arms === undefined) return;
 		const unread = this.#rows(item.kind).filter(([, , , key]) => !(key in stored) && row.arms!.some(([holds]) => holds.some(([held]) => held === key)));
-		checkArms({ ...Object.fromEntries(unread.map(([slot, , , key]) => [key, this.#many(item.kind, slot) ? this.#storedLength(item, slot) : this.#stored(item, slot)])), ...stored }, row);
+		const lengths = Object.entries(stored).map(([key, value]) => [key, value instanceof ListChange ? value.length : value] as const);
+		checkArms({ ...Object.fromEntries(unread.map(([slot, , , key]) => [key, this.#many(item.kind, slot) ? this.#storedLength(item, slot) : this.#stored(item, slot)])), ...Object.fromEntries(lengths) }, row);
 	}
 
 	#storedSlots(item: DraftItem): Slots {

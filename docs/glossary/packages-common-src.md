@@ -1298,7 +1298,7 @@ Makes room in the engine's release queue for `releases` more releases, so the re
 
 ### `packages/common/src/built-arena.ts::Arena::placeKept`
 
-The address the cell at `word` and `item` of the drafted `record` gets for an item a draft only read: what it was, or the same with no edit. An item of the tree an `$update` in arena storage changes keeps its record and takes no count; when it goes to another cell than the one it stood at, the cell it leaves is noted, and the commit clears that cell, so the item ends with one holder. An item of a holder the update writes over in place costs nothing more. Any other item, a parsed one or one of another tree, is held once more, as a cell a copy keeps is.
+The address the cell at `word` and `item` of the drafted `record` gets for an item a draft only read: what it was, or the same with no edit. An item of the tree an `$update` in arena storage changes keeps its record and takes no count; when it goes to another cell than the one it stood at, the cell it leaves is noted, and the commit clears that cell, so the item ends with one holder. A note is the holder, the word, the first item and how many: a run of items `placeRuns` moves is one note. An item of a holder the update writes over in place costs nothing more. Any other item, a parsed one or one of another tree, is held once more, as a cell a copy keeps is.
 
 ### `packages/common/src/built-arena.ts::Arena::view`
 
@@ -3252,7 +3252,9 @@ Sets the sides it is given and leaves the others; an empty array clears one. The
 
 ### `packages/common/src/with-draft.ts::DraftEdit::published`
 
-Makes the edited node, the whole tree's root when the edit was opened on one. Where the callback placed a part of the draft, the parts that stand in more than one place are found first, since each place needs a node of its own. An edited comment first takes its place in its holder's side. A leaf that is itself the node being edited can hold no comments, since a leaf's comments are kept at its place in the node that holds it.
+Makes the edited node, the whole tree's root when the edit was opened on one. Where the callback placed a part of the draft, the parts that stand in more than one place are found first, since each place needs a node of its own; that search goes through what each list touched (`DraftList::parts`), since an item nothing read can stand in no second place. An edited comment first takes its place in its holder's side. A leaf that is itself the node being edited can hold no comments, since a leaf's comments are kept at its place in the node that holds it.
+
+A list an `$update` changed in a stored node goes to storage as a `ListChange` where nothing asks for each item: not in a copy, nor where an item is given or placed twice, nor under `verifyStructure: 'runtime'`, which reads the whole node, nor where comments stand beside the units of that list. The holder's builder is then given only the values put in, and its other slots as before; the lengths it checks are the final ones. A builder that refuses those values alone, or makes a different number of them, is run again on the whole list, so a refusal and its message are the ones the whole list gets. Where a delimiter or separator is given with the list, the builder gets the whole list, since its refusal of one element reads the length beside the delimiter.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::end`
 
@@ -3273,6 +3275,42 @@ An item of a kind over what it started from. Nothing of it is read yet.
 ### `packages/common/src/draft-list.ts::UNREAD`
 
 The value of a place whose original item nothing has read, so publishing can carry it without reading it.
+
+### `packages/common/src/draft-list.ts::KeptRun`
+
+Original positions a changed list keeps in their order, the first and how many: in a `ListChange`, the piece that stands for them where they land. A run says nothing of where it lands; the pieces before it do.
+
+### `packages/common/src/draft-list.ts::ListPiece`
+
+One piece of a `ListChange`: a `KeptRun`, or the values put in at that point, in order.
+
+### `packages/common/src/draft-list.ts::isKeptRun`
+
+Whether a piece of a `ListChange`, or a part `DraftList::parts` yields, is a `KeptRun` rather than values or a place.
+
+### `packages/common/src/draft-list.ts::ListChange`
+
+What an `$update` writes for a list slot it changed: the list's final length and its pieces in order, the runs of original items it keeps and the values put in between them, made as each goes into the list. An item the callback read and left as it was counts as kept, so a point edit in a list of 6,400 items is two runs and one value. Storage writes it without making the items it keeps: arena storage copies their cells (`Arena::placeRuns`), object storage slices them from the list it held (`assembled`). Where a storage has to hand each item on, `items` makes every one, a kept one as the draft makes an item it never read.
+
+### `packages/common/src/draft-list.ts::ListChange::values`
+
+The values put in, in order: what the builder of the list's holder is given in place of the list.
+
+### `packages/common/src/draft-list.ts::ListChange::withValues`
+
+The same runs with the values put in replaced, in order, by `values`: what the builder made of them.
+
+### `packages/common/src/draft-list.ts::ListChange::item`
+
+The original item at `original`, as the draft makes an item it never read.
+
+### `packages/common/src/draft-list.ts::ListChange::items`
+
+The whole list: each kept item made (`item`), each value as it is.
+
+### `packages/common/src/draft-list.ts::ListChange::assembled`
+
+The whole list from `original`, the items the slot held: each kept item taken from it as it is, each value put in given to `place` with its index in the list.
 
 ### `packages/common/src/draft-list.ts::DraftItems`
 
@@ -3317,6 +3355,10 @@ Replaces `count` entries at `start`, and joins ranges that meet again.
 ### `packages/common/src/draft-list.ts::DraftOrder::resize`
 
 Cuts the order at `length`, or adds holes up to it.
+
+### `packages/common/src/draft-list.ts::DraftOrder::spans`
+
+The pieces of the order as they stand: a run of original positions, holes among them, or the entries added there.
 
 ### `packages/common/src/draft-list.ts::DraftList`
 
@@ -3372,11 +3414,15 @@ Sorts as an array does: holes last, by text without a comparison. The comparison
 
 ### `packages/common/src/draft-list.ts::DraftList::touched`
 
-The items that were read or placed: the ones an edit could be in.
+The items that were read or placed: the ones an edit could be in. It walks what was read, what was replaced and the pieces of added entries, never the positions in between.
 
 ### `packages/common/src/draft-list.ts::DraftList::places`
 
 The final positions in order, `undefined` for a hole. An original item nothing read is `UNREAD`.
+
+### `packages/common/src/draft-list.ts::DraftList::parts`
+
+The final list in order as runs of original positions and places: a place for each item put in, each original replaced and each original read that `stays` does not keep, `undefined` for a hole, and a `KeptRun` for every stretch of originals in between, read or not. Its work grows with the pieces of the order and with what was read, not with the list's length.
 
 ### `packages/common/src/draft-list.ts::draftArray`
 
@@ -3555,6 +3601,14 @@ Runs `build`, in which a `$with` makes a changed copy of `receiver`, as one call
 Runs `build`, in which a draft puts a changed copy of `node` in the place it was given. If `node` is a root that could move there (`place`), the copy holds the root's children with it until the call ends. If the root was used nowhere as it was given, its handle then goes to the first changed copy, which keeps the children, and the root is released. So a node placed in a draft and changed there is, afterwards, the changed one. If the root does stand somewhere, the copy gets children of its own. No other copy made while `build` runs is treated so.
 
 A node of the tree an `$update` is changing goes on at its place with the children the edit leaves alone. With `repeated`, which says that the node stands in several places of the edited tree, each place gets a copy that shares nothing.
+
+### `packages/common/src/built-arena.ts::Arena::placeRuns`
+
+Writes a list cell of the drafted `record` from a `ListChange`, answering whether it could: a run of its final length, each value put in placed as `storeList` places an item, each kept run's cells copied. A record the update writes over in place keeps the live record's run where the list keeps its length, each kept run its indexes and each value the cell the live run holds there, as an item rewritten in place does: nothing is written, and the commit leaves the cell as it is. For a record the update writes over in place, the cells are copied as they are, borrowed as `placeKept` borrows them; a run that lands at other indexes than it stood at is noted once, for its whole length, and the commit clears those cells of the live record. For a copy of a parsed record each record a kept cell names is held once more, and each leaf is placed as `placeKept` would place it. It writes nothing and answers false for any other copy, for a list past the items a node's name can hold, and where the record's sides hold a row beside an item of that list, which goes item by item.
+
+### `packages/common/src/built-arena.ts::patchList`
+
+Writes the list cell at `word` of a drafted record: from a `ListChange` by its runs where the arena can (`Arena::placeRuns`), else from every item. A list equal to what the record's handle kept is left as it is. The cell it replaces is dropped unless the record stands for a live one, whose commit settles it.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::copy`
 
