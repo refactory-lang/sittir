@@ -48,13 +48,13 @@ async function portableOf({ kinds: [name, key], rules, edits, claims, slots }: H
 		layoutSlots: [],
 		vocabulary: vocabulary({ 'pattern.pair': ['key'], 'statement.use': ['name'], ...slots })
 	};
-	const { typed, emit } = emitPortable(input, nodeMap, kindEntries, new Map());
-	return { typed, emit, nodeMap };
+	const { map, emit } = emitPortable(input, nodeMap, kindEntries, new Map());
+	return { map, emit, nodeMap };
 }
 
 describe('a claimed kind one slot holds by a copy that narrows it', () => {
 	it("is typed there as the kind narrowed, declared once in the map's module, under its source's name and its own kind id, since the copy has no name in the generated code", async () => {
-		const { typed, emit, nodeMap } = await portableOf({
+		const { map, emit, nodeMap } = await portableOf({
 			kinds: ['dotted_name', 'dotted_name'],
 			rules: ["dotted_name: ($) => seq(field('qualifier', optional(seq($.word, '.'))), field('name', $.word))"],
 			edits: "pair: { 'key:': ($) => edit(copy('dotted_name'), { 'qualifier:': seq($.word, '.') }) }",
@@ -64,8 +64,8 @@ describe('a claimed kind one slot holds by a copy that narrows it', () => {
 		const copy = nodeMap.nodes.get('_dotted_name_pair')!;
 		expect(copy.foldedInto?.kind).toBe('dotted_name');
 		const name = `DottedName$${copy.kindId}`;
-		expect(typed.map).toContain(`export type ${name} = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.Word };`);
-		expect(typed.map).not.toContain(copy.typeName);
+		expect(map.source).toContain(`export type ${name} = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.Word };`);
+		expect(map.source).not.toContain(copy.typeName);
 		expect(emit.narrowings[copy.kindId!]).toBe(name);
 		expect(emit.copies).toEqual([name]);
 	});
@@ -92,15 +92,15 @@ describe('a claimed kind one slot holds by a copy that narrows it', () => {
 	const NARROWED = [['Numbered'], ['Tagged']];
 
 	it('is typed narrowed at its own path, and leaves its item as it is, where it reads as its item unless it has a tag', async () => {
-		const { typed, nodeMap } = await taggedIn([], {});
+		const { map, nodeMap } = await taggedIn([], {});
 		expect(nodeMap.nodes.get('numbered')!.foldedInto?.kind).toBe('labelled');
-		expect(typed.slots.get('pattern.pair')!.get('key')!.narrowings).toEqual({ 'element.tagged': NARROWED });
+		expect(map.exact.get('pattern.pair')!.get('key')!.narrowings).toEqual({ 'element.tagged': NARROWED });
 	});
 
 	it('is typed narrowed at the path it reads as only inside its holder, and at no other holder', async () => {
 		const placed = ['tagged', 'numbered'].map((kind) => `(pair key: (${kind} tag: (tag) item: (_) @item) @element.keyed)`);
-		const { typed } = await taggedIn(placed, { 'element.keyed': ['tag', 'item'] });
-		expect(typed.slots.get('pattern.pair')!.get('key')!.narrowings).toEqual({ 'element.keyed': NARROWED, 'element.tagged': NARROWED });
-		expect(typed.slots.get('statement.use')!.get('name')!.narrowings).toEqual({ 'element.tagged': NARROWED });
+		const { map } = await taggedIn(placed, { 'element.keyed': ['tag', 'item'] });
+		expect(map.exact.get('pattern.pair')!.get('key')!.narrowings).toEqual({ 'element.keyed': NARROWED, 'element.tagged': NARROWED });
+		expect(map.exact.get('statement.use')!.get('name')!.narrowings).toEqual({ 'element.tagged': NARROWED });
 	});
 });

@@ -1,14 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import python from '../src/index.ts';
 
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
 
 const py = await sharedEngine(() => createEngine(python));
-const runtime = await portableRuntime(await sharedEngine(() => createEngine(python, { api: 'strict' })));
+const runtime = await portableOn(await sharedEngine(() => createEngine(python, { api: 'strict' })));
 const read = (source: string): Read => runtime.read(runtime.engine.parse(source)) as Read;
 const value = (source: string): unknown => ((read(source).statements as readonly Read[])[0] as Read).value;
 const roundTrip = (source: string): string => String(runtime.engine.render(runtime.build(read(source)) as never));

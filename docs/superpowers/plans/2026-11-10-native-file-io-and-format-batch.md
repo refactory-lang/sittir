@@ -11,7 +11,7 @@
 
 **Tech stack:** Rust (`sittir-core`, the `napi_engine!` macro), napi-rs, TypeScript in `packages/{types,common,codegen}`, and the oxc reference harness on `bench/oxc-reference`.
 
-**Spec:** `docs/superpowers/specs/2026-11-10-native-file-io-and-format-batch-design.md`. Read it first. The batch's surface mirrors `engine.styleFrom` as `docs/superpowers/specs/2026-10-02-layout-table-design.md` ("Detection") defines it. `styleFrom` itself stays parked.
+**Spec:** `docs/superpowers/specs/2026-11-10-native-file-io-and-format-batch-design.md`. Read it first. The batch's surface mirrors `engine.styleFrom` as `docs/superpowers/specs/2026-10-02-layout-table-design.md` ("Detection") defines it. `styleFrom` itself isn't part of this plan.
 
 **Facts this plan starts from (master de1b914cd, re-anchored by the executor at each task's start):**
 - `engine.read`, `write` and `create` throw `unimplementedVerb` (`packages/common/src/create-engine.ts:105`).

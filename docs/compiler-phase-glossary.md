@@ -305,7 +305,7 @@ field/repeat-wrapped leaf masquerading as bare and must fall through to
 `classifyTerminalFallback` instead of early-exiting as keyword/token/pattern.
 `hasSlotBearingContent` asks "is there a named field or a rule reference
 here" — narrower than "does this produce a slot at all"
-(a repeat over terminals genuinely IS a slot per Table 2, which
+(a repeat over terminals genuinely IS a slot, which
 `nonterminal` correctly reflects; `hasSlotBearingContent` isn't asking that).
 `isAllTextShape` is phase-invariant by construction: `OPTIONAL`/`REPEAT`/
 `REPEAT1`/`FIELD`/`ALIAS`/`TOKEN` collapse to `never` outside evaluate/link,

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import { allGrammars, grammarPackage } from '@sittir/codegen/grammars';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { displayNameOf } from '../../codegen/src/compiler/model/display-name.ts';
@@ -163,11 +162,13 @@ describe.each(allGrammars())('the lists %s stamps as admitting no extras', (gram
 describe.each(allGrammars().filter((grammar) => grammar in REBUILT || grammar in BUILT))('a string beside a list that admits no extras in %s', (grammar) => {
 	describe.each(['object', 'arena'] as const)('on %s storage', async (nodeStorage) => {
 		const engine = await sharedEngine(async () => createEngine(await languageByName(grammar), { api: 'strict', nodeStorage }));
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const rendered = (input: unknown): string => String(engine.render(runtime.build(input as never) as never));
 
 		it.each(REBUILT[grammar] ?? [])('keeps the value of %j through a read and build', (source, value) => {
-			expect(rendered(runtime.read(engine.parse(source)))).toContain(value);
+			const root = engine.parse(source) as unknown as { $query(): { readonly $descendants: Iterable<unknown> } };
+			const string = [...root.$query().$descendants].findLast((node) => String(node) === value);
+			expect(rendered(runtime.read(string as never))).toBe(value);
 		});
 
 		it.each(BUILT[grammar] ?? [])('builds %j with nothing added', (input, value) => {

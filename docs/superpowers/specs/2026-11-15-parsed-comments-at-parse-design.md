@@ -1,6 +1,6 @@
 # A parse places comments and nothing else
 
-**Status:** approved in direction by the maintainer, 2026-11-15. The output examples, the deletion list and the order below were proposed by the peer that owns the arena work, from the engine's code. Entries marked "to verify" are checked on a probe before they are built. This supersedes lazy whitespace placement and the tree-owned placed-sides design that followed from it.
+**Status:** built. Approved in direction by the maintainer, 2026-11-15; the output examples, the deletion list and the order below were proposed from the engine's code. This supersedes lazy whitespace placement and the tree-owned placed-sides design that followed from it.
 
 ## Decided by the maintainer
 
@@ -29,7 +29,7 @@
 - An untouched parsed node is written as its source bytes, as today.
 - A gap that a rebuilt parent writes comes from the render options. The source's whitespace there is not consulted.
 - Comments and other extras are placed onto their owners during parse and kept. A parsed node's sides are read the same way a built node's are.
-- No whitespace run, excess or baseline is computed for a parsed tree, in either storage. No per-tree placement state exists, and no render places anything.
+- No whitespace run, excess or baseline is computed for a parsed tree, in either storage. In arena storage no per-tree placement state exists, and no render places anything; object storage keeps its placer (ruled 2026-11-20).
 
 ## Comments at parse
 
@@ -76,7 +76,7 @@ A list item before the last that a blank line follows in the source carries that
 
 One rule, for every grammar:
 
-- A line a rebuilt parent writes is indented with the source's inferred indentation unit. The unit is inferred once per source, for every grammar, and kept when it differs from the engine's. To verify on the probe: that every line a rebuilt parent writes uses the inferred unit, with no deviation in play.
+- A line a rebuilt parent writes is indented with the engine's unit. A parse infers nothing from its source unless it is asked to (`adoptStyle: true`), and then the source's unit becomes the engine's.
 - An untouched slice moved to another depth is re-indented from its first line: each later line that starts with the first line's source indentation has that prefix replaced by the unit times the new depth. A later line indented less than the first, a line that begins inside a token, and a blank line keep their bytes.
 - In a grammar that has depth tokens, the slice's net depth move is applied to the writer. Whether a grammar has depth tokens is a fact of the grammar, never its name.
 

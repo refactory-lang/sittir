@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import python from '@sittir/python';
 import { createEngine } from '../src/create-engine.ts';
-import { portableRuntime } from '../src/portable/runtime.ts';
-import { sharedEngine } from '../src/testing.ts';
+import { portableOn, sharedEngine } from '../src/testing.ts';
 
 const engine = await sharedEngine(() => createEngine(python, { api: 'strict' }));
-const runtime = await portableRuntime(engine);
+const runtime = await portableOn(engine);
 
 const functionWithDoc = (doc: unknown) => ({ $path: 'file', statements: [{ $path: 'declaration.function', name: 'f', parameters: [], doc, statements: [] }] });
 const built = (doc: unknown): string => String(engine.render(runtime.build(functionWithDoc(doc) as never) as never));
@@ -19,10 +18,10 @@ describe("a route's build places only what its read keeps", () => {
 	});
 
 	it.each([
-		['a bare text', 'x', 'the text "x"'],
-		['an expression the read keeps elsewhere', { $path: 'expression.call', callee: 'f', arguments: [] }, 'expression.call']
-	])('refuses %s in the docstring, naming its seat', (_, doc, what) => {
-		expect(() => built(doc)).toThrow(new RegExp(`declaration\\.function's doc .*${what.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+		['a bare text', 'x', 'declaration.function.doc has no route that seats the text "x"'],
+		['an expression the read keeps elsewhere', { $path: 'expression.call', callee: 'f', arguments: [] }, 'declaration.function.doc takes no expression.call']
+	])('refuses %s in the docstring, naming its slot', (_, doc, refusal) => {
+		expect(() => built(doc)).toThrow(refusal);
 	});
 });
 
@@ -37,7 +36,7 @@ describe("a container seat's build places only what its read keeps", () => {
 		expect(builtIf(read.statements[0]!.alternative)).toBe(source);
 	});
 
-	it('refuses a block in the else seat its read keeps only an elif from, naming the seat', () => {
-		expect(() => builtIf([{ $path: 'statement.block', statements: ['y'] }])).toThrow(/statement\.if's alternative .*statement\.block/);
+	it('refuses a block in the else seat its read keeps only an elif from, naming the slot', () => {
+		expect(() => builtIf([{ $path: 'statement.block', statements: ['y'] }])).toThrow('statement.if.alternative takes no statement.block');
 	});
 });

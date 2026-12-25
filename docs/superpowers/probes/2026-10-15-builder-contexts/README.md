@@ -1,6 +1,6 @@
 # Builder contexts: the type encoding, its cost, and the kinds-only tables
 
-This is the probe behind [the builder contexts spec](../../specs/2026-10-15-builder-contexts-design.md). It answers three questions:
+This is the probe behind [the contexts in the builders spec](../../specs/2026-12-25-builders-design.md#8-where-a-node-may-stand-contexts). It answers three questions:
 
 1. Can a built node's type carry the contexts it still needs, so that a bounding slot refuses an unmet need at compile time? This is checked on the real TypeScript node types.
 2. What does that cost tsc?

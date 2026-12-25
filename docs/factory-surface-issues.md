@@ -21,9 +21,9 @@ signature is not evidence — see [Reading a failure](#reading-a-failure).
 
 ## Strict surface
 
-### S1 — A list envelope given a config object fails in the native node, not at the factory
+### S1 — A list envelope given a config object is refused at the factory — RESOLVED
 
-**Accepted, same class as X1; the runtime message is the only defect.** An
+An
 envelope whose one slot is a separated list takes the list's own calling
 convention, `(...elements)` / `(options, ...elements)`, or the built list
 itself. Spelling the slot as a config key is the wrong shape, and the typed
@@ -36,23 +36,12 @@ strict.enumBody({ enumBodyElements: strict.enumBodyElements(a, b) })
 // error TS2769: No overload matches this call.
 ```
 
-Only a call that bypasses the types (`ir.enumBody as any`, a probe script)
-reaches the runtime, and there the wrong shape is not refused where it is
-made: the factory's `...args` dispatch sees one object argument without a
-`$type`, treats it as the first element, and stores the config object in the
-list's `_content`. Nothing checks the element shape until the render
-node reads `$type` from it, so the failure surfaces as
+A call that bypasses the types (`ir.enumBody as any`, a probe script) is
+refused by the strict factory, which names the argument:
 
 ```
-$type property missing in EnumBodyElementsContentNodeSlot
-  on EnumBodyElementsNode._content on EnumBodyNode._enum_body_elements
+EnumBodyElements.items: a strict factory takes a built node, not a object at index 0
 ```
-
-rather than as a factory-side rejection naming the argument. If that message
-is ever worth improving, the place is the list factory's dispatch, which
-already probes the first argument for the options-bag shape and could refuse
-an object that is neither an options bag nor a node by name, before storage.
-Reference: `packages/typescript/src/factories/raw.ts::buildEnumBody`.
 
 ---
 
@@ -243,7 +232,7 @@ coercer), which go in one change for every grammar.
 | 1 | string | a text leaf | the slot admits leaf kinds; matched by the leaf's own pattern |
 | ~~2~~ | ~~string / number / boolean~~ | ~~a keyword or enum member~~ | **retired**: an enum member is given by its kind id, never by its text. A string literal equal to the text of a member of an enum the slot admits is a type error, so `typeAnnotation('string')` does not compile and `typeAnnotation(TSKindId.StringKeyword)` builds the keyword type. The guard is generated from the enum's members and costs nothing at run time; a string held in a variable typed `string` passes it and goes through rule 1 like any other (the user, 2026-12-15: "Add the type guard") |
 | 3 | plain object | a kind's config; its options, if any, are keys of that config beside its slots, each optional | the kind is `$type:` (a kind id), else the slot's only kind, else an error |
-| 4 | array, or one bare element | a list envelope, one entry per array item (where the list is the slot's only kind, a non-array value is one entry), each coerced recursively | a list is the slot's only kind, or the only one beside plain text (a name, a keyword, a `;`), or `arm.default` names one; at any other slot the types refuse an array and the build throws. A kind of one child takes the arrays its child's slot takes. A node alone is one entry where step 5 of the order below says so. A `repeat` slot coerces per element. An empty array (or empty spread) at an **optional** slot builds the kind's empty form where it has one, that is, a place inside it even with nothing there, as between brackets (java's `body: []` is `{ }`), or where each of its required parts has one (typescript's `finalizer: []` is `finally { }`). Anywhere else it is the slot left out (python's `typeParameters: []`, rust's `whereClause: []`, and `ir.arguments([])`, which renders `()`). A setter takes an array wherever its slot's builder does, and follows the same rule for an empty one, but it wraps nothing: the array's items are the list's own items, and a node alone is the slot's value, unless the slot's own list gave it: then it stays that list's item, so a filter that leaves one block of java's `void f() { { a(); } }` keeps both pairs of braces. An array set where the slot already holds that list keeps the list's own settings, its trailing comma among them. At a **required** list slot the list factory's non-empty guard throws, naming the slot |
+| 4 | array, or one bare element | a list envelope, one entry per array item (where the list is the slot's only kind, a non-array value is one entry), each coerced recursively | a list is the slot's only kind, or the only one beside plain text (a name, a keyword, a `;`), or `arm.default` names one; at any other slot the types refuse an array and the build throws. A kind of one child takes the arrays its child's slot takes. A node alone is one entry where step 5 of the order below says so. A `repeat` slot coerces per element. An empty array (or empty spread) at an **optional** slot builds the kind's empty form where it has one, that is, a place inside it even with nothing there, as between brackets (java's `body: []` is `{ }`), or where each of its required parts has one (typescript's `finalizer: []` is `finally { }`). Anywhere else it is the slot left out (python's `typeParameters: []`, rust's `whereClause: []`, and `ir.arguments([])`, which renders `()`). An array whose only item is the list it would build is that list, except where such a list can hold one of its own kind: java's `body: [block]` is a block in the body. A setter takes every node, every kind id and every array of them that its slot's builder takes, an empty one too, and puts each where the builder puts it (the user, 2026-12-25); texts, numbers and configs go to the builder alone. A node the slot's own list gave stays that list's item, so a filter that leaves one block of java's `void f() { { a(); } }` keeps both pairs of braces. An array set where the slot already holds that list keeps the list's own settings, its trailing comma among them. At a **required** list slot the list factory's non-empty guard throws, naming the slot |
 | 5 | kind-identified value (node data, a `$type:` object, or a bare kind id) | wrapped by a kind that can hold it | the slot has a kind whose sole required slot admits the value: a wrapper of that one slot (the same `forwarded` classification the strict factory's target overload uses), or a kind with optional slots beside it that writes nothing of its own (python's `dotted_name`, for an identifier). Which one, where the slot has several, is said under the table; a wrapper's admitted set includes the members of any enum its slot reaches, so `returnType: TSKindId.StringKeyword` builds the `type_annotation` |
 | 6 | bare non-object (string / number / boolean / array) | the field's declared `arm.default` | the slot has one candidate or declares a default; else an error |
 | 7 | omission | nothing | whatever strict lets you omit; all slots omittable ⇒ callable with no argument |
@@ -352,7 +341,7 @@ parameter and a spread, and it is optional because the grammar's `options:`
 block declares every default a list needs. A trailing options object is not
 a spelling. What the optionality buys is on the loose surface: a list slot
 takes its elements bare, `T | T[]` —
-`docs/superpowers/specs/2026-09-17-factory-ergonomics-minor.md`, item 2.
+`docs/archive/superpowers/specs/2026-09-17-factory-ergonomics-minor.md`, item 2.
 
 A public strict list wrapper pins the options object to the first parameter;
 the elements-only overload takes no options object at all. Passing options in
@@ -444,7 +433,7 @@ design decision.
 wrapper is spliced onto `match_arm` (and `last_match_arm`) so its keys are
 the parent's, and the value at `pattern` resolves against `_pattern` by
 rule 3. Wrapping a bare value in a single-slot wrapper stays limited to `forwarded` wrappers.
-Design: `docs/superpowers/specs/2026-09-17-factory-ergonomics-minor.md`, item 1.
+Design: `docs/archive/superpowers/specs/2026-09-17-factory-ergonomics-minor.md`, item 1.
 
 ### L5 — Whole-alternative arms need their form named — intended, outside the contract
 
@@ -652,7 +641,7 @@ Every issue above was filed only after reading the kind's generated factory
 signature. Several plausible-looking defects turned out to be calling mistakes:
 
 ```bash
-awk '/export function build<Kind>\(/{c=8} c&&c--' packages/<lang>/src/factories/raw.ts
+awk '/export function build<Kind>\(/{c=8} c&&c--' packages/<lang>/src/factories/objects.ts
 ```
 
 That line states whether the factory is positional, variadic or config-shaped,
@@ -690,8 +679,5 @@ fixtures, with `sittir tool emit-factory-source`; their type errors are counted
 under `examples/generated-typecheck-ceiling.json` (a ceiling that only shrinks
 for a given emitter; when the emitter reaches more of a target, as the slot-key
 fix did, the count is re-baselined and the commit says so), and the package
-verify tests hold each to its target's tree. Inner comments are not
-printed yet: a comment rides the following node's `$triviaData`, which the
-dispatcher does not hand to a factory. `probe-sweep.py` is not the python
-target because the override parser rejects its `name=True` keyword defaults
-(lines 129 and 133); the 4-space format fixture is.
+verify tests hold each to its target's tree. The python target is the 4-space
+format fixture.

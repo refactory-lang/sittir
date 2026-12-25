@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableOn } from '@sittir/common/testing';
 import rust from '../src/index.ts';
 
-const runtime = await portableRuntime(await createEngine(rust, { api: 'strict' }));
+const runtime = await portableOn(await createEngine(rust, { api: 'strict' }));
 const readOf = (source: string): unknown => runtime.read(runtime.engine.parse(source, { errors: 'throw' }));
 const rebuilt = (source: string): string => String(runtime.engine.render(runtime.build(readOf(source) as never) as never));
 const attribute = (path: string) => ({ $path: 'attribute', path });
@@ -17,7 +17,7 @@ describe("a parameter's attributes are a list, read and built through its attrib
 
 	it("reads a receiver's attribute as a one-element list", () => {
 		expect(JSON.stringify(readOf('impl S { fn f(#[a] &self) {} }\n'))).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.extension","type":"S","members":[{"$path":"declaration.member.method","name":"f","receiver":{"$path":"declaration.parameter.receiver","$modifiers":["reference"],"attributes":[{"$path":"attribute","path":"a"}]},"parameters":[],"statements":[],"bounds":[]}],"typeParameters":[],"bounds":[]}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.extension","typeParameters":[],"type":"S","members":[{"$path":"declaration.member.method","name":"f","receiver":{"$path":"declaration.parameter.receiver","$modifiers":["reference"],"attributes":[{"$path":"attribute","path":"a"}]},"parameters":[],"statements":[],"bounds":[]}],"bounds":[]}]}'
 		);
 	});
 
@@ -43,9 +43,34 @@ describe("a parameter's attributes are a list, read and built through its attrib
 		expect(String(runtime.engine.render(runtime.build(parameter([]) as never) as never))).toBe('fn g(y: u8) {}');
 	});
 
+	const typed = (type: unknown) => ({ $path: 'declaration.parameter', attributes: [attribute('a')], type });
+	const parametersOf = (source: string): unknown => {
+		const [statement] = (readOf(source) as { readonly statements: readonly { readonly value?: object; readonly members?: readonly object[] }[] }).statements;
+		return ((statement!.value ?? statement!.members![0]) as { readonly parameters: unknown }).parameters;
+	};
+
+	it.each([
+		['type F = fn(#[a] KindId, u8);\n', [typed('KindId'), 'u8']],
+		['type F = Fn(#[a] KindId);\n', [typed('KindId')]],
+		['type F = fn(KindId, #[a] x::Y);\n', ['KindId', typed({ $path: 'identifier.qualified', qualifier: 'x', name: 'Y' })]],
+		['type F = fn(#[a] _, u8);\n', [typed('_'), 'u8']],
+		['type F = fn(#[a] x: u8, y: u8);\n', [{ ...typed('u8'), name: 'x' }, { $path: 'declaration.parameter', name: 'y', type: 'u8' }]],
+		['type F = fn(u8, #[a] ...);\n', ['u8', { $path: 'declaration.parameter.variadic', attributes: [attribute('a')] }]],
+		['trait T {\n    fn f(#[a] u8, u8);\n}\n', [typed('u8'), 'u8']]
+	] as const)('reads an attributed parameter with no name as its type and attributes, and one without attributes as its type: %j', (source, parameters) => {
+		expect(parametersOf(source)).toEqual(parameters);
+		expect(rebuilt(source)).toBe(source);
+	});
+
+	it('refuses a parameter that states neither a name nor attributes, which reads as its type', () => {
+		const taking = (held: unknown) => () => runtime.build({ $path: 'type.expression.function', parameters: [held] } as never);
+		expect(taking({ $path: 'declaration.parameter', type: 'u8' })).toThrow('type.expression.function.parameters takes no declaration.parameter');
+		expect(taking({ $path: 'declaration.parameter', type: 'u8', attributes: [] })).toThrow('no rust form of declaration.parameter builds this structure');
+	});
+
 	it('refuses two attributes on one parameter, which tree-sitter-rust parses one of', () => {
 		expect(() => runtime.build(parameter([attribute('a'), attribute('b')]) as never)).toThrow(
-			"portable build: declaration.parameter's attributes holds one value in rust, not 2"
+			'declaration.parameter.attributes holds one value, not a list'
 		);
 	});
 });

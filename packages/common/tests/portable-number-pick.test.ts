@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '../src/create-engine.ts';
-import { sharedEngine } from '../src/testing.ts';
+import { type PortableOn, portableOn, sharedEngine } from '../src/testing.ts';
 import type { LanguageAPI } from '@sittir/types';
-import { portableRuntime, type PortableRuntime } from '../src/portable/runtime.ts';
 import python from '@sittir/python';
 import rust from '@sittir/rust';
 import typescript from '@sittir/typescript';
 
-const surface = <API extends LanguageAPI>(runtime: PortableRuntime<API>) => ({
+const surface = <API extends LanguageAPI>(runtime: PortableOn<API>) => ({
 	build: runtime.build,
 	read: runtime.read,
 	parse: (source: string) => runtime.engine.parse(source),
@@ -15,9 +14,9 @@ const surface = <API extends LanguageAPI>(runtime: PortableRuntime<API>) => ({
 });
 
 const runtimes = {
-	rust: surface(await portableRuntime(await sharedEngine(() => createEngine(rust, { api: 'strict' })))),
-	python: surface(await portableRuntime(await sharedEngine(() => createEngine(python, { api: 'strict' })))),
-	typescript: surface(await portableRuntime(await sharedEngine(() => createEngine(typescript, { api: 'strict' }))))
+	rust: surface(await portableOn(await sharedEngine(() => createEngine(rust, { api: 'strict' })))),
+	python: surface(await portableOn(await sharedEngine(() => createEngine(python, { api: 'strict' })))),
+	typescript: surface(await portableOn(await sharedEngine(() => createEngine(typescript, { api: 'strict' }))))
 } as const;
 
 const kindOf = (kinds: object, id: number): string | undefined => Object.entries(kinds).find(([, kind]) => kind === id)?.[0];

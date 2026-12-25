@@ -998,7 +998,7 @@ A kind nothing classifies yields `undefined` (`classifyTerminalFallback`); assem
  * per-instance separator variability — either the separator itself is
  * nonterminal (multiple possible literal kinds), or it's a literal
  * separator with an optional (not mandatory, not absent) leading/trailing
- * flank. See docs/superpowers/specs/2026-07-12-separator-as-slot-design.md.
+ * flank. See docs/archive/superpowers/specs/2026-07-12-separator-as-slot-design.md.
  *
  * Does NOT match a branch that merely HAS one array-multiplicity field
  * among several named fields (that stays 'branch', unchanged) — only a
@@ -2421,9 +2421,7 @@ Why one group lift cannot apply, or `undefined` when it can. A path the resolver
  *     is the surfaced CST kind and `_x` is its body.
  *
  * PURE rule traversal — derives ONLY from the rule tree
- * (`feedback_metadata_not_behavior`). Does NOT read `contentAliasedTo` /
- * `contentAliasedFrom` (those maps are empty on every grammar today and are
- * diagnostic-only). Invariant under folding: splices RELOCATE `symbol` refs
+ * (`feedback_metadata_not_behavior`). Invariant under folding: splices RELOCATE `symbol` refs
  * rather than remove them, so refcounts are conserved across passes.
  */
 ```
@@ -3038,8 +3036,9 @@ The file types a grammar declares: the `file-types` of its upstream package's `t
 
 ```text
 /**
- * Single source of truth for the rule-type → terminality decision
- * (Table 1 in the nonterminal-driven-slot-derivation design).
+ * The rule-type → terminality decision, read off the type tag. The table
+ * itself, with what each builder stamps, is in the entry of
+ * `dsl/builders.ts::attributeBuilder`.
  *
  * Both {@link classifyIntrinsic} (in evaluate.ts's catalog build, classifies
  * pre-built `BuildResult` children) and {@link isNonterminalRuleType} (children-free
@@ -3966,7 +3965,7 @@ parser.c's `#define TOKEN_COUNT`: symbol ids below it are the parser's tokens (t
 ```text
 /**
 	 * Pipeline-wide `DiagnosticSink` (ctx threading). When supplied, Link
-	 * phase diagnostics (e.g. `liftSeparators`'s `non-literal-separator`
+	 * phase diagnostics (e.g. `cycleSeatsOf`'s `inline-cycle-search-limit`
 	 * warning) land in THIS sink — the same instance `generate.ts` threads
 	 * through `NormalizeCtx`/`AssembleCtx.from`/`assertCompilation` — so they
 	 * are visible to callers reading the sink after the pipeline runs.
@@ -4074,7 +4073,7 @@ parser.c's `#define TOKEN_COUNT`: symbol ids below it are the parser's tokens (t
 /**
  * Normalize phase context (S2, `BaseCtx<'link'>` — Normalize READS
  * `Grammar<'link'>` = {@link LinkedGrammar}; see
- * docs/superpowers/specs/2026-07-04-grammar-phase-ctx-design.md §2). Adds the
+ * docs/archive/superpowers/specs/2026-07-04-grammar-phase-ctx-design.md §2). Adds the
  * inline-decision set and the polymorph skip-set the slot-grouping diagnostic
  * consults, on top of BaseCtx's grammar facts (rules / diagnostics / wordMatcher
  * / builder). See compiler/ctx.ts.
@@ -4087,7 +4086,7 @@ parser.c's `#define TOKEN_COUNT`: symbol ids below it are the parser's tokens (t
 /**
  * Simplify phase context (S2, `BaseCtx<'normalize'>` — Simplify READS
  * `Grammar<'normalize'>` = {@link NormalizedGrammar}; see
- * docs/superpowers/specs/2026-07-04-grammar-phase-ctx-design.md §2): simplify
+ * docs/archive/superpowers/specs/2026-07-04-grammar-phase-ctx-design.md §2): simplify
  * operates on the wrapper-free render view, so its `ctx.rules` holds
  * `Record<string, RenderRule>` (`NormalizedGrammar.rules` — the map being
  * simplified). Adds the inline-decision set and the variant-resolved
@@ -4376,20 +4375,6 @@ grammar no wire ran over; then no label is automatic.
 	 */
 ```
 
-
-### `packages/codegen/src/compiler/types.ts::LinkedGrammar::contentAliasedFrom`
-
-```text
-/**
-	 * §D-2a content-alias provenance — DIAGNOSTIC-ONLY (the §D-2c non-injective
-	 * fan-in check is their sole consumer). `contentAliasedFrom` maps a visible
-	 * twin minted by {@link mintContentAliasKinds} to the hidden body kind it
-	 * was minted from; `contentAliasedTo` is the inverse (hidden body → visible
-	 * twins). NOTHING in the fold path may branch on these
-	 * (`feedback_metadata_not_behavior`). Empty on every grammar today (no enrich
-	 * `alias($._name,$.name)` nodes exist) — they guard a FUTURE violation.
-	 */
-```
 
 ### `packages/codegen/src/compiler/types.ts::LinkedGrammar::evaluateSynthesized`
 
@@ -4741,24 +4726,6 @@ compiled, and `LinkedGrammar::wordMatcher` says why no phase recompiles it. `und
  *     `indent`/`dedent`/`newline` node. Inline it and record the binding for
  *     downstream consumers.
  *   Visible symbols that don't match either path are returned unchanged.
- */
-```
-
-### `packages/codegen/src/dsl/builders.ts::attributeBuilder`
-
-```text
-/**
- * Compiler-side `RuleBuilder` that converts wrapper-construction calls into
- * attribute pushes (via `flatten`), keeping simplify's output
- * field/optional/repeat/repeat1-node-free. Structural constructors (`seq` /
- * `choice`) delegate to the structural builder (same plain node literals).
- *
- * - `field(name, X)` → push `fieldName` + `nonterminal:true` onto X.
- * - `optional(X)` → empty-seq sentinel when X is already empty; strip bare
- *   anonymous delimiter string; otherwise `flatten(optional(X))` which
- *   pushes `multiplicity: 'optional'` onto the leaves.
- * - `repeat(X)` / `repeat1(X)` → `flatten({type:REPEAT|REPEAT1, content:X})`.
- * - `seq` / `choice` → plain structural nodes (same as structuralBuilder).
  */
 ```
 
@@ -5183,8 +5150,7 @@ rather than carried through a side channel.
  * compiler/collect-slots.ts — nonterminal-driven slot enumeration.
  *
  * Replaces the `deriveSlotsRaw` fold/merge/effectiveMultiplicity walker
- * (node-map.ts) with the simple model from the
- * 2026-05-21-nonterminal-driven-slot-derivation design:
+ * (node-map.ts) with one rule:
  *
  *   **A slot IS a `nonterminal`-flagged node.**
  *
@@ -5192,9 +5158,9 @@ rather than carried through a side channel.
  * one level down, anything else is a single member. `resolveMember`
  * classifies that member one level down, with no tree walk as its main
  * path:
- *  - `symbol` / `supertype` / `pattern` / `enum` (intrinsic nonterminals,
- *    Table 1) or any node carrying a pushed-down `nonterminal: true`
- *    (Table 2), or a non-structural `choice` → ONE slot via `buildSlot`. A
+ *  - a `symbol`, `supertype` or `pattern`, any node carrying a pushed-down
+ *    `nonterminal: true` (the table of `dsl/builders.ts::attributeBuilder`),
+ *    or a non-structural `choice` → ONE slot via `buildSlot`. A
  *    choice of leaves is a single UNION slot — its arms are not recursed
  *    into separate slots.
  *  - `variant` / `group` → transparent: resolve their content.
@@ -5827,14 +5793,11 @@ parser rule; only the sittir-side rule the model reads changes.
 // form set by the main normalization path, rather than being overwritten
 // with the hidden rule's body.
 //
-// Removing this skip REGRESSES `type_arguments`/`type_parameters` jinja
-// (`{{ type_argument | joinWithTrailing(",") }}` → `{{ content }}…`) and
-// leaks the hidden kinds' slots (`content`/`trait_bounds`) into the LIVE
-// node render surface — proven by delete→regen→diff, NOT a static
-// probe (a guard-free nodeMap dump reads the derived set empty because it
-// bypasses the evaluate pipeline). The predicate is now derived on-demand
-// from `raw.rules` via `deriveComplexAliasTargetHidden` (structural
-// derivation, not a cached set). See project_pr_e_spec_premises_false.
+// Without this skip the bodies of `type_arguments` and `type_parameters`
+// reference the hidden rule's slots (`content`, `trait_bounds`) in place of
+// the visible kind's (`type_argument`), and those slots reach the node
+// surface. `deriveComplexAliasTargetHidden` derives the set from
+// `raw.rules`.
 ```
 
 ### `packages/codegen/src/compiler/link.ts::TOKEN_NAMES`
@@ -6333,18 +6296,6 @@ The grammar's `reserved` field as tree-sitter has it: each wordset name mapped t
 	 * `WireConfig.factoryInline`. Carried by name through link and stamped
 	 * onto the assembled node as `factoryInline`.
 	 */
-```
-
-### `packages/codegen/src/compiler/types.ts::DesugarDivergenceEvent`
-
-```text
-/**
- * A mint at an evaluate-only synthesis site (the body-pattern-group fallback
- * in `evaluateRulesAndInjectSynthetics`)
- * that fired without a matching wire-side deposit for the same name — the
- * dual-execution divergence the kindid invariant depends on these sites
- * staying free of. See `fromDesugarDivergence` in grammar-diagnostics.ts.
- */
 ```
 
 ### `packages/codegen/src/compiler/types.ts::LinkedGrammar::terminalAliasWireIds`
@@ -7162,6 +7113,8 @@ A rule whose body becomes all text (`isAllTextShape`) once each spliceable refer
 Stamps each rule's `hidden` (`isSurfaceHiddenKind`) and each reference's `inline` (`dsl/rule-patterns.ts::inlinesAtReference`) from the parser catalog, asked through `catalogSymbolSource`. The word matcher is an argument: `link` pins it once, compiled from the spliced rules, before this stamp runs. A named ALIAS keeps its wrapped SYMBOL un-inlined, since the alias confers a node that must materialize.
 
 A named alias whose display is the grammar's word rule and whose content is a literal the link-pinned `wordMatcher` accepts and the catalog has a keyword row for is a relaxation site (`alias('print', $.identifier)`). Its reference becomes the word symbol carrying the literal in `relaxedKeywords`; a literal the grammar fixes as a name joins `fixedNameLiterals` instead. A choice that held such sites keeps one word arm, the one carrying the word's own variant label when several repeat, with the union of their relaxed keywords, and a rule left as nothing but the word (python's `keyword_identifier`) is dissolved into it, so no slot lists a keyword kind the grammar relaxes. Every reference to the word then carries the reserved wordsets in effect where it stands (`reservedWordsets`): the enclosing rule's `reserved(...)` wrapper, else `global`. The enriched grammar, `grammar.json` and the parser are untouched.
+
+The grammar's alias can't be replaced by a reserved set. It stands where the keyword is valid in the same parse state (python's statement start), and there the lexer returns the keyword token whatever a reserved set says, since a reserved set makes a word more reserved, never less. Rewriting python's `keyword_identifier` to `reserved('relaxed', $.identifier)` turns `print = 1`, `match = 2`, `type = 3`, `exec = 4` and `async = 5` into parse errors.
 
 ### `packages/codegen/src/compiler/collect-slots.ts::SlotDeriveCtx`
 

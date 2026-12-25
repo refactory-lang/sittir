@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 
 const withDebug = (value: unknown): unknown => {
 	if (Array.isArray(value)) return value.map(withDebug);
@@ -13,7 +12,7 @@ const withDebug = (value: unknown): unknown => {
 
 describe.each(['object', 'arena'] as const)('the portable read of an interpolation on %s storage', async (nodeStorage) => {
 	const engine = await sharedEngine(() => createEngine(python, { api: 'strict', nodeStorage }));
-	const runtime = await portableRuntime(engine);
+	const runtime = await portableOn(engine);
 	const built = (read: unknown): string => String(engine.render(runtime.build(read as never) as never)).trimEnd();
 	const rebuilt = (source: string): string => built(runtime.read(engine.parse(source)));
 

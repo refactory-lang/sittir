@@ -1,14 +1,14 @@
 # Corpus reference runs for every grammar
 
-**Status:** approved by the user, 2026-12-09 ("Approve"). The approach and the projects are the user's picks the same day ("A: generalize next.js", "Use these"). Written by sittir-brainstorm. The plan is `docs/archive/superpowers/plans/2026-12-09-corpus-reference-per-grammar.md`.
+**Status:** built and merged on 2026-12-10: `benchmark-corpus-reference.yml`, started from `benchmarks.yml`, measures all eight grammars, one project each. Approved by the user, 2026-12-09 ("Approve"). The approach and the projects are the user's picks the same day ("A: generalize next.js", "Use these"). Written by sittir-brainstorm. The plan is `docs/archive/superpowers/plans/2026-12-09-corpus-reference-per-grammar.md`.
 
 ## Why
 
 The next.js run tells us three things about typescript on real code: fidelity, performance and RSS. Every grammar should report the same (the user, 2026-12-09: "grammar the same things the next.js runs tell us with typescript, fidelity, performance, rss"). So each grammar gets one real project, pinned, run through the measurements typescript's run makes today.
 
-## Today
+## Before
 
-- One workflow, `benchmark-oxc-reference.yml`, measures typescript only, on two pinned projects, matter.js and next.js (`scripts/ci/paired-refs/reference/corpora.json`).
+- One workflow, `benchmark-oxc-reference.yml`, measured typescript only, on two pinned projects, matter.js and next.js (`scripts/ci/paired-refs/reference/corpora.json`).
 - `fetch-corpora.py` fetches each pin shallowly and keeps its `.ts`, `.mts` and `.cts` files, and `corpus.mjs` reads them back with each file's sha256 checked.
 - `admit.mjs` admits a file when sittir's typescript parse reports no `ERROR` or `MISSING` region and oxfmt formats it without error.
 - `run.py` runs rounds of fresh processes, the tools in a rotating order:

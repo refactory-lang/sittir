@@ -1,0 +1,65 @@
+import { statedTextOf } from './facts.ts';
+
+interface SlotTemplate {
+	readonly slot: string;
+	readonly pattern: string;
+	readonly holes: readonly string[];
+	readonly match: string;
+}
+
+interface Structure {
+	readonly $value?: string | number | bigint | boolean;
+	readonly $modifiers?: readonly string[];
+	readonly [slot: string]: unknown;
+}
+
+const slotKeys = (structure: object): readonly string[] => Object.keys(structure).filter((key) => !key.startsWith('$'));
+
+const spelledValue = (value: Structure['$value']): string =>
+	typeof value === 'string' ? `"${value}"` : typeof value === 'bigint' ? `${value}n` : Object.is(value, -0) ? '-0' : String(value);
+
+function spellSlot(path: string, structure: object, template: SlotTemplate): string {
+	let at = 0;
+	const text = template.pattern.replaceAll('${string}', () => {
+		const hole = template.holes[at++]!;
+		const filled = statedTextOf((structure as Readonly<Record<string, unknown>>)[hole]);
+		if (typeof filled !== 'string') throw new Error(`portable build: ${path} spells ${template.slot} from ${hole}, which is missing`);
+		return filled;
+	});
+	if (!new RegExp(template.match, 'u').test(text)) throw new Error(`portable build: ${path} spells ${template.slot} ${JSON.stringify(text)}, which ${template.match} does not match`);
+	return text;
+}
+
+export function respelled<T extends object>(path: string, input: T, templates: Readonly<Record<string, SlotTemplate>>): T {
+	const given = input as Readonly<Record<string, unknown>> & { readonly $modifiers?: readonly string[] };
+	const out: Record<string, unknown> = { ...given };
+	for (const [flag, template] of Object.entries(templates)) {
+		const text = statedTextOf(given[template.slot]);
+		if (given.$modifiers?.includes(flag) === true) {
+			for (const hole of template.holes) delete out[hole];
+			out[template.slot] = spellSlot(path, given, template);
+		} else if (typeof text === 'string' && new RegExp(template.match, 'u').test(text))
+			throw new Error(`portable build: ${path}: ${template.slot} ${JSON.stringify(text)} reads as ${flag}; set ${flag} and state ${template.holes.join(', ')}`);
+	}
+	return out as T;
+}
+
+export const noFormBuildsError = (language: string, path: string, given: object | string, presences: readonly { readonly absent: readonly string[]; readonly required: readonly string[] }[]): Error => {
+	const structure: Structure = typeof given === 'string' ? { $value: given } : { ...given };
+	const slots = slotKeys(structure);
+	const flags = structure.$modifiers ?? [];
+	const stated = [
+		...(structure.$value === undefined ? [] : [`value ${spelledValue(structure.$value)}`]),
+		...(slots.length === 0 && structure.$value === undefined ? ['no slots'] : slots.length === 0 ? [] : [`slots ${slots.join(', ')}`]),
+		...(flags.length === 0 ? [] : [`modifiers ${flags.join(', ')}`])
+	];
+	const needed = [
+		...new Set(
+			presences.flatMap(({ required, absent }) => {
+				const missing = required.filter((name) => structure[name] === undefined);
+				return missing.length > 0 && absent.every((name) => structure[name] === undefined) ? [missing.join(' and ')] : [];
+			})
+		)
+	];
+	return new Error(`portable build: no ${language} form of ${path} builds this structure (${stated.join(', ')})${needed.length === 0 ? '' : `; it needs ${needed.join(', or ')}`}`);
+};

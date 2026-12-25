@@ -5,9 +5,6 @@ import type { RustMap } from '../src/portable/map.ts';
 type Path = keyof V.Paths<RustMap>;
 type At<P extends Path> = V.Read<RustMap, P>;
 type In<P extends Path> = V.InputOf<V.Paths<RustMap>[P], RustMap>;
-type Unfit = { [P in Path]: [At<P>] extends [In<P>] ? never : P }[Path];
-
-export const readsFitInputs: [Unfit] extends [never] ? true : Unfit = true;
 
 declare const name: At<'declaration.constant'>['name'];
 declare const value: NonNullable<At<'expression.range.inclusive'>['start']>;

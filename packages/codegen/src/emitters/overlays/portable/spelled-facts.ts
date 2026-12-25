@@ -1,4 +1,4 @@
-import type { PortableSpelledFact, PortableSpelling } from '@sittir/types';
+import type { PortableSpelledFact, PortableSpelling } from '@sittir/model/portable-table';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import type { SlotModel } from '../../../bindings/facts.ts';
 import { camel } from '../../../bindings/names.ts';

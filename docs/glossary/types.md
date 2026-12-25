@@ -335,7 +335,7 @@ narrowing guard.
  *      global `grammar()`. Rules use sittir's `Rule` union in
  *      `compiler/rule.ts` (UPPERCASE type discriminators, matching
  *      tree-sitter's own — see decision item 2 in
- *      `docs/superpowers/specs/2026-07-02-rule-type-model-ssot-research.md`).
+ *      `docs/archive/superpowers/specs/2026-07-02-rule-type-model-ssot-research.md`).
  *
  *   2. **Tree-sitter CLI runtime** — the transpiled `.sittir/grammar.js`
  *      is loaded by tree-sitter's parser generator. Rules use

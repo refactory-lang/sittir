@@ -1,5 +1,5 @@
 import { isBlankVariantName } from '@sittir/model/variant';
-import type { PortableMountCall } from '@sittir/types';
+import type { PortableMountCall } from '@sittir/model/portable-table';
 import type { NodeMap } from '../types.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';

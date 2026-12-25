@@ -68,7 +68,7 @@ One file's report: the token gaps, the differing ones, and the attribution. A ga
 
 ### `packages/tools/src/exercise/default-diff.ts::sitesOf`
 
-The render option sites of a grammar, read from the address table the grammar's generated `render/options.rs` carries: each site is the chain of option keys from a kind to an edge (`tryExpression.qmark.before`) and its address in the grammar's own `options:` spelling (`(try_expression)/"?"/before`). The table is read as text, so the tool needs no second derivation of which sites exist. One option leaf can control several concrete addresses (a `body.after` leaf covers every kind that has a body), and setting it sets all of them together, so a site keeps every address it names and a report labels the effect with all of them (joined by ` | `), never with the first alone.
+The render option sites of a grammar, read from the address table the grammar's generated `render/options.rs` carries: each site is the chain of option keys from a kind to an edge (`tryExpression.qmark.before`) and its address in the grammar's own `options:` spelling (`(try_expression)/"?"/before`). The file is parsed with sittir's own rust engine and its struct expressions walked, so the tool needs no second derivation of which sites exist and does not depend on how the file is laid out. A file with no address is refused. One option leaf can control several concrete addresses (a `body.after` leaf covers every kind that has a body), and setting it sets all of them together, so a site keeps every address it names and a report labels the effect with all of them (joined by ` | `), never with the first alone.
 
 ### `packages/tools/src/exercise/default-diff.ts::optionsOf`
 

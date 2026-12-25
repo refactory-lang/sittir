@@ -255,7 +255,7 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly integerDecimal: typeof F.buildIntegerDecimalPlain & {
 		readonly long: Builders['buildIntegerDecimalLong'];
-		readonly imaginary: typeof F.buildIntegerDecimalImaginary;
+		readonly imaginary: Builders['buildIntegerDecimalImaginary'];
 		readonly plain: typeof F.buildIntegerDecimalPlain;
 	};
 	readonly keywordPattern$classPattern: <

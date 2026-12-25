@@ -608,7 +608,7 @@ declare module './declaration.ts' {
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.constant.public.restricted'> = 'declaration.constant.public.restricted'
-				> extends moduleVisibility.Declaration.Constant.Public.Restricted<G, K> {}
+				> extends scopedVisibility.Declaration.Constant.Public.Restricted<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Constant.Public<G>
 					| V.Declaration.Constant.Public.Internal<G>
@@ -710,7 +710,7 @@ declare module './declaration.ts' {
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.function.public.restricted'> = 'declaration.function.public.restricted'
-				> extends moduleVisibility.Declaration.Function.Public.Restricted<G, K> {}
+				> extends scopedVisibility.Declaration.Function.Public.Restricted<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Function.Public<G>
 					| V.Declaration.Function.Public.Internal<G>
@@ -771,7 +771,7 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.function.signature.public.restricted'> =
 							'declaration.function.signature.public.restricted'
-					> extends moduleVisibility.Declaration.Function.Signature.Public.Restricted<G, K> {}
+					> extends scopedVisibility.Declaration.Function.Signature.Public.Restricted<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Function.Signature.Public<G>
 						| V.Declaration.Function.Signature.Public.Internal<G>
@@ -863,7 +863,7 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.import.package.public.restricted'> =
 							'declaration.import.package.public.restricted'
-					> extends moduleVisibility.Declaration.Import.Package.Public.Restricted<G, K> {}
+					> extends scopedVisibility.Declaration.Import.Package.Public.Restricted<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Import.Package.Public<G>
 						| V.Declaration.Import.Package.Public.Internal<G>
@@ -1346,7 +1346,7 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.enum_member.public.restricted'> =
 							'declaration.member.enum_member.public.restricted'
-					> extends moduleVisibility.Declaration.Member.EnumMember.Public.Restricted<G, K> {}
+					> extends scopedVisibility.Declaration.Member.EnumMember.Public.Restricted<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.EnumMember.Public<G>
 						| V.Declaration.Member.EnumMember.Public.Internal<G>
@@ -1383,7 +1383,7 @@ declare module './declaration.ts' {
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.enum_member.struct.public.restricted'> =
 								'declaration.member.enum_member.struct.public.restricted'
-						> extends moduleVisibility.Declaration.Member.EnumMember.Struct.Public.Restricted<G, K> {}
+						> extends scopedVisibility.Declaration.Member.EnumMember.Struct.Public.Restricted<G, K> {}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.EnumMember.Struct.Public<G>
 							| V.Declaration.Member.EnumMember.Struct.Public.Internal<G>
@@ -1428,7 +1428,7 @@ declare module './declaration.ts' {
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.enum_member.tuple.public.restricted'> =
 								'declaration.member.enum_member.tuple.public.restricted'
-						> extends moduleVisibility.Declaration.Member.EnumMember.Tuple.Public.Restricted<G, K> {}
+						> extends scopedVisibility.Declaration.Member.EnumMember.Tuple.Public.Restricted<G, K> {}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.EnumMember.Tuple.Public<G>
 							| V.Declaration.Member.EnumMember.Tuple.Public.Internal<G>
@@ -1606,7 +1606,7 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.public.restricted'> =
 							'declaration.member.field.public.restricted'
-					> extends moduleVisibility.Declaration.Member.Field.Public.Restricted<G, K> {}
+					> extends scopedVisibility.Declaration.Member.Field.Public.Restricted<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Field.Public<G>
 						| V.Declaration.Member.Field.Public.Internal<G>
@@ -1818,7 +1818,7 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.method.public.restricted'> =
 							'declaration.member.method.public.restricted'
-					> extends moduleVisibility.Declaration.Member.Method.Public.Restricted<G, K> {}
+					> extends scopedVisibility.Declaration.Member.Method.Public.Restricted<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Method.Public<G>
 						| V.Declaration.Member.Method.Public.Internal<G>
@@ -1949,7 +1949,7 @@ declare module './declaration.ts' {
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.signature.public.restricted'> =
 								'declaration.member.method.signature.public.restricted'
-						> extends moduleVisibility.Declaration.Member.Method.Signature.Public.Restricted<G, K> {}
+						> extends scopedVisibility.Declaration.Member.Method.Signature.Public.Restricted<G, K> {}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.Method.Signature.Public<G>
 							| V.Declaration.Member.Method.Signature.Public.Internal<G>
@@ -1992,7 +1992,7 @@ declare module './declaration.ts' {
 								G extends GrammarMap,
 								K extends gate.Under<'declaration.member.method.signature.static.public.restricted'> =
 									'declaration.member.method.signature.static.public.restricted'
-							> extends moduleVisibility.Declaration.Member.Method.Signature.Static.Public.Restricted<G, K> {}
+							> extends scopedVisibility.Declaration.Member.Method.Signature.Static.Public.Restricted<G, K> {}
 							type Any<G extends GrammarMap> =
 								| V.Declaration.Member.Method.Signature.Static.Public<G>
 								| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
@@ -2066,7 +2066,7 @@ declare module './declaration.ts' {
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.static.public.restricted'> =
 								'declaration.member.method.static.public.restricted'
-						> extends moduleVisibility.Declaration.Member.Method.Static.Public.Restricted<G, K> {}
+						> extends scopedVisibility.Declaration.Member.Method.Static.Public.Restricted<G, K> {}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.Method.Static.Public<G>
 							| V.Declaration.Member.Method.Static.Public.Internal<G>
@@ -2437,7 +2437,7 @@ declare module './declaration.ts' {
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.module.public.restricted'> = 'declaration.module.public.restricted'
-				> extends moduleVisibility.Declaration.Module.Public.Restricted<G, K> {}
+				> extends scopedVisibility.Declaration.Module.Public.Restricted<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Module.Public<G>
 					| V.Declaration.Module.Public.Internal<G>
@@ -2656,7 +2656,7 @@ declare module './declaration.ts' {
 					interface Restricted<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.enum.public.restricted'> = 'declaration.type.enum.public.restricted'
-					> extends moduleVisibility.Declaration.Type.Enum.Public.Restricted<G, K> {}
+					> extends scopedVisibility.Declaration.Type.Enum.Public.Restricted<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.Enum.Public<G>
 						| V.Declaration.Type.Enum.Public.Internal<G>
@@ -2756,7 +2756,7 @@ declare module './declaration.ts' {
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.type.interface.trait.public.restricted'> =
 								'declaration.type.interface.trait.public.restricted'
-						> extends moduleVisibility.Declaration.Type.Interface.Trait.Public.Restricted<G, K> {}
+						> extends scopedVisibility.Declaration.Type.Interface.Trait.Public.Restricted<G, K> {}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Type.Interface.Trait.Public<G>
 							| V.Declaration.Type.Interface.Trait.Public.Internal<G>
@@ -2813,7 +2813,7 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.struct.public.restricted'> =
 							'declaration.type.struct.public.restricted'
-					> extends moduleVisibility.Declaration.Type.Struct.Public.Restricted<G, K> {}
+					> extends scopedVisibility.Declaration.Type.Struct.Public.Restricted<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.Struct.Public<G>
 						| V.Declaration.Type.Struct.Public.Internal<G>
@@ -2848,7 +2848,7 @@ declare module './declaration.ts' {
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.type.struct.tuple.public.restricted'> =
 								'declaration.type.struct.tuple.public.restricted'
-						> extends moduleVisibility.Declaration.Type.Struct.Tuple.Public.Restricted<G, K> {}
+						> extends scopedVisibility.Declaration.Type.Struct.Tuple.Public.Restricted<G, K> {}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Type.Struct.Tuple.Public<G>
 							| V.Declaration.Type.Struct.Tuple.Public.Internal<G>
@@ -2891,7 +2891,7 @@ declare module './declaration.ts' {
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.type.struct.unit.public.restricted'> =
 								'declaration.type.struct.unit.public.restricted'
-						> extends moduleVisibility.Declaration.Type.Struct.Unit.Public.Restricted<G, K> {}
+						> extends scopedVisibility.Declaration.Type.Struct.Unit.Public.Restricted<G, K> {}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Type.Struct.Unit.Public<G>
 							| V.Declaration.Type.Struct.Unit.Public.Internal<G>
@@ -2977,7 +2977,7 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.type_alias.public.restricted'> =
 							'declaration.type.type_alias.public.restricted'
-					> extends moduleVisibility.Declaration.Type.TypeAlias.Public.Restricted<G, K> {}
+					> extends scopedVisibility.Declaration.Type.TypeAlias.Public.Restricted<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.TypeAlias.Public<G>
 						| V.Declaration.Type.TypeAlias.Public.Internal<G>
@@ -3026,7 +3026,7 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.union.public.restricted'> =
 							'declaration.type.union.public.restricted'
-					> extends moduleVisibility.Declaration.Type.Union.Public.Restricted<G, K> {}
+					> extends scopedVisibility.Declaration.Type.Union.Public.Restricted<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.Union.Public<G>
 						| V.Declaration.Type.Union.Public.Internal<G>
@@ -3225,7 +3225,7 @@ declare module './declaration.ts' {
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.variable.public.restricted'> = 'declaration.variable.public.restricted'
-				> extends moduleVisibility.Declaration.Variable.Public.Restricted<G, K> {}
+				> extends scopedVisibility.Declaration.Variable.Public.Restricted<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Variable.Public<G>
 					| V.Declaration.Variable.Public.Internal<G>
@@ -5238,13 +5238,7 @@ declare module './modifier.ts' {
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'modifier.visibility.public.restricted'> = 'modifier.visibility.public.restricted'
-				> extends moduleVisibility.Modifier.Visibility.Public.Restricted<G, K> {
-					readonly path: gate.In<
-						G,
-						features.ScopedVisibility,
-						scopedVisibility.Modifier.Visibility.Public.Restricted<G, K>['path']
-					>;
-				}
+				> extends scopedVisibility.Modifier.Visibility.Public.Restricted<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Modifier.Visibility.Public<G>
 					| V.Modifier.Visibility.Public.Internal<G>
@@ -5312,7 +5306,7 @@ declare module './pattern.ts' {
 					features.PatternMatching,
 					patternMatching.Pattern.Declaration.Variable<G, K>['pattern']
 				>;
-				readonly type: gate.In<
+				readonly type?: gate.In<
 					G,
 					features.DeclarationPatterns,
 					declarationPatterns.Pattern.Declaration.Variable<G, K>['type']
@@ -5726,7 +5720,7 @@ declare module './statement.ts' {
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'statement.import.public.restricted'> = 'statement.import.public.restricted'
-				> extends moduleVisibility.Statement.Import.Public.Restricted<G, K> {}
+				> extends scopedVisibility.Statement.Import.Public.Restricted<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Statement.Import.Public<G>
 					| V.Statement.Import.Public.Internal<G>
@@ -5964,13 +5958,7 @@ declare module './type.ts' {
 		interface Constrained<
 			G extends GrammarMap,
 			K extends gate.Under<'type.constrained'> = 'type.constrained'
-		> extends pythonTypeForms.Type.Constrained<G, K> {
-			readonly constraint: gate.In<
-				G,
-				features.ConstrainedTypeParameters,
-				constrainedTypeParameters.Type.Constrained<G, K>['constraint']
-			>;
-		}
+		> extends constrainedTypeParameters.Type.Constrained<G, K> {}
 		namespace Declaration {
 			interface Interface<
 				G extends GrammarMap,
@@ -6510,7 +6498,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.constant.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Constant.Public.Restricted<G>
 		>;
 		readonly 'declaration.extension': gate.In<G, features.OpenTypeExtension, V.Declaration.Extension<G>>;
@@ -6529,7 +6517,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.function.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Function.Public.Restricted<G>
 		>;
 		readonly 'declaration.function.signature': gate.In<
@@ -6559,7 +6547,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.function.signature.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Function.Signature.Public.Restricted<G>
 		>;
 		readonly 'declaration.import': gate.In<G, features.Modules, V.Declaration.Import<G>>;
@@ -6589,7 +6577,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.import.package.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Import.Package.Public.Restricted<G>
 		>;
 		readonly 'declaration.import.specifier': gate.In<G, features.ImportAliases, V.Declaration.Import.Specifier<G>>;
@@ -6761,7 +6749,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.enum_member.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Member.EnumMember.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.enum_member.struct': gate.In<
@@ -6791,7 +6779,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.enum_member.struct.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Member.EnumMember.Struct.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.enum_member.tuple': gate.In<
@@ -6821,7 +6809,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.enum_member.tuple.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Member.EnumMember.Tuple.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.field': gate.In<G, features.FieldsAndModifiers, V.Declaration.Member.Field<G>>;
@@ -6884,7 +6872,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Member.Field.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.field.signature': gate.In<
@@ -6936,7 +6924,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Member.Method.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.method.signature': gate.In<
@@ -6991,7 +6979,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Member.Method.Signature.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.method.signature.static': gate.In<
@@ -7026,7 +7014,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.static.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.method.special': gate.In<
@@ -7062,7 +7050,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.static.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Member.Method.Static.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.property': gate.In<G, features.AutoAccessors, V.Declaration.Member.Property<G>>;
@@ -7158,7 +7146,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.module.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Module.Public.Restricted<G>
 		>;
 		readonly 'declaration.parameter': V.Declaration.Parameter<G>;
@@ -7202,7 +7190,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.enum.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Type.Enum.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.interface': gate.In<G, features.Interfaces, V.Declaration.Type.Interface<G>>;
@@ -7234,7 +7222,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.interface.trait.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Type.Interface.Trait.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.list': gate.In<G, features.GoDeclarations, V.Declaration.Type.List<G>>;
@@ -7261,7 +7249,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Type.Struct.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.struct.tuple': gate.In<G, features.TupleStructs, V.Declaration.Type.Struct.Tuple<G>>;
@@ -7287,7 +7275,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.tuple.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Type.Struct.Tuple.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.struct.unit': gate.In<G, features.TupleStructs, V.Declaration.Type.Struct.Unit<G>>;
@@ -7313,7 +7301,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.unit.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Type.Struct.Unit.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.type_alias': gate.In<G, features.TypeAliases, V.Declaration.Type.TypeAlias<G>>;
@@ -7344,7 +7332,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.type_alias.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Type.TypeAlias.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.union': gate.In<G, features.UntaggedUnions, V.Declaration.Type.Union<G>>;
@@ -7366,7 +7354,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.union.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Type.Union.Public.Restricted<G>
 		>;
 		readonly 'declaration.type_parameter': gate.In<G, features.ParametricPolymorphism, V.Declaration.TypeParameter<G>>;
@@ -7411,7 +7399,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.variable.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Declaration.Variable.Public.Restricted<G>
 		>;
 		readonly 'declaration.variable.reassignable': gate.In<
@@ -7998,7 +7986,7 @@ declare module './map.ts' {
 		>;
 		readonly 'modifier.visibility.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Modifier.Visibility.Public.Restricted<G>
 		>;
 		readonly pattern: V.Pattern<G>;
@@ -8143,7 +8131,7 @@ declare module './map.ts' {
 		>;
 		readonly 'statement.import.public.restricted': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ScopedVisibility,
 			V.Statement.Import.Public.Restricted<G>
 		>;
 		readonly 'statement.labeled': gate.In<G, features.LabeledStatements, V.Statement.Labeled<G>>;
@@ -8175,7 +8163,7 @@ declare module './map.ts' {
 		readonly 'type.channel': gate.In<G, features.GoTypes, V.Type.Channel<G>>;
 		readonly 'type.channel.receive_only': gate.In<G, features.GoTypes, V.Type.Channel.ReceiveOnly<G>>;
 		readonly 'type.channel.send_only': gate.In<G, features.GoTypes, V.Type.Channel.SendOnly<G>>;
-		readonly 'type.constrained': gate.In<G, features.PythonTypeForms, V.Type.Constrained<G>>;
+		readonly 'type.constrained': gate.In<G, features.ConstrainedTypeParameters, V.Type.Constrained<G>>;
 		readonly 'type.declaration.interface': gate.In<G, features.GoTypes, V.Type.Declaration.Interface<G>>;
 		readonly 'type.declaration.type_parameter': gate.In<G, features.TypeAlgebra, V.Type.Declaration.TypeParameter<G>>;
 		readonly 'type.dynamic': gate.In<G, features.SystemsTypes, V.Type.Dynamic<G>>;

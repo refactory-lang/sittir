@@ -1,3 +1,8 @@
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+
 export const SHARED_GENERATED_ENV = 'SITTIR_SHARED_GENERATED';
 
-export const SHARED_HOOK_MS = 120_000;
+const REPORT_MS = 5_000;
+
+export const SHARED_WAIT_MS = FULL_PIPELINE_TIMEOUT + REPORT_MS;
+export const SHARED_HOOK_MS = SHARED_WAIT_MS + REPORT_MS;

@@ -1,7 +1,7 @@
 name: Built workspace
 description: >
   Readies a checkout to run the tests: installs Node and the dependencies, then
-  puts the `build (24.x)` job's build, the pinned Rust toolchain, the pinned
+  puts the `build (26.x)` job's build, the pinned Rust toolchain, the pinned
   build and the wasm toolchain in place. The calling job needs `build`.
 inputs:
   node-version:

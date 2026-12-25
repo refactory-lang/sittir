@@ -17,4 +17,9 @@ describe('the unbound base grammar\'s model', () => {
 		expect(slotNames(unbound!, 'assignment_typed')).toContain('type');
 		expect(slotNames(unbound!, 'assignment_untyped')).not.toContain('type');
 	}, 300_000);
+
+	it("compiles where a witness is judged by our parser, which the package's built one does", async () => {
+		const { nodeMap } = await compileGrammarOf('go', { unbound: true });
+		expect(nodeMap.unbound).toBe(true);
+	}, 300_000);
 });

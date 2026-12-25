@@ -6,6 +6,8 @@ export interface PortableEmitSlot {
 	readonly scalars: readonly ('bigint' | 'number' | 'true' | 'false')[];
 	readonly optional: boolean;
 	readonly narrowed: readonly string[];
+	readonly holes?: true;
+	readonly arms?: Readonly<Record<string, readonly string[]>>;
 }
 
 export interface PortableOwnTextClaim {
@@ -18,7 +20,7 @@ export interface PortableEmitInput<Table> {
 	readonly grammar: string;
 	readonly map: string;
 	readonly node: string;
-	readonly imports: { readonly vocabulary: string; readonly builders: string; readonly map: string; readonly utils: string; readonly nodes: string; readonly types: string; readonly internal: string; readonly surface: string };
+	readonly imports: { readonly vocabulary: string; readonly builders: string; readonly map: string; readonly utils: string; readonly nodes: string; readonly types: string; readonly internal: string; readonly surface: string; readonly words: string };
 	readonly table: Table;
 	readonly slots: Readonly<Record<string, Readonly<Record<string, PortableEmitSlot>>>>;
 	readonly viewed: readonly string[];

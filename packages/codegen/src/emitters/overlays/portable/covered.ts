@@ -8,7 +8,7 @@ import type { NodeMap } from '../../../compiler/types.ts';
 import { findKindEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from '../../membership.ts';
 import { numberedSlotsOf, type StructSlot } from '../../render-module.ts';
-import type { PortableTypedInput } from './typed.ts';
+import type { PortableMapInput } from './portable-map.ts';
 
 export interface FamilyCoverage {
 	readonly entry: ReadEntry;
@@ -150,7 +150,7 @@ function casesOf(kind: string, nodeMap: NodeMap, { slots: tested, longest }: Tes
 
 type Readable = ReturnType<typeof readableOf>[number];
 
-const readableOf = (list: readonly ReadEntry[], readTest: PortableTypedInput['readTest']) =>
+export const readableOf = (list: readonly ReadEntry[], readTest: PortableMapInput['readTest']) =>
 	readableEntries(list.map((entry) => ({ entry, path: entry.vocab, refines: entry.refines, within: entry.claim.within, test: readTest(entry) })));
 
 function coverageOf(kind: string, base: Readable, readable: readonly Readable[], nodeMap: NodeMap): Covering {
@@ -176,7 +176,7 @@ function coverageOf(kind: string, base: Readable, readable: readonly Readable[],
 	return { cases: cases.length, uncovered, overlapping };
 }
 
-export function familyCoverageOf({ routes, nodeMap, table, readTest, kindEntries }: Pick<PortableTypedInput, 'routes' | 'nodeMap' | 'table' | 'readTest' | 'kindEntries'>): readonly FamilyCoverage[] {
+export function familyCoverageOf({ routes, nodeMap, table, readTest, kindEntries }: Pick<PortableMapInput, 'routes' | 'nodeMap' | 'table' | 'readTest' | 'kindEntries'>): readonly FamilyCoverage[] {
 	const out: FamilyCoverage[] = [];
 	const refused: EmitShapeFailure[] = [];
 	for (const [kind, list] of [...routes.readEntries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {

@@ -34188,7 +34188,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		559: withRecordBasePrimaryConstructor,
 		560: withUsingDirectiveAlias,
 		561: withSwitchSectionCase,
-		615: withElementBindingExpression
+		616: withElementBindingExpression
 	}),
 	words: Object.freeze({
 		170: 5,
@@ -34434,7 +34434,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		559: 4,
 		560: 4,
 		561: 4,
-		615: 3
+		616: 3
 	}),
 	cells: Object.freeze({
 		170: 2,
@@ -34680,7 +34680,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		559: 2,
 		560: 2,
 		561: 2,
-		615: 2
+		616: 2
 	}),
 	places: Object.freeze({
 		170: [
@@ -35572,7 +35572,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_pattern'],
 			[3, false, '_when_clause']
 		],
-		615: [[2, false, '_arguments']]
+		616: [[2, false, '_arguments']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,

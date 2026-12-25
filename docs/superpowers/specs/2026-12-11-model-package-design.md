@@ -1,6 +1,6 @@
 # The model package
 
-**Status:** approved by the user, 2026-12-11 ("Approve"), and amended by the user the same day. Written by sittir-brainstorm from the user's answers that day:
+**Status:** built and merged in four parts, 2026-12-11 to 2026-12-13. Approved by the user, 2026-12-11 ("Approve"), and amended by the user the same day. Written by sittir-brainstorm from the user's answers that day:
 - the why: "You're right about the reasoning behind the model package" (below);
 - the rule types: "Move them too";
 - the scope: asked to approve the first draft, the user asked "Model shouldn't be runtime - it should be rule model/node model/tooling model right?". They then picked, on that basis, "(a) Declared shapes" for the node model, and "Yes, that's it" for the tooling model as the types of what codegen writes and tools reads;
@@ -27,7 +27,7 @@ Asked what that would fix, the user agreed with this reading. The model's facts 
 
 What only the runtime uses is not the model. The runtime's own code stays in `@sittir/common`, and the runtime's types stay in `@sittir/types`.
 
-## Today
+## Before
 
 | model | declared in | read by |
 |---|---|---|
@@ -96,7 +96,7 @@ graph LR
 
 ### `@sittir/model`
 
-- A published package at `packages/model`. Its published exports are only the modules `@sittir/common` forwards; every other module is a workspace-only export, as common's `./testing` is. It depends on `@sittir/types` only, since `@sittir/common` depends on it.
+- A published package at `packages/model`. Its published exports are the modules `@sittir/common` forwards and the three it uses itself (`path-facts`, `portable-forms`, `portable-seats`); every other module is a workspace-only export, as common's `./testing` is. It depends on `@sittir/types` only, since `@sittir/common` depends on it.
 - One export per module, and no index module, so a reader loads only the module it names.
 - Its workspace exports resolve to each module's `.ts` source, and its published exports to the built output, as `@sittir/common`'s do. Tree-sitter's CLI loads the rule and DSL models when it runs a grammar, with Node stripping the types, so every module uses erasable syntax only.
 - **The pinned type check reads `@sittir/model` from the workspace for codegen's imports,** as it reads the emitter package's own files: `pinnedTypeEscapes`' local rule names both, and `pinnedTypePaths` leaves the model out. Once a pinned checkout holds the model, the pinned build builds it before `@sittir/common`, and the pinned common's forwards read that pinned copy. The shared modules hold plain types and values, so the two copies compare by structure.

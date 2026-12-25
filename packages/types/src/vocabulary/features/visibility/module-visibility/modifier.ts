@@ -12,10 +12,6 @@ export namespace Modifier {
 				// claimed by r
 				readonly $path: K;
 			}
-			export interface Restricted<G extends GrammarMap, K extends Under<'modifier.visibility.public.restricted'> = 'modifier.visibility.public.restricted'> extends SubKindOf<V.Modifier.Visibility.Public<G, K>> {
-				// claimed by r
-				readonly $path: K;
-			}
 		}
 	}
 }

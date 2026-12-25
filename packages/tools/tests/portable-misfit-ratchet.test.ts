@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
 import { PORTABLE_MAP_FILE } from '@sittir/model/grammars';
-import { VOCABULARY_DIR } from '../src/portable/admission.ts';
+import { VOCABULARY_DIR } from '@sittir/codegen/bindings';
 import { misfitsOf, portableMisfits } from '../src/portable/misfits.ts';
 
 const CEILING: Readonly<Record<string, number>> = JSON.parse(readFileSync(new URL('./portable-misfits.ceiling.json', import.meta.url), 'utf8'));

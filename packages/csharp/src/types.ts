@@ -725,7 +725,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[395, 'or_pattern'],
 	[396, 'declaration_pattern'],
 	[397, '_variable_designation'],
-	[617, '_variable_designation'],
+	[618, '_variable_designation'],
 	[398, 'parenthesized_variable_designation'],
 	[399, 'expression'],
 	[400, 'non_lvalue_expression'],
@@ -932,18 +932,19 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[602, 'arguments_repeat1'],
 	[603, '_calling_convention_optional1_repeat1'],
 	[604, 'for_statement_conditions_initializer_repeat1'],
-	[605, 'list_pattern_elements_repeat1'],
-	[606, 'subpatterns_repeat1'],
-	[607, '_parenthesized_variable_designation_optional1_repeat1'],
-	[608, 'switch_expression_arms_repeat1'],
-	[609, 'anonymous_object_member_declarators_repeat1'],
-	[610, 'collection_elements_repeat1'],
-	[611, 'expressions_repeat1'],
-	[612, 'with_initializers_repeat1'],
-	[613, '_preproc_pragma_optional1_repeat1'],
-	[614, 'type_argument_list_bound_repeat1'],
-	[615, 'element_binding_expression'],
-	[616, 'interpolation_quote'],
+	[605, '__for_statement_conditions_optional1_repeat1'],
+	[606, 'list_pattern_elements_repeat1'],
+	[607, 'subpatterns_repeat1'],
+	[608, '_parenthesized_variable_designation_optional1_repeat1'],
+	[609, 'switch_expression_arms_repeat1'],
+	[610, 'anonymous_object_member_declarators_repeat1'],
+	[611, 'collection_elements_repeat1'],
+	[612, 'expressions_repeat1'],
+	[613, 'with_initializers_repeat1'],
+	[614, '_preproc_pragma_optional1_repeat1'],
+	[615, 'type_argument_list_bound_repeat1'],
+	[616, 'element_binding_expression'],
+	[617, 'interpolation_quote'],
 	[65535, 'ERROR']
 ]);
 
@@ -1348,7 +1349,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[395, 'or_pattern'],
 	[396, 'declaration_pattern'],
 	[397, '_variable_designation'],
-	[617, 'variable_designation'],
+	[618, 'variable_designation'],
 	[398, 'parenthesized_variable_designation'],
 	[399, 'expression'],
 	[400, 'non_lvalue_expression'],
@@ -1555,18 +1556,19 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[602, 'arguments_repeat1'],
 	[603, '_calling_convention_optional1_repeat1'],
 	[604, 'for_statement_conditions_initializer_repeat1'],
-	[605, 'list_pattern_elements_repeat1'],
-	[606, 'subpatterns_repeat1'],
-	[607, '_parenthesized_variable_designation_optional1_repeat1'],
-	[608, 'switch_expression_arms_repeat1'],
-	[609, 'anonymous_object_member_declarators_repeat1'],
-	[610, 'collection_elements_repeat1'],
-	[611, 'expressions_repeat1'],
-	[612, 'with_initializers_repeat1'],
-	[613, '_preproc_pragma_optional1_repeat1'],
-	[614, 'type_argument_list_bound_repeat1'],
-	[615, 'element_binding_expression'],
-	[616, 'interpolation_quote'],
+	[605, '__for_statement_conditions_optional1_repeat1'],
+	[606, 'list_pattern_elements_repeat1'],
+	[607, 'subpatterns_repeat1'],
+	[608, '_parenthesized_variable_designation_optional1_repeat1'],
+	[609, 'switch_expression_arms_repeat1'],
+	[610, 'anonymous_object_member_declarators_repeat1'],
+	[611, 'collection_elements_repeat1'],
+	[612, 'expressions_repeat1'],
+	[613, 'with_initializers_repeat1'],
+	[614, '_preproc_pragma_optional1_repeat1'],
+	[615, 'type_argument_list_bound_repeat1'],
+	[616, 'element_binding_expression'],
+	[617, 'interpolation_quote'],
 	[65535, 'ERROR']
 ]);
 
@@ -2783,6 +2785,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId._CallingConventionOptional1Repeat1;
 		case 'for_statement_conditions_initializer_repeat1':
 			return TSKindId.ForStatementConditionsInitializerRepeat1;
+		case '__for_statement_conditions_optional1_repeat1':
+			return TSKindId.__ForStatementConditionsOptional1Repeat1;
 		case 'list_pattern_elements_repeat1':
 			return TSKindId.ListPatternElementsRepeat1;
 		case 'subpatterns_repeat1':

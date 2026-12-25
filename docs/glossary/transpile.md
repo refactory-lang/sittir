@@ -607,11 +607,7 @@ One text for each runtime sittir runs on, Node and Bun.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::RUNTIME_FLOORS`
 
-The oldest Node and the oldest Bun, read from `engines` in codegen's `package.json`. Node's is the first release that strips TypeScript types by default. Bun's is the oldest version sittir is tested on.
-
-### `packages/codegen/src/transpile/tree-sitter-cli.ts::GRAMMAR_NEEDS`
-
-Why a version below the floor is refused, for `grammarRuntimeViolation`'s message.
+The oldest Node and the oldest Bun sittir supports, read from `engines` in codegen's `package.json`. CI runs the suite on the newest release of Node's floor and on the Bun floor itself.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::versionParts`
 

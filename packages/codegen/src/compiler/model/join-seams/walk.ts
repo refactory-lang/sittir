@@ -79,6 +79,7 @@ export class SeamWalk {
 	readonly witnesses = new Witnesses();
 	readonly conts = new Continuations();
 	readonly seams = new Map<string, Seam>();
+	readonly firsts = new Map<number, Map<string, GrammarRule>>();
 	readonly calls = new Map<number, Map<number, Call>>();
 	readonly summaries = new Map<number, Summary>();
 	readonly throughs: Through[] = [];
@@ -95,6 +96,9 @@ export class SeamWalk {
 	private readonly callees = new Map<number, Set<number>>();
 	private readonly tokenIndex = new Map<GrammarRule, Map<string, number>>();
 	private readonly throughIndex = new Map<Entries, Map<number, number>>();
+	private readonly shifted = new Map<string, Set<number>>();
+	private readonly ruleWhole = new Map<string, Set<number>>();
+	private readonly wholeCache = new Map<GrammarRule, ReadonlySet<number>>();
 	private readonly splicing = new Set<string>();
 	private readonly queued = new Set<number>();
 	private mode: Mode = DISCOVER;
@@ -461,7 +465,12 @@ export class SeamWalk {
 		const key = this.view.keyOf.get(rule)!;
 		const { witnesses } = this;
 		for (const position of positions) {
-			if (position.fresh) continue;
+			if (position.fresh) {
+				let firsts = this.firsts.get(this.current);
+				if (firsts === undefined) this.firsts.set(this.current, (firsts = new Map()));
+				firsts.set(key, node);
+				continue;
+			}
 			let seam = this.seams.get(key);
 			if (seam === undefined)
 				this.seams.set(key, (seam = { node, lexed: new Set(), prev: new Map(), entry: new Map(), through: new Map() }));
@@ -523,6 +532,43 @@ export class SeamWalk {
 		}
 	}
 
+	wholeTokens(rule: GrammarRule): ReadonlySet<number> {
+		let whole = this.wholeCache.get(rule);
+		if (whole === undefined) {
+			if (this.ruleWhole.size === 0) this.solveWhole();
+			const found = new Set<number>();
+			this.wholeInto(rule, found);
+			this.wholeCache.set(rule, (whole = found));
+		}
+		return whole;
+	}
+
+	private solveWhole(): void {
+		const rules = Object.entries(this.view.rules);
+		for (const [name] of rules) this.ruleWhole.set(name, new Set());
+		for (let changed = true; changed; ) {
+			changed = false;
+			for (const [name, rule] of rules) {
+				const whole = this.ruleWhole.get(name)!;
+				const before = whole.size;
+				this.wholeInto(rule, whole);
+				if (whole.size !== before) changed = true;
+			}
+		}
+	}
+
+	private wholeInto(rule: GrammarRule, out: Set<number>): void {
+		const { view } = this;
+		const own = this.shifted.get(view.keyOf.get(rule)!) ?? (rule.type === 'SYMBOL' ? this.ruleWhole.get(rule.name) : undefined);
+		if (own !== undefined) for (const symbol of own) out.add(symbol);
+		else if (rule.type === 'CHOICE') for (const member of rule.members) this.wholeInto(member, out);
+		else if (rule.type === 'SEQ')
+			rule.members.forEach((member, at) => {
+				if (rule.members.every((other, k) => k === at || view.nullable(other))) this.wholeInto(member, out);
+			});
+		else if ('content' in rule) this.wholeInto(rule.content, out);
+	}
+
 	private seqConts(members: readonly GrammarRule[], cont: number): number[] {
 		const out: number[] = [];
 		let at = cont;
@@ -541,7 +587,11 @@ export class SeamWalk {
 		fallback?: string
 	): Position[] {
 		const out: Position[] = [];
+		const key = this.view.keyOf.get(node)!;
 		for (const symbol of symbols) {
+			let shifted = this.shifted.get(key);
+			if (shifted === undefined) this.shifted.set(key, (shifted = new Set()));
+			shifted.add(symbol);
 			let token = this.tokenOf(symbol, node, immediate);
 			if (fallback !== undefined && this.witnesses.tokens[token]!.text === null)
 				token = this.tokenOf(symbol, node, immediate, fallback);

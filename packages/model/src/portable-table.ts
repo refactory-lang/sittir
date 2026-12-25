@@ -1,0 +1,300 @@
+import type { PortableDecimalParts, StepAnchor } from '@sittir/types/query-plan';
+import { setsOn } from './portable-seats.ts';
+
+export type PortableCallShape = 'config' | 'spread' | 'text' | 'constant' | 'nullary' | 'direct' | 'elements' | 'forwarded';
+
+export type PortableMountCall = 'none' | 'holder' | 'child' | 'merge' | 'keyed' | 'keyedArgs';
+
+export interface PortableKeyedMount {
+	readonly call: 'keyed' | 'keyedArgs';
+	readonly key: string;
+	readonly seats: PortableCallShape;
+	readonly outer?: PortableKeyedMount;
+}
+
+export type PortableMount =
+	| PortableKeyedMount
+	| { readonly call: Exclude<PortableMountCall, 'keyed' | 'keyedArgs'>; readonly key: string; readonly outer?: PortableKeyedMount };
+
+export interface PortableSlotStep {
+	readonly key: string;
+	readonly stored?: string;
+	readonly builder?: string;
+	readonly optional?: true;
+	readonly flatten?: true;
+	readonly seated?: PortableCallShape;
+	readonly many?: true;
+	readonly mounted?: PortableMount;
+	readonly kinds?: readonly number[];
+	readonly empty?: string;
+	readonly anchor?: StepAnchor;
+}
+
+export interface PortableContainer {
+	readonly builder?: string;
+	readonly kind?: number;
+	readonly key: string;
+	readonly optional?: true;
+	readonly mounted?: PortableMount;
+	readonly flatten?: true;
+	readonly through?: readonly string[];
+	readonly slots?: readonly PortableSlotRoute[];
+	readonly sets?: { readonly kind: number; readonly modifiers: readonly string[]; readonly elements?: readonly number[] };
+}
+
+export interface PortableSeat {
+	readonly at: readonly [holder: number, key: string];
+	readonly kinds: readonly number[];
+	readonly refined?: readonly number[];
+	readonly leaf?: string;
+	readonly texts?: readonly number[];
+	readonly wordSite?: number;
+	readonly text?: true;
+	readonly part?: string;
+	readonly count?: true;
+	readonly tokens?: Readonly<Record<string, number>>;
+	readonly pattern?: { readonly source: string; readonly flags: string };
+	readonly within?: readonly PortableContainer[];
+	readonly many?: true;
+	readonly final?: true;
+	readonly contents?: Readonly<Record<number, string>>;
+}
+
+export interface PortableSlotRoute {
+	readonly name: string;
+	readonly steps: readonly PortableSlotStep[];
+	readonly multiple: boolean;
+	readonly minimum?: 1 | 2;
+	readonly emptyContainer?: true;
+	readonly list?: boolean;
+	readonly seats: readonly PortableSeat[];
+	readonly requires?: readonly (readonly string[])[];
+	readonly reads?: readonly number[];
+	readonly takers?: Readonly<Partial<Record<NonNullable<PortableBuildArm['scalar']> | 'true' | 'false', string>>>;
+	readonly anchored?: string;
+	readonly split?: string;
+}
+
+export interface PortablePreset {
+	readonly steps: readonly PortableSlotStep[];
+	readonly kind?: number;
+	readonly presence?: true;
+	readonly text?: string;
+	readonly among?: readonly string[];
+	readonly builder?: string;
+}
+
+export interface PortableTemplate {
+	readonly slot: string;
+	readonly pattern: string;
+	readonly holes: readonly string[];
+	readonly match: string;
+}
+
+export interface PortablePlace {
+	readonly index: number;
+	readonly spelling?: string;
+}
+
+export interface PortableStructure {
+	readonly $path: string;
+	readonly $modifiers?: readonly string[];
+	readonly $at?: Readonly<Record<string, PortablePlace>>;
+	readonly $value?: string | number | bigint | boolean;
+	readonly [slot: string]: unknown;
+}
+
+export interface PortableSpelledFact {
+	readonly name: string;
+	readonly modifier?: string;
+	readonly slot: string;
+	readonly spellings: readonly PortableSpelling[];
+}
+
+export interface PortableSpelling {
+	readonly item: PortableStructure;
+	readonly holes?: Readonly<Record<string, readonly string[]>>;
+	readonly text: readonly string[];
+}
+
+export interface PortableModifierStep {
+	readonly presets: readonly PortablePreset[];
+	readonly unset?: readonly PortablePreset[];
+	readonly delimiter?: number;
+	readonly list?: readonly PortableSlotStep[];
+	readonly template?: PortableTemplate;
+	readonly carriesNode?: true;
+}
+
+export type PortablePickTest =
+	| { readonly absent: readonly string[]; readonly required: readonly string[] }
+	| { readonly empty: readonly string[] }
+	| { readonly modifier: string; readonly set: boolean }
+	| { readonly slot: string; readonly kinds: readonly number[] }
+	| { readonly slot: string; readonly texts: readonly string[] }
+	| { readonly text: string }
+	| { readonly literal: boolean | number }
+	| { readonly spelled: string; readonly value: string; readonly list?: true }
+	| { readonly variant: string; readonly value: number; readonly default?: true };
+
+export type PortableSlotText = { readonly slot: string; readonly first?: true } & ({ readonly text: string } | { readonly pattern: string });
+
+export interface PortableReadTexts {
+	readonly own: readonly PortableSlotText[];
+	readonly others: readonly (readonly PortableSlotText[])[];
+}
+
+export interface PortableBuildArm {
+	readonly kind: number;
+	readonly builder?: string;
+	readonly mounted?: PortableMount & { readonly holder: number };
+	readonly seated?: PortableCallShape;
+	readonly valueless?: true;
+	readonly scalar?: 'integer' | 'float' | 'bigint';
+	readonly numeric?: readonly string[] | PortableDecimalParts;
+	readonly carriesNode?: true;
+	readonly scientific?: true;
+	readonly digits?: { readonly base: 2 | 8 | 10 | 16; readonly affix: string };
+	readonly literal?: { readonly value?: boolean | number };
+	readonly when: readonly PortablePickTest[];
+	readonly holders?: readonly (readonly [holder: number, key: string])[];
+	readonly slots: readonly PortableSlotRoute[];
+	readonly readOnly?: readonly PortableSlotRoute[];
+	readonly owners?: readonly (readonly number[])[];
+	readonly presets: readonly PortablePreset[];
+	readonly modifiers: Readonly<Record<string, PortableModifierStep>>;
+	readonly template?: PortableTemplate;
+	readonly readTexts?: PortableReadTexts;
+	readonly facts?: readonly PortableSpelledFact[];
+	readonly sole?: { readonly slot: string; readonly delimiter: number };
+	readonly content?: PortableSlotRoute;
+	readonly options?: readonly string[];
+}
+
+export interface PortableBuildPath {
+	readonly root: boolean;
+	readonly arms: readonly PortableBuildArm[];
+	readonly builds?: Readonly<Partial<Record<NonNullable<PortableBuildArm['scalar']>, number>>>;
+	readonly scalar?: true;
+	readonly modifiers?: readonly string[];
+	readonly heldSlots?: readonly string[];
+}
+
+export interface PortableValueBuild {
+	readonly integer?: string;
+	readonly float?: string;
+	readonly true?: string;
+	readonly false?: string;
+}
+
+export interface PortableDelimiterToken {
+	readonly meaning: readonly string[];
+	readonly content?: { readonly facet: string; readonly reads: number };
+	readonly spellings?: Readonly<Record<string, Readonly<Record<string, string>>>>;
+	readonly readOnly?: Readonly<Record<string, readonly string[]>>;
+}
+
+export interface PortableBranch {
+	readonly keys: readonly string[];
+	readonly needed: readonly string[];
+	readonly options: readonly string[];
+}
+
+export interface PortableHeldSlot {
+	readonly number: number;
+	readonly kinds: readonly number[];
+	readonly many?: true;
+}
+
+export interface PortableBuildTable {
+	readonly builders: Readonly<Record<string, PortableCallShape>>;
+	readonly options?: Readonly<Record<string, readonly string[]>>;
+	readonly branches?: Readonly<Record<string, PortableBranch>>;
+	readonly paths: Readonly<Record<string, PortableBuildPath>>;
+	readonly values?: Readonly<Record<string, PortableValueBuild>>;
+	readonly tokens?: Readonly<Record<number, readonly string[]>>;
+	readonly delimiters?: Readonly<Record<number, PortableDelimiterToken>>;
+	readonly features?: readonly string[];
+	readonly folds?: Readonly<Record<number, readonly number[]>>;
+	readonly slots?: Readonly<Record<number, Readonly<Record<string, PortableHeldSlot>>>>;
+	readonly wordSites?: readonly { readonly site: string; readonly words: number }[];
+	readonly slotWords?: readonly Readonly<Record<string, string | number>>[];
+}
+
+export type TextPick = Extract<PortablePickTest, { readonly texts: readonly string[] }>;
+
+export const textPickOf = (arm: PortableBuildArm): TextPick | undefined => arm.when.find((test): test is TextPick => 'texts' in test);
+
+export const textBuilt = (table: Pick<PortableBuildTable, 'builders'>, arm: Pick<PortableBuildArm, 'slots' | 'builder'>): boolean =>
+	arm.slots.length === 0 && arm.builder !== undefined && table.builders[arm.builder] === 'text';
+
+export const builtSteps = (steps: readonly PortableSlotStep[]): readonly PortableSlotStep[] => steps.filter((step) => step.flatten !== true);
+
+export const builtSlots = (arm: Pick<PortableBuildArm, 'slots' | 'content'>): readonly PortableSlotRoute[] => (arm.content === undefined ? arm.slots : [...arm.slots, arm.content]);
+
+export const readsEmptyWhenAbsent = (arms: readonly Pick<PortableBuildArm, 'slots'>[], name: string): boolean =>
+	arms.every((arm) => arm.slots.some((route) => route.name === name) && arm.slots.every((route) => route.name !== name || (route.list === true && route.emptyContainer !== true)));
+
+export const takesTextValue = (table: PortableBuildTable, arm: PortableBuildArm): boolean => arm.content !== undefined || textBuilt(table, arm);
+
+export const nullaryBuilt = (table: PortableBuildTable, arm: PortableBuildArm): boolean =>
+	arm.slots.length === 0 && arm.builder !== undefined && table.builders[arm.builder] === 'nullary';
+
+export const builtModifiers = (arm: PortableBuildArm): readonly string[] => [
+	...Object.keys(arm.modifiers),
+	...arm.when.flatMap((test) => ('modifier' in test ? [test.modifier] : [])),
+	...(arm.facts ?? []).flatMap((fact) => fact.modifier ?? [])
+];
+
+export const readableModifiers = (arm: PortableBuildArm): readonly string[] => builtModifiers(arm).filter((flag) => arm.modifiers[flag]?.carriesNode !== true);
+
+const seatSets = (seat: PortableSeat, kind: number): readonly string[] => (seat.within ?? []).flatMap((container) => setsOn(container, kind));
+
+const tableSlots = (table: PortableBuildTable): readonly PortableSlotRoute[] => {
+	const out: PortableSlotRoute[] = [];
+	const visit = (slot: PortableSlotRoute): void => {
+		out.push(slot);
+		for (const seat of slot.seats) for (const container of seat.within ?? []) (container.slots ?? []).forEach(visit);
+	};
+	for (const { arms } of Object.values(table.paths)) for (const arm of arms) builtSlots(arm).forEach(visit);
+	return out;
+};
+
+export type HoledSeat = readonly [holder: number, key: string];
+
+export const holeTakerOf = (holed: readonly HoledSeat[]): ((slot: PortableSlotRoute) => boolean) => {
+	const seats = new Set(holed.map(([holder, key]) => `${holder} ${key}`));
+	return (slot) => slot.seats.some((seat) => seats.has(`${seat.at[0]} ${seat.at[1]}`));
+};
+
+export const tableSeats = (table: PortableBuildTable): readonly PortableSeat[] => tableSlots(table).flatMap((slot) => slot.seats);
+
+export const containerSetModifiers = (table: PortableBuildTable): ReadonlyMap<number, ReadonlySet<string>> => {
+	const out = new Map<number, Set<string>>();
+	for (const seat of tableSeats(table)) for (const kind of seat.kinds) for (const flag of seatSets(seat, kind)) (out.get(kind) ?? out.set(kind, new Set()).get(kind)!).add(flag);
+	return out;
+};
+
+export const containerSlots = (table: PortableBuildTable): ReadonlyMap<number, readonly PortableSlotRoute[]> => {
+	const out = new Map<number, Set<PortableSlotRoute>>();
+	for (const slot of tableSlots(table))
+		for (const seat of slot.seats) if (seat.many !== true && (seat.within ?? []).length > 0) (out.get(seat.at[0]) ?? out.set(seat.at[0], new Set()).get(seat.at[0])!).add(slot);
+	return new Map([...out].map(([kind, slots]) => [kind, [...slots]]));
+};
+
+export interface RefusedWords {
+	readonly name: string;
+	readonly words: readonly (readonly [text: string, reason: string])[];
+}
+
+export const refusedWordsOf = ({ slotWords = [] }: Pick<PortableBuildTable, 'slotWords'>): readonly (RefusedWords | undefined)[] => {
+	const named = new Map<string, RefusedWords>();
+	return slotWords.map((list) => {
+		const words = Object.entries(list)
+			.flatMap(([text, taken]) => (typeof taken === 'string' ? [[text, taken] as const] : []))
+			.sort(([a], [b]) => (a < b ? -1 : 1));
+		if (words.length === 0) return undefined;
+		const key = JSON.stringify(words);
+		return named.get(key) ?? named.set(key, { name: `refusedWords${named.size}`, words }).get(key)!;
+	});
+};

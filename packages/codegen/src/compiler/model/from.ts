@@ -4,6 +4,7 @@ import { CHOICE, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type
 import type { RenderRule } from '@sittir/model/rule';
 import { AbstractAssembledCompound, AssembledSupertype, foldedKindOf, canonicalSeparatedListField, isFoldedCopy, isMultiple, nodeOfRef, isRequired, ownedSlotsOf, slotWrittenAt, type NodeBackedRef } from './node-map.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
+import { isOwnText } from './interior.ts';
 import { heldSlotOf, onlyNodeKind } from './wrapper-chain.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import type { AssembledNode, AssembledNonterminal } from './node-map.ts';
@@ -19,7 +20,8 @@ export function transparentEnvelopeTextLeaves(node: AssembledNode, nodeMap: Node
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AssembledEnvelope) || !(node.modelType === 'supertypeEnvelope' || (storageNodeOf(node).modelType === 'envelope' && node.surfaceHidden))) return [];
 	if (node.fromFunctionName === undefined || nodeStorage.slots.length !== 1) return [];
-	return slotResolverKinds(nodeStorage.slots[0]!, nodeMap).leafKinds;
+	const { leafKinds, branchKinds } = slotResolverKinds(nodeStorage.slots[0]!, nodeMap);
+	return [...leafKinds, ...branchKinds.filter((kind) => isOwnText(nodeMap.nodes.get(kind)!))];
 }
 
 export function slotResolverKinds(field: { values: readonly NodeOrTerminal[] }, nodeMap: NodeMap): ReturnType<typeof classifyKindsForResolver> {

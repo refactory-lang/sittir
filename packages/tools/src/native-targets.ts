@@ -1,5 +1,5 @@
 import { type NativeTarget } from '@sittir/codegen/grammars';
-import { NATIVE_TARGETS } from '@sittir/model/grammars';
+import { NATIVE_TARGETS, NODE_ENGINES } from '@sittir/model/grammars';
 
 export interface NativeTargetHosts {
 	readonly build: string;
@@ -7,7 +7,7 @@ export interface NativeTargetHosts {
 	readonly container?: string;
 }
 
-const ALPINE = 'node:24-alpine';
+const ALPINE = `node:${/\d+/.exec(NODE_ENGINES)![0]}-alpine`;
 
 export const NATIVE_TARGET_HOSTS: Readonly<Record<NativeTarget, NativeTargetHosts>> = {
 	'aarch64-apple-darwin': { build: 'macos-15', run: 'macos-15' },

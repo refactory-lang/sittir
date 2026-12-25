@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
 
 const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
@@ -13,15 +12,15 @@ const engines = {
 
 describe.each(Object.entries(engines))('an expression statement in %s storage', (_, engine) => {
 	it.each([
-		['foo();', 'expression.call'],
-		['x = 1;', 'expression.assignment'],
-		['i++;', 'expression.update']
-	])('%s reads as its expression and rebuilds through its block', async (statement, path) => {
-		const runtime = await portableRuntime(engine);
+		['foo();', 'expression.call', '{ foo(); }'],
+		['x = 1;', 'expression.assignment', 'statement.block.statements takes no expression.assignment'],
+		['i++;', 'expression.update', 'statement.block.statements takes no expression.update.increment']
+	])('%s reads as its expression, and its block builds back or refuses it', async (statement, path, rebuilt) => {
+		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`class C { void f() { ${statement} } }`);
 		const block = [...parsed.$query().$descendants.ofType(engine.kinds.Block)][0]!;
 		const read = runtime.read(block) as { readonly statements: readonly { readonly $path: string }[] };
 		expect(read.statements[0]!.$path.startsWith(path)).toBe(true);
-		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(`{ ${statement} }`));
+		expect(withoutSpace(runtime.rebuilt(read))).toBe(withoutSpace(rebuilt));
 	});
 });

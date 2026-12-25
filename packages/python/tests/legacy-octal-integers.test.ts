@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import python from '../src/index.ts';
 
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
@@ -10,7 +9,7 @@ type Spanned = { readonly $type?: unknown; readonly $_layout?: { readonly at?: {
 
 const py = await sharedEngine(() => createEngine(python));
 const native = (await python.load()).createNative({ nodeStorage: 'object' });
-const runtime = await portableRuntime(await sharedEngine(() => createEngine(python, { api: 'strict' })));
+const runtime = await portableOn(await sharedEngine(() => createEngine(python, { api: 'strict' })));
 const read = (source: string): Read => runtime.read(runtime.engine.parse(source)) as Read;
 const value = (source: string): unknown => ((read(source).statements as readonly Read[])[0] as Read).value;
 const rendered = (structure: unknown): string => String(runtime.engine.render(runtime.build(structure as never) as never));
