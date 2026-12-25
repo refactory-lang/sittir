@@ -1002,7 +1002,9 @@ describe('a slot whose only scalar source is an enum of immediate tokens', () =>
 	it('keeps its adjacency flag and the renderer writes it', async () => {
 		const scm = await getNodeRsForGrammar('scm');
 		expect(extractStructBody(scm, 'PredicateNode')).toContain('pub type_: ::sittir_core::SlotValue<PredicateTypeEnum, true>,');
-		expect(extractFnBody(scm, 'render_predicate_type')).toContain('w.leaf_kind(');
+		expect(extractFnBody(scm, 'render_predicate')).toContain('type_.render(w)');
+		const writer = scm.slice(scm.indexOf('impl ::sittir_core::render::Render for PredicateTypeEnum {'));
+		expect(writer.slice(0, writer.indexOf('\n}\n'))).toMatch(/w\.text\(match self \{\s*Self::Question => "\?",\s*Self::Bang => "!",/);
 	}, 120_000);
 });
 
