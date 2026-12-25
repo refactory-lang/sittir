@@ -292,10 +292,6 @@ The text of the line every generated TypeScript module opens with, for an emitte
 
 The line every generated TypeScript module opens with: `//` and `GENERATED_HEADER_TEXT`. Every emitter of a TypeScript module writes it from here.
 
-### `packages/codegen/src/util/generated-source.ts::parserTablesHeader`
-
-The line a grammar crate's kind id and field id tables open with, naming the `parser.c` their ids are read from.
-
 ### `packages/codegen/src/util/generated-source.ts::asciiJson`
 
 `JSON.stringify`, with each character past ASCII written as a `\u` escape (a character past the Basic Multilingual Plane as its two surrogate escapes), so the text is ASCII and `JSON.parse` reads back the same value. Every value an emitter writes into a generated TypeScript or JSON module goes through it, `stringLiteral` and `printRecordLines` included. A value the emitters only compare or key a map by keeps `JSON.stringify`, and so does a diagnostic, so a message shows the character. Like `JSON.stringify`, it gives `undefined` for a value JSON has no text for.

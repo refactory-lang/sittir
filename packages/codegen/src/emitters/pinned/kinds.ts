@@ -1,3 +1,4 @@
+import { Delimiter } from '@sittir/model/delimiter';
 import type { KindsEmitInput } from '../inputs/kinds.ts';
 import { codeKit, pinnedGapsOf, type B } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
@@ -8,7 +9,7 @@ export function emitKinds(builders: B, input: KindsEmitInput, pin: string, kinds
 	const t = pinnedGapsOf(builders, pin);
 	const { id, dot, call, num, header, typeImported, specifier } = codeKit(t, kinds);
 	const [first, ...rest] = input.members.map(({ member, id: value }) => t.enumAssignment({ name: member, value: num(value) }));
-	const enumeration = t.enumDeclaration({ name: 'TSKindId', body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: 0 }, first, ...rest)) });
+	const enumeration = t.enumDeclaration({ name: 'TSKindId', body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: Delimiter.None }, first, ...rest)) });
 	const root = t.program({
 		statements: [
 			typeImported('@sittir/common/error-kind', specifier('ERROR_KIND_ID')).$trivia.leading(header()),
