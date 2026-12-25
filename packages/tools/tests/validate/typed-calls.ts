@@ -87,8 +87,8 @@ export function refusals(grammar: string, calls: readonly Call[]): ReadonlySet<C
 		writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: ['calls.ts'] }));
 		writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
 		writeFileSync(join(dir, 'calls.ts'), `${[...HEAD, ...calls.map(({ text }) => text)].join('\n')}\n`);
-		const tsc = join(dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin/tsc');
-		const { stdout } = spawnSync(process.execPath, [tsc, '-p', dir, '--pretty', 'false'], { encoding: 'utf8', cwd: REPO_ROOT, maxBuffer: 1 << 28 });
+		const tsrs = join(dirname(createRequire(import.meta.url).resolve('tsrs/package.json')), 'bin/tsrs');
+		const { stdout } = spawnSync(process.execPath, [tsrs, '-p', dir, '--pretty', 'false'], { encoding: 'utf8', cwd: REPO_ROOT, maxBuffer: 1 << 28 });
 		const lines = [...stdout.matchAll(/calls\.ts\((\d+),\d+\): error/g)].map(([, line]) => Number(line) - HEAD.length - 1);
 		if (lines.some((line) => line < 0)) throw new Error(`the prelude does not compile: ${stdout.slice(0, 500)}`);
 		return new Set(lines.map((line) => calls[line]!));
