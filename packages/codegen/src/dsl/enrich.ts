@@ -8,7 +8,8 @@ import {
 	visibleGroupSynthName,
 	elementSupertypeOrigin,
 	listKindElementPlural,
-	coveredByAuthoredGroup
+	coveredByAuthoredGroup,
+	hiddenSubsequenceName
 } from './automatic-groups.ts';
 import { withOwnAnnotations, withAnnotations, withHoistedAnnotation } from './annotations.ts';
 import { EnrichCtx, enrichSymbolSource, isMintOrigin, recordMintOwner, withLiftCopies, type EnrichRuleOrigin, type LiftCopy } from './enrich-ctx.ts';
@@ -2213,7 +2214,7 @@ function clauseHoistSynthName(
 		return existing;
 	}
 	counter.opt += 1;
-	const name = `_${parentKind}_optional${counter.opt}`;
+	const name = hiddenSubsequenceName(parentKind, counter.opt);
 	if (name in rulesBag) {
 		process.stderr.write(
 			`enrich: clause-hoist skipped for '${parentKind}' — rule '${name}' already exists in base.grammar.rules\n`

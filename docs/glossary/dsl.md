@@ -826,6 +826,10 @@ Two places share a hidden rule when their bodies are equal and both or neither s
 // Collision guard: if base.grammar.rules already has this name, skip.
 ```
 
+### `packages/codegen/src/dsl/automatic-groups.ts::hiddenSubsequenceName`
+
+The name of a hidden part minted under a parent: `_<parent>_optional<ordinal>`, the parent spelled as it is, its own underscore included. Enrich names the part it lifts with it, and the wire pass the copy of one, so a copy is spelled as its original would be under that parent.
+
 ### `packages/codegen/src/dsl/automatic-groups.ts::visibleGroupSynthName`
 
 Records the parent as an owner of the name, whether the name is minted or reused (`recordMintOwner`).

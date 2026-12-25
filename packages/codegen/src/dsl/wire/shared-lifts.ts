@@ -1,6 +1,6 @@
 import type { Rule } from '@sittir/model/rule';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
-import { visibleGroupSynthName } from '../automatic-groups.ts';
+import { hiddenSubsequenceName, visibleGroupSynthName } from '../automatic-groups.ts';
 import { rulesEqual, type SymbolSource } from '../rule-patterns.ts';
 import type { LiftCopy } from '../enrich-ctx.ts';
 import { isRecord } from '@sittir/model/rule-patterns';
@@ -77,10 +77,9 @@ function differingLift(versions: LiftVersions, lift: string, editors: readonly [
 }
 
 function hiddenCopyName(holder: string, bodies: ReadonlyMap<string, unknown>): string {
-	const stem = `_${holder.replace(/^_+/, '')}_optional`;
 	let ordinal = 1;
-	while (bodies.has(`${stem}${ordinal}`)) ordinal++;
-	return `${stem}${ordinal}`;
+	while (bodies.has(hiddenSubsequenceName(holder, ordinal))) ordinal++;
+	return hiddenSubsequenceName(holder, ordinal);
 }
 
 export function variantsOf(bodies: ReadonlyMap<string, unknown>, owner: string, seen: Set<string> = new Set()): readonly string[] {

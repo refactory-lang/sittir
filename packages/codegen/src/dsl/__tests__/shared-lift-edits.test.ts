@@ -55,6 +55,17 @@ describe('an edit through one of the rules that share a lifted rule', () => {
 		expect(names.filter((name) => !name.startsWith('_'))).toHaveLength(3);
 	});
 
+	it('names the copy a hidden rule keeps as enrich names a part of that rule', async () => {
+		const inner = "optional(seq($.item, repeat(seq(',', $.item))))";
+		const grammar = (first: string, second: string) => ({ extras: '', rules: `source: ($) => repeat(choice($.left, $._more)), ${first}, ${second}, item: ($) => choice($.word, $.digits), word: () => /[a-z]+/, digits: () => /[0-9]+/` });
+		const left = `left: ($) => seq('<', ${inner}, '>')`;
+		const more = `_more: ($) => seq('(', ${inner}, ')')`;
+		const partsOf = async (upstream: ReturnType<typeof grammar>, config: string) => Object.keys((await evaluateTempGrammar(upstream, config)).rules).filter((name) => name.endsWith('_optional1'));
+		const own = await partsOf(grammar(more, left), '');
+		expect(own).toEqual(['__more_optional1']);
+		expect(await partsOf(grammar(left, more), "edits: { left: { '1/0/0': field('x') } }")).toEqual(['_left_optional1', ...own]);
+	});
+
 	it.each([
 		['of the lifted rule', `_left_optional1: { 0: field('colon') }, left: { '${TAIL}': field('x') }`, "word '=' word colon:_kw_colon x:a", "word '=' word colon:_kw_colon a"],
 		['of the lifted rule around it', `left_group: { '3/0/1': field('x') }, left: { '${HEAD}': field('k') }`, "k:word '=' word ':' x:a", "word '=' word ':' x:a"],
