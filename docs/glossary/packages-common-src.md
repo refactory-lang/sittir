@@ -1298,7 +1298,7 @@ What a side record of rows holds, each row as its list cell: the side record it 
 
 ### `packages/common/src/record-cell.ts::decodeSideRows`
 
-The rows of the side record at an address (`SideRows`), `undefined` for address 0 and for a side record that holds no rows. It reads the fields in the order native writes them (`RowFields::read_after`): NEXT, LEADING, TRAILING, INNER, then SITES' count and its pairs, through `sideRowsHead`, which `sideSiteRow` and `sideUnderRows` read through too. So the layout of a side record of rows is read in one place, and a reader of one site's row or of NEXT builds no list of the sites.
+The rows of the side record at an address (`SideRows`), `undefined` for address 0 and for a side record that holds no rows. It reads the fields in the order native writes them (`RowFields::read_after`): NEXT, LEADING, TRAILING, INNER, then SITES' count and its pairs, through `sideRowsHead`, which `sideSiteRow` and `sideUnderRows` read through too, and makes the sites a list (`sideRowsOf`). A reader of one site's row or of NEXT builds no list of the sites. The order of the fields is read in one place, `sideRowsIn`.
 
 ### `packages/common/src/record-cell.ts::SideCodes`
 
@@ -2907,7 +2907,7 @@ A TextRef head's split and its two reserved length values, as `cellFormatOf` rea
 
 ### `packages/common/src/record-cell.ts::sideFieldWords`
 
-The words one field of a side record takes at `at`: a fixed field its format's count, and a span field the words of the TextRef that starts there (`textRefWords`), a whole TextRef or a slice, read from its head word. `sideFieldOffset` sums it over the fields ahead of the one it finds. Refuses a span field whose head lies past `words`.
+The words one field of a side record takes at `at`: a fixed field its format's count, and a span field the words of the TextRef that starts there (`textRefWords`), a whole TextRef or a slice, read from its head word. `sideFieldOffset`, and `sideListSettingOffset` in `side-next.ts`, sum it over the fields ahead of the one they find. Refuses a span field whose head lies past `words`.
 
 ### `packages/common/src/record-cell.ts::sideSiteRow`
 
@@ -2939,7 +2939,7 @@ The words a TextRef takes, from its head: 2 for a whole string, 4 for an extende
 
 ### `packages/common/src/text-ref.ts::decodeTextRef`
 
-The TextRef at word `at` of `words`, by the head split and reserved lengths the addon exports (`TextRefFormat`). It reads what the Rust codec (`arena::text_ref::TextRef::write`) writes; the two read the same shared fixture, `text-ref-forms.json`.
+The TextRef at word `at` of `words`, by the head split and reserved lengths the addon exports (`TextRefFormat`). It reads what the Rust codec (`arena::text_ref::TextRef::write`) writes; the two read the same shared fixture, `text-ref-forms.json`. A `length` of `undefined` means a whole string, so a TextRef cut off before its length must not answer one. A missing word, an entry at address 0 and an extended length that the head itself would hold are refused, as native's `TextRef::read` refuses them. The reason is put into words elsewhere (`malformedTextRef`): this function runs for every leaf and every span, and stays small enough for the optimizer to take it in where it is called.
 
 ### `packages/common/src/portable/project-values.ts::asList`
 
@@ -3982,3 +3982,130 @@ The rows that a copy of the holder at `slice` keeps, each with the target that `
 Where `span` of the backing entry lies in what the table makes of the whole entry, `width` telling the bytes a target wrote. A row before the span moves both of its ends, a row inside it moves its end alone, so no single distance moves a span. In an output that holds one slice only, the rows are those within that slice (`rowsWithin`), and the answer less the slice's start is the place in that output.
 
 `span` is a node's or a token's, with its depth. `undefined` where it holds only a part of a row, or where a row with its bounds stands for a node around it: what stood there was replaced, and the table doesn't know where its parts went. The widths of all rows up to the span's end are asked for on each call, so a caller that moves many spans of one output keeps the sums, or the bounds of the runs it copied, instead of asking once for each span.
+
+### `packages/common/src/side-next.ts::module`
+
+The JavaScript side of `arena/side_next.rs`: a side record that is one block, in which a record's rows lie beside its other fields or one link away, in a side record of rows alone. Both languages are held to the fixture `rust/crates/sittir-core/src/arena/side-forms.json`, which gives the constants, the words of each side record and those both refuse. No engine reads or writes these words: an addon's side records are those of `record-cell.ts`, and what is the same in both formats is read by that file's functions.
+
+A function on the path of every read tests, and leaves the words of a refusal to a function of their own (`refusedFields`, `checkMask`, `malformedTextRef`). The optimizer takes only so much code in at one place, whether that code runs or not, and a span read that no longer fits takes twice as long.
+
+### `packages/common/src/side-next.ts::CODEC_VERSION`
+
+The version of the record codec this package reads and writes. An addon exports its own as `RECORD_CODEC_VERSION`. Words of one version can read as other fields of another without an error. `[184553472, 196612, 3, 0]` is in version 1 a read's own side record: the cell 196612 of its list of replaced ranges, its source at 3, and no spans and starts yet. In this version it is one whose source is at 196612 and whose spans and starts are at 3. No mask tells the two apart, so `sideFormatOf` compares the versions before a word is read.
+
+### `packages/common/src/side-next.ts::SideConstants`
+
+The constants of the native record codec that a side record's format is made from (`sideFormatOf`): those of `RecordCodecConstants` that a side record is read with, the codec's version, every bit that names a field (`SIDE_FIELD_ALL`), the replacement table's bit and width, the two bits of the trailing choice, and an opaque token's mark. JavaScript learns the bits that name nothing from `SIDE_FIELD_ALL`, and so lists none itself. The shared fixture gives each constant under the name an addon exports it by, and a Rust test holds the fixture's values to native's own.
+
+### `packages/common/src/side-next.ts::SideFormat`
+
+The bits and widths a side record is read and written with. What it shares with `CellFormat` is `CellFormat`'s own field. The others:
+
+- `sideAll` is every bit that names a field, and `sidePlain` those that may stand beside any other: a mask of these alone breaks no rule, so the usual mask costs two tests. `sideOfRecord` leaves out the fields of a read's own side records.
+- `sideOwnRows` is the rows a side record holds itself, `sideLeadsToRows` those and the link.
+- `sideFixed` lists the fields between the rows and the slot table in the order the side record holds them. Every reader steps over them by it.
+- `sideEdges`, `sideSpan`, `sideTable` and `sideAtSite` are a field's bit and its words, `sideSlots` the bit and the words of one entry, `sideDepth` and `sideOpaqueToken` a bit alone.
+- `sideTrailingChoice` has two bits: `bit` says that the list made a choice, `value` holds it.
+
+### `packages/common/src/side-next.ts::BuiltSide`
+
+A record's side record, field by field, as native's `SideRecord` has it. Every field a record's side record can hold is here, so writing a decoded side record (`builtSideWords`) gives back the words it was read from, and a caller that changes one field in a spread loses no other. A field the side record does not hold is `undefined`; `opaqueToken` is then `false` and `depth` 0.
+
+- `rows` are the record's own rows, or a link alone: `next` is the side record that holds them, and nothing else is set. `decodeSideRows` follows it.
+- `at` is the record's span. With `table` it is the base slice that the table's rows replace ranges of; with `opaqueToken` it is the token's whole text.
+- `table` is the address of a replacement table, a borrow.
+- `edges`, `span` and `slots` are their words as they lie, the slots with their count first.
+
+It holds addresses and takes no hold. A second side record written from the answer names the same runs, the same linked side record and the same backing entry, so its writer takes a hold of each, or hands over those of the first.
+
+### `packages/common/src/side-next.ts::sideFormatOf`
+
+The format of a side record, from the constants of the addon that writes it. It compares `RECORD_CODEC_VERSION` first and refuses any other version, or none, naming both, because nothing read later could tell that the words are of another version.
+
+### `packages/common/src/side-next.ts::sideListSettingOffset`
+
+The words from a side record's mask to one of its fixed fields, `bit`, or past them all for a bit that is none of them, which is where the slot table lies. It sums the link or the rows and each field before it that the mask holds. Of the rows it reads the count of the sites alone, so a list setting of a record with many rows is found as fast as one of a record with a single row. A reader that asks an arena for a side record's words learns from it how many to ask for.
+
+### `packages/common/src/side-next.ts::decodeSideSpan`
+
+The span of the side record at `at` in `words` (`SideSpan`), `undefined` when it holds none. It is a slice of the blank kind, since a record's kind is its header's, and it ends where an offset reaches; any other TextRef is refused. A record with a replacement table (`decodeSideTable`) has its base slice here: the bytes it names are those from before the edits, so a reader of text asks for the table too.
+
+### `packages/common/src/side-next.ts::decodeSideTable`
+
+The address of the replacement table whose rows count in the offsets of the side record's span; `undefined` for a span that stands as it is. The side record borrows it. It has no hold of the table and releases nothing of it. A table without a span is refused with the mask, whichever field is asked for.
+
+### `packages/common/src/side-next.ts::decodeSideSource`
+
+The address of the backing entry that a read's own side record holds, its source; `undefined` for a record's side record.
+
+### `packages/common/src/side-next.ts::decodeSideDelimiter`
+
+A list's delimiters setting, a set of three bits (`Delimiter`): its separator before its first item, after its last, and after its last only when the list is broken. `undefined` is a list without a setting, and 0 one that was given the empty set. The word is answered as it lies: native refuses one with any other bit.
+
+### `packages/common/src/side-next.ts::decodeSideSeparatorKind`
+
+The kind id of the separator chosen for a list; `undefined` for a list without a choice.
+
+### `packages/common/src/side-next.ts::decodeSideTrailingChoice`
+
+A list's own choice for (`true`) or against (`false`) a separator after its last item, `undefined` for a list that made none and takes the default. Two bits of the mask hold it and no word does. The bit of the value without the bit of the choice is refused.
+
+### `packages/common/src/side-next.ts::decodeSideOpaqueToken`
+
+Whether the record is a token interior that no slot holds, so that its span is its exact text and its model words say nothing. A bit of the mask tells. The mask is refused when such a record has no span, a replacement table, or a site of its own. What only the record can tell, that its kind is a token interior, that its model words are all 0 and that its span is its entry's whole text, native checks (`admit_opaque`).
+
+### `packages/common/src/side-next.ts::decodeSideAtSite`
+
+The site of the cell that names the record's own node, `undefined` when no cell does. It lies past the slot table and the depth, whose words the mask and the table's count give. It refuses what `packedSite` would not pack: a site at word 0, or an item past what a node's name holds.
+
+### `packages/common/src/side-next.ts::sideRowsHead`
+
+The rows a side record leads to, as a head (`SideRowsHead`): the record's own leading, trailing and inner row, and where its sites lie and how many there are. `next` is the link it went through, or 0 for rows that lie in the side record itself. `undefined` for address 0 and for a side record that leads to no row.
+
+A link is followed once. The side record it names holds rows and nothing else, and one with another field, a link of its own among them, is refused. A record's rows are therefore at most one step away, however often its side record was written anew. The head decodes no site, so a caller that wants one finds it with `siteIndexIn`.
+
+### `packages/common/src/side-next.ts::decodeSideRows`
+
+The rows a side record leads to (`SideRows`), every site among them, and `undefined` for none. It refuses sites out of key order, because a search for one site (`siteIndexIn`) halves the table and would miss it, and a row that marks changed edges, which only a slot's cell does.
+
+### `packages/common/src/side-next.ts::sideSiteRow`
+
+The row a side record leads to for one site, by the site's key (`siteKey`); `undefined` for none. It searches the table where it lies and decodes no other site, so a copy of many leaves' sides reads each in logarithmic time.
+
+### `packages/common/src/side-next.ts::decodeBuiltSide`
+
+Every field of a record's side record (`BuiltSide`), its link handed back and not followed. `builtSideWords` of the answer is the words it was read from. It refuses a read's own side record, since no record's side record is written from one, and a field past the words. A site table is measured before a site is read: the count is one word, and a wrong one would otherwise be read for minutes.
+
+### `packages/common/src/side-next.ts::builtSideWords`
+
+The words of a record's side record that holds these fields, in the order native reads them. It refuses two fields that don't go together, an address or flanks of 0, a slot table without an entry, a field of another number of words than its own, sites out of order, a row that marks changed edges, and a value that is no word. Kinds, edges, flanks and the delimiters setting pass as the words they are: native alone knows their values, and refuses any other when it reads the side record (`refusedByNative` in the shared fixture).
+
+`[0]` is a side record that holds nothing, which a record names by address 0. The mask tells it and the number of words does not: a trailing choice and changed edges are bits of the mask and take no word.
+
+### `packages/common/src/text-ref.ts::isWord`
+
+Whether a number is one a word of the arena holds. Storing any other number in a `Uint32Array` raises no error: it keeps the low 32 bits, which name something else. So a writer asks first.
+
+### `packages/common/src/text-ref.ts::textRefHead`
+
+The first word of a TextRef of `kind` and `length` bytes, `undefined` for a whole string: the kind above the length field, and in that field the length, or one of the two reserved values (`TextRefFormat`). `textRefWords` of the head is the number of words the TextRef takes, so a caller can make room before it writes. A kind past the head's bits and a length past a word are refused.
+
+### `packages/common/src/text-ref.ts::writeTextRef`
+
+Writes a TextRef at word `at` of `words`, a chunk or an array that grows, and answers the words it took: 2 for a whole string, 3 for a slice, 4 for an extended one. The length alone decides which, so five bytes at offset 100,000 take 3. `decodeTextRef` reads the same fields back. Every field is checked before the first word is stored, so a refusal leaves `words` untouched. The type of `words` asks for what can be written, an index and `fill`. A reader's view of a chunk (`ChunkWords`) has no `fill`, and an index alone would let it through, since TypeScript doesn't compare whether an index is read-only.
+
+### `packages/common/src/record-cell.ts::sideRowsOf`
+
+A decoded head (`sideRowsHead`) with its sites as a list of keys and cells: `SideRows`. Both `decodeSideRows`, that of this file and that of `side-next.ts`, end in it.
+
+### `packages/common/src/record-cell.ts::sideRowsIn`
+
+The head of the rows that lie right after a side record's mask: the link, the leading, trailing and inner row, then the count of the sites, each where `mask` names it; `undefined` for a mask that names none. The one place where the order of these fields is read, whichever way the link leads. The caller has read the mask, so it is not read again. The words are asked for in two steps, the fields and then the table's length, so the arena refuses a table that runs past what was written.
+
+### `packages/common/src/record-cell.ts::rowFieldWords`
+
+The words a side record's link and its leading, trailing and inner row take, one for each that `mask` names. The count of the sites comes right after them.
+
+### `packages/common/src/record-cell.ts::wordsFrom`
+
+A copy of `length` words from word `at`, which a later write to the chunk does not change.

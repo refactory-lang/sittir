@@ -38,6 +38,8 @@ mod replacement;
 pub mod run_nodes;
 mod view;
 pub mod side;
+#[cfg(test)]
+mod side_next;
 pub mod site;
 pub mod source;
 pub mod text_ref;

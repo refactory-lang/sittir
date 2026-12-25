@@ -84,11 +84,11 @@ pub(crate) mod inner {
 
 /// The word a run row or a side record holds a cell's site in: the site a
 /// node's id packs (`NodeId::packed_site`).
-fn site_word(site: CellSite) -> Result<u32, ArenaError> {
+pub(super) fn site_word(site: CellSite) -> Result<u32, ArenaError> {
     crate::types::NodeId::try_leaf(1, site.word, site.item).map(crate::types::NodeId::packed_site).ok_or(ArenaError::Unwritable("a cell site past what a node's id holds"))
 }
 
-fn read_site(word: u32) -> Result<CellSite, ArenaError> {
+pub(super) fn read_site(word: u32) -> Result<CellSite, ArenaError> {
     crate::types::NodeId::of_packed(1, word).and_then(crate::types::NodeId::site).map(|[word, item]| CellSite { word, item }).ok_or(malformed("cell site", word))
 }
 
@@ -467,7 +467,7 @@ impl RowFields {
     /// word after its mask, its site rows in `sites`, emptied first: every
     /// site's, or with `keys` only those whose keys lie from its first to its
     /// last.
-    fn read_after(fields: &mut Fields<'_>, flags: u32, mut sites: Vec<(u32, CellWord)>, keys: Option<[u32; 2]>) -> Result<RowFields, ArenaError> {
+    pub(super) fn read_after(fields: &mut Fields<'_>, flags: u32, mut sites: Vec<(u32, CellWord)>, keys: Option<[u32; 2]>) -> Result<RowFields, ArenaError> {
         sites.clear();
         let mut rows = RowFields { next: Self::next_after(fields, flags)?, sites, ..RowFields::default() };
         let row = |fields: &mut Fields<'_>| -> Result<CellWord, ArenaError> {
@@ -984,40 +984,40 @@ const EDGE_SET: u32 = 1 << 31;
 /// A span's two addresses are stored with this bit, which no chunk number a
 /// built arena gives reaches, so no word of a read's spans names a record
 /// that a header could be read at.
-const SPAN_WORD: u32 = 1 << 31;
+pub(super) const SPAN_WORD: u32 = 1 << 31;
 
 pub(super) fn malformed(what: &'static str, word: u32) -> ArenaError {
     ArenaError::Malformed { what, word }
 }
 
 /// An optional kind as one word, plus one so 0 is none.
-fn optional_kind(kind: Option<KindId>) -> u32 {
+pub(super) fn optional_kind(kind: Option<KindId>) -> u32 {
     kind.map_or(0, |kind| u32::from(kind.0) + 1)
 }
 
-fn read_optional_kind(word: u32) -> Result<Option<KindId>, ArenaError> {
+pub(super) fn read_optional_kind(word: u32) -> Result<Option<KindId>, ArenaError> {
     match word {
         0 => Ok(None),
         _ => u16::try_from(word - 1).map(|kind| Some(KindId(kind))).map_err(|_| malformed("side record kind", word)),
     }
 }
 
-fn read_kind(word: u32) -> Result<KindId, ArenaError> {
+pub(super) fn read_kind(word: u32) -> Result<KindId, ArenaError> {
     u16::try_from(word).map(KindId).map_err(|_| malformed("side record kind", word))
 }
 
-fn read_delimiter(word: u32) -> Result<Delimiter, ArenaError> {
+pub(super) fn read_delimiter(word: u32) -> Result<Delimiter, ArenaError> {
     let every = Delimiter::LEADING.with(Delimiter::TRAILING).with(Delimiter::TRAILING_IF_BROKEN);
     u8::try_from(word).ok().map(Delimiter).filter(|&set| set.without(every) == Delimiter::NONE).ok_or(malformed("side record delimiter", word))
 }
 
 /// One edge side as a word: the set bit, the strength plus one (0 when the
 /// stamp has none) above the arm's kind.
-fn edge_word(edge: Option<EdgeArm>) -> u32 {
+pub(super) fn edge_word(edge: Option<EdgeArm>) -> u32 {
     edge.map_or(0, |edge| EDGE_SET | edge.strength.map_or(0, |strength| u32::from(strength as u8) + 1) << 16 | u32::from(edge.arm.0))
 }
 
-fn read_edge(word: u32) -> Result<Option<EdgeArm>, ArenaError> {
+pub(super) fn read_edge(word: u32) -> Result<Option<EdgeArm>, ArenaError> {
     if word & EDGE_SET == 0 {
         return if word == 0 { Ok(None) } else { Err(malformed("side record edge", word)) };
     }
@@ -1030,21 +1030,21 @@ fn read_edge(word: u32) -> Result<Option<EdgeArm>, ArenaError> {
 }
 
 /// The words of a side record as it is read: a cursor over its fields.
-struct Fields<'a> {
+pub(super) struct Fields<'a> {
     arena: &'a dyn ArenaRead,
     at: Address,
-    offset: u32,
+    pub(super) offset: u32,
     /// The written words of the record's chunk, from the record on.
     written: &'a [u32],
 }
 
 impl<'a> Fields<'a> {
-    fn of(arena: &'a dyn ArenaRead, at: Address) -> Self {
+    pub(super) fn of(arena: &'a dyn ArenaRead, at: Address) -> Self {
         let written = arena.chunk(at.chunk()).and_then(|words| words.get(at.word() as usize..)).unwrap_or_default();
         Self { arena, at, offset: 0, written }
     }
 
-    fn take(&mut self, n: u32) -> Result<&'a [u32], ArenaError> {
+    pub(super) fn take(&mut self, n: u32) -> Result<&'a [u32], ArenaError> {
         let past = || ArenaError::OutOfBounds { chunk: self.at.chunk(), word: self.at.word().saturating_add(self.offset), len: n };
         let end = self.offset.checked_add(n).ok_or_else(past)?;
         let Some(words) = self.written.get(self.offset as usize..end as usize) else {
@@ -1056,13 +1056,13 @@ impl<'a> Fields<'a> {
     }
 
     /// The word the cursor is at, the cursor left there.
-    fn head(&mut self) -> Result<u32, ArenaError> {
+    pub(super) fn head(&mut self) -> Result<u32, ArenaError> {
         let [head] = self.array()?;
         self.offset -= 1;
         Ok(head)
     }
 
-    fn array<const N: usize>(&mut self) -> Result<[u32; N], ArenaError> {
+    pub(super) fn array<const N: usize>(&mut self) -> Result<[u32; N], ArenaError> {
         let n = u32::try_from(N).map_err(|_| ArenaError::Full)?;
         let words = self.take(n)?;
         <[u32; N]>::try_from(words).map_err(|_| ArenaError::OutOfBounds { chunk: self.at.chunk(), word: self.at.word().saturating_add(self.offset), len: n })
@@ -1719,7 +1719,7 @@ fn read_mask(fields: &mut Fields<'_>) -> Result<u32, ArenaError> {
 /// The words a field before a side record's slots takes: a fixed number,
 /// or those of the `TextRef` its first word heads.
 #[derive(Clone, Copy)]
-enum Width {
+pub(super) enum Width {
     Words(u32),
     TextRef,
 }
@@ -1884,7 +1884,7 @@ fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: i
 
 /// A record's span as its side record holds it: a slice `TextRef` of the
 /// blank kind whose end its offset and length reach.
-fn read_span(words: &[u32]) -> Result<TextRef, ArenaError> {
+pub(super) fn read_span(words: &[u32]) -> Result<TextRef, ArenaError> {
     match TextRef::read(words)? {
         span @ TextRef::Slice { kind: KindId::BLANK, .. } if super::text_span(span).is_some() => Ok(span),
         _ => Err(malformed("side record span", words[0])),
@@ -1912,7 +1912,7 @@ fn read_node(word: u32, alias: Option<u32>) -> Result<NodeFacts, ArenaError> {
     Ok(NodeFacts::of_word(word, alias.map(read_kind).transpose()?))
 }
 
-fn read_depth(word: u32) -> Result<i32, ArenaError> {
+pub(super) fn read_depth(word: u32) -> Result<i32, ArenaError> {
     if word == 0 {
         return Err(malformed("side record depth", word));
     }
@@ -1948,16 +1948,16 @@ impl ListsAt {
 /// take, two for each span. They follow the record's run, which can take a
 /// chunk of its own, so they are named from the record's first word.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct SpansAt {
-    record: Address,
-    start: u32,
-    end: u32,
+pub(super) struct SpansAt {
+    pub(super) record: Address,
+    pub(super) start: u32,
+    pub(super) end: u32,
 }
 
 impl SpansAt {
     /// The spans, each refused unless both its words carry the span bit and
     /// it starts before it ends.
-    fn spans(self, arena: &dyn ArenaRead) -> Result<impl Iterator<Item = Result<std::ops::Range<Address>, ArenaError>> + '_, ArenaError> {
+    pub(super) fn spans(self, arena: &dyn ArenaRead) -> Result<impl Iterator<Item = Result<std::ops::Range<Address>, ArenaError>> + '_, ArenaError> {
         let words = arena.words(self.record, self.end)?.get(self.start as usize..).ok_or(ArenaError::OutOfBounds { chunk: self.record.chunk(), word: self.record.word(), len: self.end })?;
         let (spans, _) = words.as_chunks::<2>();
         Ok(spans.iter().map(|&[start, end]| {
@@ -1971,15 +1971,15 @@ impl SpansAt {
 
 /// Where a side record's starts lie, as `SpansAt` names its spans.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct StartsAt {
-    record: Address,
-    start: u32,
-    end: u32,
+pub(super) struct StartsAt {
+    pub(super) record: Address,
+    pub(super) start: u32,
+    pub(super) end: u32,
 }
 
 impl StartsAt {
     /// The starts, each refused unless it is past the one before.
-    fn starts(self, arena: &dyn ArenaRead) -> Result<&[u32], ArenaError> {
+    pub(super) fn starts(self, arena: &dyn ArenaRead) -> Result<&[u32], ArenaError> {
         let words = arena.words(self.record, self.end)?.get(self.start as usize..).ok_or(ArenaError::OutOfBounds { chunk: self.record.chunk(), word: self.record.word(), len: self.end })?;
         if let Some(pair) = words.windows(2).find(|pair| pair[0] >= pair[1]) {
             return Err(malformed("side record starts", pair[1]));
@@ -2045,7 +2045,7 @@ pub(super) fn read_holds(arena: &dyn ArenaRead, read: Address, address: Address)
 #[cfg(any(test, feature = "read-counts"))]
 thread_local! {
     static RUN_ENTRIES_DECODED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-    static SIDE_FACTS_READ: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+    pub(super) static SIDE_FACTS_READ: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
 }
 
 /// The side records whose facts this thread has read: a diagnostic, so a

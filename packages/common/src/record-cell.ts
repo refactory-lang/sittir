@@ -400,12 +400,12 @@ export function chunkOf(address: number, format: CellFormat): number {
 	return address >>> format.chunkShift;
 }
 
-export function wordMaskOf(format: CellFormat): number {
+export function wordMaskOf(format: Pick<CellFormat, 'chunkShift'>): number {
 	return (1 << format.chunkShift) - 1;
 }
 
 /** The word within its chunk a packed address names. */
-export function wordOf(address: number, format: CellFormat): number {
+export function wordOf(address: number, format: Pick<CellFormat, 'chunkShift'>): number {
 	return address & wordMaskOf(format);
 }
 
@@ -556,8 +556,10 @@ export interface SideRows {
 /** The rows the side record at `side` holds, `undefined` for none or a side record that holds no rows. */
 export function decodeSideRows(records: RecordWords, side: number): SideRows | undefined {
 	const head = sideRowsHead(records, side);
-	if (head === undefined) return undefined;
-	const { siteWords } = records.format.sideRows;
+	return head === undefined ? undefined : sideRowsOf(head, records.format);
+}
+
+export function sideRowsOf(head: SideRowsHead, { sideRows: { siteWords } }: Pick<CellFormat, 'sideRows'>): SideRows {
 	const { table, at } = head;
 	const sites = Array.from({ length: head.count }, (_, n) => [table[at + n * siteWords]!, table[at + n * siteWords + 1]!] as const);
 	return { next: head.next, leading: head.leading, trailing: head.trailing, inner: head.inner, sites };
@@ -569,12 +571,12 @@ export function sideSiteRow(records: RecordWords, side: number, key: number): nu
 	return head === undefined ? undefined : siteRowIn(head, key, records.format);
 }
 
-export function siteRowIn(head: SideRowsHead, key: number, format: CellFormat): number | undefined {
+export function siteRowIn(head: SideRowsHead, key: number, format: Pick<CellFormat, 'sideRows'>): number | undefined {
 	const at = siteIndexIn(head, key, format);
 	return at < 0 ? undefined : head.table[head.at + at * format.sideRows.siteWords + 1];
 }
 
-export function siteIndexIn(head: SideRowsHead, key: number, format: CellFormat, near = -1): number {
+export function siteIndexIn(head: SideRowsHead, key: number, format: Pick<CellFormat, 'sideRows'>, near = -1): number {
 	const { siteWords } = format.sideRows;
 	const { table, at, count } = head;
 	if (near >= 0 && near < count) {
@@ -597,11 +599,18 @@ export type SideRowsHead = Omit<SideRows, 'sites'> & { readonly count: number; r
 /** The fields of the side record of rows at `side` before its sites, and its `count` sites from word `at` of `table`; `undefined` for none or a side record that holds no rows. */
 export function sideRowsHead(records: RecordWords, side: number): SideRowsHead | undefined {
 	if (side === 0) return undefined;
-	const rows = records.format.sideRows;
 	const start = wordOf(side, records.format);
-	const mask = records.words(side, 1)[start]!;
+	return sideRowsIn(records, side, start, records.words(side, 1)[start]!);
+}
+
+export function rowFieldWords(mask: number, { next, leading, trailing, inner }: CellFormat['sideRows']): number {
+	return ((mask & next) === 0 ? 0 : 1) + ((mask & leading) === 0 ? 0 : 1) + ((mask & trailing) === 0 ? 0 : 1) + ((mask & inner) === 0 ? 0 : 1);
+}
+
+export function sideRowsIn(records: { readonly format: Pick<CellFormat, 'sideRows'>; words(address: number, length: number): ArrayLike<number> }, side: number, start: number, mask: number): SideRowsHead | undefined {
+	const rows = records.format.sideRows;
 	if ((mask & (rows.next | rows.leading | rows.trailing | rows.inner | rows.sites)) === 0) return undefined;
-	const fields = [rows.next, rows.leading, rows.trailing, rows.inner].filter((bit) => (mask & bit) !== 0).length;
+	const fields = rowFieldWords(mask, rows);
 	const head = records.words(side, 1 + fields + ((mask & rows.sites) === 0 ? 0 : 1));
 	let at = start + 1;
 	const field = (bit: number): number | undefined => ((mask & bit) === 0 ? undefined : head[at++]!);
@@ -628,7 +637,7 @@ export interface BuiltSide {
 	readonly slots: readonly number[] | undefined;
 }
 
-function wordsFrom(words: ArrayLike<number>, at: number, length: number): number[] {
+export function wordsFrom(words: ArrayLike<number>, at: number, length: number): number[] {
 	return Array.from({ length }, (_, n) => words[at + n]!);
 }
 
@@ -700,7 +709,7 @@ function sideFieldOffset(words: ArrayLike<number>, at: number, mask: number, for
 	return offset;
 }
 
-function sideFieldWords(field: SideField | SideSpanField, words: ArrayLike<number>, at: number, format: CellFormat): number {
+export function sideFieldWords(field: SideField | SideSpanField, words: ArrayLike<number>, at: number, format: Pick<CellFormat, 'textRef'>): number {
 	if (!('span' in field)) return field.words;
 	const head = words[at];
 	if (head === undefined) throw new Error(`a side record's span ends at word ${at}`);
