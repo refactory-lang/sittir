@@ -9344,6 +9344,7 @@ const argument$431_attributes = (value: argument$Slots['attributes']) => {
 	if (typeof value === 'number') {
 		return unnumbered('argument.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('argument.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('argument.attributes', value);
@@ -10194,6 +10195,7 @@ const clause_bounds_higher_ranked$216_typeParameters$item = (
 	if (typeof value === 'number') {
 		return unnumbered('clause.bounds.higher_ranked.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('clause.bounds.higher_ranked.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -10358,6 +10360,7 @@ const clause_bounds_use$246_bounds$item = (value: clause_bounds_use$246_bounds$i
 	if (typeof value === 'number') {
 		return unnumbered('clause.bounds.use.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('clause.bounds.use.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 237])) return value;
 		return unseated('clause.bounds.use.bounds', value);
@@ -10381,6 +10384,7 @@ const clause_case_match$292_attributes = (value: clause_case_match$401_400_292$S
 	if (typeof value === 'number') {
 		return unnumbered('clause.case.match.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('clause.case.match.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('clause.case.match.attributes', value);
@@ -11316,6 +11320,7 @@ const clause_case_match$400_attributes = (value: clause_case_match$401_400_292$S
 	if (typeof value === 'number') {
 		return unnumbered('clause.case.match.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('clause.case.match.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('clause.case.match.attributes', value);
@@ -12251,6 +12256,7 @@ const clause_case_match$401_attributes = (value: clause_case_match$401_400_292$S
 	if (typeof value === 'number') {
 		return unnumbered('clause.case.match.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('clause.case.match.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('clause.case.match.attributes', value);
@@ -12946,6 +12952,7 @@ const clause_import_list$226_items = (value: clause_import_list$Slots['items']) 
 	if (typeof value === 'number') {
 		return unnumbered('clause.import.list.items', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('clause.import.list.items', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 129, 130, 225, 226, 227, 228, 260, 493])) return value;
 		return unseated('clause.import.list.items', value);
@@ -14037,6 +14044,7 @@ const clause_let_chain$286_rights = (value: clause_let_chain$Slots['rights']) =>
 		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
+	if (value === null || value === undefined) return unbuilt('clause.let.chain.rights', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -17459,6 +17467,7 @@ const declaration_extension$212_bounds = (value: declaration_extension$Slots['bo
 	if (typeof value === 'number') {
 		return unnumbered('declaration.extension.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.extension.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.extension.bounds', value);
@@ -17545,6 +17554,7 @@ const declaration_extension$212_members$item = (value: declaration_extension$Slo
 	if (typeof value === 'number') {
 		return unnumbered('declaration.extension.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.extension.members', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -18026,6 +18036,7 @@ const declaration_extension$212_typeParameters$item = (value: declaration_extens
 	if (typeof value === 'number') {
 		return unnumbered('declaration.extension.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.extension.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -18077,6 +18088,7 @@ const declaration_function$208_bounds = (value: declaration_function$Slots['boun
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.bounds', value);
@@ -18185,6 +18197,7 @@ const declaration_function$208_parameters = (value: declaration_function$Slots['
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -18343,6 +18356,7 @@ const declaration_function$208_parameters$1 = (value: declaration_function$Slots
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -18632,6 +18646,7 @@ const declaration_function$208_statements = (value: declaration_function$Slots['
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -19681,6 +19696,7 @@ const declaration_function$208_typeParameters = (value: declaration_function$Slo
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -19744,6 +19760,7 @@ const declaration_function$208_typeParameters$item = (value: declaration_functio
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -19795,6 +19812,7 @@ const declaration_function_private$208_bounds = (value: declaration_function_pri
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.private.bounds', value);
@@ -19903,6 +19921,7 @@ const declaration_function_private$208_parameters = (value: declaration_function
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.private.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -20061,6 +20080,7 @@ const declaration_function_private$208_parameters$1 = (value: declaration_functi
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.private.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -20350,6 +20370,7 @@ const declaration_function_private$208_statements = (value: declaration_function
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.private.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -21403,6 +21424,7 @@ const declaration_function_private$208_typeParameters = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.private.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -21468,6 +21490,7 @@ const declaration_function_private$208_typeParameters$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.private.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -21519,6 +21542,7 @@ const declaration_function_public$208_bounds = (value: declaration_function_publ
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.public.bounds', value);
@@ -21627,6 +21651,7 @@ const declaration_function_public$208_parameters = (value: declaration_function_
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.public.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -21785,6 +21810,7 @@ const declaration_function_public$208_parameters$1 = (value: declaration_functio
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.public.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -22074,6 +22100,7 @@ const declaration_function_public$208_statements = (value: declaration_function_
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -23125,6 +23152,7 @@ const declaration_function_public$208_typeParameters = (value: declaration_funct
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.public.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -23190,6 +23218,7 @@ const declaration_function_public$208_typeParameters$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.public.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -23243,6 +23272,7 @@ const declaration_function_public_internal$208_bounds = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.public.internal.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.public.internal.bounds', value);
@@ -23358,6 +23388,7 @@ const declaration_function_public_internal$208_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -23521,6 +23552,7 @@ const declaration_function_public_internal$208_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -23822,6 +23854,7 @@ const declaration_function_public_internal$208_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.internal.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -24878,6 +24911,8 @@ const declaration_function_public_internal$208_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -24946,6 +24981,8 @@ const declaration_function_public_internal$208_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -24997,6 +25034,7 @@ const declaration_function_public_parent$208_bounds = (value: declaration_functi
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.public.parent.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.public.parent.bounds', value);
@@ -25110,6 +25148,7 @@ const declaration_function_public_parent$208_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -25273,6 +25312,7 @@ const declaration_function_public_parent$208_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -25571,6 +25611,7 @@ const declaration_function_public_parent$208_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -26627,6 +26668,7 @@ const declaration_function_public_parent$208_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -26695,6 +26737,7 @@ const declaration_function_public_parent$208_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -26751,6 +26794,7 @@ const declaration_function_public_restricted$208_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.public.restricted.bounds', value);
@@ -26871,6 +26915,7 @@ const declaration_function_public_restricted$208_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -27034,6 +27079,7 @@ const declaration_function_public_restricted$208_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -27389,6 +27435,7 @@ const declaration_function_public_restricted$208_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.public.restricted.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -28445,6 +28492,8 @@ const declaration_function_public_restricted$208_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -28513,6 +28562,8 @@ const declaration_function_public_restricted$208_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -28564,6 +28615,7 @@ const declaration_function_signature$209_bounds = (value: declaration_function_s
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.signature.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.signature.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.bounds', value);
@@ -28672,6 +28724,7 @@ const declaration_function_signature$209_parameters = (value: declaration_functi
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.signature.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.signature.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -28830,6 +28883,7 @@ const declaration_function_signature$209_parameters$1 = (value: declaration_func
 	if (typeof value === 'number') {
 		return unnumbered('declaration.function.signature.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.signature.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -29092,6 +29146,7 @@ const declaration_function_signature$209_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.signature.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -29148,6 +29203,7 @@ const declaration_function_signature_private$209_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.signature.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.private.bounds', value);
@@ -29268,6 +29324,7 @@ const declaration_function_signature_private$209_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.signature.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -29431,6 +29488,7 @@ const declaration_function_signature_private$209_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.signature.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -29703,6 +29761,8 @@ const declaration_function_signature_private$209_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -29759,6 +29819,7 @@ const declaration_function_signature_public$209_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.public.bounds', value);
@@ -29877,6 +29938,7 @@ const declaration_function_signature_public$209_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -30040,6 +30102,7 @@ const declaration_function_signature_public$209_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.function.signature.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -30312,6 +30375,8 @@ const declaration_function_signature_public$209_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -30368,6 +30433,8 @@ const declaration_function_signature_public_internal$209_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.public.internal.bounds', value);
@@ -30491,6 +30558,8 @@ const declaration_function_signature_public_internal$209_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -30654,6 +30723,8 @@ const declaration_function_signature_public_internal$209_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -30926,6 +30997,8 @@ const declaration_function_signature_public_internal$209_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -30982,6 +31055,8 @@ const declaration_function_signature_public_parent$209_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.public.parent.bounds', value);
@@ -31105,6 +31180,8 @@ const declaration_function_signature_public_parent$209_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -31268,6 +31345,8 @@ const declaration_function_signature_public_parent$209_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -31540,6 +31619,8 @@ const declaration_function_signature_public_parent$209_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -31596,6 +31677,8 @@ const declaration_function_signature_public_restricted$209_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.function.signature.public.restricted.bounds', value);
@@ -31719,6 +31802,8 @@ const declaration_function_signature_public_restricted$209_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -31882,6 +31967,8 @@ const declaration_function_signature_public_restricted$209_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -32211,6 +32298,8 @@ const declaration_function_signature_public_restricted$209_typeParameters$item =
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.function.signature.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -32755,6 +32844,7 @@ const declaration_macro$419_rules$item = (value: declaration_macro$Slots['rules'
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.macro.rules', value);
 	if (isNode(value)) {
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.rules', value);
@@ -32790,6 +32880,7 @@ const declaration_macro$420_rules$item = (value: declaration_macro$Slots['rules'
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.macro.rules', value);
 	if (isNode(value)) {
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.rules', value);
@@ -32825,6 +32916,7 @@ const declaration_macro$421_rules$item = (value: declaration_macro$Slots['rules'
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.macro.rules', value);
 	if (isNode(value)) {
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.rules', value);
@@ -32860,6 +32952,7 @@ const declaration_macro_brace$421_rules$item = (value: declaration_macro_brace$S
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.brace.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.macro.brace.rules', value);
 	if (isNode(value)) {
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.brace.rules', value);
@@ -32895,6 +32988,7 @@ const declaration_macro_bracket$420_rules$item = (value: declaration_macro_brack
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.bracket.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.macro.bracket.rules', value);
 	if (isNode(value)) {
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.bracket.rules', value);
@@ -32930,6 +33024,7 @@ const declaration_macro_paren$419_rules$item = (value: declaration_macro_paren$S
 	if (typeof value === 'number') {
 		return unnumbered('declaration.macro.paren.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.macro.paren.rules', value);
 	if (isNode(value)) {
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.paren.rules', value);
@@ -32944,6 +33039,7 @@ const declaration_member_enum_member$200_attributes = (value: declaration_member
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.enum_member.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.attributes', value);
@@ -33349,6 +33445,7 @@ const declaration_member_enum_member_private$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.private.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.private.attributes', value);
@@ -33758,6 +33855,7 @@ const declaration_member_enum_member_public$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.public.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.public.attributes', value);
@@ -34165,6 +34263,8 @@ const declaration_member_enum_member_public_internal$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.public.internal.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.public.internal.attributes', value);
@@ -34577,6 +34677,8 @@ const declaration_member_enum_member_public_parent$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.public.parent.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.public.parent.attributes', value);
@@ -34989,6 +35091,8 @@ const declaration_member_enum_member_public_restricted$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.public.restricted.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.public.restricted.attributes', value);
@@ -35458,6 +35562,7 @@ const declaration_member_enum_member_struct$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.struct.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.attributes', value);
@@ -35477,6 +35582,7 @@ const declaration_member_enum_member_struct$200_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.struct.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -35954,6 +36060,8 @@ const declaration_member_enum_member_struct_private$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.struct.private.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.private.attributes', value);
@@ -35973,6 +36081,8 @@ const declaration_member_enum_member_struct_private$200_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.struct.private.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -36455,6 +36565,8 @@ const declaration_member_enum_member_struct_public$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.struct.public.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.public.attributes', value);
@@ -36474,6 +36586,8 @@ const declaration_member_enum_member_struct_public$200_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.struct.public.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -36956,6 +37070,8 @@ const declaration_member_enum_member_struct_public_internal$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.struct.public.internal.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.public.internal.attributes', value);
@@ -36975,6 +37091,8 @@ const declaration_member_enum_member_struct_public_internal$200_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.struct.public.internal.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -37457,6 +37575,8 @@ const declaration_member_enum_member_struct_public_parent$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.struct.public.parent.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.public.parent.attributes', value);
@@ -37476,6 +37596,8 @@ const declaration_member_enum_member_struct_public_parent$200_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.struct.public.parent.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -37958,6 +38080,8 @@ const declaration_member_enum_member_struct_public_restricted$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.struct.public.restricted.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.struct.public.restricted.attributes', value);
@@ -37977,6 +38101,8 @@ const declaration_member_enum_member_struct_public_restricted$200_fields$item = 
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.struct.public.restricted.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -38516,6 +38642,7 @@ const declaration_member_enum_member_tuple$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.tuple.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.attributes', value);
@@ -38532,6 +38659,7 @@ const declaration_member_enum_member_tuple$200_fields$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.enum_member.tuple.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.enum_member.tuple.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.fields', value);
@@ -38958,6 +39086,8 @@ const declaration_member_enum_member_tuple_private$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.tuple.private.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.private.attributes', value);
@@ -38977,6 +39107,8 @@ const declaration_member_enum_member_tuple_private$200_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.tuple.private.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.private.fields', value);
@@ -39410,6 +39542,8 @@ const declaration_member_enum_member_tuple_public$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.tuple.public.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.public.attributes', value);
@@ -39429,6 +39563,8 @@ const declaration_member_enum_member_tuple_public$200_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.tuple.public.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.fields', value);
@@ -39862,6 +39998,8 @@ const declaration_member_enum_member_tuple_public_internal$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.tuple.public.internal.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.public.internal.attributes', value);
@@ -39881,6 +40019,8 @@ const declaration_member_enum_member_tuple_public_internal$200_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.tuple.public.internal.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.internal.fields', value);
@@ -40314,6 +40454,8 @@ const declaration_member_enum_member_tuple_public_parent$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.tuple.public.parent.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.public.parent.attributes', value);
@@ -40333,6 +40475,8 @@ const declaration_member_enum_member_tuple_public_parent$200_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.tuple.public.parent.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.parent.fields', value);
@@ -40766,6 +40910,8 @@ const declaration_member_enum_member_tuple_public_restricted$200_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.tuple.public.restricted.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.enum_member.tuple.public.restricted.attributes', value);
@@ -40785,6 +40931,8 @@ const declaration_member_enum_member_tuple_public_restricted$200_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.enum_member.tuple.public.restricted.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.member.enum_member.tuple.public.restricted.fields', value);
@@ -41270,6 +41418,7 @@ const declaration_member_field$202_attributes = (value: declaration_member_field
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.field.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.attributes', value);
@@ -41421,6 +41570,7 @@ const declaration_member_field$432_attributes = (value: declaration_member_field
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.field.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.attributes', value);
@@ -41553,6 +41703,7 @@ const declaration_member_field_private$202_attributes = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.field.private.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.private.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.private.attributes', value);
@@ -41706,6 +41857,7 @@ const declaration_member_field_private$432_attributes = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.field.private.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.private.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.private.attributes', value);
@@ -41838,6 +41990,7 @@ const declaration_member_field_public$202_attributes = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.field.public.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.attributes', value);
@@ -41991,6 +42144,7 @@ const declaration_member_field_public$432_attributes = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.field.public.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.attributes', value);
@@ -42126,6 +42280,8 @@ const declaration_member_field_public_internal$202_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.field.public.internal.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.internal.attributes', value);
@@ -42292,6 +42448,8 @@ const declaration_member_field_public_internal$432_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.field.public.internal.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.internal.attributes', value);
@@ -42432,6 +42590,7 @@ const declaration_member_field_public_parent$202_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.parent.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.parent.attributes', value);
@@ -42592,6 +42751,7 @@ const declaration_member_field_public_parent$432_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.parent.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.parent.attributes', value);
@@ -42729,6 +42889,8 @@ const declaration_member_field_public_restricted$202_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.field.public.restricted.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.restricted.attributes', value);
@@ -42952,6 +43114,8 @@ const declaration_member_field_public_restricted$432_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.field.public.restricted.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.member.field.public.restricted.attributes', value);
@@ -43144,6 +43308,7 @@ const declaration_member_method$492_bounds = (value: declaration_member_method$S
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.bounds', value);
@@ -43252,6 +43417,7 @@ const declaration_member_method$492_parameters = (value: declaration_member_meth
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -43541,6 +43707,7 @@ const declaration_member_method$492_statements = (value: declaration_member_meth
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -44592,6 +44759,7 @@ const declaration_member_method$492_typeParameters = (value: declaration_member_
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -44657,6 +44825,7 @@ const declaration_member_method$492_typeParameters$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -44708,6 +44877,7 @@ const declaration_member_method_private$492_bounds = (value: declaration_member_
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.private.bounds', value);
@@ -44821,6 +44991,7 @@ const declaration_member_method_private$492_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -44984,6 +45155,7 @@ const declaration_member_method_private$492_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -45280,6 +45452,7 @@ const declaration_member_method_private$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -46336,6 +46509,7 @@ const declaration_member_method_private$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -46404,6 +46578,7 @@ const declaration_member_method_private$492_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -46455,6 +46630,7 @@ const declaration_member_method_public$492_bounds = (value: declaration_member_m
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.public.bounds', value);
@@ -46565,6 +46741,7 @@ const declaration_member_method_public$492_parameters = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.public.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -46725,6 +46902,7 @@ const declaration_member_method_public$492_parameters$1 = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.public.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -47018,6 +47196,7 @@ const declaration_member_method_public$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -48074,6 +48253,7 @@ const declaration_member_method_public$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -48142,6 +48322,7 @@ const declaration_member_method_public$492_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -48198,6 +48379,7 @@ const declaration_member_method_public_internal$492_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.public.internal.bounds', value);
@@ -48321,6 +48503,8 @@ const declaration_member_method_public_internal$492_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -48484,6 +48668,8 @@ const declaration_member_method_public_internal$492_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -48785,6 +48971,8 @@ const declaration_member_method_public_internal$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.internal.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -49841,6 +50029,8 @@ const declaration_member_method_public_internal$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -49909,6 +50099,8 @@ const declaration_member_method_public_internal$492_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -49965,6 +50157,7 @@ const declaration_member_method_public_parent$492_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.public.parent.bounds', value);
@@ -50088,6 +50281,8 @@ const declaration_member_method_public_parent$492_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -50251,6 +50446,8 @@ const declaration_member_method_public_parent$492_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -50552,6 +50749,8 @@ const declaration_member_method_public_parent$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.parent.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -51608,6 +51807,8 @@ const declaration_member_method_public_parent$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -51676,6 +51877,8 @@ const declaration_member_method_public_parent$492_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -51732,6 +51935,8 @@ const declaration_member_method_public_restricted$492_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.public.restricted.bounds', value);
@@ -51855,6 +52060,8 @@ const declaration_member_method_public_restricted$492_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -52018,6 +52225,8 @@ const declaration_member_method_public_restricted$492_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -52376,6 +52585,8 @@ const declaration_member_method_public_restricted$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.restricted.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -53432,6 +53643,8 @@ const declaration_member_method_public_restricted$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -53500,6 +53713,8 @@ const declaration_member_method_public_restricted$492_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -53551,6 +53766,7 @@ const declaration_member_method_signature$494_bounds = (value: declaration_membe
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.signature.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.bounds', value);
@@ -53664,6 +53880,7 @@ const declaration_member_method_signature$494_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -53827,6 +54044,7 @@ const declaration_member_method_signature$494_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -54099,6 +54317,8 @@ const declaration_member_method_signature$494_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -54155,6 +54375,8 @@ const declaration_member_method_signature_private$494_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.private.bounds', value);
@@ -54278,6 +54500,8 @@ const declaration_member_method_signature_private$494_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -54441,6 +54665,8 @@ const declaration_member_method_signature_private$494_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -54713,6 +54939,8 @@ const declaration_member_method_signature_private$494_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -54769,6 +54997,7 @@ const declaration_member_method_signature_public$494_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.public.bounds', value);
@@ -54892,6 +55121,8 @@ const declaration_member_method_signature_public$494_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -55055,6 +55286,8 @@ const declaration_member_method_signature_public$494_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -55327,6 +55560,8 @@ const declaration_member_method_signature_public$494_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -55383,6 +55618,8 @@ const declaration_member_method_signature_public_internal$494_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.public.internal.bounds', value);
@@ -55506,6 +55743,8 @@ const declaration_member_method_signature_public_internal$494_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -55669,6 +55908,8 @@ const declaration_member_method_signature_public_internal$494_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -55941,6 +56182,8 @@ const declaration_member_method_signature_public_internal$494_typeParameters$ite
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -55997,6 +56240,8 @@ const declaration_member_method_signature_public_parent$494_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.public.parent.bounds', value);
@@ -56120,6 +56365,8 @@ const declaration_member_method_signature_public_parent$494_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -56283,6 +56530,8 @@ const declaration_member_method_signature_public_parent$494_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -56555,6 +56804,8 @@ const declaration_member_method_signature_public_parent$494_typeParameters$item 
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -56611,6 +56862,8 @@ const declaration_member_method_signature_public_restricted$494_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.public.restricted.bounds', value);
@@ -56734,6 +56987,8 @@ const declaration_member_method_signature_public_restricted$494_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -56897,6 +57152,8 @@ const declaration_member_method_signature_public_restricted$494_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -57226,6 +57483,8 @@ const declaration_member_method_signature_public_restricted$494_typeParameters$i
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -57282,6 +57541,7 @@ const declaration_member_method_signature_static$494_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.signature.static.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.bounds', value);
@@ -57405,6 +57665,8 @@ const declaration_member_method_signature_static$494_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -57568,6 +57830,8 @@ const declaration_member_method_signature_static$494_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -57840,6 +58104,8 @@ const declaration_member_method_signature_static$494_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -57896,6 +58162,8 @@ const declaration_member_method_signature_static_private$494_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.private.bounds', value);
@@ -58019,6 +58287,8 @@ const declaration_member_method_signature_static_private$494_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -58182,6 +58452,8 @@ const declaration_member_method_signature_static_private$494_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -58454,6 +58726,8 @@ const declaration_member_method_signature_static_private$494_typeParameters$item
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -58510,6 +58784,8 @@ const declaration_member_method_signature_static_public$494_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.public.bounds', value);
@@ -58633,6 +58909,8 @@ const declaration_member_method_signature_static_public$494_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -58796,6 +59074,8 @@ const declaration_member_method_signature_static_public$494_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -59068,6 +59348,8 @@ const declaration_member_method_signature_static_public$494_typeParameters$item 
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -59124,6 +59406,8 @@ const declaration_member_method_signature_static_public_internal$494_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.public.internal.bounds', value);
@@ -59247,6 +59531,8 @@ const declaration_member_method_signature_static_public_internal$494_parameters 
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -59410,6 +59696,8 @@ const declaration_member_method_signature_static_public_internal$494_parameters$
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -59682,6 +59970,8 @@ const declaration_member_method_signature_static_public_internal$494_typeParamet
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -59738,6 +60028,8 @@ const declaration_member_method_signature_static_public_parent$494_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.public.parent.bounds', value);
@@ -59861,6 +60153,8 @@ const declaration_member_method_signature_static_public_parent$494_parameters = 
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -60024,6 +60318,8 @@ const declaration_member_method_signature_static_public_parent$494_parameters$1 
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -60296,6 +60592,8 @@ const declaration_member_method_signature_static_public_parent$494_typeParameter
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -60352,6 +60650,8 @@ const declaration_member_method_signature_static_public_restricted$494_bounds = 
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.signature.static.public.restricted.bounds', value);
@@ -60475,6 +60775,8 @@ const declaration_member_method_signature_static_public_restricted$494_parameter
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -60638,6 +60940,8 @@ const declaration_member_method_signature_static_public_restricted$494_parameter
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -60967,6 +61271,8 @@ const declaration_member_method_signature_static_public_restricted$494_typeParam
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.signature.static.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -61018,6 +61324,7 @@ const declaration_member_method_static$492_bounds = (value: declaration_member_m
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.static.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.bounds', value);
@@ -61128,6 +61435,7 @@ const declaration_member_method_static$492_parameters = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.static.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -61288,6 +61596,7 @@ const declaration_member_method_static$492_parameters$1 = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.method.static.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -61581,6 +61890,7 @@ const declaration_member_method_static$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -62637,6 +62947,7 @@ const declaration_member_method_static$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -62705,6 +63016,7 @@ const declaration_member_method_static$492_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -62761,6 +63073,7 @@ const declaration_member_method_static_private$492_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.private.bounds', value);
@@ -62884,6 +63197,8 @@ const declaration_member_method_static_private$492_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -63047,6 +63362,8 @@ const declaration_member_method_static_private$492_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.private.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -63348,6 +63665,8 @@ const declaration_member_method_static_private$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.private.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -64404,6 +64723,8 @@ const declaration_member_method_static_private$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -64472,6 +64793,8 @@ const declaration_member_method_static_private$492_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -64528,6 +64851,7 @@ const declaration_member_method_static_public$492_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.method.static.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.public.bounds', value);
@@ -64651,6 +64975,8 @@ const declaration_member_method_static_public$492_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -64814,6 +65140,8 @@ const declaration_member_method_static_public$492_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -65115,6 +65443,8 @@ const declaration_member_method_static_public$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -66171,6 +66501,8 @@ const declaration_member_method_static_public$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -66239,6 +66571,8 @@ const declaration_member_method_static_public$492_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -66295,6 +66629,8 @@ const declaration_member_method_static_public_internal$492_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.public.internal.bounds', value);
@@ -66418,6 +66754,8 @@ const declaration_member_method_static_public_internal$492_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -66581,6 +66919,8 @@ const declaration_member_method_static_public_internal$492_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.internal.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -66882,6 +67222,8 @@ const declaration_member_method_static_public_internal$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.internal.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -67938,6 +68280,8 @@ const declaration_member_method_static_public_internal$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -68006,6 +68350,8 @@ const declaration_member_method_static_public_internal$492_typeParameters$item =
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -68062,6 +68408,8 @@ const declaration_member_method_static_public_parent$492_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.public.parent.bounds', value);
@@ -68185,6 +68533,8 @@ const declaration_member_method_static_public_parent$492_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -68348,6 +68698,8 @@ const declaration_member_method_static_public_parent$492_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.parent.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -68649,6 +69001,8 @@ const declaration_member_method_static_public_parent$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.parent.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -69705,6 +70059,8 @@ const declaration_member_method_static_public_parent$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -69773,6 +70129,8 @@ const declaration_member_method_static_public_parent$492_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -69829,6 +70187,8 @@ const declaration_member_method_static_public_restricted$492_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.member.method.static.public.restricted.bounds', value);
@@ -69952,6 +70312,8 @@ const declaration_member_method_static_public_restricted$492_parameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -70115,6 +70477,8 @@ const declaration_member_method_static_public_restricted$492_parameters$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.restricted.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -70473,6 +70837,8 @@ const declaration_member_method_static_public_restricted$492_statements = (
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.restricted.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -71529,6 +71895,8 @@ const declaration_member_method_static_public_restricted$492_typeParameters = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return b.typeParameters(b.typeParametersElements(value));
 		if (seated(value, [219, 220, 221])) return b.typeParameters(b.typeParametersElements(value));
@@ -71597,6 +71965,8 @@ const declaration_member_method_static_public_restricted$492_typeParameters$item
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.member.method.static.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -71695,6 +72065,7 @@ const declaration_module$391_statements$item = (value: declaration_module$Slots[
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.statements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.module.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -72061,6 +72432,7 @@ const declaration_module_foreign$194_statements$item = (value: declaration_modul
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.foreign.statements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.module.foreign.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -72455,6 +72827,7 @@ const declaration_module_private$391_statements$item = (value: declaration_modul
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.private.statements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.module.private.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -72849,6 +73222,7 @@ const declaration_module_public$391_statements$item = (value: declaration_module
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.public.statements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.module.public.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -73248,6 +73622,7 @@ const declaration_module_public_internal$391_statements$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.module.public.internal.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -73644,6 +74019,7 @@ const declaration_module_public_parent$391_statements$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.module.public.parent.statements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.module.public.parent.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -74147,6 +74523,7 @@ const declaration_module_public_restricted$391_statements$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.module.public.restricted.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -74494,6 +74871,7 @@ const declaration_parameter$232_attributes = (value: declaration_parameter$486_2
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.parameter.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.parameter.attributes', value);
@@ -74800,6 +75178,7 @@ const declaration_parameter$430_attributes = (value: declaration_parameter$486_2
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.parameter.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.parameter.attributes', value);
@@ -75130,6 +75509,7 @@ const declaration_parameter_receiver$230_attributes = (value: declaration_parame
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.receiver.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.parameter.receiver.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.parameter.receiver.attributes', value);
@@ -75158,6 +75538,7 @@ const declaration_parameter_receiver$449_attributes = (value: declaration_parame
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.receiver.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.parameter.receiver.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.parameter.receiver.attributes', value);
@@ -75288,6 +75669,7 @@ const declaration_parameter_variadic$231_attributes = (value: declaration_parame
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.variadic.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.parameter.variadic.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.parameter.variadic.attributes', value);
@@ -75478,6 +75860,7 @@ const declaration_type_enum$198_bounds = (value: declaration_type_enum$Slots['bo
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.bounds', value);
@@ -75501,6 +75884,7 @@ const declaration_type_enum$198_members$item = (value: declaration_type_enum$Slo
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.members', value);
 	if (isNode(value)) {
 		if (seated(value, [429])) return value;
 		if (seated(value, [200])) return value;
@@ -75738,6 +76122,7 @@ const declaration_type_enum$198_typeParameters$item = (value: declaration_type_e
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -75789,6 +76174,7 @@ const declaration_type_enum_private$198_bounds = (value: declaration_type_enum_p
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.private.bounds', value);
@@ -75812,6 +76198,7 @@ const declaration_type_enum_private$198_members$item = (value: declaration_type_
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.private.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.private.members', value);
 	if (isNode(value)) {
 		if (seated(value, [429])) return value;
 		if (seated(value, [200])) return value;
@@ -76054,6 +76441,7 @@ const declaration_type_enum_private$198_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -76105,6 +76493,7 @@ const declaration_type_enum_public$198_bounds = (value: declaration_type_enum_pu
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.public.bounds', value);
@@ -76128,6 +76517,7 @@ const declaration_type_enum_public$198_members$item = (value: declaration_type_e
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.public.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.members', value);
 	if (isNode(value)) {
 		if (seated(value, [429])) return value;
 		if (seated(value, [200])) return value;
@@ -76367,6 +76757,7 @@ const declaration_type_enum_public$198_typeParameters$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.public.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -76423,6 +76814,7 @@ const declaration_type_enum_public_internal$198_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.public.internal.bounds', value);
@@ -76451,6 +76843,7 @@ const declaration_type_enum_public_internal$198_members$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.internal.members', value);
 	if (isNode(value)) {
 		if (seated(value, [429])) return value;
 		if (seated(value, [200])) return value;
@@ -76693,6 +77086,8 @@ const declaration_type_enum_public_internal$198_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.enum.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -76744,6 +77139,7 @@ const declaration_type_enum_public_parent$198_bounds = (value: declaration_type_
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.public.parent.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.public.parent.bounds', value);
@@ -76769,6 +77165,7 @@ const declaration_type_enum_public_parent$198_members$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.public.parent.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.parent.members', value);
 	if (isNode(value)) {
 		if (seated(value, [429])) return value;
 		if (seated(value, [200])) return value;
@@ -77011,6 +77408,8 @@ const declaration_type_enum_public_parent$198_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.enum.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -77067,6 +77466,7 @@ const declaration_type_enum_public_restricted$198_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.enum.public.restricted.bounds', value);
@@ -77095,6 +77495,7 @@ const declaration_type_enum_public_restricted$198_members$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.enum.public.restricted.members', value);
 	if (isNode(value)) {
 		if (seated(value, [429])) return value;
 		if (seated(value, [200])) return value;
@@ -77399,6 +77800,8 @@ const declaration_type_enum_public_restricted$198_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.enum.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -77450,6 +77853,7 @@ const declaration_type_interface_trait$213_bounds = (value: declaration_type_int
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.interface.trait.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.bounds', value);
@@ -77520,6 +77924,7 @@ const declaration_type_interface_trait$213_extends$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.interface.trait.extends', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.extends', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -77602,6 +78007,7 @@ const declaration_type_interface_trait$213_members$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.interface.trait.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.members', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -78011,6 +78417,7 @@ const declaration_type_interface_trait$213_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -78067,6 +78474,7 @@ const declaration_type_interface_trait_private$213_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.private.bounds', value);
@@ -78140,6 +78548,7 @@ const declaration_type_interface_trait_private$213_extends$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.private.extends', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -78225,6 +78634,7 @@ const declaration_type_interface_trait_private$213_members$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.private.members', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -78639,6 +79049,8 @@ const declaration_type_interface_trait_private$213_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -78695,6 +79107,7 @@ const declaration_type_interface_trait_public$213_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.public.bounds', value);
@@ -78768,6 +79181,7 @@ const declaration_type_interface_trait_public$213_extends$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.public.extends', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -78853,6 +79267,7 @@ const declaration_type_interface_trait_public$213_members$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.interface.trait.public.members', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -79267,6 +79682,8 @@ const declaration_type_interface_trait_public$213_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -79323,6 +79740,8 @@ const declaration_type_interface_trait_public_internal$213_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.public.internal.bounds', value);
@@ -79396,6 +79815,8 @@ const declaration_type_interface_trait_public_internal$213_extends$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.internal.extends', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -79481,6 +79902,8 @@ const declaration_type_interface_trait_public_internal$213_members$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.internal.members', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -79895,6 +80318,8 @@ const declaration_type_interface_trait_public_internal$213_typeParameters$item =
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -79951,6 +80376,8 @@ const declaration_type_interface_trait_public_parent$213_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.public.parent.bounds', value);
@@ -80024,6 +80451,8 @@ const declaration_type_interface_trait_public_parent$213_extends$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.parent.extends', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -80109,6 +80538,8 @@ const declaration_type_interface_trait_public_parent$213_members$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.parent.members', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -80523,6 +80954,8 @@ const declaration_type_interface_trait_public_parent$213_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -80579,6 +81012,8 @@ const declaration_type_interface_trait_public_restricted$213_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.interface.trait.public.restricted.bounds', value);
@@ -80652,6 +81087,8 @@ const declaration_type_interface_trait_public_restricted$213_extends$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.restricted.extends', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -80737,6 +81174,8 @@ const declaration_type_interface_trait_public_restricted$213_members$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.restricted.members', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -81208,6 +81647,8 @@ const declaration_type_interface_trait_public_restricted$213_typeParameters$item
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.interface.trait.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -81259,6 +81700,7 @@ const declaration_type_parameter$220_attributes = (value: declaration_type_param
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type_parameter.attributes', value);
@@ -81318,6 +81760,7 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.bounds', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -81535,6 +81978,7 @@ const declaration_type_parameter_lifetime$221_attributes = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.lifetime.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type_parameter.lifetime.attributes', value);
@@ -81596,6 +82040,7 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.lifetime.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.lifetime.bounds', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -81687,6 +82132,7 @@ const declaration_type_parameter_value$219_attributes = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.value.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.value.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('declaration.type_parameter.value.attributes', value);
@@ -81954,6 +82400,7 @@ const declaration_type_struct$425_bounds = (value: declaration_type_struct$Slots
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.bounds', value);
@@ -81977,6 +82424,7 @@ const declaration_type_struct$425_fields$item = (value: declaration_type_struct$
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -82057,6 +82505,7 @@ type declaration_type_struct$425_fields$kind$Item = _I35;
 const declaration_type_struct$425_fields$kind = (
 	value: declaration_type_struct$Slots['fields']
 ): number | undefined => {
+	if (value === null || value === undefined) return undefined;
 	if (typeof value === 'number') {
 		return undefined;
 	}
@@ -82113,6 +82562,7 @@ const declaration_type_struct$425_typeParameters$item = (value: declaration_type
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -82164,6 +82614,7 @@ const declaration_type_struct$426_bounds = (value: declaration_type_struct$Slots
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.bounds', value);
@@ -82187,6 +82638,7 @@ const declaration_type_struct$426_fields$item = (value: declaration_type_struct$
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.fields', value);
@@ -82218,6 +82670,7 @@ type declaration_type_struct$426_fields$kind$Item = _I35;
 const declaration_type_struct$426_fields$kind = (
 	value: declaration_type_struct$Slots['fields']
 ): number | undefined => {
+	if (value === null || value === undefined) return undefined;
 	if (typeof value === 'number') {
 		return undefined;
 	}
@@ -82274,6 +82727,7 @@ const declaration_type_struct$426_typeParameters$item = (value: declaration_type
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -82346,6 +82800,7 @@ const declaration_type_struct$427_typeParameters$item = (value: declaration_type
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -82397,6 +82852,7 @@ const declaration_type_struct_private$425_bounds = (value: declaration_type_stru
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.private.bounds', value);
@@ -82420,6 +82876,7 @@ const declaration_type_struct_private$425_fields$item = (value: declaration_type
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.private.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.private.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -82530,6 +82987,7 @@ const declaration_type_struct_private$425_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -82581,6 +83039,7 @@ const declaration_type_struct_public$425_bounds = (value: declaration_type_struc
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.public.bounds', value);
@@ -82604,6 +83063,7 @@ const declaration_type_struct_public$425_fields$item = (value: declaration_type_
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.public.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -82714,6 +83174,7 @@ const declaration_type_struct_public$425_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -82770,6 +83231,7 @@ const declaration_type_struct_public_internal$425_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.public.internal.bounds', value);
@@ -82798,6 +83260,7 @@ const declaration_type_struct_public_internal$425_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.internal.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -82913,6 +83376,8 @@ const declaration_type_struct_public_internal$425_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -82969,6 +83434,7 @@ const declaration_type_struct_public_parent$425_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.public.parent.bounds', value);
@@ -82997,6 +83463,7 @@ const declaration_type_struct_public_parent$425_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.parent.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -83107,6 +83574,8 @@ const declaration_type_struct_public_parent$425_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -83163,6 +83632,7 @@ const declaration_type_struct_public_restricted$425_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.public.restricted.bounds', value);
@@ -83191,6 +83661,7 @@ const declaration_type_struct_public_restricted$425_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.public.restricted.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -83363,6 +83834,8 @@ const declaration_type_struct_public_restricted$425_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -83414,6 +83887,7 @@ const declaration_type_struct_tuple$426_bounds = (value: declaration_type_struct
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.tuple.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.bounds', value);
@@ -83437,6 +83911,7 @@ const declaration_type_struct_tuple$426_fields$item = (value: declaration_type_s
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.tuple.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.fields', value);
@@ -83498,6 +83973,7 @@ const declaration_type_struct_tuple$426_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -83554,6 +84030,7 @@ const declaration_type_struct_tuple_private$426_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.private.bounds', value);
@@ -83582,6 +84059,7 @@ const declaration_type_struct_tuple_private$426_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.private.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.private.fields', value);
@@ -83643,6 +84121,8 @@ const declaration_type_struct_tuple_private$426_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -83696,6 +84176,7 @@ const declaration_type_struct_tuple_public$426_bounds = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.tuple.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.public.bounds', value);
@@ -83721,6 +84202,7 @@ const declaration_type_struct_tuple_public$426_fields$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.tuple.public.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.tuple.public.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.public.fields', value);
@@ -83782,6 +84264,8 @@ const declaration_type_struct_tuple_public$426_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -83838,6 +84322,8 @@ const declaration_type_struct_tuple_public_internal$426_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.public.internal.bounds', value);
@@ -83866,6 +84352,8 @@ const declaration_type_struct_tuple_public_internal$426_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.public.internal.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.public.internal.fields', value);
@@ -83932,6 +84420,8 @@ const declaration_type_struct_tuple_public_internal$426_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -83988,6 +84478,8 @@ const declaration_type_struct_tuple_public_parent$426_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.public.parent.bounds', value);
@@ -84016,6 +84508,8 @@ const declaration_type_struct_tuple_public_parent$426_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.public.parent.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.public.parent.fields', value);
@@ -84082,6 +84576,8 @@ const declaration_type_struct_tuple_public_parent$426_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -84138,6 +84634,8 @@ const declaration_type_struct_tuple_public_restricted$426_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.struct.tuple.public.restricted.bounds', value);
@@ -84166,6 +84664,8 @@ const declaration_type_struct_tuple_public_restricted$426_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.public.restricted.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [432])) return value;
 		return unseated('declaration.type.struct.tuple.public.restricted.fields', value);
@@ -84289,6 +84789,8 @@ const declaration_type_struct_tuple_public_restricted$426_typeParameters$item = 
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.tuple.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -84363,6 +84865,7 @@ const declaration_type_struct_unit$427_typeParameters$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.struct.unit.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.struct.unit.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -84440,6 +84943,8 @@ const declaration_type_struct_unit_private$427_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.unit.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -84517,6 +85022,8 @@ const declaration_type_struct_unit_public$427_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.unit.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -84599,6 +85106,8 @@ const declaration_type_struct_unit_public_internal$427_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.unit.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -84681,6 +85190,8 @@ const declaration_type_struct_unit_public_parent$427_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.unit.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -84820,6 +85331,8 @@ const declaration_type_struct_unit_public_restricted$427_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.struct.unit.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -84871,6 +85384,7 @@ const declaration_type_type_alias$207_bounds = (value: declaration_type_type_ali
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.bounds', value);
@@ -84894,6 +85408,7 @@ const declaration_type_type_alias$207_bounds$1 = (value: declaration_type_type_a
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.bounds', value);
@@ -84940,6 +85455,7 @@ const declaration_type_type_alias$207_typeParameters$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -85114,6 +85630,7 @@ const declaration_type_type_alias_associated$214_bounds$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.associated.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.associated.bounds', value);
@@ -85233,6 +85750,7 @@ const declaration_type_type_alias_associated$214_bounds$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.associated.bounds', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -85341,6 +85859,8 @@ const declaration_type_type_alias_associated$214_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.type_alias.associated.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -85392,6 +85912,7 @@ const declaration_type_type_alias_private$207_bounds = (value: declaration_type_
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.private.bounds', value);
@@ -85417,6 +85938,7 @@ const declaration_type_type_alias_private$207_bounds$1 = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.private.bounds', value);
@@ -85466,6 +85988,8 @@ const declaration_type_type_alias_private$207_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.type_alias.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -85633,6 +86157,7 @@ const declaration_type_type_alias_public$207_bounds = (value: declaration_type_t
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.bounds', value);
@@ -85656,6 +86181,7 @@ const declaration_type_type_alias_public$207_bounds$1 = (value: declaration_type
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.type_alias.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.bounds', value);
@@ -85705,6 +86231,7 @@ const declaration_type_type_alias_public$207_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -85877,6 +86404,8 @@ const declaration_type_type_alias_public_internal$207_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.type_alias.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.internal.bounds', value);
@@ -85905,6 +86434,8 @@ const declaration_type_type_alias_public_internal$207_bounds$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.type_alias.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.internal.bounds', value);
@@ -85959,6 +86490,8 @@ const declaration_type_type_alias_public_internal$207_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.type_alias.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -86136,6 +86669,7 @@ const declaration_type_type_alias_public_parent$207_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.parent.bounds', value);
@@ -86164,6 +86698,7 @@ const declaration_type_type_alias_public_parent$207_bounds$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.type_alias.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.parent.bounds', value);
@@ -86218,6 +86753,8 @@ const declaration_type_type_alias_public_parent$207_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.type_alias.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -86395,6 +86932,8 @@ const declaration_type_type_alias_public_restricted$207_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.type_alias.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.restricted.bounds', value);
@@ -86423,6 +86962,8 @@ const declaration_type_type_alias_public_restricted$207_bounds$1 = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.type_alias.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.type_alias.public.restricted.bounds', value);
@@ -86534,6 +87075,8 @@ const declaration_type_type_alias_public_restricted$207_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.type_alias.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -86706,6 +87249,7 @@ const declaration_type_union$197_bounds = (value: declaration_type_union$Slots['
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.union.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.bounds', value);
@@ -86729,6 +87273,7 @@ const declaration_type_union$197_fields$item = (value: declaration_type_union$Sl
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.union.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -86834,6 +87379,7 @@ const declaration_type_union$197_typeParameters$item = (value: declaration_type_
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.union.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -86885,6 +87431,7 @@ const declaration_type_union_private$197_bounds = (value: declaration_type_union
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.union.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.private.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.private.bounds', value);
@@ -86908,6 +87455,7 @@ const declaration_type_union_private$197_fields$item = (value: declaration_type_
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.union.private.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.private.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -87018,6 +87566,7 @@ const declaration_type_union_private$197_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.private.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -87069,6 +87618,7 @@ const declaration_type_union_public$197_bounds = (value: declaration_type_union_
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.union.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.public.bounds', value);
@@ -87092,6 +87642,7 @@ const declaration_type_union_public$197_fields$item = (value: declaration_type_u
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.union.public.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -87202,6 +87753,7 @@ const declaration_type_union_public$197_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -87258,6 +87810,7 @@ const declaration_type_union_public_internal$197_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.internal.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.public.internal.bounds', value);
@@ -87286,6 +87839,7 @@ const declaration_type_union_public_internal$197_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.internal.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -87398,6 +87952,8 @@ const declaration_type_union_public_internal$197_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.union.public.internal.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -87451,6 +88007,7 @@ const declaration_type_union_public_parent$197_bounds = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.union.public.parent.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.parent.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.public.parent.bounds', value);
@@ -87476,6 +88033,7 @@ const declaration_type_union_public_parent$197_fields$item = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.union.public.parent.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.parent.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -87586,6 +88144,8 @@ const declaration_type_union_public_parent$197_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.union.public.parent.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -87642,6 +88202,7 @@ const declaration_type_union_public_restricted$197_bounds = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.restricted.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [211, 388, 389])) return value;
 		return unseated('declaration.type.union.public.restricted.bounds', value);
@@ -87670,6 +88231,7 @@ const declaration_type_union_public_restricted$197_fields$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type.union.public.restricted.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [428])) return value;
 		if (seated(value, [202])) return value;
@@ -87842,6 +88404,8 @@ const declaration_type_union_public_restricted$197_typeParameters$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('declaration.type.union.public.restricted.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -91645,6 +92209,7 @@ const element_attributed$369_attributes = (value: element_attributed$Slots['attr
 	if (typeof value === 'number') {
 		return unnumbered('element.attributed.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('element.attributed.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('element.attributed.attributes', value);
@@ -92185,6 +92750,7 @@ const element_predicate$389_bounds$item = (value: element_predicate$Slots['bound
 	if (typeof value === 'number') {
 		return unnumbered('element.predicate.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('element.predicate.bounds', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -92260,6 +92826,7 @@ const element_predicate$389_typeParameters$item = (value: element_predicate$Slot
 	if (typeof value === 'number') {
 		return unnumbered('element.predicate.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('element.predicate.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -92370,6 +92937,7 @@ const element_predicate_lifetime$388_bounds$item = (value: element_predicate_lif
 	if (typeof value === 'number') {
 		return unnumbered('element.predicate.lifetime.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('element.predicate.lifetime.bounds', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -92810,6 +93378,7 @@ const element_struct_field$281_attributes = (value: element_struct_field$Slots['
 	if (typeof value === 'number') {
 		return unnumbered('element.struct.field.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('element.struct.field.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('element.struct.field.attributes', value);
@@ -92857,6 +93426,7 @@ const element_struct_field$282_attributes = (value: element_struct_field$Slots['
 	if (typeof value === 'number') {
 		return unnumbered('element.struct.field.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('element.struct.field.attributes', value);
 	if (isNode(value)) {
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('element.struct.field.attributes', value);
@@ -93521,6 +94091,7 @@ const element_type_argument$433_bounds = (value: element_type_argument$Slots['bo
 	if (typeof value === 'number') {
 		return unnumbered('element.type_argument.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('element.type_argument.bounds', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -93733,6 +94304,7 @@ const element_type_binding$248_typeArguments$item = (value: element_type_binding
 	if (typeof value === 'number') {
 		return unnumbered('element.type_binding.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('element.type_binding.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [433])) return value;
 		return unseated('element.type_binding.typeArguments', value);
@@ -115360,6 +115932,7 @@ const expression_call$273_arguments = (value: expression_call$Slots['arguments']
 				b.argumentsElements(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.arguments', value);
 	if (isNode(value)) {
 		if (seated(value, [431])) return b.arguments(b.argumentsElements(value));
 		if (
@@ -115733,6 +116306,7 @@ const expression_call$273_arguments$item = (value: expression_call$Slots['argume
 		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.arguments', value);
 	if (isNode(value)) {
 		if (seated(value, [431])) return value;
 		if (
@@ -116683,6 +117257,7 @@ const expression_call$273_typeArguments$item = (value: expression_call$Slots['ty
 	if (typeof value === 'number') {
 		return unnumbered('expression.call.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [433])) return value;
 		return unseated('expression.call.typeArguments', value);
@@ -116780,6 +117355,7 @@ const expression_call_member$273_arguments = (value: expression_call_member$Slot
 				b.argumentsElements(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.member.arguments', value);
 	if (isNode(value)) {
 		if (seated(value, [431])) return b.arguments(b.argumentsElements(value));
 		if (
@@ -117153,6 +117729,7 @@ const expression_call_member$273_arguments$item = (value: expression_call_member
 		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.member.arguments', value);
 	if (isNode(value)) {
 		if (seated(value, [431])) return value;
 		if (
@@ -117531,6 +118108,7 @@ const expression_call_member$273_typeArguments$item = (value: expression_call_me
 	if (typeof value === 'number') {
 		return unnumbered('expression.call.member.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.member.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [433])) return value;
 		return unseated('expression.call.member.typeArguments', value);
@@ -117563,6 +118141,7 @@ const expression_call_qualified$273_arguments$item = (value: expression_call_qua
 		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.qualified.arguments', value);
 	if (isNode(value)) {
 		if (seated(value, [431])) return value;
 		if (
@@ -117945,6 +118524,7 @@ const expression_call_qualified$273_typeArguments$item = (value: expression_call
 	if (typeof value === 'number') {
 		return unnumbered('expression.call.qualified.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.qualified.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [433])) return value;
 		return unseated('expression.call.qualified.typeArguments', value);
@@ -118458,6 +119038,7 @@ const expression_collection_list$445_elements$item = (value: expression_collecti
 		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
+	if (value === null || value === undefined) return unbuilt('expression.collection.list.elements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -119538,6 +120119,7 @@ const expression_collection_struct$279_fields$item = (value: expression_collecti
 	if (typeof value === 'number') {
 		return unnumbered('expression.collection.struct.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.collection.struct.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [281, 282, 283])) return value;
 		return unseated('expression.collection.struct.fields', value);
@@ -119609,6 +120191,7 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
+	if (value === null || value === undefined) return unbuilt('expression.collection.tuple.elements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -119988,6 +120571,7 @@ const expression_instantiation$242_typeArguments$item = (value: expression_insta
 	if (typeof value === 'number') {
 		return unnumbered('expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.instantiation.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [433])) return value;
 		return unseated('expression.instantiation.typeArguments', value);
@@ -120004,6 +120588,7 @@ const expression_lambda$375_parameters = (value: expression_lambda$Slots['parame
 	if (typeof value === 'number') {
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [232, 486])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
@@ -120026,6 +120611,7 @@ const expression_lambda$375_parameters$item = (value: expression_lambda$Slots['p
 	if (typeof value === 'number') {
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [232, 486])) return value;
 		return unseated('expression.lambda.parameters', value);
@@ -120195,6 +120781,7 @@ const expression_lambda$375_statements = (value: expression_lambda$Slots['statem
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('expression.lambda.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -121614,6 +122201,7 @@ const expression_lambda$376_parameters = (value: expression_lambda$Slots['parame
 	if (typeof value === 'number') {
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [232, 486])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
@@ -121636,6 +122224,7 @@ const expression_lambda$376_parameters$item = (value: expression_lambda$Slots['p
 	if (typeof value === 'number') {
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [232, 486])) return value;
 		return unseated('expression.lambda.parameters', value);
@@ -121689,6 +122278,7 @@ const expression_lambda$376_statements = (value: expression_lambda$Slots['statem
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('expression.lambda.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -131208,6 +131798,7 @@ const file$176_statements = (value: file$Slots['statements']) => {
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('file.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -132336,6 +132927,7 @@ const literal_string$329_elements = (value: literal_string$329_elements$Item) =>
 	if (typeof value === 'number') {
 		return unnumbered('literal.string.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('literal.string.elements', value);
 	if (isNode(value)) {
 		if (seated(value, [151, 152, 153, 154, 157, 332])) return value;
 		return unseated('literal.string.elements', value);
@@ -132372,6 +132964,7 @@ const literal_string_bytes$329_elements = (value: literal_string_bytes$329_eleme
 	if (typeof value === 'number') {
 		return unnumbered('literal.string.bytes.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('literal.string.bytes.elements', value);
 	if (isNode(value)) {
 		if (seated(value, [151, 152, 153, 154, 157, 332])) return value;
 		return unseated('literal.string.bytes.elements', value);
@@ -132408,6 +133001,7 @@ const literal_string_c$329_elements = (value: literal_string_c$329_elements$Item
 	if (typeof value === 'number') {
 		return unnumbered('literal.string.c.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('literal.string.c.elements', value);
 	if (isNode(value)) {
 		if (seated(value, [151, 152, 153, 154, 157, 332])) return value;
 		return unseated('literal.string.c.elements', value);
@@ -132740,6 +133334,7 @@ const macro_group$414_tokens = (value: macro_group$414_tokens$Item) => {
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.group.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [5, 257, 414, 415, 416])) return value;
 		if (
@@ -133160,6 +133755,7 @@ const macro_group$415_tokens = (value: macro_group$415_tokens$Item) => {
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.group.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [5, 257, 414, 415, 416])) return value;
 		if (
@@ -133580,6 +134176,7 @@ const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.group.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [5, 257, 414, 415, 416])) return value;
 		if (
@@ -134000,6 +134597,7 @@ const macro_group_brace$416_tokens = (value: macro_group_brace$416_tokens$Item) 
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.group.brace.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [5, 257, 414, 415, 416])) return value;
 		if (
@@ -134420,6 +135018,7 @@ const macro_group_bracket$415_tokens = (value: macro_group_bracket$415_tokens$It
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.group.bracket.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [5, 257, 414, 415, 416])) return value;
 		if (
@@ -134840,6 +135439,7 @@ const macro_group_paren$414_tokens = (value: macro_group_paren$414_tokens$Item) 
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.group.paren.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [5, 257, 414, 415, 416])) return value;
 		if (
@@ -135599,6 +136199,7 @@ const macro_repetition_one_or_more$185_tokens = (value: macro_repetition_one_or_
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.repetition.one_or_more.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
 		if (
@@ -136093,6 +136694,7 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.repetition.one_or_more.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
 		if (
@@ -136542,6 +137144,7 @@ const macro_repetition_zero_or_more$185_tokens = (value: macro_repetition_zero_o
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_more.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
 		if (
@@ -137036,6 +137639,7 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_more.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
 		if (
@@ -137485,6 +138089,7 @@ const macro_repetition_zero_or_one$185_tokens = (value: macro_repetition_zero_or
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_one.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
 		if (
@@ -137979,6 +138584,7 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.repetition.zero_or_one.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
 		if (
@@ -138413,6 +139019,7 @@ const macro_token_tree_brace$410_tokens = (value: macro_token_tree_brace$410_tok
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.token_tree.brace.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
 		if (
@@ -138892,6 +139499,7 @@ const macro_token_tree_brace$413_tokens = (value: macro_token_tree_brace$413$Slo
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.token_tree.brace.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
 		if (
@@ -139326,6 +139934,7 @@ const macro_token_tree_bracket$409_tokens = (value: macro_token_tree_bracket$409
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.token_tree.bracket.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
 		if (
@@ -139805,6 +140414,7 @@ const macro_token_tree_bracket$412_tokens = (value: macro_token_tree_bracket$412
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.token_tree.bracket.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
 		if (
@@ -140239,6 +140849,7 @@ const macro_token_tree_paren$408_tokens = (value: macro_token_tree_paren$408_tok
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.token_tree.paren.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
 		if (
@@ -140718,6 +141329,7 @@ const macro_token_tree_paren$411_tokens = (value: macro_token_tree_paren$411$Slo
 		if (value === false)
 			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
 	}
+	if (value === null || value === undefined) return unbuilt('macro.token_tree.paren.tokens', value);
 	if (isNode(value)) {
 		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
 		if (
@@ -141828,6 +142440,7 @@ const pattern_expression_binary_logical_or$441_patterns = (
 		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
+	if (value === null || value === undefined) return unbuilt('pattern.expression.binary.logical.or.patterns', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -142008,6 +142621,7 @@ const pattern_expression_call_construct$315_arguments$item = (
 		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
+	if (value === null || value === undefined) return unbuilt('pattern.expression.call.construct.arguments', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -142206,6 +142820,7 @@ const pattern_expression_call_construct$316_fields$item = (
 	if (typeof value === 'number') {
 		return unnumbered('pattern.expression.call.construct.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('pattern.expression.call.construct.fields', value);
 	if (isNode(value)) {
 		if (seated(value, [317, 318, 417, 418])) return value;
 		return unseated('pattern.expression.call.construct.fields', value);
@@ -142331,6 +142946,7 @@ const pattern_expression_collection_list$314_elements$item = (
 		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
+	if (value === null || value === undefined) return unbuilt('pattern.expression.collection.list.elements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -142515,6 +143131,7 @@ const pattern_expression_collection_tuple$313_elements$item = (
 		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
 		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
 	}
+	if (value === null || value === undefined) return unbuilt('pattern.expression.collection.tuple.elements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -142709,6 +143326,7 @@ const pattern_expression_instantiation$312_typeArguments$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('pattern.expression.instantiation.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [433])) return value;
 		return unseated('pattern.expression.instantiation.typeArguments', value);
@@ -144535,6 +145153,7 @@ const pattern_statement_block_const$487_statements = (value: pattern_statement_b
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('pattern.statement.block.const.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -145632,6 +146251,7 @@ const statement_block$310_statements = (value: statement_block$Slots['statements
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.block.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -146713,6 +147333,7 @@ const statement_block_async$307_statements = (value: statement_block_async$Slots
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.block.async.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -147794,6 +148415,7 @@ const statement_block_const$297_statements = (value: statement_block_const$Slots
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.block.const.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -148875,6 +149497,7 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.block.generator.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -149958,6 +150581,7 @@ const statement_block_try$309_statements = (value: statement_block_try$Slots['st
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.block.try.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -151039,6 +151663,7 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$Slo
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.block.unsafe.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -152481,6 +153106,7 @@ const statement_if$284_alternative = (value: statement_if$Slots['alternative']) 
 	if (typeof value === 'number') {
 		return unnumbered('statement.if.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('statement.if.alternative', value);
 	if (isNode(value)) {
 		if (seated(value, [284, 310])) return value;
 		return unseated('statement.if.alternative', value);
@@ -152913,6 +153539,7 @@ const statement_if$284_statements = (value: statement_if$Slots['statements']) =>
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.if.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -154440,6 +155067,7 @@ const statement_loop$295_statements = (value: statement_loop$Slots['statements']
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.loop.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -155900,6 +156528,7 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$S
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.loop.for_each.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -157548,6 +158177,7 @@ const statement_loop_while$294_statements = (value: statement_loop_while$Slots['
 				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
 			);
 	}
+	if (value === null || value === undefined) return unbuilt('statement.loop.while.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -158597,6 +159227,7 @@ const statement_match$289_arms = (value: statement_match$Slots['arms']) => {
 	if (typeof value === 'number') {
 		return unnumbered('statement.match.arms', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('statement.match.arms', value);
 	if (isNode(value)) {
 		if (seated(value, [291, 400, 401])) return value;
 		return unseated('statement.match.arms', value);
@@ -158620,6 +159251,7 @@ const statement_match$289_arms$last = (value: statement_match$Slots['arms']) => 
 	if (typeof value === 'number') {
 		return unnumbered('statement.match.arms', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('statement.match.arms', value);
 	if (isNode(value)) {
 		if (seated(value, [292])) return value;
 		return unseated('statement.match.arms', value);
@@ -159366,6 +159998,7 @@ const type_abstract$252_bounds = (value: type_abstract$Slots['bounds']) => {
 	if (typeof value === 'number') {
 		return unnumbered('type.abstract.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('type.abstract.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 386, 435])) return value;
 		return unseated('type.abstract.bounds', value);
@@ -159411,6 +160044,7 @@ const type_dynamic$253_bounds = (value: type_dynamic$Slots['bounds']) => {
 	if (typeof value === 'number') {
 		return unnumbered('type.dynamic.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('type.dynamic.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 386, 435])) return value;
 		return unseated('type.dynamic.bounds', value);
@@ -159458,6 +160092,7 @@ const type_dynamic_bare$245_bounds = (value: type_dynamic_bare$Slots['bounds']) 
 	if (typeof value === 'number') {
 		return unnumbered('type.dynamic.bare.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('type.dynamic.bare.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 386, 435])) return value;
 		return unseated('type.dynamic.bare.bounds', value);
@@ -160203,6 +160838,7 @@ const type_expression_collection_tuple$240_elements = (value: type_expression_co
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.collection.tuple.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.collection.tuple.elements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -160324,6 +160960,7 @@ const type_expression_function$386_parameters = (value: type_expression_function
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.function.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.function.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -160639,6 +161276,7 @@ const type_expression_function$387_parameters = (value: type_expression_function
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.function.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.function.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [430])) return value;
 		if (
@@ -160863,6 +161501,7 @@ const type_expression_function$387_typeParameters$item = (value: type_expression
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.function.typeParameters', value);
 	if (isNode(value)) {
 		if (seated(value, [446])) return value;
 		if (seated(value, [219, 220, 221])) return value;
@@ -160943,6 +161582,7 @@ const type_expression_instantiation$243_typeArguments$item = (
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [433])) return value;
 		return unseated('type.expression.instantiation.typeArguments', value);
@@ -160994,6 +161634,8 @@ const type_expression_instantiation_turbofish$244_typeArguments$item = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined)
+		return unbuilt('type.expression.instantiation.turbofish.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [433])) return value;
 		return unseated('type.expression.instantiation.turbofish.typeArguments', value);

@@ -2644,6 +2644,7 @@ const attribute$236_arguments$item = (value: attribute$Slots['arguments']) => {
 		}
 		return unnumbered('attribute.arguments', 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('attribute.arguments', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -2927,6 +2928,7 @@ const declaration_member_field$274_declarators = (value: declaration_member_fiel
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.field.declarators', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.declarators', value);
 	if (isNode(value)) {
 		if (seated(value, [285])) return value;
 		return unseated('declaration.member.field.declarators', value);
@@ -2995,6 +2997,7 @@ const declaration_member_field_private$274_declarators = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.private.declarators', value);
 	if (isNode(value)) {
 		if (seated(value, [285])) return value;
 		return unseated('declaration.member.field.private.declarators', value);
@@ -3063,6 +3066,7 @@ const declaration_member_field_protected$274_declarators = (
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.protected.declarators', value);
 	if (isNode(value)) {
 		if (seated(value, [285])) return value;
 		return unseated('declaration.member.field.protected.declarators', value);
@@ -3128,6 +3132,7 @@ const declaration_member_field_public$274_declarators = (
 	if (typeof value === 'number') {
 		return unnumbered('declaration.member.field.public.declarators', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.member.field.public.declarators', value);
 	if (isNode(value)) {
 		if (seated(value, [285])) return value;
 		return unseated('declaration.member.field.public.declarators', value);
@@ -14210,6 +14215,7 @@ const expression_call$192_arguments = (value: expression_call$Slots['arguments']
 		}
 		return unnumbered('expression.call.arguments', 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.arguments', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -14445,6 +14451,7 @@ const expression_call$192_arguments$item = (value: expression_call$Slots['argume
 		}
 		return unnumbered('expression.call.arguments', 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.arguments', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -14701,6 +14708,7 @@ const expression_call_member$192_arguments = (value: expression_call_member$Slot
 		}
 		return unnumbered('expression.call.member.arguments', 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.member.arguments', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -14936,6 +14944,7 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 		}
 		return unnumbered('expression.call.member.arguments', 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.member.arguments', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -15202,6 +15211,7 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 	if (typeof value === 'number') {
 		return unnumbered('expression.call.member.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.call.member.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295]))
 			return value;
@@ -15241,6 +15251,7 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 		}
 		return unnumbered('expression.collection.list.elements', 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.collection.list.elements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -16653,6 +16664,7 @@ const expression_lambda$177_parameters = (value: expression_lambda$177_parameter
 	if (typeof value === 'number') {
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 298, 328])) return value;
 		if (seated(value, [300])) return b.formalParametersReceiver(value);
@@ -16679,6 +16691,7 @@ const expression_lambda$177_parameters$item = (value: expression_lambda$177_para
 	if (typeof value === 'number') {
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.lambda.parameters', value);
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
 		return unseated('expression.lambda.parameters', value);
@@ -17208,6 +17221,7 @@ const expression_member_reference$194_typeArguments$item = (
 	if (typeof value === 'number') {
 		return unnumbered('expression.member_reference.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('expression.member_reference.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295]))
 			return value;
@@ -17568,6 +17582,7 @@ const literal_string$329_elements = (value: literal_string$Slots['elements']) =>
 	if (typeof value === 'number') {
 		return unnumbered('literal.string.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('literal.string.elements', value);
 	if (isNode(value)) {
 		if (seated(value, [10, 130, 131, 132, 133, 134, 169, 171])) return value;
 		return unseated('literal.string.elements', value);
@@ -17613,6 +17628,7 @@ const literal_string$330_elements = (value: literal_string$Slots['elements']) =>
 	if (typeof value === 'number') {
 		return unnumbered('literal.string.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('literal.string.elements', value);
 	if (isNode(value)) {
 		if (seated(value, [168, 169])) return value;
 		if (seated(value, [15, 130, 131, 132, 133, 134, 171])) return b.multilineStringLiteralArm1(value);
@@ -17659,6 +17675,7 @@ const literal_string_multiline$330_elements = (value: literal_string_multiline$S
 	if (typeof value === 'number') {
 		return unnumbered('literal.string.multiline.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('literal.string.multiline.elements', value);
 	if (isNode(value)) {
 		if (seated(value, [168, 169])) return value;
 		if (seated(value, [15, 130, 131, 132, 133, 134, 171])) return b.multilineStringLiteralArm1(value);
@@ -17722,6 +17739,7 @@ const statement_block$211_statements = (value: statement_block$Slots['statements
 		}
 		return unnumbered('statement.block.statements', 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('statement.block.statements', value);
 	if (isNode(value)) {
 		if (
 			seated(
@@ -18614,6 +18632,7 @@ const type_expression_instantiation$292_typeArguments$item = (
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295]))
 			return value;

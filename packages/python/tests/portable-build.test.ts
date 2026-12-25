@@ -87,6 +87,31 @@ describe('the portable build through the strict table', () => {
 		expect(() => runtime.build({ $path: 'literal.number.float', integer: '1', fraction: '5' })).toThrow('literal.number.float has no slot integer');
 	});
 
+	const NULL = "takes no null. A null is a hole, which only a list that has holes takes; the null literal is { $path: 'literal.null' }";
+
+	it.each([
+		['a slot', { $path: 'statement.return', expression: null }, 'statement.return.expression'],
+		['a slot it needs', { $path: 'expression.call', callee: null, arguments: [] }, 'expression.call.callee'],
+		['a whole list', { $path: 'expression.call', callee: 'f', arguments: null }, 'expression.call.arguments'],
+		['the only item of a list', { $path: 'expression.call', callee: 'f', arguments: [null] }, 'expression.call.arguments'],
+		['a later item of a list', { $path: 'declaration.function', name: 'f', parameters: ['a', null], statements: ['x'] }, 'declaration.function.parameters'],
+		['a statement of a block', { $path: 'declaration.function', name: 'f', parameters: [], statements: ['x', null] }, 'declaration.function.statements'],
+		['a slot of a structure inside', { $path: 'statement.return', expression: { $path: 'expression.call', callee: 'f', arguments: ['a', null] } }, 'expression.call.arguments'],
+		['its $value', { $path: 'literal.number.integer', $value: null }, 'literal.number.integer.$value'],
+		['its $modifiers', { $path: 'declaration.function', name: 'f', parameters: [], statements: ['x'], $modifiers: null }, 'declaration.function.$modifiers']
+	])('refuses a null given for %s, naming where it stands', (_where, structure, at) => {
+		expect(() => runtime.build(structure)).toThrow(`${at} ${NULL}`);
+	});
+
+	it('refuses an item of a list that is undefined', () => {
+		expect(() => runtime.build({ $path: 'expression.call', callee: 'f', arguments: ['a', undefined] })).toThrow('expression.call.arguments takes no undefined');
+	});
+
+	it('refuses a null in place of the structure', async () => {
+		const build = (await (await python.load()).portableModules!.build()) as unknown as { readonly statement: { readonly return: (structure: null) => unknown } };
+		expect(() => build.statement.return(null)).toThrow(`statement.return ${NULL}`);
+	});
+
 	it('takes text as given at a slot that holds text', () => {
 		expect(render(runtime.build({ $path: 'literal.number.float', $value: 1.5, imaginary: 'j' }))).toBe('1.5j');
 	});

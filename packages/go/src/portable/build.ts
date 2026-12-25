@@ -239,6 +239,7 @@ const declaration_parameter$150_names = (value: declaration_parameter$150_names$
 	if (typeof value === 'number') {
 		return unnumbered('declaration.parameter.names', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.parameter.names', value);
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
 		return unseated('declaration.parameter.names', value);
@@ -1149,6 +1150,7 @@ const declaration_type_parameter$148_bounds = (value: declaration_type_parameter
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.bounds', value);
 	if (isNode(value)) {
 		if (seated(value, [294])) return value;
 		return unseated('declaration.type_parameter.bounds', value);
@@ -1173,6 +1175,7 @@ const declaration_type_parameter$148_names = (value: declaration_type_parameter$
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type_parameter.names', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('declaration.type_parameter.names', value);
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
 		return unseated('declaration.type_parameter.names', value);
@@ -1291,6 +1294,7 @@ const literal_string$228_elements = (value: literal_string$228_elements$Item) =>
 	if (typeof value === 'number') {
 		return unnumbered('literal.string.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('literal.string.elements', value);
 	if (isNode(value)) {
 		if (seated(value, [74, 75, 76, 77, 78, 79, 229])) return value;
 		return unseated('literal.string.elements', value);
@@ -2361,6 +2365,7 @@ const type_expression_instantiation$158_typeArguments$item = (
 	if (typeof value === 'number') {
 		return unnumbered('type.expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
+	if (value === null || value === undefined) return unbuilt('type.expression.instantiation.typeArguments', value);
 	if (isNode(value)) {
 		if (seated(value, [1, 156, 157, 158, 160, 161, 163, 164, 171, 172, 173, 226])) return b.typeElem(value);
 		if (seated(value, [260])) return b.typeElem(b.interfaceType(value));
