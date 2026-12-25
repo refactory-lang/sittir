@@ -11,7 +11,7 @@ import { AssembledBranch, AssembledKeyword, AssembledPattern, stampConfigFacts }
 import type { GeneratedIdTables } from '../../../codegen/src/dsl/symbol-table.ts';
 import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
 import type { NodeMap } from '../../../codegen/src/compiler/types.ts';
-import { emitRenderModule } from '../../../codegen/src/emitters/render-module.ts';
+import { completeRenderModule, emitRenderModule } from '../../../codegen/src/emitters/render-module.ts';
 import { emittedTemplates } from '../../../codegen/src/emitters/__tests__/support/emitted-templates.ts';
 import { concat, gate, slot, text } from '@sittir/model/render-body';
 import { fixturesOutputPath } from '../validate/parity-fixtures.ts';
@@ -227,8 +227,9 @@ describe('render pipeline optimization — retained baseline convergence', () =>
 
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap);
 		const emitted = emitRenderModule('rust', files, nodeMap, generatedIdTables, { joins: NO_JOINS });
-		expect(emitted.hashRs.path).toBe('rust/crates/sittir-rust/src/render/hash.rs');
-		expect(emitted.hashTs.path).toBe('packages/rust/src/hash.ts');
+		const complete = completeRenderModule('rust', emitted, '');
+		expect(complete.hashRs.path).toBe('rust/crates/sittir-rust/src/render/hash.rs');
+		expect(complete.hashTs.path).toBe('packages/rust/src/hash.ts');
 		expect(emitted.nodeRs.path).toBe('rust/crates/sittir-rust/src/render/node.rs');
 	});
 

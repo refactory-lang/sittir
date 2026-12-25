@@ -1,3 +1,4 @@
+import type { RenderOptionsEmitInput } from './render-options.ts';
 import type { PortableBuildTable } from '@sittir/model/portable-table';
 import type { GrammarShapeEmitInput } from './grammar-shape.ts';
 import type { KindsEmitInput } from './kinds.ts';
@@ -47,6 +48,7 @@ export interface EmitInputs {
 	'src/render/mod.rs': RenderModEmitInput;
 	'build.rs': NativeCrateEmitInput;
 	'src/lib.rs': NativeCrateEmitInput;
+	'src/render/options.rs': RenderOptionsEmitInput;
 }
 
 export type EmitModule = keyof EmitInputs;
