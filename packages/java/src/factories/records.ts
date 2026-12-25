@@ -109,10 +109,9 @@ function leafHexIntegerLiteral(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -235,10 +234,9 @@ function leafStringFragment(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -274,10 +272,9 @@ function leafMultilineStringFragment(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -3929,10 +3926,9 @@ function leafIdentifier(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4007,10 +4003,9 @@ function leafDecimalIntegerLiteralArm1(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4051,10 +4046,9 @@ function leafDecimalIntegerLiteralArm2(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4225,10 +4219,9 @@ function leafDecimalFloatingPointLiteralArm4Arm1(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4266,10 +4259,9 @@ function leafDecimalFloatingPointLiteralArm4Arm2(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4307,10 +4299,9 @@ function leafHexFloatingPointLiteralArm1(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -5083,10 +5074,9 @@ function leafTextBlockWhiteSpace(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }

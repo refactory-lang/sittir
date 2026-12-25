@@ -2822,6 +2822,14 @@ What stands for one tree while its root is replaced: `start`, the start of the r
 
 Makes a root handle a view of what its owner holds now, in place, so the reference a caller has stays the root of the tree.
 
+### `packages/common/src/handle.ts::giveOwner`
+
+Gives the start of a root that was replaced its owner, and counts it. While the count is 0 this process has replaced no root: no view can be out of date and no handle has anything to catch up with, so `isExpired`, `refuseExpiredLink` and `resolveRoot` answer without looking at a link. That is why every owner a start is not the current one of has to be given here.
+
+### `packages/common/src/handle.ts::replaceStart`
+
+Puts the start `next` in the place of the start `start`. Both have one owner from then on, which names `next`, so the views of either lead to it. `follow` goes into an owner made here (`TreeOwner::follow`). Both storages replace a root this way.
+
 ### `packages/common/src/handle.ts::ObjectRoot`
 
 What a route starts at in object storage, one object for each root. `link`, `key`, `item` and `root` say where the root stands: nowhere (`null`, and `root` names itself) or at a step below its holder. Placing the root writes the place into this object, so its handle and every view read from it before lead on into the holder's tree, and nothing walks its parts to say so.
@@ -2856,7 +2864,7 @@ The root of the tree a link belongs to: up from the link's own root through ever
 
 ### `packages/common/src/handle.ts::isExpired`
 
-Whether the view a link reached was read before an edit changed its tree, or the tree of a holder its root was placed in since.
+Whether the view a link reached was read before an edit changed its tree, or the tree of a holder its root was placed in since. It looks at no link while no root was replaced (`giveOwner`).
 
 ### `packages/common/src/handle.ts::refuseExpiredLink`
 

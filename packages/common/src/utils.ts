@@ -171,10 +171,9 @@ export function leafView(data: NodeData, handle: EngineHandle | undefined, route
 		[SOURCE]: data[TREE] == null ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[INPUT]: data,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: objectDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node;
 }

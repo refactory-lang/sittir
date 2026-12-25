@@ -218,10 +218,9 @@ function leafTokenRepetitionPatternText(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4381,10 +4380,9 @@ function leafStringOpen(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -4506,10 +4504,9 @@ function leafIdentifier(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -5956,10 +5953,9 @@ function leafCharLiteralEmpty(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -6904,10 +6900,9 @@ function leafLineCommentExtraSlashes(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	return node;
 }
 
@@ -6975,10 +6970,9 @@ function leafLineCommentRegular(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	return node;
 }
 
@@ -7046,10 +7040,9 @@ function leafBlockCommentRegular(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	return node;
 }
 
@@ -7982,10 +7975,9 @@ function leafFloatLiteral(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -8020,10 +8012,9 @@ function leafStringContent(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -8059,10 +8050,9 @@ function leafRawStringLiteralContent(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
@@ -8140,10 +8130,9 @@ function leafDocComment(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	return node;
 }
 
@@ -8177,10 +8166,9 @@ function leafBlockCommentContent(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	return node;
 }
 
@@ -8458,10 +8446,9 @@ function leafErrorSentinel(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
-	node[SELF] = node;
+	(node as { [SELF]?: object })[SELF] = node;
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }

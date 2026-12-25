@@ -1567,7 +1567,7 @@ function emitScalarFallthrough(lines: string[]): void {
 
 function emitGivenListHelpers(lines: string[]): void {
 	lines.push('function _isItems(v: unknown): v is readonly _LooseFieldInput[] {');
-	lines.push('  return Array.isArray(v) && !isNodeValue(v);');
+	lines.push("  return Array.isArray(v) && (typeof (v as { readonly $type?: unknown }).$type !== 'number' || !isNodeValue(v));");
 	lines.push('}');
 	lines.push('');
 	lines.push('function _hasItems(v: unknown): boolean {');

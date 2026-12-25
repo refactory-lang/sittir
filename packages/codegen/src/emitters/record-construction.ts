@@ -185,10 +185,9 @@ function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions 
 		'    $equals: nodeEquals,',
 		...(trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
 		'    $engine: handleEngine,',
-		'    [SELF]: undefined as unknown as object,',
 		'    [Symbol.dispose]: handleDispose',
 		'  };',
-		'  node[SELF] = node;',
+		'  (node as { [SELF]?: object })[SELF] = node;',
 		...(trivia === undefined ? [] : [receivedMembers('$trivia', triviaSides(trivia).map((side) => `${side}: ${LEAF_TRIVIA[side]}`))]),
 		'  return node;',
 		'}'

@@ -813,7 +813,7 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	140: ['_token_keywords']
 };
 function _isItems(v: unknown): v is readonly _LooseFieldInput[] {
-	return Array.isArray(v) && !isNodeValue(v);
+	return Array.isArray(v) && (typeof (v as { readonly $type?: unknown }).$type !== 'number' || !isNodeValue(v));
 }
 
 function _hasItems(v: unknown): boolean {

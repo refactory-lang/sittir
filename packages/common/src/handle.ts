@@ -77,6 +77,20 @@ interface AnyRoot {
 	readonly owner?: { readonly start: object } | undefined;
 }
 
+let rootsReplaced = 0;
+
+export function giveOwner<S extends object>(start: { owner?: TreeOwner<S> | undefined }, owner: TreeOwner<S>): void {
+	start.owner = owner;
+	rootsReplaced++;
+}
+
+export function replaceStart<S extends { owner?: TreeOwner<S> | undefined }>(start: S, next: S, follow: (view: object) => void): void {
+	const owner: TreeOwner<S> = start.owner ?? { start, follow };
+	owner.start = next;
+	next.owner = owner;
+	giveOwner(start, owner);
+}
+
 function isReplaced(root: AnyRoot): boolean {
 	const start = root.owner?.start;
 	return start !== undefined && start !== root;
@@ -89,6 +103,7 @@ export function heldRootOf<R extends { readonly root: R }>({ root }: { readonly 
 }
 
 export function isExpired(link: AnyLink): boolean {
+	if (rootsReplaced === 0) return false;
 	let root: AnyRoot = link.root;
 	while (!isReplaced(root)) {
 		if (root.root === root) return false;
@@ -161,7 +176,7 @@ export function hasHolder(view: object): boolean {
 }
 
 export function refuseExpiredLink(link: AnyLink | null | undefined): void {
-	if (link != null && isExpired(link)) throw new Error(EXPIRED_VIEW);
+	if (rootsReplaced !== 0 && link != null && isExpired(link)) throw new Error(EXPIRED_VIEW);
 }
 
 export function refuseExpired(view: object): void {
@@ -170,6 +185,7 @@ export function refuseExpired(view: object): void {
 }
 
 export function resolveRoot(view: object): void {
+	if (rootsReplaced === 0) return;
 	const { $link: link } = view as { readonly $link?: AnyLink | null };
 	if (link != null && link.link === null && isReplaced(link.root)) link.root.owner!.follow(view);
 }

@@ -4,6 +4,7 @@ import {
 	CALLBACK_IN_BUILD,
 	dataOf,
 	EXPIRED_VIEW,
+	giveOwner,
 	HANDLE,
 	heldRootOf,
 	INPUT,
@@ -15,6 +16,7 @@ import {
 	ownStartOf,
 	PLACED_WHILE_UPDATED,
 	refuseExpiredLink,
+	replaceStart,
 	resolveRoot,
 	SCOPE_IN_BUILD,
 	takeMembers,
@@ -251,7 +253,7 @@ export class ObjectStorage {
 			const start = this.#moved[--this.#movedCount]!;
 			this.#moved[this.#movedCount] = undefined;
 			const holder = heldRootOf(start.link!);
-			if (holder !== standing) holder.owner = ABANDONED;
+			if (holder !== standing) giveOwner(holder, ABANDONED);
 			start.link = null;
 			start.key = '';
 			start.item = -1;
@@ -656,10 +658,7 @@ export class ObjectStorage {
 	}
 
 	#follows(start: ObjectRoot, next: ObjectRoot): void {
-		const owner: TreeOwner<ObjectRoot> = start.owner ?? { start, follow: (view) => this.#follow(view as Held) };
-		owner.start = next;
-		next.owner = owner;
-		start.owner = owner;
+		replaceStart(start, next, (view) => this.#follow(view as Held));
 	}
 
 	#follow(view: Writable<Held>): void {
