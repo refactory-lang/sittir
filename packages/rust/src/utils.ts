@@ -28,9 +28,6 @@ export const triviaFacts = Object.freeze({
 		418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 443, 444, 446, 447,
 		448, 452, 454, 488
 	]),
-	listKinds: new Set<number>([
-		339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 363, 370, 371, 445
-	]),
 	layout: new Set<number>([168, 169, 170, 171, 172, 173, 174, 175]),
 	innerRegions: new Map<number, readonly string[]>([
 		[176, ['_shebang', '_statements']],

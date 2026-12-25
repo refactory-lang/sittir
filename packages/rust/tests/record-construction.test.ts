@@ -500,14 +500,14 @@ describe('record construction', () => {
 		expect(String(rs.render(item.$with.parameters(rs.build.parameters())))).toBe('// own\nfn f() {}');
 	});
 
-	it("gives a list in the place of a read one, holding the leaf that is that list's own node, the list's comments once", async () => {
+	it("gives a list in the place of a read one none of its comments, but for those of the leaf that is that list's own node", async () => {
 		using rs = await rust.createEngine();
 		type ReadArray = RecordHandle & { elements(): Iterable<{ readonly $type: number }>; readonly $with: { elements(list: object): object } };
 		const array = (rs.parse('const A: [u8; 1] = [a, /* own */];\n').statements()[0] as unknown as { value(): ReadArray }).value();
 		const { arena } = arenaRefOf(rs.build.block())!;
 		const listOf = (item: unknown): never => rs.build.arrayExpressionListElements(item as never) as never;
 		const { $node: holder, $site: site } = coordinateOf([...array.elements()][0] as never) as unknown as { readonly $node: number; readonly $site: readonly [number, number] };
-		expect(String(array.$with.elements(listOf(rs.build.integerLiteral(9))))).toBe('[9, /* own */]');
+		expect(String(array.$with.elements(listOf(rs.build.integerLiteral(9))))).toBe('[9]');
 		nameOwnNode(arena, holder, site);
 		const [own] = (arena.node(array.$at, array.$link, array.$cellWord, array.$item) as ReadArray).elements();
 		expect(coordinateOf(own as never)).not.toHaveProperty('$site');

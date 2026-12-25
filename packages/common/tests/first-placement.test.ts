@@ -213,9 +213,7 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 	const argument = (made: any): any => made.arguments()[0].expression();
 
 	it.each<[places: string, source: string, give: (draft: any, p: any) => void, text: string, places: (made: any) => readonly any[]]>([
-		['the first alone', '[1] /* c */ + [2]', (draft, p) => void ([draft.left, draft.right] = [p, p]), '[k()] /* c */ + [k()]', (made) => [made.left(), made.right()]],
-		['each', '[1] /* c */ + [2] /* d */', (draft, p) => void ([draft.left, draft.right] = [p, p]), '[k()] /* c */ + [k()] /* d */', (made) => [made.left(), made.right()]],
-		['the second alone', '[1] + [2] /* d */', (draft, p) => void ([draft.left, draft.right] = [p, p]), '[k()] + [k()] /* d */', (made) => [made.left(), made.right()]],
+		['the first', '[1] /* c */ + [2]', (draft, p) => void ([draft.left, draft.right] = [p, p]), '[k()] + [k()]', (made) => [made.left(), made.right()]],
 		[
 			'the first, and a draft changes the second',
 			'[1] /* c */ + [2]',
@@ -223,8 +221,18 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 				[draft.left, draft.right] = [p, p];
 				draft.right.elements[0].function = build.identifier('z');
 			},
-			'[k()] /* c */ + [z()]',
+			'[k()] + [z()]',
 			(made) => [made.left(), made.right()]
+		],
+		[
+			'the first, in a call of the second',
+			'[1] /* c */ + f([2])',
+			(draft, p) => {
+				draft.left = p;
+				draft.right.arguments[0] = p;
+			},
+			'[k()] + f([k()])',
+			(made) => [made.left(), argument(made.right())]
 		],
 		[
 			'the first, deeper in the tree than the second, which a draft changes',
@@ -234,27 +242,15 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 				draft.right = p;
 				draft.right.elements[0].function = build.identifier('z');
 			},
-			'([k()] /* c */ + x) + [z()]',
+			'([k()] + x) + [z()]',
 			(made) => [made.left().expression().left(), made.right()]
 		]
-	])('takes over what stands beside the node it replaces at that place only: %s', (_places, source, give, text, places) => {
+	])('is at its first place itself, and a copy at the second, where it replaces nodes with a comment beside %s', (_places, source, give, text, places) => {
 		const inner = call('k');
 		const p = list(inner);
 		const made = edited(statement(source), (draft) => give(draft, p));
 		const [first, second] = places(made);
 		expect([flat(made), isAt(p, first), isAt(p, second), isAt(inner, first.elements()[0])]).toEqual([text, [true, true], [false, false], [true, true]]);
-	});
-
-	it('leaves what was read from it before out of date where its first place took over a comment', () => {
-		const inner = call('k');
-		const p = list(inner);
-		const made = edited(statement('[1] /* c */ + f([2])'), (draft) => {
-			draft.left = p;
-			draft.right.arguments[0] = p;
-		});
-		const [first, second] = [made.left(), argument(made.right())];
-		expect([flat(made), isAt(p, first), isAt(p, second)]).toEqual(['[k()] /* c */ + f([k()])', [true, true], [false, false]]);
-		for (const use of usesOf(inner)) expect(use).toThrow(EXPIRED);
 	});
 
 	const pushed = (call: any): void => void call.arguments.push(build.identifier('z'));
@@ -828,15 +824,6 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 			});
 			update(inner, (draft, builders) => void (draft.function = builders.identifier('N')));
 			expect(flat(made)).toBe('N()() + (in()())');
-		});
-
-		it('has a comment of its own where it takes over that of a list it replaces, which goes on inside it', () => {
-			const made = wrapped(list(call('f')));
-			noted(made.expression(), 'note');
-			update(made, (draft, builders) => void (draft.expression = builders.arrayExpression.list([draft.expression])));
-			const comments = [made.expression(), made.expression().elements()[0]].map((node) => node.$trivia.leading()[0]);
-			expect(comments.map(String)).toEqual(['/*note*/', '/*note*/']);
-			apart(comments);
 		});
 	});
 

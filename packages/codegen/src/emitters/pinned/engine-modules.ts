@@ -52,7 +52,6 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 									}),
 									t.pair({ key: 'kindNames', value: id('KIND_NAMES') }),
 									t.pair({ key: 'rebuildWrappers', value: dot(id('triviaFacts'), 'rebuildWrappers') }),
-									t.pair({ key: 'listKinds', value: dot(id('triviaFacts'), 'listKinds') }),
 									'getActiveBackend'
 								),
 								id('options')

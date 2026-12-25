@@ -5428,7 +5428,7 @@ What a rebuild constructs around an existing node, as sorted, distinct kind ids:
 
 ### `packages/codegen/src/emitters/wrap.ts::listKindIds`
 
-The grammar's list kinds as sorted kind ids: every `AssembledList` the model holds with a kind id. A list node's items reach the parent's delimiters, so its own sides are the whitespace between those delimiters and its edge items. A construct that holds an array between delimiters of its own, such as a string around its fragments, is a different model class and is not in the set. Emitted once per grammar as `TriviaFacts.listKinds` (`emitTriviaFacts`), which a rebuild asks so that a rebuilt list keeps the source identity of the list it replaces (`carryRebuiltSlots`), and as the native `SURFACE_KINDS.lists` (`emitKindIdRust`), where the trivia table gives a comment at a list node's edge to the item ending or starting there, since the surface exposes the items in the list's place.
+The grammar's list kinds as sorted kind ids: every `AssembledList` the model holds with a kind id. A list node's items reach the parent's delimiters, so its own sides are the whitespace between those delimiters and its edge items. A construct that holds an array between delimiters of its own, such as a string around its fragments, is a different model class and is not in the set. Emitted once per grammar as the native `SURFACE_KINDS.lists` (`emitKindIdRust`), where the trivia table gives a comment at a list node's edge to the item ending or starting there, since the surface exposes the items in the list's place.
 
 ### `packages/codegen/src/emitters/wrap.ts::layoutMemberKindIds`
 
@@ -8229,7 +8229,6 @@ The facts behind `triviaFacts`, the grammar's `TriviaFacts<TSKindId>` (checked w
 - `kinds`, the trivia kind names (`triviaKinds`); the runtime refuses a node or kind id of any other kind, saying it is not an extra;
 - `whitespace` (`whitespaceTrivia`; the run's source and flags, and each text's kind id), when the grammar has lexical extras: loose text the extras run accepts becomes the kind id of the whitespace kind spelled exactly so, and any other such text is refused;
 - `rebuildWrappers` (`rebuildWrapperKindIds`), engine plumbing: the kind ids of what a rebuild constructs around an existing node;
-- `listKinds` (`listKindIds`), engine plumbing: the kind ids of the grammar's list kinds, whose rebuilt nodes keep the source identity of the list they replace;
 - `layout` (`layoutTriviaKindIds`): the kind ids of the trivia members that spell layout rather than content, which a consumer that prints content without format leaves out (`seatTableSides`);
 - `innerRegions` (`innerRegions`), engine plumbing, as pairs of kind id and regions: for each kind with an inner side, the storage keys inside its inner gap, over which a built node's emptiness is judged;
 - `namedUnits` (`namedUnitKindIds`), engine plumbing: the unit kind ids the parser names, the only stored units that own sides inside that gap;

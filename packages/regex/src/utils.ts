@@ -9,7 +9,6 @@ export const triviaFacts = Object.freeze({
 	kinds: new Set<string>(['_blankline', '_double_blankline', '_layout', '_newline', '_tight']),
 	innerKinds: INNER_SITES,
 	rebuildWrappers: new Set<number>([78, 79, 80, 81, 82, 84, 85, 86]),
-	listKinds: new Set<number>([]),
 	layout: new Set<number>([47, 48, 49, 50]),
 	innerRegions: new Map<number, readonly string[]>([]),
 	namedUnits: new Set<number>([2, 4, 5, 6, 19, 54, 77, 83]),

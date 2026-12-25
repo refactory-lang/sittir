@@ -42,7 +42,3 @@ export function mapTriviaEntries<In, Out>(
 export function keepsSource(facts: TriviaFacts, kind: number): boolean {
 	return kind === ERROR_KIND_ID || facts.noFullForm?.has(kind) === true;
 }
-
-export function standsForReplaced(facts: TriviaFacts, kind: number): boolean {
-	return facts.rebuildWrappers.has(kind) || facts.listKinds.has(kind);
-}

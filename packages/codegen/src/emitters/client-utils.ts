@@ -11,7 +11,7 @@ import type { TypeExpression } from './inputs/type-expression.ts';
 import { typeIdentifier, unionType } from './type-expression.ts';
 import { nodeSlotNumbers } from './render-module.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { layoutTriviaKindIds, listKindIds, namedUnitKindIds, rebuildWrapperKindIds } from './wrap.ts';
+import { layoutTriviaKindIds, namedUnitKindIds, rebuildWrapperKindIds } from './wrap.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
 import { keywordPresenceStorage } from '../compiler/model/field-storage.ts';
 
@@ -28,7 +28,6 @@ export function utilsEmitInput(config: EmitClientUtilsConfig): UtilsEmitInput {
 		trivia: {
 			kinds: [...(config.triviaKinds ?? [])].sort(compareOrdinal),
 			rebuildWrappers: rebuildWrapperKindIds(config.nodeMap),
-			listKinds: listKindIds(config.nodeMap),
 			layout: layoutTriviaKindIds(config.nodeMap),
 			innerRegions: [...innerRegions(config)],
 			namedUnits: namedUnitKindIds(config.nodeMap),

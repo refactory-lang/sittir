@@ -18,13 +18,6 @@ export interface TriviaFacts<Kind extends number = number> {
 	 */
 	readonly rebuildWrappers: ReadonlySet<number>;
 	/**
-	 * Engine plumbing, not for callers: the kind ids of the grammar's list
-	 * kinds, the nodes whose one array slot holds a list's items. A rebuilt
-	 * list of one of these stands for the list it replaces; a construct that
-	 * holds an array between its own delimiters, such as a string, is not one.
-	 */
-	readonly listKinds: ReadonlySet<number>;
-	/**
 	 * The kind ids of the trivia members that spell layout rather than
 	 * content: the whitespace members, the depth members and the line
 	 * continuations. Comments are content and are not among them.

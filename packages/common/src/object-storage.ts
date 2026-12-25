@@ -1,6 +1,6 @@
 import type { AnyUntypedNode, CommitScope, UnitSidesWire } from '@sittir/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
-import { admitChild, hydrateStored, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
+import { admitChild, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import {
 	CALLBACK_IN_BUILD,
 	dataOf,
@@ -39,14 +39,11 @@ import {
 	copiedPosition,
 	CopyTokens,
 	forEachReadObject,
-	isParsed,
 	isStorageKey,
-	joinedUnits,
 	mapSideEntries,
 	mapUnitSides,
 	nameAsCopy,
 	PLAIN_KINDS,
-	placeOf,
 	realignedUnits,
 	standForNothing,
 	storedLayoutOf,
@@ -63,7 +60,7 @@ import { memberIn } from './spelled.ts';
 import { ObjectNode } from './stored-node.ts';
 import { linked } from './stored-slot.ts';
 import { isCopyToken, TREE, treeTokenOf } from './tree-token.ts';
-import { keepsSource, mapTriviaEntries, standsForReplaced, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
+import { keepsSource, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 
 export interface NodeData {
 	$type: number;
@@ -190,7 +187,6 @@ export class ObjectStorage {
 	readonly #moved: (ObjectRoot | undefined)[] = [];
 	readonly #held: (ObjectRoot | undefined)[] = [];
 	readonly #claims: Claim[] = [];
-	readonly #overwritten = new Map<NodeData, NodeData['$_layout']>();
 	#commitCount = 0;
 	#movedCount = 0;
 	#heldCount = 0;
@@ -219,28 +215,26 @@ export class ObjectStorage {
 	#run<T>(build: () => T, publishes: boolean, standing?: ObjectRoot): T {
 		const moved = this.#movedCount;
 		const claims = this.#claims.length;
-		const overwritten = this.#overwritten.size;
 		if (this.#scopes === 0) this.time++;
 		this.#scopes++;
 		try {
 			const built = build();
 			const start = this.#movedCount > moved ? unplacedStartOf(built) : undefined;
 			if (start !== undefined) this.keep(start, (built as unknown as Held)[INPUT]);
-			if (publishes) this.#publish(built, claims, moved, overwritten);
+			if (publishes) this.#publish(built, claims, moved);
 			return built;
 		} catch (error) {
 			this.#claims.length = claims;
-			this.#abandon(moved, overwritten, standing);
+			this.#abandon(moved, standing);
 			throw error;
 		} finally {
 			this.#scopes--;
 		}
 	}
 
-	#publish(built: unknown, claims: number, moved: number, overwritten: number): void {
+	#publish(built: unknown, claims: number, moved: number): void {
 		this.#settleClaims(built, claims);
 		this.#settleMoved(moved);
-		if (this.#overwritten.size > overwritten) for (const data of [...this.#overwritten.keys()].slice(overwritten)) this.#overwritten.delete(data);
 		this.#registerMade(built);
 		if (this.#scopes > 1) this.time++;
 	}
@@ -257,12 +251,7 @@ export class ObjectStorage {
 		this.#movedCount = from;
 	}
 
-	#abandon(moved: number, overwritten: number, standing: ObjectRoot | undefined): void {
-		for (const [data, layout] of [...this.#overwritten].slice(overwritten)) {
-			this.#overwritten.delete(data);
-			data.$_layout = layout;
-			standForNothing(data);
-		}
+	#abandon(moved: number, standing: ObjectRoot | undefined): void {
 		while (this.#movedCount > moved) {
 			const start = this.#moved[--this.#movedCount]!;
 			this.#moved[this.#movedCount] = undefined;
@@ -465,10 +454,6 @@ export class ObjectStorage {
 
 	#copied(data: NodeData, open: NodeData[], tokens: CopyTokens): NodeData {
 		const copy = copiedData(data, tokens);
-		if (this.#overwritten.has(data)) {
-			copy.$_layout = this.#overwritten.get(data);
-			standForNothing(copy);
-		}
 		open.push(copy);
 		return copy;
 	}
@@ -540,24 +525,18 @@ export class ObjectStorage {
 		const start = startOf(handle);
 		const tokens = keeps ? undefined : new CopyTokens();
 		const made = copiedData(from, tokens);
-		const overwritten = this.#overwritten.has(from);
-		const layout = overwritten ? (this.#overwritten.get(from) ?? {}) : storedLayoutOf(source);
+		const layout = storedLayoutOf(source);
 		made.$type = kind;
 		made.$_layout = undefined;
 		if (!isBuilt(from)) for (const key of GIVEN_BY_READ) if (made[key] !== undefined) made[key] = undefined;
 		made[SOURCE] = Source.Factory;
-		if (overwritten) standForNothing(made);
-		else carryPlace(source, made, tokens);
+		carryPlace(source, made, tokens);
 		if (tokens !== undefined) for (const key in from) if (isStorageKey(key) && !changes.some((change) => change.key === key)) made[key] = this.#ownCopy(from[key], tokens);
 		for (const { key, value } of changes) {
 			const held = from[key];
 			if (typeof value === 'string' && typeof held === 'string' && memberIn(handle.querySlots[kind], key, held) === value) continue;
 			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps && !isObjectNode(value) ? held : this.#ownCopy(held, tokens);
-			else {
-				const placed = placeSlot(handle, kind, key, start, key, value);
-				made[key] = placed;
-				if (isObject(placed) && !Array.isArray(placed)) this.#takeOver(held, placed as NodeData, tokens);
-			}
+			else made[key] = placeSlot(handle, kind, key, start, key, value);
 		}
 		if (options !== undefined) for (const [at, key] of (['_delimiter', '_separator'] as const).entries()) if (options[at] !== undefined || key in made) made[key] = options[at];
 		made.$_layout = this.#carriedLayout(layout, from, made, changes, tokens);
@@ -593,28 +572,6 @@ export class ObjectStorage {
 		}
 		const isChanged = ({ slot }: UnitSidesWire): boolean => given.has(slot);
 		return [...units.filter((unit) => !isChanged(unit)), ...realignedUnits(units.filter(isChanged), from, Object.fromEntries(given))];
-	}
-
-	#takeOver(held: unknown, fresh: NodeData, tokens = new CopyTokens()): void {
-		if (!isObject(held) || (held as Partial<NodeData>).$type !== fresh.$type || !isBuilt(fresh)) return;
-		if (!standsForReplaced(this.#handle!.current.trivia, fresh.$type) || placeOf(fresh) !== undefined) return;
-		const { trivia, units, slots } = storedLayoutOf(held);
-		const parsed = isParsed(held);
-		if (!parsed && trivia == null && !units?.length && !slots?.length) return;
-		const own = fresh.$_layout;
-		const layout: NodeDataLayout = { ...own };
-		const entries = (entry: unknown): unknown => this.#ownCopy(entry, tokens);
-		if (trivia != null) layout.trivia = { ...mapSideEntries(trivia as TriviaSides<unknown>, entries), ...(own?.trivia as object | undefined) };
-		if (units !== undefined && units.length > 0) {
-			const moved = realignedUnits(units as readonly UnitSidesWire[], hydrateStored(held) as object, fresh);
-			layout.units = joinedUnits([...(mapUnitSides(moved, entries) as UnitSidesWire[]), ...((own?.units ?? []) as readonly UnitSidesWire[])]);
-		}
-		if (slots !== undefined && slots.length > 0) layout.slots ??= slots;
-		if (!this.#overwritten.has(fresh)) this.#overwritten.set(fresh, own);
-		if (Object.keys(layout).length > 0) fresh.$_layout = layout;
-		if (!parsed) return;
-		carryParsed(held, fresh);
-		carryPlace(held, fresh, tokens);
 	}
 
 	writeSides(node: Held, trivia: TriviaSides<unknown>): void {
@@ -776,7 +733,7 @@ export class ObjectStorage {
 			if (from === undefined || (versions.get(from) === 1 && node.$link!.link === null)) continue;
 			for (const key in data) if (isStorageKey(key) && data[key] === from[key]) data[key] = this.#ownCopy(data[key]);
 			const shared = new Set<unknown>();
-			mapLayout((this.#overwritten.has(from) ? this.#overwritten.get(from) : from.$_layout) ?? {}, (entry) => (shared.add(entry), entry));
+			mapLayout(from.$_layout ?? {}, (entry) => (shared.add(entry), entry));
 			if (shared.size > 0 && data.$_layout !== undefined) data.$_layout = mapLayout(data.$_layout, (entry) => (shared.has(entry) ? this.#ownCopy(entry) : entry));
 			(made as Writable<Held>).$cache = undefined;
 		}
@@ -824,7 +781,7 @@ export class ObjectStorage {
 	#exchange({ node, place, data }: Claim, topData: (start: ObjectRoot) => NodeData | undefined): boolean {
 		const own = node.$link!;
 		const original = node[INPUT];
-		if (!isStart(own) || own.link === null || this.#overwritten.has(original) || this.#overwritten.has(data)) return false;
+		if (!isStart(own) || own.link === null) return false;
 		const [first, later] = [pathOf(place), pathOf(own)];
 		const top = first.top === later.top ? topData(first.top) : undefined;
 		if (top === undefined) return false;

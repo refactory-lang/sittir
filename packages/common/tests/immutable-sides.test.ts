@@ -22,7 +22,6 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 	const g = (): any => engine.build.identifier('g');
 	const nine = (): any => engine.build.integerLiteral(9);
 	const comment = (body: string): any => engine.build.blockComment(body);
-	const list = (...items: unknown[]): any => (engine.build as any).arrayExpressionListElements(...items);
 	const cleared = (node: any, side: Side): any => withDraft(node, (draft: any) => draft.$trivia.with({ [side]: [] }));
 	const byBoth = (edit: (node: any) => unknown, draftEdit: (draft: any) => void): readonly (readonly [string, (node: any) => any])[] => [
 		['a setter', edit],
@@ -134,54 +133,6 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 	])('past the bracket of a list %s stay with the list', (_, rules, kept) => {
 		const made = statement(`macro_rules! m [\n    ${rules}\n]/* c */;\n`);
 		expect([made.$with.name(g()), made.$with.macroRules(...made.macroRules())].map(String)).toEqual([`macro_rules! g[${kept}];`, `macro_rules! m[\n    ${kept}\n];`]);
-	});
-
-	describe('a new list in the place of the one it held', () => {
-		it('has the comments and the last separator of the one it replaces', () => {
-			expect(String(array().$with.elements(list(nine())))).toBe('/* 1 */ [9, /* end */] /* 7 */');
-			expect(String(letOf('[1, 2,]').value().$with.elements(list(nine())))).toBe('[9,]');
-		});
-
-		it('keeps its own comments, and none where it was given none', () => {
-			const own = list(nine());
-			own.$trivia.trailing(comment(' own '));
-			expect(String(array().$with.elements(own))).toBe('/* 1 */ [9, /* own */] /* 7 */');
-			expect(String(array().$with.elements(cleared(list(nine()), 'trailing')))).toBe('/* 1 */ [9,] /* 7 */');
-		});
-
-		it.each(['leading', 'trailing'] as const)('has its own comments apart from the one it replaces, on its %s side', (side) => {
-			const statementOf = letOf('/* 1 */ [1, 2] /* 7 */');
-			const replaced = statementOf.value();
-			const made = statementOf.$with.value(engine.build.arrayExpression.list(nine()));
-			const before = String(made);
-			replaced.$trivia[side](comment(' late '));
-			expect(String(made)).toBe(before);
-			expect(comments(made.value(), side)).toEqual([side === 'leading' ? '/* 1 */' : '/* 7 */']);
-		});
-
-		it('has the comments beside its keywords of the one it replaces', () => {
-			const closure = letOf('async /* k */ move || x');
-			const fresh = (engine.build as any).closureExpression.expr({ async: true, move: true, parameters: engine.build.closureParameters(), body: g() });
-			expect(String(closure.$with.value(fresh))).toBe('let a = async /* k */ move | | g;');
-		});
-
-		it('is that place from then on, with the comments it has there', () => {
-			const given = list(nine());
-			const whole = engine.build.arrayExpression.list(nine());
-			array().$with.elements(given);
-			letOf('/* 1 */ [1, 2] /* 7 */').$with.value(whole);
-			expect([String(given), String(whole)]).toEqual(['9, /* end */', '/* 1 */ [9] /* 7 */']);
-		});
-
-		it('is a copy there when another tree holds it already, which that leaves as it was', () => {
-			const given = list(nine());
-			const own = engine.build.arrayExpression.list(given);
-			const whole = engine.build.letDeclaration({ name: g(), value: engine.build.arrayExpression.list(nine()) });
-			const value = whole.value();
-			array().$with.elements(given);
-			letOf('/* 1 */ [1, 2] /* 7 */').$with.value(value);
-			expect([given, own, value, whole].map(String)).toEqual(['9', '[9]', '[9]', 'let g = [9];']);
-		});
 	});
 });
 

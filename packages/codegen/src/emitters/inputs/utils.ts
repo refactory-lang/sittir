@@ -8,7 +8,6 @@ export interface WhitespaceFactsInput {
 export interface TriviaFactsInput {
 	readonly kinds: readonly string[];
 	readonly rebuildWrappers: readonly number[];
-	readonly listKinds: readonly number[];
 	readonly layout: readonly number[];
 	readonly innerRegions: readonly (readonly [kindId: number, regions: readonly string[]])[];
 	readonly namedUnits: readonly number[];

@@ -1435,19 +1435,13 @@ A new record of the same kind holding what a record of this arena holds, whether
 
 What the slot whose cell is at `word` of a record of `kind` reads a text as: the member the text is a spelling of, else the text itself (`memberIn`). A setter given the member its slot already reads leaves the slot as it is spelled (`patchCell`): `B"a"` given the prefix `b` stays `B"a"`.
 
-### `packages/common/src/built-arena.ts::Arena::takeOver`
-
-Gives a list or a wrapper put in the place of one of its kind (`standsForReplaced`) what stood beside that one, which the cell `replaced` names: each side it holds none of, the rows beside the units both hold, the last separator, and its name as the parsed node there. What it takes over is copied, as `view` copies it. A side it holds, an empty one too, stays its own.
-
-It is written on the record at `word` itself, which the edit has just placed there and nothing else holds. A record the tree of an `$update` holds as well is copied first. What the record had before is kept until the call ends. A build that throws puts it back, and another use of the same node in that build is copied from it, so the comments taken over here stay at this place. A record a read left is given nothing.
-
 ### `packages/common/src/built-arena.ts::Arena::setListOptions`
 
 Gives a list's record the delimiters setting and the separator its builder or its setter chose, beside what its side record says already. Nothing is written when they are what the record has.
 
 ### `packages/common/src/built-arena.ts::patchCell`
 
-Writes `value` to the one-value slot whose cell is at `word` of a copy of a record (`Arena::copy`). A slot that reads as `value` already is left as it is spelled. A list or a wrapper given in the place of one of its kind then takes over what stood beside that one (`Arena::takeOver`).
+Writes `value` to the one-value slot whose cell is at `word` of a copy of a record (`Arena::copy`). A slot that reads as `value` already is left as it is spelled. What stood in the slot is dropped, and the comments beside it and inside it with it: `value` brings its own.
 
 ### `packages/common/src/built-arena.ts::Arena::placeLeafSides`
 
@@ -1696,10 +1690,7 @@ A root that would move is refused while the callback of its `$update` still runs
 
 One call can place a root several times. The first place is the root's: the first in the order of the slots of the node the call returns, a node's comments after what its slots hold, and not the first written. While the call runs, the root's record goes where the root is first used as it was given, and each other use gets a copy of the root as it was given. When the call ends, the record and the copy at the first place are exchanged. So the handle, and every view read from the root before, stand at the first place. The items the finished node shows are read again then, since it took them before the exchange.
 
-Two things leave the records where they are. Then only the handle goes to the first place, and what was read from the root before is out of date:
-
-- A draft changed the root at its first place, so the record there is another one (`rewriting`).
-- At the first place, or where the record stands, the root took over the comments of the node it replaced (`takeOver`), so the two records differ.
+The records stay where they are when a draft changed the root at its first place, since the record there is another one (`rewriting`). Then only the handle goes to the first place, and what was read from the root before is out of date.
 
 A build that throws has moved nothing: each root it took stands alone again. When the call ends without an error the moves are final, and the draft whose callback is running learns of them (`noteChange`).
 
@@ -2104,10 +2095,6 @@ The one number a node's coordinate gives the native side: a parsed tree's descen
 ### `packages/common/src/node-data.ts::keyName`
 
 Splits a key `nodeKey` made back into its holder's address and packed site, site 0 for a record's own address.
-
-### `packages/common/src/trivia.ts::standsForReplaced`
-
-Whether a node of this kind takes over the comments and layout of the one it replaces in a slot: a kind an edit builds around existing nodes, or a list kind (`TriviaFacts.rebuildWrappers`, `TriviaFacts.listKinds`). Its delimiters and its own edges are the ones the old node had, while a node of any other kind stands for itself.
 
 ### `packages/common/src/trivia.ts::keepsSource`
 
@@ -3832,7 +3819,7 @@ A root that would move is refused while the callback of its `$update` runs. A vi
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::copyOf`
 
-A copy of built data and of everything below it and on its sides, and of a parsed node as `place` copies it. The parsed nodes among them hold the tokens of `tokens`, one for each tree they are of. It keeps its own list of what is still to copy, so a deep tree cannot overflow the stack. A node that took over the comments of the one it replaced is copied as it was given.
+A copy of built data and of everything below it and on its sides, and of a parsed node as `place` copies it. The parsed nodes among them hold the tokens of `tokens`, one for each tree they are of. It keeps its own list of what is still to copy, so a deep tree cannot overflow the stack.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::givenData`
 
@@ -3854,7 +3841,7 @@ Runs `publish`, which makes what an `$update` puts in the place of the tree of `
 
 `utils.ts::setSlots` in object storage: new data with the changed slots placed and the rest carried from `source`. A `$with` copies what it carries, parsed or built, so the two nodes share nothing; an `$update`, and a draft that changes a node it was given, keep it. A node made from a file's root takes over the gaps beside its inner entries as well (`flanksBeside`): an entry that did not parse is text, which tells nothing of where it stood.
 
-A value that is what the slot holds already counts as unchanged, and so does the member its text reads as (`memberIn`): a prefix spelled `UR` given `ur` stays `UR`. A new list or wrapper of a kind an edit builds around existing nodes (`standsForReplaced`) takes over the comments, the layout and the source identity of the one it replaces, unless it has its own. The sides beside a list's units move with the items they stand next to.
+A value that is what the slot holds already counts as unchanged, and so does the member its text reads as (`memberIn`): a prefix spelled `UR` given `ur` stays `UR`. What is put into a slot brings its own comments and layout, and none of those of the node that stood there. A list whose items alone change stays the same list, so it keeps what stands beside it and between its brackets, its last separator too. The sides beside a list's units move with the items they stand next to.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::writeSides`
 

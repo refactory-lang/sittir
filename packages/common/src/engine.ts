@@ -553,7 +553,6 @@ export interface GrammarEngineConfig<
 	templatesPath: string;
 	kindNames: ReadonlyMap<number, string>;
 	rebuildWrappers: ReadonlySet<number>;
-	listKinds: ReadonlySet<number>;
 	getActiveBackend: () => BackendStatusLike<TModule>;
 }
 
