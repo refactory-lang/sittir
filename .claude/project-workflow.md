@@ -59,7 +59,7 @@ A tool change needs no regen, validation run, native build or full suite (the ma
 - **"Parse" is a verb.** Write "the parsed tree", "the tree's data" or "the read call", never "a parse" as a thing.
 - **A PR body's first line is `Owner: <session>`,** the session that fixes what its checks and reviews find.
 - **What can be put right at once is put right** in the change at hand, with no issue and no entry on the board. What someone has to pick up later is an issue, one per item, labeled with a type and an area, and it gets its place on the [backlog board](https://github.com/orgs/refactory-lang/projects/2). A PR body links it and doesn't carry it.
-- **Bookkeeping** (plan status lines, the queue, CI watching, after-merge cleanup) belongs to sittir-maint: [maint-responsibilities.md](maint-responsibilities.md).
+- **Who keeps what:** each session keeps its own plan's ticks and Status line current, and its own entries on the board. sittir-brainstorm merges, on the user's word. sittir-maint watches CI, the open PRs, the disk and the worktrees: [maint-responsibilities.md](maint-responsibilities.md).
 
 ## Quality gate context
 
