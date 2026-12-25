@@ -2338,8 +2338,9 @@ The render function of one kind (`NodeRsItem`), or none for a supertype and a le
 enum, whose types write what they hold themselves. A branch, envelope, list, lexed
 pattern or polymorph with a body gives its views and statements
 (`renderTypedBranchFn`); one without a body writes its slots in order
-(`renderTypedBranchFallbackFn`). A pattern or token gives a leaf function
-(`renderTypedLeafFn`).
+(`renderTypedBranchFallbackFn`). A pattern gives a leaf function
+(`renderTypedLeafFn`). A keyword or punctuation kind is refused: its text is fixed, so it is
+written as a fixed literal, where a text of whitespace alone is a layout gap.
 
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedBranchFallbackFn`
 
@@ -2361,7 +2362,7 @@ does with its payload (`renderStatements`).
 
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedLeafFn`
 
-The render function of a pattern or token kind (`LeafFunctionInput`), which reads
+The render function of a pattern kind (`LeafFunctionInput`), which reads
 the leaf's text through its fields trait. The leaf's own `Render` calls the function, so
 the native node and a record's view of it render through one body.
 
