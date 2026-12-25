@@ -664,9 +664,6 @@ function _resolve_token_repetition_pattern_text(v: unknown, where: string): any 
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildTokenRepetitionPatternText(v as never);
 		case 'object':
@@ -1135,9 +1132,7 @@ function _resolve5(v: unknown, where: string): any {
 				case TSKindId.SelfModule:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case 'self':
@@ -1239,9 +1234,7 @@ function _resolve_declaration_statement(v: unknown, where: string): any {
 				case TSKindId.EmptyStatement:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case ';':
@@ -1293,9 +1286,6 @@ function _resolve_identifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 		case 'object':
@@ -1444,9 +1434,7 @@ function _resolve6(v: unknown, where: string): any {
 				case TSKindId.NeverType:
 					return F.place12(v);
 			}
-			return F.place12(_number(v, where));
-		case 'bigint':
-			return F.place12(_number(v, where));
+			break;
 		case 'object':
 			if (Array.isArray(v)) return coerceToFieldDeclarationList(v as never);
 			if ('$type' in v) {
@@ -1556,9 +1544,7 @@ function _resolve_type(v: unknown, where: string): any {
 				case TSKindId.NeverType:
 					return v;
 			}
-			return F.placeType(_number(v, where));
-		case 'bigint':
-			return F.placeType(_number(v, where));
+			break;
 		case 'string':
 			switch (v) {
 				case '!':
@@ -1633,9 +1619,7 @@ function _resolve7(v: unknown, where: string): any {
 				case TSKindId.Self:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case 'self':
@@ -1767,9 +1751,6 @@ function _resolve8(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place17(v);
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return F.place17(_number(v, where));
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToImplItemPositiveClause(v as never);
 			break;
@@ -1908,9 +1889,7 @@ function _resolve9(v: unknown, where: string): any {
 				case TSKindId.NeverType:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case '!':
@@ -1956,9 +1935,6 @@ function _resolve10(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -2000,9 +1976,7 @@ function _resolve11(v: unknown, where: string): any {
 				case TSKindId.NeverType:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case '!':
@@ -2190,9 +2164,7 @@ function _resolve13(v: unknown, where: string): any {
 				case TSKindId.SelfModule:
 					return v;
 			}
-			return F.place23(_number(v, where));
-		case 'bigint':
-			return F.place23(_number(v, where));
+			break;
 		case 'string':
 			switch (v) {
 				case 'self':
@@ -2230,9 +2202,7 @@ function _resolve14(v: unknown, where: string): any {
 				case TSKindId.SelfModule:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case 'self':
@@ -2369,9 +2339,7 @@ function _resolve15(v: unknown, where: string): any {
 				case TSKindId.NeverType:
 					return F.place27(v);
 			}
-			return F.place27(_number(v, where));
-		case 'bigint':
-			return F.place27(_number(v, where));
+			break;
 		case 'string':
 			switch (v) {
 				case '!':
@@ -2498,9 +2466,7 @@ function _resolve16(v: unknown, where: string): any {
 				case TSKindId.SelfModule:
 					return F.place28(v);
 			}
-			return F.place28(_number(v, where));
-		case 'bigint':
-			return F.place28(_number(v, where));
+			break;
 		case 'string':
 			switch (v) {
 				case 'crate':
@@ -2525,9 +2491,6 @@ function _resolve_identifier1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildIdentifier(_word(v, refusedWords4, where) as never);
 		case 'object':
@@ -2589,9 +2552,6 @@ function _resolve17(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -2656,9 +2616,6 @@ function _resolve18(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -2925,9 +2882,6 @@ function _resolve19(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -3318,9 +3272,6 @@ function _resolve24(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -3622,9 +3573,6 @@ function _resolve29(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -3683,9 +3631,6 @@ function _resolve30(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -3965,9 +3910,6 @@ function _resolve_string_open(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildStringOpen(v as never);
 		case 'object':
@@ -3985,9 +3927,6 @@ function _resolve34(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			if (F._leafRe_buildStringContent.test(v)) return F.buildStringContent(v as never);
 			break;
@@ -4027,9 +3966,6 @@ function _resolve_raw_string_literal_content(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildRawStringLiteralContent(v as never);
 		case 'object':
@@ -4068,9 +4004,6 @@ function _resolve35(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			if (F._leafRe_buildLineCommentRegular.test(v)) return F.buildLineCommentRegular(v as never);
 			if (F._leafRe_buildLineCommentExtraSlashes.test(v)) return F.buildLineCommentExtraSlashes(v as never);
@@ -4094,9 +4027,6 @@ function _resolve36(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			if (F._leafRe_buildBlockCommentRegular.test(v)) return F.buildBlockCommentRegular(v as never);
 			break;
@@ -4115,9 +4045,6 @@ function _resolve37(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return v;
 	}
@@ -4191,9 +4118,6 @@ function _resolve_where_predicate(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -4209,9 +4133,6 @@ function _resolve38(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place73(v);
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return F.place73(_number(v, where));
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToTypeParameter({ name: v } as never);
 			break;
@@ -4254,9 +4175,7 @@ function _resolve39(v: unknown, where: string): any {
 				case TSKindId.NeverType:
 					return v;
 			}
-			return F.place67(_number(v, where));
-		case 'bigint':
-			return F.place67(_number(v, where));
+			break;
 		case 'string':
 			switch (v) {
 				case '_':
@@ -4283,9 +4202,6 @@ function _resolve40(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			return coerceToLifetime(v as never);
@@ -4407,9 +4323,7 @@ function _resolve43(v: unknown, where: string): any {
 				case TSKindId.RemainingFieldPattern:
 					return v;
 			}
-			return F.place59(_number(v, where));
-		case 'bigint':
-			return F.place59(_number(v, where));
+			break;
 		case 'string':
 			switch (v) {
 				case '..':
@@ -4455,9 +4369,7 @@ function _resolve44(v: unknown, where: string): any {
 				case TSKindId.NeverType:
 					return F.place60(v);
 			}
-			return F.place60(_number(v, where));
-		case 'bigint':
-			return F.place60(_number(v, where));
+			break;
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -4610,9 +4522,6 @@ function _resolve47(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -4638,9 +4547,7 @@ function _resolve48(v: unknown, where: string): any {
 				case TSKindId.SelfModule:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case 'self':
@@ -4760,9 +4667,6 @@ function _resolve50(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -4782,9 +4686,6 @@ function _resolve_doc_comment(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildDocComment(v as never);
 		case 'object':
@@ -4802,9 +4703,6 @@ function _resolve_block_comment_content(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildBlockCommentContent(v as never);
 		case 'object':
@@ -5130,9 +5028,6 @@ function _resolve55(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -5148,9 +5043,6 @@ function _resolve56(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place69(v);
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return F.place69(_number(v, where));
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -5279,9 +5171,7 @@ function _resolve58(v: unknown, where: string): any {
 				case TSKindId.EmptyStatement:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case ';':
@@ -5308,9 +5198,7 @@ function _resolve59(v: unknown, where: string): any {
 				case TSKindId.EmptyStatement:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case ';':
@@ -5332,9 +5220,6 @@ function _resolve60(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -5596,9 +5481,7 @@ function _resolve62(v: unknown, where: string): any {
 				case TSKindId.SelfModule:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case 'self':
@@ -5634,9 +5517,7 @@ function _resolve63(v: unknown, where: string): any {
 				case TSKindId.Super:
 					return v;
 			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
+			break;
 		case 'string':
 			switch (v) {
 				case 'super':

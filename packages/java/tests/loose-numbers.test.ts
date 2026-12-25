@@ -15,4 +15,11 @@ describe.each(engines)('a number given to a loose builder ($nodeStorage storage)
 		// @ts-expect-error a negative number is a unary minus applied to a positive literal
 		expect(() => build.returnStatement(-1)).toThrow(RangeError);
 	});
+
+	it('is refused where no kind of the slot holds a number', () => {
+		// @ts-expect-error a class body holds declarations
+		expect(() => build.classBody(0)).toThrow(/^ClassBody\.classBodyDeclarations: takes .*, not 0$/);
+		// @ts-expect-error whatever the number
+		expect(() => build.classBody(1)).toThrow(/^ClassBody\.classBodyDeclarations: takes .*, not 1$/);
+	});
 });

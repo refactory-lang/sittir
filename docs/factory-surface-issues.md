@@ -296,10 +296,10 @@ The printer decides each spelling from stamped facts (`node-model.json5`:
 supertypes' `subtypes`), never by re-walking the grammar.
 
 Rule 1's "matched by the leaf's own pattern" is what the runtime
-implements: each pattern leaf's anchored regex is stamped into the emitted
-`_leafRegistry`, and `_resolveLeafString` tests a bare string against it
-before resolving, so a string never lands on the first pattern kind in the
-slot's leaf order by default.
+implements: a slot's function tests a bare string against the anchored regex
+of each pattern leaf the slot takes, in the lexer's order, before it builds
+one, so a string never lands on the first pattern kind in the slot's leaf
+order by default.
 
 What the three loose rebuilds measure today (rust `dogfood-rust.rs`, typescript
 `format.ts`, python `python-4space.py`): all three render, re-parse to the

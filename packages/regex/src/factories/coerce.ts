@@ -69,9 +69,6 @@ function _resolve0(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -147,9 +144,6 @@ function _resolve1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -204,9 +198,6 @@ function _resolve3(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place3(v);
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return F.place3(_number(v, where));
 		case 'string':
 			if (F._leafRe_buildClassCharacter.test(v)) return F.buildClassCharacter(v as never);
 			if (F._leafRe_buildControlEscape.test(v)) return F.buildControlEscape(v as never);
@@ -233,9 +224,6 @@ function _resolve_posix_class_name(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildPosixClassName(v as never);
 		case 'object':
@@ -258,9 +246,7 @@ function _resolve4(v: unknown, where: string): any {
 				case TSKindId.Dash:
 					return v;
 			}
-			return F.place4(_number(v, where));
-		case 'bigint':
-			return F.place4(_number(v, where));
+			break;
 		case 'boolean':
 			return coerceToCharacterClassEscape(v as never);
 		case 'string':
@@ -303,9 +289,6 @@ function _resolve_group_name(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildGroupName(v as never);
 		case 'object':
@@ -347,9 +330,6 @@ function _resolve7(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'boolean':
 			return coerceToCharacterClassEscapeArm(v as never);
 		case 'string':
@@ -394,9 +374,6 @@ function _resolve_unicode_property_value(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildUnicodePropertyValue(v as never);
 		case 'object':
@@ -414,9 +391,6 @@ function _resolve8(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return v;
 	}
@@ -436,9 +410,7 @@ function _resolve9(v: unknown, where: string): any {
 				case TSKindId.StartAssertion:
 					return v;
 			}
-			return F.place6(_number(v, where));
-		case 'bigint':
-			return F.place6(_number(v, where));
+			break;
 		case 'string':
 			switch (v) {
 				case '.':
@@ -478,9 +450,6 @@ function _resolve10(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -538,9 +507,6 @@ function _resolve_character_class_escape_text2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildCharacterClassEscapeText2(v as never);
 		case 'object':
@@ -579,9 +545,6 @@ function _resolve_unicode_property_name(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildUnicodePropertyName(v as never);
 		case 'object':
@@ -599,9 +562,6 @@ function _resolve_flags(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
 		case 'string':
 			return F.buildFlags(v as never);
 		case 'object':

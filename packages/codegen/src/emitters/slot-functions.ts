@@ -136,7 +136,8 @@ export class SlotFunctions {
 		const onlyBranch = arms.branchKinds.length === 1 ? arms.branchKinds[0]! : undefined;
 		const target = onlyBranch ?? (arms.defaultArm !== undefined && arms.branchKinds.includes(arms.defaultArm) ? arms.defaultArm : undefined);
 		const elsewhere: ScalarResult = kinds.length === 1 && branch === undefined ? 'refused' : (this.#callOf(target) ?? 'refused');
-		const number: ScalarResult = branch !== undefined ? elsewhere : this.#numbers.length > 0 ? 'literal' : elsewhere;
+		const taken = new Set([...kinds, ...placements.map(({ kind }) => kind)]);
+		const number: ScalarResult = branch !== undefined || this.#numbers.length === 0 ? elsewhere : this.#numbers.some(([kind]) => taken.has(kind)) ? 'literal' : 'refused';
 		const boolean: ScalarResult = branch !== undefined || this.#booleans === undefined ? elsewhere : this.#booleanIds.some((id) => ids.includes(id)) ? 'kindId' : 'refused';
 		const { fixed, patterns, text } = this.#textsOf(slot, arms, { spelled, refusedMembers, words, enumOnly });
 		return this.#shared(slot, {
@@ -153,7 +154,7 @@ export class SlotFunctions {
 			fixed,
 			patterns,
 			text,
-			...this.#taggedOf(new Set([...kinds, ...placements.map(({ kind }) => kind)]), words),
+			...this.#taggedOf(taken, words),
 			...(onlyBranch === undefined || this.#coercerOf(onlyBranch) === undefined ? {} : { config: this.#taggedResult(onlyBranch, undefined) }),
 			...this.#listOf(target),
 			takes: kinds.length > 0 && !enumOnly ? slotKindNames(slot).join(', ') : members.length > 0 ? `one of ${members.map((member) => (spelled.length > 0 ? asciiJson(member.text) : member.discriminant.replace(/^TSKindId\b/, 'kinds'))).join(', ')}` : 'text'
