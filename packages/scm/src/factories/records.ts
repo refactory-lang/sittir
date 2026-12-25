@@ -816,8 +816,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		64: 5
 	}),
 	places: Object.freeze({
-		1: [[2, false, '_content']],
-		12: [[2, false, '_content']],
+		1: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		12: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		33: [[2, true, '_definitions']],
 		39: [[2, false, '_name']],
 		40: [[2, false, '_string_content']],

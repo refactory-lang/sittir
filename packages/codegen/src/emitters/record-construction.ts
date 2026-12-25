@@ -142,7 +142,12 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 		return { tail, patchTail, slotTail, optionsTail, after: [] };
 	}
 	const setters = spec.setters ?? [];
-	const rows = [...placed.map(({ place, local }) => placeRow(place, local)), ...(sided ? [`['side', ${options.delimiter}, ${options.separator}]`] : [])];
+	const verbatim = recordVerbatimPlaceOf(spec.node, nodeMap);
+	const rows = [
+		...placed.map(({ place, local }) => placeRow(place, local)),
+		...(sided ? [`['side', ${options.delimiter}, ${options.separator}]`] : []),
+		...(verbatim === undefined ? [] : [placeRow(verbatim, '$verbatim')])
+	];
 	return {
 		tail,
 		patchTail: setters.length === 0 ? undefined : patchTail,

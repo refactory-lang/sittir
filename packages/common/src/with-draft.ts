@@ -18,7 +18,7 @@ import { Source } from './source.ts';
 import { SOURCE } from './source-stamp.ts';
 import { spelledMember } from './spelled.ts';
 import { storedNodeOf, StoredNode } from './stored-node.ts';
-import { storedSlotRead } from './stored-slot.ts';
+import { refusePartOfOpaque, storedSlotRead } from './stored-slot.ts';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
 import { isNode, isNodeValue, rebuilt, setSides, setSlots, sideRead, unitSideRead, withOptions, writeUnitSides, type SlotChange } from './utils.ts';
@@ -463,10 +463,16 @@ export class DraftEdit implements PartEdit {
 		if (this.#onlyOpened(item.cells.get(name))) return undefined;
 		const path = this.#path(item, name);
 		const { item: holder, slot } = path.at(-1)!;
-		const held = this.#cell(holder, slot);
+		const held = this.#readable(holder, slot, this.#cell(holder, slot));
 		if (held !== undefined) return this.#exposed(held, holder !== item);
 		const list = path.length === 1 ? undefined : this.#listAt(item, name);
 		return list === undefined ? undefined : this.#exposed(list, true);
+	}
+
+	#readable({ base, written }: DraftItem, slot: string, held: unknown): unknown {
+		if ((held !== undefined && held !== '') || base.form !== 'node' || written.has(slot) || base.stored.opaqueText === undefined) return held;
+		const { node } = base.stored;
+		return (node as unknown as Readonly<Record<string, () => unknown>>)[slot]!.call(node);
 	}
 
 	#assign(item: DraftItem, name: string, value: unknown): void {
@@ -1102,16 +1108,23 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#rewritten(node: AnyUntypedNode, item: DraftItem, changes: ReadonlyMap<string, unknown>, copied: boolean): unknown {
+		const stored = changes.size === 0 ? changes : this.#restaged(node, item, changes);
+		const made = storageOf(this.#handle).rewriting(node, () => rebuilt(node, this.#handle, () => this.#store(item, node, stored)), copied);
+		if (changes.size > 0) this.#kindOf(item.kind)!.check?.(made as never, this.#handle);
+		return made;
+	}
+
+	#restaged(node: AnyUntypedNode, item: DraftItem, changes: ReadonlyMap<string, unknown>): ReadonlyMap<string, unknown> {
 		const { kind } = item;
-		const { texts = [], counts = [], branch, check } = this.#kindOf(kind)!;
+		const given = new Set(Array.from(changes.keys(), (slot) => this.#keyOf(kind, slot)));
+		refusePartOfOpaque(node, (key) => given.has(key));
+		const { texts = [], counts = [], branch } = this.#kindOf(kind)!;
 		const joined = branch?.slots.some((slot) => changes.has(slot)) === true ? branch.slots : [];
 		const unchanged = [...texts, ...counts, ...joined].filter((slot) => !changes.has(slot));
 		const staged = this.#staged(kind, this.#keyed(kind, [...unchanged.map((slot) => [slot, this.#made(this.#cell(item, slot))] as const), ...changes]));
 		const stored = new Map(Array.from(new Set([...changes.keys(), ...joined]), (slot) => [slot, this.#settledSlot(staged[this.#keyOf(kind, slot)])] as const));
 		this.#refuseUnfilled(item, this.#keyed(kind, stored));
-		const made = storageOf(this.#handle).rewriting(node, () => rebuilt(node, this.#handle, () => this.#store(item, node, stored)), copied);
-		check?.(made as never, this.#handle);
-		return made;
+		return stored;
 	}
 
 	#refuseUnfilled(item: DraftItem, stored: Slots): void {
@@ -1130,7 +1143,7 @@ export class DraftEdit implements PartEdit {
 
 	#store(item: DraftItem, node: AnyUntypedNode, stored: ReadonlyMap<string, unknown>): object {
 		const { kind } = item;
-		if (this.#handle.arena !== undefined) this.#handle.verifyStored?.(kind, { ...this.#storedSlots(item), ...this.#keyed(kind, stored) });
+		if (stored.size > 0 && this.#handle.arena !== undefined) this.#handle.verifyStored?.(kind, { ...this.#storedSlots(item), ...this.#keyed(kind, stored) });
 		const settings: Record<string, unknown> = {};
 		const changes: SlotChange[] = [];
 		for (const [accessor, value] of stored) {

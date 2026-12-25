@@ -10037,37 +10037,51 @@ export const builtViews: BuiltViews = Object.freeze({
 	places: Object.freeze({
 		170: [
 			[2, false, '_content'],
-			[3, false, '_content3']
+			[3, false, '_content3'],
+			[4, false, '$verbatim']
 		],
-		195: [[2, false, '_content']],
+		195: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		200: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
 			[6, false, '_exponent'],
-			[7, false, '_content']
+			[7, false, '_content'],
+			[8, false, '$verbatim']
 		],
 		201: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
-			[6, false, '_content']
+			[6, false, '_content'],
+			[7, false, '$verbatim']
 		],
 		202: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
-			[6, false, '_content']
+			[6, false, '_content'],
+			[7, false, '$verbatim']
 		],
 		203: [
 			[2, false, '_integer'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
-		208: [[2, false, '_content']],
-		209: [[2, false, '_content']],
+		208: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		209: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		253: [
 			[2, false, '_shebang_directive'],
 			[3, true, '_top_level_items']

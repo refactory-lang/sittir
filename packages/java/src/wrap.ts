@@ -28,6 +28,7 @@ import {
 	ownerElements,
 	ownerView,
 	positionWords,
+	readInterior,
 	receiverOf,
 	recordDelimiter,
 	recordFlag,
@@ -94,10 +95,10 @@ function viewProgram(data: RecordPosition, tree: TreeHandle): T.Program.Parsed {
 }
 
 function viewOctalIntegerLiteral$prefix(this: RecordHandle) {
-	return viewSlot<'0o' | '0O' | '0'>(this, 2);
+	return readInterior(this, 'prefix', viewSlot<'0o' | '0O' | '0'>(this, 2));
 }
 function viewOctalIntegerLiteral$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewOctalIntegerLiteral$suffix(this: RecordHandle) {
 	return viewSlot<'l' | 'L' | undefined>(this, 4);
@@ -135,10 +136,10 @@ function viewOctalIntegerLiteral(data: RecordPosition, tree: TreeHandle): T.Octa
 }
 
 function viewBinaryIntegerLiteral$prefix(this: RecordHandle) {
-	return viewSlot<'0b' | '0B'>(this, 2);
+	return readInterior(this, 'prefix', viewSlot<'0b' | '0B'>(this, 2));
 }
 function viewBinaryIntegerLiteral$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewBinaryIntegerLiteral$suffix(this: RecordHandle) {
 	return viewSlot<'l' | 'L' | undefined>(this, 4);
@@ -176,7 +177,7 @@ function viewBinaryIntegerLiteral(data: RecordPosition, tree: TreeHandle): T.Bin
 }
 
 function viewCharacterLiteral$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewCharacterLiteral(data: RecordPosition, tree: TreeHandle): T.CharacterLiteral.Parsed {
 	const node = {
@@ -271,7 +272,7 @@ function viewMultilineStringLiteralArm1(data: RecordPosition, tree: TreeHandle):
 }
 
 function viewEscapeSequenceText$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceText(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceText.Parsed {
 	const node = {
@@ -5174,7 +5175,7 @@ function viewCompactConstructorDeclaration(
 }
 
 function viewLineComment$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewLineComment(data: RecordPosition, tree: TreeHandle): T.LineComment.Parsed {
 	const node = {
@@ -5206,7 +5207,7 @@ function viewLineComment(data: RecordPosition, tree: TreeHandle): T.LineComment.
 }
 
 function viewBlockComment$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewBlockComment(data: RecordPosition, tree: TreeHandle): T.BlockComment.Parsed {
 	const node = {
@@ -5238,10 +5239,10 @@ function viewBlockComment(data: RecordPosition, tree: TreeHandle): T.BlockCommen
 }
 
 function viewDecimalFloatingPointLiteralArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewDecimalFloatingPointLiteralArm1$content2(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content2', viewSlot<string>(this, 3));
 }
 function viewDecimalFloatingPointLiteralArm1(
 	data: RecordPosition,
@@ -5278,7 +5279,7 @@ function viewDecimalFloatingPointLiteralArm1(
 }
 
 function viewDecimalFloatingPointLiteralArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewDecimalFloatingPointLiteralArm2(
 	data: RecordPosition,
@@ -5314,13 +5315,13 @@ function viewDecimalFloatingPointLiteralArm2(
 }
 
 function viewDecimalFloatingPointLiteralArm3Arm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewDecimalFloatingPointLiteralArm3Arm1$suffix(this: RecordHandle) {
 	return viewSlot<'-' | '+' | undefined>(this, 3);
 }
 function viewDecimalFloatingPointLiteralArm3Arm1$content2(this: RecordHandle) {
-	return viewSlot<string>(this, 4);
+	return readInterior(this, 'content2', viewSlot<string>(this, 4));
 }
 function viewDecimalFloatingPointLiteralArm3Arm1(
 	data: RecordPosition,
@@ -5358,13 +5359,13 @@ function viewDecimalFloatingPointLiteralArm3Arm1(
 }
 
 function viewDecimalFloatingPointLiteralArm3Arm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewDecimalFloatingPointLiteralArm3Arm2$suffix(this: RecordHandle) {
 	return viewSlot<'-' | '+' | undefined>(this, 3);
 }
 function viewDecimalFloatingPointLiteralArm3Arm2$content2(this: RecordHandle) {
-	return viewSlot<string>(this, 4);
+	return readInterior(this, 'content2', viewSlot<string>(this, 4));
 }
 function viewDecimalFloatingPointLiteralArm3Arm2(
 	data: RecordPosition,
@@ -5402,13 +5403,13 @@ function viewDecimalFloatingPointLiteralArm3Arm2(
 }
 
 function viewHexFloatingPointLiteralArm2$prefix(this: RecordHandle) {
-	return viewSlot<'0x' | '0X'>(this, 2);
+	return readInterior(this, 'prefix', viewSlot<'0x' | '0X'>(this, 2));
 }
 function viewHexFloatingPointLiteralArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewHexFloatingPointLiteralArm2$content3(this: RecordHandle) {
-	return viewSlot<string>(this, 4);
+	return readInterior(this, 'content3', viewSlot<string>(this, 4));
 }
 function viewHexFloatingPointLiteralArm2(data: RecordPosition, tree: TreeHandle): T.HexFloatingPointLiteralArm2.Parsed {
 	const node = {
@@ -5443,7 +5444,7 @@ function viewHexFloatingPointLiteralArm2(data: RecordPosition, tree: TreeHandle)
 }
 
 function viewEscapeSequenceArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceArm1(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm1.Parsed {
 	const node = {
@@ -5476,7 +5477,7 @@ function viewEscapeSequenceArm1(data: RecordPosition, tree: TreeHandle): T.Escap
 }
 
 function viewEscapeSequenceArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceArm2(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm2.Parsed {
 	const node = {
@@ -5509,7 +5510,7 @@ function viewEscapeSequenceArm2(data: RecordPosition, tree: TreeHandle): T.Escap
 }
 
 function viewEscapeSequenceArm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceArm3(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm3.Parsed {
 	const node = {
@@ -5542,7 +5543,7 @@ function viewEscapeSequenceArm3(data: RecordPosition, tree: TreeHandle): T.Escap
 }
 
 function viewEscapeSequenceArm4$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceArm4(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm4.Parsed {
 	const node = {
@@ -5575,7 +5576,7 @@ function viewEscapeSequenceArm4(data: RecordPosition, tree: TreeHandle): T.Escap
 }
 
 function viewEscapeSequenceArm5$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceArm5(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm5.Parsed {
 	const node = {

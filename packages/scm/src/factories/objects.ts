@@ -23,6 +23,7 @@ import {
 	objectSlot,
 	objectSlots,
 	objectHop,
+	readInterior,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -124,7 +125,7 @@ export function buildEscapeSequence(input: string, affix: boolean = true): T.Esc
 }
 
 function objectEscapeSequence$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequence$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -499,7 +500,7 @@ export function buildComment(input: string, affix: boolean = true): T.Comment.Bo
 }
 
 function objectComment$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectComment$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {

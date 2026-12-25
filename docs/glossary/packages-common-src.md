@@ -516,7 +516,7 @@ The kind membership table a `'runtime'` engine's structure verifier reads, with 
 
 ### `packages/common/src/verify-structure.ts::verifyStructure`
 
-`verifyStructure(value, table, seen)` checks a built node against the facts its generated types prove: each kind's row in the language's structure table (`StructureRow`). Each node's row is checked by `checkRow`: a required slot holds a value (`Missing required slot '<slot>' on <kind>`), a non-empty list holds an item (`<label>: requires at least one element`, an absent list included), a `final` list ends with a node of its last kind (`checkFinal`), and a node-only slot holds no bare text, through `rejectBareText` so the message is the builder's, no non-node value (`rejectNonNode`), and no node of a kind the slot does not admit (`rejectForeignKind`). A `runtime` engine therefore refuses a node of a kind the slot does not admit, with the strict factory's message. Booleans, kind ids and texts go through `requireScalar`. It walks depth-first through every slot value that is an object or an array, so a node is checked wherever it sits. It checks the node it is given whatever wrote it, and below it only the nodes a builder wrote: those whose source stamp is `Source.Factory` (`sourceOf`), and those a `$with` rebuild returned (`isRebuilt`), since a rebuild of a read node writes its slots but keeps its read provenance, from whichever engine ran it. A coordinate or an untouched read node it holds is the reader's shape, checked when it was read. A node of an arena, built or parsed, is skipped too (`isArenaNode`): a built record's builder checked its values as it wrote them. A node joins `seen` after it and everything under it pass, so one engine's per-engine set walks each built node once, and a refused node is refused again on the next walk. An engine in `verifyStructure: 'runtime'` mode runs it on the result of each top-level build and rebuild; in the default mode nothing calls it, and the native decode refuses a malformed node at render.
+`verifyStructure(value, table, seen)` checks a built node against the facts its generated types prove: each kind's row in the language's structure table (`StructureRow`). Each node's row is checked by `checkRow`: a required slot holds a value (`Missing required slot '<slot>' on <kind>`), a non-empty list holds an item (`<label>: requires at least one element`, an absent list included), a `final` list ends with a node of its last kind (`checkFinal`), and a node-only slot holds no bare text, through `rejectBareText` so the message is the builder's, no non-node value (`rejectNonNode`), and no node of a kind the slot does not admit (`rejectForeignKind`). A `runtime` engine therefore refuses a node of a kind the slot does not admit, with the strict factory's message. Booleans, kind ids and texts go through `requireScalar`. The row of an opaque token is not checked, since it has a text in place of slots. It walks depth-first through every slot value that is an object or an array, so a node is checked wherever it sits. It checks the node it is given whatever wrote it, and below it only the nodes a builder wrote: those whose source stamp is `Source.Factory` (`sourceOf`), and those a `$with` rebuild returned (`isRebuilt`), since a rebuild of a read node writes its slots but keeps its read provenance, from whichever engine ran it. A coordinate or an untouched read node it holds is the reader's shape, checked when it was read. A node of an arena, built or parsed, is skipped too (`isArenaNode`): a built record's builder checked its values as it wrote them. A node joins `seen` after it and everything under it pass, so one engine's per-engine set walks each built node once, and a refused node is refused again on the next walk. An engine in `verifyStructure: 'runtime'` mode runs it on the result of each top-level build and rebuild; in the default mode nothing calls it, and the native decode refuses a malformed node at render.
 
 ### `packages/common/src/verify-structure.ts::checkInput`
 
@@ -963,7 +963,7 @@ No native code is asked. A parsed node's slots are read as any node's: from its 
 
 ### `packages/common/src/utils.ts::storesNothingIn`
 
-Whether a node stores nothing that owns sides in the slots `region` names, or in every `_`-keyed slot when it names none. A slot owns sides when it holds a node, a coordinate, text or a presence (any value other than `null`/`undefined`), or a unit whose kind id is in `namedUnits`. Every unit counts when no `namedUnits` is given. A list owns sides when any item does. It is `isEmptyNode`'s rule, exported so the corpus test classifies each node by its slots apart from the guard it holds to that rule.
+Whether a node stores nothing that owns sides in the slots `region` names, or in every `_`-keyed slot when it names none. A slot owns sides when it holds a node, a coordinate, text or a presence (any value other than `null`/`undefined`), or a unit whose kind id is in `namedUnits`. Every unit counts when no `namedUnits` is given. A list owns sides when any item does. An opaque token is never empty: its text stands for what its slots would hold. It is `isEmptyNode`'s rule, exported so the corpus test classifies each node by its slots apart from the guard it holds to that rule.
 
 ### `packages/common/src/node-data.ts::sideOf`
 
@@ -1079,7 +1079,7 @@ The kind test with no language check: whether the value's kind (`kindOf`) is in 
 
 ### `packages/common/src/language.ts::slotHolds`
 
-Whether a slot holds what the guard of a form asks for (`holds`), for a guard that tells a form by what a slot holds (`is.expressionStatement.withSemi`). It asks `holds` of what the accessor `slot` gives, and where that accessor goes on through a wrapper, of the slot's own value under the key `stored` too (`storedSlotRead`). The generated `_at` calls it once the guard of the holder's kind has held.
+Whether a slot holds what the guard of a form asks for (`holds`), for a guard that tells a form by what a slot holds (`is.expressionStatement.withSemi`). It asks `holds` of what the accessor `slot` gives, and where that accessor goes on through a wrapper, of the slot's own value under the key `stored` too (`storedSlotRead`). An opaque token's slots hold nothing it could ask for. The generated `_at` calls it once the guard of the holder's kind has held.
 
 A part of a draft has a property where a node has an accessor, so its answer follows what the callback has changed so far; the slot's own value comes from the edit (`PartEdit`).
 
@@ -1791,6 +1791,10 @@ Whether a place row is a cell's (`CellPlace`): three long, with a numeric word a
 
 Whether a place row (`BuiltPlaceRow`) is a flag's: its word, its bit and its slot's storage key. A side row and a cell row have three members too, so a flag row is told apart by its numeric bit, never by its length. A flag's sides are kept at the site its word and bit name, the bit standing where a unit's item does, so the arena's one lookup between a slot's key and its site (`Arena::#slotSite`, and `Arena::#sitePlace` the other way) serves units and flags alike; `setSlot` and a copy's carry (`Arena::#carryPlace`) set the bit through it.
 
+### `packages/common/src/built-arena.ts::isVerbatimPlace`
+
+Whether a place row is that of a token interior's whole text (`$verbatim`), the last row of its kind. It belongs to no slot, so no setter names it. A copy of a record copies it with the others, and a change of the token's slots clears it (`setSlots`).
+
 ### `packages/common/src/built-arena.ts::grantBuilderBytes`
 
 Gives `records` the writable view of a builder's string chunk (`arenaBytes`), kept in a map private to this module and keyed by the records object itself, and answers `records`. Only the `Arena` constructor reads the grant, so the arena made with those records holds the only writable view of a builder's text, and its encoder (`TextEncoder.encodeInto`) is the only writer: a builder's entry is UTF-8 by construction, and neither side checks it. Native still reads any byte it holds without undefined behaviour, a sequence that is not UTF-8 read as U+FFFD (`readEntryText`). `arenaRecordsOf` grants the view it bound privately when the engine was made; the view is on no public member of the engine, of `ArenaRecords` or of the arena (`Arena.chunks` answers words alone). The raw addon's `arenaBytes` stays callable by anything holding the addon, which tests that write bytes directly use.
@@ -2247,7 +2251,23 @@ Spells a number in a builder's decimal parts, scientific or not, or returns `und
 
 ### `packages/common/src/stored-slot.ts::storedSlotRead`
 
-The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else the view of what an object node stores under `storage` (`objectSlot`, `objectSlots`), and `undefined` when it stores none. `many` picks the list read; it defaults to whether the stored value is an array. `view` shows the stored data: the caller's module gives it, else the node's engine does, and a node with neither is refused (`NO_ENGINE`). The portable reader and the classifier read claimed wrappers through it.
+The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else the view of what an object node stores under `storage` (`objectSlot`, `objectSlots`), and `undefined` when it stores none, as an opaque token does. `many` picks the list read; it defaults to whether the stored value is an array. `view` shows the stored data: the caller's module gives it, else the node's engine does, and a node with neither is refused (`NO_ENGINE`). The portable reader and the classifier read claimed wrappers through it.
+
+### `packages/common/src/stored-slot.ts::opaqueText`
+
+The exact text of an opaque token (`$verbatim`), and `undefined` for any other node. A token is opaque when the scanner accepts a text that no form of its kind spells, such as Python's `bf"`: what it says is known, its slots are not. Whoever lists, counts or tests a node's slots passes it over.
+
+### `packages/common/src/stored-slot.ts::readInterior`
+
+The value a required slot of a token interior holds, as the generated accessor found it. On an opaque token an absent or empty value is refused, naming the kind, the slot and the token's text: the slot's type admits no `undefined`, and an empty text would be made up. Only an absent or empty value asks for the text, so a token with slots pays for two comparisons. The generated views call it for the required slots of kinds with a token interior; an optional slot of an opaque token answers `undefined`.
+
+### `packages/common/src/stored-slot.ts::slotTablesOf`
+
+The engine handle whose tables describe a node's slots: the one an object view carries, or the one of the tree a record lies in.
+
+### `packages/common/src/stored-slot.ts::refusePartOfOpaque`
+
+Refuses a change of some of an opaque token's slots before anything is copied. The other slots aren't known, so the result would lose what the text holds of them. A change that gives every slot of the kind passes, and replaces the text. `given` says which storage keys the change gives. Each way to change a node asks it: `setSlots`, a draft before it stages the slots of an item, and `builtInputs`, through which a verifying engine's setter builds the node again.
 
 ### `packages/common/src/hoist-read.ts::HoistHop`
 
@@ -2271,7 +2291,7 @@ A node's slot by accessor: the native read when the tree registered one, else th
 
 ### `packages/common/src/record-view.ts::slotItems`
 
-The items a node's slot holds, read through its accessor: the accessor's value, called when it is a method, as an array (a single item wrapped, an absent one empty). The query facet's slot views read slots through it, and the portable reads of a slot whose accessor decides its value (`accessedValues`).
+The items a node's slot holds, read through its accessor: the accessor's value, called when it is a method, as an array (a single item wrapped, an absent one and any slot of an opaque token empty). The query facet's slot views read slots through it, and the portable reads of a slot whose accessor decides its value (`accessedValues`).
 
 ### `packages/common/src/record-view.ts::recordCount`
 
@@ -2321,7 +2341,7 @@ The element a list item builds. A config object of the element's group (`isGroup
 
 ### `packages/common/src/utils.ts::hasSlot`
 
-The runtime of a node's `$has(name)`: whether the slot `name` holds a value, answered by calling the node's own getter and testing the result against `undefined`. It reads no stored property, so a node held as an object and a view over an arena chunk answer alike. The guard is exact only for a name the type declares as deciding the shape (a branch's required slot, a flattened group's seat or its one required key); for any other name it is a plain presence test. It is a node member, not data (`MEMBER_KEYS`), so a copy of a node's data never carries it.
+The runtime of a node's `$has(name)`: whether the slot `name` holds a value, answered by calling the node's own getter and testing the result against `undefined`. An opaque token holds none. It reads no stored property, so a node held as an object and a view over an arena chunk answer alike. The guard is exact only for a name the type declares as deciding the shape (a branch's required slot, a flattened group's seat or its one required key); for any other name it is a plain presence test. It is a node member, not data (`MEMBER_KEYS`), so a copy of a node's data never carries it.
 
 ### `packages/common/src/utils.ts::objectRender`
 
@@ -3374,6 +3394,10 @@ What an edit stores for the node when it leaves it as it is. Without `copies` th
 
 The value of a single-valued slot: a child as a `StoredNode`, or the kind id, text, count or flag stored.
 
+### `packages/common/src/stored-node.ts::StoredNode::opaqueText`
+
+The exact text of an opaque token, asked for without making a view of a record: the place of that text comes last among its kind's (`isVerbatimPlace`).
+
 ### `packages/common/src/stored-node.ts::StoredNode::length`
 
 How many items a slot holds.
@@ -3638,7 +3662,7 @@ Runs `publish`, which makes what an `$update` puts in the place of the tree of `
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::setSlots`
 
-`utils.ts::setSlots` in object storage: new data with the changed slots placed and the rest carried from `source`. A `$with` copies what it carries, parsed or built, so the two nodes share nothing; an `$update`, and a draft that changes a node it was given, keep it. A node made from a file's root takes over the gaps beside its inner entries as well (`flanksBeside`): an entry that did not parse is text, which tells nothing of where it stood.
+`utils.ts::setSlots` in object storage: new data with the changed slots placed and the rest carried from `source`. A `$with` copies what it carries, parsed or built, so the two nodes share nothing; an `$update`, and a draft that changes a node it was given, keep it. An opaque token's text is carried as long as no slot changes. A node made from a file's root takes over the gaps beside its inner entries as well (`flanksBeside`): an entry that did not parse is text, which tells nothing of where it stood.
 
 A value that is what the slot holds already counts as unchanged, and so does the member its text reads as (`memberIn`): a prefix spelled `UR` given `ur` stays `UR`. What is put into a slot brings its own comments and layout, and none of those of the node that stood there. A list whose items alone change stays the same list, so it keeps what stands beside it and between its brackets, its last separator too. The sides beside a list's units move with the items they stand next to.
 
@@ -3696,7 +3720,7 @@ A record with one slot replaced: the writer of the direct setters in arena stora
 
 ### `packages/common/src/utils.ts::setSlots`
 
-Replaces some slots of a node, given in the order of their places, and returns the new node, with the comments, layout and other slots of the one it came from: the one writer of a setter's and a draft's changes. In arena storage it is a copy of the record (`Arena::copy`), which has its cells already, so only the changed places are visited; in object storage `ObjectStorage::setSlots`. List options are written after the slots when given, else kept. For a list owner, `shown` is the change of the slot it keeps its list in, whose items its view shows as its own.
+Replaces some slots of a node, given in the order of their places, and returns the new node, with the comments, layout and other slots of the one it came from: the one writer of a setter's and a draft's changes. In arena storage it is a copy of the record (`Arena::copy`), which has its cells already, so only the changed places are visited; in object storage `ObjectStorage::setSlots`. An opaque token keeps its text as long as no slot changes; a change has to give all its slots (`refusePartOfOpaque`), and the text goes. List options are written after the slots when given, else kept. For a list owner, `shown` is the change of the slot it keeps its list in, whose items its view shows as its own.
 
 ### `packages/common/src/utils.ts::setListOptions`
 

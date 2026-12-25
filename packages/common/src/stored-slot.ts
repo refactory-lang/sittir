@@ -1,5 +1,5 @@
 import type { NodeCoordinate } from '@sittir/types';
-import { hydrateStored, liveTreeOf, NO_ENGINE, treeEngineHandle, type EngineHandle, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { engineOf, hydrateStored, liveTreeOf, NO_ENGINE, treeEngineHandle, type EngineHandle, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { HANDLE, INPUT, isObjectNode, isRecordPosition, resolveRoot, type Held, type ObjectLink } from './handle.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import type { NodeData } from './object-storage.ts';
@@ -134,14 +134,44 @@ export function hydrateWith(value: unknown, tree: TreeHandle, wrap: WrapNode, de
 	return wrap(value, tree);
 }
 
+export function opaqueText(node: object): string | undefined {
+	const text = (node as { readonly $verbatim?: unknown }).$verbatim;
+	return typeof text === 'string' ? text : undefined;
+}
+
+const notItsSlots = (node: object, text: string, accessor?: string): string => {
+	const { $type: kind } = node as { readonly $type: number };
+	return `${engineOf(node)?.trivia.kindName(kind) ?? String(kind)}${accessor === undefined ? '' : `.${accessor}`}: ${JSON.stringify(text)} is not made of this kind's slots`;
+};
+
+export function readInterior<T>(node: object, accessor: string, value: T): T {
+	if (value !== undefined && value !== '') return value;
+	const text = opaqueText(node);
+	if (text !== undefined) throw new TypeError(`${notItsSlots(node, text, accessor)}, so it holds none to read`);
+	return value;
+}
+
+export function slotTablesOf(node: object): TreeEngineHandle | undefined {
+	return isObjectNode(node) ? (node[HANDLE] as TreeEngineHandle | undefined) : isRecordPosition(node) ? treeEngineHandle(node.$tree) : undefined;
+}
+
+export function refusePartOfOpaque(node: object, given: (key: string) => boolean): void {
+	const text = opaqueText(node);
+	if (text === undefined) return;
+	const rows = slotTablesOf(node)?.querySlots[(node as { readonly $type: number }).$type] ?? [];
+	if (rows.every(([, , , key]) => given(key))) return;
+	throw new TypeError(`${notItsSlots(node, text)}, so a change gives all of them: ${rows.map(([accessor]) => accessor).join(', ')}`);
+}
+
 export function storedSlotRead(node: object, accessor: string, storage: string, many?: boolean, view?: ViewNode): unknown {
 	if (!isObjectNode(node)) {
 		const native = nativeSlotReader(node, accessor);
 		if (native !== undefined) return native.call(node);
-		return isRecordPosition(node) ? (node as unknown as Record<string, (() => unknown) | undefined>)[accessor]?.call(node) : (node as Members)[storage];
+		if (!isRecordPosition(node)) return (node as Members)[storage];
+		return opaqueText(node) === undefined ? (node as unknown as Record<string, (() => unknown) | undefined>)[accessor]?.call(node) : undefined;
 	}
 	const data = node[INPUT];
-	if (!(storage in data)) return undefined;
+	if (!(storage in data) || opaqueText(data) !== undefined) return undefined;
 	const viewed = view ?? (node[HANDLE] as TreeEngineHandle | undefined)?.view;
 	if (viewed === undefined) throw new Error(NO_ENGINE);
 	return (many ?? Array.isArray(data[storage])) ? objectSlots(node, storage, viewed) : objectList(node, storage, viewed);

@@ -30,6 +30,7 @@ import {
 	ownerElements,
 	ownerView,
 	positionWords,
+	readInterior,
 	receiverOf,
 	recordDelimiter,
 	recordLength,
@@ -3690,7 +3691,7 @@ function viewInterpretedStringLiteral(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewEscapeSequenceArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceArm1(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm1.Parsed {
 	const node = {
@@ -3723,7 +3724,7 @@ function viewEscapeSequenceArm1(data: RecordPosition, tree: TreeHandle): T.Escap
 }
 
 function viewEscapeSequenceArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceArm2(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm2.Parsed {
 	const node = {
@@ -3756,7 +3757,7 @@ function viewEscapeSequenceArm2(data: RecordPosition, tree: TreeHandle): T.Escap
 }
 
 function viewEscapeSequenceArm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceArm3(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm3.Parsed {
 	const node = {
@@ -3789,7 +3790,7 @@ function viewEscapeSequenceArm3(data: RecordPosition, tree: TreeHandle): T.Escap
 }
 
 function viewEscapeSequenceArm4$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceArm4(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm4.Parsed {
 	const node = {
@@ -3822,7 +3823,7 @@ function viewEscapeSequenceArm4(data: RecordPosition, tree: TreeHandle): T.Escap
 }
 
 function viewEscapeSequenceArm5$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceArm5(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm5.Parsed {
 	const node = {
@@ -3855,10 +3856,10 @@ function viewEscapeSequenceArm5(data: RecordPosition, tree: TreeHandle): T.Escap
 }
 
 function viewFloatLiteralArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewFloatLiteralArm1$content2(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content2', viewSlot<string>(this, 3));
 }
 function viewFloatLiteralArm1(data: RecordPosition, tree: TreeHandle): T.FloatLiteralArm1.Parsed {
 	const node = {
@@ -3892,7 +3893,7 @@ function viewFloatLiteralArm1(data: RecordPosition, tree: TreeHandle): T.FloatLi
 }
 
 function viewFloatLiteralArm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewFloatLiteralArm3(data: RecordPosition, tree: TreeHandle): T.FloatLiteralArm3.Parsed {
 	const node = {
@@ -3925,10 +3926,10 @@ function viewFloatLiteralArm3(data: RecordPosition, tree: TreeHandle): T.FloatLi
 }
 
 function viewFloatLiteralArm4Arm1$prefix(this: RecordHandle) {
-	return viewSlot<'x' | 'X'>(this, 2);
+	return readInterior(this, 'prefix', viewSlot<'x' | 'X'>(this, 2));
 }
 function viewFloatLiteralArm4Arm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewFloatLiteralArm4Arm1(data: RecordPosition, tree: TreeHandle): T.FloatLiteralArm4Arm1.Parsed {
 	const node = {
@@ -3962,10 +3963,10 @@ function viewFloatLiteralArm4Arm1(data: RecordPosition, tree: TreeHandle): T.Flo
 }
 
 function viewFloatLiteralArm4Arm2$prefix(this: RecordHandle) {
-	return viewSlot<'x' | 'X'>(this, 2);
+	return readInterior(this, 'prefix', viewSlot<'x' | 'X'>(this, 2));
 }
 function viewFloatLiteralArm4Arm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewFloatLiteralArm4Arm2(data: RecordPosition, tree: TreeHandle): T.FloatLiteralArm4Arm2.Parsed {
 	const node = {
@@ -3999,10 +4000,10 @@ function viewFloatLiteralArm4Arm2(data: RecordPosition, tree: TreeHandle): T.Flo
 }
 
 function viewFloatLiteralArm4Arm3$prefix(this: RecordHandle) {
-	return viewSlot<'x' | 'X'>(this, 2);
+	return readInterior(this, 'prefix', viewSlot<'x' | 'X'>(this, 2));
 }
 function viewFloatLiteralArm4Arm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewFloatLiteralArm4Arm3(data: RecordPosition, tree: TreeHandle): T.FloatLiteralArm4Arm3.Parsed {
 	const node = {
@@ -4036,7 +4037,7 @@ function viewFloatLiteralArm4Arm3(data: RecordPosition, tree: TreeHandle): T.Flo
 }
 
 function viewImaginaryLiteralArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm1(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm1.Parsed {
 	const node = {
@@ -4069,7 +4070,7 @@ function viewImaginaryLiteralArm1(data: RecordPosition, tree: TreeHandle): T.Ima
 }
 
 function viewImaginaryLiteralArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm2(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm2.Parsed {
 	const node = {
@@ -4102,7 +4103,7 @@ function viewImaginaryLiteralArm2(data: RecordPosition, tree: TreeHandle): T.Ima
 }
 
 function viewImaginaryLiteralArm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm3(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm3.Parsed {
 	const node = {
@@ -4135,7 +4136,7 @@ function viewImaginaryLiteralArm3(data: RecordPosition, tree: TreeHandle): T.Ima
 }
 
 function viewImaginaryLiteralArm4$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm4(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm4.Parsed {
 	const node = {
@@ -4168,7 +4169,7 @@ function viewImaginaryLiteralArm4(data: RecordPosition, tree: TreeHandle): T.Ima
 }
 
 function viewImaginaryLiteralArm5$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm5(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm5.Parsed {
 	const node = {
@@ -4201,7 +4202,7 @@ function viewImaginaryLiteralArm5(data: RecordPosition, tree: TreeHandle): T.Ima
 }
 
 function viewImaginaryLiteralArm6$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm6(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm6.Parsed {
 	const node = {
@@ -4234,7 +4235,7 @@ function viewImaginaryLiteralArm6(data: RecordPosition, tree: TreeHandle): T.Ima
 }
 
 function viewImaginaryLiteralArm7$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm7(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm7.Parsed {
 	const node = {
@@ -4267,7 +4268,7 @@ function viewImaginaryLiteralArm7(data: RecordPosition, tree: TreeHandle): T.Ima
 }
 
 function viewImaginaryLiteralArm8$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm8(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm8.Parsed {
 	const node = {
@@ -4300,7 +4301,7 @@ function viewImaginaryLiteralArm8(data: RecordPosition, tree: TreeHandle): T.Ima
 }
 
 function viewImaginaryLiteralArm9Arm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm9Arm1(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm9Arm1.Parsed {
 	const node = {
@@ -4333,7 +4334,7 @@ function viewImaginaryLiteralArm9Arm1(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewImaginaryLiteralArm9Arm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm9Arm2(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm9Arm2.Parsed {
 	const node = {
@@ -4366,7 +4367,7 @@ function viewImaginaryLiteralArm9Arm2(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewImaginaryLiteralArm9Arm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewImaginaryLiteralArm9Arm3(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm9Arm3.Parsed {
 	const node = {
@@ -4399,7 +4400,7 @@ function viewImaginaryLiteralArm9Arm3(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewCommentArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewCommentArm1(data: RecordPosition, tree: TreeHandle): T.CommentArm1.Parsed {
 	const node = {
@@ -4431,7 +4432,7 @@ function viewCommentArm1(data: RecordPosition, tree: TreeHandle): T.CommentArm1.
 }
 
 function viewCommentArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewCommentArm2(data: RecordPosition, tree: TreeHandle): T.CommentArm2.Parsed {
 	const node = {
@@ -6051,7 +6052,7 @@ function viewChannelTypeReceiveOnly(data: RecordPosition, tree: TreeHandle): T.C
 }
 
 function viewRuneLiteralPlain$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewRuneLiteralPlain(data: RecordPosition, tree: TreeHandle): T.RuneLiteralPlain.Parsed {
 	const node = {
@@ -6084,7 +6085,7 @@ function viewRuneLiteralPlain(data: RecordPosition, tree: TreeHandle): T.RuneLit
 }
 
 function viewRuneLiteralEscapedHexByte$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewRuneLiteralEscapedHexByte(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedHexByte.Parsed {
 	const node = {
@@ -6117,7 +6118,7 @@ function viewRuneLiteralEscapedHexByte(data: RecordPosition, tree: TreeHandle): 
 }
 
 function viewRuneLiteralEscapedOctalByte$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewRuneLiteralEscapedOctalByte(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedOctalByte.Parsed {
 	const node = {
@@ -6150,7 +6151,7 @@ function viewRuneLiteralEscapedOctalByte(data: RecordPosition, tree: TreeHandle)
 }
 
 function viewRuneLiteralEscapedLittleU$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewRuneLiteralEscapedLittleU(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedLittleU.Parsed {
 	const node = {
@@ -6183,7 +6184,7 @@ function viewRuneLiteralEscapedLittleU(data: RecordPosition, tree: TreeHandle): 
 }
 
 function viewRuneLiteralEscapedBigU$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewRuneLiteralEscapedBigU(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedBigU.Parsed {
 	const node = {
@@ -6216,7 +6217,7 @@ function viewRuneLiteralEscapedBigU(data: RecordPosition, tree: TreeHandle): T.R
 }
 
 function viewRuneLiteralEscapedChar$content(this: RecordHandle) {
-	return viewSlot<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(this, 2);
+	return readInterior(this, 'content', viewSlot<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(this, 2));
 }
 function viewRuneLiteralEscapedChar(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedChar.Parsed {
 	const node = {

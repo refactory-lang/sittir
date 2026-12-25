@@ -107,7 +107,7 @@ type Writable<T> = { -readonly [K in keyof T]: T[K] };
 type HeldEntries = Map<unknown, object>;
 type Stays = (readonly [link: ObjectLink, item: number])[];
 
-const GIVEN_BY_READ = [TREE, '$verbatim', '$errors'] as const;
+const GIVEN_BY_READ = [TREE, '$errors'] as const;
 const NOT_HELD = -1;
 const MOVED_HERE = -2;
 const SIDES_AFTER_SLOTS = 2 ** 20;
@@ -529,6 +529,7 @@ export class ObjectStorage {
 		made.$type = kind;
 		made.$_layout = undefined;
 		if (!isBuilt(from)) for (const key of GIVEN_BY_READ) if (made[key] !== undefined) made[key] = undefined;
+		if (changes.length > 0 && made.$verbatim !== undefined) made.$verbatim = undefined;
 		made[SOURCE] = Source.Factory;
 		carryPlace(source, made, tokens);
 		if (survives) keepName(made, from);

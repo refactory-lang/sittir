@@ -9726,53 +9726,84 @@ export const builtViews: BuiltViews = Object.freeze({
 		494: 10
 	}),
 	places: Object.freeze({
-		127: [[2, false, '_content']],
-		131: [[2, false, '_name']],
+		127: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		131: [
+			[2, false, '_name'],
+			[3, false, '$verbatim']
+		],
 		141: [
 			[2, false, '_content'],
-			[3, false, '_suffix']
+			[3, false, '_suffix'],
+			[4, false, '$verbatim']
 		],
 		142: [
 			[2, false, '_content'],
-			[3, false, '_suffix']
+			[3, false, '_suffix'],
+			[4, false, '$verbatim']
 		],
 		143: [
 			[2, false, '_content'],
-			[3, false, '_suffix']
+			[3, false, '_suffix'],
+			[4, false, '$verbatim']
 		],
 		144: [
 			[2, false, '_content'],
-			[3, false, '_suffix']
+			[3, false, '_suffix'],
+			[4, false, '$verbatim']
 		],
 		145: [
 			[2, 0, '_byte'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
 		147: [
 			[2, 0, '_byte'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
 		148: [
 			[2, 0, '_byte'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
 		149: [
 			[2, 0, '_byte'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
 		150: [
 			[2, 0, '_byte'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
-		151: [[2, false, '_content']],
-		152: [[2, false, '_content']],
-		153: [[2, false, '_content']],
-		154: [[2, false, '_content']],
+		151: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		152: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		153: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		154: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		159: [
 			[2, false, '_prefix'],
-			[3, false, '_hashes']
+			[3, false, '_hashes'],
+			[4, false, '$verbatim']
 		],
-		161: [[2, false, '_hashes']],
+		161: [
+			[2, false, '_hashes'],
+			[3, false, '$verbatim']
+		],
 		176: [
 			[2, false, '_shebang'],
 			[3, true, '_statements']

@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, QuerySlotEntry } from '@sittir/types';
-import { isFlagPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
+import { isFlagPlace, isVerbatimPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
 import { hydrateOn, type TreeEngineHandle } from './engine-scope.ts';
 import { dataOf, HANDLE, isObjectNode, isRecordPosition, resolveRoot, type ObjectLink, type RecordPosition } from './handle.ts';
 import type { CopyTokens } from './node-data.ts';
@@ -7,7 +7,7 @@ import { isCoordinate } from './read.ts';
 import { childPosition, recordCount, recordFlag, recordItem, recordLength, recordSlot } from './record-view.ts';
 import { Source } from './source.ts';
 import { SOURCE } from './source-stamp.ts';
-import { hydrateWith, isTypedNode, linked, readChild, type WrapNode } from './stored-slot.ts';
+import { hydrateWith, isTypedNode, linked, opaqueText, readChild, type WrapNode } from './stored-slot.ts';
 
 type Members = Readonly<Record<string, unknown>>;
 type Accessors = Readonly<Record<string, (() => unknown) | undefined>>;
@@ -18,6 +18,10 @@ export abstract class StoredNode {
 	abstract slot(row: QuerySlotEntry): unknown;
 	abstract length(row: QuerySlotEntry): number;
 	abstract item(row: QuerySlotEntry, at: number): unknown;
+
+	get opaqueText(): string | undefined {
+		return opaqueText(this.node);
+	}
 
 	kept(_copies: CopyTokens | undefined): unknown {
 		return this.node;
@@ -53,6 +57,10 @@ export class ObjectNode extends StoredNode {
 
 	get node(): AnyUntypedNode {
 		return (this.#node ??= this.#handle!.view(this.data, this.#handle, this.#link) as AnyUntypedNode);
+	}
+
+	override get opaqueText(): string | undefined {
+		return opaqueText(this.data);
 	}
 
 	override kept(copies: CopyTokens | undefined): unknown {
@@ -115,6 +123,11 @@ export class RecordNode extends StoredNode {
 	get node(): AnyUntypedNode {
 		const { $at, $link, $cellWord, $item } = this.#position;
 		return (this.#node ??= this.#arena.node($at, $link, $cellWord, $item) as AnyUntypedNode);
+	}
+
+	override get opaqueText(): string | undefined {
+		const place = this.#places.at(-1);
+		return place !== undefined && isVerbatimPlace(place) ? (recordSlot(this.#position, place[0]) as string | undefined) : undefined;
 	}
 
 	override kept(copies: CopyTokens | undefined): unknown {

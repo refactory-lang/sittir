@@ -30,6 +30,7 @@ import {
 	ownerElements,
 	ownerView,
 	positionWords,
+	readInterior,
 	receiverOf,
 	recordDelimiter,
 	recordFlag,
@@ -103,7 +104,7 @@ function viewProgram(data: RecordPosition, tree: TreeHandle): T.Program.Parsed {
 }
 
 function viewHashBangLine$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewHashBangLine(data: RecordPosition, tree: TreeHandle): T.HashBangLine.Parsed {
 	const node = {
@@ -2987,7 +2988,7 @@ function viewSequenceExpression(data: RecordPosition, tree: TreeHandle): T.Seque
 }
 
 function viewEscapeSequence$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequence(data: RecordPosition, tree: TreeHandle): T.EscapeSequence.Parsed {
 	const node = {
@@ -3117,7 +3118,7 @@ function viewRegex(data: RecordPosition, tree: TreeHandle): T.Regex.Parsed {
 }
 
 function viewPrivatePropertyIdentifier$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewPrivatePropertyIdentifier(data: RecordPosition, tree: TreeHandle): T.PrivatePropertyIdentifier.Parsed {
 	const node = {
@@ -7317,7 +7318,7 @@ function viewObjectTypeContent(data: RecordPosition, tree: TreeHandle): T.Object
 }
 
 function viewCommentLine$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewCommentLine(data: RecordPosition, tree: TreeHandle): T.CommentLine.Parsed {
 	const node = {
@@ -7349,7 +7350,7 @@ function viewCommentLine(data: RecordPosition, tree: TreeHandle): T.CommentLine.
 }
 
 function viewCommentBlock$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewCommentBlock(data: RecordPosition, tree: TreeHandle): T.CommentBlock.Parsed {
 	const node = {
@@ -7412,10 +7413,10 @@ function viewLiteralTypeNegativeNumber(data: RecordPosition, tree: TreeHandle): 
 }
 
 function viewNumberHex$radixPrefix(this: RecordHandle) {
-	return viewSlot<'0x' | '0X'>(this, 2);
+	return readInterior(this, 'radixPrefix', viewSlot<'0x' | '0X'>(this, 2));
 }
 function viewNumberHex$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewNumberHex(data: RecordPosition, tree: TreeHandle): T.NumberHex.Parsed {
 	const node = {
@@ -7449,7 +7450,7 @@ function viewNumberHex(data: RecordPosition, tree: TreeHandle): T.NumberHex.Pars
 }
 
 function viewNumberFloatPoint$integer(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'integer', viewSlot<string>(this, 2));
 }
 function viewNumberFloatPoint$fraction(this: RecordHandle) {
 	return viewSlot<string | undefined>(this, 3);
@@ -7506,7 +7507,7 @@ function viewNumberFloatPoint(data: RecordPosition, tree: TreeHandle): T.NumberF
 }
 
 function viewNumberFloatLeadingPoint$fraction(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'fraction', viewSlot<string>(this, 2));
 }
 function viewNumberFloatLeadingPoint$marker(this: RecordHandle) {
 	return viewSlot<'e' | 'E' | undefined>(this, 3);
@@ -7558,16 +7559,16 @@ function viewNumberFloatLeadingPoint(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewNumberFloatScientific$integer(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'integer', viewSlot<string>(this, 2));
 }
 function viewNumberFloatScientific$marker(this: RecordHandle) {
-	return viewSlot<'e' | 'E'>(this, 3);
+	return readInterior(this, 'marker', viewSlot<'e' | 'E'>(this, 3));
 }
 function viewNumberFloatScientific$exponentSign(this: RecordHandle) {
 	return viewSlot<'-' | '+' | undefined>(this, 4);
 }
 function viewNumberFloatScientific$exponent(this: RecordHandle) {
-	return viewSlot<string>(this, 5);
+	return readInterior(this, 'exponent', viewSlot<string>(this, 5));
 }
 function viewNumberFloatScientific(data: RecordPosition, tree: TreeHandle): T.NumberFloatScientific.Parsed {
 	const node = {
@@ -7609,7 +7610,7 @@ function viewNumberFloatScientific(data: RecordPosition, tree: TreeHandle): T.Nu
 }
 
 function viewNumberLegacyOctal$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewNumberLegacyOctal(data: RecordPosition, tree: TreeHandle): T.NumberLegacyOctal.Parsed {
 	const node = {
@@ -7642,10 +7643,10 @@ function viewNumberLegacyOctal(data: RecordPosition, tree: TreeHandle): T.Number
 }
 
 function viewNumberBinary$radixPrefix(this: RecordHandle) {
-	return viewSlot<'0b' | '0B'>(this, 2);
+	return readInterior(this, 'radixPrefix', viewSlot<'0b' | '0B'>(this, 2));
 }
 function viewNumberBinary$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewNumberBinary(data: RecordPosition, tree: TreeHandle): T.NumberBinary.Parsed {
 	const node = {
@@ -7679,10 +7680,10 @@ function viewNumberBinary(data: RecordPosition, tree: TreeHandle): T.NumberBinar
 }
 
 function viewNumberOctal$radixPrefix(this: RecordHandle) {
-	return viewSlot<'0o' | '0O'>(this, 2);
+	return readInterior(this, 'radixPrefix', viewSlot<'0o' | '0O'>(this, 2));
 }
 function viewNumberOctal$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewNumberOctal(data: RecordPosition, tree: TreeHandle): T.NumberOctal.Parsed {
 	const node = {
@@ -7716,7 +7717,7 @@ function viewNumberOctal(data: RecordPosition, tree: TreeHandle): T.NumberOctal.
 }
 
 function viewNumberBigintHex$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewNumberBigintHex(data: RecordPosition, tree: TreeHandle): T.NumberBigintHex.Parsed {
 	const node = {
@@ -7749,7 +7750,7 @@ function viewNumberBigintHex(data: RecordPosition, tree: TreeHandle): T.NumberBi
 }
 
 function viewNumberBigintBinary$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewNumberBigintBinary(data: RecordPosition, tree: TreeHandle): T.NumberBigintBinary.Parsed {
 	const node = {
@@ -7782,7 +7783,7 @@ function viewNumberBigintBinary(data: RecordPosition, tree: TreeHandle): T.Numbe
 }
 
 function viewNumberBigintOctal$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewNumberBigintOctal(data: RecordPosition, tree: TreeHandle): T.NumberBigintOctal.Parsed {
 	const node = {
@@ -7815,7 +7816,7 @@ function viewNumberBigintOctal(data: RecordPosition, tree: TreeHandle): T.Number
 }
 
 function viewNumberBigintDecimal$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewNumberBigintDecimal(data: RecordPosition, tree: TreeHandle): T.NumberBigintDecimal.Parsed {
 	const node = {

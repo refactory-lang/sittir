@@ -20,6 +20,7 @@ import {
 	isRecordPosition,
 	nodeEquals,
 	positionWords,
+	readInterior,
 	receiverOf,
 	recordFlag,
 	refuseJSON,
@@ -84,7 +85,7 @@ function viewProgram(data: RecordPosition, tree: TreeHandle): T.Program.Parsed {
 }
 
 function viewEscapeSequence$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequence(data: RecordPosition, tree: TreeHandle): T.EscapeSequence.Parsed {
 	const node = {
@@ -294,7 +295,7 @@ function viewParameters(data: RecordPosition, tree: TreeHandle): T.Parameters.Pa
 }
 
 function viewComment$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewComment(data: RecordPosition, tree: TreeHandle): T.Comment.Parsed {
 	const node = {

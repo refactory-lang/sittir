@@ -19,6 +19,7 @@ import {
 	isRecordPosition,
 	nodeEquals,
 	positionWords,
+	readInterior,
 	receiverOf,
 	recordFlag,
 	refuseJSON,
@@ -787,7 +788,7 @@ function viewUnicodePropertyValueExpression(
 }
 
 function viewIdentityEscape$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewIdentityEscape(data: RecordPosition, tree: TreeHandle): T.IdentityEscape.Parsed {
 	const node = {

@@ -29,6 +29,7 @@ import {
 	ownerElements,
 	ownerView,
 	positionWords,
+	readInterior,
 	receiverOf,
 	recordDelimiter,
 	recordFlag,
@@ -5712,7 +5713,7 @@ function viewBlockComment(data: RecordPosition, tree: TreeHandle): T.BlockCommen
 }
 
 function viewShebang$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewShebang(data: RecordPosition, tree: TreeHandle): T.Shebang.Parsed {
 	const node = {
@@ -5745,7 +5746,7 @@ function viewShebang(data: RecordPosition, tree: TreeHandle): T.Shebang.Parsed {
 }
 
 function viewMetavariable$name(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'name', viewSlot<string>(this, 2));
 }
 function viewMetavariable(data: RecordPosition, tree: TreeHandle): T.Metavariable.Parsed {
 	const node = {
@@ -7303,7 +7304,7 @@ function viewTupleExpressionElements(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewIntegerLiteralDecimal$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewIntegerLiteralDecimal$suffix(this: RecordHandle) {
 	return viewSlot<
@@ -7356,7 +7357,7 @@ function viewIntegerLiteralDecimal(data: RecordPosition, tree: TreeHandle): T.In
 }
 
 function viewIntegerLiteralHex$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewIntegerLiteralHex$suffix(this: RecordHandle) {
 	return viewSlot<
@@ -7409,7 +7410,7 @@ function viewIntegerLiteralHex(data: RecordPosition, tree: TreeHandle): T.Intege
 }
 
 function viewIntegerLiteralBinary$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewIntegerLiteralBinary$suffix(this: RecordHandle) {
 	return viewSlot<
@@ -7462,7 +7463,7 @@ function viewIntegerLiteralBinary(data: RecordPosition, tree: TreeHandle): T.Int
 }
 
 function viewIntegerLiteralOctal$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewIntegerLiteralOctal$suffix(this: RecordHandle) {
 	return viewSlot<
@@ -7518,7 +7519,7 @@ function viewCharLiteralPlain$byte(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewCharLiteralPlain$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewCharLiteralPlain(data: RecordPosition, tree: TreeHandle): T.CharLiteralPlain.Parsed {
 	const node = {
@@ -7555,7 +7556,7 @@ function viewCharLiteralEscapedSimple$byte(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewCharLiteralEscapedSimple$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewCharLiteralEscapedSimple(data: RecordPosition, tree: TreeHandle): T.CharLiteralEscapedSimple.Parsed {
 	const node = {
@@ -7592,7 +7593,7 @@ function viewCharLiteralEscapedUnicodeFixed$byte(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewCharLiteralEscapedUnicodeFixed$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewCharLiteralEscapedUnicodeFixed(
 	data: RecordPosition,
@@ -7632,7 +7633,7 @@ function viewCharLiteralEscapedUnicodeBraced$byte(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewCharLiteralEscapedUnicodeBraced$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewCharLiteralEscapedUnicodeBraced(
 	data: RecordPosition,
@@ -7672,7 +7673,7 @@ function viewCharLiteralEscapedHex$byte(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewCharLiteralEscapedHex$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewCharLiteralEscapedHex(data: RecordPosition, tree: TreeHandle): T.CharLiteralEscapedHex.Parsed {
 	const node = {
@@ -7706,7 +7707,7 @@ function viewCharLiteralEscapedHex(data: RecordPosition, tree: TreeHandle): T.Ch
 }
 
 function viewEscapeSequenceSimple$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceSimple(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceSimple.Parsed {
 	const node = {
@@ -7739,7 +7740,7 @@ function viewEscapeSequenceSimple(data: RecordPosition, tree: TreeHandle): T.Esc
 }
 
 function viewEscapeSequenceUnicodeFixed$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceUnicodeFixed(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceUnicodeFixed.Parsed {
 	const node = {
@@ -7772,7 +7773,7 @@ function viewEscapeSequenceUnicodeFixed(data: RecordPosition, tree: TreeHandle):
 }
 
 function viewEscapeSequenceUnicodeBraced$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceUnicodeBraced(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceUnicodeBraced.Parsed {
 	const node = {
@@ -7805,7 +7806,7 @@ function viewEscapeSequenceUnicodeBraced(data: RecordPosition, tree: TreeHandle)
 }
 
 function viewEscapeSequenceHex$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewEscapeSequenceHex(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceHex.Parsed {
 	const node = {
@@ -10435,10 +10436,10 @@ function viewAttributedTypeParameter(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewRawStringLiteralStart$prefix(this: RecordHandle) {
-	return viewSlot<'r' | 'br' | 'cr'>(this, 2);
+	return readInterior(this, 'prefix', viewSlot<'r' | 'br' | 'cr'>(this, 2));
 }
 function viewRawStringLiteralStart$hashes(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'hashes', viewSlot<string>(this, 3));
 }
 function viewRawStringLiteralStart(data: RecordPosition, tree: TreeHandle): T.RawStringLiteralStart.Parsed {
 	const node = {
@@ -10472,7 +10473,7 @@ function viewRawStringLiteralStart(data: RecordPosition, tree: TreeHandle): T.Ra
 }
 
 function viewRawStringLiteralEnd$hashes(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'hashes', viewSlot<string>(this, 2));
 }
 function viewRawStringLiteralEnd(data: RecordPosition, tree: TreeHandle): T.RawStringLiteralEnd.Parsed {
 	const node = {

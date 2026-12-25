@@ -101,6 +101,17 @@ describe('objectViewLines', () => {
 		expect(textOf({})).not.toContain('$verbatim');
 	});
 
+	it('reads a required slot of a token interior through a check of its text, and no other slot', () => {
+		const accessors = [
+			{ name: 'quote', read: 'this[INPUT]._quote', required: true },
+			{ name: 'prefix', read: 'this[INPUT]._prefix', required: false }
+		];
+		const lines = linesOf({ verbatim: true, accessors });
+		expect(lines).toContain('  return readInterior(this, "quote", this[INPUT]._quote);');
+		expect(lines).toContain('  return this[INPUT]._prefix;');
+		expect(textOf({ accessors })).not.toContain('readInterior');
+	});
+
 	it('gives a node the members of a parsed one only when its data names a position', () => {
 		expect(textOf({})).not.toMatch(/\$query|\$snapshot/);
 		expect(linesOf({})).toContain('  if (data.$_layout?.at !== undefined) showPosition(node);');
@@ -108,7 +119,7 @@ describe('objectViewLines', () => {
 
 	it("reads the list an owner holds over the owner's own items, and any other slot on its own", () => {
 		const list = ownerViewParts({ owner: { accessor: 'elements', storage: '_elements' }, elements: 'items', count: '_item', hoisted: false, options: [] }, { accessor: 'elements', storage: '_elements' }, 'objectPair');
-		const lines = linesOf({ list, accessors: [{ name: 'elements', read: '_elements', hydrates: 'one' }, { name: 'left', read: '_left', hydrates: 'one' }] });
+		const lines = linesOf({ list, accessors: [{ name: 'elements', read: '_elements', required: true, hydrates: 'one' }, { name: 'left', read: '_left', required: true, hydrates: 'one' }] });
 		expect(lines).toContain('  return objectList(this, "_elements", viewNode);');
 		expect(lines).toContain('  return objectSlot(this, "_left", viewNode);');
 	});

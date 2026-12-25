@@ -11741,6 +11741,10 @@ One slot reader of a node literal: its name, the storage key it reads, and, for 
 
 The expression a kind's shared accessor returns: what the data holds for a slot that stores no nodes, and for one that does `objectSlot` or `objectSlots` with the module's `viewNode`, which show what is stored. The slot an owner keeps its list in is read through `objectList`. A spelled slot reads its spelled form, and a hoisted one reads through `hoistRead` over the hops it is given.
 
+### `packages/codegen/src/emitters/node-members.ts::interiorReadExpr`
+
+The expression a view's accessor returns for a slot: for a required slot of a kind with a token interior the found value through `readInterior`, which refuses it on an opaque token, and for any other slot the value as it is. Both the arena's and the object views are written with it, so a kind without an interior has no check.
+
 ### `packages/codegen/src/emitters/factories.ts::storedAccessor`
 
 A builder's reader for one slot: it hydrates when the slot's storage holds nodes (`storesNodes` over `resolveFieldStorageInfo`), a list when the slot is multiple; a scalar slot reads the node's data. The accessors of every object view come from it: a compound's slots and a list's content.

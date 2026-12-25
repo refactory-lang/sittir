@@ -57,6 +57,7 @@ import {
 	ownedList,
 	listLength,
 	listOption,
+	readInterior,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -9487,7 +9488,7 @@ export function buildShebang(input: string, affix: boolean = true): T.Shebang.Bo
 }
 
 function objectShebang$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectShebang$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -9538,7 +9539,7 @@ export function buildMetavariable(input: string, affix: boolean = true): T.Metav
 }
 
 function objectMetavariable$name(this: Held): unknown {
-	return objectSlot(this, '_name', viewNode);
+	return readInterior(this, 'name', objectSlot(this, '_name', viewNode));
 }
 function objectMetavariable$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -12346,7 +12347,7 @@ export function buildIntegerLiteralDecimal(
 }
 
 function objectIntegerLiteralDecimal$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerLiteralDecimal$suffix(this: Held): unknown {
 	return objectSlot(this, '_suffix', viewNode);
@@ -12414,7 +12415,7 @@ export function buildIntegerLiteralHex(
 }
 
 function objectIntegerLiteralHex$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerLiteralHex$suffix(this: Held): unknown {
 	return objectSlot(this, '_suffix', viewNode);
@@ -12482,7 +12483,7 @@ export function buildIntegerLiteralBinary(
 }
 
 function objectIntegerLiteralBinary$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerLiteralBinary$suffix(this: Held): unknown {
 	return objectSlot(this, '_suffix', viewNode);
@@ -12550,7 +12551,7 @@ export function buildIntegerLiteralOctal(
 }
 
 function objectIntegerLiteralOctal$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerLiteralOctal$suffix(this: Held): unknown {
 	return objectSlot(this, '_suffix', viewNode);
@@ -12609,7 +12610,7 @@ function objectCharLiteralPlain$byte(this: Held): unknown {
 	return this[INPUT]._byte;
 }
 function objectCharLiteralPlain$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectCharLiteralPlain$view(
 	data: NodeData,
@@ -12673,7 +12674,7 @@ function objectCharLiteralEscapedSimple$byte(this: Held): unknown {
 	return this[INPUT]._byte;
 }
 function objectCharLiteralEscapedSimple$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectCharLiteralEscapedSimple$view(
 	data: NodeData,
@@ -12733,7 +12734,7 @@ function objectCharLiteralEscapedUnicodeFixed$byte(this: Held): unknown {
 	return this[INPUT]._byte;
 }
 function objectCharLiteralEscapedUnicodeFixed$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectCharLiteralEscapedUnicodeFixed$view(
 	data: NodeData,
@@ -12793,7 +12794,7 @@ function objectCharLiteralEscapedUnicodeBraced$byte(this: Held): unknown {
 	return this[INPUT]._byte;
 }
 function objectCharLiteralEscapedUnicodeBraced$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectCharLiteralEscapedUnicodeBraced$view(
 	data: NodeData,
@@ -12849,7 +12850,7 @@ function objectCharLiteralEscapedHex$byte(this: Held): unknown {
 	return this[INPUT]._byte;
 }
 function objectCharLiteralEscapedHex$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectCharLiteralEscapedHex$view(
 	data: NodeData,
@@ -12899,7 +12900,7 @@ export function buildEscapeSequenceSimple(input: string, affix: boolean = true):
 }
 
 function objectEscapeSequenceSimple$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceSimple$view(
 	data: NodeData,
@@ -12951,7 +12952,7 @@ export function buildEscapeSequenceUnicodeFixed(
 }
 
 function objectEscapeSequenceUnicodeFixed$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceUnicodeFixed$view(
 	data: NodeData,
@@ -13006,7 +13007,7 @@ export function buildEscapeSequenceUnicodeBraced(
 }
 
 function objectEscapeSequenceUnicodeBraced$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceUnicodeBraced$view(
 	data: NodeData,
@@ -13055,7 +13056,7 @@ export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.
 }
 
 function objectEscapeSequenceHex$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceHex$view(
 	data: NodeData,
@@ -17235,10 +17236,10 @@ export function buildRawStringLiteralStart(
 }
 
 function objectRawStringLiteralStart$prefix(this: Held): unknown {
-	return objectSlot(this, '_prefix', viewNode);
+	return readInterior(this, 'prefix', objectSlot(this, '_prefix', viewNode));
 }
 function objectRawStringLiteralStart$hashes(this: Held): unknown {
-	return objectSlot(this, '_hashes', viewNode);
+	return readInterior(this, 'hashes', objectSlot(this, '_hashes', viewNode));
 }
 function objectRawStringLiteralStart$view(
 	data: NodeData,
@@ -17290,7 +17291,7 @@ export function buildRawStringLiteralEnd(
 }
 
 function objectRawStringLiteralEnd$hashes(this: Held): unknown {
-	return objectSlot(this, '_hashes', viewNode);
+	return readInterior(this, 'hashes', objectSlot(this, '_hashes', viewNode));
 }
 function objectRawStringLiteralEnd$view(
 	data: NodeData,

@@ -494,6 +494,10 @@ export function isFlagPlace(place: BuiltPlaceRow): place is FlagPlace {
 	return place.length === 3 && typeof place[1] === 'number';
 }
 
+export function isVerbatimPlace(place: BuiltPlaceRow): place is CellPlace {
+	return place[2] === '$verbatim';
+}
+
 export interface BuiltViews {
 	readonly words: Readonly<Record<number, number>>;
 	readonly places: Readonly<Record<number, readonly BuiltPlaceRow[]>>;

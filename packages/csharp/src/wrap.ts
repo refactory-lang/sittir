@@ -28,6 +28,7 @@ import {
 	ownerElements,
 	ownerView,
 	positionWords,
+	readInterior,
 	receiverOf,
 	recordCount,
 	recordDelimiter,
@@ -7732,10 +7733,10 @@ function viewStringLiteral(data: RecordPosition, tree: TreeHandle): T.StringLite
 }
 
 function viewVerbatimStringLiteral$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewVerbatimStringLiteral$content3(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content3', viewSlot<string>(this, 3));
 }
 function viewVerbatimStringLiteral(data: RecordPosition, tree: TreeHandle): T.VerbatimStringLiteral.Parsed {
 	const node = {
@@ -9044,7 +9045,7 @@ function viewPreprocUndef(data: RecordPosition, tree: TreeHandle): T.PreprocUnde
 }
 
 function viewShebangDirective$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewShebangDirective(data: RecordPosition, tree: TreeHandle): T.ShebangDirective.Parsed {
 	const node = {
@@ -9077,10 +9078,10 @@ function viewShebangDirective(data: RecordPosition, tree: TreeHandle): T.Shebang
 }
 
 function viewRealLiteralArm1$integer(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'integer', viewSlot<string>(this, 2));
 }
 function viewRealLiteralArm1$fraction(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'fraction', viewSlot<string>(this, 3));
 }
 function viewRealLiteralArm1$marker(this: RecordHandle) {
 	return viewSlot<'e' | 'E' | undefined>(this, 4);
@@ -9092,7 +9093,7 @@ function viewRealLiteralArm1$exponent(this: RecordHandle) {
 	return viewSlot<string | undefined>(this, 6);
 }
 function viewRealLiteralArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 7);
+	return readInterior(this, 'content', viewSlot<string>(this, 7));
 }
 function viewRealLiteralArm1(data: RecordPosition, tree: TreeHandle): T.RealLiteralArm1.Parsed {
 	const node = {
@@ -9139,7 +9140,7 @@ function viewRealLiteralArm1(data: RecordPosition, tree: TreeHandle): T.RealLite
 }
 
 function viewRealLiteralArm2$fraction(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'fraction', viewSlot<string>(this, 2));
 }
 function viewRealLiteralArm2$marker(this: RecordHandle) {
 	return viewSlot<'e' | 'E' | undefined>(this, 3);
@@ -9151,7 +9152,7 @@ function viewRealLiteralArm2$exponent(this: RecordHandle) {
 	return viewSlot<string | undefined>(this, 5);
 }
 function viewRealLiteralArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 6);
+	return readInterior(this, 'content', viewSlot<string>(this, 6));
 }
 function viewRealLiteralArm2(data: RecordPosition, tree: TreeHandle): T.RealLiteralArm2.Parsed {
 	const node = {
@@ -9196,19 +9197,19 @@ function viewRealLiteralArm2(data: RecordPosition, tree: TreeHandle): T.RealLite
 }
 
 function viewRealLiteralArm3$integer(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'integer', viewSlot<string>(this, 2));
 }
 function viewRealLiteralArm3$marker(this: RecordHandle) {
-	return viewSlot<'e' | 'E'>(this, 3);
+	return readInterior(this, 'marker', viewSlot<'e' | 'E'>(this, 3));
 }
 function viewRealLiteralArm3$exponentSign(this: RecordHandle) {
 	return viewSlot<'-' | '+' | undefined>(this, 4);
 }
 function viewRealLiteralArm3$exponent(this: RecordHandle) {
-	return viewSlot<string>(this, 5);
+	return readInterior(this, 'exponent', viewSlot<string>(this, 5));
 }
 function viewRealLiteralArm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 6);
+	return readInterior(this, 'content', viewSlot<string>(this, 6));
 }
 function viewRealLiteralArm3(data: RecordPosition, tree: TreeHandle): T.RealLiteralArm3.Parsed {
 	const node = {
@@ -9252,10 +9253,10 @@ function viewRealLiteralArm3(data: RecordPosition, tree: TreeHandle): T.RealLite
 }
 
 function viewRealLiteralArm4$integer(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'integer', viewSlot<string>(this, 2));
 }
 function viewRealLiteralArm4$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
+	return readInterior(this, 'content', viewSlot<string>(this, 3));
 }
 function viewRealLiteralArm4(data: RecordPosition, tree: TreeHandle): T.RealLiteralArm4.Parsed {
 	const node = {
@@ -9289,7 +9290,7 @@ function viewRealLiteralArm4(data: RecordPosition, tree: TreeHandle): T.RealLite
 }
 
 function viewCommentArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewCommentArm1(data: RecordPosition, tree: TreeHandle): T.CommentArm1.Parsed {
 	const node = {
@@ -9321,7 +9322,7 @@ function viewCommentArm1(data: RecordPosition, tree: TreeHandle): T.CommentArm1.
 }
 
 function viewCommentArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
+	return readInterior(this, 'content', viewSlot<string>(this, 2));
 }
 function viewCommentArm2(data: RecordPosition, tree: TreeHandle): T.CommentArm2.Parsed {
 	const node = {

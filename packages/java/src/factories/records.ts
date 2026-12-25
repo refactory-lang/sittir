@@ -5840,42 +5840,78 @@ export const builtViews: BuiltViews = Object.freeze({
 		3: [
 			[2, false, '_prefix'],
 			[3, false, '_content'],
-			[4, false, '_suffix']
+			[4, false, '_suffix'],
+			[5, false, '$verbatim']
 		],
 		4: [
 			[2, false, '_prefix'],
 			[3, false, '_content'],
-			[4, false, '_suffix']
+			[4, false, '_suffix'],
+			[5, false, '$verbatim']
 		],
-		7: [[2, false, '_content']],
-		15: [[2, false, '_content']],
-		117: [[2, false, '_content']],
-		118: [[2, false, '_content']],
+		7: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		15: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		117: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		118: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		122: [
 			[2, false, '_content'],
-			[3, false, '_content2']
+			[3, false, '_content2'],
+			[4, false, '$verbatim']
 		],
-		123: [[2, false, '_content']],
+		123: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		124: [
 			[2, false, '_content'],
 			[3, false, '_suffix'],
-			[4, false, '_content2']
+			[4, false, '_content2'],
+			[5, false, '$verbatim']
 		],
 		125: [
 			[2, false, '_content'],
 			[3, false, '_suffix'],
-			[4, false, '_content2']
+			[4, false, '_content2'],
+			[5, false, '$verbatim']
 		],
 		129: [
 			[2, false, '_prefix'],
 			[3, false, '_content'],
-			[4, false, '_content3']
+			[4, false, '_content3'],
+			[5, false, '$verbatim']
 		],
-		130: [[2, false, '_content']],
-		131: [[2, false, '_content']],
-		132: [[2, false, '_content']],
-		133: [[2, false, '_content']],
-		134: [[2, false, '_content']],
+		130: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		131: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		132: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		133: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		134: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		159: [[2, true, '_toplevel_statements']],
 		169: [[2, false, '_expression']],
 		170: [[2, false, '_content']],

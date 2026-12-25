@@ -7,7 +7,7 @@ import { AbstractAssembledCompound, AssembledList, AssembledNonterminal, isNodeR
 import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, setterMember, triviaMembers } from './node-members.ts';
+import { interiorReadExpr, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, setterMember, triviaMembers } from './node-members.ts';
 import { viewedKinds, type ViewedNode } from './viewed-kinds.ts';
 import { DELIMITER_IMPORT, isMultiple, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankArmImports, blankForRead, spelledReadImports } from './shared.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
@@ -267,13 +267,14 @@ function handleReadExpr({ slot, config }: AccessorSlot, places: RecordPlaces): s
 	return `viewSlot<${one}>(this, ${args}${tail})`;
 }
 
-function handleAccessorBody(accessor: AccessorSlot, places: RecordPlaces, nodeMap: NodeMap): string {
+function handleAccessorBody(accessor: AccessorSlot, places: RecordPlaces, nodeMap: NodeMap, isInterior: boolean): string {
 	const hop = ({ accessor: reader, node }: HoistReader): string => {
 		const wrapperPlaces = recordPlacesOf(node, nodeMap);
 		if (wrapperPlaces === undefined) throw new Error(`emitWrap: the wrapper '${node.kind}' has no record places`);
 		return `function (this: RecordHandle) { return ${handleReadExpr(reader, wrapperPlaces)}; }`;
 	};
-	return `return ${hoistedExpr(handleReadExpr(accessor, places), accessor.hoist, hop)}`;
+	const { slot, config } = accessor;
+	return `return ${interiorReadExpr(isInterior, { name: slot.propertyName, required: config.required }, hoistedExpr(handleReadExpr(accessor, places), accessor.hoist, hop))}`;
 }
 
 interface HandleListParts {
@@ -374,8 +375,9 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		functions.push(`function ${fn}(this: RecordHandle) {`, `  ${body};`, '}');
 		return fn;
 	};
+	const verbatim = recordVerbatimPlaceOf(node, nodeMap);
 	const accessors = accessorSlotsOf(node, kindEntries, nodeMap);
-	const fields = accessors.map((accessor) => `    ${accessor.slot.propertyName}: ${member(accessor.slot.propertyName, handleAccessorBody(accessor, places, nodeMap))},`);
+	const fields = accessors.map((accessor) => `    ${accessor.slot.propertyName}: ${member(accessor.slot.propertyName, handleAccessorBody(accessor, places, nodeMap, verbatim !== undefined))},`);
 	for (const accessor of accessors.filter(({ hoist }) => hoist !== undefined)) member(`${accessor.slot.propertyName}$native`, `return ${handleReadExpr(accessor, places)}`);
 	const presence: string[] = [];
 	for (const { hint } of plan.groups) {
@@ -390,7 +392,6 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 	const trivia = triviaPositionsOf(node.kind, ctx);
 	if (trivia?.inner === true) shared.inner = true;
 	const stamp = envelopesOverList(node, nodeMap).length > 0 ? [] : typeStampLines(node, kindEntries);
-	const verbatim = recordVerbatimPlaceOf(node, nodeMap);
 	return [
 		...functions,
 		...list.functions,
@@ -655,6 +656,7 @@ const WRAP_UTILS = [
 	'ownerElements',
 	'ownerView',
 	'positionWords',
+	'readInterior',
 	'receiverOf',
 	'recordCount',
 	'recordDelimiter',

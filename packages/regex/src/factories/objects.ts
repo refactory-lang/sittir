@@ -31,6 +31,7 @@ import {
 	objectSlot,
 	objectSlots,
 	objectHop,
+	readInterior,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -1294,7 +1295,7 @@ export function buildIdentityEscape(input: string, affix: boolean = true): T.Ide
 }
 
 function objectIdentityEscape$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIdentityEscape$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {

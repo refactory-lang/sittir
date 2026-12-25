@@ -9038,47 +9038,83 @@ export const builtViews: BuiltViews = Object.freeze({
 		527: 5
 	}),
 	places: Object.freeze({
-		2: [[2, false, '_content']],
-		104: [[2, false, '_content']],
-		111: [[2, false, '_content']],
-		129: [[2, false, '_content']],
-		130: [[2, false, '_content']],
+		2: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		104: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		111: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		129: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		130: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		131: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
 		132: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
-			[6, false, '_exponent']
+			[6, false, '_exponent'],
+			[7, false, '$verbatim']
 		],
 		133: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
-			[5, false, '_exponent']
+			[5, false, '_exponent'],
+			[6, false, '$verbatim']
 		],
 		134: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
-			[5, false, '_exponent']
+			[5, false, '_exponent'],
+			[6, false, '$verbatim']
 		],
-		135: [[2, false, '_content']],
+		135: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		137: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
 		138: [
 			[2, false, '_radix_prefix'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
-		139: [[2, false, '_content']],
-		140: [[2, false, '_content']],
-		141: [[2, false, '_content']],
-		142: [[2, false, '_content']],
+		139: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		140: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		141: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		142: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		188: [
 			[2, false, '_shebang'],
 			[3, true, '_statements']

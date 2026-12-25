@@ -8,7 +8,7 @@ import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydra
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
-import { childView, hydrateWith, isTypedNode, linked, linkOf, readChild, standsAt, storedSlotRead, viewsOf, wasReadAt, type WrapNode } from './stored-slot.ts';
+import { childView, hydrateWith, isTypedNode, linked, linkOf, opaqueText, readChild, refusePartOfOpaque, standsAt, storedSlotRead, viewsOf, wasReadAt, type WrapNode } from './stored-slot.ts';
 import { objectDispose, objectsOf, type NodeData, type SlotChange } from './object-storage.ts';
 import { TREE, treeOf, treeTokenOf } from './tree-token.ts';
 import { SOURCE, sourceOf } from './source-stamp.ts';
@@ -22,7 +22,7 @@ import { cacheOf, chosenSeparatorOf, recordSlot, recordSlots, rowTrivia, storedS
 import { draftInScope } from './draft.ts';
 import { dataOf, HANDLE, INPUT, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, refuseExpired, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
-import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
+import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, isVerbatimPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
 export { fillsSlot, refuseLostArm } from './arm-check.ts';
@@ -234,7 +234,7 @@ export function storesNothingIn(node: AnyUntypedNode, region: readonly string[] 
 		return true;
 	};
 	const counted = (key: string): boolean => key.charCodeAt(0) === 95 && (region === undefined || region.includes(key));
-	return !storedSlotValues(node).some(([key, value]) => counted(key) && owns(value));
+	return opaqueText(node) === undefined && !storedSlotValues(node).some(([key, value]) => counted(key) && owns(value));
 }
 
 const scopedBy = (handle: EngineHandle | undefined): Scoped => (handle === undefined ? (fn) => fn() : (fn) => inEngine(handle, fn));
@@ -422,12 +422,14 @@ const NO_CHANGES: readonly SlotChange[] = [];
 
 export function setSlots(source: object, kind: number, changes: readonly SlotChange[], listOptions?: readonly [delimiter: number | undefined, separator: number | undefined], shown?: SlotChange): object {
 	const handle = currentHandle();
+	if (changes.length > 0) refusePartOfOpaque(source, (key) => changes.some((change) => change.key === key));
 	if (isObjectNode(source)) return objectsOf(handle).setSlots(source, kind, changes, listOptions, shown?.value);
 	const arena = handleArena(handle);
 	return arena.scope(() => {
 		const record = arena.copy(source, kind);
 		const places = arena.placesOf(kind);
 		for (const { at, value } of changes) setPlace(arena, record, places[at]!, value);
+		if (changes.length > 0 && opaqueText(source) !== undefined) setPlace(arena, record, places.find(isVerbatimPlace)!, undefined);
 		if (listOptions !== undefined) storeListOptions(arena, record, ...listOptions);
 		return shown === undefined ? arena.view(record) : arena.view(record, places[shown.at]![0] as number, shown.value);
 	});
@@ -461,6 +463,7 @@ export function coordinateAddress(coordinate: NodeCoordinate): NodeAddress {
 
 /** `node.$has(name)`: whether the slot `name` holds a value on this node, read through the node's own getter, so object and arena storage answer alike. Where the slot decides which shape a node has, a true answer narrows the node to its present shape and a false one to its absent shape. */
 export function hasSlot(this: object, name: string): boolean {
+	if (opaqueText(this) !== undefined) return false;
 	const read = (this as Readonly<Record<string, unknown>>)[name];
 	return typeof read === 'function' && (read as () => unknown).call(this) !== undefined;
 }
@@ -1083,7 +1086,7 @@ export { stageLeaf, stageNode } from './draft.ts';
 export type { DraftKinds } from './draft-kinds.ts';
 export { leafLiteral, leafText, type LeafLiteral } from './leaf-literal.ts';
 export { isLeafLiteral, LEAF_TEXT } from './handle.ts';
-export { storedSlotRead } from './stored-slot.ts';
+export { readInterior, storedSlotRead } from './stored-slot.ts';
 export { snapshotOf } from './snapshot.ts';
 export {
 	interiorPattern,

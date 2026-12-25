@@ -54,6 +54,7 @@ import {
 	ownedList,
 	listLength,
 	listOption,
+	readInterior,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -7647,7 +7648,7 @@ export function buildComment(input: string, affix: boolean = true): T.Comment.Bo
 }
 
 function objectComment$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectComment$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -9928,13 +9929,13 @@ export function buildIntegerHexLong(
 }
 
 function objectIntegerHexLong$radixPrefix(this: Held): unknown {
-	return objectSlot(this, '_radix_prefix', viewNode);
+	return readInterior(this, 'radixPrefix', objectSlot(this, '_radix_prefix', viewNode));
 }
 function objectIntegerHexLong$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerHexLong$marker(this: Held): unknown {
-	return objectSlot(this, '_marker', viewNode);
+	return readInterior(this, 'marker', objectSlot(this, '_marker', viewNode));
 }
 function objectIntegerHexLong$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -9987,10 +9988,10 @@ export function buildIntegerHexPlain(
 }
 
 function objectIntegerHexPlain$radixPrefix(this: Held): unknown {
-	return objectSlot(this, '_radix_prefix', viewNode);
+	return readInterior(this, 'radixPrefix', objectSlot(this, '_radix_prefix', viewNode));
 }
 function objectIntegerHexPlain$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerHexPlain$view(
 	data: NodeData,
@@ -10047,13 +10048,13 @@ export function buildIntegerOctalLong(
 }
 
 function objectIntegerOctalLong$radixPrefix(this: Held): unknown {
-	return objectSlot(this, '_radix_prefix', viewNode);
+	return readInterior(this, 'radixPrefix', objectSlot(this, '_radix_prefix', viewNode));
 }
 function objectIntegerOctalLong$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerOctalLong$marker(this: Held): unknown {
-	return objectSlot(this, '_marker', viewNode);
+	return readInterior(this, 'marker', objectSlot(this, '_marker', viewNode));
 }
 function objectIntegerOctalLong$view(
 	data: NodeData,
@@ -10110,10 +10111,10 @@ export function buildIntegerOctalPlain(
 }
 
 function objectIntegerOctalPlain$radixPrefix(this: Held): unknown {
-	return objectSlot(this, '_radix_prefix', viewNode);
+	return readInterior(this, 'radixPrefix', objectSlot(this, '_radix_prefix', viewNode));
 }
 function objectIntegerOctalPlain$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerOctalPlain$view(
 	data: NodeData,
@@ -10170,13 +10171,13 @@ export function buildIntegerBinaryLong(
 }
 
 function objectIntegerBinaryLong$radixPrefix(this: Held): unknown {
-	return objectSlot(this, '_radix_prefix', viewNode);
+	return readInterior(this, 'radixPrefix', objectSlot(this, '_radix_prefix', viewNode));
 }
 function objectIntegerBinaryLong$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerBinaryLong$marker(this: Held): unknown {
-	return objectSlot(this, '_marker', viewNode);
+	return readInterior(this, 'marker', objectSlot(this, '_marker', viewNode));
 }
 function objectIntegerBinaryLong$view(
 	data: NodeData,
@@ -10233,10 +10234,10 @@ export function buildIntegerBinaryPlain(
 }
 
 function objectIntegerBinaryPlain$radixPrefix(this: Held): unknown {
-	return objectSlot(this, '_radix_prefix', viewNode);
+	return readInterior(this, 'radixPrefix', objectSlot(this, '_radix_prefix', viewNode));
 }
 function objectIntegerBinaryPlain$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerBinaryPlain$view(
 	data: NodeData,
@@ -10292,10 +10293,10 @@ export function buildIntegerLegacyOctalLong(
 }
 
 function objectIntegerLegacyOctalLong$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerLegacyOctalLong$marker(this: Held): unknown {
-	return objectSlot(this, '_marker', viewNode);
+	return readInterior(this, 'marker', objectSlot(this, '_marker', viewNode));
 }
 function objectIntegerLegacyOctalLong$view(
 	data: NodeData,
@@ -10351,7 +10352,7 @@ export function buildIntegerLegacyOctalPlain(
 }
 
 function objectIntegerLegacyOctalPlain$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerLegacyOctalPlain$view(
 	data: NodeData,
@@ -10406,10 +10407,10 @@ export function buildIntegerDecimalLong(
 }
 
 function objectIntegerDecimalLong$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerDecimalLong$marker(this: Held): unknown {
-	return objectSlot(this, '_marker', viewNode);
+	return readInterior(this, 'marker', objectSlot(this, '_marker', viewNode));
 }
 function objectIntegerDecimalLong$view(
 	data: NodeData,
@@ -10465,10 +10466,10 @@ export function buildIntegerDecimalImaginary(
 }
 
 function objectIntegerDecimalImaginary$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectIntegerDecimalImaginary$marker(this: Held): unknown {
-	return objectSlot(this, '_marker', viewNode);
+	return readInterior(this, 'marker', objectSlot(this, '_marker', viewNode));
 }
 function objectIntegerDecimalImaginary$view(
 	data: NodeData,
@@ -10578,7 +10579,7 @@ export function buildFloatPoint(
 }
 
 function objectFloatPoint$integer(this: Held): unknown {
-	return objectSlot(this, '_integer', viewNode);
+	return readInterior(this, 'integer', objectSlot(this, '_integer', viewNode));
 }
 function objectFloatPoint$fraction(this: Held): unknown {
 	return objectSlot(this, '_fraction', viewNode);
@@ -10703,7 +10704,7 @@ function objectFloatLeadingPoint$integer(this: Held): unknown {
 	return objectSlot(this, '_integer', viewNode);
 }
 function objectFloatLeadingPoint$fraction(this: Held): unknown {
-	return objectSlot(this, '_fraction', viewNode);
+	return readInterior(this, 'fraction', objectSlot(this, '_fraction', viewNode));
 }
 function objectFloatLeadingPoint$marker(this: Held): unknown {
 	return objectSlot(this, '_marker', viewNode);
@@ -10800,16 +10801,16 @@ export function buildFloatScientific(
 }
 
 function objectFloatScientific$integer(this: Held): unknown {
-	return objectSlot(this, '_integer', viewNode);
+	return readInterior(this, 'integer', objectSlot(this, '_integer', viewNode));
 }
 function objectFloatScientific$marker(this: Held): unknown {
-	return objectSlot(this, '_marker', viewNode);
+	return readInterior(this, 'marker', objectSlot(this, '_marker', viewNode));
 }
 function objectFloatScientific$exponentSign(this: Held): unknown {
 	return objectSlot(this, '_exponent_sign', viewNode);
 }
 function objectFloatScientific$exponent(this: Held): unknown {
-	return objectSlot(this, '_exponent', viewNode);
+	return readInterior(this, 'exponent', objectSlot(this, '_exponent', viewNode));
 }
 function objectFloatScientific$imaginary(this: Held): unknown {
 	return objectSlot(this, '_imaginary', viewNode);
@@ -10875,7 +10876,7 @@ export function buildEscapeSequenceUnicodeFixed(
 }
 
 function objectEscapeSequenceUnicodeFixed$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceUnicodeFixed$view(
 	data: NodeData,
@@ -10927,7 +10928,7 @@ export function buildEscapeSequenceUnicodeWide(
 }
 
 function objectEscapeSequenceUnicodeWide$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceUnicodeWide$view(
 	data: NodeData,
@@ -10976,7 +10977,7 @@ export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.
 }
 
 function objectEscapeSequenceHex$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceHex$view(
 	data: NodeData,
@@ -11031,7 +11032,7 @@ export function buildEscapeSequenceOctal(
 }
 
 function objectEscapeSequenceOctal$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceOctal$view(
 	data: NodeData,
@@ -11080,7 +11081,7 @@ export function buildEscapeSequenceLineBreak(input: string, affix: boolean = tru
 }
 
 function objectEscapeSequenceLineBreak$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceLineBreak$view(
 	data: NodeData,
@@ -11129,7 +11130,7 @@ export function buildEscapeSequenceSimple(input: string, affix: boolean = true):
 }
 
 function objectEscapeSequenceSimple$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceSimple$view(
 	data: NodeData,
@@ -11178,7 +11179,7 @@ export function buildEscapeSequenceNamed(input: string, affix: boolean = true): 
 }
 
 function objectEscapeSequenceNamed$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceNamed$view(
 	data: NodeData,
@@ -13313,7 +13314,7 @@ function objectStringStart$prefix(this: Held): unknown {
 	});
 }
 function objectStringStart$quote(this: Held): unknown {
-	return objectSlot(this, '_quote', viewNode);
+	return readInterior(this, 'quote', objectSlot(this, '_quote', viewNode));
 }
 function objectStringStart$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -13375,10 +13376,10 @@ export function buildStringEnd(
 }
 
 function objectStringEnd$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectStringEnd$quote(this: Held): unknown {
-	return objectSlot(this, '_quote', viewNode);
+	return readInterior(this, 'quote', objectSlot(this, '_quote', viewNode));
 }
 function objectStringEnd$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {

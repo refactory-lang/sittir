@@ -11,7 +11,7 @@ import { isItemConfig, isNodeValue } from './utils.ts';
 import { sourceOf } from './source-stamp.ts';
 import { isArenaNode } from './built-arena.ts';
 import { dataOf } from './handle.ts';
-import { isTypedNode } from './stored-slot.ts';
+import { isTypedNode, opaqueText } from './stored-slot.ts';
 
 export function verifyStructure(value: unknown, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
 	if (typeof value === 'object' && value !== null && !seen.has(dataOf(value)) && !isArenaNode(value)) verifyNode(dataOf(value) as Record<string, unknown>, table, membership, seen);
@@ -19,7 +19,7 @@ export function verifyStructure(value: unknown, table: StructureTable, membershi
 
 function verifyNode(node: Record<string, unknown>, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
 	const row = typeof node.$type === 'number' ? table[node.$type] : undefined;
-	if (row !== undefined) checkRow(node, row, membership, table);
+	if (row !== undefined && opaqueText(node) === undefined) checkRow(node, row, membership, table);
 	for (const [key, child] of Object.entries(node)) {
 		if (!key.startsWith('$')) verifyBuilt(child, table, membership, seen);
 	}
@@ -81,7 +81,7 @@ function placementMisfit(value: unknown, [foldId, held]: readonly [fold: number,
 }
 
 function readMisfit(node: Readonly<Record<string, unknown>>, [accessor, kinds, required, folds, items]: NarrowingRead, membership: NamedMembership, table: StructureTable): string | undefined {
-	const read = node[accessor];
+	const read = opaqueText(node) === undefined ? node[accessor] : undefined;
 	const value = typeof read === 'function' ? (read as () => unknown).call(node) : read;
 	if (value === undefined || value === null) return required ? `its ${accessor} is absent` : undefined;
 	if (required && Array.isArray(value) && value.length === 0) return `its ${accessor} is empty`;

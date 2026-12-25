@@ -51,6 +51,7 @@ export interface StoredHoist {
 export interface StoredAccessor {
 	readonly name: string;
 	readonly read: string;
+	readonly required: boolean;
 	readonly hydrates?: 'one' | 'many';
 	readonly slot?: AssembledNonterminal;
 	readonly hoist?: StoredHoist;
@@ -92,14 +93,18 @@ function accessorRead(accessor: StoredAccessor, hops: string, list: string | und
 	return accessor.hoist === undefined ? spelled : `hoistRead(${spelled}, ${hops}, ${accessor.hoist.list})`;
 }
 
-function accessorMemberLines(prefix: string, accessors: readonly StoredAccessor[], list: string | undefined): string[] {
+export function interiorReadExpr(isInterior: boolean, { name, required }: Pick<StoredAccessor, 'name' | 'required'>, read: string): string {
+	return isInterior && required ? `readInterior(this, ${asciiJson(name)}, ${read})` : read;
+}
+
+function accessorMemberLines(prefix: string, accessors: readonly StoredAccessor[], list: string | undefined, isInterior: boolean): string[] {
 	return accessors.flatMap((accessor) => {
 		const name = `${prefix}$${accessor.name}`;
 		const hops = `${name}$hops`;
 		return [
 			...(accessor.hoist === undefined ? [] : [`const ${hops}: readonly HoistHop[] = [${accessor.hoist.hops.join(', ')}];`]),
 			`function ${name}(this: Held): unknown {`,
-			`  return ${accessorRead(accessor, hops, list)};`,
+			`  return ${interiorReadExpr(isInterior, accessor, accessorRead(accessor, hops, list))};`,
 			'}'
 		];
 	});
@@ -173,7 +178,7 @@ const givenParameters = (given: readonly string[]): string[] => given.map((name)
 
 export function objectViewLines({ members, type, accessors, setters, plan, list, trivia, shapes, root, verbatim }: ObjectView): string[] {
 	return [
-		...accessorMemberLines(members, accessors, list?.owns),
+		...accessorMemberLines(members, accessors, list?.owns, verbatim),
 		...groupSeatMemberLines(plan, members),
 		...(list?.hoisted ?? []),
 		`function ${members}$view(${[...VIEW_PARAMETERS, ...givenParameters(list?.given ?? [])].join(', ')}): object {`,

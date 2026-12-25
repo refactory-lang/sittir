@@ -5,7 +5,7 @@ import { spelledMember } from './spelled.ts';
 import { arenaRefOf } from './built-ref.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { treeOf } from './tree-token.ts';
-import { treeEngineHandle, treeNativeSlots, treeSlotTable, type TreeEngineHandle } from './engine-scope.ts';
+import { treeNativeSlots, treeSlotTable, type TreeEngineHandle } from './engine-scope.ts';
 import { type Arena } from './built-arena.ts';
 import { builderInputs, type BuilderInputs } from './builder-inputs.ts';
 import {
@@ -22,7 +22,7 @@ import {
 	type RecordCell
 } from './record-cell.ts';
 import { asReadOutput, coordinateOf, holdParsedTree, isStorageKey, type ReadOutput } from './node-data.ts';
-import { storedSlotRead } from './stored-slot.ts';
+import { opaqueText, refusePartOfOpaque, slotTablesOf, storedSlotRead } from './stored-slot.ts';
 import { dataOf, HANDLE, isObjectNode, isRecordPosition, LINK, refuseExpired, refuseExpiredLink, RELEASE_COUNT, resolveRoot, type Link, type RecordHandle, type RecordPosition, type Routed, type RoutedCoordinate } from './handle.ts';
 
 export function positionWords(position: RecordPosition): ChunkWords {
@@ -316,6 +316,7 @@ export interface RefusedSlot {
 }
 
 export function slotValuesOf(node: object, rows: readonly QuerySlotEntry[], refused?: (slot: RefusedSlot) => void): [storageKey: string, value: unknown][] {
+	if (opaqueText(node) !== undefined) return [];
 	const members = node as Record<string, unknown>;
 	const values = rows.flatMap(([accessor, , , storageKey, , blank]): [string, unknown][] => {
 		const stored = (value: unknown): unknown => (blank === true ? blankArmStored(value) : value);
@@ -340,9 +341,10 @@ export function slotValuesOf(node: object, rows: readonly QuerySlotEntry[], refu
 }
 
 export function builtInputs(node: object): BuilderInputs {
-	const tables = isObjectNode(node) ? (node[HANDLE] as TreeEngineHandle | undefined) : isRecordPosition(node) ? treeEngineHandle(node.$tree) : undefined;
+	const tables = slotTablesOf(node);
 	if (tables === undefined) throw new Error('a built row reads a node an engine built or parsed');
 	const kind = (node as { readonly $type: number }).$type;
+	refusePartOfOpaque(node, () => false);
 	const inputs = builderInputs(tables.querySlots[kind] ?? [], tables.structure[kind], (accessor) => {
 		const read = slotReader(node, accessor);
 		return typeof read === 'function' ? listed((read as () => unknown).call(node)) : undefined;
@@ -375,6 +377,7 @@ export function nativeSlotReader(node: object, accessor: string): ((this: object
 }
 
 export function slotItems(node: object, accessor: string): readonly unknown[] {
+	if (opaqueText(node) !== undefined) return [];
 	const read = slotReader(node, accessor);
 	const value = typeof read === 'function' ? (read as () => unknown).call(node) : read;
 	return Array.isArray(value) ? value : value === undefined ? [] : [value];
@@ -395,6 +398,7 @@ export function storedSlotValues(
 	slotsOf: (kind: number) => readonly QuerySlotEntry[] = engineSlotsOf(node),
 	refused?: (slot: RefusedSlot) => void
 ): [storageKey: string, value: unknown][] {
+	if (opaqueText(dataOf(node)) !== undefined) return [];
 	if (isRecordPosition(node)) return slotValuesOf(node, slotsOf((node as { readonly $type: number }).$type), refused);
 	const data = dataOf(node) as Readonly<Record<string, unknown>>;
 	const stored = Object.keys(data).filter(isStorageKey).map((key): [string, unknown] => [key, data[key]]);

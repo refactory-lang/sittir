@@ -55,6 +55,7 @@ import {
 	ownedList,
 	listLength,
 	listOption,
+	readInterior,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -12686,10 +12687,10 @@ export function buildVerbatimStringLiteral(config: T.VerbatimStringLiteral.Confi
 }
 
 function objectVerbatimStringLiteral$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectVerbatimStringLiteral$content3(this: Held): unknown {
-	return objectSlot(this, '_content3', viewNode);
+	return readInterior(this, 'content3', objectSlot(this, '_content3', viewNode));
 }
 function objectVerbatimStringLiteral$view(
 	data: NodeData,
@@ -15033,7 +15034,7 @@ export function buildShebangDirective(input: string, affix: boolean = true): T.S
 }
 
 function objectShebangDirective$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectShebangDirective$view(
 	data: NodeData,
@@ -15163,10 +15164,10 @@ export function buildRealLiteralArm1(
 }
 
 function objectRealLiteralArm1$integer(this: Held): unknown {
-	return objectSlot(this, '_integer', viewNode);
+	return readInterior(this, 'integer', objectSlot(this, '_integer', viewNode));
 }
 function objectRealLiteralArm1$fraction(this: Held): unknown {
-	return objectSlot(this, '_fraction', viewNode);
+	return readInterior(this, 'fraction', objectSlot(this, '_fraction', viewNode));
 }
 function objectRealLiteralArm1$marker(this: Held): unknown {
 	return objectSlot(this, '_marker', viewNode);
@@ -15178,7 +15179,7 @@ function objectRealLiteralArm1$exponent(this: Held): unknown {
 	return objectSlot(this, '_exponent', viewNode);
 }
 function objectRealLiteralArm1$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectRealLiteralArm1$view(
 	data: NodeData,
@@ -15271,7 +15272,7 @@ export function buildRealLiteralArm2(
 }
 
 function objectRealLiteralArm2$fraction(this: Held): unknown {
-	return objectSlot(this, '_fraction', viewNode);
+	return readInterior(this, 'fraction', objectSlot(this, '_fraction', viewNode));
 }
 function objectRealLiteralArm2$marker(this: Held): unknown {
 	return objectSlot(this, '_marker', viewNode);
@@ -15283,7 +15284,7 @@ function objectRealLiteralArm2$exponent(this: Held): unknown {
 	return objectSlot(this, '_exponent', viewNode);
 }
 function objectRealLiteralArm2$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectRealLiteralArm2$view(
 	data: NodeData,
@@ -15371,19 +15372,19 @@ export function buildRealLiteralArm3(
 }
 
 function objectRealLiteralArm3$integer(this: Held): unknown {
-	return objectSlot(this, '_integer', viewNode);
+	return readInterior(this, 'integer', objectSlot(this, '_integer', viewNode));
 }
 function objectRealLiteralArm3$marker(this: Held): unknown {
-	return objectSlot(this, '_marker', viewNode);
+	return readInterior(this, 'marker', objectSlot(this, '_marker', viewNode));
 }
 function objectRealLiteralArm3$exponentSign(this: Held): unknown {
 	return objectSlot(this, '_exponent_sign', viewNode);
 }
 function objectRealLiteralArm3$exponent(this: Held): unknown {
-	return objectSlot(this, '_exponent', viewNode);
+	return readInterior(this, 'exponent', objectSlot(this, '_exponent', viewNode));
 }
 function objectRealLiteralArm3$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectRealLiteralArm3$view(
 	data: NodeData,
@@ -15458,10 +15459,10 @@ export function buildRealLiteralArm4(
 }
 
 function objectRealLiteralArm4$integer(this: Held): unknown {
-	return objectSlot(this, '_integer', viewNode);
+	return readInterior(this, 'integer', objectSlot(this, '_integer', viewNode));
 }
 function objectRealLiteralArm4$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectRealLiteralArm4$view(
 	data: NodeData,
@@ -15539,7 +15540,7 @@ export function buildCommentArm1(input: string, affix: boolean = true): T.Commen
 }
 
 function objectCommentArm1$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectCommentArm1$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -15585,7 +15586,7 @@ export function buildCommentArm2(input: string, affix: boolean = true): T.Commen
 }
 
 function objectCommentArm2$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectCommentArm2$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {

@@ -55,6 +55,7 @@ import {
 	listLength,
 	listSeparatorOf,
 	listOption,
+	readInterior,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -5890,7 +5891,7 @@ export function buildEscapeSequenceArm1(input: string, affix: boolean = true): T
 }
 
 function objectEscapeSequenceArm1$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceArm1$view(
 	data: NodeData,
@@ -5945,7 +5946,7 @@ export function buildEscapeSequenceArm2(
 }
 
 function objectEscapeSequenceArm2$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceArm2$view(
 	data: NodeData,
@@ -5994,7 +5995,7 @@ export function buildEscapeSequenceArm3(input: string, affix: boolean = true): T
 }
 
 function objectEscapeSequenceArm3$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceArm3$view(
 	data: NodeData,
@@ -6043,7 +6044,7 @@ export function buildEscapeSequenceArm4(input: string, affix: boolean = true): T
 }
 
 function objectEscapeSequenceArm4$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceArm4$view(
 	data: NodeData,
@@ -6092,7 +6093,7 @@ export function buildEscapeSequenceArm5(input: string, affix: boolean = true): T
 }
 
 function objectEscapeSequenceArm5$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectEscapeSequenceArm5$view(
 	data: NodeData,
@@ -6194,10 +6195,10 @@ export function buildFloatLiteralArm1(
 }
 
 function objectFloatLiteralArm1$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectFloatLiteralArm1$content2(this: Held): unknown {
-	return objectSlot(this, '_content2', viewNode);
+	return readInterior(this, 'content2', objectSlot(this, '_content2', viewNode));
 }
 function objectFloatLiteralArm1$view(
 	data: NodeData,
@@ -6262,7 +6263,7 @@ export function buildFloatLiteralArm3(
 }
 
 function objectFloatLiteralArm3$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectFloatLiteralArm3$view(
 	data: NodeData,
@@ -6317,10 +6318,10 @@ export function buildFloatLiteralArm4Arm1(config: T.FloatLiteralArm4Arm1.Config)
 }
 
 function objectFloatLiteralArm4Arm1$prefix(this: Held): unknown {
-	return objectSlot(this, '_prefix', viewNode);
+	return readInterior(this, 'prefix', objectSlot(this, '_prefix', viewNode));
 }
 function objectFloatLiteralArm4Arm1$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectFloatLiteralArm4Arm1$view(
 	data: NodeData,
@@ -6376,10 +6377,10 @@ export function buildFloatLiteralArm4Arm2(config: T.FloatLiteralArm4Arm2.Config)
 }
 
 function objectFloatLiteralArm4Arm2$prefix(this: Held): unknown {
-	return objectSlot(this, '_prefix', viewNode);
+	return readInterior(this, 'prefix', objectSlot(this, '_prefix', viewNode));
 }
 function objectFloatLiteralArm4Arm2$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectFloatLiteralArm4Arm2$view(
 	data: NodeData,
@@ -6435,10 +6436,10 @@ export function buildFloatLiteralArm4Arm3(config: T.FloatLiteralArm4Arm3.Config)
 }
 
 function objectFloatLiteralArm4Arm3$prefix(this: Held): unknown {
-	return objectSlot(this, '_prefix', viewNode);
+	return readInterior(this, 'prefix', objectSlot(this, '_prefix', viewNode));
 }
 function objectFloatLiteralArm4Arm3$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectFloatLiteralArm4Arm3$view(
 	data: NodeData,
@@ -6494,7 +6495,7 @@ export function buildImaginaryLiteralArm1(
 }
 
 function objectImaginaryLiteralArm1$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm1$view(
 	data: NodeData,
@@ -6549,7 +6550,7 @@ export function buildImaginaryLiteralArm2(
 }
 
 function objectImaginaryLiteralArm2$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm2$view(
 	data: NodeData,
@@ -6604,7 +6605,7 @@ export function buildImaginaryLiteralArm3(
 }
 
 function objectImaginaryLiteralArm3$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm3$view(
 	data: NodeData,
@@ -6659,7 +6660,7 @@ export function buildImaginaryLiteralArm4(
 }
 
 function objectImaginaryLiteralArm4$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm4$view(
 	data: NodeData,
@@ -6714,7 +6715,7 @@ export function buildImaginaryLiteralArm5(
 }
 
 function objectImaginaryLiteralArm5$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm5$view(
 	data: NodeData,
@@ -6766,7 +6767,7 @@ export function buildImaginaryLiteralArm6(input: string | number, affix: boolean
 }
 
 function objectImaginaryLiteralArm6$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm6$view(
 	data: NodeData,
@@ -6818,7 +6819,7 @@ export function buildImaginaryLiteralArm7(input: string | number, affix: boolean
 }
 
 function objectImaginaryLiteralArm7$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm7$view(
 	data: NodeData,
@@ -6870,7 +6871,7 @@ export function buildImaginaryLiteralArm8(input: string | number, affix: boolean
 }
 
 function objectImaginaryLiteralArm8$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm8$view(
 	data: NodeData,
@@ -6919,7 +6920,7 @@ export function buildImaginaryLiteralArm9Arm1(input: string, affix: boolean = tr
 }
 
 function objectImaginaryLiteralArm9Arm1$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm9Arm1$view(
 	data: NodeData,
@@ -6968,7 +6969,7 @@ export function buildImaginaryLiteralArm9Arm2(input: string, affix: boolean = tr
 }
 
 function objectImaginaryLiteralArm9Arm2$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm9Arm2$view(
 	data: NodeData,
@@ -7017,7 +7018,7 @@ export function buildImaginaryLiteralArm9Arm3(input: string, affix: boolean = tr
 }
 
 function objectImaginaryLiteralArm9Arm3$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectImaginaryLiteralArm9Arm3$view(
 	data: NodeData,
@@ -7066,7 +7067,7 @@ export function buildCommentArm1(input: string, affix: boolean = true): T.Commen
 }
 
 function objectCommentArm1$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectCommentArm1$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -7112,7 +7113,7 @@ export function buildCommentArm2(input: string, affix: boolean = true): T.Commen
 }
 
 function objectCommentArm2$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectCommentArm2$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -9862,7 +9863,7 @@ export function buildRuneLiteralPlain(input: string, affix: boolean = true): T.R
 }
 
 function objectRuneLiteralPlain$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectRuneLiteralPlain$view(
 	data: NodeData,
@@ -9914,7 +9915,7 @@ export function buildRuneLiteralEscapedHexByte(
 }
 
 function objectRuneLiteralEscapedHexByte$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectRuneLiteralEscapedHexByte$view(
 	data: NodeData,
@@ -9972,7 +9973,7 @@ export function buildRuneLiteralEscapedOctalByte(
 }
 
 function objectRuneLiteralEscapedOctalByte$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectRuneLiteralEscapedOctalByte$view(
 	data: NodeData,
@@ -10024,7 +10025,7 @@ export function buildRuneLiteralEscapedLittleU(
 }
 
 function objectRuneLiteralEscapedLittleU$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectRuneLiteralEscapedLittleU$view(
 	data: NodeData,
@@ -10073,7 +10074,7 @@ export function buildRuneLiteralEscapedBigU(input: string, affix: boolean = true
 }
 
 function objectRuneLiteralEscapedBigU$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectRuneLiteralEscapedBigU$view(
 	data: NodeData,
@@ -10125,7 +10126,7 @@ export function buildRuneLiteralEscapedChar(
 }
 
 function objectRuneLiteralEscapedChar$content(this: Held): unknown {
-	return objectSlot(this, '_content', viewNode);
+	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
 function objectRuneLiteralEscapedChar$view(
 	data: NodeData,

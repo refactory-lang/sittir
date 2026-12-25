@@ -4943,47 +4943,126 @@ export const builtViews: BuiltViews = Object.freeze({
 		294: 3
 	}),
 	places: Object.freeze({
-		75: [[2, false, '_content']],
-		76: [[2, false, '_content']],
-		77: [[2, false, '_content']],
-		78: [[2, false, '_content']],
-		79: [[2, false, '_content']],
+		75: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		76: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		77: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		78: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		79: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		85: [
 			[2, false, '_content'],
-			[3, false, '_content2']
+			[3, false, '_content2'],
+			[4, false, '$verbatim']
 		],
-		87: [[2, false, '_content']],
+		87: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		88: [
 			[2, false, '_prefix'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
 		89: [
 			[2, false, '_prefix'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
 		90: [
 			[2, false, '_prefix'],
-			[3, false, '_content']
+			[3, false, '_content'],
+			[4, false, '$verbatim']
 		],
-		91: [[2, false, '_content']],
-		92: [[2, false, '_content']],
-		93: [[2, false, '_content']],
-		94: [[2, false, '_content']],
-		95: [[2, false, '_content']],
-		96: [[2, false, '_content']],
-		97: [[2, false, '_content']],
-		98: [[2, false, '_content']],
-		99: [[2, false, '_content']],
-		100: [[2, false, '_content']],
-		101: [[2, false, '_content']],
-		102: [[2, false, '_content']],
-		103: [[2, false, '_content']],
-		117: [[2, false, '_content']],
-		118: [[2, false, '_content']],
-		119: [[2, false, '_content']],
-		120: [[2, false, '_content']],
-		121: [[2, false, '_content']],
-		122: [[2, false, '_content']],
+		91: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		92: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		93: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		94: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		95: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		96: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		97: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		98: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		99: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		100: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		101: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		102: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		103: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		117: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		118: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		119: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		120: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		121: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
+		122: [
+			[2, false, '_content'],
+			[3, false, '$verbatim']
+		],
 		133: [
 			[2, true, '_elements'],
 			[3, false, '_top_level_declaration']
