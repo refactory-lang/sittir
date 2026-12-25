@@ -231,6 +231,18 @@ const LEGACY_OCTAL_WITNESSES = [
 
 const LEGACY_OCTAL_DIGITS = /0*[1-7][0-7]*/;
 
+const DECIMAL_INTEGER_PRODUCTION =
+	'Python 3 decinteger: nonzerodigit (["_"] digit)* | "0"+ (["_"] "0")*; Python 2 decimalinteger: nonzerodigit digit* | "0": a decimal integer that starts with a zero holds only zeros, and an underscore stands between two digits';
+const DECIMAL_INTEGER_WITNESSES = [
+	{ text: 'x = 08\n', form: ['08'], kind: 'integer', production: DECIMAL_INTEGER_PRODUCTION },
+	{ text: 'x = 0389\n', form: ['0389'], kind: 'integer', production: DECIMAL_INTEGER_PRODUCTION },
+	{ text: 'x = 08L\n', form: ['08', 'L'], kind: 'integer', production: DECIMAL_INTEGER_PRODUCTION },
+	{ text: 'x = 0_7\n', form: ['0_', '7'], kind: 'integer', production: DECIMAL_INTEGER_PRODUCTION },
+	{ text: 'x = 1_\n', form: ['1_'], kind: 'integer', production: DECIMAL_INTEGER_PRODUCTION }
+] as const;
+const DECIMAL_DIGITS = /[1-9](_?[0-9])*|0(_?0)*/;
+const IMAGINARY_DIGITS = /[0-9](_?[0-9])*/;
+
 const AS_BINDING_PRODUCTION =
 	'CPython grammar: `as` binds a target only in a with item (with_item: expression "as" star_target), an except clause (except_block: "except" expression "as" NAME), an import alias (dotted_as_name, import_from_as_name) and a case pattern (as_pattern: or_pattern "as" pattern_capture_target); no expression rule holds `as`, so CPython rejects `x = a as b` and `f(a as b)` with "invalid syntax"';
 
@@ -416,8 +428,8 @@ export default grammar(enrich(base), wire({
 			'1/0/0/2': field('marker', choice('L', 'l')),
 			'2/0/0/2': field('marker', choice('L', 'l')),
 			'3/0/0/2': field('marker', choice('L', 'l')),
-			'4/0/0/1': field('marker', choice('L', 'l')),
-			'4/1/0/1': field('marker', choice('j', 'J')),
+			'4/0/0/0/1': field('marker', choice('L', 'l')),
+			'4/1/0/0/1': field('marker', choice('j', 'J')),
 			0: variant('hex'),
 			'0/0': variant('long'),
 			'0/1': variant('plain', { default: true }),
@@ -634,10 +646,24 @@ export default grammar(enrich(base), wire({
 		]
 	},
 	rules: {
-		integer: reauthored('semantic-gap', LEGACY_OCTAL_WITNESSES, ($, original) => {
-			const [hex, octal, binary, decimal] = original.content.members;
-			return token(choice(hex, octal, binary, seq('0', LEGACY_OCTAL_DIGITS, optional(/[Ll]/)), decimal));
-		}),
+		integer: reauthored(
+			[
+				['semantic-gap', LEGACY_OCTAL_WITNESSES],
+				['accepts-invalid-syntax', DECIMAL_INTEGER_WITNESSES]
+			],
+			($, original) => {
+				const [hex, octal, binary] = original.content.members;
+				return token(
+					choice(
+						hex,
+						octal,
+						binary,
+						seq('0', LEGACY_OCTAL_DIGITS, optional(/[Ll]/)),
+						seq(choice(seq(DECIMAL_DIGITS, /[Ll]/), seq(IMAGINARY_DIGITS, /[jJ]/), DECIMAL_DIGITS))
+					)
+				);
+			}
+		),
 		_exec_statement_optional1: reauthored('accepts-invalid-syntax', EXEC_WITNESSES, ($) => seq('in', field('globals', $.expression), optional($.__exec_statement_optional1_optional1))),
 		__exec_statement_optional1_optional1: vocabulary(($) => seq(',', field('locals', $.expression))),
 		assert_statement: reauthored('accepts-invalid-syntax', ASSERT_WITNESSES, ($) =>

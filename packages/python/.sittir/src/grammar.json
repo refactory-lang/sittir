@@ -8715,31 +8715,33 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "REPEAT1",
-            "content": {
-              "type": "PATTERN",
-              "value": "[0-9]+_?"
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "marker",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "L"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[1-9](_?[0-9])*|0(_?0)*"
+              },
+              {
+                "type": "FIELD",
+                "name": "marker",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "L"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "l"
+                    }
+                  ]
                 },
-                {
-                  "type": "STRING",
-                  "value": "l"
+                "annotations": {
+                  "fieldSource": "override"
                 }
-              ]
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
+              }
+            ]
           }
         ]
       },
@@ -8754,31 +8756,33 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "REPEAT1",
-            "content": {
-              "type": "PATTERN",
-              "value": "[0-9]+_?"
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "marker",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "j"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[0-9](_?[0-9])*"
+              },
+              {
+                "type": "FIELD",
+                "name": "marker",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "j"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "J"
+                    }
+                  ]
                 },
-                {
-                  "type": "STRING",
-                  "value": "J"
+                "annotations": {
+                  "fieldSource": "override"
                 }
-              ]
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
+              }
+            ]
           }
         ]
       },
@@ -8793,11 +8797,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "REPEAT1",
-            "content": {
-              "type": "PATTERN",
-              "value": "[0-9]+_?"
-            }
+            "type": "PATTERN",
+            "value": "[1-9](_?[0-9])*|0(_?0)*"
           }
         ]
       },

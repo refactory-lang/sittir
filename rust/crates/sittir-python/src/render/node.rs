@@ -27672,7 +27672,7 @@ fn prepare_integer_legacy_octal_plain<N: IntegerLegacyOctalPlainPrepare + ?Sized
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::INTEGER_DECIMAL_LONG, interior = "^(?<content>[0-9](?:_?[0-9])*_?)(?<marker>L|l)$", words = 5, fields = IntegerDecimalLongFields, prepare = IntegerDecimalLongPrepare, view = IntegerDecimalLongNodeRecord, prepare_fn = prepare_integer_decimal_long)]
+#[node(kind = kind::INTEGER_DECIMAL_LONG, interior = "^(?<content>(?:[1-9](?:_?[0-9])*|0(?:_?0)*))(?<marker>L|l)$", words = 5, fields = IntegerDecimalLongFields, prepare = IntegerDecimalLongPrepare, view = IntegerDecimalLongNodeRecord, prepare_fn = prepare_integer_decimal_long)]
 pub struct IntegerDecimalLongNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -27760,7 +27760,7 @@ fn prepare_integer_decimal_long<N: IntegerDecimalLongPrepare + ?Sized>(node: &mu
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::INTEGER_DECIMAL_IMAGINARY, interior = "^(?<content>[0-9](?:_?[0-9])*_?)(?<marker>j|J)$", words = 5, fields = IntegerDecimalImaginaryFields, prepare = IntegerDecimalImaginaryPrepare, view = IntegerDecimalImaginaryNodeRecord, prepare_fn = prepare_integer_decimal_imaginary)]
+#[node(kind = kind::INTEGER_DECIMAL_IMAGINARY, interior = "^(?<content>(?:[0-9](?:_?[0-9])*))(?<marker>j|J)$", words = 5, fields = IntegerDecimalImaginaryFields, prepare = IntegerDecimalImaginaryPrepare, view = IntegerDecimalImaginaryNodeRecord, prepare_fn = prepare_integer_decimal_imaginary)]
 pub struct IntegerDecimalImaginaryNode {
     #[wire(key = "$_layout")]
     #[layout]
