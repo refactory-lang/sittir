@@ -306,6 +306,24 @@ describe('readBindings', () => {
 		]);
 	});
 
+	it("reads a token class beneath a sub-grammar's root as it does a bare one, and a kind beneath the same root as a claim", async () => {
+		const { claims, slots } = await readBindings(
+			[
+				'(index_type_query "keyof" @type.keyword.operator) @type.expression.unary.index',
+				'(rest_pattern "..." @pattern.keyword.operator) @pattern.element.rest',
+				'(token_tree ["(" ")"] @macro.punctuation.delimiter)',
+				'(crate) @type.keyword.import',
+				'(crate) @type.identifier'
+			].join('\n')
+		);
+		expect(claims.map((c) => [c.vocab, c.kind])).toEqual([
+			['type.expression.unary.index', 'index_type_query'],
+			['pattern.element.rest', 'rest_pattern'],
+			['type.identifier', 'crate']
+		]);
+		expect(slots).toEqual([]);
+	});
+
 	it('reads a top-level alternation as one pattern per option', async () => {
 		const { claims } = await readBindings('[(true) (false)] @literal.boolean');
 		expect(claims.map((c) => [c.vocab, c.kind])).toEqual([

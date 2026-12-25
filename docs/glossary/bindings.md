@@ -888,7 +888,7 @@ Whether a capture sits where it would claim a kind: a path anywhere, or a non-`_
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::isTokenClass`
 
-Whether a capture is in a token-class namespace.
+Whether a capture classes a token and claims nothing: its first segment is a token class (`TOKEN_CLASSES`), or its first is a sub-grammar (`SUB_GRAMMARS`) and its second is one (`@type.keyword.operator`).
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::isClaim`
 
@@ -2364,7 +2364,7 @@ What a bound name reads from the vocabulary (`boundKindName`): the namespaces it
 
 The sub-namespaces among a set of kind paths: each two-segment prefix whose root is a sub-grammar (`SUB_GRAMMARS`) and whose second segment is a top-level namespace of the set, when a kind lies beneath it. So `type.expression` is one, since the vocabulary has an `expression` namespace and kinds beneath `type.expression`; `type.literal` is none, since it holds no kind, and `type.mapped` is none, since no top-level namespace is named `mapped`. The test reads the kinds and nothing else, with no list of levels. `readVocabulary` stamps the set once over every kind (`Vocabulary::subNamespaces`), so a bound name never depends on a language's composition; `boundKindName` puts the sub-grammar before a sub-namespace the name keeps.
 
-### `packages/codegen/src/bindings/vocabulary.ts::SUB_GRAMMARS`
+### `packages/codegen/src/bindings/facts.ts::SUB_GRAMMARS`
 
 The vocabulary's sub-grammars, `type`, `pattern` and `macro`: the top-level namespaces whose kinds form a language of their own inside the host's, with namespaces that mirror the host's. A bound name beneath one puts it before the sub-namespace the name keeps (`vocabularySubNamespaces`, `boundKindName`). The vocabulary check reads a path's level from its root, and lets an alias end in another word than its target when both sit beneath one sub-grammar (`plan.ts::levelOf`, `plan.ts::aliasIssues`).
 

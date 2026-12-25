@@ -16,6 +16,7 @@ import type { EnumMember } from '@sittir/model/node-model-members';
 import type { SlotSelector, ModelSlot } from '@sittir/model/node-model-portable';
 
 export const WILDCARD = '_';
+export const SUB_GRAMMARS: ReadonlySet<string> = new Set(['macro', 'pattern', 'type']);
 
 export type Anchor = StepAnchor;
 

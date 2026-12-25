@@ -17,7 +17,7 @@ import type {
 } from '@sittir/scm';
 import type { LeadMatch } from '@sittir/model/effects';
 import { loadPinnedBuild, type PinnedBuild } from '../bootstrap/pinned.ts';
-import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, WILDCARD } from './facts.ts';
+import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, WILDCARD, SUB_GRAMMARS } from './facts.ts';
 import { type SlotSelector } from '@sittir/model/node-model-portable';
 
 type Kinds = LanguageEngine<ScmAPI>['kinds'];
@@ -191,7 +191,10 @@ const TOKEN_CLASSES: ReadonlySet<string> = new Set(['keyword', 'punctuation']);
 const vocabCapture = (v: Visit, capture: string): boolean => isPath(capture) || v.claimed.has(capture);
 const inClaimPosition = (v: Visit, capture: string, atTop: boolean): boolean =>
 	vocabCapture(v, capture) || (atTop && !capture.startsWith('_'));
-const isTokenClass = (capture: string): boolean => TOKEN_CLASSES.has(capture.split('.')[0] ?? capture);
+const isTokenClass = (capture: string): boolean => {
+	const [root = capture, beneath = ''] = capture.split('.');
+	return TOKEN_CLASSES.has(SUB_GRAMMARS.has(root) ? beneath : root);
+};
 const isClaim = (v: Visit, capture: string, atTop: boolean): boolean => inClaimPosition(v, capture, atTop) && !isTokenClass(capture);
 
 function placement(v: Visit): SlotSelector {
