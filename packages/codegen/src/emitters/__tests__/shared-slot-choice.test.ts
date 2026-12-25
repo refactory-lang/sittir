@@ -4,7 +4,7 @@ import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { duplicateSlots, seam, withJoinArm } from '../render-body.ts';
+import { ADJACENT, duplicateSlots, seam, withJoinArm } from '../render-body.ts';
 import { concat, gate, slot } from '@sittir/model/render-body';
 import { type Body, type IfArm } from '@sittir/model/render-body';
 import { flatSlotBody, runTemplateEmitter } from '../templates.ts';
@@ -342,12 +342,12 @@ describe('flatSlotBody', () => {
 		const qualified = concat(slot('elements'), seam('elements_after'), slot('type_qualifier'), typeGate, seam('elements_2_before'), slot('elements_2'));
 		expect(flatSlotBody([bare, qualified])).toEqual({
 			body: concat(
-				gate('elements', slot('elements')),
+				slot('elements'),
 				seam('elements_after'),
 				gate('type_qualifier', slot('type_qualifier')),
 				typeGate,
 				seam('elements_2_before'),
-				gate('elements_2', slot('elements_2'))
+				slot('elements_2')
 			),
 			slots: ['elements', 'type_qualifier', 'type', 'elements_2']
 		});
@@ -358,11 +358,50 @@ describe('flatSlotBody', () => {
 		const NEXT = { previous: false, next: true };
 		const one = concat(withJoinArm(slot('a'), PREVIOUS), gate('b', slot('b')));
 		const other = concat(withJoinArm(slot('a'), NEXT), gate('b', withJoinArm(slot('b'), NEXT)), slot('c'));
-		expect(flatSlotBody([one, other])?.body).toEqual(concat(gate('a', withJoinArm(slot('a'), { previous: true, next: true })), gate('b', withJoinArm(slot('b'), NEXT)), gate('c', slot('c'))));
+		expect(flatSlotBody([one, other])?.body).toEqual(concat(withJoinArm(slot('a'), { previous: true, next: true }), gate('b', withJoinArm(slot('b'), NEXT)), gate('c', slot('c'))));
+	});
+
+	it('tests a slot for presence unless every arm writes it without a test', () => {
+		const flat = (...arms: readonly Body[]) => flatSlotBody(arms)?.body;
+		expect(flat(concat(slot('a'), slot('b')), concat(slot('a'), slot('b')))).toEqual(concat(slot('a'), slot('b')));
+		expect(flat(concat(slot('a'), slot('b')), concat(slot('a'), gate('b', slot('b'))))).toEqual(concat(slot('a'), gate('b', slot('b'))));
+		expect(flat(concat(slot('a'), slot('b')), slot('a'))).toEqual(concat(slot('a'), gate('b', slot('b'))));
+	});
+
+	it('writes a tight join with the slot it leads into, and only when that slot is written', () => {
+		const touching = concat(slot('a'), ADJACENT, slot('b'));
+		expect(flatSlotBody([touching, touching])?.body).toEqual(touching);
+		expect(flatSlotBody([touching, concat(slot('a'), ADJACENT, slot('c'), ADJACENT, slot('b'))])?.body).toEqual(concat(slot('a'), gate('c', concat(ADJACENT, slot('c'))), ADJACENT, slot('b')));
+	});
+
+	it('declines a tight join that leads into no slot, and a slot only some arms join tightly', () => {
+		expect(flatSlotBody([concat(slot('a'), ADJACENT), slot('a')])).toBeUndefined();
+		expect(flatSlotBody([concat(slot('a'), ADJACENT, slot('b')), concat(slot('a'), slot('b'))])).toBeUndefined();
 	});
 
 	it('declines a seam named for no neighbouring slot, and a slot whose seams differ between arms', () => {
 		expect(flatSlotBody([concat(slot('a'), seam('x_after'), slot('b')), concat(slot('a'), slot('c'), slot('b'))])).toBeUndefined();
 		expect(flatSlotBody([concat(slot('a'), seam('a_after'), slot('b')), concat(slot('a'), slot('c'), slot('b'))])).toBeUndefined();
+	});
+});
+
+describe('a choice between whole sequences that all hold one set of slots', () => {
+	const word = pattern('[a-z]+');
+	const digits = pattern('[0-9]+');
+	const written = (holder: unknown): readonly string[] => {
+		const { emit } = compile({ root: seq(str('start'), sym('holder')), holder, word, digits });
+		return emit()
+			.bodies.get('holder')!
+			.map((node) => (node.kind === 'slot' ? node.name : node.kind));
+	};
+
+	it('writes a required slot that holds one of several tokens without a presence test', () => {
+		const arm = (tokens: readonly [string, string], right: string) => seq(field('left', sym('digits')), field('operator', choice(...tokens.map(str))), field('right', sym(right)));
+		expect(written(choice(arm(['*', '+'], 'digits'), arm(['~', '&'], 'word'))).filter((part) => part !== 'adjacent')).toEqual(['left', 'operator', 'right']);
+	});
+
+	it('writes slots that touch when each may hold a word', () => {
+		const arm = (first: string, second: string) => seq(field('first', sym(first)), field('second', sym(second)));
+		expect(written(choice(arm('digits', 'word'), arm('word', 'digits')))).toEqual(['first', 'adjacent', 'second']);
 	});
 });
