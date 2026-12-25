@@ -87,7 +87,7 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 				const block = compact(interfaceBlock(types, node.typeName));
 				for (const hint of listSlotHints(node, { nodeMap }, kindEntriesOf[grammar]!)) {
 					expect(compact(types), `${hint.kind.typeName} builder arguments`).toContain(`exportnamespace${hint.kind.typeName}{`);
-					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<${hint.arrays === undefined ? '' : 'ArrayArgs<'}${compact(heldArgumentsText(hint.arrays?.holder ?? hint.holder, hint.arrays?.kind ?? hint.kind, 'BuildArgs', nodeMap, kindEntriesOf[grammar]!))}${hint.arrays === undefined ? '' : '>'}${{ refused: '', cleared: ',true', kept: '|[readonly[]]', emptied: '|[]|[readonly[]]' }[hint.empty]}>;`);
+					expect(block, `${node.kind}.${hint.slot}`).toContain(`readonly${hint.slot}:ListSlotHint<${hint.arrays === undefined ? '' : 'ArrayArgs<'}${compact(heldArgumentsText(hint.arrays?.holder ?? hint.holder, hint.arrays?.kind ?? hint.kind, 'BuildArgs', nodeMap, kindEntriesOf[grammar]!))}${hint.arrays === undefined ? '' : '>'}${hint.alone.length === 0 ? '' : `|[readonly[Admit<${hint.alone.map((node) => `T.${node.typeName}`).join('|')}>]]`}${{ refused: '', cleared: ',true', kept: '|[readonly[]]', emptied: '|[]|[readonly[]]' }[hint.empty]}>;`);
 				}
 			}
 			const listsOf = (node: AssembledNode): readonly string[] => listSlotHints(node, { nodeMap }, kindEntriesOf[grammar]!).map(({ slot }) => slot);

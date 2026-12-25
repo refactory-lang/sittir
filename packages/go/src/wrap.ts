@@ -6925,7 +6925,7 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 					),
 				undefined,
 				[TSKindId.LiteralElement],
-				[TSKindId.LiteralValue, TSKindId.LiteralValueElements],
+				[TSKindId.LiteralValueElements],
 				undefined,
 				true
 			);
@@ -7025,7 +7025,7 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 					),
 				undefined,
 				[TSKindId.LiteralElement],
-				[TSKindId.LiteralValue, TSKindId.LiteralValueElements],
+				[TSKindId.LiteralValueElements],
 				undefined,
 				true
 			);

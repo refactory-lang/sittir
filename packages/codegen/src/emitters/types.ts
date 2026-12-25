@@ -73,7 +73,7 @@ import type { SitePreference } from '../compiler/model/site-preferences.ts';
 import { displayNameOf, displayedKinds, ownsItsDisplay } from '../compiler/model/display-name.ts';
 import { continuationTriviaKinds, emptyForms, type EmptyForm, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
-import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
+import { keywordPresenceKind, keywordPresenceStorage, resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 
 type StructuralNode = SlotBearingCompound | AssembledAlias<SlotBearingCompound>;
 
@@ -1162,11 +1162,12 @@ function narrowingType(member: AssembledNode, slots: readonly (readonly [accesso
 	]);
 }
 
-function listSlotHintType({ holder, kind, empty, arrays }: ListSlotHintFacts, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
-	const args =
+function listSlotHintType({ holder, kind, empty, alone, arrays }: ListSlotHintFacts, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	const built =
 		arrays === undefined
 			? heldArgumentsType(holder, kind, 'BuildArgs', nodeMap, kindEntries)
 			: genericType('ArrayArgs', heldArgumentsType(arrays.holder, arrays.kind, 'BuildArgs', nodeMap, kindEntries));
+	const args = alone.length === 0 ? built : unionType([built, tupleType([readonlyType(tupleType([genericType('Admit', unionType(alone.map((node) => typeNamed('T.', node.typeName))))]))])]);
 	if (empty === 'cleared') return genericType('ListSlotHint', args, literalType(true));
 	return genericType('ListSlotHint', unionType([args, ...(empty === 'emptied' ? [tupleType([])] : []), ...(empty === 'refused' ? [] : [tupleType([readonlyType(tupleType([]))])])]));
 }
@@ -1226,6 +1227,12 @@ function slotHintMembers(node: StructuralNode, ctx: InnerSideCtx, kindEntries: r
 	if (clears.size > 0) {
 		entries.push({ name: '$clears', readonly: true, type: objectType([...clears].map(([slot, cleared]) => ({ name: propertyName(slot), readonly: true, type: stringUnionType(cleared) }))) });
 	}
+	const counted = storage.slots.flatMap((slot): PropertySignature[] => {
+		const keyword = keywordPresenceKind(slot, nodeMap) === 'count' ? keywordPresenceStorage(slot, nodeMap) : undefined;
+		const entry = keyword?.via === 'kindId' ? kindEntries.find(({ id }) => id === keyword.kindId) : undefined;
+		return entry === undefined ? [] : [{ name: propertyName(slot.propertyName), readonly: true, type: kindIdType(entry) }];
+	});
+	if (counted.length > 0) entries.push({ name: '$counted', readonly: true, type: objectType(counted) });
 	if (listSlots.length > 0) {
 		entries.push({ name: '$listSlots', readonly: true, type: objectType(listSlots.map((hint) => ({ name: propertyName(hint.slot), readonly: true, type: listSlotHintType(hint, nodeMap, kindEntries) }))) });
 	}

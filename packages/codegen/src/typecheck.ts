@@ -41,8 +41,9 @@ export function typeCheckOutput(command: string, args: readonly string[], cwd: s
 	}
 }
 
-export const tsrsDiagnostics = (tsconfig: string, cwd: string): TypeCheckDiagnostic[] =>
-	parseTypeCheckDiagnostics(typeCheckOutput('pnpm', ['exec', 'tsrs', '-p', tsconfig, '--noEmit'], cwd));
+export const tsrsOutput = (args: readonly string[], cwd: string): string => typeCheckOutput('pnpm', ['exec', 'tsrs', ...args], cwd);
+
+export const tsrsDiagnostics = (tsconfig: string, cwd: string): TypeCheckDiagnostic[] => parseTypeCheckDiagnostics(tsrsOutput(['-p', tsconfig, '--noEmit'], cwd));
 
 export interface TypeCheckProbe {
 	readonly extends: string;

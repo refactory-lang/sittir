@@ -36,7 +36,7 @@ The handle's `settle`, chosen once when the engine is assembled: the identity in
 
 ### `packages/common/src/create-engine.ts::admitterOf`
 
-The handle's `admit`, chosen once at assembly like `settle`: `undefined` in the default `'compileTimeOnly'` mode, so a generated site (`currentHandle()?.admit?.(…)`) evaluates none of its arguments and the check costs nothing when it is off, and in `'runtime'` mode a lookup of the kind's row in the structure table followed by `checkInput`, passing the optional key list a refine form supplies. A kind id with no row, or one that is not a number, admits anything. The mode is never read per call, and every caller calls `handle.admit` rather than `checkInput`.
+The handle's `admit`, chosen once at assembly like `settle`: `undefined` in the default `'compileTimeOnly'` mode, so a generated site (`currentHandle()?.admit?.(…)`) evaluates none of its arguments and the check costs nothing when it is off, and in `'runtime'` mode a lookup of the kind's row in the structure table followed by `checkInput`, passing the optional key list of a caller that holds the input to other keys than the row's: a slot admitted by itself (`admitSlot`) and a form's config (`formConfig`). A site that runs before the builder places its input passes `keysOnly`, and `checkInput` then looks at the keys alone, not at the kinds given. A kind id with no row, or one that is not a number, admits anything. The mode is never read per call, and every caller calls `handle.admit` rather than `checkInput`.
 
 ### `packages/common/src/create-engine.ts::ownAdmitterOf`
 
@@ -188,7 +188,11 @@ Iterates a view. It splits the plan, runs the early steps over entries (a kind, 
 
 ### `packages/common/src/query.ts::slotEntries`
 
-The entries of a slot source. A slot's items are already read with their node, so the early steps run over them in memory, and `where` runs as one native call per kind.
+The entries of a slot source (`viewedItems`). A slot's items are already read with their node, so the early steps run over them in memory, and `where` runs as one native call per kind.
+
+### `packages/common/src/query.ts::viewedItems`
+
+What a view of a slot goes over: the items the slot's accessor returns, and for a slot that counts a repeated keyword the keyword's kind id as many times as it is written. The accessor's count itself is no item: `ofType` would take it for a kind id. The presence of a keyword that can't be repeated stays the one item `true` or `false`.
 
 ### `packages/common/src/query.ts::walkEntries`
 
@@ -248,7 +252,7 @@ What a `where` callback receives: a Proxy whose members are the accessors of a k
 
 ### `packages/common/src/query.ts::slotsOf`
 
-A kind's query slots by accessor, each its subject (its number keyed by the kind) and the keyword its row names (`undefined` for a text slot), read once per table and kind.
+A kind's query slots by accessor, each its subject (its number keyed by the kind), the keyword its row names (`undefined` for a text slot) and that keyword's kind id, read once per table and kind.
 
 ### `packages/common/src/query.ts::everyAccessor`
 
@@ -288,7 +292,7 @@ An accessor's member in the check a `where` runs before its view's kinds are kno
 
 ### `packages/common/src/query.ts::presenceRef`
 
-The member of a slot that holds a keyword's presence. `eq(true)` records a presence leaf over the slot, and `eq(false)` its negation, so the leaf carries no boolean. A text, and `match`, are refused with a message naming `eq(true)` and `eq(false)`, never compiled to a text leaf that would match the keyword's spelling.
+The member of a slot that holds a keyword's presence. `eq(true)` records a `present` leaf over the slot and `eq(false)` an `absent` one, so the leaf carries no boolean. The two are not each other's negation: on a node without the slot both fail, and only `eq(true).not()` holds. A text, and `match`, are refused with a message naming `eq(true)` and `eq(false)`, never compiled to a text leaf that would match the keyword's spelling.
 
 ### `packages/common/src/query-pattern.ts::patternRefusal`
 
@@ -413,7 +417,7 @@ The kind membership table a `'runtime'` engine's structure verifier reads, with 
 
 ### `packages/common/src/verify-structure.ts::checkInput`
 
-`checkInput(row, args, declared, membership, own)` checks the arguments a builder was called with against the kind's row, where `verifyStructure` checks the node that came out, because a built node holds neither a key the kind does not declare nor an item the builder dropped. `declared` is the config keys to check against and defaults to the row's own `config`. A refine form writes a node of its parent kind with its own narrowed config, so it passes its own key list: the parent's row would refuse the form's valid keys. A config-first kind's plain-object first argument whose key is outside `declared` plus the row's `options`, and does not start with `$`, throws `<kind>: undeclared config key '<key>'`. A kind whose builder takes its items spread (a row with `lists` and no `config`) is checked the way its coercer reads its arguments: a first argument that is a plain object, carries no `$type` and holds only option keys is the options bag and is skipped; a bag that holds at least one option key and another key, with more arguments following, throws `<kind>: undeclared option '<key>'`; and a sole remaining config object that carries a list key is a keyed config, unless its `$type` names a kind other than `own`, the row's own kind id: such a config is one item (`isItemConfig`), whose keys its own coercer checks. The keys of a keyed config must be the row's list names or options, else `<kind>: undeclared config key '<key>'`. Any other plain object is read as a loose child and is not refused here: a lone object whose keys are not all options reaches the coercer's resolver, whose error names the keys that are neither slots nor options of the candidate kinds. A nested config or an options bag aimed at a child is checked by the child's own coercer, so the same rules hold at every hop. The list check reads the items the coercer would use: a spread coercer splits its leading options first and then unwraps a single array or keyed config, so the check does the same. Checking the container first would let `statementBlock.coerce({}, [statement, null])` drop the `null` before the raw builder could see it. Each `lists` entry that does not admit holes is read with `listInput`; an `undefined` or `null` item throws `<kind>.<property>: absent item at index <i>`. A list that admits holes is skipped. A fold placed at a narrowed position is not checked here, since a positional argument and a `$with` value never reach a config key; `checkRow` checks the node the builder produced. Input of any other shape (a string, a node, a coordinate) is not a config and passes.
+`checkInput(row, args, declared, membership, own)` checks the arguments a builder was called with against the kind's row, where `verifyStructure` checks the node that came out, because a built node holds neither a key the kind does not declare nor an item the builder dropped. `declared` is the config keys to check against and defaults to the row's own `config`. A form writes a node of its parent kind with its own narrowed config, so it passes its own key list: the parent's row would refuse the form's valid keys. A config-first kind's plain-object first argument whose key is outside `declared` plus the row's `options`, and does not start with `$`, throws `<kind>: undeclared config key '<key>'`. A kind whose builder takes its items spread (a row with `lists` and no `config`) is checked the way its coercer reads its arguments: a first argument that is a plain object, carries no `$type` and holds only option keys is the options bag and is skipped; a bag that holds at least one option key and another key, with more arguments following, throws `<kind>: undeclared option '<key>'`; and a sole remaining config object that carries a list key is a keyed config, unless its `$type` names a kind other than `own`, the row's own kind id: such a config is one item (`isItemConfig`), whose keys its own coercer checks. The keys of a keyed config must be the row's list names or options, else `<kind>: undeclared config key '<key>'`. Any other plain object is read as a loose child and is not refused here: a lone object whose keys are not all options reaches the coercer's resolver, whose error names the keys that are neither slots nor options of the candidate kinds. A nested config or an options bag aimed at a child is checked by the child's own coercer, so the same rules hold at every hop. The list check reads the items the coercer would use: a spread coercer splits its leading options first and then unwraps a single array or keyed config, so the check does the same. Checking the container first would let `statementBlock.coerce({}, [statement, null])` drop the `null` before the raw builder could see it. Each `lists` entry that does not admit holes is read with `listInput`; an `undefined` or `null` item throws `<kind>.<property>: absent item at index <i>`. A list that admits holes is skipped. A fold placed at a narrowed position is not checked here, since a positional argument and a `$with` value never reach a config key; `checkRow` checks the node the builder produced. Input of any other shape (a string, a node, a coordinate) is not a config and passes.
 
 ### `packages/common/src/verify-structure.ts::isConfigInput`
 
@@ -443,9 +447,9 @@ Storage for a slot that holds only kind ids: text, or a node's text, in the slot
 
 Whether a value is a node of one kind id, a coordinate of that kind included (`isNodeValue`). It answers a boolean and never narrows. Narrowing an argument typed as a union that holds a node's `.Bound` beside its storage type filters the members against each other, and that comparison exceeds the checker's depth on deeply nested grammars; a caller that already knows what it will do with a hit casts once instead.
 
-### `packages/common/src/utils.ts::nodeOfKind`
+### `packages/common/src/utils.ts::isNodeWhere`
 
-The value when it is a node of the kind, and `undefined` otherwise, so that a generated check for one of several kinds can be written as a chain of `??`.
+Whether a value is a node, a coordinate included (`isNodeValue`), whose kind id a test holds for. The test is generated code, one `switch` on the kind id (`kindTestValue`), and it runs once whatever the number of kinds. A value with no kind id never reaches it.
 
 ### `packages/common/src/utils.ts::isWrapperConfig`
 
@@ -599,6 +603,10 @@ What every `$with` setter runs its rebuild through. It runs the rebuild inside t
 
 `node.$trivia.leading(...)` and `.trailing(...)`: with items it replaces that side and returns the node; with none it returns the entries the side holds (`sideOf`). An item is a trivia node, a whitespace kind id, or text, which is a whitespace kind when spelled exactly so and a comment otherwise. It needs the node's engine for the grammar's trivia facts. A parsed node's side is its tree's trivia table's, so a read returns the comments and the stored line layout the table assigns it, and a write lands in the table (`triviaWriter`), where any route to the node reads it back and the render frames the node with it. A writer that keeps a side's entries reads them and writes them back with its addition.
 
+### `packages/common/src/node-data.ts::hasLeading`
+
+Whether a value is a node with leading trivia, read or written, in either storage (`sideEntries`). A generated placement function asks it where a node alone may stand on the line, as its kind there writes nothing before it, or in a list that opens on a new line: a comment ends its line, so a node behind one goes into the list.
+
 ### `packages/common/src/node-data.ts::holdParsedTree`
 
 `holdTree` for the objects a read returned, which is where read provenance starts (`carryParsedTree` passes it from a record view to the child objects its cells hold): every object it visits also counts as read (`isParsed`), and is stamped `Source.Ts` (`stampSource`), so it stays a node after an edit drops its tree token. The engine's read sites call it; a caller that re-holds a copy calls `holdTree`, so the copy holds the tree without counting as read. Provenance is a symbol member naming the object itself. A spread copies members, so a copy carries the member, but it names the object it was copied from, and the copy does not count as read: a copy built with different trivia must not inherit a fact about its original. An object that takes no member (frozen or sealed) is kept in a weak set instead, which only such objects enter. A weak set holding every read object would put an entry per read in one module-wide table, which the engine rehashes at the first add after each collection.
@@ -658,7 +666,7 @@ The `Symbol.iterator` member of a list node: the iterator of the items it holds 
 
 ### `packages/common/src/utils.ts::listSlotWith`
 
-A list slot's `$with` setter. With no arguments it clears an optional slot or builds the empty list. An empty array does the same, except at an optional slot whose list has an empty form (`empty`), where it builds that. One argument that is the list itself, a node of a kind the slot admits, a number that is the id of a stored kind the slot admits (`units`; such a kind has no node to hold, so its id is the value, while the id of a kind that needs a node is no complete value), or `undefined` is set as it is. A lone node or kind id that the slot's builder puts into another of the slot's kinds is put there (`place`). An array whose only item is the list it would build is that list (`alone`). Anything else is the list's items. The list the slot holds takes them through its own setter (`items` names it), so its comments, its delimiter and its unchanged items' wrappers stay; where the slot holds none, or another kind, the items build a list, each element built as `toElement` builds it.
+A list slot's `$with` setter. With no arguments it clears an optional slot or builds the empty list. An empty array does the same, except at an optional slot whose list has an empty form (`empty`), where it builds that. One argument that is the list itself, a node of a kind the slot admits, a number that is the id of a stored kind the slot admits (`units`; such a kind has no node to hold, so its id is the value, while the id of a kind that needs a node is no complete value), or `undefined` is set as it is. A lone node or kind id that the slot's builder puts into another of the slot's kinds is put there (`place`, which is told the list's kind id and gives back a node that is to be an item of that list, so that no list is built only to be read off its kind). An array whose only item is the list it would build is that list (`alone`). Anything else is the list's items. The list the slot holds takes them through its own setter (`items` names it), so its comments, its delimiter and its unchanged items' wrappers stay; where the slot holds none, or another kind, the items build a list, each element built as `toElement` builds it.
 
 At a slot whose setter takes one value (`arrays`), only an array is the list's items, and any other argument is set as it is. A list can hold one of its own kind: a block's only statement may be a block. Where the grammar admits that (`nests`, which the generator works out), one node of the list's kind is an item when the list the slot holds gives it (`nodeIdentity`) and the whole list otherwise.
 
@@ -1639,7 +1647,7 @@ Wraps a shared builder that also carries members, so the result keeps the builde
 
 ### `packages/common/src/runtime.ts::choiceBuilder`
 
-The builder a choice goes by, over its default form's. On the loose side a builder gives back a node of its own kind, and a node of any of a choice's forms is the choice's own: python's `build.float` takes the node of a scientific float, though it builds a plain one. The default form's own builder (`build.floatPoint`) still refuses it, which is why the choice needs a function of its own. `formNode` is generated code that gives the node back when it is one of the other forms, so no list of kinds is kept for it. On the strict side it is `delegate`.
+The builder a choice goes by, over its default form's. On the loose side a builder gives back a node of its own kind, and a node of any of a choice's forms is the choice's own: python's `build.float` takes the node of a scientific float, though it builds a plain one. The default form's own builder (`build.floatPoint`) still refuses it, which is why the choice needs a function of its own. `isOtherForm` is generated code, one `switch` on the kind id that holds for the other forms, so no list of kinds is kept and an argument that is none of them costs one test. On the strict side it is `delegate`.
 
 ### `packages/common/src/runtime.ts::withEmptyForm`
 

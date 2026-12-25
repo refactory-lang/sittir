@@ -7890,100 +7890,12 @@ function _tagged94(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.Identifier:
-			return F.buildIdentifier(_text(v, where) as never);
-		case TSKindId.PrivatePropertyIdentifier:
-			return 'text' in v
-				? coerceToPrivatePropertyIdentifier(_text(v, where) as never)
-				: coerceToPrivatePropertyIdentifier(v as never);
-		case TSKindId.Undefined:
-			return _constant(v, 'undefined', TSKindId.Undefined, where);
-		case TSKindId.ParenthesizedExpression:
-			return coerceToParenthesizedExpression(v as never);
-		case TSKindId.YieldExpression:
-			return coerceToYieldExpression(v as never);
-		case TSKindId.Object:
-			return coerceToObject(v as never);
-		case TSKindId.Array:
-			return coerceToArray(v as never);
-		case TSKindId.Class:
-			return coerceToClass(v as never);
-		case TSKindId.FunctionExpression:
-			return coerceToFunctionExpression(v as never);
-		case TSKindId.GeneratorFunction:
-			return coerceToGeneratorFunction(v as never);
-		case TSKindId.ArrowFunction:
-			return coerceToArrowFunction(v as never);
-		case TSKindId.NewExpression:
-			return coerceToNewExpression(v as never);
-		case TSKindId.AwaitExpression:
-			return coerceToAwaitExpression(v as never);
-		case TSKindId.MemberExpression:
-			return coerceToMemberExpression(v as never);
-		case TSKindId.SubscriptExpression:
-			return coerceToSubscriptExpression(v as never);
-		case TSKindId.AssignmentExpression:
-			return coerceToAssignmentExpression(v as never);
-		case TSKindId.AugmentedAssignmentExpression:
-			return coerceToAugmentedAssignmentExpression(v as never);
-		case TSKindId.TernaryExpression:
-			return coerceToTernaryExpression(v as never);
-		case TSKindId.UnaryExpression:
-			return coerceToUnaryExpression(v as never);
-		case TSKindId.TemplateString:
-			return coerceToTemplateString(v as never);
-		case TSKindId.Regex:
-			return coerceToRegex(v as never);
-		case TSKindId.This:
-			return _constant(v, 'this', TSKindId.This, where);
-		case TSKindId.Super:
-			return _constant(v, 'super', TSKindId.Super, where);
-		case TSKindId.True:
-			return _constant(v, 'true', TSKindId.True, where);
-		case TSKindId.False:
-			return _constant(v, 'false', TSKindId.False, where);
-		case TSKindId.Null:
-			return _constant(v, 'null', TSKindId.Null, where);
-		case TSKindId.ComputedPropertyName:
-			return coerceToComputedPropertyName(v as never);
-		case TSKindId.NonNullExpression:
-			return coerceToNonNullExpression(v as never);
-		case TSKindId.TypeAssertion:
-			return coerceToTypeAssertion(v as never);
-		case TSKindId.AsExpression:
-			return coerceToAsExpression(v as never);
-		case TSKindId.SatisfiesExpression:
-			return coerceToSatisfiesExpression(v as never);
-		case TSKindId.InstantiationExpression:
-			return coerceToInstantiationExpression(v as never);
 		case TSKindId.EnumAssignment:
 			return coerceToEnumAssignment(v as never);
 		case TSKindId.EnumBodyElementName:
 			return coerceToEnumBodyElementName(v as never);
-		case TSKindId.BinaryExpressionIn:
-			return coerceToBinaryExpressionIn(v as never);
-		case TSKindId.BinaryExpressionDefault:
-			return coerceToBinaryExpressionDefault(v as never);
-		case TSKindId.CallExpressionCall:
-			return coerceToCallExpressionCall(v as never);
-		case TSKindId.CallExpressionTemplateCall:
-			return coerceToCallExpressionTemplateCall(v as never);
-		case TSKindId.CallExpressionMember:
-			return coerceToCallExpressionMember(v as never);
-		case TSKindId.StringDouble:
-			return coerceToStringDouble(v as never);
-		case TSKindId.StringSingle:
-			return coerceToStringSingle(v as never);
-		case TSKindId.UpdateExpressionPostfix:
-			return coerceToUpdateExpressionPostfix(v as never);
-		case TSKindId.UpdateExpressionPrefix:
-			return coerceToUpdateExpressionPrefix(v as never);
-		case TSKindId.MetaPropertyNewTarget:
-			return _constant(v, 'new.target', TSKindId.MetaPropertyNewTarget, where);
-		case TSKindId.MetaPropertyImportMeta:
-			return _constant(v, 'import.meta', TSKindId.MetaPropertyImportMeta, where);
 		default:
-			return _tagged105(v, where);
+			return _tagged60(v, where);
 	}
 }
 

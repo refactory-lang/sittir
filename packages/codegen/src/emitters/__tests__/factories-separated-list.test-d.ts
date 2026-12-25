@@ -6,7 +6,7 @@
  * `(options, ...elements)` and the bare `NonEmptyArray` elements-only call
  * both type-check. Uses the real generated rust `Arguments` envelope
  * forwarding to its `ArgumentsElements` repeat1 list — emitted output, not
- * a hand-written stub. Executed by `tsc -p packages/codegen` (vitest
+ * a hand-written stub. Executed by `tsrs -p packages/codegen` (vitest
  * excludes `*.test-d.ts` from runtime).
  */
 import { describe, it, expectTypeOf } from 'vitest';

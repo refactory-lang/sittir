@@ -856,7 +856,7 @@ function _resolve11(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged29(v, where);
+				const tagged = _tagged15(v, where);
 				if (tagged !== undefined) return F.place20(tagged);
 			}
 			break;
@@ -877,7 +877,7 @@ function _resolve_receive_statement_group(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged30(v);
+				const tagged = _tagged29(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -907,7 +907,7 @@ function _resolve_expression_list(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToExpressionList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged31(v, where);
+				const tagged = _tagged30(v, where);
 				if (tagged !== undefined) return F.place21(tagged);
 				break;
 			}
@@ -1013,7 +1013,7 @@ function _resolve_statement(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged32(v, where);
+				const tagged = _tagged15(v, where);
 				if (tagged !== undefined) return F.placeStatement(tagged);
 			}
 			break;
@@ -1043,7 +1043,7 @@ function _resolve_expression_list1(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToExpressionList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged31(v, where);
+				const tagged = _tagged30(v, where);
 				if (tagged !== undefined) return F.place21(tagged);
 				break;
 			}
@@ -1095,7 +1095,7 @@ function _resolve_simple_statement(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged33(v, where);
+				const tagged = _tagged31(v, where);
 				if (tagged !== undefined) return F.placeSimpleStatement(tagged);
 			}
 			break;
@@ -1140,12 +1140,25 @@ function _resolve13(v: unknown, where: string): any {
 	if (isNodeValue(v)) return F.place22(v);
 	switch (typeof v) {
 		case 'number':
+			switch (v) {
+				case TSKindId.Nil:
+				case TSKindId.True:
+				case TSKindId.False:
+				case TSKindId.Iota:
+				case TSKindId.IntLiteralArm2:
+				case TSKindId.EmptyStatement:
+				case TSKindId.FallthroughStatement:
+					return F.place22(v);
+			}
+			return F.place22(_number(v, where));
 		case 'bigint':
 			return F.place22(_number(v, where));
+		case 'boolean':
+			return F.place22(v ? TSKindId.True : TSKindId.False);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged34(v, where);
+				const tagged = _tagged32(v, where);
 				if (tagged !== undefined) return F.place22(tagged);
 			}
 			break;
@@ -1199,7 +1212,7 @@ function _resolve14(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged35(v, where);
+				const tagged = _tagged33(v, where);
 				if (tagged !== undefined) return F.place23(tagged);
 			}
 			break;
@@ -1212,8 +1225,21 @@ function _resolve15(v: unknown, where: string): any {
 	if (isNodeValue(v)) return F.place24(v);
 	switch (typeof v) {
 		case 'number':
+			switch (v) {
+				case TSKindId.Nil:
+				case TSKindId.True:
+				case TSKindId.False:
+				case TSKindId.Iota:
+				case TSKindId.IntLiteralArm2:
+				case TSKindId.EmptyStatement:
+				case TSKindId.FallthroughStatement:
+					return F.place24(v);
+			}
+			return F.place24(_number(v, where));
 		case 'bigint':
 			return F.place24(_number(v, where));
+		case 'boolean':
+			return F.place24(v ? TSKindId.True : TSKindId.False);
 		case 'string':
 			switch (v) {
 				case 'default':
@@ -1223,7 +1249,7 @@ function _resolve15(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged36(v, where);
+				const tagged = _tagged34(v, where);
 				if (tagged !== undefined) return F.place24(tagged);
 			}
 			break;
@@ -1236,8 +1262,21 @@ function _resolve16(v: unknown, where: string): any {
 	if (isNodeValue(v)) return F.place25(v);
 	switch (typeof v) {
 		case 'number':
+			switch (v) {
+				case TSKindId.Nil:
+				case TSKindId.True:
+				case TSKindId.False:
+				case TSKindId.Iota:
+				case TSKindId.IntLiteralArm2:
+				case TSKindId.EmptyStatement:
+				case TSKindId.FallthroughStatement:
+					return F.place25(v);
+			}
+			return F.place25(_number(v, where));
 		case 'bigint':
 			return F.place25(_number(v, where));
+		case 'boolean':
+			return F.place25(v ? TSKindId.True : TSKindId.False);
 		case 'string':
 			switch (v) {
 				case 'default':
@@ -1247,7 +1286,7 @@ function _resolve16(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged37(v, where);
+				const tagged = _tagged35(v, where);
 				if (tagged !== undefined) return F.place25(tagged);
 			}
 			break;
@@ -1260,8 +1299,21 @@ function _resolve17(v: unknown, where: string): any {
 	if (isNodeValue(v)) return F.place26(v);
 	switch (typeof v) {
 		case 'number':
+			switch (v) {
+				case TSKindId.Nil:
+				case TSKindId.True:
+				case TSKindId.False:
+				case TSKindId.Iota:
+				case TSKindId.IntLiteralArm2:
+				case TSKindId.EmptyStatement:
+				case TSKindId.FallthroughStatement:
+					return F.place26(v);
+			}
+			return F.place26(_number(v, where));
 		case 'bigint':
 			return F.place26(_number(v, where));
+		case 'boolean':
+			return F.place26(v ? TSKindId.True : TSKindId.False);
 		case 'string':
 			switch (v) {
 				case 'default':
@@ -1271,7 +1323,7 @@ function _resolve17(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged38(v, where);
+				const tagged = _tagged36(v, where);
 				if (tagged !== undefined) return F.place26(tagged);
 			}
 			break;
@@ -1322,7 +1374,7 @@ function _resolve18(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged39(v, where);
+				const tagged = _tagged37(v, where);
 				if (tagged !== undefined) return F.place27(tagged);
 			}
 			break;
@@ -1340,7 +1392,7 @@ function _resolve19(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged40(v);
+				const tagged = _tagged38(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1361,7 +1413,7 @@ function _resolve_special_argument_list_group(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged41(v, where);
+				const tagged = _tagged39(v, where);
 				if (tagged !== undefined) return F.place28(tagged);
 				break;
 			}
@@ -1392,7 +1444,7 @@ function _resolve_argument_list_elements(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToArgumentListElements(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged42(v, where);
+				const tagged = _tagged40(v, where);
 				if (tagged !== undefined) return F.place29(tagged);
 				break;
 			}
@@ -1415,7 +1467,7 @@ function _resolve20(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged43(v, where);
+				const tagged = _tagged41(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1439,7 +1491,7 @@ function _resolve_types(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToTypes(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged44(v, where);
+				const tagged = _tagged42(v, where);
 				if (tagged !== undefined) return F.place30(tagged);
 				break;
 			}
@@ -1462,7 +1514,7 @@ function _resolve21(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged45(v, where);
+				const tagged = _tagged43(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1495,7 +1547,7 @@ function _resolve_literal_value(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToLiteralValue(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged46(v, where);
+				const tagged = _tagged44(v, where);
 				if (tagged !== undefined) return F.place31(tagged);
 				break;
 			}
@@ -1526,7 +1578,7 @@ function _resolve_literal_value_elements(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToLiteralValueElements(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged46(v, where);
+				const tagged = _tagged44(v, where);
 				if (tagged !== undefined) return F.place32(tagged);
 				break;
 			}
@@ -1581,7 +1633,7 @@ function _resolve22(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToLiteralValue(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged47(v, where);
+				const tagged = _tagged45(v, where);
 				if (tagged !== undefined) return F.place33(tagged);
 			}
 			break;
@@ -1610,7 +1662,7 @@ function _resolve_literal_element(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToLiteralElement(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged46(v, where);
+				const tagged = _tagged44(v, where);
 				if (tagged !== undefined) return F.place34(tagged);
 				break;
 			}
@@ -1715,7 +1767,7 @@ function _resolve_raw_string_literal_content(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged48(v, where);
+				const tagged = _tagged46(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1737,7 +1789,7 @@ function _resolve25(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged49(v, where);
+				const tagged = _tagged47(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1776,7 +1828,7 @@ function _resolve27(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged50(v, where);
+				const tagged = _tagged48(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1796,7 +1848,7 @@ function _resolve_type_parameter_declaration(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged51(v);
+				const tagged = _tagged49(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -1818,7 +1870,7 @@ function _resolve28(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged52(v, where);
+				const tagged = _tagged50(v, where);
 				if (tagged !== undefined) return F.place36(tagged);
 			}
 			break;
@@ -1836,7 +1888,7 @@ function _resolve29(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged53(v);
+				const tagged = _tagged51(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1856,7 +1908,7 @@ function _resolve_type_elem(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToTypeElem(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged54(v, where);
+				const tagged = _tagged52(v, where);
 				if (tagged !== undefined) return F.place37(tagged);
 				break;
 			}
@@ -1877,7 +1929,7 @@ function _resolve_field_declaration(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged55(v);
+				const tagged = _tagged53(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -1896,7 +1948,7 @@ function _resolve30(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged56(v);
+				const tagged = _tagged54(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1916,7 +1968,7 @@ function _resolve_special_argument_list(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToSpecialArgumentList(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged57(v, where);
+				const tagged = _tagged55(v, where);
 				if (tagged !== undefined) return F.place38(tagged);
 				break;
 			}
@@ -1968,7 +2020,7 @@ function _resolve_argument_list(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToArgumentList(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged58(v, where);
+				const tagged = _tagged56(v, where);
 				if (tagged !== undefined) return F.place39(tagged);
 				break;
 			}
@@ -2023,7 +2075,7 @@ function _resolve31(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged59(v, where);
+				const tagged = _tagged57(v, where);
 				if (tagged !== undefined) return F.place40(tagged);
 			}
 			break;
@@ -2074,7 +2126,7 @@ function _resolve32(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged46(v, where);
+				const tagged = _tagged44(v, where);
 				if (tagged !== undefined) return F.place41(tagged);
 			}
 			break;
@@ -2094,7 +2146,7 @@ function _resolve_import_specs(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToImportSpecs(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged60(v, where);
+				const tagged = _tagged58(v, where);
 				if (tagged !== undefined) return F.place42(tagged);
 				break;
 			}
@@ -2115,7 +2167,7 @@ function _resolve_import_spec_list_arm(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged61(v, where);
+				const tagged = _tagged59(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -2135,7 +2187,7 @@ function _resolve_const_spec(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged62(v);
+				const tagged = _tagged60(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -2156,7 +2208,7 @@ function _resolve_type_declaration_elements(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToTypeDeclarationElements(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged63(v);
+				const tagged = _tagged61(v);
 				if (tagged !== undefined) return F.place43(tagged);
 				break;
 			}
@@ -2178,7 +2230,7 @@ function _resolve_type_declaration_group(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged64(v);
+				const tagged = _tagged62(v);
 				if (tagged !== undefined) return F.place44(tagged);
 				break;
 			}
@@ -2199,7 +2251,7 @@ function _resolve_field_declarations(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToFieldDeclarations(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged65(v);
+				const tagged = _tagged63(v);
 				if (tagged !== undefined) return F.place45(tagged);
 				break;
 			}
@@ -2222,7 +2274,7 @@ function _resolve33(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged66(v, where);
+				const tagged = _tagged64(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -2242,7 +2294,7 @@ function _resolve_interface_elems(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToInterfaceElems(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged67(v);
+				const tagged = _tagged65(v);
 				if (tagged !== undefined) return F.place46(tagged);
 				break;
 			}
@@ -2264,7 +2316,7 @@ function _resolve_empty_labeled_statement(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToEmptyLabeledStatement(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged68(v, where);
+				const tagged = _tagged66(v, where);
 				if (tagged !== undefined) return F.place47(tagged);
 				break;
 			}
@@ -2296,7 +2348,7 @@ function _resolve_statements(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToStatements(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged69(v, where);
+				const tagged = _tagged15(v, where);
 				if (tagged !== undefined) return F.place48(tagged);
 				break;
 			}
@@ -2324,7 +2376,7 @@ function _resolve_statement_list_group(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged70(v, where);
+				const tagged = _tagged67(v, where);
 				if (tagged !== undefined) return F.place49(tagged);
 				break;
 			}
@@ -2374,16 +2426,12 @@ function _tagged1(
 			return coerceToPackageClause(v as never);
 		case TSKindId.ImportDeclaration:
 			return coerceToImportDeclaration(v as never);
-		case TSKindId.ImportSpec:
-			return coerceToImportSpec(v as never);
-		case TSKindId.ImportSpecList:
-			return coerceToImportSpecList(v as never);
 		case TSKindId.FunctionDeclaration:
 			return coerceToFunctionDeclaration(v as never);
 		case TSKindId.MethodDeclaration:
 			return coerceToMethodDeclaration(v as never);
-		case TSKindId.ImportSpecListGroup:
-			return coerceToImportSpecListGroup(v as never);
+		default:
+			return _tagged3(v);
 	}
 }
 
@@ -2460,7 +2508,7 @@ function _tagged6(
 		case TSKindId.ImportSpecListGroup:
 			return coerceToImportSpecListGroup(v as never);
 		default:
-			return _tagged60(v, where);
+			return _tagged58(v, where);
 	}
 }
 
@@ -2594,10 +2642,26 @@ function _tagged15(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.StatementList:
-			return coerceToStatementList(v as never);
+		case TSKindId.ConstSpec:
+			return coerceToConstSpec(v as never);
+		case TSKindId.VarSpec:
+			return coerceToVarSpec(v as never);
+		case TSKindId.VarSpecList:
+			return coerceToVarSpecList(v as never);
+		case TSKindId.TypeAlias:
+			return coerceToTypeAlias(v as never);
+		case TSKindId.TypeSpec:
+			return coerceToTypeSpec(v as never);
+		case TSKindId.ExpressionList:
+			return coerceToExpressionList(v as never);
+		case TSKindId.ConstDeclarationArm:
+			return coerceToConstDeclarationArm(v as never);
+		case TSKindId.TypeDeclarationGroup:
+			return coerceToTypeDeclarationGroup(v as never);
+		case TSKindId.TypeDeclarationArm:
+			return coerceToTypeDeclarationArm(v as never);
 		default:
-			return _tagged29(v, where);
+			return _tagged32(v, where);
 	}
 }
 
@@ -2664,7 +2728,7 @@ function _tagged18(
 		case TSKindId.ParameterListElements:
 			return coerceToParameterListElements(v as never);
 		default:
-			return _tagged52(v, where);
+			return _tagged50(v, where);
 	}
 }
 
@@ -2681,7 +2745,7 @@ function _tagged19(
 		case TSKindId.ChannelTypeReceiveOnly:
 			return coerceToChannelTypeReceiveOnly(v as never);
 		default:
-			return _tagged43(v, where);
+			return _tagged41(v, where);
 	}
 }
 
@@ -2692,7 +2756,7 @@ function _tagged20(v: { readonly $type?: unknown; readonly text?: unknown }): an
 		case TSKindId.TypeDeclarationArm:
 			return coerceToTypeDeclarationArm(v as never);
 		default:
-			return _tagged53(v);
+			return _tagged51(v);
 	}
 }
 
@@ -2839,7 +2903,7 @@ function _tagged21(
 		case TSKindId.InterpretedStringLiteral:
 			return coerceToInterpretedStringLiteral(v as never);
 		default:
-			return _tagged40(v);
+			return _tagged38(v);
 	}
 }
 
@@ -2884,7 +2948,7 @@ function _tagged24(
 		case TSKindId.TypeElems:
 			return coerceToTypeElems(v as never);
 		default:
-			return _tagged54(v, where);
+			return _tagged52(v, where);
 	}
 }
 
@@ -2902,7 +2966,7 @@ function _tagged26(v: { readonly $type?: unknown; readonly text?: unknown }): an
 		case TSKindId.FieldDeclarationListGroup:
 			return coerceToFieldDeclarationListGroup(v as never);
 		default:
-			return _tagged65(v);
+			return _tagged63(v);
 	}
 }
 
@@ -2932,73 +2996,18 @@ function _tagged28(v: { readonly $type?: unknown; readonly text?: unknown }): an
 		case TSKindId.InterfaceTypeGroup:
 			return coerceToInterfaceTypeGroup(v as never);
 		default:
-			return _tagged67(v);
+			return _tagged65(v);
 	}
 }
 
-function _tagged29(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.ConstDeclaration:
-			return coerceToConstDeclaration(v as never);
-		case TSKindId.VarDeclaration:
-			return coerceToVarDeclaration(v as never);
-		case TSKindId.TypeDeclaration:
-			return coerceToTypeDeclaration(v as never);
-		case TSKindId.Block:
-			return coerceToBlock(v as never);
-		case TSKindId.EmptyStatement:
-			return _constant(v, ';', TSKindId.EmptyStatement, where);
-		case TSKindId.LabeledStatement:
-			return coerceToLabeledStatement(v as never);
-		case TSKindId.EmptyLabeledStatement:
-			return coerceToEmptyLabeledStatement(v as never);
-		case TSKindId.FallthroughStatement:
-			return _constant(v, 'fallthrough', TSKindId.FallthroughStatement, where);
-		case TSKindId.BreakStatement:
-			return coerceToBreakStatement(v as never);
-		case TSKindId.ContinueStatement:
-			return coerceToContinueStatement(v as never);
-		case TSKindId.GotoStatement:
-			return coerceToGotoStatement(v as never);
-		case TSKindId.ReturnStatement:
-			return coerceToReturnStatement(v as never);
-		case TSKindId.GoStatement:
-			return coerceToGoStatement(v as never);
-		case TSKindId.DeferStatement:
-			return coerceToDeferStatement(v as never);
-		case TSKindId.IfStatement:
-			return coerceToIfStatement(v as never);
-		case TSKindId.ForStatement:
-			return coerceToForStatement(v as never);
-		case TSKindId.ExpressionSwitchStatement:
-			return coerceToExpressionSwitchStatement(v as never);
-		case TSKindId.TypeSwitchStatement:
-			return coerceToTypeSwitchStatement(v as never);
-		case TSKindId.SelectStatement:
-			return coerceToSelectStatement(v as never);
-		case TSKindId.Statements:
-			return coerceToStatements(v as never);
-		case TSKindId.StatementListArm:
-			return coerceToStatementListArm(v as never);
-		default:
-			return _tagged33(v, where);
-	}
-}
-
-function _tagged30(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged29(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.ReceiveStatementGroup:
 			return coerceToReceiveStatementGroup(v as never);
 	}
 }
 
-function _tagged31(
+function _tagged30(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -3143,84 +3152,11 @@ function _tagged31(
 		case TSKindId.InterpretedStringLiteral:
 			return coerceToInterpretedStringLiteral(v as never);
 		default:
-			return _tagged40(v);
+			return _tagged38(v);
 	}
 }
 
-function _tagged32(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.ConstDeclaration:
-			return coerceToConstDeclaration(v as never);
-		case TSKindId.ConstSpec:
-			return coerceToConstSpec(v as never);
-		case TSKindId.VarDeclaration:
-			return coerceToVarDeclaration(v as never);
-		case TSKindId.VarSpec:
-			return coerceToVarSpec(v as never);
-		case TSKindId.VarSpecList:
-			return coerceToVarSpecList(v as never);
-		case TSKindId.TypeAlias:
-			return coerceToTypeAlias(v as never);
-		case TSKindId.TypeDeclaration:
-			return coerceToTypeDeclaration(v as never);
-		case TSKindId.TypeSpec:
-			return coerceToTypeSpec(v as never);
-		case TSKindId.ExpressionList:
-			return coerceToExpressionList(v as never);
-		case TSKindId.Block:
-			return coerceToBlock(v as never);
-		case TSKindId.StatementList:
-			return coerceToStatementList(v as never);
-		case TSKindId.EmptyStatement:
-			return _constant(v, ';', TSKindId.EmptyStatement, where);
-		case TSKindId.LabeledStatement:
-			return coerceToLabeledStatement(v as never);
-		case TSKindId.EmptyLabeledStatement:
-			return coerceToEmptyLabeledStatement(v as never);
-		case TSKindId.FallthroughStatement:
-			return _constant(v, 'fallthrough', TSKindId.FallthroughStatement, where);
-		case TSKindId.BreakStatement:
-			return coerceToBreakStatement(v as never);
-		case TSKindId.ContinueStatement:
-			return coerceToContinueStatement(v as never);
-		case TSKindId.GotoStatement:
-			return coerceToGotoStatement(v as never);
-		case TSKindId.ReturnStatement:
-			return coerceToReturnStatement(v as never);
-		case TSKindId.GoStatement:
-			return coerceToGoStatement(v as never);
-		case TSKindId.DeferStatement:
-			return coerceToDeferStatement(v as never);
-		case TSKindId.IfStatement:
-			return coerceToIfStatement(v as never);
-		case TSKindId.ForStatement:
-			return coerceToForStatement(v as never);
-		case TSKindId.ExpressionSwitchStatement:
-			return coerceToExpressionSwitchStatement(v as never);
-		case TSKindId.TypeSwitchStatement:
-			return coerceToTypeSwitchStatement(v as never);
-		case TSKindId.SelectStatement:
-			return coerceToSelectStatement(v as never);
-		case TSKindId.ConstDeclarationArm:
-			return coerceToConstDeclarationArm(v as never);
-		case TSKindId.TypeDeclarationGroup:
-			return coerceToTypeDeclarationGroup(v as never);
-		case TSKindId.TypeDeclarationArm:
-			return coerceToTypeDeclarationArm(v as never);
-		case TSKindId.StatementListArm:
-			return coerceToStatementListArm(v as never);
-		default:
-			return _tagged33(v, where);
-	}
-}
-
-function _tagged33(
+function _tagged31(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -3375,11 +3311,11 @@ function _tagged33(
 		case TSKindId.InterpretedStringLiteral:
 			return coerceToInterpretedStringLiteral(v as never);
 		default:
-			return _tagged40(v);
+			return _tagged38(v);
 	}
 }
 
-function _tagged34(
+function _tagged32(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -3387,20 +3323,56 @@ function _tagged34(
 	where: string
 ): any {
 	switch (v.$type) {
+		case TSKindId.ConstDeclaration:
+			return coerceToConstDeclaration(v as never);
+		case TSKindId.VarDeclaration:
+			return coerceToVarDeclaration(v as never);
+		case TSKindId.TypeDeclaration:
+			return coerceToTypeDeclaration(v as never);
 		case TSKindId.Block:
 			return coerceToBlock(v as never);
 		case TSKindId.StatementList:
 			return coerceToStatementList(v as never);
+		case TSKindId.EmptyStatement:
+			return _constant(v, ';', TSKindId.EmptyStatement, where);
+		case TSKindId.LabeledStatement:
+			return coerceToLabeledStatement(v as never);
+		case TSKindId.EmptyLabeledStatement:
+			return coerceToEmptyLabeledStatement(v as never);
+		case TSKindId.FallthroughStatement:
+			return _constant(v, 'fallthrough', TSKindId.FallthroughStatement, where);
+		case TSKindId.BreakStatement:
+			return coerceToBreakStatement(v as never);
+		case TSKindId.ContinueStatement:
+			return coerceToContinueStatement(v as never);
+		case TSKindId.GotoStatement:
+			return coerceToGotoStatement(v as never);
+		case TSKindId.ReturnStatement:
+			return coerceToReturnStatement(v as never);
+		case TSKindId.GoStatement:
+			return coerceToGoStatement(v as never);
+		case TSKindId.DeferStatement:
+			return coerceToDeferStatement(v as never);
 		case TSKindId.IfStatement:
 			return coerceToIfStatement(v as never);
+		case TSKindId.ForStatement:
+			return coerceToForStatement(v as never);
+		case TSKindId.ExpressionSwitchStatement:
+			return coerceToExpressionSwitchStatement(v as never);
+		case TSKindId.TypeSwitchStatement:
+			return coerceToTypeSwitchStatement(v as never);
+		case TSKindId.SelectStatement:
+			return coerceToSelectStatement(v as never);
+		case TSKindId.Statements:
+			return coerceToStatements(v as never);
 		case TSKindId.StatementListArm:
 			return coerceToStatementListArm(v as never);
 		default:
-			return _tagged68(v, where);
+			return _tagged31(v, where);
 	}
 }
 
-function _tagged35(
+function _tagged33(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -3417,6 +3389,40 @@ function _tagged35(
 	}
 }
 
+function _tagged34(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.ExpressionCase:
+			return coerceToExpressionCase(v as never);
+		case TSKindId.DefaultCase:
+			return coerceToDefaultCase(v as never);
+		default:
+			return _tagged32(v, where);
+	}
+}
+
+function _tagged35(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.DefaultCase:
+			return coerceToDefaultCase(v as never);
+		case TSKindId.TypeCase:
+			return coerceToTypeCase(v as never);
+		default:
+			return _tagged32(v, where);
+	}
+}
+
 function _tagged36(
 	v: {
 		readonly $type?: unknown;
@@ -3425,62 +3431,16 @@ function _tagged36(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.StatementList:
-			return coerceToStatementList(v as never);
-		case TSKindId.ExpressionCase:
-			return coerceToExpressionCase(v as never);
-		case TSKindId.DefaultCase:
-			return coerceToDefaultCase(v as never);
-		case TSKindId.StatementListArm:
-			return coerceToStatementListArm(v as never);
-		default:
-			return _tagged68(v, where);
-	}
-}
-
-function _tagged37(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.StatementList:
-			return coerceToStatementList(v as never);
-		case TSKindId.DefaultCase:
-			return coerceToDefaultCase(v as never);
-		case TSKindId.TypeCase:
-			return coerceToTypeCase(v as never);
-		case TSKindId.StatementListArm:
-			return coerceToStatementListArm(v as never);
-		default:
-			return _tagged68(v, where);
-	}
-}
-
-function _tagged38(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.StatementList:
-			return coerceToStatementList(v as never);
 		case TSKindId.DefaultCase:
 			return coerceToDefaultCase(v as never);
 		case TSKindId.CommunicationCase:
 			return coerceToCommunicationCase(v as never);
-		case TSKindId.StatementListArm:
-			return coerceToStatementListArm(v as never);
 		default:
-			return _tagged68(v, where);
+			return _tagged32(v, where);
 	}
 }
 
-function _tagged39(
+function _tagged37(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -3627,11 +3587,11 @@ function _tagged39(
 		case TSKindId.InterpretedStringLiteral:
 			return coerceToInterpretedStringLiteral(v as never);
 		default:
-			return _tagged40(v);
+			return _tagged38(v);
 	}
 }
 
-function _tagged40(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged38(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.CallExpressionArm1:
 			return coerceToCallExpressionArm1(v as never);
@@ -3640,7 +3600,7 @@ function _tagged40(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged41(
+function _tagged39(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -3683,7 +3643,7 @@ function _tagged41(
 	}
 }
 
-function _tagged42(
+function _tagged40(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -3830,11 +3790,11 @@ function _tagged42(
 		case TSKindId.ArgumentListElements:
 			return coerceToArgumentListElements(v as never);
 		default:
-			return _tagged40(v);
+			return _tagged38(v);
 	}
 }
 
-function _tagged43(
+function _tagged41(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -3869,7 +3829,7 @@ function _tagged43(
 	}
 }
 
-function _tagged44(
+function _tagged42(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -3912,7 +3872,7 @@ function _tagged44(
 	}
 }
 
-function _tagged45(
+function _tagged43(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -3937,7 +3897,7 @@ function _tagged45(
 	}
 }
 
-function _tagged46(
+function _tagged44(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4088,11 +4048,11 @@ function _tagged46(
 		case TSKindId.LiteralValueElements:
 			return coerceToLiteralValueElements(v as never);
 		default:
-			return _tagged40(v);
+			return _tagged38(v);
 	}
 }
 
-function _tagged47(
+function _tagged45(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4113,7 +4073,7 @@ function _tagged47(
 	}
 }
 
-function _tagged48(
+function _tagged46(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4126,7 +4086,7 @@ function _tagged48(
 	}
 }
 
-function _tagged49(
+function _tagged47(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4159,7 +4119,7 @@ function _tagged49(
 	}
 }
 
-function _tagged50(
+function _tagged48(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4172,14 +4132,14 @@ function _tagged50(
 	}
 }
 
-function _tagged51(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged49(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.TypeParameterDeclaration:
 			return coerceToTypeParameterDeclaration(v as never);
 	}
 }
 
-function _tagged52(
+function _tagged50(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4224,7 +4184,7 @@ function _tagged52(
 	}
 }
 
-function _tagged53(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged51(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.TypeAlias:
 			return coerceToTypeAlias(v as never);
@@ -4233,7 +4193,7 @@ function _tagged53(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged54(
+function _tagged52(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4276,14 +4236,14 @@ function _tagged54(
 	}
 }
 
-function _tagged55(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged53(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.FieldDeclaration:
 			return coerceToFieldDeclaration(v as never);
 	}
 }
 
-function _tagged56(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged54(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.MethodElem:
 			return coerceToMethodElem(v as never);
@@ -4292,7 +4252,7 @@ function _tagged56(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged57(
+function _tagged55(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4303,11 +4263,11 @@ function _tagged57(
 		case TSKindId.SpecialArgumentList:
 			return coerceToSpecialArgumentList(v as never);
 		default:
-			return _tagged41(v, where);
+			return _tagged39(v, where);
 	}
 }
 
-function _tagged58(
+function _tagged56(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4318,11 +4278,11 @@ function _tagged58(
 		case TSKindId.ArgumentList:
 			return coerceToArgumentList(v as never);
 		default:
-			return _tagged42(v, where);
+			return _tagged40(v, where);
 	}
 }
 
-function _tagged59(
+function _tagged57(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4337,7 +4297,7 @@ function _tagged59(
 	}
 }
 
-function _tagged60(
+function _tagged58(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4354,7 +4314,7 @@ function _tagged60(
 	}
 }
 
-function _tagged61(
+function _tagged59(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4367,32 +4327,32 @@ function _tagged61(
 	}
 }
 
-function _tagged62(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged60(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.ConstSpec:
 			return coerceToConstSpec(v as never);
 	}
 }
 
-function _tagged63(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged61(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.TypeDeclarationElements:
 			return coerceToTypeDeclarationElements(v as never);
 		default:
-			return _tagged53(v);
+			return _tagged51(v);
 	}
 }
 
-function _tagged64(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged62(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.TypeDeclarationGroup:
 			return coerceToTypeDeclarationGroup(v as never);
 		default:
-			return _tagged63(v);
+			return _tagged61(v);
 	}
 }
 
-function _tagged65(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged63(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.FieldDeclaration:
 			return coerceToFieldDeclaration(v as never);
@@ -4401,7 +4361,7 @@ function _tagged65(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged66(
+function _tagged64(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4418,16 +4378,16 @@ function _tagged66(
 	}
 }
 
-function _tagged67(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged65(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.InterfaceElems:
 			return coerceToInterfaceElems(v as never);
 		default:
-			return _tagged56(v);
+			return _tagged54(v);
 	}
 }
 
-function _tagged68(
+function _tagged66(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -4442,22 +4402,7 @@ function _tagged68(
 	}
 }
 
-function _tagged69(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.Statements:
-			return coerceToStatements(v as never);
-		default:
-			return _tagged32(v, where);
-	}
-}
-
-function _tagged70(
+function _tagged67(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6154,13 +6099,13 @@ export function coerceToKeyedElement(input: T.KeyedElement.Loose): ReturnType<ty
 		key:
 			Array.isArray(input.key) && input.key.length > 0
 				? F.buildLiteralElement(
-						coerceToLiteralValue(...(input.key as unknown as Parameters<typeof coerceToLiteralValue>))
+						coerceToLiteralValue(input.key as unknown as Parameters<typeof coerceToLiteralValue>[0])
 					)
 				: _resolve_literal_element(input.key, 'KeyedElement.key'),
 		value:
 			Array.isArray(input.value) && input.value.length > 0
 				? F.buildLiteralElement(
-						coerceToLiteralValue(...(input.value as unknown as Parameters<typeof coerceToLiteralValue>))
+						coerceToLiteralValue(input.value as unknown as Parameters<typeof coerceToLiteralValue>[0])
 					)
 				: _resolve_literal_element(input.value, 'KeyedElement.value')
 	});

@@ -19855,7 +19855,7 @@ function wrapParametersElementsReceiver$with(node: Held, setter: string, args: r
 								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
 							},
 							inner: TSKindId.ParametersElements,
-							alone: [TSKindId.ParametersElements]
+							alone: [TSKindId.ParametersElementsReceiverGroup, TSKindId.ParametersElements]
 						},
 						(v: NonNullable<T.ParametersElementsReceiver['_parameters_elements_receiver_group']>) =>
 							wrapParametersElementsReceiver(

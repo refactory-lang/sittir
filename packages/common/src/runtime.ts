@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, EmptyForm, GrammarTypeMap } from '@sittir/types';
-import { describeValue, isNode as isAnyNode, nodeText } from './utils.ts';
+import { describeValue, isNode as isAnyNode, isNodeWhere, nodeText } from './utils.ts';
 import { sidesOf } from './node-data.ts';
 import { checkedKindId } from './kind-id.ts';
 
@@ -173,8 +173,8 @@ export function delegate<F extends (...args: never[]) => unknown>(builder: F): N
 	return ((...args: never[]) => builder(...args)) as F;
 }
 
-export function choiceBuilder<F extends (...args: never[]) => unknown>(builder: F, loose: boolean, formNode: (input: unknown) => unknown): NoInfer<F> {
-	return loose ? (((...args: never[]) => (args.length === 1 ? formNode(args[0]) : undefined) ?? builder(...args)) as F) : delegate(builder);
+export function choiceBuilder<F extends (...args: never[]) => unknown>(builder: F, loose: boolean, isOtherForm: (kind: number) => boolean): NoInfer<F> {
+	return loose ? (((...args: never[]) => (args.length === 1 && isNodeWhere(args[0], isOtherForm) ? args[0] : builder(...args))) as F) : delegate(builder);
 }
 
 export function withEmptyForm<Empty, F extends (...args: never[]) => unknown>(builder: F): EmptyForm<Empty, F> {

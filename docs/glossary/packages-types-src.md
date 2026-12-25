@@ -22,7 +22,7 @@ Walks a polymorph's sibling leads in the runtime's order and, for the first lead
 
 ### `packages/types/src/full-form.ts::SiblingLeadRefusal`
 
-The compile-time form of `refuseSiblingLead`: a full-form coercer's input is `I & SiblingLeadRefusal<I, …>`, so a literal whose interior starts the way a sibling arm does is refused while it is being typed. A plain `string` and a config object pass unchanged and are checked at runtime.
+The compile-time form of a loose builder's sibling-lead check (`SlotFunctions.leads`): a full-form coercer's input is `I & SiblingLeadRefusal<I, …>`, so a literal whose interior starts the way a sibling arm does is refused while it is being typed. A plain `string` and a config object pass unchanged and are checked at runtime.
 
 ### `packages/types/src/full-form.ts::AllOf`
 
@@ -212,6 +212,10 @@ The item type of a slot's read when the slot is a list, else the read itself. A 
 
 Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@sittir/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
 
+### `packages/types/src/type-utils.ts::IsKindConstant`
+
+Whether a number's type is a member of a grammar's kind enum and not a plain number. An enum member's text form reads back as a plain literal, which is another type than the member; for a plain literal both are the same. The types ask it to refuse a kind constant where a slot takes a number, because at run time the two are one value.
+
 ### `packages/types/src/engine-api.ts::EngineOptions`
 
 An engine's options, grouped by concern: the API selection (`ApiSelection`, which requires `api` for every mode except the default) and the other settings (`EngineSettings`). It is a type alias, not an interface.
@@ -316,13 +320,21 @@ The nodes and kind ids a slot's builder puts into a kind the slot holds, given a
 
 The nodes and kind ids a slot's builder takes as items of an array.
 
+### `packages/types/src/node-surface.ts::PlacedItems`
+
+The arrays a slot's builder takes, with only the nodes and kind ids of their items left.
+
+### `packages/types/src/node-surface.ts::OpenItemsSetter`
+
+A list slot's setter for an array that may turn out empty, `names.map(…)` say, where an empty one leaves the slot out: the slot of the result then reads as the list or `undefined`. A list literal and an array known to hold an item go to the setter's own rows, whose result says that the slot is set.
+
 ### `packages/types/src/node-surface.ts::PlacedList`
 
-The arrays a slot's builder takes, with only the nodes and kind ids of their items left. Where an empty array leaves the slot out, the array has at least one item (`SettingItems`).
+The arrays a slot's builder takes (`PlacedItems`). Where an empty array leaves the slot out, the array has at least one item (`SettingItems`).
 
 ### `packages/types/src/node-surface.ts::SettingItems`
 
-A list type as the setter of a slot takes it that an empty array leaves out: with at least one item, since the setter's result says that the slot is set. An array of unknown length may be empty, so it is refused there. Every other slot takes the list as it is.
+A list type as the setter of a slot takes it that an empty array leaves out: with at least one item, since the setter's result says that the slot is set. An array of unknown length may be empty, so `OpenItemsSetter` takes it there. Every other slot takes the list as it is.
 
 ### `packages/types/src/node-surface.ts::AdmitsList`
 
@@ -410,7 +422,7 @@ A list's options bag where a caller passes it: a list slot's setter and a genera
 
 ### `packages/types/src/node-surface.ts::SlotSetterOf`
 
-A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an empty array leaves the slot out (`ListSlotHint`'s `Cleared`), `ClearingSetter` takes it. It stands between the two, because a value typed `any` picks the first signature and `SetterResults` reads the last.
+A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an empty array leaves the slot out (`ListSlotHint`'s `Cleared`), `ClearingSetter` takes it, and `OpenItemsSetter` one that may be empty. They stand between the two, because a value typed `any` picks the first signature and `SetterResults` reads the last.
 
 ### `packages/types/src/node-surface.ts::WithNode`
 
@@ -462,7 +474,11 @@ Whether a type carries the `CountedKeyword` brand. It distributes over a union, 
 
 ### `packages/types/src/query-plan.ts::QueryPlan`
 
-The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the reached value itself (`SelfText`), a node by its stamped kind and a unit by the id the read stores for it: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a value the slot holds, a node or a unit, narrowed by an anchor that counts both, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
+The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, `absent` that the node has the slot and it holds none, so on a node without the slot both fail and only a `not` around one holds, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the reached value itself (`SelfText`), a node by its stamped kind and a unit by the id the read stores for it: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a value the slot holds, a node or a unit, narrowed by an anchor that counts both, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
+
+### `packages/types/src/node-surface.ts::CountedHintOf`
+
+The `$counted` entry of a node type's `__slotHints__`: each slot that counts a repeated keyword, by its accessor, with the keyword's kind id; `{}` for a type with none. The accessor's type is the count, so the element type of the slot's view (`query.ts::SlotItem`) and its recorder member (`query.ts::SlotRefOf`) are read from here.
 
 ### `packages/types/src/node-surface.ts::SlotModifiersHintOf`
 
@@ -598,7 +614,7 @@ A slot by its number in each kind that has it, keyed by stamped kind id. The num
 
 ### `packages/types/src/query.ts::SlotRefOf`
 
-The recorder member of one slot of a node type: a `PresenceRef` when the slot's hint takes a `BooleanKeyword`, else a `SlotRef`. Over a union it is the union of each member's, so a slot that is boolean in one kind and text in another has an `eq` taking `string & boolean`, which no argument satisfies: the union rule the recorder applies to slots, applied to their members.
+The recorder member of one slot of a node type: a `PresenceRef` when the slot's hint takes a `BooleanKeyword` or the slot counts a repeated keyword (`CountedHintOf`), else a `SlotRef`. Over a union it is the union of each member's, so a slot that is boolean in one kind and text in another has an `eq` taking `string & boolean`, which no argument satisfies: the union rule the recorder applies to slots, applied to their members.
 
 ### `packages/types/src/query-plan.ts::QueryPlan::delimiter`
 
@@ -3592,7 +3608,7 @@ The kinds a slot holds only in a narrower form than the kind's own. They are the
 
 ### `packages/types/src/index.ts::ExceptBagsAndArrays`
 
-The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: `_resolveOne` reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
+The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: the slot's function reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
 
 ### `packages/types/src/index.ts::BareNodesAt`
 

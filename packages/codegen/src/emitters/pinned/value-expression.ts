@@ -9,7 +9,7 @@ export interface VerbatimValues {
 }
 
 export function valueNodeOf(t: B, kinds: PinnedKinds, value: ValueExpression, verbatim: VerbatimValues): Expression {
-	const { id, dot, call, str, num, key, objectOf, paren } = codeKit(t, kinds);
+	const { id, dot, call, str, num, key, objectOf, paren, lambda, block, switched, ret } = codeKit(t, kinds);
 	const again = (inner: ValueExpression): Expression => valueNodeOf(t, kinds, inner, verbatim);
 	const grouped = (inner: ValueExpression, needs: (value: ValueExpression) => boolean) => (needs(inner) ? t.parenthesizedExpression.sequence(again(inner)) : again(inner));
 	const receiver = (inner: ValueExpression) => grouped(inner, needsReceiverParentheses);
@@ -41,6 +41,8 @@ export function valueNodeOf(t: B, kinds: PinnedKinds, value: ValueExpression, ve
 			const parameters = first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...others));
 			return t.arrowFunction.callSignature({ parameters, body: again(value.body) });
 		}
+		case 'kindTestValue':
+			return lambda(['kind'], block(switched('kind', [[value.kinds, ret(t.true)]], again, t.false)), 'number');
 		case 'sequenceValue': {
 			const [first, second, ...rest] = value.expressions.map(again);
 			return second === undefined ? paren(first!) : t.parenthesizedExpression.sequence(t.sequenceExpression(first!, second, ...rest));

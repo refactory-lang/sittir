@@ -312,7 +312,7 @@ export function place2<T>(value: T): T {
 	}
 }
 
-export function place3<T>(value: T): T {
+export function place3<T>(value: T, itemsOf?: number): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.NamespaceImport:
 		case TSKindId.NamedImports:
@@ -327,9 +327,13 @@ export function place3<T>(value: T): T {
 		case TSKindId.ImportSpecifierName:
 		case TSKindId.ImportSpecifierRenamed:
 			return (
-				recordBuilders<{ readonly buildNamedImports: typeof buildNamedImports }>()?.buildNamedImports ??
-				buildNamedImports
-			)(place4(value) as never) as T;
+				itemsOf === TSKindId.NamedImports
+					? value
+					: (
+							recordBuilders<{ readonly buildNamedImports: typeof buildNamedImports }>()?.buildNamedImports ??
+							buildNamedImports
+						)(place4(value) as never)
+			) as T;
 		default:
 			return value;
 	}
@@ -1922,7 +1926,7 @@ export function placeClassBodyMember<T>(value: T): T {
 	}
 }
 
-export function place34<T>(value: T): T {
+export function place34<T>(value: T, itemsOf?: number): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FormalParametersElements:
 		case TSKindId.FormalParametersElementsReceiver:
@@ -1939,9 +1943,13 @@ export function place34<T>(value: T): T {
 		case TSKindId.RequiredParameter:
 		case TSKindId.OptionalParameter:
 			return (
-				recordBuilders<{ readonly buildFormalParametersElements: typeof buildFormalParametersElements }>()
-					?.buildFormalParametersElements ?? buildFormalParametersElements
-			)(place58(value) as never) as T;
+				itemsOf === TSKindId.FormalParametersElements
+					? value
+					: (
+							recordBuilders<{ readonly buildFormalParametersElements: typeof buildFormalParametersElements }>()
+								?.buildFormalParametersElements ?? buildFormalParametersElements
+						)(place58(value) as never)
+			) as T;
 		case TSKindId.ReceiverParameterDeclaration:
 			return (
 				recordBuilders<{
@@ -2167,6 +2175,8 @@ export function place40<T>(value: T): T {
 		case TSKindId.EnumBody:
 			return value;
 		case TSKindId.Identifier:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
 		case TSKindId.PrivatePropertyIdentifier:
 		case TSKindId.Undefined:
 		case TSKindId.NumberHex:
@@ -2237,6 +2247,8 @@ export function place41<T>(value: T): T {
 		case TSKindId.EnumBodyElements:
 			return value;
 		case TSKindId.Identifier:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
 		case TSKindId.PrivatePropertyIdentifier:
 		case TSKindId.Undefined:
 		case TSKindId.NumberHex:
@@ -3022,6 +3034,8 @@ export function placeEnumBodyElement<T>(value: T): T {
 		case TSKindId.EnumBodyElementName:
 			return value;
 		case TSKindId.Identifier:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
 		case TSKindId.PrivatePropertyIdentifier:
 		case TSKindId.Undefined:
 		case TSKindId.NumberHex:
@@ -3126,7 +3140,7 @@ export function place60<T>(value: T): T {
 	}
 }
 
-export function place61<T>(value: T): T {
+export function place61<T>(value: T, itemsOf?: number): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.NamespaceImport:
 		case TSKindId.NamedImports:
@@ -3140,9 +3154,13 @@ export function place61<T>(value: T): T {
 		case TSKindId.ImportSpecifierName:
 		case TSKindId.ImportSpecifierRenamed:
 			return (
-				recordBuilders<{ readonly buildNamedImports: typeof buildNamedImports }>()?.buildNamedImports ??
-				buildNamedImports
-			)(place4(value) as never) as T;
+				itemsOf === TSKindId.NamedImports
+					? value
+					: (
+							recordBuilders<{ readonly buildNamedImports: typeof buildNamedImports }>()?.buildNamedImports ??
+							buildNamedImports
+						)(place4(value) as never)
+			) as T;
 		default:
 			return value;
 	}
@@ -29887,7 +29905,7 @@ function buildFormalParametersElementsReceiver$with(node: Held, setter: string, 
 									...placeEach(items, place58)
 								),
 							inner: TSKindId.FormalParametersElements,
-							alone: [TSKindId.FormalParametersElements]
+							alone: [TSKindId.FormalParametersElementsReceiverGroup, TSKindId.FormalParametersElements]
 						},
 						(value?: Admit<T.FormalParametersElementsReceiverGroup>) =>
 							buildFormalParametersElementsReceiver({

@@ -63,7 +63,7 @@ const caseItems: PlanItems<Case> = {
 	isChild: () => true,
 	itemsIn: (node, subject) => {
 		const number = subject.slots[node.$type];
-		return number === undefined ? [] : (node.slots.get(number)?.items ?? []);
+		return number === undefined ? undefined : node.slots.get(number)?.items;
 	},
 	textOf: (item) => (item instanceof Leaf && item.text !== undefined ? item.text : undecided(`a test reads the text of ${describe(item)}, which the grammar does not fix`)),
 	typeOf: (item) => (item instanceof Case ? [item.$type] : undecided(`a test reads the kind of the token ${describe(item)}`)),

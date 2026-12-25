@@ -90,17 +90,16 @@ interface Given {
 	readonly isList: boolean;
 }
 
-/** Calls whose types take a token's own kind id where the slot stores the word's kind: the setter stores the token's id, the builder refuses it. */
-const TOKEN_IDS_TAKEN: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = { python: ['ImportFromStatement.content given #Star alone'] };
+/** Slots a node has only beside another one, which its config names too: a node's type has the setter once it says that the other slot is filled. */
+const BESIDE_ANOTHER: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = { python: ['ExecStatement.locals'], typescript: ['CatchClause.type'], go: ['ConstSpec.type'] };
 
 /** Whether a side took a kind id as a number: a number and a kind id look the same at run time. */
 const readsAsNumber = (value: Node | number, texts: readonly string[]): boolean => typeof value === 'number' && texts.some((text) => text.includes(String(value)));
 
-/** Every slot given every input, alone and in an array. Left out is an array around the slot's own list where both sides build that list: at some slots only the builder's types take it. */
+/** Every slot given every input, alone and in an array. */
 function* givenIn({ slots, inputs, names }: Corpus): Generator<Given> {
 	for (const slot of slots) {
 		for (const [input, value] of inputs) {
-			let builtAlone: string | undefined;
 			for (const form of ['alone', 'in an array'] as const) {
 				const given = form === 'alone' ? value : [value];
 				let node: unknown;
@@ -109,9 +108,6 @@ function* givenIn({ slots, inputs, names }: Corpus): Generator<Given> {
 				const read = built === 'throws' ? undefined : (node as Record<string, (() => unknown) | undefined>)[slot.key]?.();
 				const first = Array.isArray(read) ? read[0] : read;
 				const isList = isNode(value) && Symbol.iterator in value;
-				const isOwnListInArray = form === 'in an array' && isList && built === builtAlone;
-				if (built === set && isOwnListInArray) continue;
-				builtAlone = built;
 				yield { slot, input, form, built, set, held: isNode(first) ? names.get(first.$type)! : String(first), numbered: readsAsNumber(value, [built, set]), isList };
 			}
 		}
@@ -138,7 +134,7 @@ describe.each(GRAMMARS)('a node or a kind id given to a slot (%s)', (grammar) =>
 		const taken = new Map<string, Given>();
 		for (const given of givenIn(corpusOf(grammar, engine))) {
 			const { slot, form, held, input, built, set } = given;
-			const group = `${slot.holder}.${slot.key} ${form} ${held} ${input.startsWith('#')}`;
+			const group = `${slot.holder}.${slot.key} ${form} ${held} ${input.startsWith('#')} ${given.isList}`;
 			if (built !== set) {
 				if (!given.numbered) differing.push(given);
 			} else if (built === 'throws') {
@@ -149,16 +145,18 @@ describe.each(GRAMMARS)('a node or a kind id given to a slot (%s)', (grammar) =>
 		const asked = [...differing, ...taken.values(), ...foreignLists.filter(({ slot }) => takesArrays.has(slot))].map((given) => ({ given, ...callsOf(given) }));
 		const refused = refusals(grammar, asked.flatMap(({ builder, setter }) => [builder, setter]));
 		const typed = asked.filter(({ builder }) => !refused.has(builder));
-		const settable = new Set(asked.flatMap(({ given: { slot }, setter }) => (refused.has(setter) ? [] : [slot])));
 		const buildable = new Set(typed.map(({ given: { slot } }) => slot));
+		const nameOf = ({ given: { slot } }: (typeof asked)[number]): string => `${slot.holder}.${slot.key}`;
+		const settable = new Set(asked.flatMap((one) => (refused.has(one.setter) ? [] : [nameOf(one)])));
 		expect(typed.length).toBeGreaterThan(0);
+		expect([...new Set(typed.map(nameOf))].filter((name) => !settable.has(name))).toEqual(BESIDE_ANOTHER[grammar] ?? []);
 		expect(
-			typed.flatMap(({ given: { slot, built, set }, builder: { what }, setter }) => {
-				if (refused.has(setter)) return built === set && built !== 'throws' && settable.has(slot) ? [`${what}: only the builder's types take it`] : [];
-				return built === set || TOKEN_IDS_TAKEN[grammar]?.includes(what) === true ? [] : [`${what}: the setter writes ${JSON.stringify(set)}, not ${JSON.stringify(built)}`];
+			typed.flatMap((one) => {
+				const { given: { built, set }, builder: { what }, setter } = one;
+				if (refused.has(setter)) return built === 'throws' || !settable.has(nameOf(one)) ? [] : [`${what}: the builder takes it, the setter doesn't`];
+				return built === set ? [] : [`${what}: the setter writes ${JSON.stringify(set)}, not ${JSON.stringify(built)}`];
 			})
 		).toEqual([]);
-		expect(typed.flatMap(({ given: { built, set }, builder: { what } }) => (built !== set && TOKEN_IDS_TAKEN[grammar]?.includes(what) === true ? [what] : []))).toEqual(TOKEN_IDS_TAKEN[grammar] ?? []);
 		expect(asked.filter(({ given: { slot }, builder, setter }) => refused.has(builder) && !refused.has(setter) && buildable.has(slot)).map(({ builder: { what } }) => `${what}: only the setter's types take it`)).toEqual([]);
 	}, 480_000);
 });

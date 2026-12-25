@@ -3868,7 +3868,7 @@ export interface GlobalAttribute {
 			readonly attributes: PlacedHint<T.GlobalAttribute.LooseConfig['attributes'], never, never>;
 		};
 		readonly $listSlots: {
-			readonly attributes: ListSlotHint<T.Attributes.BuildArgs>;
+			readonly attributes: ListSlotHint<T.Attributes.BuildArgs | [readonly [Admit<T.Attributes>]]>;
 		};
 	};
 	readonly operator: () => TSKindId.AssemblyKeyword | TSKindId.ModuleKeyword;
@@ -4001,7 +4001,7 @@ export interface AttributeList {
 			readonly attributes: PlacedHint<T.AttributeList.LooseConfig['attributes'], never, never>;
 		};
 		readonly $listSlots: {
-			readonly attributes: ListSlotHint<T.Attributes.BuildArgs>;
+			readonly attributes: ListSlotHint<T.Attributes.BuildArgs | [readonly [Admit<T.Attributes>]]>;
 		};
 	};
 	readonly attributeTargetSpecifier: () => AttributeTargetSpecifier | undefined;
@@ -8844,7 +8844,10 @@ export interface ForStatement {
 			readonly body: PlacedHint<T.ForStatement.LooseConfig['body'], never, never>;
 		};
 		readonly $listSlots: {
-			readonly initializer: ListSlotHint<T.ForStatementConditionsInitializer.BuildArgs, true>;
+			readonly initializer: ListSlotHint<
+				T.ForStatementConditionsInitializer.BuildArgs | [readonly [Admit<T.ForStatementConditionsInitializer>]],
+				true
+			>;
 		};
 	};
 	readonly initializer: () => NonEmptyArray<VariableDeclaration | Expression> | undefined;
@@ -10133,7 +10136,10 @@ export interface ListPattern {
 			readonly variableDesignation: PlacedHint<T.ListPattern.LooseConfig['variableDesignation'], _N21, never>;
 		};
 		readonly $listSlots: {
-			readonly elements: ListSlotHint<T.ListPatternElements.BuildArgs, true>;
+			readonly elements: ListSlotHint<
+				T.ListPatternElements.BuildArgs | [readonly [Admit<T.ListPatternElements>]],
+				true
+			>;
 			readonly variableDesignation: ListSlotHint<T.ParenthesizedVariableDesignation.BuildArgs, true>;
 		};
 	};
@@ -12506,7 +12512,10 @@ export interface SwitchExpression {
 			readonly switchExpressionArms: PlacedHint<T.SwitchExpression.LooseConfig['switchExpressionArms'], never, never>;
 		};
 		readonly $listSlots: {
-			readonly switchExpressionArms: ListSlotHint<T.SwitchExpressionArms.BuildArgs, true>;
+			readonly switchExpressionArms: ListSlotHint<
+				T.SwitchExpressionArms.BuildArgs | [readonly [Admit<T.SwitchExpressionArms>]],
+				true
+			>;
 		};
 	};
 	readonly expression: () => Expression;
@@ -13719,6 +13728,9 @@ export interface ImplicitArrayCreationExpression {
 				_N5
 			>;
 		};
+		readonly $counted: {
+			readonly commas: TSKindId.Comma;
+		};
 		readonly $listSlots: {
 			readonly initializerExpression: ListSlotHint<T.InitializerExpression.BuildArgs | [readonly []]>;
 		};
@@ -14210,7 +14222,10 @@ export interface WithExpression {
 			readonly withInitializers: PlacedHint<T.WithExpression.LooseConfig['withInitializers'], never, never>;
 		};
 		readonly $listSlots: {
-			readonly withInitializers: ListSlotHint<T.WithInitializers.BuildArgs, true>;
+			readonly withInitializers: ListSlotHint<
+				T.WithInitializers.BuildArgs | [readonly [Admit<T.WithInitializers>]],
+				true
+			>;
 		};
 	};
 	readonly expression: () => Expression;
@@ -17609,6 +17624,9 @@ export interface TypeArgumentListUnbound {
 	};
 	readonly __slotHints__?: {
 		readonly commas: SlotHint<NonNullable<T.TypeArgumentListUnbound.Config>['commas'], true>;
+		readonly $counted: {
+			readonly commas: TSKindId.Comma;
+		};
 	};
 	readonly commas: () => number;
 }

@@ -19,8 +19,8 @@ describe.each(GRAMMARS)('a builder given one node of another kind (%s)', (gramma
 				if (name !== undefined && !nodes.has(name) && written(String(node)) !== '') nodes.set(name, node as Node);
 			}
 		}
-		const returned = new Map<string, string>();
-		const dropped = new Map<string, string>();
+		const returned: (readonly [builder: string, given: string])[] = [];
+		const dropped: (readonly [builder: string, given: string])[] = [];
 		for (const name of new Set(names.values())) {
 			const build = builders[calleeOf(name)];
 			if (typeof build !== 'function') continue;
@@ -34,13 +34,13 @@ describe.each(GRAMMARS)('a builder given one node of another kind (%s)', (gramma
 				} catch {
 					continue;
 				}
-				if (made === node) returned.set(calleeOf(name), given);
-				else if (!text.includes(written(String(node)))) dropped.set(calleeOf(name), given);
+				if (made === node) returned.push([calleeOf(name), given]);
+				else if (!text.includes(written(String(node)))) dropped.push([calleeOf(name), given]);
 			}
 		}
-		expect([...dropped]).toEqual([]);
-		if (verifyStructure === 'runtime') return expect([...returned]).toEqual([]);
-		const calls = [...returned].map(([builder, given]): Call => ({ what: `${builder}(<${given}>)`, text: `build.${builder}(null as never as T.${given}.Bound);`, build: () => undefined }));
+		expect(dropped).toEqual([]);
+		if (verifyStructure === 'runtime') return expect(returned).toEqual([]);
+		const calls = returned.map(([builder, given]): Call => ({ what: `${builder}(<${given}>)`, text: `build.${builder}(null as never as T.${given}.Bound);`, build: () => undefined }));
 		const refused = refusals(grammar, calls);
 		expect(calls.filter((call) => !refused.has(call)).map(({ what }) => what)).toEqual([]);
 	}, 240_000);

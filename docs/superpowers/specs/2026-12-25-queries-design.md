@@ -82,7 +82,7 @@ Rules:
 - **`slice` and `at` count as arrays do,** with negative, fractional and missing numbers.
 - **There is no `length`, `first` or `toArray`.** Reading everything is written `[...view]`.
 - **A slot that is a keyword's presence** gives one value, `true` or `false`.
-- **A keyword that can be repeated** gives its keywords one by one (the user, 2026-12-25), as a condition sees them. For `from ...a import b` the accessor `dots()` returns `3`, and `$query().dots` has three items, each the number of the dot's kind. *Not built: today the view gives the one number 3, which `ofType` takes for a kind.*
+- **A keyword that can be repeated** gives its keywords one by one (the user, 2026-12-25), as a condition sees them. For `from ...a import b` the accessor `dots()` returns `3`, and `$query().dots` has three items, each the number of the dot's kind.
 
 ## 4. Conditions
 
@@ -122,8 +122,6 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | there, and set | holds | fails | fails |
 | there, and not set | fails | holds | holds |
 | not on this form | fails | fails | holds |
-
-*Today `eq(false)` is recorded as `eq(true).not()`, so it holds in the last row too.*
 
 Three things are kept apart everywhere:
 
@@ -263,8 +261,7 @@ Where the two still differ, each stated in `query-open-differences.test.ts`:
 
 - a test for a trailing comma on a node that wraps its list, as in rust's `g(1u8, 2,)`: JavaScript finds it, Rust doesn't;
 - `count().eq(0)` on a slot the form doesn't have: it holds in JavaScript and has to fail;
-- a word the source doesn't spell out, as in `foo()⏎bar();`: Rust reads an empty text for it in object storage, and everything else its kind's own text, `\n`, which is right. For a word the parser adds to repair broken code, Rust reads an empty text in both storages;
-- a view of a repeated keyword, which gives the count where a condition reads the keywords ([section 3](#3-the-views)).
+- a word the source doesn't spell out, as in `foo()⏎bar();`: Rust reads an empty text for it in object storage, and everything else its kind's own text, `\n`, which is right. For a word the parser adds to repair broken code, Rust reads an empty text in both storages.
 
 **Why two:** testing in JavaScript alone would send every candidate's text across, or read every candidate. On the measured files that costs up to 1.4 times and up to 16 times as much. The [measurements](../probes/2026-10-08-one-query-evaluator/README.md) have the numbers. Rust alone would cost a guard a call of 1.3 to 19 µs, against about 1 µs in JavaScript.
 

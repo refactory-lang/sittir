@@ -196,6 +196,11 @@ export function placeEach<A extends readonly unknown[]>(items: A, place: (item: 
 
 export function place0<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.PackageClause:
+		case TSKindId.ImportDeclaration:
+		case TSKindId.FunctionDeclaration:
+		case TSKindId.MethodDeclaration:
+			return value;
 		case TSKindId.Identifier:
 			return (
 				recordBuilders<{ readonly buildPackageClause: typeof buildPackageClause }>()?.buildPackageClause ??
@@ -203,6 +208,8 @@ export function place0<T>(value: T): T {
 			)(value as never) as T;
 		case TSKindId.ImportSpec:
 		case TSKindId.ImportSpecList:
+		case TSKindId.RawStringLiteral:
+		case TSKindId.InterpretedStringLiteral:
 		case TSKindId.ImportSpecListGroup:
 			return (
 				recordBuilders<{ readonly buildImportDeclaration: typeof buildImportDeclaration }>()?.buildImportDeclaration ??
@@ -390,8 +397,14 @@ export function place8<T>(value: T): T {
 		case TSKindId.RuneLiteralEscapedBigU:
 		case TSKindId.RuneLiteralEscapedChar:
 		case TSKindId.ConstDeclaration:
+		case TSKindId.ConstSpec:
 		case TSKindId.VarDeclaration:
+		case TSKindId.VarSpec:
+		case TSKindId.VarSpecList:
+		case TSKindId.TypeAlias:
 		case TSKindId.TypeDeclaration:
+		case TSKindId.TypeSpec:
+		case TSKindId.ExpressionList:
 		case TSKindId.StatementList:
 		case TSKindId.EmptyStatement:
 		case TSKindId.ExpressionStatement:
@@ -431,6 +444,9 @@ export function place8<T>(value: T): T {
 		case TSKindId.Statements:
 		case TSKindId.CallExpressionArm1:
 		case TSKindId.CallExpressionArm2:
+		case TSKindId.ConstDeclarationArm:
+		case TSKindId.TypeDeclarationGroup:
+		case TSKindId.TypeDeclarationArm:
 		case TSKindId.StatementListArm:
 			return (recordBuilders<{ readonly buildBlock: typeof buildBlock }>()?.buildBlock ?? buildBlock)(
 				place19(value) as never
@@ -695,8 +711,14 @@ export function place19<T>(value: T): T {
 		case TSKindId.RuneLiteralEscapedBigU:
 		case TSKindId.RuneLiteralEscapedChar:
 		case TSKindId.ConstDeclaration:
+		case TSKindId.ConstSpec:
 		case TSKindId.VarDeclaration:
+		case TSKindId.VarSpec:
+		case TSKindId.VarSpecList:
+		case TSKindId.TypeAlias:
 		case TSKindId.TypeDeclaration:
+		case TSKindId.TypeSpec:
+		case TSKindId.ExpressionList:
 		case TSKindId.Block:
 		case TSKindId.EmptyStatement:
 		case TSKindId.ExpressionStatement:
@@ -736,6 +758,9 @@ export function place19<T>(value: T): T {
 		case TSKindId.Statements:
 		case TSKindId.CallExpressionArm1:
 		case TSKindId.CallExpressionArm2:
+		case TSKindId.ConstDeclarationArm:
+		case TSKindId.TypeDeclarationGroup:
+		case TSKindId.TypeDeclarationArm:
 		case TSKindId.StatementListArm:
 			return (
 				recordBuilders<{ readonly buildStatementList: typeof buildStatementList }>()?.buildStatementList ??
@@ -785,9 +810,16 @@ export function place20<T>(value: T): T {
 		case TSKindId.RuneLiteralEscapedBigU:
 		case TSKindId.RuneLiteralEscapedChar:
 		case TSKindId.ConstDeclaration:
+		case TSKindId.ConstSpec:
 		case TSKindId.VarDeclaration:
+		case TSKindId.VarSpec:
+		case TSKindId.VarSpecList:
+		case TSKindId.TypeAlias:
 		case TSKindId.TypeDeclaration:
+		case TSKindId.TypeSpec:
+		case TSKindId.ExpressionList:
 		case TSKindId.Block:
+		case TSKindId.StatementList:
 		case TSKindId.EmptyStatement:
 		case TSKindId.ExpressionStatement:
 		case TSKindId.SendStatement:
@@ -825,6 +857,9 @@ export function place20<T>(value: T): T {
 		case TSKindId.Statements:
 		case TSKindId.CallExpressionArm1:
 		case TSKindId.CallExpressionArm2:
+		case TSKindId.ConstDeclarationArm:
+		case TSKindId.TypeDeclarationGroup:
+		case TSKindId.TypeDeclarationArm:
 			return (
 				recordBuilders<{ readonly buildStatementListArm: typeof buildStatementListArm }>()?.buildStatementListArm ??
 				buildStatementListArm
@@ -1003,6 +1038,7 @@ export function placeStatement<T>(value: T): T {
 			)(value as never) as T;
 		case TSKindId.StatementList:
 		case TSKindId.EmptyLabeledStatement:
+		case TSKindId.Statements:
 		case TSKindId.StatementListArm:
 			return (recordBuilders<{ readonly buildBlock: typeof buildBlock }>()?.buildBlock ?? buildBlock)(
 				place19(value) as never
@@ -1085,8 +1121,79 @@ export function place22<T>(value: T): T {
 		case TSKindId.IfStatement:
 			return value;
 		case TSKindId.Identifier:
+		case TSKindId.Nil:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Iota:
+		case TSKindId.IntLiteralArm1:
+		case TSKindId.IntLiteralArm2:
+		case TSKindId.IntLiteralArm3:
+		case TSKindId.IntLiteralArm4:
+		case TSKindId.IntLiteralArm5:
+		case TSKindId.FloatLiteralArm1:
+		case TSKindId.FloatLiteralArm2:
+		case TSKindId.FloatLiteralArm3:
+		case TSKindId.FloatLiteralArm4Arm1:
+		case TSKindId.FloatLiteralArm4Arm2:
+		case TSKindId.FloatLiteralArm4Arm3:
+		case TSKindId.ImaginaryLiteralArm1:
+		case TSKindId.ImaginaryLiteralArm2:
+		case TSKindId.ImaginaryLiteralArm3:
+		case TSKindId.ImaginaryLiteralArm4:
+		case TSKindId.ImaginaryLiteralArm5:
+		case TSKindId.ImaginaryLiteralArm6:
+		case TSKindId.ImaginaryLiteralArm7:
+		case TSKindId.ImaginaryLiteralArm8:
+		case TSKindId.ImaginaryLiteralArm9Arm1:
+		case TSKindId.ImaginaryLiteralArm9Arm2:
+		case TSKindId.ImaginaryLiteralArm9Arm3:
+		case TSKindId.RuneLiteralPlain:
+		case TSKindId.RuneLiteralEscapedHexByte:
+		case TSKindId.RuneLiteralEscapedOctalByte:
+		case TSKindId.RuneLiteralEscapedLittleU:
+		case TSKindId.RuneLiteralEscapedBigU:
+		case TSKindId.RuneLiteralEscapedChar:
+		case TSKindId.ConstDeclaration:
+		case TSKindId.VarDeclaration:
+		case TSKindId.TypeDeclaration:
 		case TSKindId.StatementList:
+		case TSKindId.EmptyStatement:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.SendStatement:
+		case TSKindId.IncStatement:
+		case TSKindId.DecStatement:
+		case TSKindId.AssignmentStatement:
+		case TSKindId.ShortVarDeclaration:
+		case TSKindId.LabeledStatement:
 		case TSKindId.EmptyLabeledStatement:
+		case TSKindId.FallthroughStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.GotoStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.GoStatement:
+		case TSKindId.DeferStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ExpressionSwitchStatement:
+		case TSKindId.TypeSwitchStatement:
+		case TSKindId.SelectStatement:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.CallExpression:
+		case TSKindId.SelectorExpression:
+		case TSKindId.IndexExpression:
+		case TSKindId.SliceExpression:
+		case TSKindId.TypeAssertionExpression:
+		case TSKindId.TypeConversionExpression:
+		case TSKindId.TypeInstantiationExpression:
+		case TSKindId.CompositeLiteral:
+		case TSKindId.FuncLiteral:
+		case TSKindId.UnaryExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.RawStringLiteral:
+		case TSKindId.InterpretedStringLiteral:
+		case TSKindId.Statements:
+		case TSKindId.CallExpressionArm1:
+		case TSKindId.CallExpressionArm2:
 		case TSKindId.StatementListArm:
 			return (recordBuilders<{ readonly buildBlock: typeof buildBlock }>()?.buildBlock ?? buildBlock)(
 				place19(value) as never
@@ -1115,8 +1222,81 @@ export function place24<T>(value: T): T {
 		case TSKindId.DefaultCase:
 			return value;
 		case TSKindId.Identifier:
+		case TSKindId.Nil:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Iota:
+		case TSKindId.IntLiteralArm1:
+		case TSKindId.IntLiteralArm2:
+		case TSKindId.IntLiteralArm3:
+		case TSKindId.IntLiteralArm4:
+		case TSKindId.IntLiteralArm5:
+		case TSKindId.FloatLiteralArm1:
+		case TSKindId.FloatLiteralArm2:
+		case TSKindId.FloatLiteralArm3:
+		case TSKindId.FloatLiteralArm4Arm1:
+		case TSKindId.FloatLiteralArm4Arm2:
+		case TSKindId.FloatLiteralArm4Arm3:
+		case TSKindId.ImaginaryLiteralArm1:
+		case TSKindId.ImaginaryLiteralArm2:
+		case TSKindId.ImaginaryLiteralArm3:
+		case TSKindId.ImaginaryLiteralArm4:
+		case TSKindId.ImaginaryLiteralArm5:
+		case TSKindId.ImaginaryLiteralArm6:
+		case TSKindId.ImaginaryLiteralArm7:
+		case TSKindId.ImaginaryLiteralArm8:
+		case TSKindId.ImaginaryLiteralArm9Arm1:
+		case TSKindId.ImaginaryLiteralArm9Arm2:
+		case TSKindId.ImaginaryLiteralArm9Arm3:
+		case TSKindId.RuneLiteralPlain:
+		case TSKindId.RuneLiteralEscapedHexByte:
+		case TSKindId.RuneLiteralEscapedOctalByte:
+		case TSKindId.RuneLiteralEscapedLittleU:
+		case TSKindId.RuneLiteralEscapedBigU:
+		case TSKindId.RuneLiteralEscapedChar:
+		case TSKindId.ConstDeclaration:
+		case TSKindId.VarDeclaration:
+		case TSKindId.TypeDeclaration:
+		case TSKindId.Block:
 		case TSKindId.StatementList:
+		case TSKindId.EmptyStatement:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.SendStatement:
+		case TSKindId.IncStatement:
+		case TSKindId.DecStatement:
+		case TSKindId.AssignmentStatement:
+		case TSKindId.ShortVarDeclaration:
+		case TSKindId.LabeledStatement:
 		case TSKindId.EmptyLabeledStatement:
+		case TSKindId.FallthroughStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.GotoStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.GoStatement:
+		case TSKindId.DeferStatement:
+		case TSKindId.IfStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ExpressionSwitchStatement:
+		case TSKindId.TypeSwitchStatement:
+		case TSKindId.SelectStatement:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.CallExpression:
+		case TSKindId.SelectorExpression:
+		case TSKindId.IndexExpression:
+		case TSKindId.SliceExpression:
+		case TSKindId.TypeAssertionExpression:
+		case TSKindId.TypeConversionExpression:
+		case TSKindId.TypeInstantiationExpression:
+		case TSKindId.CompositeLiteral:
+		case TSKindId.FuncLiteral:
+		case TSKindId.UnaryExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.RawStringLiteral:
+		case TSKindId.InterpretedStringLiteral:
+		case TSKindId.Statements:
+		case TSKindId.CallExpressionArm1:
+		case TSKindId.CallExpressionArm2:
 		case TSKindId.StatementListArm:
 			return (
 				recordBuilders<{ readonly buildDefaultCase: typeof buildDefaultCase }>()?.buildDefaultCase ?? buildDefaultCase
@@ -1132,8 +1312,81 @@ export function place25<T>(value: T): T {
 		case TSKindId.TypeCase:
 			return value;
 		case TSKindId.Identifier:
+		case TSKindId.Nil:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Iota:
+		case TSKindId.IntLiteralArm1:
+		case TSKindId.IntLiteralArm2:
+		case TSKindId.IntLiteralArm3:
+		case TSKindId.IntLiteralArm4:
+		case TSKindId.IntLiteralArm5:
+		case TSKindId.FloatLiteralArm1:
+		case TSKindId.FloatLiteralArm2:
+		case TSKindId.FloatLiteralArm3:
+		case TSKindId.FloatLiteralArm4Arm1:
+		case TSKindId.FloatLiteralArm4Arm2:
+		case TSKindId.FloatLiteralArm4Arm3:
+		case TSKindId.ImaginaryLiteralArm1:
+		case TSKindId.ImaginaryLiteralArm2:
+		case TSKindId.ImaginaryLiteralArm3:
+		case TSKindId.ImaginaryLiteralArm4:
+		case TSKindId.ImaginaryLiteralArm5:
+		case TSKindId.ImaginaryLiteralArm6:
+		case TSKindId.ImaginaryLiteralArm7:
+		case TSKindId.ImaginaryLiteralArm8:
+		case TSKindId.ImaginaryLiteralArm9Arm1:
+		case TSKindId.ImaginaryLiteralArm9Arm2:
+		case TSKindId.ImaginaryLiteralArm9Arm3:
+		case TSKindId.RuneLiteralPlain:
+		case TSKindId.RuneLiteralEscapedHexByte:
+		case TSKindId.RuneLiteralEscapedOctalByte:
+		case TSKindId.RuneLiteralEscapedLittleU:
+		case TSKindId.RuneLiteralEscapedBigU:
+		case TSKindId.RuneLiteralEscapedChar:
+		case TSKindId.ConstDeclaration:
+		case TSKindId.VarDeclaration:
+		case TSKindId.TypeDeclaration:
+		case TSKindId.Block:
 		case TSKindId.StatementList:
+		case TSKindId.EmptyStatement:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.SendStatement:
+		case TSKindId.IncStatement:
+		case TSKindId.DecStatement:
+		case TSKindId.AssignmentStatement:
+		case TSKindId.ShortVarDeclaration:
+		case TSKindId.LabeledStatement:
 		case TSKindId.EmptyLabeledStatement:
+		case TSKindId.FallthroughStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.GotoStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.GoStatement:
+		case TSKindId.DeferStatement:
+		case TSKindId.IfStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ExpressionSwitchStatement:
+		case TSKindId.TypeSwitchStatement:
+		case TSKindId.SelectStatement:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.CallExpression:
+		case TSKindId.SelectorExpression:
+		case TSKindId.IndexExpression:
+		case TSKindId.SliceExpression:
+		case TSKindId.TypeAssertionExpression:
+		case TSKindId.TypeConversionExpression:
+		case TSKindId.TypeInstantiationExpression:
+		case TSKindId.CompositeLiteral:
+		case TSKindId.FuncLiteral:
+		case TSKindId.UnaryExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.RawStringLiteral:
+		case TSKindId.InterpretedStringLiteral:
+		case TSKindId.Statements:
+		case TSKindId.CallExpressionArm1:
+		case TSKindId.CallExpressionArm2:
 		case TSKindId.StatementListArm:
 			return (
 				recordBuilders<{ readonly buildDefaultCase: typeof buildDefaultCase }>()?.buildDefaultCase ?? buildDefaultCase
@@ -1149,8 +1402,81 @@ export function place26<T>(value: T): T {
 		case TSKindId.CommunicationCase:
 			return value;
 		case TSKindId.Identifier:
+		case TSKindId.Nil:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Iota:
+		case TSKindId.IntLiteralArm1:
+		case TSKindId.IntLiteralArm2:
+		case TSKindId.IntLiteralArm3:
+		case TSKindId.IntLiteralArm4:
+		case TSKindId.IntLiteralArm5:
+		case TSKindId.FloatLiteralArm1:
+		case TSKindId.FloatLiteralArm2:
+		case TSKindId.FloatLiteralArm3:
+		case TSKindId.FloatLiteralArm4Arm1:
+		case TSKindId.FloatLiteralArm4Arm2:
+		case TSKindId.FloatLiteralArm4Arm3:
+		case TSKindId.ImaginaryLiteralArm1:
+		case TSKindId.ImaginaryLiteralArm2:
+		case TSKindId.ImaginaryLiteralArm3:
+		case TSKindId.ImaginaryLiteralArm4:
+		case TSKindId.ImaginaryLiteralArm5:
+		case TSKindId.ImaginaryLiteralArm6:
+		case TSKindId.ImaginaryLiteralArm7:
+		case TSKindId.ImaginaryLiteralArm8:
+		case TSKindId.ImaginaryLiteralArm9Arm1:
+		case TSKindId.ImaginaryLiteralArm9Arm2:
+		case TSKindId.ImaginaryLiteralArm9Arm3:
+		case TSKindId.RuneLiteralPlain:
+		case TSKindId.RuneLiteralEscapedHexByte:
+		case TSKindId.RuneLiteralEscapedOctalByte:
+		case TSKindId.RuneLiteralEscapedLittleU:
+		case TSKindId.RuneLiteralEscapedBigU:
+		case TSKindId.RuneLiteralEscapedChar:
+		case TSKindId.ConstDeclaration:
+		case TSKindId.VarDeclaration:
+		case TSKindId.TypeDeclaration:
+		case TSKindId.Block:
 		case TSKindId.StatementList:
+		case TSKindId.EmptyStatement:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.SendStatement:
+		case TSKindId.IncStatement:
+		case TSKindId.DecStatement:
+		case TSKindId.AssignmentStatement:
+		case TSKindId.ShortVarDeclaration:
+		case TSKindId.LabeledStatement:
 		case TSKindId.EmptyLabeledStatement:
+		case TSKindId.FallthroughStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.GotoStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.GoStatement:
+		case TSKindId.DeferStatement:
+		case TSKindId.IfStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ExpressionSwitchStatement:
+		case TSKindId.TypeSwitchStatement:
+		case TSKindId.SelectStatement:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.CallExpression:
+		case TSKindId.SelectorExpression:
+		case TSKindId.IndexExpression:
+		case TSKindId.SliceExpression:
+		case TSKindId.TypeAssertionExpression:
+		case TSKindId.TypeConversionExpression:
+		case TSKindId.TypeInstantiationExpression:
+		case TSKindId.CompositeLiteral:
+		case TSKindId.FuncLiteral:
+		case TSKindId.UnaryExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.RawStringLiteral:
+		case TSKindId.InterpretedStringLiteral:
+		case TSKindId.Statements:
+		case TSKindId.CallExpressionArm1:
+		case TSKindId.CallExpressionArm2:
 		case TSKindId.StatementListArm:
 			return (
 				recordBuilders<{ readonly buildDefaultCase: typeof buildDefaultCase }>()?.buildDefaultCase ?? buildDefaultCase
@@ -1471,7 +1797,7 @@ export function place32<T>(value: T): T {
 	}
 }
 
-export function place33<T>(value: T): T {
+export function place33<T>(value: T, itemsOf?: number): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.CallExpressionArm1:
 		case TSKindId.CallExpressionArm2:
@@ -1483,9 +1809,13 @@ export function place33<T>(value: T): T {
 		case TSKindId.KeyedElement:
 		case TSKindId.LiteralValueElements:
 			return (
-				recordBuilders<{ readonly buildLiteralValue: typeof buildLiteralValue }>()?.buildLiteralValue ??
-				buildLiteralValue
-			)(place32(value) as never) as T;
+				itemsOf === TSKindId.LiteralValue
+					? value
+					: (
+							recordBuilders<{ readonly buildLiteralValue: typeof buildLiteralValue }>()?.buildLiteralValue ??
+							buildLiteralValue
+						)(place32(value) as never)
+			) as T;
 		default:
 			return value;
 	}
@@ -9788,7 +10118,7 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 					),
 				undefined,
 				[TSKindId.LiteralElement],
-				[TSKindId.LiteralValue, TSKindId.LiteralValueElements],
+				[TSKindId.LiteralValueElements],
 				undefined,
 				true
 			);
@@ -9880,7 +10210,7 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 					),
 				undefined,
 				[TSKindId.LiteralElement],
-				[TSKindId.LiteralValue, TSKindId.LiteralValueElements],
+				[TSKindId.LiteralValueElements],
 				undefined,
 				true
 			);

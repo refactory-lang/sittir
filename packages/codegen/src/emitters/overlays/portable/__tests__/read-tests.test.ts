@@ -152,14 +152,14 @@ describe('readTestOf', () => {
 	it('tests a field a placed predicate\'s site negates as absent from the node that holds the capture', async () => {
 		const [[, test] = []] = await testsOf(NEGATED_SITE, 'function_definition');
 		expect(test).toEqual([
-			{ up: 1, via: [SLOTS['decorated_definition.decorators']], plan: { op: 'not', of: { op: 'present', ...SLOTS['decorator.arguments'] } } },
+			{ up: 1, via: [SLOTS['decorated_definition.decorators']], plan: { op: 'absent', ...SLOTS['decorator.arguments'] } },
 			{ up: 1, via: [SLOTS['decorated_definition.decorators']], plan: { op: 'eq', text: 'staticmethod', ...SLOTS['decorator.expression'] } }
 		]);
 	});
 
 	it('tests a field a node below the claimed one negates as absent from that node', async () => {
 		expect(await testsOf('(decorated_definition decorators: (decorator !arguments)) @declaration.method', 'decorated_definition')).toEqual([
-			['declaration.method', [{ up: 0, via: [SLOTS['decorated_definition.decorators']], plan: { op: 'not', of: { op: 'present', ...SLOTS['decorator.arguments'] } } }]]
+			['declaration.method', [{ up: 0, via: [SLOTS['decorated_definition.decorators']], plan: { op: 'absent', ...SLOTS['decorator.arguments'] } }]]
 		]);
 	});
 
@@ -287,7 +287,7 @@ describe('portableFactOf', () => {
 		const [plain] = await factsOf(NEGATED_SITE.replace('!arguments ', ''));
 		const equal = { op: 'eq', text: 'staticmethod', ...SLOTS['decorator.expression'] };
 		expect(plain).toMatchObject({ container: 'decorated_definition', slot: 'decorators', test: equal, spelled: SLOTS['decorator.expression'] });
-		expect(await factsOf(NEGATED_SITE)).toEqual([{ ...plain, test: { op: 'and', of: [{ op: 'not', of: { op: 'present', ...SLOTS['decorator.arguments'] } }, equal] } }]);
+		expect(await factsOf(NEGATED_SITE)).toEqual([{ ...plain, test: { op: 'and', of: [{ op: 'absent', ...SLOTS['decorator.arguments'] }, equal] } }]);
 	});
 });
 

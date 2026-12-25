@@ -9150,7 +9150,7 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 					),
 				undefined,
 				[TSKindId.LiteralElement],
-				[TSKindId.LiteralValue, TSKindId.LiteralValueElements],
+				[TSKindId.LiteralValueElements],
 				undefined,
 				true
 			);
@@ -9242,7 +9242,7 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 					),
 				undefined,
 				[TSKindId.LiteralElement],
-				[TSKindId.LiteralValue, TSKindId.LiteralValueElements],
+				[TSKindId.LiteralValueElements],
 				undefined,
 				true
 			);

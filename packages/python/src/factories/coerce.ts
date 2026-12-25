@@ -4521,22 +4521,10 @@ function _tagged15(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.Newline:
-			return coerceToNewline(v as never);
 		case TSKindId.ElifClause:
 			return coerceToElifClause(v as never);
-		case TSKindId.ElseClause:
-			return coerceToElseClause(v as never);
-		case TSKindId.Block:
-			return coerceToBlock(v as never);
-		case TSKindId.SuiteInline:
-			return coerceToSuiteInline(v as never);
-		case TSKindId.SuiteBlock:
-			return coerceToSuiteBlock(v as never);
-		case TSKindId.SuiteEmpty:
-			return coerceToSuiteEmpty(v as never);
 		default:
-			return _tagged1(v, where);
+			return _tagged21(v, where);
 	}
 }
 

@@ -1,9 +1,8 @@
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
+import { tsrsDiagnostics } from '../../packages/codegen/src/typecheck.ts';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const SCRATCH = join(fileURLToPath(new URL('.', import.meta.url)), '.readme-snippets');
@@ -114,13 +113,6 @@ describe('the package README snippets', () => {
 	}
 
 	it('type-check as written', () => {
-		const tsc = join(dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin', 'tsc');
-		try {
-			execFileSync(process.execPath, [tsc, '-p', join(SCRATCH, 'tsconfig.json')], { encoding: 'utf8', stdio: 'pipe' });
-		} catch (error) {
-			throw new Error(
-				`a README snippet does not type-check:\n${(error as { stdout?: string }).stdout ?? String(error)}`
-			);
-		}
+		expect(tsrsDiagnostics(join(SCRATCH, 'tsconfig.json'), ROOT)).toEqual([]);
 	}, 600_000);
 });

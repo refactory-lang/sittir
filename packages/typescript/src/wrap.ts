@@ -21311,7 +21311,7 @@ function wrapFormalParametersElementsReceiver$with(node: Held, setter: string, a
 									...RAW.placeEach(items, RAW.place58)
 								),
 							inner: TSKindId.FormalParametersElements,
-							alone: [TSKindId.FormalParametersElements]
+							alone: [TSKindId.FormalParametersElementsReceiverGroup, TSKindId.FormalParametersElements]
 						},
 						(v: NonNullable<T.FormalParametersElementsReceiver['_formal_parameters_elements_receiver_group']>) =>
 							wrapFormalParametersElementsReceiver(

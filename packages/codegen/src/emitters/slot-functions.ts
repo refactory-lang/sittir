@@ -4,7 +4,7 @@ import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { KindRefInput } from './inputs/guards.ts';
 import type { CoerceHelper, CoerceHelperItem, CoerceItem, CoercerCall, FixedText, ItemFunctionInput, LeadFunctionInput, LexedFunctionInput, ListCall, NumberFunctionInput, PatternText, RefusedText, ScalarResult, SlotFunctionInput, SpellingPattern, TaggedCall, TaggedFunctionInput, TaggedResult, TextResult } from './inputs/coerce.ts';
 import { AssembledList, hasOptionalElements, isFoldedCopy, isMultiple, isNamelessCopy, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
-import { arrayKindAt, armsOf, heldContentSlot, kindsTakenAlone, kindsTakenAsItem, kindsTakenByDefault, nodePlacementsAt, slotResolverKinds, type SlotArms } from '../compiler/model/from.ts';
+import { arrayKindAt, armsOf, heldContentSlot, kindsTakenAlone, kindsTakenAsItem, kindsTakenByDefault, nodePlacementsAt, slotResolverKinds, type ResolvedArms } from '../compiler/model/from.ts';
 import { bareTextTables, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { classifyFactoryShape, registeredSlots, soleSlotFacts } from '../compiler/model/shared.ts';
@@ -349,7 +349,7 @@ export class SlotFunctions {
 
 	#textsOf(
 		slot: AssembledNonterminal,
-		{ leafKinds, branchKinds, defaultArm }: SlotArms,
+		arms: ResolvedArms,
 		facts: {
 			readonly spelled: readonly { readonly text: string; readonly discriminant: string }[];
 			readonly refusedMembers: ReadonlyMap<string, KindRefInput>;
@@ -358,6 +358,7 @@ export class SlotFunctions {
 		}
 	): Pick<SlotFunctionInput, 'fixed' | 'patterns' | 'text'> {
 		const { spelled, refusedMembers, words } = facts;
+		const { leafKinds, branchKinds, defaultArm } = arms;
 		const kinds = [...leafKinds, ...branchKinds];
 		const rules: TextRule[] = [];
 		const later: TextRule[] = [];
@@ -394,7 +395,7 @@ export class SlotFunctions {
 			const target = capable.length === 1 && branchKinds.length === 1 ? capable[0] : defaultArm !== undefined && capable.includes(defaultArm) ? defaultArm : undefined;
 			const call = this.#callOf(target);
 			if (call !== undefined) text = { result: 'coerced', call };
-			else if (target === undefined) later.push(...this.#rulesByTaker({ leafKinds, branchKinds, defaultArm }));
+			else if (target === undefined) later.push(...this.#rulesByTaker(arms));
 		}
 		const outcomeOf = (candidate: string): { readonly rule?: TextRule; readonly becomes: TextRule['becomes'] } => {
 			const spelling = spelled.find((entry) => entry.text === candidate);
@@ -426,10 +427,9 @@ export class SlotFunctions {
 		return { fixed, patterns, text };
 	}
 
-	#rulesByTaker({ leafKinds, branchKinds, defaultArm }: Pick<SlotArms, 'leafKinds' | 'branchKinds' | 'defaultArm'>): readonly TextRule[] {
+	#rulesByTaker({ leafKinds, branchKinds, defaultArm, list }: ResolvedArms): readonly TextRule[] {
 		if (this.#nodeMap.word != null && leafKinds.includes(this.#nodeMap.word)) return [];
 		const kinds = new Set([...leafKinds, ...branchKinds]);
-		const list = branchKinds.length === 1 ? branchKinds[0] : defaultArm;
 		return this.#ranked.flatMap((check): TextRule[] => {
 			if (kinds.has(check.kind)) return [];
 			const arms = branchKinds.filter((branch) => this.#takesAlone(branch, check.kind));

@@ -27,7 +27,7 @@ import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
 import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf } from './factories.ts';
-import { hoistedListKind, holdsOwnKind } from '../compiler/model/held-lists.ts';
+import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
 import { AbstractAssembledCompound, AssembledList, AssembledPattern, AssembledEnum, AssembledKeyword, AssembledPunctuation, storageNodeOf } from '../compiler/model/node-map.ts';
@@ -329,7 +329,10 @@ function emitBranchFrom(
 		if (wrapperChainOfSlot(nodeMap, f) !== undefined) {
 			const listed = hoistedListKind(node, f, nodeMap);
 			if (listed === undefined) return body;
-			const items = listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${listed.kind.fromFunctionName}(...(${value} as unknown as Parameters<typeof ${listed.kind.fromFunctionName}>))`);
+			const list = listed.kind.fromFunctionName;
+			const givenWhole = nestsInArray(listed.kind, nodeMap) && !holdsOwnKind(listed.kind, nodeMap);
+			const given = givenWhole ? `${value} as unknown as Parameters<typeof ${list}>[0]` : `...(${value} as unknown as Parameters<typeof ${list}>)`;
+			const items = listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${list}(${given})`);
 			return `(Array.isArray(${value}) && ${value}.length > 0 ? ${items} : ${body})`;
 		}
 		const shape = needsNonEmptyHoist(f, nodeMap) ? undefined : numericSlotShape(f);

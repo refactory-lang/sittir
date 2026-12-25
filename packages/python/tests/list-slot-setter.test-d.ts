@@ -1,7 +1,7 @@
 /**
  * Type-level pins for the value a list slot's `$with` setter takes when the
  * slot is optional and its list is never empty: what the slot reads passes
- * back, and an empty array is refused.
+ * back, and an empty array leaves the slot out.
  *
  * Compile-time only: `pnpm --filter @sittir/python type-check`.
  */
@@ -30,10 +30,12 @@ export function anEmptyArrayClearsAnOptionalNeverEmptyList(): undefined {
 	return fn.$with.typeParameters([]).typeParameters();
 }
 
-export function anOptionalNeverEmptyListRefusesAnArrayThatMayBeEmpty(): void {
+export function anArrayThatMayBeEmptyMayLeaveTheSlotOut(): unknown {
 	const read = fn.typeParameters();
-	if (read === undefined) return;
+	if (read === undefined) return undefined;
 	const many = [...read];
-	// @ts-expect-error an array of unknown length may be empty
-	fn.$with.typeParameters(many);
+	const set = fn.$with.typeParameters(many).typeParameters();
+	// @ts-expect-error the array may have been empty
+	const [first] = set;
+	return set === undefined ? first : set[0];
 }

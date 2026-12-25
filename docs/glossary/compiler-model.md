@@ -6637,6 +6637,14 @@ A row's member is named from its model kind (`modelKindOfEntry`, so a renamed ro
 	   `_is_not` ← `"is not"`) is reachable only when steps 1-3 all miss. */
 ```
 
+### `packages/codegen/src/compiler/model/kind-discriminant.ts::aliasIdsOf`
+
+The second id of each kind a parse may report under another id than its own (`parseId`). An id that is some kind's own is left out.
+
+### `packages/codegen/src/compiler/model/kind-discriminant.ts::kindNamesById`
+
+Every kind id with the model's name for it, the second ids included.
+
 ### `packages/codegen/src/compiler/model/kind-discriminant.ts::hasCatalogEntry`
 
 ```text
@@ -7048,6 +7056,10 @@ A variant-bearing supertype's arms as sub-factory names: each variant subtype wi
 The `leaf` a nested entry records for an inner entry: the inner arm's own
 `leaf` when it is itself nested, its child when it is a direct node arm,
 nothing for a value arm.
+
+### `packages/codegen/src/compiler/model/sub-factories.ts::configTupleSeatsOf`
+
+The tuple seats (`tupleSeatOf`) that a config builder fills: an array given at such a slot is handed to the seated kind's builder as its arguments. A builder that forwards to its one child has none.
 
 ### `packages/codegen/src/compiler/model/sub-factories.ts::tupleSeatOf`
 
@@ -7924,8 +7936,7 @@ The catalog id of a kind. A kind with no entry or no id fails, naming the site t
  *
  * @remarks
  * Anonymous tokens have no factory binding and are skipped. Unknown kinds
- * (not in the node map) are treated as branch kinds so they go through
- * `_resolveByKind`.
+ * (not in the node map) are treated as branch kinds, which go to a builder.
  *
  * @param expanded - Concrete kind strings (already deduplicated / supertype-expanded).
  * @param nodeMap - The assembled node map.
@@ -7936,7 +7947,7 @@ The catalog id of a kind. A kind with no entry or no id fails, naming the site t
 #### body
 
 ```text
-// Unknown kind — treat as branch so it goes through _resolveByKind
+// Unknown kind — treat as branch so it goes to a builder
 ```
 
 #### body
@@ -8033,6 +8044,22 @@ The chosen kind's own slot places the node again, so both steps are asked here: 
 
 A word that a kind's slot holds as fixed text has no node, only a kind id (C#'s `cdecl` in `unmanaged [Cdecl]`, java's `default` label). At a slot that holds one kind, the words that kind takes (`wordsTakenBy`) are listed too, less the words the slot holds itself. A slot of several kinds takes no such word, as its builder doesn't.
 
+### `packages/codegen/src/compiler/model/from.ts::formsPlacing`
+
+The forms a slot holds a kind in (`ResolvedArms.forms`) that take a node of the given kind, or all of them where none does alone, as for a word. A slot that holds a list in two forms, one for names and one for numbers, puts each node into the form that takes it.
+
+### `packages/codegen/src/compiler/model/from.ts::placedInside`
+
+The kinds that the slot inside a kind places (`placedSlotOf`, `nodePlacementsAt`), followed through kinds that are the only one their slot holds. A slot of one kind takes them all: go's function body takes what its statement list does, down to a constant's spec. `entered` are the kinds already on the way, and a kind that folds a fixed word passes nothing on.
+
+### `packages/codegen/src/compiler/model/from.ts::opensOnNewLine`
+
+Whether a kind's rule begins with a layout token, python's indent before a block, so that what follows, a comment included, starts on a line of its own.
+
+### `packages/codegen/src/compiler/model/from.ts::furtherItemsOf`
+
+The placements a slot of several kinds gains from the lists inside its kinds. A kind that already takes an item of its list at the slot takes every item of that list that no other kind of the slot can hold: python's `else` takes an `if` as it takes a call. A kind that takes only its own body there gains nothing, so an expression among a typescript class's members never becomes a `static { … }` block.
+
 ### `packages/codegen/src/compiler/model/from.ts::wordsHeldAt`
 
 The words a slot holds as fixed text, by the name of the kind each parses as.
@@ -8047,7 +8074,7 @@ The only kind a slot holds, as the forms of it the slot takes, or the kind itsel
 
 ### `packages/codegen/src/compiler/model/from.ts::NodePlacement`
 
-One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `nodePlacementsAt` lists them.
+One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `takerWithLeading` is the list the node goes into instead when it has leading trivia: it is set where the list opens on a new line and its items take the node, while `taker` keeps the node on the line it opens on. Python's `while a: foo` is such a slot: a comment before `foo` ends that line, so `foo` would stand outside the loop. `nodePlacementsAt` lists the placements.
 
 ### `packages/codegen/src/compiler/model/from.ts::placedSlotOf`
 
@@ -8059,7 +8086,7 @@ The slot the items of an array given at `slot` go to: the slot itself where it r
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenAround`
 
-What a kind takes when it is the only one a slot holds: a list its items, any other kind the node its content slot takes, or one it takes without writing anything of its own.
+What a kind takes when it is the only one a slot holds: a list its items, any other kind the node its content slot takes, or one it takes without writing anything of its own. A form folded into its kind is a list where that kind is: java's `method_reference` holds `type_arguments` only in its non-empty form.
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenAlone`
 
@@ -8099,13 +8126,13 @@ The form the slot holds its array kind in, when that form takes fewer items than
 
 `arrayKindAt` for the slot's declared default only. The loose types ask it to write `BareArray` for a slot whose default the interface can't show; at a slot with one kind that has a structure, the types find the arrays by themselves.
 
-### `packages/codegen/src/compiler/model/from.ts::SlotArms`
+### `packages/codegen/src/compiler/model/from.ts::ResolvedArms`
 
 What placing a value at a slot goes by: the kinds the slot holds, sorted into leaves and kinds with a structure, the declared default, the kind an array builds there (`list`), and the narrower forms the slot holds some kinds in (`forms`). `armsOf` reads it off a slot.
 
 ### `packages/codegen/src/compiler/model/from.ts::armsOf`
 
-The facts a slot places a value by (`SlotArms`). The slot of a list's items is read the same way as any other, so a node is placed by one rule at every level.
+The facts a slot places a value by (`ResolvedArms`). The slot of a list's items is read the same way as any other, so a node is placed by one rule at every level.
 
 ### `packages/codegen/src/compiler/model/from.ts::narrowerFormsAt`
 
@@ -8146,9 +8173,13 @@ the node's elements: the argument is resolved as the slot's value, and the call 
 config slots is not selected either: its argument is a config object, which a node is not.
 ```
 
+### `packages/codegen/src/compiler/model/held-lists.ts::nestsInArray`
+
+Whether a list node that is an array's only item is an item of the list the array builds, not that list itself. It is where the list can hold one of its own: directly (`holdsOwnKind`), or through an item kind that adds no text. Go's `{3}` goes into `{{3}}` through `literal_element`, which writes nothing; python's `{'a': 1}` could be held only as `{**{'a': 1}}`, so there the array stands for the list. A list that needs two items can't have the node as its only one.
+
 ### `packages/codegen/src/compiler/model/held-lists.ts::aloneInArray`
 
-The kinds whose node, alone in an array, stands for the list the array would build: `[<list>]` at a slot that holds the list is the list, not a list with a list in it. They are the list kind itself, and, going down, the list its one content slot holds. A kind that can hold one of its own is left out: in java, `body: [<Block>]` is a block in a block. `spread` says that the setter takes the items as its arguments, so that the kind given counts too; without it only the kinds under a kind built from its content do, because the kind itself is already taken whole.
+The kinds whose node, alone in an array, stands for the list the array would build: `[<list>]` at a slot that holds the list is the list, not a list with a list in it. They are the list kind itself, and, going down, the list its one content slot holds. A kind that can hold one of its own is left out (`nestsInArray`): in java, `body: [<Block>]` is a block in a block. `spread` says that the array holds the arguments of the kind's builder, which gives a node of its own kind back, so that the kind counts too. That is so where a setter takes the items as its arguments, and where a config builder hands the array on (`configTupleSeatsOf`). Without it only the kinds under a kind built from its content count.
 
 The builders follow the same rule through their coercers, so a setter and a builder read such an array alike.
 
@@ -8196,7 +8227,7 @@ A list's admitted kinds are its content slot's kinds plus, when that slot holds 
 
 ### `packages/codegen/src/compiler/model/from.ts::slotResolverKinds`
 
-A slot's resolver kinds: its kind names expanded through supertypes (`expandAndDedupeContentTypes`) and split into leaf, branch and token kinds (`classifyKindsForResolver`). `resolveFieldCall` emits the `_resolveOne` call from it, and the overlap tool reads a slot's text candidates from it.
+A slot's resolver kinds: its kind names expanded through supertypes (`expandAndDedupeContentTypes`) and split into leaf, branch and token kinds (`classifyKindsForResolver`). `SlotFunctions` works out a slot's function from it, and the overlap tool reads a slot's text candidates from it.
 
 ### `packages/codegen/src/compiler/model/from.ts::transparentEnvelopeTextLeaves`
 
@@ -8333,7 +8364,7 @@ The display names a node of this kind is shown as besides its own, sorted, undef
  * They agree today, and each is a one-line delegation because of that.
  * The names exist so they can stop agreeing: widening the shared
  * classifier for one consumer used to re-shape the other three silently —
- * narrowing it once emptied `_wrapKindIds` and broke array auto-wrap at
+ * narrowing it once left no kind an array builds and broke array auto-wrap at
  * runtime, and re-broadening it moved named kinds into the child coercer
  * and cost them their dual-surface tolerance. A consumer whose question
  * changes now edits its own predicate.
