@@ -42,7 +42,6 @@ import {
 	isStorageKey,
 	mapSideEntries,
 	mapUnitSides,
-	nameAsCopy,
 	PLAIN_KINDS,
 	realignedUnits,
 	standForNothing,
@@ -539,7 +538,7 @@ export class ObjectStorage {
 			else made[key] = placeSlot(handle, kind, key, start, key, value);
 		}
 		if (options !== undefined) for (const [at, key] of (['_delimiter', '_separator'] as const).entries()) if (options[at] !== undefined || key in made) made[key] = options[at];
-		made.$_layout = this.#carriedLayout(layout, from, made, changes, tokens);
+		made.$_layout = this.#carriedLayout(layout, from, changes, tokens);
 		const view = handle.view(made, handle, start, given) as Held;
 		if (moves || (rewrites && isBuilt(from) && this.#placedHere(link))) this.#claims.push({ node: source, place: start, data: made, made: view, from: moves ? from : undefined });
 		return view;
@@ -550,28 +549,17 @@ export class ObjectStorage {
 		return isObject(value) ? this.copyOf(value, tokens) : value;
 	}
 
-	#carriedLayout({ trivia, units, slots, flanks }: CarriedLayout, from: NodeData, made: NodeData, changes: readonly SlotChange[], tokens: CopyTokens | undefined): NodeData['$_layout'] {
+	#carriedLayout({ trivia, units, slots, flanks }: CarriedLayout, from: NodeData, changes: readonly SlotChange[], tokens: CopyTokens | undefined): NodeData['$_layout'] {
 		const own = tokens === undefined ? (entry: unknown): unknown => entry : (entry: unknown): unknown => this.#ownCopy(entry, tokens);
 		const carried: NodeDataLayout = {};
 		if (trivia != null) carried.trivia = mapSideEntries(trivia as TriviaSides<unknown>, own);
 		if (units !== undefined && units.length > 0) {
-			const moved = this.#realigned(units as readonly UnitSidesWire[], from, made, changes);
+			const moved = realignedUnits(units as readonly UnitSidesWire[], from, Object.fromEntries(changes.map(({ key, value }) => [key, value])));
 			if (moved.length > 0) carried.units = mapUnitSides(moved, own);
 		}
 		if (slots !== undefined && slots.length > 0) carried.slots = slots;
 		if (flanks !== undefined) carried.flanks = flanks;
 		return Object.keys(carried).length === 0 ? undefined : carried;
-	}
-
-	#realigned(units: readonly UnitSidesWire[], from: NodeData, made: NodeData, changes: readonly SlotChange[]): readonly UnitSidesWire[] {
-		const given = new Map(changes.map(({ key, value }) => [key, value]));
-		for (const slot of new Set(units.map((unit) => unit.slot))) {
-			const [before, after] = [given.has(slot) ? given.get(slot) : from[slot], made[slot]];
-			if (!Array.isArray(before) || !Array.isArray(after)) continue;
-			for (const [at, item] of before.entries()) if (isObject(item) && isObject(after[at]) && dataOf(item) !== after[at]) nameAsCopy(after[at], dataOf(item));
-		}
-		const isChanged = ({ slot }: UnitSidesWire): boolean => given.has(slot);
-		return [...units.filter((unit) => !isChanged(unit)), ...realignedUnits(units.filter(isChanged), from, Object.fromEntries(given))];
 	}
 
 	writeSides(node: Held, trivia: TriviaSides<unknown>): void {

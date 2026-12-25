@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { keepsSource, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, inOwnWrappers, isSameItem, PLAIN_KINDS, plainCoordinate, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
+import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, PLAIN_KINDS, plainCoordinate, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, placeOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle, type TreeEngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
@@ -202,6 +202,7 @@ function rebuiltNode<R>(source: object, handle: EngineHandle | undefined, build:
 	const node = source as AnyUntypedNode;
 	const result = handle === undefined ? build() : inEngine(handle, build);
 	if (!isNode(result)) return result;
+	if ((result as object) !== node) nameEdit(result, node);
 	if (!isObjectNode(result)) {
 		carryParsed(node, result);
 		carryPlace(node, result);
@@ -447,12 +448,9 @@ export type NodeAddress = { readonly handle: number } | { readonly $node: number
 /** The address a query names `node` by; `undefined` for a node no read gave. */
 export function nodeAddressOf(node: AnyUntypedNode): NodeAddress | undefined {
 	const named = coordinateOf(node);
-	if (named !== undefined) {
-		refuseReleasedCoordinate(node, named);
-		return coordinateAddress(named);
-	}
-	const handle = sourceHandleOf(node);
-	return handle === undefined ? undefined : { handle };
+	if (named === undefined) return undefined;
+	refuseReleasedCoordinate(node, named);
+	return coordinateAddress(named);
 }
 
 export function coordinateAddress(coordinate: NodeCoordinate): NodeAddress {

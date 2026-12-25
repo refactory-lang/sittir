@@ -2,8 +2,7 @@ import type { AnyUntypedNode, QuerySlotEntry } from '@sittir/types';
 import { isFlagPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
 import { hydrateOn, type TreeEngineHandle } from './engine-scope.ts';
 import { dataOf, HANDLE, isObjectNode, isRecordPosition, resolveRoot, type ObjectLink, type RecordPosition } from './handle.ts';
-import { nameAsCopy, sourceHandleOf, type CopyTokens, type NodeDataLayout } from './node-data.ts';
-import type { ObjectStorage } from './object-storage.ts';
+import type { CopyTokens } from './node-data.ts';
 import { isCoordinate } from './read.ts';
 import { childPosition, recordCount, recordFlag, recordItem, recordLength, recordSlot } from './record-view.ts';
 import { Source } from './source.ts';
@@ -59,7 +58,7 @@ export class ObjectNode extends StoredNode {
 	override kept(copies: CopyTokens | undefined): unknown {
 		const objects = this.#handle?.objects;
 		if (objects === undefined) return this.node;
-		return copies === undefined ? this.#stored : copyIn(objects, this.#stored, copies, true);
+		return copies === undefined ? this.#stored : objects.copyOf(this.#stored, copies);
 	}
 
 	slot([, , , key]: QuerySlotEntry): unknown {
@@ -79,7 +78,7 @@ export class ObjectNode extends StoredNode {
 		const objects = this.#handle?.objects;
 		if (objects === undefined) return super.keptItem(row, at, copies);
 		const stored = this.#itemAt(row[3], at);
-		return copies !== undefined && typeof stored === 'object' && stored !== null ? copyIn(objects, stored, copies, (this.data.$_layout as NodeDataLayout | undefined)?.units !== undefined) : stored;
+		return copies !== undefined && typeof stored === 'object' && stored !== null ? objects.copyOf(stored, copies) : stored;
 	}
 
 	#itemAt(key: string, at: number): unknown {
@@ -93,12 +92,6 @@ export class ObjectNode extends StoredNode {
 		if (isTypedNode(value)) return storedNodeOf(value);
 		return new ObjectNode(value, this.#handle, this.#link === null ? null : linked(this.#link, key, at), undefined, stored as object);
 	}
-}
-
-function copyIn(objects: ObjectStorage, stored: object, copies: CopyTokens, named: boolean): object {
-	const copy = objects.copyOf(stored, copies);
-	if (named && copy !== stored && sourceHandleOf(copy) === undefined) nameAsCopy(copy, stored);
-	return copy;
 }
 
 export class RecordNode extends StoredNode {

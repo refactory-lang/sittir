@@ -11,7 +11,7 @@ import type {
 } from '@sittir/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
-import { asReadOutput, cellNameOf, coordinateIndex, coordinateOf, forEachReadObject, holdParsedCoordinate, holdParsedTree, isParsed, type ItemNames, type KindView, keyName, nodeIdentity, nodeKey, type ReadOutput, refuseReleasedCoordinate, type SourceIdentity, isUnitItem, standFor, toDetachedNodeData, unitPlaces } from './node-data.ts';
+import { asReadOutput, cellNameOf, coordinateIndex, coordinateOf, forEachReadObject, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, namesIn, nodeKey, type ReadOutput, refuseReleasedCoordinate, type SourceIdentity, isUnitItem, standFor, toDetachedNodeData, unitPlaces } from './node-data.ts';
 import { decodeTree, flanksBeside, isCoordinate } from './read.ts';
 import { mintTreeToken, nameInTree, nativeTreeOf, registerTree, treeOf, treeTokenOf, type NativeTree, type TreeToken } from './tree-token.ts';
 import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './read.ts';
@@ -463,15 +463,6 @@ export type BuiltPlaceRow =
 	| readonly [word: number, run: boolean, storageKey: string];
 
 type CellPlace = Extract<BuiltPlaceRow, readonly [number, boolean, string]>;
-
-interface NamedItem {
-	readonly own: unknown;
-	readonly source: unknown;
-}
-
-const BY_NAMES: ItemNames<NamedItem> = { own: ({ own }) => own, source: ({ source }) => source };
-
-const namedOnce = (name: unknown): NamedItem => ({ own: name, source: name });
 
 const isPatched = ({ patched }: BuiltDraft, word: number): boolean => patched !== undefined && patched.some(([at]) => at === word);
 
@@ -1334,11 +1325,6 @@ export class Arena {
 		const { start } = view.$link!.root.owner!;
 		Object.assign(view, { $at: start.at, $words: this.#chunk(start.at, 1), $cache: undefined, $_layout: undefined, $link: start });
 		standFor(view, this.#sourceOfBuilt(start.at));
-	}
-
-	/** The key (`nodeKey`) of the node a read left in this arena that the record at `at` was rebuilt from; `undefined` for a read's own record and for one built anew. */
-	rebuiltFrom(at: number): number | undefined {
-		return this.parsed(at) ? undefined : this.#sourceOfBuilt(at)?.index;
 	}
 
 	#sourceOfBuilt(at: number): SourceIdentity | undefined {
@@ -2439,8 +2425,8 @@ export class Arena {
 	#realignedSites(from: number, place: CellPlace, sites: EditableRows['sites'], given: unknown): EditableRows['sites'] {
 		const held = this.#itemsAt(from, place);
 		if (!sites.some(([key]) => isUnitItem(held[siteOfKey(key, this.format).item]))) return [];
-		const items = place[1] ? (given as readonly unknown[]) : [given];
-		const places = unitPlaces(items.map((item) => this.#givenItem(item)), held, BY_NAMES);
+		const { own, source } = namesIn(this);
+		const places = unitPlaces(place[1] ? (given as readonly unknown[]) : [given], held, { own: { ...own, held: String }, source: { ...source, held: String } });
 		return sites.flatMap(([key, cell]) => {
 			const { word, item, side } = siteOfKey(key, this.format);
 			const at = places.get(item);
@@ -2448,22 +2434,13 @@ export class Arena {
 		});
 	}
 
-	#itemsAt(at: number, [word, run]: CellPlace): readonly (NamedItem | number)[] {
+	#itemsAt(at: number, [word, run]: CellPlace): readonly (string | number)[] {
 		const cell = this.words(at, word + 1)[wordOf(at, this.format) + word]!;
 		return Array.from(run ? this.#rowCells(cell) : [cell], (held, item) => {
 			const found = decodeCell(this, held);
 			if (found.form === 'unit') return found.kind;
-			return found.form === 'child' ? this.#namedRecord(found.at) : namedOnce(cellNameOf(at, [word, item]));
+			return found.form === 'child' ? cellNameOf(found.at) : cellNameOf(at, [word, item]);
 		});
-	}
-
-	#givenItem(item: unknown): NamedItem | number | true {
-		if (isUnitItem(item)) return item;
-		return isRecordPosition(item) ? this.#namedRecord(item.$at) : namedOnce(nodeIdentity(item, this));
-	}
-
-	#namedRecord(at: number): NamedItem {
-		return { own: cellNameOf(at), source: cellNameOf(this.rebuiltFrom(at) ?? at) };
 	}
 
 	#textRefFields(textRef: number): TextRefFields {
@@ -2541,6 +2518,10 @@ export class Arena {
 
 	linkTo(link: Link, word: number, item: number, at: number): Link {
 		return { link, word, item, at, allocation: this.#allocationOf(at), read: link.read, root: link.root };
+	}
+
+	allocationAt(at: number): number | undefined {
+		return this.#allocations[chunkOf(at, this.format)];
 	}
 
 	#allocationOf(at: number): number {

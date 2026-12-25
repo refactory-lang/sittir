@@ -14,7 +14,7 @@ import {
 import { grantBuilderBytes, patchCell, type ArenaChunk, type BuiltDraft } from '../../common/src/built-arena.ts';
 import type { RecordHandle } from '../../common/src/handle.ts';
 import { arenaRefOf, packSite, siteOf } from '../../common/src/built-ref.ts';
-import { PLAIN_KINDS } from '../../common/src/node-data.ts';
+import { nameEdit, namesIn, PLAIN_KINDS } from '../../common/src/node-data.ts';
 import { decodeBuiltSide, sideUnderRows } from '../../common/src/record-cell.ts';
 import { decodeTextRef } from '../../common/src/text-ref.ts';
 import { getActiveBackend } from '../src/backend.ts';
@@ -257,6 +257,26 @@ describe('a built arena', () => {
 		expect(released).toEqual([]);
 		arena.releaseHandle(fresh);
 		expect(released).toEqual([(fresh as { readonly $at: number }).$at]);
+	});
+
+	it('forgets which record a node was made from once the chunk of that record is freed and its number given to a new chunk', () => {
+		let made = 0;
+		const words = (length: number) => ({
+			chunk: 1,
+			allocation: ++made,
+			data: new Uint32Array(length),
+			meta: new Uint8Array(metaBytes(length)),
+			freed: made === 1 ? [] : [1]
+		});
+		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), words });
+		const wide = 2 ** format!.chunkShift + 1;
+		const { source } = namesIn(arena);
+		const [first, edited] = [arena.view(arena.draft(7, wide)), {}];
+		nameEdit(edited, first);
+		expect(source.given(edited)).toBe(source.held(first));
+		const next = arena.view(arena.draft(7, wide));
+		expect((next as { readonly $at: number }).$at).toBe((first as { readonly $at: number }).$at);
+		expect(source.given(edited)).not.toBe(source.held(next));
 	});
 
 	it('keeps every outstanding draft whole', () => {

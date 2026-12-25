@@ -646,10 +646,6 @@ Whether a value is a group's config object rather than a node: a non-empty plain
 
 The handle a node's coordinate names it by (`$_layout.at.$treeHandle`), which packs its tree and its descendant index; `undefined` for a node with no coordinate. The fold uses it to decide a node still names its tree and emits it as the coordinate's `$treeHandle`; the generated wrap uses it to recognize a node that arrived as a coordinate.
 
-### `packages/common/src/node-data.ts::sourceHandleOf`
-
-The handle a node names its tree by: its coordinate's, or, for a node an edit rebuilt, the one its carried source identity names (`placeOf`). `undefined` for a node no read gave, built or detached. A query addresses a node by it (`nodeAddressOf`), and the native render passes the tree it names, so a parsed tree's inferred options layer under a render of it or of an edit of it, and a built node gets the engine's alone.
-
 ### `packages/common/src/node-data.ts::unitSidesOf`
 
 The sides of a node's unit children, by slot and item (`NodeLayout.units`): the ones it holds, else its live tree's for a parsed node. A node an edit made holds its own, written as the edit was made. The render fold and `$snapshot()` both take a node's unit sides from here; the native side imports none, so a node that sends none has none.
@@ -674,27 +670,31 @@ A node's comments and layout as data: its own sides (`sidesOf`), its units' (`un
 
 The part of a node's layout that a node made from it takes over (`layoutOf`, `storedLayoutOf`).
 
-### `packages/common/src/node-data.ts::itemIdentity`
+### `packages/common/src/node-data.ts::editNameOf`
 
-What a slot item is the same item by across a rebuild: a read node, or one rebuilt from a read node, by the node it names, and any other value as `nodeIdentity` says. Object storage names the node by its handle (`sourceHandleOf`), arena storage by its key: the place the value carries (`placeOf`), or for a rebuilt node read back from its holder, the node its record says it was rebuilt from (`Arena.rebuiltFrom`). An item an edit of object storage copied has the name of the item it was copied from (`nameAsCopy`). It says what an item came from, not that the two are the same: `originsOf` asks it only for what no item is itself.
+The name an edit gave an item (`nameEdit`), or `undefined` for one no edit made, and for one whose source is gone.
 
-### `packages/common/src/node-data.ts::nameAsCopy`
+### `packages/common/src/node-data.ts::nameEdit`
 
-Gives an item an edit copied the name of the item it was copied from, which `itemIdentity` reads. The sides beside a list's units are carried by the items around them, so where a list has such sides its copied items must be known again. Built data has no address that could say it.
+Names the root an edit made after the item it was made from, for the comments beside a list's keywords: when the edited item is given to a list in place of that item, the keywords after it are still found by it (`originsOf`). The name is a string for a node with an address, and for a built node of object storage an object of its own that both share, so it holds neither tree. An edit of an edit passes the name on while the first one stands nowhere, and is named after its place once that one was placed: the item it came from is then the one in that place. In arena storage the name holds only while the chunk of the record it names is allocated as it was (`Arena::allocationAt`), since the number of a freed chunk is given out again.
 
 ### `packages/common/src/node-data.ts::originsOf`
 
-Where each item a list is given comes from: its place in the list that is set, and whether it is that very item (`same`) or an edit of it. `undefined` is an item the list did not give. It takes time and memory linear in the two lists. The one rule for a list whose items stand in wrappers (`inOwnWrappers`) and one whose items don't (`unitPlaces`, where `wrappers` and `contents` are the same list). `names` says what names an item itself (`own`) and what names the one it came from (`source`): for a node's views `nodeIdentity` and `itemIdentity`, for a record's cells the record or the site each is (`cellNameOf`), which names a given item too, and what that record was rebuilt from (`Arena.rebuiltFrom`). The items given are asked, and not what the edit made of them, since a copy lies at an address of its own.
+Where each item a list is given comes from: its place in the list that is set, and whether it is that very item (`same`) or an edit of it. `undefined` is an item the list did not give. It takes time and memory linear in the two lists. The one rule for a list whose items stand in wrappers (`inOwnWrappers`) and one whose items don't (`unitPlaces`, where `wrappers` and `contents` are the same list). `names` says what names an item itself (`own`) and what names the one it came from (`source`, `namesIn`); a record's cells are named by the record or the site each is (`cellNameOf`), as a given item is. The items given are asked, and not what the edit made of them, since a copy is another node. `known` says it for the items whose place the caller knows (`KnownOrigins`): they are taken first, and by nothing else.
 
 A place is claimed once, in this order: by its wrapper given whole, by its content, then by an edit of either. So an unchanged item is never passed over for an edit of it, and a node a list holds more than once takes its places in order. An edit's place says only where the units after it stand, so edits are looked for only where both lists hold a unit.
 
 Units have no identity. An item with a place starts a run, and a unit is the unit of its kind at the same count in the run after the last such item before it, or after the start. An item with no place starts none, so a new item put between a kept node and a unit leaves the unit in that node's run. A unit no run places pairs, in order, with a unit of its kind nothing placed, so two different units that swapped places both keep their sides.
 
-Identical units align by order within a run: nothing tells two units of one kind apart, so removing or reordering identical units among themselves keeps their sides by position, not by the unit the caller meant. Removing the first of two commented `;` units keeps the first unit's comment on the `;` that remains. Two edits of one node that stand in one list are told apart by order as well. A draft knows which unit it moved and has no such limit (`KnownItems`).
+Identical units align by order within a run: nothing tells two units of one kind apart, so removing or reordering identical units among themselves keeps their sides by position, not by the unit the caller meant. Removing the first of two commented `;` units keeps the first unit's comment on the `;` that remains. Two edits of one node that stand in one list are told apart by order as well. A draft knows which unit it moved and has no such limit (`KnownOrigins`).
+
+### `packages/common/src/node-data.ts::namesIn`
+
+The names `originsOf` asks for the items of a list in `arena`, or in object storage with none: `own` is `nodeIdentity` on both sides, and `source` is what an item was made from, asked of the items given alone (`editNameOf`). An item the list holds is only itself: that it was itself made from another one says nothing about where it stands now.
 
 ### `packages/common/src/node-data.ts::ItemNames`
 
-What names an item of a list itself (`own`) and what names the item it came from (`source`), for `originsOf`. Two items with one name are one; an item without a name is never found again.
+What names an item of a list itself (`own`) and what names the item it came from (`source`), for the items an edit was given (`given`) and for those the list holds (`held`), for `originsOf`. Two items with one name are one; an item without a name is never found again.
 
 ### `packages/common/src/node-data.ts::KindView`
 
@@ -799,7 +799,7 @@ The node whose source identity stands for a list entry. A rebuild constructs som
 - the entry's kind is one the view says a rebuild mints around one node (`KindView.isWrapper`), a classification stamped per grammar, never guessed from slot names;
 - the entry holds exactly one present node in its slots. Slots it leaves empty do not count, so a group whose optional slot is unfilled is still looked through; one holding two nodes is not. Its unslotted children (`$other`) never count.
 
-An entry with its own source identity is its own evidence. Adjacency is judged on these nodes on both sides of a gap.
+An entry with a coordinate is its own evidence. Adjacency is judged on these nodes on both sides of a gap.
 
 ### `packages/common/src/node-data.ts::placeOf`
 
@@ -835,7 +835,7 @@ How a query names a parsed node to the native side: by the handle its coordinate
 
 ### `packages/common/src/utils.ts::nodeAddressOf`
 
-The address a query names a node by: its coordinate's (`coordinateAddress`), refused first as `indexOf` refuses once a view's holder is released or its chunk freed (`refuseReleasedCoordinate`); else its `sourceHandleOf`. `undefined` for a node no read gave.
+The address a query names a node by: its coordinate's (`coordinateAddress`), refused first as `indexOf` refuses once a view's holder is released or its chunk freed (`refuseReleasedCoordinate`). `undefined` for a node without one: a built node, and an edited one.
 
 ### `packages/common/src/utils.ts::triviaInner`
 
@@ -1075,7 +1075,7 @@ The trivia table that answers for a node: a parsed node's live tree's, at its ow
 
 ### `packages/common/src/node-data.ts::rootEdges`
 
-The edges a render root crosses with. It renders with no neighbour, so both its edges changed and its sides drop their edge runs, unless it is its tree's root (index 0), whose edges are the document's and whose stored layout is the document's own.
+The edges a render root crosses with. It renders with no neighbour, so both its edges changed and its sides drop their edge runs, unless it is the root its tree was parsed as, whose edges are the document's and whose stored layout is the document's own. An edited root is one of its own, also when it was made from a file's.
 
 ### `packages/common/src/node-data.ts::coordinateCrossing`
 
@@ -1131,7 +1131,7 @@ Gives a built node its unit children's sides as held layout (`$_layout.units`), 
 
 ### `packages/common/src/node-data.ts::realignedUnits`
 
-Unit-side records moved from the node they were recorded on (`before`) to the node an edit made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are found between the two by what stands around them (`unitPlaces`): a unit's sides follow it to the item it moved to, and the sides of a unit the edit removed, or replaced with a node, go with it. A flag set on both (`true`) is found as a unit is (`isUnitItem`), so its keyword's sides follow it, and a flag the edit turned off takes them away. With `known`, the units whose source the caller knows are left to it and only the rest are looked for. Object storage's rule; arena storage moves a record's rows by its cells, with the same function (`Arena::view`).
+Unit-side records moved from the node they were recorded on (`before`) to the node an edit made from it, by the items the edit was given for its slots (`given`); the units of any other slot stay as they are. A unit variant is stored as its bare kind and has no identity, so each slot's units are found between the two by what stands around them (`unitPlaces`): a unit's sides follow it to the item it moved to, and the sides of a unit the edit removed, or replaced with a node, go with it. A flag set on both (`true`) is found as a unit is (`isUnitItem`), so its keyword's sides follow it, and a flag the edit turned off takes them away. With `known`, the items whose place the caller knows are not looked for. Object storage's rule; arena storage moves a record's rows by its cells, with the same function (`Arena::view`).
 
 ### `packages/common/src/node-data.ts::unitPlaces`
 
@@ -1145,13 +1145,9 @@ Unit-side records joined into one per slot and item, a later record's sides over
 
 Whether a slot's item is a unit, stored as its kind id, or a flag that is set (`true`). Both are tokens with no node of their own, so their holder keeps the comments beside them.
 
-### `packages/common/src/node-data.ts::KnownItems`
+### `packages/common/src/node-data.ts::KnownOrigins`
 
-The positions in one slot, before and after a rebuild, of the units whose source the rebuild's caller knows. A draft gives them, since each of its items remembers where it was read, so two equal units that swap places each keep their own comment.
-
-### `packages/common/src/node-data.ts::unsettled`
-
-A slot's items without the units in `settled`, so no other unit is paired with one of them. Nodes stay, since the units around them are found by them.
+For each item given for a slot, the place it had there before the edit, as far as the caller knows it: its index; `null` for an item that stood somewhere else, whose sides the caller brings itself; `undefined` for one that is still to be found. A draft gives them, since each of its items remembers where it was read, so two equal units that swap places each keep their own comment, and no copy it makes has to be known again.
 
 ### `packages/common/src/interior.ts::interiorPattern`
 
@@ -1630,10 +1626,6 @@ A read node's text, from its source's entry (`sourceOf`, or the entry its caller
 
 Whether a record lives in a chunk a read wrote, which the arena reads through `ArenaRecords.read` with no copy, rather than in one its builders wrote. Side reads, renders and releases each take the read path or the built path by it.
 
-### `packages/common/src/built-arena.ts::Arena::rebuiltFrom`
-
-The key (`nodeKey`) of the read node a built record was rebuilt from, as its side record names it (`BuiltSide.sides`); `undefined` for a record a read left and for one built anew. A rebuilt node read back from its holder is another view, which carries no place of its own, so its record is what still tells where it came from. Both sides of `originsOf` ask it: a node's views through `itemIdentity`, and an edited record's cells with the items given for them.
-
 ### `packages/common/src/built-arena.ts::ArenaRecords::parse`
 
 The native parse that leaves a source's records in the built arena and keeps no tree (`NativeEngineLike.parseRecords`), its JSON answer decoded as `ParsedRecords`. `Arena.parse` is its caller.
@@ -1672,6 +1664,10 @@ A build that throws has moved nothing: each root it took stands alone again. Whe
 ### `packages/common/src/built-arena.ts::Arena::placeCopy`
 
 The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it.
+
+### `packages/common/src/built-arena.ts::Arena::allocationAt`
+
+The number of the allocation that the chunk of the record at `at` has now, 0 once it is freed. An address together with this number names one record for good; the address alone doesn't, since a freed chunk's number is given out again.
 
 ### `packages/common/src/built-arena.ts::Arena::holdsRootWithoutView`
 
@@ -2105,7 +2101,7 @@ Native crosses the data when the render handle is first asked for text, which ca
 
 ### `packages/common/src/node-data.ts::nodeIdentity`
 
-What says that two values are the same item of one holder, whichever view each came through: a unit's kind id (or `true` for a flag), and for a node its place. In object storage that is the handle a read node names, which holds the number of its tree, and with a copy also the number of the copy's token (`nodeNameOf`), so a node and its copy are two items; in arena storage it is the address of the record or of the leaf's cell, and only in `arena`, since two engines' arenas give out the same addresses. A node of another arena, a node a builder just returned and a raw node are each only themselves. An edited node is not the node it came from, which sets it apart from `itemIdentity`: that one follows a node through a rebuild. `undefined` stands for a value that is no item, such as text.
+What says that two values are the same item of one holder, whichever view each came through: a unit's kind id (or `true` for a flag), and for a node its place. In object storage that is the handle a read node names, which holds the number of its tree, and with a copy also the number of the copy's token (`nodeNameOf`), so a node and its copy are two items; in arena storage it is the address of the record or of the leaf's cell, and only in `arena`, since two engines' arenas give out the same addresses. A node of another arena, a node a builder just returned and a raw node are each only themselves. An edited node is not the node it came from, though it keeps the name of that one (`nameEdit`). `undefined` stands for a value that is no item, such as text.
 
 ### `packages/common/src/node-data.ts::cellNameOf`
 
@@ -3456,11 +3452,11 @@ See `StoredNode::item`.
 
 ### `packages/common/src/stored-node.ts::ObjectNode::kept`
 
-See `StoredNode::kept`. A copy is given the name of its original (`nameAsCopy`).
+See `StoredNode::kept`.
 
 ### `packages/common/src/stored-node.ts::ObjectNode::keptItem`
 
-See `StoredNode::keptItem`. A copied item is named where its holder has sides beside units.
+See `StoredNode::keptItem`.
 
 ### `packages/common/src/stored-node.ts::RecordNode`
 

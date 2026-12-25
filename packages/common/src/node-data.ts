@@ -5,7 +5,7 @@ import { assertHoldsTree, copyTreeToken, holdsTree, holdTreeOn, namesTree, nativ
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
-import { dataOf, HANDLE_FIELDS, hasHolder, isLeafHandle, isParsedPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
+import { dataOf, HANDLE_FIELDS, hasHolder, isLeafHandle, isParsedPosition, isRecordPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
 import { hydrateStored, ownerOf } from './engine-scope.ts';
 import { routeReadOf, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
@@ -280,11 +280,6 @@ export function treeHandleOf(node: object): number | undefined {
 	return coordinateOf(node)?.$treeHandle;
 }
 
-/** The handle a node names its tree by: its own coordinate's, or, for a node rebuilt from a read one, its source's. */
-export function sourceHandleOf(node: object): number | undefined {
-	return coordinateOf(node)?.$treeHandle ?? placeOf(node)?.treeHandle;
-}
-
 /** The descendant index a read node or a coordinate names itself by, in its tree. */
 export function indexOf(node: object): number | undefined {
 	const at = coordinateOf(node);
@@ -536,31 +531,27 @@ export function joinedUnits(units: Iterable<UnitSidesWire>): UnitSidesWire[] {
 	return [...joined.values()];
 }
 
-export interface KnownItems {
-	readonly before: ReadonlySet<number>;
-	readonly after: ReadonlySet<number>;
-}
+export type KnownOrigins = readonly (number | null | undefined)[];
 
-export function realignedUnits(units: readonly UnitSidesWire[], before: object, after: object, known?: ReadonlyMap<string, KnownItems>): UnitSidesWire[] {
+export function realignedUnits(units: readonly UnitSidesWire[], before: object, given: Readonly<Record<string, unknown>>, known?: ReadonlyMap<string, KnownOrigins>): UnitSidesWire[] {
 	const moved = new Map<string, ReadonlyMap<number, number>>();
-	const [itemsBefore, itemsAfter] = [slotItemsOf(before), slotItemsOf(after)];
-	const names = namesIn(arenaOf(after));
+	const itemsBefore = slotItemsOf(before);
+	const names = namesIn(arenaOf(before));
 	const carried: UnitSidesWire[] = [];
 	for (const unit of units) {
+		if (!(unit.slot in given)) {
+			carried.push(unit);
+			continue;
+		}
 		let places = moved.get(unit.slot);
 		if (places === undefined) {
-			const settled = known?.get(unit.slot);
-			places = unitPlaces(unsettled(itemsAfter(unit.slot), settled?.after), unsettled(itemsBefore(unit.slot), settled?.before), names);
+			places = unitPlaces(itemsOf(given[unit.slot]), itemsBefore(unit.slot), names, known?.get(unit.slot));
 			moved.set(unit.slot, places);
 		}
 		const item = places.get(unit.item);
 		if (item !== undefined) carried.push({ ...unit, item });
 	}
 	return carried;
-}
-
-function unsettled(items: readonly unknown[], settled: ReadonlySet<number> | undefined): readonly unknown[] {
-	return settled === undefined ? items : items.map((item, at) => (settled.has(at) && isUnitItem(item) ? undefined : item));
 }
 
 function slotItemsOf(holder: object): (slot: string) => readonly unknown[] {
@@ -579,22 +570,34 @@ export function isUnitItem(item: unknown): item is number | true {
 	return typeof item === 'number' || item === true;
 }
 
-const itemNames = new WeakMap<object, object>();
-
-export function nameAsCopy(copy: object, item: object): void {
-	let name = itemNames.get(item);
-	if (name === undefined) itemNames.set(item, (name = {}));
-	itemNames.set(copy, name);
+interface EditName {
+	readonly name: unknown;
+	readonly record?: number;
+	readonly allocation?: number | undefined;
 }
 
-function itemIdentity(item: unknown, arena: Arena | undefined): unknown {
-	const handle = isRecord(item) ? sourceHandleOf(item) : undefined;
-	if (handle !== undefined) return `node:${handle}`;
-	if (!isRecord(item)) return nodeIdentity(item, arena);
-	if (arena === undefined || arenaOf(item) !== arena) return itemNames.get(dataOf(item)) ?? nodeIdentity(item, arena);
-	const built = arenaRefOf(item)?.at;
-	const source = placeOf(item)?.index ?? (built === undefined ? undefined : arena.rebuiltFrom(built));
-	return source === undefined ? nodeIdentity(item, arena) : `node:${source}`;
+const editNames = new WeakMap<object, EditName>();
+const builtNames = new WeakMap<object, object>();
+
+export function nameEdit(made: object, source: object): void {
+	const known = hasHolder(source) ? undefined : editNames.get(source);
+	editNames.set(made, known ?? nameOfSource(source));
+}
+
+function nameOfSource(source: object): EditName {
+	const arena = arenaOf(source);
+	const cell = arena === undefined ? undefined : cellOf(source, arena);
+	if (cell !== undefined) return { name: cellNameOf(...cell), record: cell[0], allocation: arena!.allocationAt(cell[0]) };
+	const identity = nodeIdentity(source, arena);
+	if (typeof identity !== 'object' || identity === null) return { name: identity };
+	let name = builtNames.get(identity);
+	if (name === undefined) builtNames.set(identity, (name = {}));
+	return { name };
+}
+
+function editNameOf(item: unknown, arena: Arena | undefined): unknown {
+	const edit = isRecord(item) ? editNames.get(item) : undefined;
+	return edit === undefined || (edit.record !== undefined && arena?.allocationAt(edit.record) !== edit.allocation) ? undefined : edit.name;
 }
 
 export const arenaOf = (node: object): Arena | undefined => handleArenaOf(node) ?? treeOf(node)?.arena;
@@ -602,18 +605,25 @@ export const arenaOf = (node: object): Arena | undefined => handleArenaOf(node) 
 export function nodeIdentity(item: unknown, arena: Arena | undefined): unknown {
 	if (isUnitItem(item)) return item;
 	if (!isRecord(item)) return undefined;
-	const at = coordinateOf(item) as (NodeCoordinate & { readonly $node?: number; readonly $site?: CellSite }) | undefined;
-	if (at?.$treeHandle !== undefined) return nodeNameOf(treeTokenOf(item), at.$treeHandle);
-	if (arena === undefined || arenaOf(item) !== arena) return dataOf(item);
-	if (at !== undefined) return cellNameOf(at.$node!, at.$site);
-	const built = arenaRefOf(item)?.at;
-	if (built !== undefined) return cellNameOf(built);
-	if (!isLeafHandle(item) || item.$site === undefined) return item;
-	const [holder, word, place] = siteOf(item.$site);
-	return cellNameOf(holder!, [word!, place!]);
+	const handle = coordinateOf(item)?.$treeHandle;
+	if (handle !== undefined) return nodeNameOf(treeTokenOf(item), handle);
+	const cell = arena === undefined ? undefined : cellOf(item, arena);
+	return cell === undefined ? dataOf(item) : cellNameOf(...cell);
 }
 
-export const cellNameOf = (record: number, site?: CellSite): string => (site === undefined ? `node:${record}` : `node:${record}:${site[0]}:${site[1]}`);
+type CellOf = readonly [record: number, site?: CellSite];
+
+function cellOf(item: object, arena: Arena): CellOf | undefined {
+	if (isRecordPosition(item)) return item.$tree.arena === arena ? [item.$at] : undefined;
+	if (arenaOf(item) !== arena) return undefined;
+	const at = coordinateOf(item) as { readonly $node?: number; readonly $site?: CellSite } | undefined;
+	if (at !== undefined) return [at.$node!, at.$site];
+	if (!isLeafHandle(item) || item.$site === undefined) return undefined;
+	const [holder, word, place] = siteOf(item.$site);
+	return [holder!, [word!, place!]];
+}
+
+export const cellNameOf = (...[record, site]: CellOf): string => (site === undefined ? `node:${record}` : `node:${record}:${site[0]}:${site[1]}`);
 
 export function isSameItem(item: unknown, other: unknown, arena: Arena | undefined): boolean {
 	if (item === other) return item !== undefined;
@@ -678,24 +688,42 @@ interface ItemOrigin {
 	readonly same: boolean;
 }
 
-export interface ItemNames<Item> {
-	readonly own: (item: Item) => unknown;
-	readonly source: (item: Item) => unknown;
+interface ItemName<Given, Held> {
+	readonly given: (item: Given) => unknown;
+	readonly held: (item: Held) => unknown;
 }
 
-const namesIn = (arena: Arena | undefined): ItemNames<unknown> => ({ own: (item) => nodeIdentity(item, arena), source: (item) => itemIdentity(item, arena) });
+export interface ItemNames<Given, Held> {
+	readonly own: ItemName<Given, Held>;
+	readonly source: ItemName<Given, Held>;
+}
+
+export function namesIn(arena: Arena | undefined): ItemNames<unknown, unknown> {
+	const own = (item: unknown): unknown => nodeIdentity(item, arena);
+	const held = (item: unknown): unknown => {
+		const identity = own(item);
+		return typeof identity === 'object' && identity !== null ? (builtNames.get(identity) ?? identity) : identity;
+	};
+	return { own: { given: own, held: own }, source: { given: (item) => editNameOf(item, arena) ?? held(item), held } };
+}
 
 type ItemOrUnit<Item> = Item | number | true;
 
-export function unitPlaces<Item>(given: readonly ItemOrUnit<Item>[], held: readonly ItemOrUnit<Item>[], names: ItemNames<Item>): ReadonlyMap<number, number> {
-	const origins = originsOf(given, { wrappers: held, contents: held }, names);
+export function unitPlaces<Given, Held>(given: readonly ItemOrUnit<Given>[], held: readonly ItemOrUnit<Held>[], names: ItemNames<Given, Held>, known?: KnownOrigins): ReadonlyMap<number, number> {
+	const origins = originsOf(given, { wrappers: held, contents: held }, names, known);
 	return new Map(origins.flatMap((origin, item) => (origin !== undefined && isUnitItem(given[item]) ? [[origin.at, item] as const] : [])));
 }
 
-function originsOf<Item>(given: readonly ItemOrUnit<Item>[], { wrappers, contents }: WrappedItems<ItemOrUnit<Item>>, names: ItemNames<Item>): readonly (ItemOrigin | undefined)[] {
+function originsOf<Given, Held>(given: readonly ItemOrUnit<Given>[], { wrappers, contents }: WrappedItems<ItemOrUnit<Held>>, names: ItemNames<Given, Held>, known: KnownOrigins = []): readonly (ItemOrigin | undefined)[] {
 	const origins: (ItemOrigin | undefined)[] = given.map(() => undefined);
 	const keptAt = new Map<number, number>();
-	const claim = (held: ArrayLike<ItemOrUnit<Item>>, nameOf: (item: ItemOrUnit<Item>) => unknown, wanted: readonly unknown[], same: boolean): void => {
+	known.forEach((at, item) => {
+		if (typeof at !== 'number') return;
+		origins[item] = { at, same: true };
+		keptAt.set(at, item);
+	});
+	const isOpen = (item: number): boolean => origins[item] === undefined && known[item] !== null;
+	const claim = (held: ArrayLike<ItemOrUnit<Held>>, nameOf: (item: ItemOrUnit<Held>) => unknown, wanted: readonly unknown[], same: boolean): void => {
 		if (!wanted.some((name, item) => name !== undefined && origins[item] === undefined)) return;
 		const places = new Map<unknown, Queue>();
 		for (let at = 0; at < held.length; at++) if (!keptAt.has(at)) queueAt(places, nameOf(held[at]!), at);
@@ -706,9 +734,9 @@ function originsOf<Item>(given: readonly ItemOrUnit<Item>[], { wrappers, content
 			keptAt.set(at, item);
 		});
 	};
-	const claimBy = (named: (item: Item) => unknown, same: boolean): void => {
-		const nameOf = (item: ItemOrUnit<Item>): unknown => (isUnitItem(item) ? undefined : named(item));
-		const wanted = given.map((item, at) => (origins[at] === undefined ? nameOf(item) : undefined));
+	const claimBy = (named: ItemName<Given, Held>, same: boolean): void => {
+		const nameOf = (item: ItemOrUnit<Held>): unknown => (isUnitItem(item) ? undefined : named.held(item));
+		const wanted = given.map((item, at) => (isOpen(at) && !isUnitItem(item) ? named.given(item) : undefined));
 		if (wrappers !== contents) claim(wrappers, nameOf, wanted, same);
 		claim(contents, nameOf, wanted, same);
 	};
@@ -719,7 +747,7 @@ function originsOf<Item>(given: readonly ItemOrUnit<Item>[], { wrappers, content
 	let run = -1;
 	given.forEach((item, at) => {
 		if (origins[at] !== undefined) run = at;
-		else if (isUnitItem(item)) {
+		else if (isUnitItem(item) && isOpen(at)) {
 			const units = runs.get(run) ?? new Map<unknown, Queue>();
 			runs.set(run, units);
 			queueAt(units, item, at);
@@ -738,7 +766,7 @@ function originsOf<Item>(given: readonly ItemOrUnit<Item>[], { wrappers, content
 	}
 	const free = new Map<unknown, Queue>();
 	given.forEach((item, at) => {
-		if (isUnitItem(item) && origins[at] === undefined) queueAt(free, item, at);
+		if (isUnitItem(item) && isOpen(at)) queueAt(free, item, at);
 	});
 	for (const at of unplaced) {
 		const item = takeFrom(free.get(contents[at]));
@@ -863,10 +891,10 @@ const BOTH_EDGES: ChangedEdges = { leading: true, trailing: true };
  * unless it is its tree's root, whose edges are the document's.
  */
 export function rootEdges(node: object): ChangedEdges {
-	const source = placeOf(node);
-	if (source === undefined) return BOTH_EDGES;
-	const arena = sourceTree(source)?.arena;
-	return (arena === undefined ? source.index === 0 : arena.isRoot(source.index)) ? NO_EDGES : BOTH_EDGES;
+	const index = indexOf(node);
+	if (index === undefined) return BOTH_EDGES;
+	const arena = treeOf(node)?.arena;
+	return (arena === undefined ? index === 0 : arena.isRoot(index)) ? NO_EDGES : BOTH_EDGES;
 }
 
 function isPresent(value: unknown): boolean {
@@ -882,7 +910,7 @@ function evidenceOf(entry: Record<string, unknown>, view: KindView): Record<stri
 	let at = entry;
 	let path: Set<object> | undefined;
 	for (;;) {
-		if (placeOf(at) !== undefined || typeof at.$type !== 'number' || !view.isWrapper(at.$type)) return at;
+		if (coordinateOf(at) !== undefined || typeof at.$type !== 'number' || !view.isWrapper(at.$type)) return at;
 		const held = storedSlotValues(at).flatMap(([key, value]) => (isSlotKey(key) && isPresent(value) ? [value] : []));
 		const [only] = held;
 		if (held.length !== 1 || !isRecord(only)) return at;

@@ -6,11 +6,11 @@ import { openDraft, type OpenDraft } from './create-engine.ts';
 import { Delimiter } from './delimiter.ts';
 import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
 import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
-import { draftArray, DraftList, UNREAD } from './draft-list.ts';
+import { draftArray, DraftList, UNREAD, type DraftPlace } from './draft-list.ts';
 import { admitEngines, engineOf, hydrateStored, inEngine, Part, type EngineHandle, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
 import { changeCount, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, NOT_EDITABLE, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
-import { CopyTokens, couldHold, inOwnWrappers, isSameItem, joinedUnits, nodeIdentity, nodeText, realignedUnits, unitSidesOf, type KnownItems } from './node-data.ts';
+import { CopyTokens, couldHold, inOwnWrappers, isSameItem, joinedUnits, nodeIdentity, nodeText, realignedUnits, unitSidesOf, type KnownOrigins } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
 import type { TriviaSideName } from './read.ts';
 import { listSettingsOf } from './record-view.ts';
@@ -892,7 +892,7 @@ export class DraftEdit implements PartEdit {
 			if (changes.size > 0) this.#settleTrailing(item, changes);
 			const made = this.#written(item, changes, copies);
 			this.#placeLeafSides(item, made);
-			this.#placeUnitSides(item, made, [...given, ...changes.keys()]);
+			this.#placeUnitSides(item, made, given, changes);
 			return made;
 		} finally {
 			this.#making.delete(edited);
@@ -1014,35 +1014,47 @@ export class DraftEdit implements PartEdit {
 		setSides(placed, this.#handle, this.#sideEntries(kept));
 	}
 
-	#placeUnitSides(holder: DraftItem, made: unknown, changed: Iterable<string>): void {
-		const slots = [...new Set(changed)].filter((slot) => this.#holdsUnits(holder.kind, slot));
+	#placeUnitSides(holder: DraftItem, made: unknown, parts: readonly string[], changes: ReadonlyMap<string, unknown>): void {
+		const slots = [...new Set([...parts, ...changes.keys()])].filter((slot) => this.#holdsUnits(holder.kind, slot));
 		if (slots.length === 0) return;
 		const from = this.#storedHolder(holder);
 		const stored = from === undefined ? [] : (unitSidesOf(from) ?? []);
-		const known = new Map<string, KnownItems>();
+		const known = new Map<string, KnownOrigins>();
+		const given: Record<string, readonly unknown[]> = {};
 		const placed: UnitSidesWire[] = [];
 		const written: UnitSidesWire[] = [];
 		for (const slot of slots) {
 			const held = holder.cells.get(slot);
 			const key = this.#keyOf(holder.kind, slot);
 			if (!stored.some((unit) => unit.slot === key) && !(held instanceof DraftList ? [...held.touched()].some(isUnit) : isUnit(held))) continue;
-			const [before, after] = [new Set<number>(), new Set<number>()];
-			known.set(key, { before, after });
-			for (const [item, place] of (held instanceof DraftList ? [...held.places()] : [{ original: undefined, value: held }]).entries()) {
+			const places: readonly (DraftPlace | undefined)[] = held instanceof DraftList ? [...held.places()] : [{ original: undefined, value: held }];
+			const change = changes.get(slot);
+			const items = Array.isArray(change) ? (change as readonly unknown[]) : [change];
+			const origins = this.#originsIn(places, holder, slot);
+			known.set(key, origins);
+			given[key] = places.map((place, item) => (place?.value instanceof DraftItem && place.value.base.form === 'node' ? place.value.base.stored.kept(undefined) : items[item]));
+			for (const [item, place] of places.entries()) {
 				const value = place?.value;
-				const site = value === UNREAD ? { holder, slot, item: place!.original! } : isUnit(value) ? value.base.site : undefined;
-				if (site !== undefined) {
-					after.add(item);
-					if (site.holder === holder && site.slot === slot) before.add(site.item);
-					const unit = this.#unitAt(site, holder, stored);
-					if (unit !== undefined) placed.push({ ...unit, slot: key, item });
-				}
-				if (isUnit(value) && value.sides !== undefined) written.push({ ...this.#unitEntries(value.sides), slot: key, item });
+				if (!isUnit(value)) continue;
+				const unit = origins[item] === null ? this.#unitAt(value.base.site!, holder, stored) : undefined;
+				if (unit !== undefined) placed.push({ ...unit, slot: key, item });
+				if (value.sides !== undefined) written.push({ ...this.#unitEntries(value.sides), slot: key, item });
 			}
 		}
 		if (known.size === 0) return;
-		const units = joinedUnits([...(from === undefined ? [] : realignedUnits(stored, from, made as object, known)), ...placed, ...written]);
+		const units = joinedUnits([...(from === undefined ? [] : realignedUnits(stored, from, given, known)), ...placed, ...written]);
 		if (stored.length > 0 || units.length > 0) writeUnitSides(made as object, units);
+	}
+
+	#originsIn(places: readonly (DraftPlace | undefined)[], holder: DraftItem, slot: string): KnownOrigins {
+		const taken = new Set<number>();
+		return places.map((place) => {
+			const site = isUnit(place?.value) ? place.value.base.site : undefined;
+			const origin = site === undefined ? place?.original : site.holder === holder && site.slot === slot ? site.item : undefined;
+			if (origin === undefined || taken.has(origin)) return site === undefined ? undefined : null;
+			taken.add(origin);
+			return origin;
+		});
 	}
 
 	#unitAt({ holder, slot, item }: UnitSite, into: DraftItem, stored: readonly UnitSidesWire[]): UnitSidesWire | undefined {
