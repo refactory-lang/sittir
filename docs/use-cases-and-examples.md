@@ -126,10 +126,10 @@ fn.$trivia.leading('// entry point').$render(); // "// entry point\nfn main() {}
 
 Use per-kind exported types for language-specific code, or `Engine<LanguageAPI>` and the engine type map for generic utilities. Create an engine with `api: 'strict'` for strict construction; it loads only the strict builder namespace.
 
-## Portable preview
+## The portable engine
 
-Languages with authored bindings expose a portable vocabulary preview through `api: 'portable'`. Its `kinds` groups grammar kind IDs under shared vocabulary paths, with each path's admitted IDs in `$ids`; `is` supplies the corresponding language-scoped guards. These classify grammar-specific nodes, and some classifications require parent/slot context.
+`api: 'portable'` selects an engine over a vocabulary shared by every language with bindings. Its `parse` gives the source as plain structures named by vocabulary path, so one tool can read Python, Rust and TypeScript with the same code; its `build` has one function per path, and its `render` writes what they return. A node the vocabulary can't express stays in its slot as the node itself, and a build puts it back as it is.
 
-Use the grammar-specific engine for construction, parsing, queries, and rendering. Portable node projections, readers, and builders remain planned. The [runtime example](../packages/common/README.md#portable-preview) demonstrates the current typed preview entry point.
+Use the grammar-specific engine for queries, edits and anything a single language's syntax decides, and `project` to read one of its nodes as a structure. The [runtime example](../packages/common/README.md#the-portable-engine) shows both halves, and which languages build what they read.
 
 See [shared types](../packages/types/README.md), the generated declarations, and [architecture](architecture.md) for the type families and runtime boundaries.

@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import rust from '../src/index.ts';
-import { portableBuild } from '../src/portable/build.ts';
+import type { portableBuild } from '../src/portable/build.ts';
 
 type InputOf<F extends (input: never) => unknown> = Parameters<F>[0];
 
@@ -52,23 +51,18 @@ export const transcriberBinding: InputOf<typeof portableBuild.declaration.macro>
 };
 
 const engine = await sharedEngine(() => createEngine(rust, { api: 'strict' }));
-const runtime = await portableRuntime(engine);
-const generated = scopeBuilders(engine, portableBuild) as unknown as {
-	readonly declaration: { readonly constant: (input: object) => unknown; readonly macro: (input: object) => unknown };
-};
+const runtime = await portableOn(engine);
 
 describe('a holder arm builds only what its seats place, and its input type says so', () => {
-	it('builds a binding in a matcher as the interpreter builds it', () => {
-		const text = String(engine.render(generated.declaration.macro(matcherBinding) as never));
-		expect(text).toContain('$x:expr');
-		expect(text).toBe(String(engine.render(runtime.build(matcherBinding as never) as never)));
+	it('builds a binding in a matcher', () => {
+		expect(String(engine.render(runtime.build(matcherBinding) as never))).toContain('$x:expr');
 	});
 
 	it('refuses a binding in a transcriber at run time, as its type does', () => {
-		expect(() => generated.declaration.macro(transcriberBinding)).toThrow('macro.identifier.metavariable.expression is not generated');
+		expect(() => runtime.build(transcriberBinding)).toThrow('macro.token_tree.brace.tokens takes no macro.identifier.metavariable.expression');
 	});
 
 	it("refuses a generic type qualifying an expression's path at run time, as its type does", () => {
-		expect(() => generated.declaration.constant(expressionQualifier)).toThrow('type.expression.instantiation is not generated');
+		expect(() => runtime.build(expressionQualifier)).toThrow('identifier.qualified.qualifier takes no type.expression.instantiation');
 	});
 });

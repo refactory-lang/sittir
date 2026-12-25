@@ -63,7 +63,7 @@ export function emitReparseHosts(builders: B, input: ReparseHostsEmitInput, pin:
 
 export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, str, obj, typeRef, header, specifier, typeImported, values, types, literal, freeze } = codeKit(t, kinds);
+	const { id, dot, call, str, obj, binary, ternary, block, ret, union, typeRef, header, specifier, typeImported, values, types, literal, freeze } = codeKit(t, kinds);
 	const { api, grammar: self, portableSurface } = input;
 	const exportedTypes = (names: readonly string[], source: string) => {
 		const [first, ...rest] = names.map((name) => t.exportSpecifier({ name }));
@@ -73,10 +73,10 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 	const exported = (content: Built<B['lexicalDeclaration']> | Built<B['typeAliasDeclaration']>) => t.exportStatementDefaultDeclaration({ content });
 	const constant = (name: string, value: Expression, type?: TypeNode | Built<B['intersectionType']>) =>
 		exported(t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }), value })] }));
-	const language = typeRef('Language', api);
+	const language = typeRef(portableSurface === undefined ? 'Language' : 'PortableLanguage', api);
 	const hook = (name: string) => t.lookupType({ objectType: language, indexType: literal(name) });
 	const imports = [
-		typeImported('@sittir/types', specifier('ApiSurface'), specifier('BuilderMode'), specifier('CreateEngineOptions'), t.importSpecifier.as({ export: 'Engine', name: 'EngineOf' }), specifier('Language')),
+		typeImported('@sittir/types', specifier('ApiSurface'), specifier('BuilderMode'), specifier('CreateEngineOptions'), t.importSpecifier.as({ export: 'Engine', name: 'EngineOf' }), ...(portableSurface === undefined ? ['Language'] : ['PortableEngine', 'PortableEngineOptions', 'PortableLanguage']).map(specifier)),
 		types('./api.js', api),
 		values('@sittir/common/language', 'languageGuards'),
 		t.importStatement.clauseFrom({ importClause: t.importClause(t.namespaceImport(id(self))), source: str('./descriptor.js') }),
@@ -106,17 +106,61 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 						body: t.parenthesizedExpression.sequence(obj([['portable', t.asExpression({ expression: call(id('portableGuardsOf'), id('language')), type: 'PortableIs' })]]))
 					})
 				];
-	const create = t.arrowFunction.callSignature({
-		typeParameters: t.typeParameters(
-			t.typeParameter({ const: true, name: 'R', constraint: t.constraint.extends(t.lookupType({ objectType: api, indexType: literal('options') })) }),
-			t.typeParameter({ const: true, name: 'M', constraint: t.constraint.extends('BuilderMode') })
-		),
-		parameters: t.formalParameters(t.formalParametersElements(t.optionalParameter({ name: 'options', type: t.typeAnnotation(typeRef('CreateEngineOptions', api, 'R', 'M')) }))),
-		body: call(
-			dot(call(t.import, str('@sittir/common')), 'then'),
-			t.arrowFunction.parameter({ content: id('m'), body: t.callExpressionCall({ callee: dot(id('m'), 'createEngine'), typeArguments: t.typeArguments(api, 'R', 'M'), arguments: t.arguments(id(self), id('options')) }) })
-		)
-	});
+	const optionsOfApi = t.lookupType({ objectType: api, indexType: literal('options') });
+	const parameterOf = (name: string, constraint: TypeNode, otherwise?: TypeNode) =>
+		t.typeParameter({ const: true, name, constraint: t.constraint.extends(constraint), ...(otherwise === undefined ? {} : { default: t.defaultType(otherwise) }) });
+	const given = (type: TypeNode) => t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'options', type: t.typeAnnotation(type) })));
+	const maybe = (type: TypeNode) => t.formalParameters(t.formalParametersElements(t.optionalParameter({ name: 'options', type: t.typeAnnotation(type) })));
+	const promised = (type: TypeNode) => t.typeAnnotation(typeRef('Promise', type));
+	const throughCommon = (made: Expression, result?: TypeNode) =>
+		t.callExpressionCall({
+			callee: dot(call(t.import, str('@sittir/common')), 'then'),
+			...(result === undefined ? {} : { typeArguments: t.typeArguments(result) }),
+			arguments: t.arguments(t.arrowFunction.parameter({ content: id('m'), body: made }))
+		});
+	const eitherEngine = union([typeRef('EngineOf', api, 'BuilderMode'), typeRef('PortableEngine', api)]);
+	const made = call(dot(id('m'), 'createEngine'), id(self), id('options'));
+	const create =
+		portableSurface === undefined
+			? [
+					constant(
+						'createEngine',
+						t.arrowFunction.callSignature({
+							typeParameters: t.typeParameters(parameterOf('R', optionsOfApi), parameterOf('M', 'BuilderMode')),
+							parameters: maybe(typeRef('CreateEngineOptions', api, 'R', 'M')),
+							body: throughCommon(t.callExpressionCall({ callee: dot(id('m'), 'createEngine'), typeArguments: t.typeArguments(api, 'R', 'M'), arguments: t.arguments(id(self), id('options')) }))
+						}),
+						hook('createEngine')
+					)
+				]
+			: [
+					t.exportStatementDefaultDeclaration({
+						content: t.functionSignature({
+							name: 'createEngine',
+							typeParameters: t.typeParameters(parameterOf('R', optionsOfApi, optionsOfApi), parameterOf('M', 'BuilderMode', literal('default'))),
+							parameters: maybe(typeRef('CreateEngineOptions', api, 'R', 'M')),
+							returnType: promised(typeRef('EngineOf', api, 'M')),
+							terminator: ';'
+						})
+					}),
+					t.exportStatementDefaultDeclaration({
+						content: t.functionSignature({
+							name: 'createEngine',
+							typeParameters: t.typeParameters(parameterOf('R', optionsOfApi, optionsOfApi)),
+							parameters: given(typeRef('PortableEngineOptions', api, 'R')),
+							returnType: promised(typeRef('PortableEngine', api)),
+							terminator: ';'
+						})
+					}),
+					t.exportStatementDefaultDeclaration({
+						content: t.functionDeclaration({
+							name: 'createEngine',
+							parameters: maybe(union([typeRef('CreateEngineOptions', api, optionsOfApi, 'BuilderMode'), typeRef('PortableEngineOptions', api)])),
+							returnType: promised(eitherEngine),
+							body: block(ret(throughCommon(ternary(binary(t.memberExpression({ object: id('options'), operator: '?.', property: 'api' }), '===', str('portable')), made, made), eitherEngine)))
+						})
+					})
+				];
 	const root = t.program({
 		statements: [
 			imports[0]!.$trivia.leading(header()),
@@ -132,7 +176,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 			kindsConstant,
 			constant('is', call(id('languageGuards'), id('guardsWith'), id(self), ...shared)),
 			constant('load', t.arrowFunction.callSignature({ parameters: t.formalParameters(), body: call(dot(call(t.import, str('./api.js')), 'then'), t.arrowFunction.parameter({ content: id('m'), body: dot(id('m'), 'hooks') })) }), hook('load')),
-			constant('createEngine', create, hook('createEngine')),
+			...create,
 			t.expressionStatement(t.unaryExpression({ operator: 'void', argument: t.parenthesizedExpression.sequence(t.satisfiesExpression({ expression: id(self), type: language })) }))
 		]
 	});

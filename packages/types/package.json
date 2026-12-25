@@ -31,9 +31,9 @@
 			"types": "./src/vocabulary/index.ts",
 			"import": "./src/vocabulary/index.ts"
 		},
-		"./portable-build": {
-			"types": "./src/portable-build.ts",
-			"import": "./src/portable-build.ts"
+		"./query-plan": {
+			"types": "./src/query-plan.ts",
+			"import": "./src/query-plan.ts"
 		}
 	},
 	"publishConfig": {

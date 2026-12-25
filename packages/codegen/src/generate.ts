@@ -25,7 +25,7 @@ import type { EmitInputs, EmitModule } from './emitters/inputs/index.ts';
 import type { TypesEmitInput } from './emitters/inputs/types.ts';
 import type { OverlayModulePath } from './emitters/overlays/builder-namespace.ts';
 import { emitGenerated, emitMessage } from './emit-generated.ts';
-import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
+import type { PortableMapOutput } from './emitters/overlays/portable/portable-map.ts';
 import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
 import { backendEmitInput } from './emitters/grammar-runtime.ts';
@@ -35,6 +35,8 @@ import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
 import { DiagnosticSink, PICK_DIAGNOSTIC_CODES, type CompilerDiagnostic } from './types/diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { REFUSED_WORDS_FILE } from '@sittir/model/grammars';
+import { type PortableBuildTable, refusedWordsOf } from '@sittir/model/portable-table';
 import { assertGatePasses, expectationsInEitherSpelling, FLOORED_PORTABLE_CODES, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES, staleExpectEntries } from './compiler/diagnostics/grammar-diagnostics.ts';
 import { addUnnamedChoiceListener } from './compiler/collect-slots.ts';
 
@@ -53,7 +55,7 @@ export interface GeneratedFiles {
 	types: string;
 	typesInternal: string;
 	kinds: string;
-	portableTyped: PortableTypedOutput | undefined;
+	portableMap: PortableMapOutput | undefined;
 	descriptor: string;
 	renderEngine: string;
 	api: string;
@@ -76,8 +78,9 @@ export interface GeneratedFiles {
 	portableNodeModel: string | undefined;
 	enrichedShape: string | undefined;
 	portable: string | undefined;
-	portableTable: string | undefined;
+	portableTable: PortableBuildTable | undefined;
 	portableBuild: string | undefined;
+	refusedWords: string | undefined;
 	emitDiagnostics: readonly GrammarDiagnostic[];
 	is: string;
 	kindIds: string;
@@ -198,6 +201,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portable === undefined
 				? undefined
 				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', input: portable.emit });
+		const refusedLists = portable === undefined ? [] : [...new Set(refusedWordsOf(portable.emit.table).flatMap((list) => list ?? []))];
 		const moduleText = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]): Promise<string> =>
 			(await emitGenerated(cfg.grammar, { module, input })).text;
 		const [descriptor, index, config, reparseHosts, tests] = await Promise.all([
@@ -320,9 +324,10 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portableNodeModel: portable?.nodeModel,
 			enrichedShape: compilation.evaluated.firstLayerBase === undefined ? undefined : await emitEnrichedShapeSource(pkg, compilation.evaluated.firstLayerBase),
 			portable: portable?.surface,
-			portableTable: portable?.build,
+			portableTable: portable?.emit.table,
 			portableBuild: portableModule?.text,
-			portableTyped: portable?.typed,
+			refusedWords: refusedLists.length === 0 ? undefined : await moduleText('src/refused-words.ts', REFUSED_WORDS_FILE, { lists: refusedLists }),
+			portableMap: portable?.map,
 			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...stalePortableExpectations, ...emitDiagnostics],
 			is,
 			kindIds: await moduleText('src/render/kind_ids.rs', join(renderModuleSrcDir(cfg.grammar), 'kind_ids.rs'), kindIdsEmitInput({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables })),

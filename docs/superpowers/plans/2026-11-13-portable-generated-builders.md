@@ -268,30 +268,39 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 
 ### Task 6: The portable engine and the removals
 
-**Status:** started on 2026-12-23. Executor: sittir-tooling, at the front of its queue (the user, 2026-12-23: "The portable build is supposed to use a concrete build function at that path - not a path parameter - and there isn't supposed to be a runtime build table", and to the order: "Yes, tooling starts now"). It was sittir-engine-api's. The generated build must leave no path out first. On `master` on 2026-12-23 it leaves out 409 (`portable-emit-unfit-slot` rows: python 43, rust 132, typescript 73, go 95, java 66; 414 on 2026-12-14), and no package exports the generated functions. The census by cause, on the vocabulary branch on 2026-12-23, counts 438 paths (rust 143, go 95, typescript 89, java 68, python 43): 273 need only the generator; 152, all in Go and Java, need claims first, in the [Go and Java conformance plan](2026-12-03-go-java-conformance.md); 13 have no root function by the spec's rule, since their arms are reached only from a holder (rust's `argument` and `element.type_argument`, python's 11 `element.comparator` paths). 303 of the 438 never occur in the corpus, so the diagnostic count gates beside the corpus count. It lands as two PRs: the generator's coverage first, then the engine, the removals and Task 7. The second waits only for the first: the run-time table goes as soon as the 273 are done, before the 152 are claimed (the user, 2026-12-23: "Yes"), and those have no portable builder until their claims land.
+**Status:** started on 2026-12-23. Executor: sittir-tooling, at the front of its queue (the user, 2026-12-23: "The portable build is supposed to use a concrete build function at that path - not a path parameter - and there isn't supposed to be a runtime build table", and to the order: "Yes, tooling starts now"). It was sittir-engine-api's. The generated build must leave no path out first. On `master` on 2026-12-23 it leaves out 409 (`portable-emit-unfit-slot` rows: python 43, rust 132, typescript 73, go 95, java 66; 414 on 2026-12-14), and no package exports the generated functions. The census by cause, on the vocabulary branch on 2026-12-23, counts 438 paths (rust 143, go 95, typescript 89, java 68, python 43): 273 need only the generator; 152, all in Go and Java, need claims first, in the [Go and Java conformance plan](2026-12-03-go-java-conformance.md); 13 have no root function by the spec's rule, since their arms are reached only from a holder (rust's `argument` and `element.type_argument`, python's 11 `element.comparator` paths). 303 of the 438 never occur in the corpus, so the diagnostic count gates beside the corpus count. It lands as three PRs: the generator's coverage first, then the engine, the removals and Task 7, then the reads that still take a generated table at run time. The second waits only for the first: the run-time table goes as soon as the 273 are done, before the 152 are claimed (the user, 2026-12-23: "Yes"), and those have no portable builder until their claims land.
 
-**The generator's coverage** is built on `feat/portable-build-coverage`. Python, rust and typescript have no `portable-emit-unfit-slot` row, and the corpus test expects no structure that only the interpreter builds. Go keeps 95 rows. Java has 63 by master's measure and 70 as counted now: seven of its arms fail only in a holder's slot, on master too, and such an arm now gets a row. The corpus holds no source for two gaps this found, a python pattern's negative key (`case {-1: a}`) and a class's decorated methods, so the two builds were also compared over real files: 60 of python's standard library, 50 of `sittir-core` and 92 of this repo's TypeScript, about 142,000 structures, with the same text and none that only the interpreter builds. The generated build alone builds python's decorated methods with no class around them, since it builds their decorated definition.
+**The generator's coverage** is merged. Python, rust and typescript have no `portable-emit-unfit-slot` row, and the corpus test expects no structure that only the interpreter builds. Go keeps 95 rows. Java has 63 by master's measure and 70 as counted now: seven of its arms fail only in a holder's slot, on master too, and such an arm now gets a row. The corpus holds no source for two gaps this found, a python pattern's negative key (`case {-1: a}`) and a class's decorated methods, so the two builds were also compared over real files: 60 of python's standard library, 50 of `sittir-core` and 92 of this repo's TypeScript, about 142,000 structures, with the same text and none that only the interpreter builds. The generated build alone builds python's decorated methods with no class around them, since it builds their decorated definition.
+
+**The engine and the removals** are built on `feat/portable-engine`, with Task 7. The engine parses, projects and builds through the generated modules, and both interpreters, the run-time build table and their exports are gone. The build table stays as `.sittir/portable-build-table.json`, a record no package ships and nothing reads at run time. The approved removals of the portable read types, `portablePathHasFacts` and the guards wait for the third PR, which removes what reads them. The method path of rust decides its list form by its receiver: a form that lacks a slot the path requires is left out where the forms that remain hold all of its slots.
+
+**The reads without tables,** the third PR. It isn't optional (brainstorm, 2026-12-23). `is` and the queries still read each package's `rows` through `classifierOf`, `registerPortableRows` and `portableGuardsOf`, and the generated modules hold data that is read by key at run time. These become code, a `switch` on the kind id as `dispatchNode` has:
+  - `src/portable/index.ts`: `table`, `queryModifiers`, `querySlotModifiers` and `rows`;
+  - `src/portable/project.ts`: `readOnlyTokens`, `meaningFacets` and `readThrough`.
+
+  `portableBuild`, the builders by path, stays. Before it starts, sittir-tooling compares it with sittir-prototype's changes to the query engine, and the two agree on which lands first.
 
 **Files:**
 - Modify: `packages/common/src/create-engine.ts` (`api: 'portable'`), the generated descriptor's portable entry
 - Delete: `packages/common/src/portable/{build,read}.ts` and the run-time table registry; `PortableRuntime` and the rest of the spec's export rows
 - Modify: `@sittir/types` `PortableEngine`, `PortableSurface`; move the table types into codegen
-- Test: `packages/types/tests/engine-portable.test-d.ts`, and the surface test
+- Test: `packages/python/tests/portable-engine.test-d.ts`, `packages/common/tests/portable-engine.test.ts`, and the surface test
 
-- [ ] **Step 1: The failing tests.**
+- [x] **Step 1: The failing tests.**
   - `createEngine(python, { api: 'portable' })` has `build.declaration.property.getter`, typed by `BuildInput`.
   - `parse(source)` returns `File<G>`, projected whole in the call; `project(node, carried?)` reports kept nodes through `PortableCarried` from `@sittir/types`.
   - Nothing named in the spec's removed rows is exported.
-- [ ] **Step 2: Implement.** First (done for python, rust and typescript, above), in every grammar, the count of corpus structures only the interpreter builds is zero, or each remaining path is a row the user has ruled on, as Go's and Java's 152 unclaimed paths are. Then delete the interpreters and move every caller (tools, tests, conformance) to the engine. Remove the Task 4 interpreter comparison, with its rows recorded in the commit.
+- [x] **Step 2: Implement.** First (done for python, rust and typescript, above), in every grammar, the count of corpus structures only the interpreter builds is zero, or each remaining path is a row the user has ruled on, as Go's and Java's 152 unclaimed paths are. Then delete the interpreters and move every caller (tools, tests, conformance) to the engine. Remove the Task 4 interpreter comparison, with its rows recorded in the commit.
 - [ ] **Step 3: Three-way verification,** plus the workspace type-check. Commit.
+- [ ] **Step 4: The reads without tables** (above), its own PR.
 
 ### Task 7: Gates and ratchets
 
-**Status:** not started. Executor: sittir-tooling, in Task 6's PR.
+**Status:** built with Task 6's second PR. Executor: sittir-tooling.
 
-- [ ] **Step 1: Retire the conformance mirror** (`tool portable-conformance` and its ceilings). The generated modules' type-check replaces it.
-  - The mirror is today the only check of `packages/<lang>/tests/*.portable.test-d.ts`, which each package's `tsconfig.json` excludes. Those files move into a type-check lane the workspace type-check runs, and that lane fails if any of them is excluded from it, so retiring the mirror leaves no type test unchecked.
-- [ ] **Step 2: Add the emit-diagnostic ratchet,** per grammar, at Task 4's counts. An MVP path with any diagnostic fails generation once the user names the sets.
+- [x] **Step 1: Retire the conformance mirror** (`tool portable-conformance` and its ceilings). The generated modules' type-check replaces it.
+  - The mirror is today the only check of `packages/<lang>/tests/*.portable.test-d.ts`, which each package's `tsconfig.json` excludes. Each package's own type-check, which CI runs, now includes them, and `packages/tools/tests/portable/type-tests-checked.test.ts` fails if a package excludes one. Java and Go exclude their `map-fits` test, whose maps don't fit yet; their conformance plan owns it.
+- [x] **Step 2: Add the emit-diagnostic ratchet,** per grammar, at Task 4's counts. `packages/tools/diagnostic-ceilings.json` is that ratchet: it counts the emit diagnostics of python, rust and typescript with every other code, and Java and Go carry no ceilings (the user, 2026-12-22). An MVP path with any diagnostic fails generation once the user names the sets.
 - [ ] **Step 3: Run every gate:** the ratchets, validate history against base, the suite, the workspace type-check, and the times against the baseline.
 - [ ] **Step 4: Open the PR** with `Owner: sittir-design` on the first line, the API rows (every public export added, changed or removed, before → after), the counts and the times. Brainstorm reviews, and the merge needs the user's word.
 
@@ -420,6 +429,29 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 - [ ] **Step 6: The portable layer, test first.** Expected: `(a + b) * c` is written, and reads back with `expression.parenthesized` in the slot. The time per operand slot is measured in both storages and reported before the PR opens.
 - [ ] **Step 7: The corpus.** Every node of every grammar rebuilt from its own parts is refused nowhere under `verifyStructure: 'runtime'`, and its portable build gains no parentheses.
 - [ ] **Step 8: Open the PR** with the API and behaviour rows and the cost for the user.
+
+### Task 12: A slot reads a path as the arms its place holds
+
+**Status:** not started. Executor: sittir-tooling, right after Task 6's second PR and before its third. It is the read side of the narrowing the generated builds already have.
+
+**Today.** `engine.build.file(engine.parse(source))` works at run time in python, rust and typescript, and type-checks only for rust. The spec shows it as the round trip, and by decision 1 a projection is the build's input as it stands, so `build.file`'s input isn't loosened (brainstorm, 2026-12-24). A path has one read type wherever it occurs, the union of all its arms, and the build's item types take only the arms a place can hold. It concerns paths that more than one kind reads as: 29 in typescript and 16 in python. Examples:
+- python's bare tuple holds slices only inside a subscript;
+- python's `case` patterns and its assignment targets share four paths;
+- typescript's `element.pair` in an object pattern takes no computed key;
+- typescript's `expression.instantiation` in a type query takes 3 kinds of function, where the other takes 64.
+
+A slot's type listing paths its own route never reads was a second cause, fixed with Task 6's second PR.
+
+**End state.** A slot's read type gives each path as the arms the slot's seats hold. It comes from the derivation that narrows the build's item types (`heldOf` in `emitters/pinned/portable-build.ts`), not from a second one.
+
+**Files:**
+- Modify: `packages/codegen/src/emitters/overlays/portable/{exact,grammar-map}.ts`, and the emitter whose derivation they share
+- Test: `packages/{python,rust,typescript}/tests/portable-engine.test-d.ts`
+
+- [ ] **Step 1: The failing tests.** `engine.build.file(engine.parse(source))` type-checks in python and typescript; and one type test per example above, at the narrow place and at the wide one.
+- [ ] **Step 2: Implement** on the shared derivation, and regenerate.
+- [ ] **Step 3: Prove the reads still fit their types:** over each corpus and the real files Task 6 used, every path and arm read at a slot is one the slot's type lists.
+- [ ] **Step 4: Three-way verification,** the type-check times against the baseline, and the PR with its API rows: each narrowed read type, before and after.
 
 ## Follow-ups
 

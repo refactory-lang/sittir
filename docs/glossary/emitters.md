@@ -227,6 +227,10 @@ The grammar's `api.ts`: the implementation a language descriptor loads. It decla
 
 The trivia hook: the `trivia` member of the language hooks: the generated facts, the default comment kind's coercer as `comment`, and the spelled-trivia rows as `spelled`, in the model's match order. The bare facts object when there is neither. The factory imports are those builders, one line per module.
 
+### `packages/codegen/src/emitters/pinned/refused-words.ts::emitRefusedWords`
+
+The grammar's `src/refused-words.ts`: one function per distinct list of words a slot refuses (`refusedWordsOf`), each a `switch` from the word to why the grammar can't take it there, and `undefined` for any other text. The build functions call them before they place a text in the slot. A grammar whose slots refuse no word has no such module.
+
 ### `packages/codegen/src/emitters/inputs/types.ts::TypesItem`
 
 One part of a types module's emit input, in output order.
@@ -14024,6 +14028,10 @@ The build table.
 
 The diagnostics raised while building the table.
 
+### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildOutput::claims`
+
+By kind id, the kind's readable claims (`SlotClaim`), as the grammar's own rows hold them.
+
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::portableBuildTable`
 
 Builds the portable build table and its diagnostics from the build input. A route with `reads` stamps each of its seats' outer containers with the container's kind (`PortableContainer.kind`), which `readsWhole` tests. A list route's `minimum` is two where its grammar rule needs two items, and where the claim's own tests say the slot holds other than one node (`Guaranteed.many`): python's comparison chain, whose claim takes two comparators side by side, since a comparison with one reads as its operator's path. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). A text goes to a slot's one leaf that is no variant; where every leaf is a variant, to the one the grammar declares the default (rust's `comment.line` builds its text through `lineCommentRegular`). Only a flag builds a presence slot, so a route that seats one as a slot raises `portable-presence-unflagged`, naming the slot's holder and the slot. A preset that takes no step, which a claim testing the claimed node's own text or kind makes, raises `portable-preset-stepless`, naming the path and the kind: a read tests a preset at the slot its last step names and a build sets it there, so a preset with no step can be neither read nor built.
@@ -14052,10 +14060,6 @@ A path builds at the root through an arm every holder slot of the path takes. Wh
 
 The table's check that a built wrapper has one place. Within each arm, the seats of a slot that reach a wrapper kind leave one chain once the wrapper is dropped; and a wrapper that an arm's kind test admits can hold no kind the test refuses, since neither build looks inside a wrapper. A build takes the first seat that holds a node's kind, so where the first fails it would be choosing, and where the second fails it would take a node the arm refuses bare; each failure is `portable-wrapper-seats-differ`, which stops generation.
 
-### `packages/codegen/src/emitters/overlays/portable/build.ts::emitPortableBuild`
-
-Emits the portable build module source, with the diagnostics it raised.
-
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::unreadListItems`
 
 The first route of an arm, and its step, that leaves some items of a list unread. A step with `kinds` that holds a list takes only the items of those kinds; the read drops the rest. They are read only where another route of the arm reads the holder of that list, or one of its holders, whole (its steps are a prefix of the route's, each taking at least what the route's step takes), or where the routes that reach the same step take, between them, every kind its grammar slot holds (`held`). Python's docstring routes, which take the first statement of a body's block where it is a string, are read whole beside the arm's `body` route, which reads the body. The build table refuses an arm this finds anything in: no grammar has one.
@@ -14071,10 +14075,6 @@ Whether an arm has nothing to pass to a direct builder whose kind requires a slo
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildOutput::textChoices`
 
 The fixed texts of each enum seat the table holds, keyed by holder kind id and slot key, passed on as the emit input's `textChoices`. They stay out of the generated table.
-
-### `packages/codegen/src/emitters/overlays/portable/index.ts::PortableOutputs::build`
-
-The emitted portable build source.
 
 ### `packages/codegen/src/emitters/overlays/portable/index.ts::PortableOutputs::pickDiagnostics`
 
@@ -14765,6 +14765,14 @@ The emit input of `src/render-engine.ts`.
 ### `packages/codegen/src/emitters/inputs/engine-modules.ts::ApiEmitInput`
 
 The emit input of `src/api.ts`. `portable` is present for a grammar with a portable surface.
+
+### `packages/codegen/src/emitters/inputs/engine-modules.ts::PortableModulesInput`
+
+The portable modules a bound grammar's `api.ts` names: the modules of the language's rows, its build functions and its projection, each loaded on demand, and the module and name of the type that maps the grammar's paths.
+
+### `packages/codegen/src/emitters/inputs/refused-words.ts::RefusedWordsEmitInput`
+
+The emit input of `src/refused-words.ts`: each distinct list of refused words with the name of its function.
 
 ### `packages/codegen/src/emitters/inputs/engine-modules.ts::BackendEmitInput`
 

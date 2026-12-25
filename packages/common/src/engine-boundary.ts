@@ -42,8 +42,6 @@ export type {
 	SittirEngine,
 	ParsedRoot
 } from './engine.ts';
-export { projectionFactsOf, type PortableProjectionFacts } from './portable/classify.ts';
-export { builtModifiers, builtSlots, builtSteps, containerSetModifiers, containerSlots, nullaryBuilt, portablePathHasFacts, portableRowHasFacts, readableEntries, readableModifiers, readsEmptyWhenAbsent, takesTextValue, textBuilt, textPickOf } from './portable/facts.ts';
+export { decidesKindId } from './portable/classify.ts';
+export { portablePathHasFacts, portableRowHasFacts, readableEntries } from './portable/facts.ts';
 export { holds } from './query-holds.ts';
-export { portableRuntime, portableRuntimeTree, type PortableRuntime } from './portable/runtime.ts';
-export type { PortableCarry, PortableCarried } from './portable/read.ts';

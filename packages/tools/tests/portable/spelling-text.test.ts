@@ -1,10 +1,7 @@
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import type { PortableBuildTable, PortableSpelling } from '@sittir/types';
+import { portableOn } from '@sittir/common/testing';
+import type { PortableBuildTable, PortableSpelling } from '@sittir/model/portable-table';
 import { describe, expect, it } from 'vitest';
-import { build as pythonTable } from '../../../python/src/portable/table.ts';
-import { build as rustTable } from '../../../rust/src/portable/table.ts';
-import { build as typescriptTable } from '../../../typescript/src/portable/table.ts';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { resolveRoutes } from '../../../codegen/src/bindings/routes.ts';
 import type { Body } from '@sittir/model/render-body';
@@ -12,6 +9,11 @@ import { portableSpellingOf } from '../../../codegen/src/emitters/overlays/porta
 import { loadInputs } from '../../src/inventory/index.ts';
 import { languageByName } from '../../src/languages.ts';
 import { loadRenderBodies } from '../../src/validate/render-bodies.ts';
+import { readPortableTable } from '@sittir/codegen/grammars';
+
+const pythonTable = readPortableTable('python')!;
+const rustTable = readPortableTable('rust')!;
+const typescriptTable = readPortableTable('typescript')!;
 
 interface Spelled {
 	readonly path: string;
@@ -25,7 +27,7 @@ const spellingsOf = (table: PortableBuildTable): readonly Spelled[] =>
 describe("a spelled fact's stamped text", () => {
 	it('is the spelling the reader records at the fact, split where its holes sit, for every python spelling', async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
-		const runtime = await portableRuntime(engine);
+		const runtime = await portableOn(engine);
 		const readAt = (path: string, fact: string, text: string): unknown => {
 			const def = path.includes('getter') ? 'def x(self) -> int:' : `def f(${path.endsWith('.class') ? 'cls' : 'self'}):`;
 			const decorators = (path.endsWith('.class') && fact !== 'class' ? ['classmethod', text] : [text]).map((decorator) => `    @${decorator}\n`).join('');

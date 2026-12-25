@@ -1247,6 +1247,75 @@
       ]
     },
     "attributed_parameter": {
+      "read": [
+        {
+          "vocab": "declaration.parameter",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "not",
+                "of": {
+                  "op": "is",
+                  "types": [
+                    232,
+                    231,
+                    230
+                  ],
+                  "slots": {
+                    "430": 1
+                  }
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  190
+                ],
+                "slots": {
+                  "430": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "name": "attributes",
+          "route": "slot",
+          "slot": "attribute_item",
+          "path": [
+            {
+              "owner": "attributed_parameter",
+              "slot": "attribute_item"
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "route": "slot",
+          "slot": "content",
+          "except": [
+            "parameter",
+            "variadic_parameter"
+          ],
+          "path": [
+            {
+              "owner": "attributed_parameter",
+              "slot": "content"
+            }
+          ]
+        }
+      ],
       "container": {
         "slot": "content",
         "kinds": [
@@ -1282,7 +1351,8 @@
             },
             "list": true
           }
-        ]
+        ],
+        "refined": true
       }
     },
     "attributed_parameter_receiver": {
@@ -25094,7 +25164,7 @@
       {
         "depth": 2,
         "paths": 74,
-        "kinds": 103,
+        "kinds": 104,
         "refinements": 4
       },
       {

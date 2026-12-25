@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { portableOn, sharedEngine } from '@sittir/common/testing';
 import typescript from '../src/index.ts';
 
 type Read = { readonly $path: string; readonly [member: string]: unknown };
 
-const runtime = await portableRuntime(await sharedEngine(() => createEngine(typescript, { api: 'strict' })));
+const runtime = await portableOn(await sharedEngine(() => createEngine(typescript, { api: 'strict' })));
 const render = (node: unknown): string => String(runtime.engine.render(node as never));
 const firstOf = (source: string): Read => ((runtime.read(runtime.engine.parse(source)) as Read).statements as readonly Read[])[0]!;
 const roundTrip = (source: string): string => render(runtime.build(runtime.read(runtime.engine.parse(source)) as never));
@@ -49,14 +48,15 @@ describe('a label belongs to the loop or block it names', () => {
 		expect(render(runtime.build({ $path: 'file', statements: [{ ...block(), label: 'a' }] } as never))).toBe('a: {}\n');
 	});
 
-	it("keeps break's own label, and refuses a statement.labeled whose body would read back as the labeled loop", () => {
+	it("keeps break's own label, and reads a statement.labeled built over a loop back as the labeled loop", () => {
 		expect(render(runtime.build({ $path: 'statement.break', label: 'a' } as never))).toBe('break a;');
-		expect(() => runtime.build({ $path: 'statement.labeled', label: 'a', body: { ...labeledWhile, label: undefined } } as never)).toThrow(
-			/does not read as statement.labeled/
-		);
+		const { label, ...unlabeled } = labeledWhile;
+		const built = runtime.build({ $path: 'statement.labeled', label, body: unlabeled } as never);
+		expect(render(built)).toBe('a: while (x) {}');
+		expect(runtime.read(built as never)).toEqual(labeledWhile);
 	});
 
 	it('refuses a labeled loop built as the root, since its label is its envelope', () => {
-		expect(() => runtime.build(labeledWhile as never)).toThrow(/while_statement has no slot label/);
+		expect(() => runtime.build(labeledWhile as never)).toThrow('statement.loop.while has no slot label');
 	});
 });

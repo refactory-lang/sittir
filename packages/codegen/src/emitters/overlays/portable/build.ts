@@ -1,45 +1,22 @@
-import { GENERATED_HEADER, asciiJson } from '../../../util/generated-source.ts';
+import { type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
+import { asciiJson } from '../../../util/generated-source.ts';
 import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
-import type {
-	PortableBuildArm,
-	PortableBuildPath,
-	PortableBranch,
-	PortableBuildTable,
-	PortableCallShape,
-	PortableCondition,
-	PortableContainer,
-	PortableDelimiterToken,
-	PortableMount,
-	PortableModifierStep,
-	PortableSpelledFact,
-	PortableKeyedMount,
-	PortableSlotRoute,
-	PortableReadTexts,
-	PortableSlotText,
-	PortableMountCall,
-	PortablePickTest,
-	PortablePreset,
-	PortableSeat,
-	PortableSlotStep,
-	PortableTemplate,
-	PortableValueBuild,
-	QueryPlan,
-	QuerySubject
-} from '@sittir/types';
+import { type SlotClaim, slotClaimsOf } from '@sittir/model/portable-unread';
+import type { PortableCondition, QueryPlan, QuerySubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@sittir/model/delimiter';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { modifierFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-seats';
-import { builtSlots, builtSteps, containerSlots, holds, portablePathHasFacts, readableEntries, takesTextValue, textBuilt } from '@sittir/common/engine';
+import { holds, portablePathHasFacts, readableEntries } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
-import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, reachedBy, seatedKindsOf, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import { renderBodyOf } from '../../templates.ts';
 import type { Body } from '@sittir/model/render-body';
-import { nodeSlotShapeOf } from '../../render-module.ts';
+import { nodeSlotNumbers, nodeSlotShapeOf } from '../../render-module.ts';
 import type { SlotModel, TemplateFact } from '../../../bindings/facts.ts';
 import type { ModelMount, ModelSlot } from '@sittir/model/node-model-portable';
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
@@ -106,6 +83,7 @@ export interface PortableBuildInput {
 export interface PortableBuildOutput {
 	readonly table: PortableBuildTable;
 	readonly diagnostics: readonly PickDiagnostic[];
+	readonly claims: ReadonlyMap<number, readonly SlotClaim[]>;
 	readonly presetCarried: ReadonlySet<ReadEntry>;
 	readonly totalIntegerReads: ReadonlySet<number>;
 	readonly freeTextClosedBy: ReadonlyMap<ReadEntry, readonly string[]>;
@@ -385,8 +363,14 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const [held, other] = [slotOf(x.owner, x.slot)?.arms, slotOf(y.owner, y.slot)?.arms];
 		return held !== undefined && other !== undefined && held.choice === other.choice && !held.held.some(({ arm }) => other.held.some((own) => own.arm === arm));
 	};
-	const formsOf = (fills: readonly { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }[]): readonly (readonly number[])[] =>
-		ownersOf(fills.map((fill) => fill.slot), (i, j) => inApartArms(fills[i]!.site.path, fills[j]!.site.path));
+	const formsOf = (fills: readonly { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }[], required: ReadonlySet<string>): readonly (readonly number[])[] => {
+		const forms = ownersOf(fills.map((fill) => fill.slot), (i, j) => inApartArms(fills[i]!.site.path, fills[j]!.site.path));
+		const namesIn = (form: readonly number[]): ReadonlySet<string> => new Set(form.map((i) => fills[i]!.slot.name));
+		const needed = [...required].filter((name) => fills.some(({ slot }) => slot.name === name));
+		const able = forms.filter((form) => needed.every((name) => namesIn(form).has(name)));
+		const buildable = new Set(able.flatMap((form) => [...namesIn(form)]));
+		return forms.filter((form) => able.includes(form) || [...namesIn(form)].some((name) => !buildable.has(name)));
+	};
 	const storageName = (kind: string): string => modelNode(model, kind)?.kind ?? kind;
 	const flagSites = new Map<string, Set<string> | 'any'>();
 	for (const slots of routes.slots.values())
@@ -834,15 +818,11 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		return all.flatMap((kind) => typeOf(kind) ?? []).every((id) => ids.includes(id)) ? undefined : ids;
 	};
 	const seatedBy = (route: SlotRoute, slot: AssembledNonterminal): ((kind: string) => boolean) | undefined => {
-		if (route.route !== 'nested') return undefined;
-		if (route.holds !== undefined) {
-			const named = route.holds.map(storageName);
-			const held = new Set([...named, ...membershipKindsOf(named, nodeMap)]);
-			return (kind) => held.has(kind);
-		}
-		const items = admitted(slot);
-		const apart = new Set(membershipKindsOf(exceptOf(route).map(storageName).filter((kind) => !items.includes(kind)), nodeMap));
-		return apart.size === 0 ? undefined : (kind) => !apart.has(kind);
+		const seated = seatedKindsOf(route, admitted(slot), storageName);
+		if (seated === undefined) return undefined;
+		const only = 'only' in seated ? new Set([...seated.only, ...membershipKindsOf(seated.only, nodeMap)]) : undefined;
+		const apart = 'apart' in seated ? new Set(membershipKindsOf(seated.apart, nodeMap)) : undefined;
+		return (kind) => only?.has(kind) ?? !apart!.has(kind);
 	};
 	const otherFormHoldsNoRoute = (path: readonly SlotStep[], same: readonly SlotRoute[], guaranteed?: Guaranteed): boolean =>
 		path.slice(0, -1).some((step, i) => {
@@ -1010,9 +990,9 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		});
 		return defaults.includes(storageName(path[at]!.owner));
 	};
-	const tiedForms = <F extends { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }>(fills: readonly F[]): ReadonlySet<F> => {
+	const unbuiltFills = <F extends { readonly slot: PortableSlotRoute; readonly site: { readonly path: readonly SlotStep[] } }>(fills: readonly F[], required: ReadonlySet<string>): ReadonlySet<F> => {
 		const slots = fills.map((fill) => fill.slot);
-		const owners = formsOf(fills);
+		const owners = formsOf(fills, required);
 		const covers = (i: number, j: number): boolean =>
 			slots[i]!.name === slots[j]!.name &&
 			JSON.stringify(slots[i]!.requires ?? []) === JSON.stringify(slots[j]!.requires ?? []) &&
@@ -1578,10 +1558,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			}
 			const valued = completed.find(({ slot }) => slot.name === VALUE)?.slot;
 			const building = completed.filter((fill) => fill.slot !== valued && fill.readOnly !== true);
-			const tied = tiedForms(building);
-			const armFills = building.filter((fill) => !tied.has(fill));
+			const unbuilt = unbuiltFills(building, required);
+			const armFills = building.filter((fill) => !unbuilt.has(fill));
 			const armSlots = armFills.map((fill) => fill.slot);
-			const readOnly = completed.flatMap((fill) => (fill.readOnly === true || tied.has(fill) ? [fill.slot] : []));
+			const readOnly = completed.flatMap((fill) => (fill.readOnly === true || unbuilt.has(fill) ? [fill.slot] : []));
 			const lexed =
 				valued === undefined && contentSlot !== undefined && storageNodeOf(node) instanceof AssembledLexedPattern && armSlots.length === 0 && shape === undefined && builder !== undefined && builders.get(builder) === 'direct'
 					? { name: VALUE, steps: [{ key: contentSlot.propertyName }], multiple: false, list: false, seats: [{ at: [builtId, contentSlot.propertyName] as const, kinds: [], text: true as const }] }
@@ -1595,7 +1575,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const unread = unreadListItems(completed.map((fill) => fill.slot), heldAt);
 			if (unread !== undefined)
 				throw new Error(`portable build: ${kind}'s ${unread.route.name} reads only some of the items its step ${unread.route.steps[unread.step]!.key} holds, and no other route of ${entry.vocab} reads the rest; route the other items, or read their holder whole`);
-			const owners = formsOf(armFills);
+			const owners = formsOf(armFills, required);
 			const anchoring = anchoredIn([...armSlots, ...readOnly]);
 			const anchoredSlots = armSlots.map(anchoring);
 			const splitting = splitIn(anchoredSlots, owners, entry.vocab, declares);
@@ -1773,6 +1753,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const rest = group.filter((arm) => literal(arm) === undefined);
 			return [...fixed.map(([arm, test]): Part => [test, [arm]]), ...(rest.length === 0 ? [] : [[undefined, rest] as Part])];
 		};
+	const placedAround = new Map<string, Set<string>>();
+	for (const { kinds, slots = [] } of routes.containers.values())
+		for (const kind of concreteKinds(model, kinds).map(storageName))
+			for (const { name } of slots) (placedAround.get(kind) ?? placedAround.set(kind, new Set()).get(kind)!).add(name);
 	const listSlotsOf = (arm: Arm): readonly string[] => arm.arm.slots.filter((slot) => slot.list ?? slot.multiple).map((slot) => slot.name);
 	const splitters: readonly ((group: readonly Arm[]) => readonly Part[] | undefined)[] = [
 		literalSplit((arm) => arm.picked),
@@ -2003,7 +1987,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		for (const arm of live) {
 			if (arm.text !== undefined) continue;
 			const empty = emptyOf(arm);
-			const lacking = missingOf(arm).filter((name) => !empty.includes(name));
+			const lacking = missingOf(arm).filter((name) => !empty.includes(name) && placedAround.get(storageOf(arm))?.has(name) !== true);
 			const own = tests.get(arm)!;
 			const presence = own.find((test): test is Extract<PortablePickTest, { readonly absent: readonly string[] }> => 'absent' in test);
 			const required = [...new Set([...(presence === undefined ? [] : presence.required), ...arm.required, ...(textBuilt(builderShapes, arm.arm) || arm.scalar !== undefined ? [VALUE] : [])])].sort();
@@ -2093,6 +2077,18 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			return node.kindId === undefined || members.length === 0 ? [] : [[node.kindId, members] as const];
 		})
 		.sort(([a], [b]) => a - b);
+	const slots: Record<number, Record<string, PortableHeldSlot>> = {};
+	for (const node of nodeMap.nodes.values()) {
+		if (node.kindId === undefined) continue;
+		const at = (slots[node.kindId] ??= {});
+		const numbers = nodeSlotNumbers(node, nodeMap);
+		for (const slot of storageNodeOf(node).slots) {
+			const named = [...valueParseKindsOf(slot), ...slot.values.flatMap((ref) => (isNodeRef(ref) ? (storageKindOfValue(ref) ?? []) : []))];
+			const known = at[slot.propertyName];
+			const kinds = sortedIds([...(known?.kinds ?? []), ...membershipKindsOf(named, nodeMap).flatMap((kind) => typeOf(kind) ?? [])]);
+			at[slot.propertyName] = { number: numbers.get(slot.storageName)!, kinds, ...(known?.many === true || isMultiple(slot) ? { many: true as const } : {}) };
+		}
+	}
 	const unstamped: PortableBuildTable = {
 		builders: Object.fromEntries([...builders].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
 		...(optionKeys.size === 0 ? {} : { options: Object.fromEntries([...optionKeys].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
@@ -2103,6 +2099,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		...(delimiters.length === 0 ? {} : { delimiters: Object.fromEntries(delimiters) }),
 		features,
 		...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) }),
+		slots,
 		...(wordSites.length === 0 ? {} : { wordSites, slotWords })
 	};
 	const takesValue = (path: string, arm: PortableBuildArm): boolean =>
@@ -2126,6 +2123,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	return {
 		table,
 		diagnostics: [...diagnostics, ...unclaimedIn(table, (id) => structuralKinds.get(id)), ...wrapperSeatsDiffering(table, (id) => kindEntries.find((entry) => entry.id === id)?.kind ?? String(id))],
+		claims: new Map([...tableEntries].map(([id, list]) => [id, slotClaimsOf(readableEntries(list.map((entry) => ({ path: entry.vocab, refines: entry.refines, within: entry.claim.within, test: readTest(entry) }))))])),
 		presetCarried,
 		totalIntegerReads,
 		freeTextClosedBy,
@@ -2210,25 +2208,4 @@ function withTakers(paths: Readonly<Record<string, PortableBuildPath>>, kindName
 			{ ...built, arms: built.arms.map((arm) => ({ ...arm, slots: arm.slots.map((slot) => stamped(path, slot)), ...(arm.readOnly === undefined ? {} : { readOnly: arm.readOnly.map((slot) => stamped(path, slot)) }), ...(arm.content === undefined ? {} : { content: stamped(path, arm.content) }) })) }
 		])
 	);
-}
-
-export function emitPortableBuild(input: PortableBuildInput): PortableBuildOutput & { readonly source: string } {
-	const { table, diagnostics, presetCarried, totalIntegerReads, freeTextClosedBy, holes, textChoices } = portableBuildTable(input);
-	return {
-		source: [
-			GENERATED_HEADER,
-			'',
-			"import type { PortableBuildTable } from '@sittir/types';",
-			'',
-			`export const build: PortableBuildTable = ${asciiJson(table, '\t')};`,
-			''
-		].join('\n'),
-		diagnostics,
-		table,
-		presetCarried,
-		totalIntegerReads,
-		freeTextClosedBy,
-		holes,
-		textChoices
-	};
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableCallShape, PortableSlotStep } from '@sittir/types/portable-build';
+import type { PortableCallShape, PortableSlotStep } from '@sittir/model/portable-table';
 import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFrame, type FrameCode, type Given, type Part } from '../portable-frames.ts';
 
 const SHAPES: Readonly<Record<string, PortableCallShape>> = {
