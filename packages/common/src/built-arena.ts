@@ -53,9 +53,10 @@ export interface BuiltPlace extends BuiltWords {
 
 export interface BuiltDraft extends BuiltPlace {
 	readonly copyOf: number | undefined;
+	readonly live: number | undefined;
 	readonly kept: Readonly<Record<number, unknown>> | undefined;
 	patched: (readonly [word: number, given: unknown])[] | undefined;
-	placedSides: { readonly key: number; readonly cells: readonly number[] }[] | undefined;
+	placedSides: { readonly key: number; readonly cells: readonly number[]; readonly row: number | undefined }[] | undefined;
 	start: RouteRoot | undefined;
 	holds: boolean;
 	keeps: boolean;
@@ -66,6 +67,14 @@ type Wrap = (data: object, tree: TreeHandle) => unknown;
 
 export interface ArenaChunks {
 	readonly words: readonly WritableWords[];
+}
+
+export interface ArenaCensus {
+	readonly entries: number;
+	readonly counts: number;
+	readonly textRefs: number;
+	readonly poolEntries: number;
+	readonly holds: number;
 }
 
 export interface ArenaChunk<A extends WritableWords | Uint8Array> {
@@ -86,6 +95,7 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	bump(at: number): void;
 	copy(batch: WritableWords): number;
 	release(at: number, held: number): void;
+	reserve(releases: number): void;
 	cross(): void;
 	crossKeepingFailure(): void;
 	onFreed(freed: (chunks: readonly number[]) => void): void;
@@ -145,6 +155,11 @@ interface Claim {
 interface CommitMark extends OpenScope {
 	readonly unread: RouteRoot;
 	readonly minted: number;
+}
+
+interface Prepared {
+	readonly start: RouteRoot;
+	readonly next: RouteRoot;
 }
 const releasedRecord = (at: number): string => `the node at ${at} was released: its record holds no count`;
 const encoder = new TextEncoder();
@@ -453,6 +468,7 @@ const RELEASED_BYTES = new Uint8Array(0);
 const EMPTY_ROW = new Uint32Array(0);
 const NO_BUILT_SIDE: BuiltSide = { sides: undefined, delimiter: undefined, separator: undefined, flanks: undefined, slots: undefined };
 const NO_WORDS: readonly number[] = [];
+const NO_REFS: ReadonlySet<number> = new Set();
 const NO_RECORDS = "a side names an arena's record, and its engine keeps no arena";
 const OTHER_ENGINE_RECORD = "cannot write another engine's record into a side: a side holds only its holder's engine's records";
 
@@ -465,6 +481,8 @@ export type BuiltPlaceRow =
 type CellPlace = Extract<BuiltPlaceRow, readonly [number, boolean, string]>;
 
 const isPatched = ({ patched }: BuiltDraft, word: number): boolean => patched !== undefined && patched.some(([at]) => at === word);
+
+const sameCell = (cell: number): number => cell;
 
 function isCellPlace(row: BuiltPlaceRow): row is CellPlace {
 	return row.length === 3 && typeof row[0] === 'number' && typeof row[1] === 'boolean';
@@ -528,6 +546,7 @@ export class Arena {
 	readonly #copy: ArenaRecords['copy'];
 	readonly #batch = new Uint32Array(COPIED_AT + 16);
 	readonly #release: (at: number, held: number, movesCount: boolean) => void;
+	readonly #reserve: ArenaRecords['reserve'];
 	readonly #cross: ArenaRecords['cross'];
 	readonly #crossKeepingFailure: ArenaRecords['crossKeepingFailure'];
 	#releaseCount = 0;
@@ -566,9 +585,21 @@ export class Arena {
 	#repeated = false;
 	readonly #sharedAt: number[] = [];
 	readonly #claims: Claim[] = [];
+	readonly #survivors: Claim[] = [];
+	readonly #pairs: BuiltDraft[] = [];
+	readonly #pairSites: number[] = [];
+	readonly #pairOf = new Map<number, number>();
+	readonly #left: number[] = [];
+	readonly #leftLinks: (Link | null)[] = [];
+	readonly #pairLinks: (Link | null)[] = [];
+	readonly #leftWords: WritableWords[] = [];
+	readonly #leftAt: number[] = [];
+	readonly #unshared: (readonly [words: WritableWords, at: number, value: number])[] = [];
+	#prepared: Prepared | undefined;
+	readonly #follows = (view: object): void => this.#follow(view as RecordHandle);
 
 	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
-		const { format, owner, kinds, words, textRefs, bump, copy, release, cross, crossKeepingFailure, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator } = records;
+		const { format, owner, kinds, words, textRefs, bump, copy, release, reserve, cross, crossKeepingFailure, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator } = records;
 		const bytes = builderBytes.get(records);
 		if (bytes === undefined) throw new Error("an arena's records carry no grant of its builder chunks");
 		this.format = format;
@@ -584,6 +615,7 @@ export class Arena {
 			this.#leafHolder = undefined;
 			release(at, held);
 		};
+		this.#reserve = reserve;
 		this.#cross = cross;
 		this.#crossKeepingFailure = crossKeepingFailure;
 		this.#read = read;
@@ -729,6 +761,9 @@ export class Arena {
 		const moved = this.#movedCount;
 		const claims = this.#claims.length;
 		const shared = this.#sharedAt.length;
+		const pairs = this.#pairs.length;
+		const left = this.#left.length;
+		const survivors = this.#survivors.length;
 		if (this.#scopes === 0) this.#scopeStart = minted;
 		this.#scopes++;
 		try {
@@ -741,6 +776,7 @@ export class Arena {
 		} catch (error) {
 			this.#claims.length = claims;
 			this.#sharedAt.length = shared;
+			if (this.#updated !== undefined) this.#unborrow(minted, pairs, left, survivors);
 			this.#abandon(minted, moved);
 			throw error;
 		} finally {
@@ -915,13 +951,57 @@ export class Arena {
 
 	place(node: RecordHandle, record: BuiltDraft, word: number, item: number): number {
 		const at = node.$at;
+		const pair = this.#pairOf.size === 0 ? undefined : this.#pairOf.get(at);
+		if (pair !== undefined) return this.#placePair(node, pair, record, word, item);
 		if (this.#take(node)) {
 			this.#placeAt(node, this.#startIn(record), word, item);
 			return at;
 		}
+		if (this.#survives(node)) return this.#placeSurvivor(node, record, word, item);
 		const own = this.placeCopy(at);
 		if (this.#placedHere(node)) this.#claim(node, this.#placeOf(own, this.#startIn(record), word, item));
 		return own;
+	}
+
+	#survives({ $link: link, $cellWord: word }: RecordHandle): boolean {
+		return this.#updated !== undefined && link != null && word !== undefined && word >= 0 && !this.parsed(link.at) && heldRootOf(link) === this.#updated;
+	}
+
+	#placeSurvivor(node: RecordHandle, record: BuiltDraft, word: number, item: number): number {
+		const stands = record.live !== undefined && node.$link!.at === record.live && node.$cellWord === word && node.$item === item;
+		const own = stands ? node.$at : this.placeCopy(node.$at);
+		this.#survivors.push({ node, place: this.#placeOf(own, this.#startIn(record), word, item), made: undefined });
+		return own;
+	}
+
+	placeKept(position: RecordPosition, record: BuiltDraft, word: number, item: number): number {
+		const { $at: at, $link: link = null, $cellWord: from = NO_STEP, $item: index = -1 } = position;
+		if (link !== null && link.at === record.live) {
+			if (from !== word || index !== item) this.#leave(link, from, index);
+			return at;
+		}
+		if (link === null || this.#updated === undefined || this.parsed(link.at) || heldRootOf(link) !== this.#updated) {
+			this.hold(at);
+			return at;
+		}
+		this.#leave(link, from, index);
+		return at;
+	}
+
+	#leave(holder: Link, word: number, item: number): void {
+		this.#left.push(holder.at, word, item);
+		this.#leftLinks.push(holder);
+	}
+
+	#placePair(node: RecordHandle, pair: number, record: BuiltDraft, word: number, item: number): number {
+		const sites = this.#pairSites;
+		const [holder, from, index] = [sites[pair * 3]!, sites[pair * 3 + 1]!, sites[pair * 3 + 2]!];
+		if (holder !== record.live || from !== word || index !== item) {
+			this.#left.push(holder, from, index);
+			this.#leftLinks.push(this.#pairLinks[pair]!);
+		}
+		this.#linkUnder(node, this.#startIn(record), word, item);
+		return this.#pairs[pair]!.live!;
 	}
 
 	placeCopy(at: number): number {
@@ -1084,7 +1164,7 @@ export class Arena {
 	}
 
 	#replaceStart(start: RouteRoot, next: RouteRoot): void {
-		replaceStart(start, next, (view) => this.#follow(view as RecordHandle));
+		replaceStart(start, next, this.#follows);
 	}
 
 	#placedHere(node: RecordHandle): boolean {
@@ -1104,11 +1184,16 @@ export class Arena {
 	}
 
 	#placeAt(node: RecordHandle, holder: Link, word: number, item: number): void {
-		const own = node.$link as RouteRoot;
 		if (this.#scopes > 0) {
 			this.#moved[this.#movedCount++] = node;
-			this.#moved[this.#movedCount++] = own;
+			this.#moved[this.#movedCount++] = node.$link as RouteRoot;
 		}
+		this.#linkUnder(node, holder, word, item);
+		if (this.#scopes === 0) noteChange(ownStartOf(node));
+	}
+
+	#linkUnder(node: RecordHandle, holder: Link, word: number, item: number): void {
+		const own = node.$link as RouteRoot;
 		if (own.at === UNREAD) {
 			const view = node as Placed;
 			view.$link = holder;
@@ -1120,7 +1205,6 @@ export class Arena {
 			own.item = item;
 			own.root = holder.root;
 		}
-		if (this.#scopes === 0) noteChange(ownStartOf(node));
 	}
 
 	#unplace(node: RecordHandle, own: RouteRoot): void {
@@ -1363,10 +1447,10 @@ export class Arena {
 		return this.draft(kind, this.#widthOf(kind));
 	}
 
-	draft(kind: number, words: number, copyOf?: number, kept?: Readonly<Record<number, unknown>>): BuiltDraft {
+	draft(kind: number, words: number, copyOf?: number, kept?: Readonly<Record<number, unknown>>, live?: number): BuiltDraft {
 		const { data, base, at } = this.#mint(words);
 		data[base] = this.header(kind);
-		return { data, base, at, words, copyOf, kept, patched: undefined, placedSides: undefined, start: undefined, holds: false, keeps: false, claim: undefined };
+		return { data, base, at, words, copyOf, live, kept, patched: undefined, placedSides: undefined, start: undefined, holds: false, keeps: false, claim: undefined };
 	}
 
 	copy(source: object, kind: number, holds = false): BuiltDraft {
@@ -1375,11 +1459,12 @@ export class Arena {
 		const found = (source as RecordHandle).$type;
 		if (found !== kind) throw new Error(`a $with of a kind ${kind} record was handed a record of kind ${found}`);
 		const { at } = ref;
-		const record = this.#copyOf(at, kind, cacheOf(source as RecordHandle));
-		record.data[record.base + 1] = this.#sideOf(this.#builtSideOf(at));
 		const node = source as RecordHandle;
 		const rewrites = node === this.#rewritten;
 		const survives = rewrites && !this.#repeated && this.#isGiven(node);
+		const over = survives && !this.parsed(at) ? node : undefined;
+		const record = this.#copyOf(at, kind, cacheOf(node), over);
+		record.data[record.base + 1] = over === undefined ? this.#sideOf(this.#builtSideOf(at)) : sideUnderRows(this, this.#sideWordOf(at));
 		const moves = rewrites && !survives && this.#movable(node) !== undefined;
 		if (moves || (rewrites && !survives && this.#placedHere(node))) record.claim = this.#claim(node, this.#startIn(record));
 		if (moves) this.#sharedAt.push(record.at);
@@ -1388,10 +1473,18 @@ export class Arena {
 		return record;
 	}
 
-	#copyOf(from: number, kind: number, kept?: Readonly<Record<number, unknown>>): BuiltDraft {
-		const record = this.draft(kind, this.#widthOf(kind), from, kept);
-		this.#copyCells(record, from, kind, this.#heldCell);
+	#copyOf(from: number, kind: number, kept?: Readonly<Record<number, unknown>>, over?: RecordHandle): BuiltDraft {
+		const record = this.draft(kind, this.#widthOf(kind), from, kept, over === undefined ? undefined : from);
+		if (over !== undefined) this.#pair(record, over);
+		this.#copyCells(record, from, kind, over === undefined ? this.#heldCell : sameCell);
 		return record;
+	}
+
+	#pair(record: BuiltDraft, { $link: link, $cellWord: word = OWN_LINK, $item: item = -1 }: RecordHandle): void {
+		this.#pairOf.set(record.at, this.#pairs.length);
+		this.#pairs.push(record);
+		this.#pairSites.push(word === OWN_LINK || link == null ? 0 : link.at, word, item);
+		this.#pairLinks.push(word === OWN_LINK || link == null ? null : link);
 	}
 
 	readonly #heldCell = (cell: number): number => this.holdCell(cell);
@@ -1429,12 +1522,10 @@ export class Arena {
 		const flanks = this.#flanksBeside(side.flanks, row, given);
 		if (flanks === side.flanks) return;
 		const before = this.#sideWordOf(at);
-		const rows = editableRows(decodeSideRows(this, before));
-		this.#holdRows(rows);
 		const under = this.#sideOf({ ...side, flanks });
 		this.#setSideWord(at, under);
-		this.#writeOver(at, under, undefined, rows);
-		this.drop(before, this.format.held.side);
+		this.#writeOver(at, under, undefined, editableRows(decodeSideRows(this, before)));
+		this.#dropSide(before, this.#sideWordOf(at), this.#borrowedBy(at));
 	}
 
 	#sideOf(side: BuiltSide): number {
@@ -1635,7 +1726,7 @@ export class Arena {
 		const header = ownNode ? this.words(holder, 1)[wordOf(holder, this.format)]! : undefined;
 		for (const side of SITE_SIDE_NAMES) {
 			const row = this.#writtenRow(replaced, holder, packed, side) ?? (ownNode ? rows?.[side] : this.#siteRowNear(facts, siteKey(at[0], at[1], side, this.format)!));
-			this.#placeSide(record, word, item, side, this.#sideCells(row, header, side));
+			this.#placeSide(record, word, item, side, row, this.#sideCells(row, header, side));
 		}
 		return this.#copyTextRef(cell.text, kind);
 	}
@@ -1644,11 +1735,14 @@ export class Arena {
 		const [holder, from, at] = siteOf(leaf);
 		const held = this.#sideWordOf(holder!);
 		if (held === 0) return;
-		for (const side of SITE_SIDE_NAMES) this.#placeSide(record, word, item, side, this.#sideCells(sideSiteRow(this, held, siteKey(from!, at!, side, this.format)!), undefined, side));
+		for (const side of SITE_SIDE_NAMES) {
+			const row = sideSiteRow(this, held, siteKey(from!, at!, side, this.format)!);
+			this.#placeSide(record, word, item, side, row, this.#sideCells(row, undefined, side));
+		}
 	}
 
-	#placeSide(record: BuiltDraft, word: number, item: number, side: 'leading' | 'trailing', cells: ArrayLike<number> | undefined): void {
-		if (cells !== undefined && cells.length > 0) (record.placedSides ??= []).push({ key: siteKey(word, item, side, this.format)!, cells: Array.from(cells) });
+	#placeSide(record: BuiltDraft, word: number, item: number, side: 'leading' | 'trailing', row: number | undefined, cells: ArrayLike<number> | undefined): void {
+		if (cells !== undefined && cells.length > 0) (record.placedSides ??= []).push({ key: siteKey(word, item, side, this.format)!, cells: Array.from(cells), row });
 	}
 
 	#sideCells(row: number | undefined, header: number | undefined, side: TriviaSideName): ArrayLike<number> | undefined {
@@ -1732,7 +1826,7 @@ export class Arena {
 		this.#placeEntries(kept, holder, this.#sideStep(at, side));
 	}
 
-	/** `side` of the node a parse left that `key` names, the record at `node` or its cell at the packed `site`, replaced with `entries`: an entry of its read's list of replaced ranges whose row holds them whole, at the byte the side starts at in the source (`#sideOffset`), in place of the entry it held for the side. A list one count holds that held one is written over, its row too where it can be (`#placeRowOver`), and a row it no longer names given back; any other list is written anew, holding each row it keeps once more, and the old one given back. A cell's inner side is refused unless empty. */
+	/** `side` of the node a parse left that `key` names, the record at `node` or its cell at the packed `site`, replaced with `entries`: an entry of its read's list of replaced ranges whose row holds them whole, at the byte the side starts at in the source (`#sideOffset`), in place of the entry it held for the side. A list that held an entry for the side is written over, its row too where it can be (`#placeRowOver`), and a row it no longer names given back; any other list is written anew, the rows it keeps moved to it, and the old one given back. A cell's inner side is refused unless empty. */
 	#writeReplaced(key: number, node: number, site: number, side: TriviaSideName, entries: readonly WireNode[], read: ReadIdentity | undefined, holder: object | undefined): void {
 		if (side === 'inner' && site !== 0) {
 			if (entries.length > 0) throw new Error(NO_INSIDE);
@@ -1748,21 +1842,25 @@ export class Arena {
 		const ranges = this.#replacedOf(directory);
 		const at = ranges.findIndex((range) => range.node === node && range.site === site && range.side === code);
 		const old = ranges[at];
-		const entered = this.#keptEntries(entries, this.#heldOrPlaced(this.#placedRow(this.#sideWordOf(node), site, side), old?.row));
+		const entered = this.#keptEntries(entries, this.#heldOrPlaced(old?.row, this.#placedRow(this.#sideWordOf(node), site, side)));
 		this.#placeEntries(entered, holder, this.#sideStep(key, side));
 		const cells = entered.map((entry) => entry.cell);
 		const kept = ranges.filter((_, n) => n !== at);
-		const inPlace = old !== undefined && this.#countOf(list >>> 2) === 1;
-		if (!inPlace) for (const range of kept) if (range.row !== 0) this.hold(range.row >>> 2);
-		const row = this.#placeRowOver(inPlace ? old.row : undefined, cells);
+		const row = this.#placeRowOver(NO_REFS, old?.row, cells);
 		const words = this.#replacedWords([...kept, { node, site, side: code, offset, row }]);
-		if (inPlace) {
+		if (old !== undefined) {
 			this.#chunk(list >>> 2, words.length).set(words, wordOf(list >>> 2, this.format));
 			if (old.row !== 0 && old.row !== row) this.drop(old.row >>> 2, this.format.held.run);
 			return;
 		}
 		this.#chunk(directory, 2)[start + 1] = builtCell(this.push(words, 1));
-		if (list !== 0) this.drop(list >>> 2, this.format.held.replaced);
+		if (list === 0) return;
+		const { run, len } = decodeListCell(this, list);
+		const { entryWords } = this.format.sideReplaced;
+		const moved = this.#chunk(run, len * entryWords);
+		const first = wordOf(run, this.format);
+		for (let at = first; at < first + len * entryWords; at += entryWords) moved[at + 3] = 0;
+		this.drop(list >>> 2, this.format.held.replaced, false);
 	}
 
 	/** Where `side` of the node a parse left that `key` names starts in its source: a trailing side where the node ends; a leading or inner side where the first record its parse placed there starts, else where the node starts. */
@@ -1845,18 +1943,15 @@ export class Arena {
 		return kept.map(({ key, entries }) => ({ key, cells: entries.map((entry) => entry.cell) }));
 	}
 
-	/** The built record at `at` holds `written`, each the row of the site its key names, in place of each site row `replaces` names: each row written over the old one at the same site when one count holds the record's side record (`#placeRowOver`), and the side record of rows written over (`#writeOver`). */
+	/** The built record at `at` holds `written`, each the row of the site its key names, in place of each site row `replaces` names: each row written over the old one at the same site where that is the record's own (`#placeRowOver`), and the side record of rows written over (`#writeOver`). */
 	#writeSites(at: number, written: readonly { readonly key: number; readonly cells: readonly number[] }[], replaces: (key: number) => boolean): void {
 		const side = this.#sideWordOf(at);
 		const old = decodeSideRows(this, side);
 		const rows = editableRows(old);
 		const replaced = new Map(old === undefined ? [] : old.sites.filter(([key]) => replaces(key)));
 		rows.sites = rows.sites.filter(([key]) => !replaced.has(key));
-		const exclusive = old !== undefined && this.#countOf(side) === 1;
-		for (const { key, cells } of written) {
-			const was = exclusive ? replaced.get(key) : undefined;
-			setRowAt(rows, key, this.#placeRowOver(was, cells));
-		}
+		const borrowed = this.#borrowedBy(at);
+		for (const { key, cells } of written) setRowAt(rows, key, this.#placeRowOver(borrowed, old === undefined ? undefined : rowAt(old, key), cells));
 		this.#writeOver(at, side, old, rows);
 	}
 
@@ -1876,23 +1971,37 @@ export class Arena {
 	}
 
 	readonly #placedRecord = ({ at, node }: KeptRecord, copies: RecordCopy[]): KeptEntry => {
+		const pair = node === undefined || this.#pairOf.size === 0 ? undefined : this.#pairOf.get(at);
+		if (pair !== undefined) {
+			const { live } = this.#pairs[pair]!;
+			this.hold(live!);
+			return { cell: builtCell(live!), counted: true, paired: node };
+		}
 		if (node !== undefined && this.#take(node)) return { cell: builtCell(at), counted: true, taken: node };
 		this.refuseReleased(at);
 		return { cell: this.#cellCopy(builtCell(at), copies), counted: true, claimed: node !== undefined && this.#placedHere(node) ? node : undefined };
 	};
 
-	#heldOrPlaced(row: number | undefined, written = 0): (entry: KeptRecord, copies: RecordCopy[]) => KeptEntry {
-		if ((row === undefined || row === 0) && written === 0) return this.#placedRecord;
-		const held = new Set([row ?? 0, written].flatMap((each) => Array.from(this.#rowCells(each), (cell) => cell >>> 2)));
-		return (entry, copies) => (held.delete(entry.at) ? this.#heldRecord(entry) : this.#placedRecord(entry, copies));
+	#heldOrPlaced(replaced: number | undefined, staying = 0): (entry: KeptRecord, copies: RecordCopy[]) => KeptEntry {
+		if ((replaced === undefined || replaced === 0) && staying === 0) return this.#placedRecord;
+		const moves = new Set(Array.from(this.#rowCells(replaced ?? 0), (cell) => cell >>> 2));
+		const held = new Set(Array.from(this.#rowCells(staying), (cell) => cell >>> 2));
+		return (entry, copies) => {
+			if (moves.delete(entry.at)) return { cell: builtCell(entry.at), counted: false };
+			const pair = entry.node === undefined || this.#pairOf.size === 0 ? undefined : this.#pairOf.get(entry.at);
+			const live = pair === undefined ? undefined : this.#pairs[pair]!.live!;
+			if (live !== undefined && moves.delete(live)) return { cell: builtCell(live), counted: false, paired: entry.node };
+			return held.delete(entry.at) ? this.#heldRecord(entry) : this.#placedRecord(entry, copies);
+		};
 	}
 
 	#placeEntries(kept: readonly KeptEntry[], holder: object | undefined, step: number): void {
-		for (const [item, { cell, taken, claimed }] of kept.entries()) {
-			if (taken === undefined && claimed === undefined) continue;
+		for (const [item, { cell, taken, claimed, paired }] of kept.entries()) {
+			if (taken === undefined && claimed === undefined && paired === undefined) continue;
 			const link = this.sideLink(holder === undefined ? null : linkUnder(holder, this), cell >>> 2) ?? OUTSIDE_ARENA.link!;
 			const word = link === OUTSIDE_ARENA.link ? NO_STEP : step;
 			if (taken !== undefined) this.#placeAt(taken, link, word, item);
+			else if (paired !== undefined) this.#linkUnder(paired, link, word, item);
 			else this.#claim(claimed!, this.#placeOf(cell >>> 2, link, word, item));
 		}
 	}
@@ -1990,29 +2099,33 @@ export class Arena {
 		return codes === undefined ? kept.map((entry) => entry.cell) : undefined;
 	}
 
-	/** The record at `holder` holds `cells` as the row of `slot`, its own side's or the site's whose key it is, or none, its old row written over where one count holds it (`#placeRowOver`) and its side record of rows written over (`#writeOver`). */
+	/** The record at `holder` holds `cells` as the row of `slot`, its own side's or the site's whose key it is, or none, its old row written over where that is its own (`#placeRowOver`) and its side record of rows written over (`#writeOver`). */
 	#setRow(holder: number, slot: TriviaSideName | number, cells: readonly number[] | undefined): void {
 		const side = this.#sideWordOf(holder);
 		const old = decodeSideRows(this, side);
-		const was = old !== undefined && this.#countOf(side) === 1 ? rowAt(old, slot) : undefined;
 		const rows = editableRows(old);
-		setRowAt(rows, slot, cells === undefined ? undefined : this.#placeRowOver(was, cells));
+		const row = this.#placeRowOver(this.#borrowedBy(holder), old === undefined ? undefined : rowAt(old, slot), cells ?? NO_WORDS);
+		setRowAt(rows, slot, cells === undefined ? undefined : row);
 		this.#writeOver(holder, side, old, rows);
 	}
 
-	/** The row of `cells` as a run, written over the run the list cell `old` names when one count holds it and it holds at least as many items, the counts its items held given back; else placed anew, held once. The empty row is 0. */
-	#placeRowOver(old: number | undefined, cells: readonly number[]): number {
-		if (old !== undefined && old !== 0 && cells.length > 0) {
+	/** The row of `cells` as a run, written over the run the list cell `old` names when that is not among `borrowed`, the entries of a live record's side its staged copy names, and holds at least as many items, the counts of the items it no longer names given back; else placed anew, held once, the items it takes over cleared from the old run. The empty row is 0. */
+	#placeRowOver(borrowed: ReadonlySet<number>, old: number | undefined, cells: readonly number[]): number {
+		if (old !== undefined && old !== 0 && !borrowed.has(old >>> 2)) {
 			const at = old >>> 2;
 			const start = wordOf(at, this.format);
 			const len = this.words(at, 1)[start]!;
-			if (this.#countOf(at) === 1 && len >= cells.length) {
-				const run = this.#chunk(at, len + 1);
-				for (let n = 1; n <= len; n++) this.dropCell(run[start + n]!, false);
+			const run = this.#chunk(at, len + 1);
+			if (cells.length > 0 && len >= cells.length) {
+				for (let n = 1; n <= len; n++) {
+					const item = run[start + n]!;
+					if (!cells.includes(item) && !borrowed.has(item >>> 2)) this.dropCell(item, false);
+				}
 				run[start] = cells.length;
 				run.set(cells, start + 1);
 				return old;
 			}
+			for (let n = 1; n <= len; n++) if (cells.includes(run[start + n]!)) run[start + n] = 0;
 		}
 		if (cells.length === 0) return 0;
 		const run = this.run(cells.length);
@@ -2020,45 +2133,98 @@ export class Arena {
 		return builtCell(run.at);
 	}
 
-	/** The record at `at`, whose side word names `side` with the rows `old`, holds `rows`, each row new to it placed and held once. A side record of rows names the one it was written over. One held only by `at`, of the same fields, is written in place and the rows it no longer names dropped. One held only by `at`, of other fields, is written anew: the rows it keeps and the one under it move to the new one with their counts, the rows it no longer names are dropped, and its row cells are blanked and its `next` cleared, so its release frees only its own words and does not move the release count (`releaseCount`), whatever drops cross to native before it. Any other is written anew, holding once more each row it keeps and the one under it, and `at`'s count of the old given back. */
+	/** The record at `at`, whose side word names `side` with the rows `old`, holds `rows`, each row new to it placed and held once. A side record of rows names the one it was written over. One of the same fields is written in place and the rows it no longer names dropped. Any other is written anew: the rows it keeps and the one under it move to the new one with their counts, and the old one is given back with what is left in it (`#dropSide`); with nothing left, its release frees only its own words and does not move the release count (`releaseCount`). What a staged copy borrows of its live record's side is neither written over nor given back (`#borrowedBy`). */
 	#writeOver(at: number, side: number, old: SideRows | undefined, rows: EditableRows): void {
 		rows.next = old === undefined ? side : old.next;
 		if (old === undefined) {
 			if (holdsRows(rows)) this.#setSideWord(at, this.push(this.#rowWords(rows), 1));
 			return;
 		}
-		if (!holdsRows(rows)) {
-			if (rows.next !== 0) this.hold(rows.next);
-			this.#setSideWord(at, rows.next);
-			this.drop(side, this.format.held.side);
-			return;
-		}
-		const words = this.#rowWords(rows);
-		const was = rowCells(old);
-		const now = rowCells(rows);
-		const sameFields = words.length === this.#rowWords(old).length && old.sites.length === rows.sites.length && old.sites.every(([key], n) => rows.sites[n]![0] === key) && TRIVIA_SIDES.every((name) => (old[name] === undefined) === (rows[name] === undefined));
-		const heldOnce = this.#countOf(side) === 1;
-		if (sameFields && heldOnce) {
+		const borrowed = this.#borrowedBy(at);
+		const words = holdsRows(rows) ? this.#rowWords(rows) : undefined;
+		if (words !== undefined && !borrowed.has(side) && words.length === this.#rowWords(old).length && old.sites.length === rows.sites.length && old.sites.every(([key], n) => rows.sites[n]![0] === key) && TRIVIA_SIDES.every((name) => (old[name] === undefined) === (rows[name] === undefined))) {
 			this.#chunk(side, words.length).set(words, wordOf(side, this.format));
-			for (let n = 0; n < was.length; n++) if (was[n] !== now[n] && was[n] !== 0) this.drop(was[n]! >>> 2, this.format.held.run);
+			const was = rowCells(old);
+			const now = rowCells(rows);
+			for (let n = 0; n < was.length; n++) if (was[n] !== now[n]) this.#dropRow(was[n]!, borrowed);
 			return;
 		}
-		if (heldOnce) {
-			this.#setSideWord(at, this.push(words, 1));
-			const kept = new Set(now);
-			for (const cell of was) if (cell !== 0 && !kept.has(cell)) this.drop(cell >>> 2, this.format.held.run);
-			const blank = (cell: number | undefined): number | undefined => (cell === undefined ? undefined : 0);
-			const blanked = this.#rowWords({ next: 0, leading: blank(old.leading), trailing: blank(old.trailing), inner: blank(old.inner), sites: old.sites.map(([key]) => [key, 0] as const) });
-			this.#chunk(side, blanked.length).set(blanked, wordOf(side, this.format));
-			this.drop(side, this.format.held.side, false);
-			return;
-		}
-		const held = new Set(was);
-		for (const cell of now) if (cell !== 0 && held.has(cell)) this.hold(cell >>> 2);
-		if (rows.next !== 0) this.hold(rows.next);
-		this.#setSideWord(at, this.push(words, 1));
-		this.drop(side, this.format.held.side);
+		this.#setSideWord(at, words === undefined ? rows.next : this.push(words, 1));
+		this.#dropSide(side, this.#sideWordOf(at), borrowed);
 	}
+
+	#dropRow(cell: number, borrowed: ReadonlySet<number>): void {
+		if (cell === 0 || borrowed.has(cell >>> 2)) return;
+		if (borrowed.size > 0) this.#clearItems(cell, borrowed, this.#writeNow);
+		this.drop(cell >>> 2, this.format.held.run);
+	}
+
+	#dropSide(side: number, kept: number, borrowed: ReadonlySet<number>): void {
+		if (side === 0 || side === kept || borrowed.has(side)) return;
+		if (this.#clearIn(side, this.#sideRefs(kept, new Set(borrowed)), this.#writeNow)) this.drop(side, this.format.held.side, !this.#isCleared(side));
+	}
+
+	#isCleared(side: number): boolean {
+		const rows = decodeSideRows(this, side);
+		return rows !== undefined && rows.next === 0 && rowCells(rows).every((cell) => cell === 0);
+	}
+
+	#borrowedBy(at: number): ReadonlySet<number> {
+		const pair = this.#pairOf.size === 0 ? undefined : this.#pairOf.get(at);
+		return pair === undefined ? NO_REFS : this.#sideRefs(this.#sideWordOf(this.#pairs[pair]!.live!));
+	}
+
+	#sideRefs(side: number, into = new Set<number>()): Set<number> {
+		if (side === 0) return into;
+		into.add(side);
+		const rows = decodeSideRows(this, side);
+		if (rows === undefined) return into;
+		if (rows.next !== 0) into.add(rows.next);
+		for (const cell of rowCells(rows)) {
+			if (cell === 0) continue;
+			into.add(cell >>> 2);
+			const items = this.#rowCells(cell);
+			for (let n = 0; n < items.length; n++) if (items[n] !== 0) into.add(items[n]! >>> 2);
+		}
+		return into;
+	}
+
+	#clearIn(side: number, refs: ReadonlySet<number>, write: (words: WritableWords, at: number, value: number) => void): boolean {
+		if (refs.has(side)) return false;
+		const old = decodeSideRows(this, side);
+		if (old === undefined) return true;
+		const kept = (cell: number | undefined): number | undefined => {
+			if (cell === undefined || cell === 0) return cell;
+			if (refs.has(cell >>> 2)) return 0;
+			this.#clearItems(cell, refs, write);
+			return cell;
+		};
+		const words = this.#rowWords({ next: refs.has(old.next) ? 0 : old.next, leading: kept(old.leading), trailing: kept(old.trailing), inner: kept(old.inner), sites: old.sites.map(([key, cell]) => [key, kept(cell)!] as const) });
+		const held = this.#chunk(side, words.length);
+		const start = wordOf(side, this.format);
+		for (let n = 0; n < words.length; n++) if (held[start + n] !== words[n]) write(held, start + n, words[n]!);
+		return true;
+	}
+
+	#clearItems(cell: number, refs: ReadonlySet<number>, write: (words: WritableWords, at: number, value: number) => void): void {
+		const run = cell >>> 2;
+		const start = wordOf(run, this.format);
+		const items = this.#chunk(run, this.words(run, 1)[start]! + 1);
+		for (let n = start + 1; n <= start + items[start]!; n++) if (items[n] !== 0 && refs.has(items[n]! >>> 2)) write(items, n, 0);
+	}
+
+	#unshare(words: WritableWords, index: number, kept: number, write: (words: WritableWords, at: number, value: number) => void): void {
+		const side = words[index]!;
+		if (side !== 0 && (side === kept || !this.#clearIn(side, this.#sideRefs(kept), write))) write(words, index, 0);
+	}
+
+	readonly #writeNow = (words: WritableWords, at: number, value: number): void => {
+		words[at] = value;
+	};
+
+	readonly #noteWrite = (words: WritableWords, at: number, value: number): void => {
+		this.#unshared.push([words, at, value]);
+	};
 
 	/** The words of a side record of rows: its mask, then `next`, its own sides' rows and its sites, a count then each key and row, where present. */
 	#rowWords(rows: SideRows): number[] {
@@ -2285,6 +2451,29 @@ export class Arena {
 		return { words: this.#words.chunks.map((chunk, n) => chunk.subarray(0, this.#words.written(n))) };
 	}
 
+	census(): ArenaCensus {
+		this.#crossReleases();
+		const saturated = this.format.countSaturated;
+		let [entries, counts, textRefs, poolEntries, holds] = [0, 0, 0, 0, 0];
+		this.#words.chunks.forEach((_, chunk) => {
+			if (!this.#words.has(chunk)) return;
+			for (const byte of this.#tables[chunk]!.counts) {
+				if ((byte & saturated) === 0) continue;
+				entries++;
+				counts += byte & saturated;
+			}
+		});
+		this.#refs.chunks.forEach((_, chunk) => {
+			if (this.#refs.has(chunk)) textRefs += this.#cells[chunk]![LIVE_WORD]!;
+		});
+		this.#bytes.chunks.forEach((_, chunk) => {
+			if (!this.#bytes.has(chunk)) return;
+			poolEntries += this.#cells[chunk]![LIVE_WORD]!;
+			for (const slot of this.#holds[chunk]!) if ((slot & SLOT_SATURATED) !== 0) holds += (slot & SLOT_SATURATED) - 1;
+		});
+		return { entries, counts, textRefs, poolEntries, holds };
+	}
+
 	#view(at: number, kind: number, words: WritableWords, cache: RecordHandle['$cache'], link: Link | null, word: number, item: number): object {
 		const position: RecordPosition & Pick<RecordHandle, '$words' | '$cache'> = { $type: kind, $tree: this.tree, $at: at, $_layout: undefined, $words: words, $cache: cache, $link: link, $cellWord: word, $item: item };
 		return keepExemplar(this.#exemplars, this.#wrap(position, this.tree) as object);
@@ -2369,20 +2558,34 @@ export class Arena {
 	#writeCarried(record: BuiltDraft, kind: number): void {
 		const copies: RecordCopy[] = [];
 		const { layout, rows } = record.copyOf === undefined ? { layout: 0, rows: editableRows(undefined) } : this.#carriedSides(record, record.copyOf, kind);
-		this.#copyRows(rows, copies, record.keeps);
-		for (const { key, cells } of record.placedSides ?? []) setRowAt(rows, key, this.#rowCopy(cells, copies));
+		if (record.live === undefined) this.#copyRows(rows, copies, record.keeps);
+		else if (record.placedSides === undefined && this.#keepLiveSide(record, layout, rows)) return;
+		const movable = record.live === undefined || record.placedSides === undefined ? undefined : this.#movableRows(record.live, rows);
+		for (const { key, cells, row } of record.placedSides ?? []) setRowAt(rows, key, row !== undefined && movable?.delete(row) === true ? row : this.#rowCopy(cells, copies));
 		this.#placeSides(record, layout, rows);
 		this.#fillCopies(copies);
+	}
+
+	#movableRows(live: number, rows: EditableRows): Set<number> {
+		const held = decodeSideRows(this, this.#sideWordOf(live));
+		const kept = new Set(rowCells(rows));
+		return new Set(held === undefined ? [] : rowCells(held).filter((cell) => cell !== 0 && !kept.has(cell)));
+	}
+
+	#keepLiveSide({ data, base, live }: BuiltDraft, layout: number, rows: EditableRows): boolean {
+		const side = this.#sideWordOf(live!);
+		if (data[base + 1] !== sideUnderRows(this, side)) return false;
+		const sites = decodeSideRows(this, side)?.sites ?? [];
+		if (rows.sites.length !== sites.length || rows.sites.some(([key, cell], n) => key !== sites[n]![0] || cell !== sites[n]![1])) return false;
+		data[base] = (data[base]! | layout) >>> 0;
+		data[base + 1] = side;
+		return true;
 	}
 
 	#carriedSides(record: BuiltDraft, from: number, kind: number): RecordSides {
 		const sides = this.#sidesAt(from);
 		if (sides.rows.sites.length > 0) sides.rows.sites = this.#carriedSites(record, from, kind, sides.rows.sites);
 		return sides;
-	}
-
-	#holdRows(rows: EditableRows): void {
-		for (const cell of rowCells(rows)) if (cell !== 0) this.hold(cell >>> 2);
 	}
 
 	#sidesAt(at: number): RecordSides {
@@ -2468,7 +2671,7 @@ export class Arena {
 		const side = before === 0 ? NO_BUILT_SIDE : decodeBuiltSide(this.words(before, 1), wordOf(before, this.format), this.format);
 		if (side.delimiter === delimiter && side.separator === separator) return;
 		record.data[at] = this.#sideOf({ ...side, delimiter, separator });
-		if (before !== 0) this.drop(before, this.format.held.side);
+		if (before !== 0 && (record.live === undefined || before !== sideUnderRows(this, this.#sideWordOf(record.live)))) this.drop(before, this.format.held.side);
 	}
 
 	/** The rows of the sites of a record a read left, by key in key order: `own`, those its record holds, with the row each range of `replaced`, the ranges of its read's list that name the record, holds for a site in place of its own. */
@@ -2616,6 +2819,8 @@ export class Arena {
 	replaceRoot({ start }: OwnerRoute, made: RecordHandle): void {
 		const { at } = start;
 		const next = this.#ownStart(made, made.$link as RouteRoot);
+		const pair = this.#pairOf.get(made.$at);
+		if (pair !== undefined && this.#pairs[pair]!.live === at) return this.#prepare(start, (this.#pairs[pair]!.start = next));
 		this.#replaceStart(start, next);
 		noteChange(next);
 		if (start.layout !== undefined) start.layout.at = undefined;
@@ -2625,6 +2830,20 @@ export class Arena {
 		this.#leafHolder = undefined;
 	}
 
+	#prepare(start: RouteRoot, next: RouteRoot): void {
+		start.owner ??= { start, follow: this.#follows, refusal: undefined };
+		this.#settleSurvivors(next);
+		const left = this.#left;
+		for (let n = 0; n < left.length; n += 3) {
+			const [words, at] = this.#cellOf(left[n]!, left[n + 1]!, left[n + 2]!);
+			this.#leftWords.push(words);
+			this.#leftAt.push(at);
+		}
+		for (const { data, base, words: width, live } of this.#pairs) this.#unshare(this.#chunk(live!, width), wordOf(live!, this.format) + 1, data[base + 1]!, this.#noteWrite);
+		this.#reserve(this.#pairs.length);
+		this.#prepared = { start, next };
+	}
+
 	updating<T>({ start }: OwnerRoute, build: () => T): T {
 		this.#crossReleases();
 		const unread = this.#unread;
@@ -2632,12 +2851,195 @@ export class Arena {
 		this.#updated = start;
 		try {
 			const made = this.scope(build);
+			if (this.#prepared !== undefined) this.#commit(this.#prepared);
 			this.#crossReleases();
 			return made;
 		} finally {
 			this.#unread = unread;
 			this.#updated = undefined;
+			this.#forgetPairs(0, 0, 0);
 		}
+	}
+
+	#commit({ start, next }: Prepared): void {
+		const left = this.#leftWords;
+		for (let n = 0; n < left.length; n++) left[n]![this.#leftAt[n]!] = 0;
+		for (const [words, at, value] of this.#unshared) words[at] = value;
+		for (const record of this.#pairs) this.#commitPair(record);
+		this.#replaceStart(start, next);
+		noteChange(next);
+		if (start.layout !== undefined) start.layout.at = undefined;
+		for (const { at } of this.#pairs) this.release(at);
+		this.#releaseCount++;
+		this.#leafHolder = undefined;
+	}
+
+	#commitPair({ data, base, words: width, live, start }: BuiltDraft): void {
+		const into = this.#chunk(live!, width);
+		const to = wordOf(live!, this.format);
+		const places = this.placesOf(headerKind(data[base]!, this.format));
+		for (const place of places) {
+			if (!isCellPlace(place)) continue;
+			const word = place[0];
+			const cell = data[base + word]!;
+			if (cell === into[to + word]) into[to + word] = 0;
+			else if (place[1]) this.#commitRun(cell, into[to + word]!);
+		}
+		for (let n = 0; n < width; n++) {
+			const held = into[to + n]!;
+			into[to + n] = data[base + n]!;
+			data[base + n] = held;
+		}
+		for (const place of places) {
+			if (!isCellPlace(place) || !place[1] || !this.#sameLength(data[base + place[0]]!, into[to + place[0]]!)) continue;
+			const run = into[to + place[0]]!;
+			into[to + place[0]] = data[base + place[0]]!;
+			data[base + place[0]] = run;
+		}
+		if (start === undefined) return;
+		start.at = live!;
+		start.allocation = this.#allocations[chunkOf(live!, this.format)]!;
+	}
+
+	#commitRun(cell: number, was: number): void {
+		if (cell === 0 || was === 0) return;
+		const length = this.#runLength(cell);
+		const wasLength = this.#runLength(was);
+		const items = this.#chunk(cell >>> 2, length + 1);
+		const held = this.#chunk(was >>> 2, wasLength + 1);
+		const at = wordOf(cell >>> 2, this.format) + 1;
+		const from = wordOf(was >>> 2, this.format) + 1;
+		if (length !== wasLength) {
+			for (let n = 0; n < length && n < wasLength; n++) if (items[at + n] === held[from + n]) held[from + n] = 0;
+			return;
+		}
+		for (let n = 0; n < length; n++) {
+			const item = items[at + n]!;
+			const displaced = held[from + n]!;
+			held[from + n] = item;
+			items[at + n] = item === displaced ? 0 : displaced;
+		}
+	}
+
+	#runLength(cell: number): number {
+		if (cell === 0) return 0;
+		const run = cell >>> 2;
+		return this.#chunk(run, 1)[wordOf(run, this.format)]!;
+	}
+
+	#sameLength(one: number, other: number): boolean {
+		return one !== 0 && other !== 0 && this.#runLength(one) === this.#runLength(other);
+	}
+
+	#settleSurvivors(top: Link): void {
+		if (this.#survivors.length === 0) return;
+		const under = new Set<number>();
+		const leaving = (link: Link | null): void => {
+			for (let step = link; step !== null && !under.has(step.at); step = step.link) under.add(step.at);
+		};
+		this.#leftLinks.forEach(leaving);
+		const claims = Map.groupBy(this.#survivors, ({ node }) => node.$at);
+		for (const [at, placed] of claims) {
+			const { $link: link, $cellWord: word = NO_STEP, $item: item = -1 } = placed[0]!.node;
+			const holder = link!.at;
+			const away = this.#leaves(holder, word, item) || under.has(at);
+			const stands = placed.find(({ place }) => place.at === at);
+			if (stands !== undefined) {
+				if (away) this.#copyInto(stands.place, at);
+				continue;
+			}
+			if (away || !this.#stagedWithout(holder, word, item, at)) continue;
+			const first = placed.reduce((one, other) => (precedes(other.place, one.place, top, this.format) ? other : one));
+			const [cells, cellAt] = this.#cellOf(first.place.link!.at, first.place.word, first.place.item);
+			const copy = cells[cellAt]!;
+			cells[cellAt] = builtCell(at, copy & 3);
+			this.drop(copy >>> 2, this.format.held.record);
+			this.#leave(link!, word, item);
+			leaving(link!);
+		}
+	}
+
+	#leaves(holder: number, word: number, item: number): boolean {
+		const left = this.#left;
+		for (let n = 0; n < left.length; n += 3) if (left[n] === holder && left[n + 1] === word && left[n + 2] === item) return true;
+		return false;
+	}
+
+	#stagedWithout(holder: number, word: number, item: number, at: number): boolean {
+		const staged = this.#pairs.find(({ live }) => live === holder);
+		if (staged === undefined) return false;
+		if (this.#cellPlace(this.kindAt(staged.at), word)[1]) {
+			const list = this.words(staged.at, word + 1)[wordOf(staged.at, this.format) + word]!;
+			if (list === 0 || decodeListCell(this, list).len <= item) return true;
+		}
+		const [cells, cellAt] = this.#cellOf(staged.at, word, item);
+		return cells[cellAt]! >>> 2 !== at;
+	}
+
+	#copyInto(place: RouteRoot, at: number): void {
+		const [cells, cellAt] = this.#cellOf(place.link!.at, place.word, place.item);
+		cells[cellAt] = builtCell(this.placeCopy(at), cells[cellAt]! & 3);
+	}
+
+	#unborrow(minted: number, pairs: number, left: number, survivors: number): void {
+		const moved = new Set<number>();
+		for (let n = 0; n < this.#left.length; n += 3) {
+			const [words, at] = this.#cellOf(this.#left[n]!, this.#left[n + 1]!, this.#left[n + 2]!);
+			moved.add(words[at]! >>> 2);
+		}
+		for (let n = this.#mintedCount - 1; n >= minted; n--) {
+			const at = this.#minted[n]!;
+			if (!this.#current(at, this.#mintedWords[n]!)) continue;
+			const pair = this.#pairOf.get(at);
+			this.#unborrowCells(at, pair === undefined ? undefined : this.#pairs[pair]!.live, moved);
+		}
+		this.#forgetPairs(pairs, left, survivors);
+	}
+
+	#unborrowCells(at: number, live: number | undefined, moved: ReadonlySet<number>): void {
+		const kind = this.kindAt(at);
+		const width = this.#widthOf(kind);
+		const words = this.#chunk(at, width);
+		const start = wordOf(at, this.format);
+		const was = live === undefined ? undefined : this.#chunk(live, width);
+		const from = live === undefined ? 0 : wordOf(live, this.format);
+		for (const place of this.placesOf(kind)) {
+			if (!isCellPlace(place)) continue;
+			const word = place[0];
+			const cell = words[start + word]!;
+			const held = was === undefined ? 0 : was[from + word]!;
+			if (cell === 0) continue;
+			if (cell === held || moved.has(cell >>> 2)) words[start + word] = 0;
+			else if (place[1]) this.#unborrowItems(cell, held, moved);
+		}
+		if (was !== undefined) this.#unshare(words, start + 1, was[from + 1]!, this.#writeNow);
+	}
+
+	#unborrowItems(cell: number, held: number, moved: ReadonlySet<number>): void {
+		const length = this.#runLength(cell);
+		const heldLength = this.#runLength(held);
+		const items = this.#chunk(cell >>> 2, length + 1);
+		const at = wordOf(cell >>> 2, this.format) + 1;
+		const was = held === 0 ? undefined : this.#chunk(held >>> 2, heldLength + 1);
+		const from = held === 0 ? 0 : wordOf(held >>> 2, this.format) + 1;
+		for (let n = 0; n < length; n++) {
+			const item = items[at + n]!;
+			if (item !== 0 && (moved.has(item >>> 2) || (was !== undefined && n < heldLength && item === was[from + n]))) items[at + n] = 0;
+		}
+	}
+
+	#forgetPairs(pairs: number, left: number, survivors: number): void {
+		for (let n = pairs; n < this.#pairs.length; n++) this.#pairOf.delete(this.#pairs[n]!.at);
+		this.#pairs.length = pairs;
+		this.#pairSites.length = pairs * 3;
+		this.#pairLinks.length = pairs;
+		this.#left.length = left;
+		this.#leftLinks.length = left / 3;
+		this.#survivors.length = survivors;
+		this.#leftWords.length = 0;
+		this.#unshared.length = 0;
+		this.#leftAt.length = 0;
+		this.#prepared = undefined;
 	}
 
 	editing<T>(receiver: object, build: () => T): T {
@@ -3073,6 +3475,7 @@ interface KeptEntry {
 	readonly counted: boolean;
 	readonly taken?: RecordHandle;
 	readonly claimed?: RecordHandle | undefined;
+	readonly paired?: RecordHandle;
 }
 
 interface KeptRecord {
@@ -3250,7 +3653,7 @@ function cellOf(arena: Arena, value: unknown, record: BuiltDraft, word: number, 
 		arena.refuseOtherLanguage(value);
 		return builtCell(arena.textRef(value.$type, value[LEAF_TEXT]));
 	}
-	if (ref === undefined && typeof value === 'object') return isRecordPosition(value) ? keptCell(arena, value) : parsedCell(arena, value, record, word, item);
+	if (ref === undefined && typeof value === 'object') return isRecordPosition(value) ? builtCell(arena.placeKept(value, record, word, item)) : parsedCell(arena, value, record, word, item);
 	if (ref === undefined) throw new Error(`a built record holds only nodes its own engine built, not ${foreignValue(value)}`);
 	if (ref.at !== undefined) return builtCell(arena.place(value as RecordHandle, record, word, item));
 	const leaf = value as LeafHandle;
@@ -3267,11 +3670,6 @@ export function storeCount(data: WritableWords, at: number, value: unknown): voi
 /** Sets the presence bits `mask` of the word at `at` of a fresh record. */
 export function storeFlag(data: WritableWords, at: number, mask: number): void {
 	data[at] = (data[at]! | mask) >>> 0;
-}
-
-function keptCell(arena: Arena, { $at: at }: RecordPosition): number {
-	arena.hold(at);
-	return builtCell(at);
 }
 
 /**
@@ -3361,13 +3759,13 @@ export function patchCell(arena: Arena, record: BuiltDraft, word: number, value:
 	const replaced = record.data[record.base + word]!;
 	storeCell(arena, record, word, value);
 	(record.patched ??= []).push([word, value]);
-	arena.dropCell(replaced, false);
+	if (record.live === undefined) arena.dropCell(replaced, false);
 }
 
 export function patchList(arena: Arena, record: BuiltDraft, word: number, items: readonly unknown[]): void {
 	const kept = record.keeps ? undefined : record.kept?.[word];
 	if (Array.isArray(kept) && kept.length === items.length && items.every((item, n) => item === kept[n])) return;
-	arena.dropCell(record.data[record.base + word]!, true);
+	if (record.live === undefined) arena.dropCell(record.data[record.base + word]!, true);
 	record.data[record.base + word] = 0;
 	(record.patched ??= []).push([word, items]);
 	storeList(arena, record, word, items);

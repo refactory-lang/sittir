@@ -65,6 +65,14 @@ describe.each(['object', 'arena'] as const)('a keyword beside an edited item kee
 			expect(String(next.$with.elements(named(other, 'Y'), second, named(x, 'Z'), first))).toBe('(Y<u8>, i32 /* j */, Z<u8>, i32 /* i */)');
 		});
 
+		it.runIf(made === 'built')('when the item an edit was made from was changed in the meantime', async () => {
+			const root = await open();
+			const y = named(tupleOf(root).elements()[2], 'Y');
+			updateDraft(root, (draft: any, build: any) => void (draft.statements[0].value.elements[2].type = build.identifier('X')));
+			const tuple = tupleOf(root);
+			expect(String(tuple.$with.elements(y, tuple.elements()[3]))).toBe('(Y<u8>, i32 /* j */)');
+		});
+
 		it('when a draft edits items and moves them', async () => {
 			const root = await open();
 			const move = (draft: any, build: any): void => {

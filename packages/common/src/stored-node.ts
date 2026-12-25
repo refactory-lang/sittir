@@ -178,8 +178,8 @@ export class AccessorNode extends StoredNode {
 	}
 }
 
-function bare({ $type, $tree, $at }: RecordPosition): RecordPosition & { readonly [SOURCE]: Source } {
-	return { $type, $tree, $at, $_layout: undefined, [SOURCE]: Source.Factory };
+function bare({ $type, $tree, $at, $link, $cellWord, $item }: RecordPosition): RecordPosition & { readonly [SOURCE]: Source } {
+	return { $type, $tree, $at, $_layout: undefined, $link, $cellWord, $item, [SOURCE]: Source.Factory };
 }
 
 function recordNodeOf(position: RecordPosition, arena: Arena, node?: AnyUntypedNode): StoredNode {

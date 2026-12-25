@@ -36,6 +36,8 @@ export interface RouteRoot extends Link {
 	link: Link | null;
 	word: number;
 	item: number;
+	at: number;
+	allocation: number;
 	root: RouteRoot;
 	owner?: TreeOwner<RouteRoot> | undefined;
 	layout?: { at?: NodeCoordinate | undefined } | undefined;

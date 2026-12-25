@@ -416,6 +416,7 @@ export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstan
 };
 
 const builderBytes = new WeakMap<object, (least: number) => ArenaChunk<Uint8Array>>();
+const releaseRoom = new WeakMap<object, (releases: number) => void>();
 
 /**
  * A new engine of `native`, as {@link NativeEngineLike}: its module's tree functions as they are, and its engine
@@ -473,6 +474,15 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 		crossing = true;
 		queueMicrotask(crossAtTheEnd);
 	};
+	const reserve = (count: number): void => {
+		const needed = released + 2 * count;
+		if (needed <= releases.length) return;
+		let length = releases.length;
+		while (length < needed) length *= 2;
+		const grown = new Float64Array(length);
+		grown.set(releases.subarray(0, released));
+		releases = grown;
+	};
 	const engine: Record<string, unknown> = {
 		handle,
 		buildProfile: instance.buildProfile,
@@ -512,6 +522,7 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 				return call(handle, ...args);
 			});
 	}
+	if (arenaRelease !== undefined) releaseRoom.set(engine, reserve);
 	if (arenaBytes !== undefined)
 		builderBytes.set(engine, (least) => {
 			settled();
@@ -902,9 +913,11 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
 	const { arenaWords, arenaTextRefs, arenaCopy, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator } = engine;
 	const arenaBytes = builderBytes.get(engine);
+	const reserve = releaseRoom.get(engine);
 	if (
 		holdSaturated === undefined ||
 		arenaRelease === undefined ||
+		reserve === undefined ||
 		crossReleases === undefined ||
 		crossKeepingFailure === undefined ||
 		onFreed === undefined ||
@@ -938,6 +951,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			copy: (batch) => arenaCopy.call(engine, batch),
 			bump: (at) => holdSaturated.call(engine, at),
 			release: (at, held) => arenaRelease.call(engine, at, held),
+			reserve,
 			cross: () => crossReleases.call(engine),
 			crossKeepingFailure: () => crossKeepingFailure.call(engine),
 			onFreed: (freed) => onFreed.call(engine, freed),

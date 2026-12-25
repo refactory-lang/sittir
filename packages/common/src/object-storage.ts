@@ -40,6 +40,7 @@ import {
 	CopyTokens,
 	forEachReadObject,
 	isStorageKey,
+	keepName,
 	mapSideEntries,
 	mapUnitSides,
 	PLAIN_KINDS,
@@ -530,6 +531,7 @@ export class ObjectStorage {
 		if (!isBuilt(from)) for (const key of GIVEN_BY_READ) if (made[key] !== undefined) made[key] = undefined;
 		made[SOURCE] = Source.Factory;
 		carryPlace(source, made, tokens);
+		if (survives) keepName(made, from);
 		if (tokens !== undefined) for (const key in from) if (isStorageKey(key) && !changes.some((change) => change.key === key)) made[key] = this.#ownCopy(from[key], tokens);
 		for (const { key, value } of changes) {
 			const held = from[key];

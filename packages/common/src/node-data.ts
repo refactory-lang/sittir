@@ -584,6 +584,11 @@ export function nameEdit(made: object, source: object): void {
 	editNames.set(made, known ?? nameOfSource(source));
 }
 
+export function keepName(made: object, from: object): void {
+	const name = builtNames.get(from);
+	if (name !== undefined) builtNames.set(made, name);
+}
+
 function nameOfSource(source: object): EditName {
 	const arena = arenaOf(source);
 	const cell = arena === undefined ? undefined : cellOf(source, arena);

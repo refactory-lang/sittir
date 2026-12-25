@@ -466,11 +466,12 @@ describe('record construction', () => {
 		expect(cell).toMatchObject({ form: 'leaf', kind });
 		const { text: holderText } = cell as { readonly text: number };
 		expect([text === holderText, arena.textOf(text)]).toEqual([false, arena.textOf(holderText)]);
-		const { run, len } = decodeListCell(arena, decodeSideRows(arena, arena.words(holder, 2)[wordOf(holder, arena.format) + 1]!)!.leading!);
+		const row = decodeSideRows(arena, arena.words(holder, 2)[wordOf(holder, arena.format) + 1]!)!.leading!;
+		const { run, len } = decodeListCell(arena, row);
 		const words = arena.words(run, len);
 		const own = Array.from({ length: len }, (_, item) => words[wordOf(run, arena.format) + item]!);
 		expect(own.map((word) => decodeCell(arena, word))).toMatchObject([{ form: 'child' }]);
-		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), cells: own }]);
+		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), cells: own, row }]);
 	});
 
 	it("passes the route of a read record's own leaf, which its coordinate names by the record alone", async () => {
