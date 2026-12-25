@@ -1282,7 +1282,7 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [
 			['typeParameters', 'FunctionDefinition.typeParameters', 'a built TypeParams', [275, 277, 278]],
 			['parameters', 'FunctionDefinition.parameters', 'a built Parameters', [171, 197, 199]],
-			['returnType', 'FunctionDefinition.returnType', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]
+			['returnType', 'FunctionDefinition.returnType', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
 	},
@@ -1366,7 +1366,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [
 			['typeParameters', 'TypeAliasStatement.typeParameters', 'a built TypeParams', [275, 277, 278]],
-			['value', 'TypeAliasStatement.value', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]
+			['value', 'TypeAliasStatement.value', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]]
 		],
 		config: ['name', 'typeParameters', 'value']
 	},
@@ -1681,7 +1681,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'TypedDefaultParameter.type', 'a built Type', [230]],
 			['_default', 'TypedDefaultParameter.default', 'a built Expression', [209]]
 		],
-		hoisted: [['type', 'TypedDefaultParameter.type', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]],
+		hoisted: [['type', 'TypedDefaultParameter.type', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]]],
 		folds: [['_default', 'typed_default_parameter.default', 218, ['lambda']]],
 		config: ['name', 'type', 'default']
 	},
@@ -1942,7 +1942,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'TypedParameter.name', 'buildIdentifier(\u2026)', [1, 205, 206]],
 			['_type', 'TypedParameter.type', 'a built Type', [230]]
 		],
-		hoisted: [['type', 'TypedParameter.type', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]],
+		hoisted: [['type', 'TypedParameter.type', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]]],
 		folds: [['_name', 'typed_parameter.name', 205, ['list_splat_pattern']]],
 		config: ['name', 'type']
 	},
@@ -2013,8 +2013,8 @@ export const structure: StructureTable = Object.freeze({
 			['_constraint', 'ConstrainedType.constraint', 'a built Type', [230]]
 		],
 		hoisted: [
-			['baseType', 'ConstrainedType.baseType', 'a built Type', [230, 231, 232, 233, 234, 235, 324]],
-			['constraint', 'ConstrainedType.constraint', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]
+			['baseType', 'ConstrainedType.baseType', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]],
+			['constraint', 'ConstrainedType.constraint', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]]
 		],
 		config: ['baseType', 'constraint']
 	},
@@ -2584,7 +2584,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'AssignmentUninitialized.name', 'a built Pattern / BareTuplePattern', [200, 222]],
 			['_type', 'AssignmentUninitialized.type', 'a built Type', [230]]
 		],
-		hoisted: [['type', 'AssignmentUninitialized.type', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]],
+		hoisted: [['type', 'AssignmentUninitialized.type', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]]],
 		folds: [
 			['_name', 'assignment_uninitialized.name', 205, ['list_splat_pattern']],
 			['_name', 'assignment_uninitialized.name', 222, ['pattern_list']]
@@ -2613,7 +2613,7 @@ export const structure: StructureTable = Object.freeze({
 				[186, 209, 222, 224]
 			]
 		],
-		hoisted: [['type', 'AssignmentTyped.type', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]],
+		hoisted: [['type', 'AssignmentTyped.type', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]]],
 		folds: [
 			['_name', 'assignment_typed.name', 205, ['list_splat_pattern']],
 			['_name', 'assignment_typed.name', 222, ['pattern_list']],
@@ -2740,7 +2740,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'TypeParamTypeVar.name', 'buildIdentifier(\u2026)', [1]],
 			['_bounds', 'TypeParamTypeVar.bounds', 'a built Type', [230]]
 		],
-		hoisted: [['bounds', 'TypeParamTypeVar.bounds', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]],
+		hoisted: [['bounds', 'TypeParamTypeVar.bounds', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]]],
 		config: ['name', 'bounds']
 	},
 	322: {
@@ -2793,7 +2793,7 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [
 			['typeParameters', 'ConstructorDeclaration.typeParameters', 'a built TypeParams', [275, 277, 278]],
 			['parameters', 'ConstructorDeclaration.parameters', 'a built Parameters', [171, 197, 199]],
-			['returnType', 'ConstructorDeclaration.returnType', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]
+			['returnType', 'ConstructorDeclaration.returnType', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]]
 		],
 		config: ['async', 'typeParameters', 'parameters', 'returnType', 'body']
 	},
@@ -2909,7 +2909,7 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [
 			['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParams', [275, 277, 278]],
 			['parameters', 'MethodDeclaration.parameters', 'a built Parameters', [171, 197, 199]],
-			['returnType', 'MethodDeclaration.returnType', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]
+			['returnType', 'MethodDeclaration.returnType', 'a built Type', [210, 230, 231, 232, 233, 234, 235, 324]]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
 	}

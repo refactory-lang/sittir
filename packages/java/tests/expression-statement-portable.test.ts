@@ -12,15 +12,19 @@ const engines = {
 
 describe.each(Object.entries(engines))('an expression statement in %s storage', (_, engine) => {
 	it.each([
-		['foo();', 'expression.call', '{ foo(); }'],
-		['x = 1;', 'expression.assignment', 'statement.block.statements takes no expression.assignment'],
-		['i++;', 'expression.update', 'statement.block.statements takes no expression.update.increment']
-	])('%s reads as its expression, and its block builds back or refuses it', async (statement, path, rebuilt) => {
+		['foo();', 'expression.call'],
+		['new Foo();', 'expression.call.construct'],
+		['x = 1;', 'expression.assignment'],
+		['x += 1;', 'expression.assignment.compound.add'],
+		['i++;', 'expression.update.increment'],
+		['--i;', 'expression.update.decrement']
+	])('%s reads as its expression, and both the block and the expression alone build back', async (statement, path) => {
 		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`class C { void f() { ${statement} } }`);
 		const block = [...parsed.$query().$descendants.ofType(engine.kinds.Block)][0]!;
 		const read = runtime.read(block) as { readonly statements: readonly { readonly $path: string }[] };
-		expect(read.statements[0]!.$path.startsWith(path)).toBe(true);
-		expect(withoutSpace(runtime.rebuilt(read))).toBe(withoutSpace(rebuilt));
+		expect(read.statements.map(({ $path }) => $path)).toEqual([path]);
+		expect(withoutSpace(runtime.rebuilt(read))).toBe(withoutSpace(`{ ${statement} }`));
+		expect(withoutSpace(runtime.rebuilt(read.statements[0]!))).toBe(withoutSpace(statement.slice(0, -1)));
 	});
 });

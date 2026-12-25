@@ -42,6 +42,7 @@ export interface ProjectionEmitInput {
 	readonly tokens: Readonly<Record<number, readonly string[]>>;
 	readonly readOnly: Readonly<Record<number, readonly { readonly facet: string; readonly slots: readonly string[]; readonly spellings?: Readonly<Record<string, string>> }[]>>;
 	readonly meaning: Readonly<Record<number, readonly string[]>>;
+	readonly admitsOnlyWhitespace: readonly number[];
 	readonly folds: Readonly<Record<number, readonly number[]>>;
 	readonly slots: NonNullable<PortableBuildTable['slots']>;
 	readonly contentTokens: Readonly<Record<number, { readonly facet: string; readonly reads: number }>>;

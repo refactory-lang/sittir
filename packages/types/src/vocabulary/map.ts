@@ -35,6 +35,7 @@ export interface TextPaths {
 		readonly 'clause.import.wildcard': string;
 		readonly 'expression.meta': string;
 		readonly identifier: string;
+		readonly 'modifier.extern': string;
 		readonly 'modifier.visibility': string;
 		readonly 'modifier.visibility.private': string;
 		readonly 'modifier.visibility.protected': string;

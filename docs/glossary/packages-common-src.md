@@ -845,11 +845,15 @@ The shared portable guard of a vocabulary path. It refuses a value without a kin
 
 ### `packages/common/src/portable/classify.ts::readsAs`
 
-Whether a node or a bare kind id reads as a vocabulary path by one language's rows. Its kind (a node's `$type`, or the id itself) must be among the ids the rows' table gives the path (`portablePathOf`); an exact path then holds by the kind alone, and otherwise the value's reading (`classifierOf`) must carry every fact of the path or of one of the row's `targets` (`portableRowHasFacts`). The one test the shared guards (`guardOf`), a language's guards (`languageGuardOf`) and a query's `ofType` by a portable kind (`query.ts::ofTypeSteps`) run once they hold the rows.
+Whether a node, a bare kind id or a text reads as a vocabulary path by one language's rows. Its kind (a node's `$type`, or the id itself) must be among the ids the rows' table gives the path (`portablePathOf`); an exact path then holds by the kind alone, and otherwise the value's reading (`classifierOf`) must carry every fact of the path or of one of the row's `targets` (`portableRowHasFacts`). A text holds in one of two ways: a kind of that fixed text reads as the path, a kind whose meaning is a value excepted, or the table's `texts` name a path at or beneath it, for the text of a node with slots (python's `str` in an annotation). The one test the shared guards (`guardOf`), a language's guards (`languageGuardOf`) and a query's `ofType` by a portable kind (`query.ts::ofTypeSteps`) run once they hold the rows.
 
 ### `packages/common/src/portable/classify.ts::portablePathOf`
 
 The ids and exactness a bound grammar's rows give a vocabulary path, or `undefined` when the grammar reads nothing at or under it. It reads the table's own keys only, so a path a caller supplies (a query's portable kind) cannot reach a prototype member such as `constructor`.
+
+### `packages/common/src/utils.ts::taggedContent`
+
+Gives a plain object the kind it is a config of. The coercer calls it for the content of a kind whose content slot holds one kind only: an object without a `$type`, given by itself or under the slot's key, becomes a config of that kind. A node, an array, a text and an object that states its `$type` come back as they are.
 
 ### `packages/common/src/portable/language-guard.ts::registerPortableRows`
 
@@ -869,7 +873,7 @@ The `Ids` of every query view a bound grammar's parsed nodes return (`View<T, Id
 
 ### `packages/common/src/portable/language-guard.ts::languageGuardOf`
 
-The guard of a vocabulary path in one language's view. A bare kind id reads through the rows recorded for the language's `load` (`rowsByLoad`) by `readsAs`. If no engine of the language, or of a copy sharing its `load`, has loaded them yet, it throws, naming the language and asking for an engine first: answering false there would read as a classification. A node must carry a kind and pass the language check (`ofLanguage`, the `inLanguage` check `portableGuardsOf` builds once per view, the same one the language's kind test makes), and its engine must carry portable rows; it then reads by those rows. A node of another language, or one no engine stamped, answers false.
+The guard of a vocabulary path in one language's view. A bare kind id or a text reads through the rows recorded for the language's `load` (`rowsByLoad`) by `readsAs`. If no engine of the language, or of a copy sharing its `load`, has loaded them yet, it throws, naming the language and asking for an engine first: answering false there would read as a classification. A node must carry a kind and pass the language check (`ofLanguage`, the `inLanguage` check `portableGuardsOf` builds once per view, the same one the language's kind test makes), and its engine must carry portable rows; it then reads by those rows. A node of another language, or one no engine stamped, answers false.
 
 ### `packages/common/src/node-data.ts::indexOf`
 
@@ -1883,6 +1887,22 @@ The decimal parts `decimalSpelling` writes, typed from the parts object and whet
 
 Spells a number in a builder's decimal parts, scientific or not, or returns `undefined` when the parts can't spell it; each caller throws its own message. No part spells a sign, so negative zero is one it can't spell: its digits would write it as `0` and lose the sign. The generated build spells a float through it.
 
+### `packages/common/src/number.ts::NumberBase`
+
+How `numberText` writes a value: a base of an integer literal, `float` for a decimal float and `hex-float` for a hexadecimal one.
+
+### `packages/common/src/number.ts::IntegerBase`
+
+The bases an integer literal is written in: the `NumberBase` values that are no float's.
+
+### `packages/common/src/number.ts::hexFloatSpelling`
+
+Spells a finite number of zero or more as the digits of a hexadecimal float, without its prefix: the double's own leading bit, its fraction in base sixteen with no trailing zeros, and its power of two. It reads back as the same number (`hexFloatValue`).
+
+### `packages/common/src/number.ts::hexFloatValue`
+
+The number a hexadecimal float's text reads as (`0x1.8p3` is 12), rounded once to the nearest double with a tie to even, as a compiler rounds the literal. It is `undefined` when the text is not one or its value lies past the largest double; a value too small for a double reads as zero. The significand is taken as one integer, so digits past a double's precision still count toward the rounding. Its caller takes the digit separators out first.
+
 ### `packages/common/src/stored-slot.ts::storedSlotRead`
 
 The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else what an object node stores under `storage`, hydrated as its accessor hydrates it (`objectSlot`, `objectSlots`), and `undefined` when it stores none. A slot keeps what its first read hydrates, so this read and the accessor must hydrate alike: a parsed node's stored children are native data until one of them wraps them. A parsed object node (one that holds its read tree) has no native read, so it is not looked up. `many` picks the list read; it defaults to whether the stored value is an array. The portable reader and the classifier read claimed wrappers through it.
@@ -2275,7 +2295,7 @@ A node whose text spells its value: the text where the position takes text, the 
 
 ### `packages/common/src/portable/project-values.ts::floatFrom`
 
-The number a float's text reads as, or `undefined` when the text is not one.
+The number a float's text reads as, decimal or hexadecimal, digit separators left out, or `undefined` when the text is not one or its value lies past the largest double.
 
 ### `packages/common/src/portable/project-values.ts::integerFrom`
 

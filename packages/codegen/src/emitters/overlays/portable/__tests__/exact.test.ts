@@ -98,6 +98,12 @@ describe('exactSetsOf', () => {
 		expect(setIn(python, 'declaration.variable', 'name').kinds).toContain('pattern.expression.collection.tuple');
 	});
 
+	it("keeps a capture to the kinds it names where the claim's test finds another kind in the same list: a native method's annotations", async () => {
+		const java = await exactOf('java');
+		expect(setIn(java, 'declaration.member.method', 'attributes').kinds).toEqual(['attribute']);
+		expect(setIn(java, 'declaration.member.method', 'extern').kinds).toEqual(['modifier.extern']);
+	}, FULL_PIPELINE_TIMEOUT);
+
 	it("takes no route its claim's own tests rule out on the way: a member call's callee is a member, a qualified call's a qualified name", () => {
 		expect(setAt('expression.call.member', 'callee').kinds).toEqual(['expression.member']);
 		expect(setAt('expression.call.qualified', 'callee').kinds).toEqual(['identifier.qualified']);

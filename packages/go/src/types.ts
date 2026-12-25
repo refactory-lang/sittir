@@ -1759,7 +1759,7 @@ export interface ImportSpec {
 		readonly _module: 'module';
 	};
 	readonly __inputHints__?: {
-		readonly name?: KindEnum<'.' | '_', TSKindId.Dot | TSKindId.BlankIdentifier | TSKindId.DotPunctuation> | Identifier;
+		readonly name?: KindEnum<'.' | '_', TSKindId.Dot | TSKindId.BlankIdentifier> | Identifier;
 	};
 	readonly __bareNodes__?: {
 		readonly name: never;
@@ -2995,7 +2995,9 @@ export interface LabeledStatement {
 		readonly _statement: 'statement';
 	};
 	readonly __inputHints__?: {
-		readonly statement: KindEnum<'fallthrough' | ';', TSKindId.FallthroughKeyword | TSKindId.Semi> | Statement;
+		readonly statement:
+			| KindEnum<'fallthrough' | ';', TSKindId.FallthroughStatement | TSKindId.EmptyStatement>
+			| Statement;
 	};
 	readonly __bareNodes__?: {
 		readonly statement: _N9;
@@ -4513,7 +4515,7 @@ export interface ImaginaryLiteralArm9Arm1 {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string>;
+		readonly content: SlotHint<string | number>;
 	};
 	readonly content: () => string;
 }
@@ -4525,7 +4527,7 @@ export interface ImaginaryLiteralArm9Arm2 {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<string>;
+		readonly content: SlotHint<string | number>;
 	};
 	readonly content: () => string;
 }
@@ -4575,7 +4577,9 @@ export interface SourceFileArm1 {
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
-		readonly statement: KindEnum<'fallthrough' | ';', TSKindId.FallthroughKeyword | TSKindId.Semi> | Statement;
+		readonly statement:
+			| KindEnum<'fallthrough' | ';', TSKindId.FallthroughStatement | TSKindId.EmptyStatement>
+			| Statement;
 		readonly terminator: KindEnum<';' | '\u0000', TSKindId.Semi | TSKindId.Null> | SourceFileText;
 	};
 	readonly __bareNodes__?: {
@@ -14701,7 +14705,12 @@ export namespace ImaginaryLiteralArm8 {
 }
 
 export namespace ImaginaryLiteralArm9Arm1 {
-	export type Config = ConfigFor<TSKindId.ImaginaryLiteralArm9Arm1>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.ImaginaryLiteralArm9Arm1>,
+		{
+			content: number;
+		}
+	>;
 	export interface Bound extends BoundOf<T.ImaginaryLiteralArm9Arm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ImaginaryLiteralArm9Arm1['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -14719,15 +14728,33 @@ export namespace ImaginaryLiteralArm9Arm1 {
 		>;
 		readonly $snapshot: () => Snapshot<T.ImaginaryLiteralArm9Arm1['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ImaginaryLiteralArm9Arm1>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ImaginaryLiteralArm9Arm1>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `${string}i`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `${string}i`, affix: false];
+	export type Loose =
+		| LooseFor<TSKindId.ImaginaryLiteralArm9Arm1>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.ImaginaryLiteralArm9Arm1>,
+				{
+					content: number;
+				}
+		  >
+		| number;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.ImaginaryLiteralArm9Arm1>,
+		{
+			content: number;
+		}
+	>;
+	export type BuildArgs = [content: string | number, affix?: true] | [text: `${string}i`, affix: false];
+	export type LooseArgs = [content: string | number, affix?: true] | [text: `${string}i`, affix: false];
 	export type Kind = TSKindId.ImaginaryLiteralArm9Arm1;
 }
 
 export namespace ImaginaryLiteralArm9Arm2 {
-	export type Config = ConfigFor<TSKindId.ImaginaryLiteralArm9Arm2>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.ImaginaryLiteralArm9Arm2>,
+		{
+			content: number;
+		}
+	>;
 	export interface Bound extends BoundOf<T.ImaginaryLiteralArm9Arm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ImaginaryLiteralArm9Arm2['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -14745,10 +14772,23 @@ export namespace ImaginaryLiteralArm9Arm2 {
 		>;
 		readonly $snapshot: () => Snapshot<T.ImaginaryLiteralArm9Arm2['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ImaginaryLiteralArm9Arm2>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ImaginaryLiteralArm9Arm2>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `${string}i`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `${string}i`, affix: false];
+	export type Loose =
+		| LooseFor<TSKindId.ImaginaryLiteralArm9Arm2>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.ImaginaryLiteralArm9Arm2>,
+				{
+					content: number;
+				}
+		  >
+		| number;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.ImaginaryLiteralArm9Arm2>,
+		{
+			content: number;
+		}
+	>;
+	export type BuildArgs = [content: string | number, affix?: true] | [text: `${string}i`, affix: false];
+	export type LooseArgs = [content: string | number, affix?: true] | [text: `${string}i`, affix: false];
 	export type Kind = TSKindId.ImaginaryLiteralArm9Arm2;
 }
 

@@ -18477,6 +18477,59 @@ function wrapAttributedTypeParameter$attributeItems$native(this: object) {
 	return hydrateSlots<T.AttributeItem>(this, '_attribute_item', tree);
 }
 
+export function wrapFloatLiteral(data: T.FloatLiteral, tree: TreeHandle): T.FloatLiteral.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.FloatLiteral as const,
+		$with: undefined as unknown as object,
+		content: O.objectFloatLiteral$content,
+		suffix: O.objectFloatLiteral$suffix,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapFloatLiteral$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		content: O.objectFloatLiteral$with$content,
+		suffix: O.objectFloatLiteral$with$suffix,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.FloatLiteral.Parsed;
+}
+function wrapFloatLiteral$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.FloatLiteral;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.FloatLiteral['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteral({ ...$edited(data), _content: admitSlot(handle, TSKindId.FloatLiteral, 'content', v) }, tree)
+				)
+			);
+		case 'suffix':
+			return applySetter(args, (v: NonNullable<T.FloatLiteral['_suffix']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteral({ ...$edited(data), _suffix: admitSlot(handle, TSKindId.FloatLiteral, 'suffix', v) }, tree)
+				)
+			);
+	}
+	throw new Error(`float_literal has no $with.${setter}`);
+}
+
 export function wrapRawStringLiteralStart(
 	data: T.RawStringLiteralStart,
 	tree: TreeHandle
@@ -29806,6 +29859,40 @@ function viewAttributedTypeParameter(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.AttributedTypeParameter.Parsed;
 }
 
+function viewFloatLiteral$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewFloatLiteral$suffix(this: RecordHandle) {
+	return viewSlot<string | undefined>(this, 3);
+}
+function viewFloatLiteral(data: RecordPosition, tree: TreeHandle): T.FloatLiteral.Parsed {
+	const node = {
+		$type: TSKindId.FloatLiteral as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewFloatLiteral$content,
+		suffix: viewFloatLiteral$suffix,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, suffix: $with$suffix, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	return node as unknown as T.FloatLiteral.Parsed;
+}
+
 function viewRawStringLiteralStart$prefix(this: RecordHandle) {
 	return viewSlot<'r' | 'br' | 'cr'>(this, 2);
 }
@@ -31265,6 +31352,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ArrayExpressionList]: (d, t) => wrapArrayExpressionList(d as unknown as T.ArrayExpressionList, t),
 	[TSKindId.AttributedTypeParameter]: (d, t) =>
 		wrapAttributedTypeParameter(d as unknown as T.AttributedTypeParameter, t),
+	[TSKindId.FloatLiteral]: (d, t) => wrapFloatLiteral(d as unknown as T.FloatLiteral, t),
 	[TSKindId.RawStringLiteralStart]: (d, t) => wrapRawStringLiteralStart(d as unknown as T.RawStringLiteralStart, t),
 	[TSKindId.RawStringLiteralEnd]: (d, t) => wrapRawStringLiteralEnd(d as unknown as T.RawStringLiteralEnd, t),
 	[TSKindId.TraitInterfaceDeclarationBody]: (d, t) =>
@@ -31303,7 +31391,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.LineCommentExtraSlashes]: (d, t) => wrapInteriorLeaf(d, t),
 	[TSKindId.LineCommentRegular]: (d, t) => wrapInteriorLeaf(d, t),
 	[TSKindId.BlockCommentRegular]: (d, t) => wrapInteriorLeaf(d, t),
-	[TSKindId.FloatLiteral]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.StringContent]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.RawStringLiteralContent]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.DocComment]: (d, t) => wrapInteriorLeaf(d, t),
@@ -31530,6 +31617,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ArrayExpressionRepeat]: viewArrayExpressionRepeat,
 	[TSKindId.ArrayExpressionList]: viewArrayExpressionList,
 	[TSKindId.AttributedTypeParameter]: viewAttributedTypeParameter,
+	[TSKindId.FloatLiteral]: viewFloatLiteral,
 	[TSKindId.RawStringLiteralStart]: viewRawStringLiteralStart,
 	[TSKindId.RawStringLiteralEnd]: viewRawStringLiteralEnd,
 	[TSKindId.TraitInterfaceDeclarationBody]: viewTraitInterfaceDeclarationBody,

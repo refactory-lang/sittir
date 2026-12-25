@@ -40,7 +40,8 @@ export interface PortablePath {
 
 /**
  * A bound grammar's portable classification: each path's kind ids, each kind's read entries in the order they are tried, the text of each
- * fixed-literal kind id, and the fixed-literal kinds whose meaning is a value, which read as their path and not as their text.
+ * fixed-literal kind id, and the fixed-literal kinds whose meaning is a value, which read as their path and not as their text. `texts`
+ * lists, by text, the paths a node with slots reads as when that is its whole text (python's `str` in an annotation).
  */
 export interface PortableTable {
 	readonly paths: Readonly<Record<string, PortablePath>>;
@@ -48,6 +49,7 @@ export interface PortableTable {
 	readonly facts?: Readonly<Record<number, readonly PortableFact[]>>;
 	readonly fixedText: Readonly<Record<number, string>>;
 	readonly literals: readonly number[];
+	readonly texts?: Readonly<Record<string, readonly string[]>>;
 }
 
 /**

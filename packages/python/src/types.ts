@@ -2216,7 +2216,7 @@ export interface ImportFromStatement {
 		readonly _content: 'content';
 	};
 	readonly __inputHints__?: {
-		readonly content: KindEnum<'*', TSKindId.WildcardImport | TSKindId.Star> | ImportList | ParenthesizedImportList;
+		readonly content: KindEnum<'*', TSKindId.WildcardImport> | ImportList | ParenthesizedImportList;
 	};
 	readonly __bareNodes__?: {
 		readonly module: _N4;
@@ -3516,7 +3516,7 @@ export interface SimplePattern {
 		readonly content:
 			| KindEnum<
 					'True' | 'False' | 'None' | '_',
-					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern | TSKindId.Underscore
+					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern
 			  >
 			| ClassPattern
 			| UnionPattern
@@ -3634,7 +3634,7 @@ export interface UnionPattern {
 		readonly patterns: TwoOrMoreArray<
 			| KindEnum<
 					'True' | 'False' | 'None' | '_',
-					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern | TSKindId.Underscore
+					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern
 			  >
 			| ClassPattern
 			| UnionPattern
@@ -3838,7 +3838,7 @@ export interface KeywordPattern {
 		readonly pattern:
 			| KindEnum<
 					'True' | 'False' | 'None' | '_',
-					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern | TSKindId.Underscore
+					TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern
 			  >
 			| ClassPattern
 			| UnionPattern
@@ -5388,10 +5388,7 @@ export interface StringContent {
 	};
 	readonly __inputHints__?: {
 		readonly elements: NonEmptyArray<
-			| KindEnum<'\\', TSKindId.NotEscapeSequence | TSKindId.Bslash>
-			| EscapeInterpolation
-			| EscapeSequence
-			| StringFragment
+			KindEnum<'\\', TSKindId.NotEscapeSequence> | EscapeInterpolation | EscapeSequence | StringFragment
 		>;
 	};
 	readonly __bareNodes__?: {

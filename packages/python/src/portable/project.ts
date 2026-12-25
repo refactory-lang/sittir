@@ -3187,7 +3187,6 @@ const open6 = (item: any): any => {
 const open7 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (item.$type === 296) return item;
 	switch (item.$type) {
 		case 297:
 			return listed(item.values(), true);
@@ -3200,7 +3199,7 @@ const open8 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 230:
-			return openedIn(item.content(), open0, false);
+			return pathOf230(item) === undefined ? openedIn(item.content(), open0, false) : item;
 		default:
 			return unfit;
 	}
@@ -3606,6 +3605,7 @@ const open52 = (item: any): any => {
 	}
 };
 const open53 = (item: any): any => {
+	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 266:
@@ -3726,7 +3726,7 @@ const seat20 = (item: any) => openedOr(item, open10);
 const seat21 = (item: any) =>
 	mapped(openedOr(item, open12), (held: any) => leafText(spelledToken(spelledToken(held, 263, '*'), 262, '/'), [1]));
 const seat22 = (item: any) => mapped(openedOr(item, open8), (held: any) => leafText(held, [1]));
-const seat23 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat23 = (item: any) => item;
 const seat24 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat25 = (item: any) => openedOr(item, open10);
 const seat26 = (item: any) =>
@@ -4342,6 +4342,26 @@ const pathOf228 = (node: any): any => {
 };
 const pathOf229 = (_node: any): any => {
 	return 'declaration.parameter';
+};
+const pathOf230 = (node: any): any => {
+	const node_content = node.content();
+	const held0 =
+		presentItems(node_content).some((item0: any) => valueText(item0, fixedText) === 'str') &&
+		presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 1));
+	const held1 =
+		presentItems(node_content).some((item0: any) => valueText(item0, fixedText) === 'bool') &&
+		presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 1));
+	const held2 =
+		presentItems(node_content).some((item0: any) => valueText(item0, fixedText) === 'float') &&
+		presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 1));
+	const held3 =
+		presentItems(node_content).some((item0: any) => valueText(item0, fixedText) === 'int') &&
+		presentItems(node_content).some((item0: any) => valueKinds(item0).some((kind0: any) => kind0 === 1));
+	if (held0) return 'type.primitive.string';
+	if (held1) return 'type.primitive.boolean';
+	if (held2) return 'type.primitive.floating.float64';
+	if (held3) return 'type.primitive.integral';
+	return undefined;
 };
 const pathOf231 = (_node: any): any => {
 	return 'type.rest';
@@ -7906,8 +7926,13 @@ const expression_lambda$218 = (
 	const parameters_c0 = presentValue(parameters0_0);
 	const body_c0 = presentValue(body0_0);
 	const parameters_f0 =
-		parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open22(parameters_c0) !== unfit);
-	const body_f0 = body_c0 !== undefined && (Array.isArray(body_c0) || open23(body_c0) !== unfit);
+		parameters_c0 !== undefined &&
+		(Array.isArray(parameters_c0)
+			? parameters_c0.every((at: any) => open22(at) !== unfit)
+			: open22(parameters_c0) !== unfit);
+	const body_f0 =
+		body_c0 !== undefined &&
+		(Array.isArray(body_c0) ? body_c0.every((at: any) => open23(at) !== unfit) : open23(body_c0) !== unfit);
 	const fallback_need = (parameters_c0 !== undefined && !parameters_f0) || (body_c0 !== undefined && !body_f0);
 	const fallback = fallback_need
 		? (() => {
@@ -7919,8 +7944,13 @@ const expression_lambda$218 = (
 	const parameters_c1 = fallback === undefined ? undefined : fallback.parameters_c1;
 	const body_c1 = fallback === undefined ? undefined : fallback.body_c1;
 	const parameters_f1 =
-		parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open22(parameters_c1) !== unfit);
-	const body_f1 = body_c1 !== undefined && (Array.isArray(body_c1) || open0(body_c1) !== unfit);
+		parameters_c1 !== undefined &&
+		(Array.isArray(parameters_c1)
+			? parameters_c1.every((at: any) => open22(at) !== unfit)
+			: open22(parameters_c1) !== unfit);
+	const body_f1 =
+		body_c1 !== undefined &&
+		(Array.isArray(body_c1) ? body_c1.every((at: any) => open0(at) !== unfit) : open0(body_c1) !== unfit);
 	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat103, false, true, false);
 	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat104, false, true, false);
 	const parameters_seated =
@@ -8217,8 +8247,14 @@ const identifier_qualified$187 = (
 	const name0_0 = node_name;
 	const qualifier_c0 = presentValue(qualifier0_0);
 	const name_c0 = presentValue(name0_0);
-	const qualifier_f0 = qualifier_c0 !== undefined && (Array.isArray(qualifier_c0) || open0(qualifier_c0) !== unfit);
-	const name_f0 = name_c0 !== undefined && (Array.isArray(name_c0) || open0(name_c0) !== unfit);
+	const qualifier_f0 =
+		qualifier_c0 !== undefined &&
+		(Array.isArray(qualifier_c0)
+			? qualifier_c0.every((at: any) => open0(at) !== unfit)
+			: open0(qualifier_c0) !== unfit);
+	const name_f0 =
+		name_c0 !== undefined &&
+		(Array.isArray(name_c0) ? name_c0.every((at: any) => open0(at) !== unfit) : open0(name_c0) !== unfit);
 	const fallback_need = (qualifier_c0 !== undefined && !qualifier_f0) || (name_c0 !== undefined && !name_f0);
 	const fallback = fallback_need
 		? (() => {
@@ -8229,8 +8265,14 @@ const identifier_qualified$187 = (
 		: undefined;
 	const qualifier_c1 = fallback === undefined ? undefined : fallback.qualifier_c1;
 	const name_c1 = fallback === undefined ? undefined : fallback.name_c1;
-	const qualifier_f1 = qualifier_c1 !== undefined && (Array.isArray(qualifier_c1) || open0(qualifier_c1) !== unfit);
-	const name_f1 = name_c1 !== undefined && (Array.isArray(name_c1) || open0(name_c1) !== unfit);
+	const qualifier_f1 =
+		qualifier_c1 !== undefined &&
+		(Array.isArray(qualifier_c1)
+			? qualifier_c1.every((at: any) => open0(at) !== unfit)
+			: open0(qualifier_c1) !== unfit);
+	const name_f1 =
+		name_c1 !== undefined &&
+		(Array.isArray(name_c1) ? name_c1.every((at: any) => open0(at) !== unfit) : open0(name_c1) !== unfit);
 	const qualifier_s0 = qualifier_c0 === undefined ? undefined : slotValue(qualifier_c0, seat120, false, false, false);
 	const qualifier_s1 = qualifier_c1 === undefined ? undefined : slotValue(qualifier_c1, seat121, false, false, false);
 	const qualifier_seated =
@@ -9401,7 +9443,9 @@ const pattern_element_spread$205 = (
 	const node_pattern = node.pattern();
 	const pattern0_0 = node_pattern;
 	const pattern_c0 = presentValue(pattern0_0);
-	const pattern_f0 = pattern_c0 !== undefined && (Array.isArray(pattern_c0) || open28(pattern_c0) !== unfit);
+	const pattern_f0 =
+		pattern_c0 !== undefined &&
+		(Array.isArray(pattern_c0) ? pattern_c0.every((at: any) => open28(at) !== unfit) : open28(pattern_c0) !== unfit);
 	const fallback_need = pattern_c0 !== undefined && !pattern_f0;
 	const fallback = fallback_need
 		? (() => {
@@ -9410,7 +9454,9 @@ const pattern_element_spread$205 = (
 			})()
 		: undefined;
 	const pattern_c1 = fallback === undefined ? undefined : fallback.pattern_c1;
-	const pattern_f1 = pattern_c1 !== undefined && (Array.isArray(pattern_c1) || open29(pattern_c1) !== unfit);
+	const pattern_f1 =
+		pattern_c1 !== undefined &&
+		(Array.isArray(pattern_c1) ? pattern_c1.every((at: any) => open29(at) !== unfit) : open29(pattern_c1) !== unfit);
 	const pattern_s0 = pattern_c0 === undefined ? undefined : slotValue(pattern_c0, seat137, false, false, false);
 	const pattern_s1 = pattern_c1 === undefined ? undefined : slotValue(pattern_c1, seat138, false, false, false);
 	const pattern_seated =
@@ -9459,7 +9505,9 @@ const pattern_element_spread_map$206 = (
 	const node_pattern = node.pattern();
 	const pattern0_0 = node_pattern;
 	const pattern_c0 = presentValue(pattern0_0);
-	const pattern_f0 = pattern_c0 !== undefined && (Array.isArray(pattern_c0) || open0(pattern_c0) !== unfit);
+	const pattern_f0 =
+		pattern_c0 !== undefined &&
+		(Array.isArray(pattern_c0) ? pattern_c0.every((at: any) => open0(at) !== unfit) : open0(pattern_c0) !== unfit);
 	const fallback_need = pattern_c0 !== undefined && !pattern_f0;
 	const fallback = fallback_need
 		? (() => {
@@ -9468,7 +9516,9 @@ const pattern_element_spread_map$206 = (
 			})()
 		: undefined;
 	const pattern_c1 = fallback === undefined ? undefined : fallback.pattern_c1;
-	const pattern_f1 = pattern_c1 !== undefined && (Array.isArray(pattern_c1) || open30(pattern_c1) !== unfit);
+	const pattern_f1 =
+		pattern_c1 !== undefined &&
+		(Array.isArray(pattern_c1) ? pattern_c1.every((at: any) => open30(at) !== unfit) : open30(pattern_c1) !== unfit);
 	const pattern_s0 = pattern_c0 === undefined ? undefined : slotValue(pattern_c0, seat140, false, false, false);
 	const pattern_s1 = pattern_c1 === undefined ? undefined : slotValue(pattern_c1, seat141, false, false, false);
 	const pattern_seated =
@@ -9722,7 +9772,9 @@ const pattern_expression_collection_tuple_bare$222 = (
 	const node_elements = node.elements();
 	const elements0_0 = node_elements;
 	const elements_c0 = presentValue(elements0_0);
-	const elements_f0 = elements_c0 !== undefined && (Array.isArray(elements_c0) || open41(elements_c0) !== unfit);
+	const elements_f0 =
+		elements_c0 !== undefined &&
+		(Array.isArray(elements_c0) ? elements_c0.every((at: any) => open41(at) !== unfit) : open41(elements_c0) !== unfit);
 	const fallback_need = elements_c0 !== undefined && !elements_f0;
 	const fallback = fallback_need
 		? (() => {
@@ -9731,7 +9783,9 @@ const pattern_expression_collection_tuple_bare$222 = (
 			})()
 		: undefined;
 	const elements_c1 = fallback === undefined ? undefined : fallback.elements_c1;
-	const elements_f1 = elements_c1 !== undefined && (Array.isArray(elements_c1) || open36(elements_c1) !== unfit);
+	const elements_f1 =
+		elements_c1 !== undefined &&
+		(Array.isArray(elements_c1) ? elements_c1.every((at: any) => open36(at) !== unfit) : open36(elements_c1) !== unfit);
 	const elements_s0 = elements_c0 === undefined ? undefined : slotValue(elements_c0, seat156, true, true, true);
 	const elements_s1 = elements_c1 === undefined ? undefined : slotValue(elements_c1, seat157, true, true, true);
 	const elements_seated =
@@ -10401,6 +10455,46 @@ const type_expression_instantiation_nullable$232 = (
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
 	return structure0;
+};
+const type_primitive_boolean$230 = (
+	_node: any,
+	_held: any,
+	_placed: any,
+	_carried: ((node: any, carry: any) => unknown) | undefined,
+	_mode: number,
+	_extra?: any
+): any => {
+	return 'bool';
+};
+const type_primitive_floating_float64$230 = (
+	_node: any,
+	_held: any,
+	_placed: any,
+	_carried: ((node: any, carry: any) => unknown) | undefined,
+	_mode: number,
+	_extra?: any
+): any => {
+	return 'float';
+};
+const type_primitive_integral$230 = (
+	_node: any,
+	_held: any,
+	_placed: any,
+	_carried: ((node: any, carry: any) => unknown) | undefined,
+	_mode: number,
+	_extra?: any
+): any => {
+	return 'int';
+};
+const type_primitive_string$230 = (
+	_node: any,
+	_held: any,
+	_placed: any,
+	_carried: ((node: any, carry: any) => unknown) | undefined,
+	_mode: number,
+	_extra?: any
+): any => {
+	return 'str';
 };
 const type_rest$231 = (
 	node: any,
@@ -13076,6 +13170,39 @@ const read229 = (
 			return unclaimed(node, carried, mode === 2);
 	}
 };
+const read230 = (
+	node: any,
+	_container: any,
+	held: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_fold?: ((kind: number) => number | undefined) | undefined,
+	extra?: any
+): any => {
+	const blocked = blockedBy(node, [], readOnlyTokens);
+	if (blocked === 'opaque')
+		throw new Error(
+			"portable read: python's " +
+				'type' +
+				' token ' +
+				JSON.stringify(node.$verbatim) +
+				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
+		);
+	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
+	const placed = undefined;
+	switch (pathOf230(node)) {
+		case 'type.primitive.boolean':
+			return type_primitive_boolean$230(node, held, placed, carried, mode, extra);
+		case 'type.primitive.floating.float64':
+			return type_primitive_floating_float64$230(node, held, placed, carried, mode, extra);
+		case 'type.primitive.integral':
+			return type_primitive_integral$230(node, held, placed, carried, mode, extra);
+		case 'type.primitive.string':
+			return type_primitive_string$230(node, held, placed, carried, mode, extra);
+		default:
+			return unclaimed(node, carried, mode === 2);
+	}
+};
 const read231 = (
 	node: any,
 	_container: any,
@@ -15085,6 +15212,8 @@ const dispatchNode = (
 			return read228(node, container, held, carried, mode, fold, extra);
 		case 229:
 			return read229(node, container, held, carried, mode, fold, extra);
+		case 230:
+			return read230(node, container, held, carried, mode, fold, extra);
 		case 231:
 			return read231(node, container, held, carried, mode, fold, extra);
 		case 232:
@@ -15270,7 +15399,7 @@ const readAlone = (node: any, carried?: ((node: any, carry: any) => unknown) | u
 		case 189:
 			return readContainer189(node, carried, 1);
 		case 230:
-			return readContainer230(node, carried, 1);
+			return pathOf230(node) === undefined ? readContainer230(node, carried, 1) : read(node, carried, 1);
 		case 270:
 			return pathOf270(node) === undefined ? readContainer270(node, carried, 1) : read(node, carried, 1);
 		case 272:

@@ -4382,7 +4382,7 @@ impl ::sittir_core::view::KindOf for ExpressionNode {
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpression(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -4441,7 +4441,7 @@ impl ::sittir_core::view::KindOf for ExpressionNodeRecord<'_> {
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpression(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -5245,7 +5245,7 @@ impl ::sittir_core::view::KindOf for LiteralPatternNode {
             Self::IntegerLiteral(inner) => inner.kind_in(kinds),
             Self::FloatLiteral(inner) => inner.kind_in(kinds),
             Self::NegativeLiteral(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => false,
         }
     }
 }
@@ -5280,7 +5280,7 @@ impl ::sittir_core::view::KindOf for LiteralPatternNodeRecord<'_> {
             Self::IntegerLiteral(inner) => inner.kind_in(kinds),
             Self::FloatLiteral(inner) => inner.kind_in(kinds),
             Self::NegativeLiteral(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => false,
         }
     }
 }
@@ -7231,7 +7231,7 @@ impl ::sittir_core::view::KindOf for NonSpecialTokenContentNodeSlot {
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::Super(_) => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
             Self::Crate(_) => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -7290,7 +7290,7 @@ impl ::sittir_core::view::KindOf for NonSpecialTokenContentNodeSlotRecord<'_> {
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::Super(_) => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
             Self::Crate(_) => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -8239,7 +8239,7 @@ impl ::sittir_core::view::KindOf for ConstParameterDefaultNodeSlot {
             Self::IntegerLiteralOctal(inner) => inner.kind_in(kinds),
             Self::FloatLiteral(inner) => inner.kind_in(kinds),
             Self::NegativeLiteral(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -8290,7 +8290,7 @@ impl ::sittir_core::view::KindOf for ConstParameterDefaultNodeSlotRecord<'_> {
             Self::IntegerLiteralOctal(inner) => inner.kind_in(kinds),
             Self::FloatLiteral(inner) => inner.kind_in(kinds),
             Self::NegativeLiteral(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -9699,7 +9699,7 @@ impl ::sittir_core::view::KindOf for CallExpressionFunctionNodeSlot {
             Self::ConstBlock(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -9828,7 +9828,7 @@ impl ::sittir_core::view::KindOf for CallExpressionFunctionNodeSlotRecord<'_> {
             Self::ConstBlock(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -10593,7 +10593,7 @@ impl ::sittir_core::view::KindOf for IfExpressionConditionNodeSlot {
             Self::LetChain(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -10734,7 +10734,7 @@ impl ::sittir_core::view::KindOf for IfExpressionConditionNodeSlotRecord<'_> {
             Self::LetChain(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -11285,7 +11285,7 @@ impl ::sittir_core::view::KindOf for LetChainLeftNodeSlot {
             Self::RangeExpressionUnbounded(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -11426,7 +11426,7 @@ impl ::sittir_core::view::KindOf for LetChainLeftNodeSlotRecord<'_> {
             Self::RangeExpressionUnbounded(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -11970,7 +11970,7 @@ impl ::sittir_core::view::KindOf for LetChainRightNodeSlot {
             Self::RangeExpressionUnbounded(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -12109,7 +12109,7 @@ impl ::sittir_core::view::KindOf for LetChainRightNodeSlotRecord<'_> {
             Self::RangeExpressionUnbounded(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -12579,8 +12579,6 @@ pub enum NegativeLiteralValueNodeSlot {
     IntegerLiteralOctal(IntegerLiteralOctalNode),
     #[kind(kind::FLOAT_LITERAL)]
     FloatLiteral(FloatLiteralNode),
-    #[node(verbatim)]
-    Verbatim(VerbatimNode),
 }
 
 impl ::sittir_core::prepare::Prepare for NegativeLiteralValueNodeSlot {
@@ -12591,7 +12589,6 @@ impl ::sittir_core::prepare::Prepare for NegativeLiteralValueNodeSlot {
             NegativeLiteralValueNodeSlot::IntegerLiteralBinary(t) => t.prepare(ctx),
             NegativeLiteralValueNodeSlot::IntegerLiteralOctal(t) => t.prepare(ctx),
             NegativeLiteralValueNodeSlot::FloatLiteral(t) => t.prepare(ctx),
-            NegativeLiteralValueNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
@@ -12601,7 +12598,6 @@ impl ::sittir_core::prepare::Prepare for NegativeLiteralValueNodeSlot {
             NegativeLiteralValueNodeSlot::IntegerLiteralBinary(t) => t.gap_edges(),
             NegativeLiteralValueNodeSlot::IntegerLiteralOctal(t) => t.gap_edges(),
             NegativeLiteralValueNodeSlot::FloatLiteral(t) => t.gap_edges(),
-            NegativeLiteralValueNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
@@ -12611,7 +12607,6 @@ impl ::sittir_core::prepare::Prepare for NegativeLiteralValueNodeSlot {
             NegativeLiteralValueNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
             NegativeLiteralValueNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
             NegativeLiteralValueNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
-            NegativeLiteralValueNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -12621,7 +12616,6 @@ impl ::sittir_core::prepare::Prepare for NegativeLiteralValueNodeSlot {
             NegativeLiteralValueNodeSlot::IntegerLiteralBinary(t) => t.source_coordinate(),
             NegativeLiteralValueNodeSlot::IntegerLiteralOctal(t) => t.source_coordinate(),
             NegativeLiteralValueNodeSlot::FloatLiteral(t) => t.source_coordinate(),
-            NegativeLiteralValueNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -12640,7 +12634,6 @@ impl ::sittir_core::view::KindOf for NegativeLiteralValueNodeSlot {
             Self::IntegerLiteralBinary(inner) => inner.kind_in(kinds),
             Self::IntegerLiteralOctal(inner) => inner.kind_in(kinds),
             Self::FloatLiteral(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -12653,7 +12646,6 @@ impl ::sittir_core::render::Render for NegativeLiteralValueNodeSlot {
             NegativeLiteralValueNodeSlot::IntegerLiteralBinary(inner) => inner.render(w),
             NegativeLiteralValueNodeSlot::IntegerLiteralOctal(inner) => inner.render(w),
             NegativeLiteralValueNodeSlot::FloatLiteral(inner) => inner.render(w),
-            NegativeLiteralValueNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -12667,7 +12659,6 @@ impl ::sittir_core::view::KindOf for NegativeLiteralValueNodeSlotRecord<'_> {
             Self::IntegerLiteralBinary(inner) => inner.kind_in(kinds),
             Self::IntegerLiteralOctal(inner) => inner.kind_in(kinds),
             Self::FloatLiteral(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -12680,7 +12671,6 @@ impl ::sittir_core::render::Render for NegativeLiteralValueNodeSlotRecord<'_> {
             NegativeLiteralValueNodeSlotRecord::IntegerLiteralBinary(inner) => inner.render(w),
             NegativeLiteralValueNodeSlotRecord::IntegerLiteralOctal(inner) => inner.render(w),
             NegativeLiteralValueNodeSlotRecord::FloatLiteral(inner) => inner.render(w),
-            NegativeLiteralValueNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -13915,7 +13905,7 @@ impl ::sittir_core::view::KindOf for ArrayExpressionListElementsItemNodeSlot {
             Self::RangeExpressionUnbounded(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -14054,7 +14044,7 @@ impl ::sittir_core::view::KindOf for ArrayExpressionListElementsItemNodeSlotReco
             Self::RangeExpressionUnbounded(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -14597,7 +14587,7 @@ impl ::sittir_core::view::KindOf for ClosureExpressionExprBodyNodeSlot {
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
             Self::Underscore => [::sittir_core::types::KindId(136)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -14736,7 +14726,7 @@ impl ::sittir_core::view::KindOf for ClosureExpressionExprBodyNodeSlotRecord<'_>
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(278)].iter().any(|k| kinds.contains(k)),
             Self::Underscore => [::sittir_core::types::KindId(136)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -15523,7 +15513,7 @@ impl ::sittir_core::view::KindOf for RangePatternUpperBoundedEndNodeSlot {
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::Super(_) => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
             Self::Crate(_) => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -15580,7 +15570,7 @@ impl ::sittir_core::view::KindOf for RangePatternUpperBoundedEndNodeSlotRecord<'
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::Super(_) => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
             Self::Crate(_) => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -16288,7 +16278,7 @@ impl ::sittir_core::view::KindOf for TypeArgumentContentNodeSlot {
             Self::Block(inner) => inner.kind_in(kinds),
             Self::UnitType(_) => [::sittir_core::types::KindId(241)].iter().any(|k| kinds.contains(k)),
             Self::NeverType(_) => [::sittir_core::types::KindId(251)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -16377,7 +16367,7 @@ impl ::sittir_core::view::KindOf for TypeArgumentContentNodeSlotRecord<'_> {
             Self::Block(inner) => inner.kind_in(kinds),
             Self::UnitType(_) => [::sittir_core::types::KindId(241)].iter().any(|k| kinds.contains(k)),
             Self::NeverType(_) => [::sittir_core::types::KindId(251)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -16922,7 +16912,7 @@ impl ::sittir_core::view::KindOf for ParenthesizedPatternPatternNodeSlot {
             Self::MacroPattern(inner) => inner.kind_in(kinds),
             Self::ParenthesizedPattern(inner) => inner.kind_in(kinds),
             Self::WildcardPattern(_) => [::sittir_core::types::KindId(438)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -17009,7 +16999,7 @@ impl ::sittir_core::view::KindOf for ParenthesizedPatternPatternNodeSlotRecord<'
             Self::MacroPattern(inner) => inner.kind_in(kinds),
             Self::ParenthesizedPattern(inner) => inner.kind_in(kinds),
             Self::WildcardPattern(_) => [::sittir_core::types::KindId(438)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146), ::sittir_core::types::KindId(162)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(146)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -36892,14 +36882,20 @@ fn prepare_attributed_type_parameter<N: AttributedTypeParameterPrepare + ?Sized>
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FLOAT_LITERAL, text, words = 2, fields = FloatLiteralFields, prepare = FloatLiteralPrepare, view = FloatLiteralNodeRecord, prepare_fn = prepare_float_literal)]
+#[node(kind = kind::FLOAT_LITERAL, interior = "^(?<content>(?:[0-9][0-9_]*(?:\\.[0-9_]*(?:[eE][+-]?[0-9_]+)?|[eE][+-]?[0-9_]+)))(?<suffix>(?:[uif][0-9]+))?$", words = 5, fields = FloatLiteralFields, prepare = FloatLiteralPrepare, view = FloatLiteralNodeRecord, prepare_fn = prepare_float_literal)]
 pub struct FloatLiteralNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
-    #[wire(key = "$text")]
-    #[text]
-    pub text: String,
+    #[wire(key = "$verbatim")]
+    #[slot(word = 4)]
+    pub verbatim: Option<String>,
+    #[wire(key = "_content")]
+    #[slot(capture = "content", word = 2)]
+    pub content: String,
+    #[wire(key = "_suffix")]
+    #[slot(capture = "suffix", word = 3)]
+    pub suffix: Option<String>,
 }
 
 impl ::sittir_core::view::KindOf for FloatLiteralNode {
@@ -36916,7 +36912,7 @@ impl ::sittir_core::options::Edged for FloatLiteralNode {
 
 impl ::sittir_core::render::Render for FloatLiteralNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(162)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_float_literal(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(162)), ::sittir_core::layout::TriviaRole::Owner, w, |w| match FloatLiteralFields::verbatim(self) { Some(text) => w.text(text), None => render_float_literal(self, w) })
     }
 }
 
@@ -36929,7 +36925,7 @@ impl ::sittir_core::view::KindOf for FloatLiteralNodeRecord<'_> {
 
 impl ::sittir_core::render::Render for FloatLiteralNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(FloatLiteralFields::layout(self), Some(::sittir_core::types::KindId(162)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_float_literal(self, w))
+        ::sittir_core::arena::RecordLayout::render(FloatLiteralFields::layout(self), Some(::sittir_core::types::KindId(162)), ::sittir_core::layout::TriviaRole::Owner, w, |w| match FloatLiteralFields::verbatim(self) { Some(text) => w.text(text), None => render_float_literal(self, w) })
     }
 }
 
@@ -49080,8 +49076,15 @@ fn render_attributed_type_parameter<N: AttributedTypeParameterFields + ?Sized>(n
     Ok(())
 }
 
-fn render_float_literal<N: FloatLiteralFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    w.text(t.text())
+fn render_float_literal<N: FloatLiteralFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let content = node.content();
+    let suffix = View::new(node.suffix(), "{}");
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
+    if suffix.is_present() {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_suffix", ::sittir_core::types::ItemIndex(0), w, |w| suffix.render(w))?;
+    }
+    Ok(())
 }
 
 fn render_string_content<N: StringContentFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -53209,7 +53212,7 @@ const _: () = assert!(::core::mem::size_of::<FieldPatternNamedNode>() == 248, "F
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldPatternShorthandNode>() == 56, "FieldPatternShorthandNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FloatLiteralNode>() == 32, "FloatLiteralNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FloatLiteralNode>() == 80, "FloatLiteralNode is not the 80 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FnKeywordNode>() == 0, "FnKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

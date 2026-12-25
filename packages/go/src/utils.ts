@@ -1689,8 +1689,8 @@ export const structure: StructureTable = Object.freeze({
 			['_value', 'KeyedElement.value', 'a built LiteralElement', [221]]
 		],
 		hoisted: [
-			['key', 'KeyedElement.key', 'a built LiteralElement', [207, 220, 221]],
-			['value', 'KeyedElement.value', 'a built LiteralElement', [207, 220, 221]]
+			['key', 'KeyedElement.key', 'a built LiteralElement', [207, 220, 221, 222, 250]],
+			['value', 'KeyedElement.value', 'a built LiteralElement', [207, 220, 221, 222, 250]]
 		],
 		config: ['key', 'value']
 	},

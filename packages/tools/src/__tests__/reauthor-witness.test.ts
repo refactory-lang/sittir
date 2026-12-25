@@ -29,7 +29,7 @@ for (const grammar of await invoke('grammars', 'allGrammars')) {
 			for (const witness of witnesses) {
 				const { text, kind, form } = witness;
 				const { read, nodeText } = witness as Partial<MisreadWitness>;
-				const symbols = form.flatMap((item) => (typeof item === 'string' ? [] : [item.symbol]));
+				const symbols = form.map((item) => (typeof item === 'string' ? item : item.symbol));
 				cases.push({ grammar, rule, text, kind, symbols, cause, ...(read === undefined ? {} : { read }), ...(nodeText === undefined ? {} : { nodeText }) });
 			}
 	}
@@ -124,8 +124,9 @@ async function regroupedFacts(grammar: string, text: string, kind: string, nodeT
 		using tree = parser.parse(text);
 		return { hasError: tree.root.hasError, holds: nodesOf(tree.root).some((node) => names.has(node.type) && text.slice(node.startIndex, node.endIndex) === nodeText) };
 	};
-	const upstream = holdsIn(await upstreamLanguageOf(grammar), new Set([kind]));
-	const branch = holdsIn(await loadLanguageForGrammar(grammar), shown);
+	const [upstreamParser, branchParser] = [await upstreamLanguageOf(grammar), await loadLanguageForGrammar(grammar)];
+	const upstream = holdsIn(upstreamParser, new Set([kind, ...subtypesOf(upstreamParser, kind)]));
+	const branch = holdsIn(branchParser, new Set([...shown, ...[...shown].flatMap((name) => [...subtypesOf(branchParser, name)])]));
 	return { hasError: upstream.hasError, branchHasError: branch.hasError, upstream: upstream.holds, branch: branch.holds };
 }
 

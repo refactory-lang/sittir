@@ -837,6 +837,10 @@ function _takesByDefault(_holder: string, _kind: string | undefined): boolean {
 	return false;
 }
 
+function _givesWay(_holder: string, _kind: string | undefined): boolean {
+	return false;
+}
+
 function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
 	if (v === undefined || v === null || Array.isArray(v)) return v;
 	switch (holder) {
@@ -902,7 +906,9 @@ function _placeKind(
 	const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
 	const arm =
 		arms.length <= 1
-			? arms[0]
+			? defaultArm !== undefined && _givesWay(defaultArm, arms[0])
+				? undefined
+				: arms[0]
 			: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
 				(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
 	if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);
@@ -2685,7 +2691,7 @@ export function coerceToPointerType<const I extends T.PointerType.Loose>(
 	input: I & RefuseUndeclared<I, T.PointerType.Loose>
 ): FoldBuilt<FoldGiven<I, TSKindId.PointerType, 'type', true>, TSKindId.PointerType, T.FoldFacts>;
 
-export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<typeof F.buildPointerType> {
+export function coerceToPointerType(input: T.PointerType.Loose): T.PointerType.Bound {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerType))
 		currentHandle()?.admit?.(TSKindId.PointerType, [input], undefined, true);
 	return F.buildPointerType(
@@ -5045,7 +5051,9 @@ export function coerceToEscapeSequenceArm2(
 		TSKindId.EscapeSequenceArm2
 	);
 	return F.buildEscapeSequenceArm2(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(10, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
@@ -5223,7 +5231,7 @@ export function coerceToFloatLiteralArm1(input: T.FloatLiteralArm1.Loose): Retur
 		return input as unknown as ReturnType<typeof F.buildFloatLiteralArm1>;
 	currentHandle()?.admit?.(TSKindId.FloatLiteralArm1, [input]);
 	const _cfg = (
-		typeof input === 'string' || typeof input === 'number'
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
 			? lexedConfig(numberText('float', '.0', input), TOKEN_INTERIORS['float_literal_arm1'], 'float_literal_arm1')
 			: input
 	) as T.FloatLiteralArm1.LooseConfig;
@@ -5238,7 +5246,7 @@ export function coerceToFloatLiteralArm2<const I extends T.FloatLiteralArm2.Loos
 ): ReturnType<typeof F.buildFloatLiteralArm2>;
 
 export function coerceToFloatLiteralArm2(input: T.FloatLiteralArm2.Loose): ReturnType<typeof F.buildFloatLiteralArm2> {
-	if (typeof input !== 'string' && !(typeof input === 'number'))
+	if (typeof input !== 'string' && !(typeof input === 'number' || typeof input === 'bigint'))
 		return input as unknown as ReturnType<typeof F.buildFloatLiteralArm2>;
 	return F.buildFloatLiteralArm2(input as Parameters<typeof F.buildFloatLiteralArm2>[0]);
 }
@@ -5275,7 +5283,9 @@ export function coerceToFloatLiteralArm3(input: T.FloatLiteralArm3.Loose): Retur
 		TSKindId.FloatLiteralArm3
 	);
 	return F.buildFloatLiteralArm3(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(10, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
@@ -5400,7 +5410,9 @@ export function coerceToImaginaryLiteralArm1(
 		TSKindId.ImaginaryLiteralArm1
 	);
 	return F.buildImaginaryLiteralArm1(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(10, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
@@ -5438,7 +5450,9 @@ export function coerceToImaginaryLiteralArm2(
 		TSKindId.ImaginaryLiteralArm2
 	);
 	return F.buildImaginaryLiteralArm2(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(2, '0b', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
@@ -5476,7 +5490,9 @@ export function coerceToImaginaryLiteralArm3(
 		TSKindId.ImaginaryLiteralArm3
 	);
 	return F.buildImaginaryLiteralArm3(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(10, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
@@ -5514,7 +5530,9 @@ export function coerceToImaginaryLiteralArm4(
 		TSKindId.ImaginaryLiteralArm4
 	);
 	return F.buildImaginaryLiteralArm4(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '0o', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
@@ -5552,14 +5570,18 @@ export function coerceToImaginaryLiteralArm5(
 		TSKindId.ImaginaryLiteralArm5
 	);
 	return F.buildImaginaryLiteralArm5(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(16, '0x', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
 export function resolveImaginaryLiteralArm6_content(
 	value: T.ImaginaryLiteralArm6.LooseConfig['content']
 ): Admit<T.ImaginaryLiteralArm6['_content']> {
-	return typeof value === 'number' ? numberText('float', '.0', value) : _resolveOne<string>(value, _K0, _K0);
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText('float', '.0', value)
+		: _resolveOne<string>(value, _K0, _K0);
 }
 
 export function coerceToImaginaryLiteralArm6<const I extends T.ImaginaryLiteralArm6.Loose>(
@@ -5587,13 +5609,19 @@ export function coerceToImaginaryLiteralArm6(
 			typeof input === 'string' ? spelledInterior(input, '', 'i', F._slotRe_buildImaginaryLiteralArm6_content) : input,
 		TSKindId.ImaginaryLiteralArm6
 	);
-	return F.buildImaginaryLiteralArm6(typeof _value === 'number' ? _value : _resolveOne<string>(_value, _K0, _K0));
+	return F.buildImaginaryLiteralArm6(
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText('float', '.0', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
+	);
 }
 
 export function resolveImaginaryLiteralArm7_content(
 	value: T.ImaginaryLiteralArm7.LooseConfig['content']
 ): Admit<T.ImaginaryLiteralArm7['_content']> {
-	return typeof value === 'number' ? numberText('float', 'e0', value) : _resolveOne<string>(value, _K0, _K0);
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText('float', 'e0', value)
+		: _resolveOne<string>(value, _K0, _K0);
 }
 
 export function coerceToImaginaryLiteralArm7<const I extends T.ImaginaryLiteralArm7.Loose>(
@@ -5621,13 +5649,19 @@ export function coerceToImaginaryLiteralArm7(
 			typeof input === 'string' ? spelledInterior(input, '', 'i', F._slotRe_buildImaginaryLiteralArm7_content) : input,
 		TSKindId.ImaginaryLiteralArm7
 	);
-	return F.buildImaginaryLiteralArm7(typeof _value === 'number' ? _value : _resolveOne<string>(_value, _K0, _K0));
+	return F.buildImaginaryLiteralArm7(
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText('float', 'e0', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
+	);
 }
 
 export function resolveImaginaryLiteralArm8_content(
 	value: T.ImaginaryLiteralArm8.LooseConfig['content']
 ): Admit<T.ImaginaryLiteralArm8['_content']> {
-	return typeof value === 'number' ? numberText('float', '', value) : _resolveOne<string>(value, _K0, _K0);
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText('float', '', value)
+		: _resolveOne<string>(value, _K0, _K0);
 }
 
 export function coerceToImaginaryLiteralArm8<const I extends T.ImaginaryLiteralArm8.Loose>(
@@ -5655,17 +5689,31 @@ export function coerceToImaginaryLiteralArm8(
 			typeof input === 'string' ? spelledInterior(input, '', 'i', F._slotRe_buildImaginaryLiteralArm8_content) : input,
 		TSKindId.ImaginaryLiteralArm8
 	);
-	return F.buildImaginaryLiteralArm8(typeof _value === 'number' ? _value : _resolveOne<string>(_value, _K0, _K0));
+	return F.buildImaginaryLiteralArm8(
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText('float', '', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
+	);
 }
 
 export function resolveImaginaryLiteralArm9Arm1_content(
 	value: T.ImaginaryLiteralArm9Arm1.LooseConfig['content']
 ): Admit<T.ImaginaryLiteralArm9Arm1['_content']> {
-	return _resolveOne<string>(value, _K0, _K0);
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText('hex-float', '0x', value)
+		: _resolveOne<string>(value, _K0, _K0);
 }
 
 export function coerceToImaginaryLiteralArm9Arm1<const I extends T.ImaginaryLiteralArm9Arm1.Loose>(
-	input: RefusingInput<I, T.ImaginaryLiteralArm9Arm1.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				content: false;
+			}
+		> &
+		RefuseUndeclared<I, T.ImaginaryLiteralArm9Arm1.Loose>
 ): ReturnType<typeof F.buildImaginaryLiteralArm9Arm1>;
 
 export function coerceToImaginaryLiteralArm9Arm1(
@@ -5674,31 +5722,40 @@ export function coerceToImaginaryLiteralArm9Arm1(
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm9Arm1>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm9Arm1))
 		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm9Arm1, [input], undefined, true);
+	const _value = configFieldOr(
+		input,
+		'content',
+		() =>
+			typeof input === 'string'
+				? spelledInterior(input, '', 'i', F._slotRe_buildImaginaryLiteralArm9Arm1_content)
+				: input,
+		TSKindId.ImaginaryLiteralArm9Arm1
+	);
 	return F.buildImaginaryLiteralArm9Arm1(
-		_resolveOne<string>(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string'
-						? spelledInterior(input, '', 'i', F._slotRe_buildImaginaryLiteralArm9Arm1_content)
-						: input,
-				TSKindId.ImaginaryLiteralArm9Arm1
-			),
-			_K0,
-			_K0
-		)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText('hex-float', '0x', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
 export function resolveImaginaryLiteralArm9Arm2_content(
 	value: T.ImaginaryLiteralArm9Arm2.LooseConfig['content']
 ): Admit<T.ImaginaryLiteralArm9Arm2['_content']> {
-	return _resolveOne<string>(value, _K0, _K0);
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText('hex-float', '0x', value)
+		: _resolveOne<string>(value, _K0, _K0);
 }
 
 export function coerceToImaginaryLiteralArm9Arm2<const I extends T.ImaginaryLiteralArm9Arm2.Loose>(
-	input: RefusingInput<I, T.ImaginaryLiteralArm9Arm2.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				content: false;
+			}
+		> &
+		RefuseUndeclared<I, T.ImaginaryLiteralArm9Arm2.Loose>
 ): ReturnType<typeof F.buildImaginaryLiteralArm9Arm2>;
 
 export function coerceToImaginaryLiteralArm9Arm2(
@@ -5707,20 +5764,19 @@ export function coerceToImaginaryLiteralArm9Arm2(
 	if (isNodeValue(input)) return input as unknown as ReturnType<typeof F.buildImaginaryLiteralArm9Arm2>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ImaginaryLiteralArm9Arm2))
 		currentHandle()?.admit?.(TSKindId.ImaginaryLiteralArm9Arm2, [input], undefined, true);
+	const _value = configFieldOr(
+		input,
+		'content',
+		() =>
+			typeof input === 'string'
+				? spelledInterior(input, '', 'i', F._slotRe_buildImaginaryLiteralArm9Arm2_content)
+				: input,
+		TSKindId.ImaginaryLiteralArm9Arm2
+	);
 	return F.buildImaginaryLiteralArm9Arm2(
-		_resolveOne<string>(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string'
-						? spelledInterior(input, '', 'i', F._slotRe_buildImaginaryLiteralArm9Arm2_content)
-						: input,
-				TSKindId.ImaginaryLiteralArm9Arm2
-			),
-			_K0,
-			_K0
-		)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText('hex-float', '0x', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
@@ -7082,7 +7138,9 @@ export function coerceToRuneLiteralEscapedOctalByte(
 		TSKindId.RuneLiteralEscapedOctalByte
 	);
 	return F.buildRuneLiteralEscapedOctalByte(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '0', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 

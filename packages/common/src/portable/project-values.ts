@@ -1,6 +1,6 @@
 import { engineOf, isLive } from '../engine-scope.ts';
 import { slotItems } from '../query-holds.ts';
-import { integerValue } from '../number.ts';
+import { hexFloatValue, integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, StepAnchor, UnitSidesWire } from '@sittir/types';
 import { nodeText, parseErrorsOf, sidesOf, sourceTextOf, spanOf, unitSidesOf } from '../node-data.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
@@ -240,8 +240,8 @@ export { nodeText };
 
 export const floatFrom = (text: string | undefined): number | undefined => {
 	if (text === undefined) return undefined;
-	const digits = text.replace(/(?<=\d)_(?=\d)/g, '');
-	if (!/^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(digits)) return undefined;
+	const digits = text.replaceAll('_', '');
+	if (!/^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(digits)) return hexFloatValue(digits);
 	const value = Number(digits);
 	return Number.isFinite(value) ? value : undefined;
 };

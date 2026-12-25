@@ -656,7 +656,7 @@ A kind's claims from its readable entries (`facts.ts::readableEntries`), with ea
 
 ### `packages/model/src/portable-unread.ts::SeatFacts`
 
-What the analysis of unread content asks of a grammar: its folds, its build arms, each kind's slots with what they can hold, each kind's claims, whether a node of a kind tells any text (a kind with one fixed text is stored as an id, and a delimiter without meaning is spelled from its content), and whether a container is read whole by its own reader.
+What the analysis of unread content asks of a grammar: its folds, its build arms, each kind's slots with what they can hold, each kind's claims, whether a node of a kind tells any text (a kind with one fixed text is stored as an id, a delimiter without meaning is spelled from its content, and a token that admits only white space has none to tell), and whether a container is read whole by its own reader.
 
 ### `packages/model/src/portable-unread.ts::slotFactsOf`
 
@@ -2669,7 +2669,7 @@ The arm applies when the member is set.
 
 ### `packages/model/src/portable-table.ts::PortablePickTest::kinds`
 
-The arm applies to the given kinds.
+The arm applies to the given kinds: those that any place the arm fills the slot from takes.
 
 ### `packages/model/src/portable-table.ts::PortablePickTest::text`
 
@@ -2881,7 +2881,11 @@ The call shape of the step's seat.
 
 ### `packages/model/src/portable-table.ts::PortableSlotStep::many`
 
-Whether the step takes many values.
+Whether the step takes many values. On a preset's last step it says that the preset is one item of a list, so it joins the items a slot or another preset puts there.
+
+### `packages/model/src/portable-table.ts::PortableSlotStep::order`
+
+On the last step of a route or a preset that fills a list: the place its kinds have among the kinds the grammar's slot names, the first of them where it has several. Parts that fill one list are written in this order, so a flag's word, a preset and a slot's items stand where the grammar puts them. A step with none fills a slot of one value, or holds no kind the slot names.
 
 ### `packages/model/src/portable-table.ts::PortableContainer::flatten`
 
@@ -2925,7 +2929,7 @@ By delimiter token kind id, the facets of each delimiter token that carry meanin
 
 ### `packages/model/src/portable-table.ts::PortableBuildTable::tokens`
 
-By kind id, the kinds whose read can be kept whole as `opaque`. A lexed token the external scanner makes from no rule of the grammar's own, its interior authored under `renderAs` (`AssembledLexedPattern::renderOnly`), is listed with no accessors: its text can fail that interior, and then it reads verbatim. Each holder of such a token is listed with the accessors of the slots that can hold one: python's `string`, whose `string_start` the scanner reads with a prefix like `bf` outside the prefix enum, and rust's `raw_string_literal`. A token the grammar writes as its own rule is never listed, even when the externals list holds it, as typescript's `escape_sequence` is: no scanner emits one, so its rule is its interior and its text cannot fail it. The portable reader keeps a listed kind's node raw when it, or an item at one of its accessors, reads verbatim, and throws on a verbatim token of a kind not listed (`emitPortableProjection`); a kind listed here gains the `opaque` raw arm in its read type.
+By kind id, the kinds whose read can be kept whole as `opaque`. A lexed token the external scanner makes from no rule of the grammar's own, its interior authored under `renderAs` (`AssembledLexedPattern::renderOnly`), is listed with no accessors: its text can fail that interior, and then it reads verbatim. Each holder of such a token that never reads by itself is listed with the accessors of the slots that can hold one: python's `string`, whose `string_start` the scanner reads with a prefix like `bf` outside the prefix enum, and rust's `raw_string_literal`. A token with a claim of its own, as rust's float literal, lists no holder: it is kept whole by itself, and the node around it still reads. A token the grammar writes as its own rule is never listed, even when the externals list holds it, as typescript's `escape_sequence` is: no scanner emits one, so its rule is its interior and its text cannot fail it. The portable reader keeps a listed kind's node raw when it, or an item at one of its accessors, reads verbatim, and throws on a verbatim token of a kind not listed (`emitPortableProjection`); a kind listed here gains the `opaque` raw arm in its read type.
 
 ### `packages/model/src/portable-table.ts::PortableDelimiterToken`
 
@@ -2989,7 +2993,7 @@ The member steps the read takes beside `slots` and no build takes: a form of a l
 
 ### `packages/model/src/portable-table.ts::PortableSlotStep::kinds`
 
-The kind ids of the form a step enters, where its grammar slot holds other kinds too. A read takes only a node of these kinds at the step and refuses the route for any other, and where the step holds a list it keeps only the items of these kinds. So the read takes the route of the form that is present by the form's kind, a stamped fact, not by which keys the present node happens to have: python's `with (a):` holds a parenthesized expression where the value's route through `as_pattern` steps, and the parenthesized expression's own `expression` is not read as the item's value. A step whose grammar slot holds only the kind it enters has no `kinds`.
+The kind ids of the form a step enters, where its grammar slot holds other kinds too. A read takes only a node of these kinds at the step and refuses the route for any other, and where the step holds a list it keeps only the items of these kinds. A step into a copy that another kind displays names the copy; the read tests the display's kind id as well, which is the one a parse gives (java's parameter list without a receiver shows as `formal_parameters`). So the read takes the route of the form that is present by the form's kind, a stamped fact, not by which keys the present node happens to have: python's `with (a):` holds a parenthesized expression where the value's route through `as_pattern` steps, and the parenthesized expression's own `expression` is not read as the item's value. A step whose grammar slot holds only the kind it enters has no `kinds`.
 
 ### `packages/model/src/portable-table.ts::PortableSlotStep::empty`
 
@@ -2999,6 +3003,10 @@ The builder of the form of a step's grammar slot that holds nothing (every read 
 
 Stamped on an arm whose slot admits a value an earlier arm of the path also takes, spelled with different fixed text. A read of that arm keeps the parsed node, because a read may normalize a value's spelling but never the value.
 
+### `packages/model/src/portable-table.ts::PortableBuildArm::text`
+
+The whole text of every node the arm reads, where the vocabulary declares the path as text and the claim fixes it: python's `type` node around `str` is `type.primitive.string`. The reader answers with this text and not with a structure, the type map gives the path this literal, and the path's guard takes it.
+
 ### `packages/model/src/portable-table.ts::PortableModifierStep::carriesNode`
 
 Marks a flag whose presence makes the node's source text part of its value. Python's `f"{a+b=}"` prints `a+b=` followed by the result, so respacing the expression changes the string. A read keeps such a node instead of a structure, and a build from a structure still sets the flag, since a new node has no source text to preserve.
@@ -3006,6 +3014,10 @@ Marks a flag whose presence makes the node's source text part of its value. Pyth
 ### `packages/model/src/portable-table.ts::PortableSeat::count`
 
 `true` on a seat that holds a count: how many times its slot repeats one fixed token. It is read and built as a number, never a list; the builder's count check refuses one below the slot's least.
+
+### `packages/model/src/portable-table.ts::PortableSeat::presence`
+
+Set where the seat's slot only says whether one fixed text stands there (a presence slot) and a list holds that text as an item. The builder takes `true` for it, not the token's kind id, and the read turns `true` into that id, so the item reads as its text like any token: java's `case null, default` reads its labels as the null literal and `'default'`.
 
 ### `packages/model/src/portable-table.ts::PortablePickTest::spelled`
 
@@ -3030,6 +3042,10 @@ What one slot of a kind can hold: its number among the kind's slots (`SlotSubjec
 ### `packages/model/src/portable-table.ts::PortableBuildTable::slots`
 
 By kind id, each slot of the kind under its accessor. Nodes that share a kind id share the entry, which holds what any of them can. The reader's emitter and the read types learn from it what a passed node can hold beside what a route reads (`seatReadsOf`).
+
+### `packages/model/src/portable-table.ts::PortableBuildTable::admitsOnlyWhitespace`
+
+The kind ids of the tokens whose text is always white space, such as what follows the opening quotes of java's text block. Such a token tells nothing, so a node whose only unread slot holds one still reads as a structure (`SeatFacts`).
 
 ### `packages/model/src/portable-table.ts::PortableSlotStep::anchor`
 

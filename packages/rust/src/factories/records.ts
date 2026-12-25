@@ -13,7 +13,6 @@ import type {
 	ConfigOf,
 	NonEmptyArray,
 	NumericConfig,
-	NumericLiteral,
 	OmitEach,
 	RefuseUndeclared,
 	RefusingConfig,
@@ -94,7 +93,6 @@ import {
 	_leafRe_buildLineCommentExtraSlashes,
 	_leafRe_buildLineCommentRegular,
 	_leafRe_buildBlockCommentRegular,
-	_leafRe_buildFloatLiteral,
 	_leafRe_buildStringContent,
 	_leafRe_buildRawStringLiteralContent,
 	_leafRe_buildDocComment,
@@ -118,6 +116,8 @@ import {
 	_slotRe_buildEscapeSequenceUnicodeFixed_content,
 	_slotRe_buildEscapeSequenceUnicodeBraced_content,
 	_slotRe_buildEscapeSequenceHex_content,
+	_slotRe_buildFloatLiteral_content,
+	_slotRe_buildFloatLiteral_suffix,
 	_slotRe_buildRawStringLiteralStart_prefix,
 	_slotRe_buildRawStringLiteralStart_hashes,
 	_slotRe_buildRawStringLiteralEnd_hashes,
@@ -28796,46 +28796,130 @@ function withAttributedTypeParameter(node: object, setter: string, args: readonl
 	throw new Error(`attributed_type_parameter has no $with.${setter}`);
 }
 
-export function buildFloatLiteral<const N extends string | number>(
-	text: N & NumericLiteral<N, false>
-): LeafLiteral<T.FloatLiteral.Bound['$type']>;
-export function buildFloatLiteral(text: string | number): LeafLiteral<T.FloatLiteral.Bound['$type']> {
-	text = numberText('float', '.0', text);
-	if (typeof text !== 'string') throw new Error(`float_literal: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`float_literal: text must be non-empty`);
-	if (!_leafRe_buildFloatLiteral.test(text))
-		throw new Error(`float_literal: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.FloatLiteral as const, text, O.objectFloatLiteral$view) as unknown as LeafLiteral<
-		T.FloatLiteral.Bound['$type']
-	>;
+export function buildFloatLiteral<
+	const C extends WidenSlots<T.FloatLiteral.Config, { content: number }>,
+	ContentSlot extends T.FloatLiteral.Config['content'],
+	SuffixSlot extends T.FloatLiteral.Config['suffix']
+>(
+	config: C &
+		NumericConfig<C, { content: false }> &
+		RefuseUndeclared<C, WidenSlots<T.FloatLiteral.Config, { content: number }>> &
+		RefusingConfig<WidenSlots<T.FloatLiteral.Config, { content: number }>, { content: ContentSlot; suffix: SuffixSlot }>
+): T.FloatLiteral.Bound;
+export function buildFloatLiteral(
+	config: WidenSlots<T.FloatLiteral.Config, { content: number }>
+): T.FloatLiteral.Bound {
+	currentHandle()?.admit?.(TSKindId.FloatLiteral, [config]);
+	const _content = numberText('float', '.0', config.content);
+	if (typeof _content !== 'string')
+		throw new Error(`float_literal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildFloatLiteral_content.test(_content))
+		throw new Error(`float_literal.content: text does not match pattern: ${describeValue(_content)}`);
+	const _suffix = config.suffix;
+	if (_suffix !== undefined && typeof _suffix !== 'string')
+		throw new Error(`float_literal.suffix: text must be a string: ${describeValue(_suffix)}`);
+	if (_suffix !== undefined && !_slotRe_buildFloatLiteral_suffix.test(_suffix))
+		throw new Error(`float_literal.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'float_literal', { content: _content, suffix: _suffix });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.FloatLiteral as const, { _content, _suffix });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.FloatLiteral as const);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _suffix);
+		const node = arena.view(record);
+		return node as unknown as T.FloatLiteral.Bound;
+	});
 }
 
-function leafFloatLiteral(
-	tree: TreeHandle,
-	textRef: BuiltText,
-	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
-): object {
-	const node = {
-		$type: TSKindId.FloatLiteral as const,
-		$tree: tree,
-		$textRef: textRef,
-		$site: site,
-		$words: words,
-		[RELEASE_COUNT]: releaseCount,
-		$_layout: undefined,
-		$text: leafText,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
-	return node;
+function buildFloatLiteral$patch(
+	source: object,
+	config: WidenSlots<T.FloatLiteral.Config, { content: number }>
+): T.FloatLiteral.Bound {
+	currentHandle()?.admit?.(TSKindId.FloatLiteral, [config]);
+	const _content = numberText('float', '.0', config.content);
+	if (typeof _content !== 'string')
+		throw new Error(`float_literal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildFloatLiteral_content.test(_content))
+		throw new Error(`float_literal.content: text does not match pattern: ${describeValue(_content)}`);
+	const _suffix = config.suffix;
+	if (_suffix !== undefined && typeof _suffix !== 'string')
+		throw new Error(`float_literal.suffix: text must be a string: ${describeValue(_suffix)}`);
+	if (_suffix !== undefined && !_slotRe_buildFloatLiteral_suffix.test(_suffix))
+		throw new Error(`float_literal.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'float_literal', { content: _content, suffix: _suffix });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.FloatLiteral as const, { _content, _suffix });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.FloatLiteral as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, carriedSlot(source, 'suffix', _suffix));
+		const node = arena.view(record);
+		return node as unknown as T.FloatLiteral.Bound;
+	});
+}
+function buildFloatLiteral$set(
+	source: object,
+	...[slot, input]: ['content', Partial<T.FloatLiteral.Config>] | ['suffix', Partial<T.FloatLiteral.Config>]
+): T.FloatLiteral.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'content':
+			case 'suffix':
+				return buildFloatLiteral$patch(source, { ...(inputs.config as T.FloatLiteral.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'content': {
+			const config = input;
+			const _content = numberText('float', '.0', config.content);
+			if (typeof _content !== 'string')
+				throw new Error(`float_literal.content: text must be a string: ${describeValue(_content)}`);
+			if (!_slotRe_buildFloatLiteral_content.test(_content))
+				throw new Error(`float_literal.content: text does not match pattern: ${describeValue(_content)}`);
+			return setSlot(
+				source,
+				TSKindId.FloatLiteral as const,
+				'float_literal',
+				0,
+				'content',
+				_content
+			) as unknown as T.FloatLiteral.Bound;
+		}
+		case 'suffix': {
+			const config = input;
+			const _suffix = config.suffix;
+			if (_suffix !== undefined && typeof _suffix !== 'string')
+				throw new Error(`float_literal.suffix: text must be a string: ${describeValue(_suffix)}`);
+			if (_suffix !== undefined && !_slotRe_buildFloatLiteral_suffix.test(_suffix))
+				throw new Error(`float_literal.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+			return setSlot(
+				source,
+				TSKindId.FloatLiteral as const,
+				'float_literal',
+				1,
+				'suffix',
+				_suffix
+			) as unknown as T.FloatLiteral.Bound;
+		}
+	}
+}
+function withFloatLiteral(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string | number>) =>
+				rebuilt(node, handle, () => buildFloatLiteral$set(node, 'content', { content: value }))
+			);
+		case 'suffix':
+			return applySetter(args, (value?: Admit<string>) =>
+				rebuilt(node, handle, () => buildFloatLiteral$set(node, 'suffix', { suffix: value }))
+			);
+	}
+	throw new Error(`float_literal has no $with.${setter}`);
 }
 
 export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bound['$type']> {
@@ -32057,7 +32141,7 @@ export type FluentKindMap = {
 	array_expression_repeat: T.ArrayExpressionRepeat.Bound;
 	array_expression_list: T.ArrayExpressionList.Bound;
 	attributed_type_parameter: T.AttributedTypeParameter.Bound;
-	float_literal: T.FloatLiteral;
+	float_literal: T.FloatLiteral.Bound;
 	string_content: T.StringContent;
 	raw_string_literal_content: T.RawStringLiteralContent;
 	outer_doc_comment_marker: T.OuterDocCommentMarker;
@@ -32391,6 +32475,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		154: withEscapeSequenceHex,
 		159: withRawStringLiteralStart,
 		161: withRawStringLiteralEnd,
+		162: withFloatLiteral,
 		176: withSourceFile,
 		179: withExpressionStatement,
 		181: withMacroRule,
@@ -32629,6 +32714,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		154: 4,
 		159: 5,
 		161: 4,
+		162: 5,
 		176: 4,
 		179: 3,
 		181: 4,
@@ -32867,6 +32953,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		154: 2,
 		159: 2,
 		161: 2,
+		162: 2,
 		176: 2,
 		179: 2,
 		181: 2,
@@ -33135,6 +33222,10 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_hashes']
 		],
 		161: [[2, false, '_hashes']],
+		162: [
+			[2, false, '_content'],
+			[3, false, '_suffix']
+		],
 		176: [
 			[2, false, '_shebang'],
 			[3, true, '_statements']
@@ -33874,7 +33965,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		155: leafLineCommentRegular,
 		157: leafStringContent,
 		160: leafRawStringLiteralContent,
-		162: leafFloatLiteral,
 		165: leafBlockCommentContent,
 		166: leafDocComment,
 		167: leafErrorSentinel,

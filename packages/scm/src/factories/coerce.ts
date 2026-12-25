@@ -303,6 +303,10 @@ function _takesByDefault(_holder: string, _kind: string | undefined): boolean {
 	return false;
 }
 
+function _givesWay(_holder: string, _kind: string | undefined): boolean {
+	return false;
+}
+
 function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
 	if (v === undefined || v === null || Array.isArray(v)) return v;
 	switch (holder) {
@@ -349,7 +353,9 @@ function _placeKind(
 	const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
 	const arm =
 		arms.length <= 1
-			? arms[0]
+			? defaultArm !== undefined && _givesWay(defaultArm, arms[0])
+				? undefined
+				: arms[0]
 			: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
 				(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
 	if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);

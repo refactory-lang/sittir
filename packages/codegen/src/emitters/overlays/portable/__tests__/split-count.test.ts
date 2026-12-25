@@ -40,11 +40,11 @@ const declaringSplit: Vocabulary = {
 	slots: (path) => (path === PATH ? new Map([['split', { optional: true, modifier: false }]]) : new Map())
 };
 
-const boundsOf = async (vocabulary: Vocabulary): Promise<readonly PortableSlotRoute[]> => {
+const boundsOf = async (vocabulary: Vocabulary, claims: readonly string[] = CLAIMS): Promise<readonly PortableSlotRoute[]> => {
 	const { nodeMap, generatedIdTables } = buildNodeMap(RULES);
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules: RULES, supertypes: [] });
-	const input = { grammar: 'g', bindings: await readBindings(CLAIMS.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary };
+	const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary };
 	const table = emitPortable(input, nodeMap, kindEntries, new Map()).emit.table;
 	return table.paths[PATH]!.arms[0]!.slots.filter((route) => route.name === 'bounds');
 };
@@ -52,6 +52,14 @@ const boundsOf = async (vocabulary: Vocabulary): Promise<readonly PortableSlotRo
 describe("a list slot whose routes reach two places that hold one kind", () => {
 	it("stamps the second place's route with the holder's split count", async () => {
 		const bounds = await boundsOf(declaringSplit);
+		expect(bounds.map((route) => [route.steps[0]!.key, route.split])).toEqual([
+			['whereClause', undefined],
+			['trailingWhereClause', 'split']
+		]);
+	});
+
+	it("takes the places in the grammar's order, whatever the order of their claims", async () => {
+		const bounds = await boundsOf(declaringSplit, [...CLAIMS.slice(0, 2), CLAIMS[3]!, CLAIMS[2]!, CLAIMS[4]!]);
 		expect(bounds.map((route) => [route.steps[0]!.key, route.split])).toEqual([
 			['whereClause', undefined],
 			['trailingWhereClause', 'split']

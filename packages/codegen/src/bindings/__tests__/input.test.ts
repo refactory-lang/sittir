@@ -99,6 +99,23 @@ describe('grammarInput', () => {
 		expect(fieldOf('macro_invocation')).toMatchObject({ field: 'function', name: 'function' });
 		expect(fieldOf('macro_pattern')).toMatchObject({ field: 'function', name: 'function' });
 	});
+
+	it('binds a field a claim captures on the name a hidden rule is shown under through the renames of that rule', async () => {
+		const scm = join(mkdtempSync(join(tmpdir(), 'sittir-input-')), 'bindings.scm');
+		writeFileSync(scm, '(new_expression type: (_) @callee)\n');
+		const record = modelRecord({
+			nodes: [
+				{ kind: '_new_expression', shownAs: ['new_expression'], slots: [{ name: 'callee', accessor: 'callee', required: true, values: [{ kind: 'node-ref' as const, parseKind: 'identifier' }] }] },
+				{ kind: 'identifier', modelType: 'leaf' }
+			]
+		});
+		const raw = {
+			rules: { _new_expression: { type: SEQ, members: [{ type: STRING, value: 'new' }, { type: FIELD, name: 'callee', content: { type: SYMBOL, name: 'identifier' } }] } as Rule<'evaluate'> },
+			bindingEffects: [{ kind: 'segment' as const, owner: '_new_expression', from: 'type:', to: 'callee:' }]
+		};
+		const input = await grammarInput('java', raw, record, scm, EMPTY_VOCABULARY);
+		expect(input?.bindings.slots.find((fact) => fact.owner === 'new_expression' && fact.route === 'rename')).toMatchObject({ field: 'callee', name: 'callee' });
+	});
 });
 
 describe('renamedFromOf', () => {

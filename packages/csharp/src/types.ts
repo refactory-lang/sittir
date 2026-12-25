@@ -3764,7 +3764,7 @@ export interface GlobalStatement {
 		readonly _statement: 'statement';
 	};
 	readonly __inputHints__?: {
-		readonly statement: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly statement: KindEnum<';', TSKindId.EmptyStatement> | Statement;
 	};
 	readonly __bareNodes__?: {
 		readonly statement: _N1;
@@ -4097,7 +4097,7 @@ export interface ClassDeclaration {
 			| TSKindId.VirtualKeyword
 			| TSKindId.VolatileKeyword
 		>[];
-		readonly declaration_list_body: KindEnum<';', TSKindId.Semi> | DeclarationListBody;
+		readonly declaration_list_body: KindEnum<';', TSKindId.DeclarationListBodyWithoutBody> | DeclarationListBody;
 	};
 	readonly __bareNodes__?: {
 		readonly attribute_lists: never;
@@ -4212,7 +4212,7 @@ export interface StructDeclaration {
 			| TSKindId.VolatileKeyword
 		>[];
 		readonly ref?: BaseBooleanKeyword<'ref'>;
-		readonly declaration_list_body: KindEnum<';', TSKindId.Semi> | DeclarationListBody;
+		readonly declaration_list_body: KindEnum<';', TSKindId.DeclarationListBodyWithoutBody> | DeclarationListBody;
 	};
 	readonly __bareNodes__?: {
 		readonly attribute_lists: never;
@@ -4412,7 +4412,7 @@ export interface InterfaceDeclaration {
 		>[];
 		readonly type_parameters?: readonly TypeParameter[] | undefined;
 		readonly base_list?: readonly (Type | PrimaryConstructorBaseType)[] | undefined;
-		readonly declaration_list_body: KindEnum<';', TSKindId.Semi> | DeclarationListBody;
+		readonly declaration_list_body: KindEnum<';', TSKindId.DeclarationListBodyWithoutBody> | DeclarationListBody;
 	};
 	readonly __wrapperHints__?: {
 		readonly type_parameters: TypeParameterList;
@@ -4572,7 +4572,7 @@ export interface DelegateDeclaration {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -4733,7 +4733,7 @@ export interface RecordDeclaration {
 			| TSKindId.VolatileKeyword
 		>[];
 		readonly operator?: KindEnum<'class' | 'struct', TSKindId.ClassKeyword | TSKindId.StructKeyword>;
-		readonly declaration_list_body: KindEnum<';', TSKindId.Semi> | DeclarationListBody;
+		readonly declaration_list_body: KindEnum<';', TSKindId.DeclarationListBodyWithoutBody> | DeclarationListBody;
 	};
 	readonly __bareNodes__?: {
 		readonly attribute_lists: never;
@@ -4896,7 +4896,7 @@ export interface BaseList {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -4947,7 +4947,9 @@ export interface TypeParameterConstraintsClause {
 		readonly type_parameter_constraint: NonEmptyArray<
 			| KindEnum<
 					'struct' | 'notnull' | 'unmanaged',
-					TSKindId.StructKeyword | TSKindId.NotnullKeyword | TSKindId.UnmanagedKeyword
+					| TSKindId.TypeParameterConstraintStruct
+					| TSKindId.TypeParameterConstraintNotnull
+					| TSKindId.TypeParameterConstraintUnmanaged
 			  >
 			| TypeParameterConstraint
 		>;
@@ -5087,7 +5089,7 @@ export interface OperatorDeclaration {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -5342,7 +5344,7 @@ export interface ConversionOperatorDeclaration {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -5810,7 +5812,7 @@ export interface MethodDeclaration {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -5998,7 +6000,7 @@ export interface EventDeclaration {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -6400,7 +6402,7 @@ export interface IndexerDeclaration {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -6599,7 +6601,7 @@ export interface PropertyDeclaration {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -6761,7 +6763,7 @@ export interface Parameter {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -6862,7 +6864,7 @@ export interface ParameterArray {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -7030,7 +7032,7 @@ export interface Block {
 		readonly _statements: 'statements';
 	};
 	readonly __inputHints__?: {
-		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
+		readonly statements?: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement)[];
 	};
 	readonly __bareNodes__?: {
 		readonly statements: _N1;
@@ -7104,7 +7106,7 @@ export interface VariableDeclaration {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -7174,7 +7176,7 @@ export interface UsingVariableDeclaration {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -7910,7 +7912,7 @@ export interface FunctionPointerType {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -8054,7 +8056,6 @@ export interface FunctionPointerParameter {
 					| TSKindId.NintKeyword
 					| TSKindId.NuintKeyword
 					| TSKindId.VoidKeyword
-					| TSKindId.VarKeyword
 			  >
 			| AliasQualifiedName
 			| QualifiedName
@@ -8139,7 +8140,7 @@ export interface RefType {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -8244,7 +8245,7 @@ export interface TupleElement {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -8325,7 +8326,7 @@ export interface DoStatement {
 		readonly _condition: 'condition';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.EmptyStatement> | Statement;
 		readonly condition:
 			| KindEnum<
 					'base' | 'null' | 'true' | 'false' | 'this',
@@ -8401,7 +8402,7 @@ export interface FixedStatement {
 		readonly _statement: 'statement';
 	};
 	readonly __inputHints__?: {
-		readonly statement: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly statement: KindEnum<';', TSKindId.EmptyStatement> | Statement;
 	};
 	readonly __bareNodes__?: {
 		readonly statement: _N1;
@@ -8449,7 +8450,7 @@ export interface ForStatement {
 			  >
 			| Expression
 		)[];
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.EmptyStatement> | Statement;
 	};
 	readonly __wrapperHints__?: {
 		readonly initializer: ForStatementConditionsInitializer;
@@ -8547,7 +8548,7 @@ export interface LockStatement {
 					| TSKindId.ThisKeyword
 			  >
 			| Expression;
-		readonly statement: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly statement: KindEnum<';', TSKindId.EmptyStatement> | Statement;
 	};
 	readonly __bareNodes__?: {
 		readonly expression: never;
@@ -8625,7 +8626,7 @@ export interface SwitchSection {
 	};
 	readonly __inputHints__?: {
 		readonly switch_section_case: KindEnum<'default', TSKindId.DefaultKeyword> | SwitchSectionCase;
-		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
+		readonly statements?: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement)[];
 	};
 	readonly __bareNodes__?: {
 		readonly switch_section_case: _N14;
@@ -8778,7 +8779,7 @@ export interface CatchDeclaration {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -8928,7 +8929,7 @@ export interface UsingStatement {
 			  >
 			| UsingVariableDeclaration
 			| Expression;
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.EmptyStatement> | Statement;
 	};
 	readonly __bareNodes__?: {
 		readonly content: never;
@@ -8985,7 +8986,7 @@ export interface ForeachStatement {
 					| TSKindId.ThisKeyword
 			  >
 			| Expression;
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.EmptyStatement> | Statement;
 	};
 	readonly __bareNodes__?: {
 		readonly content: never;
@@ -9059,7 +9060,7 @@ export interface LabeledStatement {
 		readonly _statement: 'statement';
 	};
 	readonly __inputHints__?: {
-		readonly statement: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly statement: KindEnum<';', TSKindId.EmptyStatement> | Statement;
 	};
 	readonly __bareNodes__?: {
 		readonly statement: _N1;
@@ -9096,8 +9097,8 @@ export interface IfStatement {
 					| TSKindId.ThisKeyword
 			  >
 			| Expression;
-		readonly consequence: KindEnum<';', TSKindId.Semi> | Statement;
-		readonly alternative?: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly consequence: KindEnum<';', TSKindId.EmptyStatement> | Statement;
+		readonly alternative?: KindEnum<';', TSKindId.EmptyStatement> | Statement;
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
@@ -9139,7 +9140,7 @@ export interface WhileStatement {
 					| TSKindId.ThisKeyword
 			  >
 			| Expression;
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.EmptyStatement> | Statement;
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
@@ -9342,7 +9343,7 @@ export interface LocalFunctionStatement {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -9577,7 +9578,7 @@ export interface TypePattern {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -9730,7 +9731,6 @@ export interface RecursivePattern {
 					| TSKindId.NintKeyword
 					| TSKindId.NuintKeyword
 					| TSKindId.VoidKeyword
-					| TSKindId.VarKeyword
 			  >
 			| AliasQualifiedName
 			| QualifiedName
@@ -10074,7 +10074,6 @@ export interface DeclarationPattern {
 					| TSKindId.NintKeyword
 					| TSKindId.NuintKeyword
 					| TSKindId.VoidKeyword
-					| TSKindId.VarKeyword
 			  >
 			| ArrayType
 			| AliasQualifiedName
@@ -10833,7 +10832,7 @@ export interface FromClause {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -10926,7 +10925,7 @@ export interface JoinClause {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -11432,7 +11431,7 @@ export interface AsExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -11514,7 +11513,7 @@ export interface IsExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -11626,7 +11625,7 @@ export interface CastExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -12637,7 +12636,7 @@ export interface ObjectCreationExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -12777,7 +12776,7 @@ export interface LambdaExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -13250,7 +13249,7 @@ export interface DeclarationExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -13318,7 +13317,7 @@ export interface DefaultExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -13472,7 +13471,7 @@ export interface SizeofExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -13537,7 +13536,7 @@ export interface TypeofExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -13713,7 +13712,7 @@ export interface RefvalueExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -14195,7 +14194,7 @@ export interface PreprocIfInTopLevel {
 			| PreprocBinaryExpression
 			| PreprocParenthesizedExpression;
 		readonly elements?: readonly (
-			| KindEnum<';', TSKindId.Semi>
+			| KindEnum<';', TSKindId.EmptyStatement>
 			| ExternAliasDirective
 			| UsingDirective
 			| GlobalAttribute
@@ -14264,7 +14263,7 @@ export interface PreprocElseInTopLevel {
 	};
 	readonly __inputHints__?: {
 		readonly elements?: readonly (
-			| KindEnum<';', TSKindId.Semi>
+			| KindEnum<';', TSKindId.EmptyStatement>
 			| ExternAliasDirective
 			| UsingDirective
 			| GlobalAttribute
@@ -14345,7 +14344,7 @@ export interface PreprocElifInTopLevel {
 			| PreprocBinaryExpression
 			| PreprocParenthesizedExpression;
 		readonly elements?: readonly (
-			| KindEnum<';', TSKindId.Semi>
+			| KindEnum<';', TSKindId.EmptyStatement>
 			| ExternAliasDirective
 			| UsingDirective
 			| GlobalAttribute
@@ -15885,7 +15884,7 @@ export interface ForeachStatementInitializerArm {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -16212,7 +16211,7 @@ export interface TypeParameterConstraintDefault {
 					| 'nuint'
 					| 'void',
 					| TSKindId.ConstructorConstraint
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -16580,7 +16579,7 @@ export interface TypeArgumentListBound {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -16692,7 +16691,7 @@ export interface UsingDirectiveAlias {
 					| 'nint'
 					| 'nuint'
 					| 'void',
-					| TSKindId.VarKeyword
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword

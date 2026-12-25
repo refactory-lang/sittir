@@ -103,8 +103,15 @@ describe('the portable build table', () => {
 	it('sets a modifier by its token through the intermediate kind that holds it', () => {
 		const method = readPortableTable('java')!.paths['declaration.member.method']!.arms.find((arm) => arm.kind === java.kinds.MethodDeclaration)!;
 		expect(method.modifiers.final).toEqual({
-			presets: [{ steps: [{ key: 'modifiers', builder: 'modifiers', optional: true }, { key: 'elements' }], kind: java.kinds.FinalKeyword }]
+			presets: [{ steps: [{ key: 'modifiers', builder: 'modifiers', optional: true }, { key: 'elements', many: true, order: expect.any(Number) }], kind: java.kinds.FinalKeyword }]
 		});
+	});
+
+	it("lists a scanner's token at the node it opens or closes, and not at a node that holds one which reads by itself", () => {
+		const { tokens } = tables.rust.table;
+		expect(tokens?.[rust.kinds.RawStringLiteral]).toEqual(['rawStringLiteralStart', 'rawStringLiteralEnd']);
+		expect(tokens?.[rust.kinds.FloatLiteral]).toEqual([]);
+		expect(tokens?.[rust.kinds.BinaryExpression]).toBeUndefined();
 	});
 
 	it('picks a fixed literal by its text, and builds it as its kind id', () => {

@@ -2,6 +2,9 @@ import type { GrammarMap, Slot } from '../../map.ts';
 import type { Under } from '../../utils.ts';
 export namespace Literal {
 	export namespace Number {
+		export interface Float<G extends GrammarMap, K extends Under<'literal.number.float'> = 'literal.number.float'> {
+			readonly suffix?: Slot<G, K, 'suffix', string>;
+		}
 		export interface Integer<G extends GrammarMap, K extends Under<'literal.number.integer'> = 'literal.number.integer'> {
 			readonly suffix?: Slot<G, K, 'suffix', string>;
 			// r only

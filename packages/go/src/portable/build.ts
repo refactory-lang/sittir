@@ -3473,22 +3473,6 @@ const literal_number_integer_hex$84 = (
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteral.arm5(value) : b.intLiteral.arm5(value);
 };
-const literal_number_integer_imaginary$91 = (
-	input: PathInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-): ReturnType<typeof b.imaginaryLiteralArm1> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.imaginary', unroutedSlot);
-	const value = input.$value;
-	return typeof value === 'bigint' ? b.imaginaryLiteralArm1(value) : b.imaginaryLiteralArm1(value);
-};
-const literal_number_integer_imaginary$96 = (
-	input: PathInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-): ReturnType<typeof b.imaginaryLiteralArm6> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
-	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.imaginary', unroutedSlot);
-	if (typeof input.$value === 'bigint') return unnumbered('literal.number.integer.imaginary', 'bigint');
-	return b.imaginaryLiteralArm6(input.$value);
-};
 const literal_number_integer_octal$83 = (
 	input: PathInput<GoMap, 'literal.number.integer.octal', 'octal'>
 ): ReturnType<typeof b.intLiteral.arm4> => {
@@ -3724,36 +3708,6 @@ const literal_number_integer_hex = (
 ): ReturnType<typeof b.intLiteral.arm5> => {
 	return literal_number_integer_hex$84(input);
 };
-const literal_number_integer_imaginary = (
-	input: PathInput<GoMap, 'literal.number.integer.imaginary'>
-):
-	| ReturnType<typeof b.imaginaryLiteralArm1>
-	| ReturnType<typeof b.imaginaryLiteralArm2>
-	| ReturnType<typeof b.imaginaryLiteralArm3>
-	| ReturnType<typeof b.imaginaryLiteralArm4>
-	| ReturnType<typeof b.imaginaryLiteralArm5>
-	| ReturnType<typeof b.imaginaryLiteralArm6>
-	| ReturnType<typeof b.imaginaryLiteralArm7>
-	| ReturnType<typeof b.imaginaryLiteralArm8>
-	| ReturnType<typeof b.imaginaryLiteralArm9Arm2>
-	| ReturnType<typeof b.imaginaryLiteralArm9Arm1>
-	| ReturnType<typeof b.imaginaryLiteralArm9Arm3> => {
-	if (typeof input.$value === 'bigint') return literal_number_integer_imaginary$91(input);
-	if (typeof input.$value === 'number') {
-		if (Number.isSafeInteger(input.$value)) return literal_number_integer_imaginary$91(input);
-		return literal_number_integer_imaginary$96(input);
-	}
-	throw noFormBuildsError('go', 'literal.number.integer.imaginary', input, [
-		{ absent: [], required: ['$value'] },
-		{ absent: [], required: ['$value'] },
-		{ absent: [], required: ['$value'] },
-		{ absent: [], required: ['$value'] },
-		{ absent: [], required: ['$value'] },
-		{ absent: [], required: ['$value'] },
-		{ absent: [], required: ['$value'] },
-		{ absent: [], required: ['$value'] }
-	]);
-};
 const literal_number_integer_octal = (
 	input: PathInput<GoMap, 'literal.number.integer.octal'>
 ): ReturnType<typeof b.intLiteral.arm4> => {
@@ -3833,7 +3787,6 @@ export const portableBuild = {
 			integer: Object.assign(literal_number_integer, {
 				binary: literal_number_integer_binary,
 				hex: literal_number_integer_hex,
-				imaginary: literal_number_integer_imaginary,
 				octal: literal_number_integer_octal
 			})
 		},

@@ -3415,28 +3415,9 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "literal.string.multiline",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
-      "slots": [
-        {
-          "name": "rawStringLiteralContent",
-          "route": "slot",
-          "slot": "raw_string_literal_content",
-          "path": [
-            {
-              "owner": "raw_string_literal",
-              "slot": "raw_string_literal_content"
-            }
-          ]
-        }
-      ],
+      "slots": [],
       "container": {
         "slot": "raw_string_literal_content",
         "kinds": [
@@ -4931,9 +4912,9 @@
       },
       {
         "depth": 3,
-        "paths": 49,
+        "paths": 48,
         "kinds": 45,
-        "refinements": 27
+        "refinements": 26
       },
       {
         "depth": 4,

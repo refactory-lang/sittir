@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PortableRows, QuerySlots } from '@sittir/types';
-import { classifierOf } from '../src/portable/classify.ts';
+import { classifierOf, readsAs } from '../src/portable/classify.ts';
 import { anchoredValues } from '../src/portable/project-values.ts';
 import { anchored } from '../src/query-holds.ts';
 
@@ -291,5 +291,22 @@ describe('classifierOf refinements', () => {
 
 	it('keeps the first entry that holds among paths that do not refine each other', () => {
 		expect(read(method('new', 'pub'))).toBe('declaration.member.constructor');
+	});
+});
+
+describe("a text given to a path's guard", () => {
+	const texts = { ...ROWS, table: { ...ROWS.table, texts: { str: ['literal.keyword.str'], constructed: ['literal.keyword.str'] }, paths: { ...ROWS.table.paths, 'literal.keyword.str': { ids: [FUNCTION], exact: false } } } };
+	const holdsFor = (text: string): readonly string[] => Object.keys(texts.table.paths).filter((path) => readsAs(texts, path, text));
+
+	it('holds where a kind of that fixed text reads as the path', () => {
+		expect(holdsFor('true')).toEqual(['literal.keyword', 'literal.keyword.true']);
+	});
+
+	it('holds at and above a path a claim reads that text as', () => {
+		expect(holdsFor('str')).toEqual(['literal', 'literal.keyword', 'literal.keyword.str']);
+	});
+
+	it('holds for no path where nothing reads as the text, one every object has a member for included', () => {
+		expect([holdsFor('word'), holdsFor('constructor')]).toEqual([[], []]);
 	});
 });

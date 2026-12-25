@@ -159,26 +159,74 @@ describe('a path one of whose arms every seat takes, the other told from it by w
 	});
 });
 
-describe('a path whose arms a modifier tells apart, each missing from a seat that takes the other', () => {
+describe('a path whose arms a modifier tells apart', () => {
 	const held = (content: unknown) => field('item', content);
 	const rules = {
-		program: repeat(choice(sym('lets'), sym('shorts'), sym('longs'))),
+		program: repeat(choice(sym('lets'), sym('vars'), sym('shorts'), sym('longs'))),
 		lets: seq(str('let'), held(choice(sym('short'), sym('long')))),
+		vars: seq(str('var'), held(choice(sym('short'), sym('long')))),
 		shorts: seq(str('s'), held(choice(sym('short'), sym('identifier')))),
 		longs: seq(str('l'), held(choice(sym('long'), sym('identifier')))),
 		short: seq(str('-'), field('name', sym('identifier'))),
 		long: seq(str('asserts'), field('name', sym('identifier'))),
 		identifier: { type: PATTERN, value: '[a-z]+' }
-	} as never;
+	};
 	const claims = ['(short) @clause.arm', '(short name: (_) @name)', '(long) @clause.arm', '(long name: (_) @name)'];
 
-	it('builds at the root through each of them, since the modifier a structure states or leaves out names its arm', async () => {
-		const { root, armOf } = await armsAt('clause.arm', rules, ['lets', 'shorts', 'longs'], [...claims, '(long "asserts" @asserts)'], modifierVocabulary('asserts'));
+	it.each([
+		{ missing: 'each missing from a seat that takes the other', holders: ['lets', 'shorts', 'longs'] },
+		{ missing: 'one of them missing from a seat', holders: ['lets', 'vars', 'shorts'] }
+	])('builds at the root through each of them, since the modifier a structure states or leaves out names its arm, $missing', async ({ holders }) => {
+		const { program: _, lets, vars, shorts, longs, ...kinds } = rules;
+		const taken = Object.fromEntries(Object.entries({ lets, vars, shorts, longs }).filter(([name]) => holders.includes(name)));
+		const { root, armOf } = await armsAt('clause.arm', { program: repeat(choice(...holders.map(sym))), ...taken, ...kinds } as never, holders, [...claims, '(long "asserts" @asserts)'], modifierVocabulary('asserts'));
 		expect(armOf('long').when).toContainEqual({ modifier: 'asserts', set: true });
 		expect(armOf('short').when).toContainEqual({ modifier: 'asserts', set: false });
 		expect(root).toBe(true);
 		expect(armOf('short').holders).toBeUndefined();
 		expect(armOf('long').holders).toBeUndefined();
+	});
+});
+
+describe('a path whose arms the kind of a required slot tells apart, each missing from a seat that takes the other', () => {
+	const held = (content: unknown) => field('item', content);
+	const body = (content: unknown) => field('body', content);
+	const rulesOf = (short: unknown, long: unknown) =>
+		({
+			program: repeat(choice(sym('lets'), sym('shorts'), sym('longs'))),
+			lets: seq(str('let'), held(choice(sym('short'), sym('long')))),
+			shorts: seq(str('s'), held(choice(sym('short'), sym('identifier')))),
+			longs: seq(str('l'), held(choice(sym('long'), sym('identifier')))),
+			short: seq(str('-'), short),
+			long: seq(str('+'), long),
+			call: seq(str('c'), field('name', sym('identifier'))),
+			group: seq(str('('), field('name', sym('identifier')), str(')')),
+			identifier: { type: PATTERN, value: '[a-z]+' }
+		}) as never;
+	const CLAIMS = [
+		...['short', 'long'].flatMap((kind) => [`(${kind}) @clause.arm`, `(${kind} body: (_) @body)`]),
+		'(call) @expression.call',
+		'(call name: (_) @name)',
+		'(group) @expression.group',
+		'(group name: (_) @name)'
+	];
+	const arms = (short: unknown, long: unknown) => armsAt('clause.arm', rulesOf(short, long), ['lets', 'shorts', 'longs'], CLAIMS);
+
+	it('builds at the root through each of them, since what a structure states there names its arm', async () => {
+		const { root, armOf } = await arms(body(sym('call')), body(sym('group')));
+		expect(root).toBe(true);
+		expect(armOf('short').holders).toBeUndefined();
+		expect(armOf('long').holders).toBeUndefined();
+	});
+
+	it.each([
+		['one of them takes the kinds of the other too', body(sym('call')), body(choice(sym('call'), sym('group')))],
+		['the slot may be left out', optional(body(sym('call'))), optional(body(sym('group')))]
+	])('has no root build when %s', async (_, short, long) => {
+		const { root, armOf } = await arms(short, long);
+		expect(root).toBe(false);
+		expect(armOf('short').holders?.length).toBe(2);
+		expect(armOf('long').holders?.length).toBe(2);
 	});
 });
 

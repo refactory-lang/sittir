@@ -1218,6 +1218,10 @@ function _takesByDefault(_holder: string, _kind: string | undefined): boolean {
 	return false;
 }
 
+function _givesWay(_holder: string, _kind: string | undefined): boolean {
+	return false;
+}
+
 function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
 	if (v === undefined || v === null || Array.isArray(v)) return v;
 	switch (holder) {
@@ -1269,7 +1273,9 @@ function _placeKind(
 	const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
 	const arm =
 		arms.length <= 1
-			? arms[0]
+			? defaultArm !== undefined && _givesWay(defaultArm, arms[0])
+				? undefined
+				: arms[0]
 			: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
 				(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
 	if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);
@@ -4591,7 +4597,7 @@ export function coerceToDottedName<const I extends T.DottedName.Loose>(
 	input: I & RefuseUndeclared<I, T.DottedName.Loose>
 ): FoldBuilt<I, TSKindId.DottedName, T.FoldFacts>;
 
-export function coerceToDottedName(input: T.DottedName.Loose): ReturnType<typeof F.buildDottedName> {
+export function coerceToDottedName(input: T.DottedName.Loose): T.DottedName.Bound {
 	if (!_isLooseConfig<T.DottedName.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildDottedName>;
 	currentHandle()?.admit?.(TSKindId.DottedName, [input]);
 	return F.buildDottedName({
@@ -4671,7 +4677,7 @@ export function coerceToSimplePattern<const I extends T.SimplePattern.Loose>(
 	input: I & RefuseUndeclared<I, T.SimplePattern.Loose>
 ): FoldBuilt<FoldGiven<I, TSKindId.SimplePattern, 'content'>, TSKindId.SimplePattern, T.FoldFacts>;
 
-export function coerceToSimplePattern(input: T.SimplePattern.Loose): ReturnType<typeof F.buildSimplePattern> {
+export function coerceToSimplePattern(input: T.SimplePattern.Loose): T.SimplePattern.Bound {
 	if (isNodeOfKind(input, TSKindId.SimplePattern)) return input as unknown as ReturnType<typeof F.buildSimplePattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.SimplePattern))
 		currentHandle()?.admit?.(TSKindId.SimplePattern, [input], undefined, true);
@@ -8048,7 +8054,9 @@ export function coerceToIntegerHexLong<
 		_K54
 	);
 	return F.buildIntegerHexLong(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(16, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0),
 		_spelled === undefined
 			? options
 			: { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open, marker: options?.marker ?? _spelled.close }
@@ -8177,7 +8185,9 @@ export function coerceToIntegerHexPlain<
 		_K55
 	);
 	return F.buildIntegerHexPlain(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(16, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0),
 		_spelled === undefined ? options : { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open }
 	) as WithSpelling<
 		ReturnType<typeof F.buildIntegerHexPlain>,
@@ -8328,7 +8338,9 @@ export function coerceToIntegerOctalLong<
 		_K54
 	);
 	return F.buildIntegerOctalLong(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0),
 		_spelled === undefined
 			? options
 			: { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open, marker: options?.marker ?? _spelled.close }
@@ -8457,7 +8469,9 @@ export function coerceToIntegerOctalPlain<
 		_K55
 	);
 	return F.buildIntegerOctalPlain(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0),
 		_spelled === undefined ? options : { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open }
 	) as WithSpelling<
 		ReturnType<typeof F.buildIntegerOctalPlain>,
@@ -8608,7 +8622,9 @@ export function coerceToIntegerBinaryLong<
 		_K54
 	);
 	return F.buildIntegerBinaryLong(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(2, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0),
 		_spelled === undefined
 			? options
 			: { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open, marker: options?.marker ?? _spelled.close }
@@ -8737,7 +8753,9 @@ export function coerceToIntegerBinaryPlain<
 		_K55
 	);
 	return F.buildIntegerBinaryPlain(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(2, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0),
 		_spelled === undefined ? options : { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open }
 	) as WithSpelling<
 		ReturnType<typeof F.buildIntegerBinaryPlain>,
@@ -8860,7 +8878,9 @@ export function coerceToIntegerLegacyOctalLong<
 		_K56
 	);
 	return F.buildIntegerLegacyOctalLong(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0),
 		_spelled === undefined ? options : { ...options, marker: options?.marker ?? _spelled.close }
 	) as WithSpelling<
 		ReturnType<typeof F.buildIntegerLegacyOctalLong>,
@@ -8905,7 +8925,9 @@ export function coerceToIntegerLegacyOctalPlain(
 		TSKindId.IntegerLegacyOctalPlain
 	);
 	return F.buildIntegerLegacyOctalPlain(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
@@ -9023,7 +9045,9 @@ export function coerceToIntegerDecimalLong<
 		_K56
 	);
 	return F.buildIntegerDecimalLong(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(10, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0),
 		_spelled === undefined ? options : { ...options, marker: options?.marker ?? _spelled.close }
 	) as WithSpelling<
 		ReturnType<typeof F.buildIntegerDecimalLong>,
@@ -9146,7 +9170,9 @@ export function coerceToIntegerDecimalImaginary<
 		_K56
 	);
 	return F.buildIntegerDecimalImaginary(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(10, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0),
 		_spelled === undefined ? options : { ...options, marker: options?.marker ?? _spelled.close }
 	) as WithSpelling<
 		ReturnType<typeof F.buildIntegerDecimalImaginary>,
@@ -9235,7 +9261,7 @@ export function coerceToFloatPoint(
 		return input as unknown as ReturnType<typeof F.buildFloatPoint>;
 	currentHandle()?.admit?.(TSKindId.FloatPoint, [input]);
 	const _cfg = (
-		typeof input === 'string' || typeof input === 'number'
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
 			? lexedConfig(numberText('float', '.0', input), TOKEN_INTERIORS['float_point'], 'float_point')
 			: input
 	) as T.FloatPoint.LooseConfig;
@@ -9321,7 +9347,7 @@ export function coerceToFloatLeadingPoint(
 		return input as unknown as ReturnType<typeof F.buildFloatLeadingPoint>;
 	currentHandle()?.admit?.(TSKindId.FloatLeadingPoint, [input]);
 	const _cfg = (
-		typeof input === 'string' || typeof input === 'number'
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
 			? lexedConfig(numberText('float', '.0', input), TOKEN_INTERIORS['float_leading_point'], 'float_leading_point')
 			: input
 	) as T.FloatLeadingPoint.LooseConfig;
@@ -9398,7 +9424,7 @@ export function coerceToFloatScientific(
 		return input as unknown as ReturnType<typeof F.buildFloatScientific>;
 	currentHandle()?.admit?.(TSKindId.FloatScientific, [input]);
 	const _cfg = (
-		typeof input === 'string' || typeof input === 'number'
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
 			? lexedConfig(numberText('float', 'e0', input), TOKEN_INTERIORS['float_scientific'], 'float_scientific')
 			: input
 	) as T.FloatScientific.LooseConfig;
@@ -9546,7 +9572,9 @@ export function coerceToEscapeSequenceOctal(
 		TSKindId.EscapeSequenceOctal
 	);
 	return F.buildEscapeSequenceOctal(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(10, '', _value)
+			: _resolveOne<string>(_value, _K0, _K0)
 	);
 }
 
@@ -10824,9 +10852,7 @@ export function coerceToBareTuplePattern<const A extends T.BareTuplePattern.Loos
 	...input: A & RefuseUndeclared<A, T.BareTuplePattern.LooseArgs>
 ): FoldBuilt<FoldItems<A, TSKindId.BareTuplePattern, 'elements', true, true>, TSKindId.BareTuplePattern, T.FoldFacts>;
 
-export function coerceToBareTuplePattern(
-	...input: T.BareTuplePattern.LooseArgs
-): ReturnType<typeof F.buildBareTuplePattern> {
+export function coerceToBareTuplePattern(...input: T.BareTuplePattern.LooseArgs): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
@@ -10897,7 +10923,7 @@ export function coerceToSpreadPattern<const I extends T.SpreadPattern.Loose>(
 	input: I & RefuseUndeclared<I, T.SpreadPattern.Loose>
 ): FoldBuilt<FoldGiven<I, TSKindId.SpreadPattern, 'pattern'>, TSKindId.SpreadPattern, T.FoldFacts>;
 
-export function coerceToSpreadPattern(input: T.SpreadPattern.Loose): ReturnType<typeof F.buildSpreadPattern> {
+export function coerceToSpreadPattern(input: T.SpreadPattern.Loose): T.SpreadPattern.Bound {
 	if (isNodeOfKind(input, TSKindId.SpreadPattern)) return input as unknown as ReturnType<typeof F.buildSpreadPattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.SpreadPattern))
 		currentHandle()?.admit?.(TSKindId.SpreadPattern, [input], undefined, true);
@@ -10943,7 +10969,7 @@ export function coerceToMapSpreadPattern<const I extends T.MapSpreadPattern.Loos
 	input: I & RefuseUndeclared<I, T.MapSpreadPattern.Loose>
 ): FoldBuilt<FoldGiven<I, TSKindId.MapSpreadPattern, 'pattern'>, TSKindId.MapSpreadPattern, T.FoldFacts>;
 
-export function coerceToMapSpreadPattern(input: T.MapSpreadPattern.Loose): ReturnType<typeof F.buildMapSpreadPattern> {
+export function coerceToMapSpreadPattern(input: T.MapSpreadPattern.Loose): T.MapSpreadPattern.Bound {
 	if (isNodeOfKind(input, TSKindId.MapSpreadPattern))
 		return input as unknown as ReturnType<typeof F.buildMapSpreadPattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.MapSpreadPattern))
@@ -11030,7 +11056,7 @@ export function coerceToLambdaExpression<const I extends T.LambdaExpression.Loos
 	input: I & RefuseUndeclared<I, T.LambdaExpression.Loose>
 ): FoldBuilt<I, TSKindId.LambdaExpression, T.FoldFacts>;
 
-export function coerceToLambdaExpression(input: T.LambdaExpression.Loose): ReturnType<typeof F.buildLambdaExpression> {
+export function coerceToLambdaExpression(input: T.LambdaExpression.Loose): T.LambdaExpression.Bound {
 	if (!_isLooseConfig<T.LambdaExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildLambdaExpression>;
 	currentHandle()?.admit?.(TSKindId.LambdaExpression, [input]);

@@ -124,7 +124,13 @@ const _leafRegistry: {
 	line_comment_regular: { pattern: F._leafRe_buildLineCommentRegular, factory: F.buildLineCommentRegular },
 	block_comment_regular: { pattern: F._leafRe_buildBlockCommentRegular, factory: F.buildBlockCommentRegular },
 	wildcard_pattern: { values: ['_'], factory: () => F.buildWildcardPattern },
-	float_literal: { pattern: F._leafRe_buildFloatLiteral, factory: F.buildFloatLiteral },
+	float_literal: {
+		pattern: interiorPattern(TOKEN_INTERIORS['float_literal']),
+		factory: (text: string) => {
+			const cfg = lexedConfig(text, TOKEN_INTERIORS['float_literal'], 'float_literal');
+			return F.buildFloatLiteral(cfg as never);
+		}
+	},
 	string_content: { pattern: F._leafRe_buildStringContent, factory: F.buildStringContent },
 	raw_string_literal_content: {
 		pattern: F._leafRe_buildRawStringLiteralContent,
@@ -170,7 +176,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'line_comment_regular',
 	'block_comment_regular',
 	'wildcard_pattern',
-	'float_literal',
 	'string_content',
 	'raw_string_literal_content',
 	'outer_doc_comment_marker',
@@ -260,7 +265,6 @@ const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 	closure_parameter: [
 		'char_literal_empty',
 		'boolean_literal',
-		'float_literal',
 		'identifier',
 		'remaining_field_pattern',
 		'wildcard_pattern',
@@ -272,7 +276,8 @@ const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 		'integer_literal_decimal',
 		'integer_literal_hex',
 		'integer_literal_binary',
-		'integer_literal_octal'
+		'integer_literal_octal',
+		'float_literal'
 	]
 };
 const _isTextOf = (entry: _LeafEntry, v: string): boolean =>
@@ -1369,6 +1374,19 @@ function _takesByDefault(holder: string, kind: string | undefined): boolean {
 	}
 }
 
+function _givesWay(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'impl_item_positive_clause':
+			switch (kind) {
+				case 'impl_item_negative_clause':
+					return true;
+			}
+			return false;
+		default:
+			return false;
+	}
+}
+
 function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
 	if (v === undefined || v === null || Array.isArray(v)) return v;
 	switch (holder) {
@@ -1399,6 +1417,8 @@ function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
 		case 'type_argument':
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { content: v };
 		case 'attributed_type_parameter':
+			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { content: v };
+		case 'float_literal':
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { content: v };
 		case 'attributed_parameter_receiver':
 			return isNodeValue(v) && !_takesBare(holder, KIND_NAMES.get(v.$type)) ? v : { content: v };
@@ -1444,7 +1464,9 @@ function _placeKind(
 	const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
 	const arm =
 		arms.length <= 1
-			? arms[0]
+			? defaultArm !== undefined && _givesWay(defaultArm, arms[0])
+				? undefined
+				: arms[0]
 			: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
 				(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
 	if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);
@@ -1788,7 +1810,6 @@ const _wrapItemKinds: {
 	or_pattern_elements: [
 		'char_literal_empty',
 		'boolean_literal',
-		'float_literal',
 		'identifier',
 		'remaining_field_pattern',
 		'wildcard_pattern',
@@ -1803,6 +1824,7 @@ const _wrapItemKinds: {
 		'integer_literal_hex',
 		'integer_literal_binary',
 		'integer_literal_octal',
+		'float_literal',
 		'negative_literal',
 		'qualified_identifier',
 		'generic_pattern',
@@ -2452,7 +2474,6 @@ const _K5: readonly string[] = [
 const _K6: readonly string[] = [
 	'char_literal_empty',
 	'boolean_literal',
-	'float_literal',
 	'identifier',
 	'mutable_specifier',
 	'self',
@@ -2472,7 +2493,8 @@ const _K7: readonly string[] = [
 	'integer_literal_decimal',
 	'integer_literal_hex',
 	'integer_literal_binary',
-	'integer_literal_octal'
+	'integer_literal_octal',
+	'float_literal'
 ];
 const _K8: readonly string[] = ['self_module', 'super', 'crate', 'identifier'];
 const _K9: readonly string[] = ['qualified_identifier'];
@@ -2504,14 +2526,7 @@ const _K10: readonly string[] = [
 	'static_item'
 ];
 const _K11: readonly string[] = ['field_declaration_list', 'ordered_field_declaration_list'];
-const _K12: readonly string[] = [
-	'char_literal_empty',
-	'boolean_literal',
-	'float_literal',
-	'identifier',
-	'self',
-	'unit_expression'
-];
+const _K12: readonly string[] = ['char_literal_empty', 'boolean_literal', 'identifier', 'self', 'unit_expression'];
 const _K13: readonly string[] = [
 	'unary_expression',
 	'reference_expression_raw',
@@ -2537,6 +2552,7 @@ const _K13: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'qualified_identifier',
 	'generic_function',
 	'await_expression',
@@ -2623,7 +2639,7 @@ const _K21: readonly string[] = [
 	'slice_type',
 	'parenthesized_type'
 ];
-const _K22: readonly string[] = ['identifier', 'char_literal_empty', 'boolean_literal', 'float_literal'];
+const _K22: readonly string[] = ['identifier', 'char_literal_empty', 'boolean_literal'];
 const _K23: readonly string[] = [
 	'block',
 	'string_literal',
@@ -2637,12 +2653,12 @@ const _K23: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'negative_literal'
 ];
 const _K24: readonly string[] = [
 	'char_literal_empty',
 	'boolean_literal',
-	'float_literal',
 	'identifier',
 	'remaining_field_pattern',
 	'wildcard_pattern'
@@ -2659,6 +2675,7 @@ const _K25: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'negative_literal',
 	'qualified_identifier',
 	'generic_pattern',
@@ -2699,6 +2716,7 @@ const _K28: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'negative_literal',
 	'qualified_identifier',
 	'generic_pattern',
@@ -2745,6 +2763,7 @@ const _K32: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'qualified_identifier',
 	'generic_function',
 	'await_expression',
@@ -2798,6 +2817,7 @@ const _K34: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'qualified_identifier',
 	'generic_function',
 	'await_expression',
@@ -2858,6 +2878,7 @@ const _K35: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'qualified_identifier',
 	'generic_function',
 	'await_expression',
@@ -2915,6 +2936,7 @@ const _K36: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'qualified_identifier',
 	'generic_function',
 	'await_expression',
@@ -2962,6 +2984,7 @@ const _K41: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'negative_literal',
 	'qualified_identifier',
 	'generic_pattern',
@@ -2977,7 +3000,13 @@ const _K41: readonly string[] = [
 	'macro_pattern',
 	'parenthesized_pattern'
 ];
-const _K42: readonly string[] = ['float_literal'];
+const _K42: readonly string[] = [
+	'integer_literal_decimal',
+	'integer_literal_hex',
+	'integer_literal_binary',
+	'integer_literal_octal',
+	'float_literal'
+];
 const _K43: readonly string[] = ['string_content'];
 const _K44: readonly string[] = ['line_comment_extra_slashes', 'line_comment_regular'];
 const _K45: readonly string[] = ['line_comment_doc_outer', 'line_comment_doc_inner'];
@@ -3010,8 +3039,7 @@ const _K51: readonly string[] = [
 	'never_type',
 	'primitive_type',
 	'char_literal_empty',
-	'boolean_literal',
-	'float_literal'
+	'boolean_literal'
 ];
 const _K52: readonly string[] = [
 	'abstract_type',
@@ -3042,6 +3070,7 @@ const _K52: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'block'
 ];
 const _K53: readonly string[] = ['shorthand_field_initializer', 'field_initializer', 'base_field_initializer'];
@@ -3082,6 +3111,7 @@ const _K56: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'qualified_identifier',
 	'generic_function',
 	'await_expression',
@@ -3138,7 +3168,6 @@ const _K61: readonly string[] = [
 const _K62: readonly string[] = [
 	'char_literal_empty',
 	'boolean_literal',
-	'float_literal',
 	'self_module',
 	'super',
 	'crate',
@@ -3156,18 +3185,13 @@ const _K63: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'negative_literal',
 	'qualified_identifier'
 ];
 const _K64: readonly string[] = ['match_arm_expression', 'match_arm_block', 'last_match_arm'];
 const _K65: readonly string[] = ['qualified_identifier', 'generic_type', 'function_type_trait', 'bounded_type'];
-const _K66: readonly string[] = [
-	'char_literal_empty',
-	'boolean_literal',
-	'float_literal',
-	'identifier',
-	'wildcard_pattern'
-];
+const _K66: readonly string[] = ['char_literal_empty', 'boolean_literal', 'identifier', 'wildcard_pattern'];
 const _K67: readonly string[] = [
 	'string_literal',
 	'raw_string_literal',
@@ -3180,6 +3204,7 @@ const _K67: readonly string[] = [
 	'integer_literal_hex',
 	'integer_literal_binary',
 	'integer_literal_octal',
+	'float_literal',
 	'negative_literal',
 	'qualified_identifier',
 	'generic_pattern',
@@ -9045,7 +9070,7 @@ export function coerceToReferencePattern(input: T.ReferencePattern.Loose): Retur
 export function resolveNegativeLiteral_value(
 	value: T.NegativeLiteral.LooseConfig['value']
 ): Admit<T.NegativeLiteral['_value']> {
-	return _resolveOne<T.IntegerLiteral | T.FloatLiteral>(value, _K42, _super_integer_literal, 'integer_literal_decimal');
+	return _resolveOne<T.IntegerLiteral | T.FloatLiteral>(value, _K2, _K42, 'integer_literal_decimal');
 }
 
 export function coerceToNegativeLiteral<const I extends T.NegativeLiteral.Loose>(
@@ -9060,8 +9085,8 @@ export function coerceToNegativeLiteral(input: T.NegativeLiteral.Loose): ReturnT
 	return F.buildNegativeLiteral(
 		_resolveOne<T.IntegerLiteral | T.FloatLiteral>(
 			configFieldOr(input, 'value', () => input, TSKindId.NegativeLiteral),
+			_K2,
 			_K42,
-			_super_integer_literal,
 			'integer_literal_decimal'
 		)
 	);
@@ -9891,7 +9916,6 @@ export function coerceToTypeArgumentsElements(
 				'primitive_type',
 				'char_literal_empty',
 				'boolean_literal',
-				'float_literal',
 				'abstract_type',
 				'reference_type',
 				'pointer_type_immutable',
@@ -9920,6 +9944,7 @@ export function coerceToTypeArgumentsElements(
 				'integer_literal_hex',
 				'integer_literal_binary',
 				'integer_literal_octal',
+				'float_literal',
 				'block'
 			],
 			[
@@ -9952,6 +9977,7 @@ export function coerceToTypeArgumentsElements(
 				'integer_literal_hex',
 				'integer_literal_binary',
 				'integer_literal_octal',
+				'float_literal',
 				'block'
 			],
 			'content'
@@ -10008,7 +10034,6 @@ export function coerceToArgumentsElements(
 				'argument',
 				'char_literal_empty',
 				'boolean_literal',
-				'float_literal',
 				'identifier',
 				'self',
 				'unit_expression',
@@ -10036,6 +10061,7 @@ export function coerceToArgumentsElements(
 				'integer_literal_hex',
 				'integer_literal_binary',
 				'integer_literal_octal',
+				'float_literal',
 				'qualified_identifier',
 				'generic_function',
 				'await_expression',
@@ -10093,6 +10119,7 @@ export function coerceToArgumentsElements(
 				'integer_literal_hex',
 				'integer_literal_binary',
 				'integer_literal_octal',
+				'float_literal',
 				'qualified_identifier',
 				'generic_function',
 				'await_expression',
@@ -10209,7 +10236,6 @@ export function coerceToPatterns(...input: T.Patterns.LooseArgs): ReturnType<typ
 			[
 				'char_literal_empty',
 				'boolean_literal',
-				'float_literal',
 				'identifier',
 				'remaining_field_pattern',
 				'wildcard_pattern',
@@ -10224,6 +10250,7 @@ export function coerceToPatterns(...input: T.Patterns.LooseArgs): ReturnType<typ
 				'integer_literal_hex',
 				'integer_literal_binary',
 				'integer_literal_octal',
+				'float_literal',
 				'negative_literal',
 				'qualified_identifier',
 				'generic_pattern',
@@ -10713,7 +10740,6 @@ export function coerceToArrayExpressionListElements(
 			[
 				'char_literal_empty',
 				'boolean_literal',
-				'float_literal',
 				'identifier',
 				'self',
 				'unit_expression',
@@ -10742,6 +10768,7 @@ export function coerceToArrayExpressionListElements(
 				'integer_literal_hex',
 				'integer_literal_binary',
 				'integer_literal_octal',
+				'float_literal',
 				'qualified_identifier',
 				'generic_function',
 				'await_expression',
@@ -10827,7 +10854,6 @@ export function coerceToTupleExpressionElements(
 			[
 				'char_literal_empty',
 				'boolean_literal',
-				'float_literal',
 				'identifier',
 				'self',
 				'unit_expression',
@@ -10856,6 +10882,7 @@ export function coerceToTupleExpressionElements(
 				'integer_literal_hex',
 				'integer_literal_binary',
 				'integer_literal_octal',
+				'float_literal',
 				'qualified_identifier',
 				'generic_function',
 				'await_expression',
@@ -13864,7 +13891,6 @@ export function coerceToTuplePatternElements(
 			[
 				'char_literal_empty',
 				'boolean_literal',
-				'float_literal',
 				'identifier',
 				'remaining_field_pattern',
 				'wildcard_pattern',
@@ -13879,6 +13905,7 @@ export function coerceToTuplePatternElements(
 				'integer_literal_hex',
 				'integer_literal_binary',
 				'integer_literal_octal',
+				'float_literal',
 				'negative_literal',
 				'qualified_identifier',
 				'generic_pattern',
@@ -14025,14 +14052,45 @@ export function coerceToAttributedTypeParameter(
 	});
 }
 
+export function resolveFloatLiteral_content(
+	value: T.FloatLiteral.LooseConfig['content']
+): Admit<T.FloatLiteral['_content']> {
+	return typeof value === 'number' || typeof value === 'bigint'
+		? numberText('float', '.0', value)
+		: _resolveOne<string>(value, _K2, _K2);
+}
+
+export function resolveFloatLiteral_suffix(
+	value: T.FloatLiteral.LooseConfig['suffix']
+): Admit<T.FloatLiteral['_suffix']> {
+	return _resolveOne<string>(value, _K2, _K2);
+}
+
 export function coerceToFloatLiteral<const I extends T.FloatLiteral.Loose>(
-	input: RefusingInput<I, T.FloatLiteral.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				content: false;
+			}
+		> &
+		RefuseUndeclared<I, T.FloatLiteral.Loose>
 ): ReturnType<typeof F.buildFloatLiteral>;
 
 export function coerceToFloatLiteral(input: T.FloatLiteral.Loose): ReturnType<typeof F.buildFloatLiteral> {
-	if (typeof input !== 'string' && !(typeof input === 'number'))
+	if (!_isLooseConfig<T.FloatLiteral.LooseConfig | string | number>(input))
 		return input as unknown as ReturnType<typeof F.buildFloatLiteral>;
-	return F.buildFloatLiteral(input as Parameters<typeof F.buildFloatLiteral>[0]);
+	currentHandle()?.admit?.(TSKindId.FloatLiteral, [input]);
+	const _cfg = (
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
+			? lexedConfig(numberText('float', '.0', input), TOKEN_INTERIORS['float_literal'], 'float_literal')
+			: input
+	) as T.FloatLiteral.LooseConfig;
+	return F.buildFloatLiteral({
+		content: resolveFloatLiteral_content(_cfg.content),
+		suffix: resolveFloatLiteral_suffix(_cfg.suffix)
+	});
 }
 
 export function coerceToStringContent<const I extends T.StringContent.Loose>(
@@ -14469,9 +14527,7 @@ export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifie
 	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
 ): FoldBuilt<I, TSKindId.QualifiedIdentifier, T.FoldFacts>;
 
-export function coerceToQualifiedIdentifier(
-	input: T.QualifiedIdentifier.Loose
-): ReturnType<typeof F.buildQualifiedIdentifier> {
+export function coerceToQualifiedIdentifier(input: T.QualifiedIdentifier.Loose): T.QualifiedIdentifier.Bound {
 	if (!_isLooseConfig<T.QualifiedIdentifier.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildQualifiedIdentifier>;
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [input]);
@@ -15682,6 +15738,7 @@ export const _slotKeys: {
 	array_expression_repeat: ['element', 'length'],
 	array_expression_list: ['elements'],
 	attributed_type_parameter: ['attributeItems', 'content'],
+	float_literal: ['content', 'suffix'],
 	trait_interface_declaration_body: ['declarations'],
 	extension_declaration_body: ['declarations'],
 	receiver_parameter_declaration: ['mutable', 'type'],

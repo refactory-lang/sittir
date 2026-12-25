@@ -125,6 +125,7 @@ const inputFrom = (grammar: string, rows: PortableRows, table: PortableBuildTabl
 	folds: table.folds ?? {},
 	slots: table.slots ?? {},
 	meaning: Object.fromEntries(Object.entries(table.delimiters ?? {}).flatMap(([kind, held]) => (held.meaning === undefined ? [] : [[Number(kind), held.meaning]]))),
+	admitsOnlyWhitespace: table.admitsOnlyWhitespace ?? [],
 	tokens: table.tokens ?? {},
 	readOnly: Object.fromEntries(Object.entries(table.delimiters ?? {}).flatMap(([kind, held]) => (held.readOnly === undefined ? [] : [[Number(kind), Object.entries(held.readOnly).map(([facet, slots]) => ({ facet, slots, ...(held.spellings?.[facet] === undefined ? {} : { spellings: held.spellings[facet] }) }))]]))),
 	contentTokens: Object.fromEntries(Object.entries(table.delimiters ?? {}).flatMap(([kind, held]) => (held.content === undefined ? [] : [[Number(kind), held.content]]))),

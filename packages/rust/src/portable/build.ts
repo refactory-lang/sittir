@@ -152,7 +152,6 @@ type _I1 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -646,7 +645,6 @@ type _I8 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -998,7 +996,6 @@ type _I9 =
 	| 'true'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| Text<RustMap, 'pattern.element.struct.base'>
 	| Text<RustMap, 'pattern.wildcard'>
 	| false
@@ -1131,7 +1128,6 @@ type _I10 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -1236,7 +1232,6 @@ type _I13 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -2389,7 +2384,6 @@ type _I22 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| Text<RustMap, 'statement.empty'>
 	| false
 	| number
@@ -3897,7 +3891,6 @@ type _I28 =
 	| 'true'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| Text<RustMap, 'pattern.element.struct.base'>
 	| Text<RustMap, 'pattern.wildcard'>
 	| false
@@ -5006,7 +4999,6 @@ type _I34 =
 	| 'true'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -5264,7 +5256,6 @@ type _I37 =
 	| 'true'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| Text<RustMap, 'pattern.element.struct.base'>
 	| Text<RustMap, 'pattern.wildcard'>
 	| false
@@ -5348,7 +5339,6 @@ type _I40 =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| Text<RustMap, 'type.expression.unit'>
 	| Text<RustMap, 'type.primitive.boolean'>
 	| Text<RustMap, 'type.primitive.character'>
@@ -5478,7 +5468,6 @@ type _I42 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -5828,7 +5817,6 @@ type _I43 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -6173,7 +6161,6 @@ type _I46 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -6576,7 +6563,6 @@ type _I51 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -6977,7 +6963,6 @@ type _I56 =
 	| 'u8'
 	| 'usize';
 type _I57 =
-	| Text<RustMap, 'literal.number.float'>
 	| number
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -7109,7 +7094,6 @@ type _I61 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -7250,7 +7234,6 @@ type _I63 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -7444,7 +7427,6 @@ type _I64 =
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -7584,7 +7566,6 @@ type _I68 =
 	| 'true'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| false
 	| number
 	| true
@@ -7647,7 +7628,6 @@ type _I69 =
 	| 'true'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
 	| Text<RustMap, 'pattern.element.struct.base'>
 	| Text<RustMap, 'pattern.wildcard'>
 	| false
@@ -132259,6 +132239,19 @@ const literal_character$150_content = (value: literal_character$150_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
+type literal_number_float$162_suffix$Item = string;
+const literal_number_float$162_suffix = (value: literal_number_float$162_suffix$Item) => {
+	if (typeof value === 'string') {
+		return value;
+	}
+	if (typeof value === 'number') {
+		return unnumbered('literal.number.float.suffix', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		return unseated('literal.number.float.suffix', value);
+	}
+	throw new Error('literal.number.float.suffix takes no structure');
+};
 type literal_number_integer$141_suffix$Item = _I56;
 const literal_number_integer$141_suffix = (value: literal_number_integer$141_suffix$Item) => {
 	if (typeof value === 'string') {
@@ -164704,8 +164697,8 @@ const declaration_member_method_private$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_private$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_private$492_parameters$1)
+												declaration_member_method_private$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_private$492_parameters)
 											)
 										]
 						})
@@ -164760,8 +164753,8 @@ const declaration_member_method_private$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_private$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_private$492_parameters)
+							declaration_member_method_private$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_private$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -164848,8 +164841,8 @@ const declaration_member_method_public$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_public$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_public$492_parameters$1)
+												declaration_member_method_public$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_public$492_parameters)
 											)
 										]
 						})
@@ -164904,8 +164897,8 @@ const declaration_member_method_public$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_public$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_public$492_parameters)
+							declaration_member_method_public$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_public$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -164995,8 +164988,8 @@ const declaration_member_method_public_internal$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_public_internal$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_public_internal$492_parameters$1)
+												declaration_member_method_public_internal$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_public_internal$492_parameters)
 											)
 										]
 						})
@@ -165054,8 +165047,8 @@ const declaration_member_method_public_internal$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_public_internal$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_public_internal$492_parameters)
+							declaration_member_method_public_internal$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_public_internal$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -165144,8 +165137,8 @@ const declaration_member_method_public_parent$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_public_parent$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_public_parent$492_parameters$1)
+												declaration_member_method_public_parent$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_public_parent$492_parameters)
 											)
 										]
 						})
@@ -165202,8 +165195,8 @@ const declaration_member_method_public_parent$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_public_parent$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_public_parent$492_parameters)
+							declaration_member_method_public_parent$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_public_parent$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -165294,8 +165287,8 @@ const declaration_member_method_public_restricted$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_public_restricted$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_public_restricted$492_parameters$1)
+												declaration_member_method_public_restricted$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_public_restricted$492_parameters)
 											)
 										]
 						})
@@ -165358,8 +165351,8 @@ const declaration_member_method_public_restricted$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_public_restricted$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_public_restricted$492_parameters)
+							declaration_member_method_public_restricted$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_public_restricted$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -166891,8 +166884,8 @@ const declaration_member_method_static$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_static$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_static$492_parameters$1)
+												declaration_member_method_static$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_static$492_parameters)
 											)
 										]
 						})
@@ -166946,8 +166939,8 @@ const declaration_member_method_static$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_static$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static$492_parameters)
+							declaration_member_method_static$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_static$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -167036,8 +167029,8 @@ const declaration_member_method_static_private$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_static_private$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_static_private$492_parameters$1)
+												declaration_member_method_static_private$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_static_private$492_parameters)
 											)
 										]
 						})
@@ -167095,8 +167088,8 @@ const declaration_member_method_static_private$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_static_private$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static_private$492_parameters)
+							declaration_member_method_static_private$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_static_private$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -167185,8 +167178,8 @@ const declaration_member_method_static_public$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_static_public$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_static_public$492_parameters$1)
+												declaration_member_method_static_public$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_static_public$492_parameters)
 											)
 										]
 						})
@@ -167243,8 +167236,8 @@ const declaration_member_method_static_public$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_static_public$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static_public$492_parameters)
+							declaration_member_method_static_public$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_static_public$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -167340,8 +167333,8 @@ const declaration_member_method_static_public_internal$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_static_public_internal$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_static_public_internal$492_parameters$1)
+												declaration_member_method_static_public_internal$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_static_public_internal$492_parameters)
 											)
 										]
 						})
@@ -167401,8 +167394,8 @@ const declaration_member_method_static_public_internal$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_static_public_internal$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static_public_internal$492_parameters)
+							declaration_member_method_static_public_internal$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_static_public_internal$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -167498,8 +167491,8 @@ const declaration_member_method_static_public_parent$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_static_public_parent$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_static_public_parent$492_parameters$1)
+												declaration_member_method_static_public_parent$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_static_public_parent$492_parameters)
 											)
 										]
 						})
@@ -167559,8 +167552,8 @@ const declaration_member_method_static_public_parent$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_static_public_parent$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static_public_parent$492_parameters)
+							declaration_member_method_static_public_parent$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_static_public_parent$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -167657,8 +167650,8 @@ const declaration_member_method_static_public_restricted$492 = (
 									? undefined
 									: [
 											b.parametersElements(
-												declaration_member_method_static_public_restricted$492_parameters$1(parameters$first),
-												...parameters$rest.map(declaration_member_method_static_public_restricted$492_parameters$1)
+												declaration_member_method_static_public_restricted$492_parameters(parameters$first),
+												...parameters$rest.map(declaration_member_method_static_public_restricted$492_parameters)
 											)
 										]
 						})
@@ -167723,8 +167716,8 @@ const declaration_member_method_static_public_restricted$492 = (
 				parameters$first === undefined
 					? undefined
 					: b.parametersElements(
-							declaration_member_method_static_public_restricted$492_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static_public_restricted$492_parameters)
+							declaration_member_method_static_public_restricted$492_parameters$1(parameters$first),
+							...parameters$rest.map(declaration_member_method_static_public_restricted$492_parameters$1)
 						)
 			),
 			body: b.block({
@@ -170405,8 +170398,9 @@ const expression_assignment$268 = (
 	const unroutedSlot = unroutedIn(input, ['left', 'right']);
 	if (unroutedSlot !== undefined) return unrouted('expression.assignment', unroutedSlot);
 	return b.assignmentExpression({
-		left: expression_assignment$268_left(input.left),
-		right: expression_assignment$268_right(input.right)
+		left: input.left === undefined ? missing('expression.assignment.left') : expression_assignment$268_left(input.left),
+		right:
+			input.right === undefined ? missing('expression.assignment.right') : expression_assignment$268_right(input.right)
 	});
 };
 const expression_assignment_compound_add$269 = (
@@ -171631,10 +171625,13 @@ const literal_character$150 = (
 const literal_number_float$162 = (
 	input: PathInput<RustMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.floatLiteral> => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
+	const unroutedSlot = unroutedIn(input, ['$value', 'suffix']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.float', unroutedSlot);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float', 'bigint');
-	return b.floatLiteral(input.$value);
+	return b.floatLiteral({
+		suffix: input.suffix === undefined ? undefined : literal_number_float$162_suffix(input.suffix),
+		content: input.$value
+	});
 };
 const literal_number_integer$141 = (
 	input: PathInput<RustMap, 'literal.number.integer', 'integer'>

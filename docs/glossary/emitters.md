@@ -3683,7 +3683,11 @@ native node.
 
 ### `packages/codegen/src/emitters/interior.ts::numberSignature`
 
-`numberShape` named for reading and tests: decimal, hex, octal, binary or float.
+`numberShape` named for reading and tests: decimal, hex, octal, binary, float or hex-float (`NumberSignature`).
+
+### `packages/codegen/src/emitters/interior.ts::NumberSignature`
+
+The names `numberSignature` gives the shapes: one for each integer base, `float` for a decimal float and `hex-float` for one written with a base-sixteen significand and a power of two.
 
 ### `packages/codegen/src/emitters/interior.ts::numericSlotKeys`
 
@@ -3733,7 +3737,7 @@ A choice slot with a blank arm stores its input through `blankFromInput`.
 
 ### `packages/codegen/src/emitters/interior.ts::numberTextArgs`
 
-The base and affix arguments of the `numberText` call an emitter writes for a shape: an integer's prefix, or a float's whole-number spelling.
+The base and affix arguments of the `numberText` call an emitter writes for a shape: an integer's prefix, a decimal float's whole-number spelling, or, under the base `hex-float`, a hexadecimal float's prefix.
 
 ### `packages/codegen/src/emitters/interior.ts::numberInputType`
 
@@ -3757,7 +3761,7 @@ The refusal a loose coercer applies to its input `I`: `NumericInput<I, bare, slo
 
 ### `packages/codegen/src/emitters/interior.ts::numberInputTest`
 
-The runtime test, over the named value, that matches `numberInputType`: the guard a coercer uses to send a JavaScript value through `numberText` rather than treat it as a node or config.
+The runtime test, over the named value, for a JavaScript number or bigint: the guard a coercer uses to send it through `numberText` rather than treat it as a node or config. `numberInputType` gives a float no bigint; the test takes one all the same, so that `numberText` refuses it by name and it never passes for a config.
 
 ### `packages/codegen/src/emitters/interior.ts::numericLeafInputTypes`
 
@@ -6607,7 +6611,11 @@ there, not by the hoisted flag here.
 
 ### `packages/codegen/src/emitters/shared.ts::defaultArrayKind`
 
-The kind an array at the slot builds, where the slot's default (`from.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default. A default with no bare slot (rust's token trees, a quoted string) is left out: its coercer takes an array, and the types refuse it.
+The kind an array at the slot builds, where the slot's default (`from.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default. A default with no bare slot is left out, for instance rust's token trees or a quoted string, whose coercer takes an array and whose types refuse it. A list that adds no text of its own is the exception: java's `parameters: [p, q]` builds the plain list, though a lone parameter doesn't.
+
+### `packages/codegen/src/emitters/shared.ts::bareArrayTypeOf`
+
+The loose type of the array a slot's default list takes: `BareArray` over the list's type. A list with no bare slot names the storage key of its only slot as well, since its row has no bare input to read the item type from. `named` stands in for the list's own type name where the caller writes it another way.
 
 ### `packages/codegen/src/emitters/shared.ts::soleWrappedKindOf`
 
@@ -7294,17 +7302,7 @@ Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint`
 
 ### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantType`
 
-#### body
-
-```text
-// Enum member values and storageInfo.texts are LITERAL TOKEN TEXTS —
-// the node's construction-time literal-chain record is authoritative
-// (anon token wins a same-spelled named rule); the emitter
-// catalog only maps resolved kind → TSKindId member. Chain fallback
-// covers catalog-less construction (fixtures). Must stay consistent
-// with factories.ts's kindEnumTextMapExpr or the declared Config
-// type and the runtime stamp diverge.
-```
+The kind ids a slot's fixed texts are stored as, as a type: each arm's stamped id (`FieldStorageInfo.enumKindsById`), or the id of its kind where no id is stamped. The coercer takes the same ids, so an input type offers none that builds something else. A keyword token spelled like a kind is not that kind: typescript's `this` in an expression is `kinds.This`, and `kinds.ThisKeyword` there would be taken for a number.
 
 ### `packages/codegen/src/emitters/types.ts::wrapChildrenListHint`
 
@@ -8499,6 +8497,10 @@ The text → discriminant rows of one leaf kind stored as a kind id: its one tex
 
 Exported so an alias over a keyword resolves its content the same way. The text → discriminant row for one fixed-text value — a reference to a fixed-text leaf, or a literal terminal — or `undefined` for any other value or one with no catalog kind. The result carries the catalog row (`row`) its text was made from. A leaf reference resolves its wire identity through `keywordRefWireIdentity`; a literal resolves through its stamped `resolvedKindId`, falling back to the catalog row for its text.
 
+### `packages/codegen/src/emitters/shared.ts::catalogRowOfId`
+
+The row of the kind catalog with the given id; none for no id or an id the catalog does not list.
+
 ### `packages/codegen/src/emitters/shared.ts::isKeywordKindIn`
 
 True when a kind name is a keyword kind in the node map; the test behind every text row's `keyword` flag.
@@ -8563,7 +8565,7 @@ A slot that can default to its empty form stores `orDefault(<config value>, () =
 
 ### `packages/codegen/src/emitters/factories.ts::defaultedValueExpr`
 
-A slot's value expression with its omission filled: `(<value> ?? [])` for a list slot (`isListStorage`) (a slot the model marks non-empty is not defaulted: its type requires the value, and an omitted one fails where it is used instead of building an empty required list), `orDefault(<value>, () => <default>)` when `emptyDefaultOf` gives the slot a default, and the bare value otherwise. `slotStorageExpr` applies it to a config key; the direct-value surface applies it to `value` when that slot holds fixed text.
+A slot's value expression with its omission filled: `(<value> ?? [])` for a list slot (`isListStorage`) (a slot the model marks non-empty is not defaulted: its type requires the value, and an omitted one fails where it is used instead of building an empty required list), `orDefault(<value>, () => <default>)` when `emptyDefaultOf` gives the slot a default, and the bare value otherwise. Where the slot's wrapper is a fold, whose builders return the fold's own surface, the call names the type it fills, `orDefault<T.<Wrapper>.Bound>(…)`, since the two sides would otherwise infer different types. `slotStorageExpr` applies it to a config key; the direct-value surface applies it to `value` when that slot holds fixed text.
 
 ### `packages/codegen/src/emitters/factories.ts::fieldElementType`
 
@@ -9657,7 +9659,7 @@ The scalar branch of `_resolveOne` and `_resolveOneLeaf`: a boolean, number or b
 
 ### `packages/codegen/src/emitters/from.ts::emitResolverHelpers`
 
-In `_resolveOne`, a node that no kind of the slot holds is placed by its kind (`_placeKind`), and so is the literal a number or a boolean builds: it goes into the one kind that takes it and writes nothing of its own (`_takesAlone`, from `kindsTakenAlone`), else into the only kind that takes it bare (`_BARE_ACCEPTS`), else into the slot's default when that takes it and is no list (`_takesByDefault`, from `kindsTakenByDefault`). `_asContent`, on the way into any builder (`_builderInput`), puts it under the content slot's key where that kind's builder takes no bare value (`heldContentSlot`). `_resolveOneBranch` does the same at a slot of one such kind, which takes whatever its content slot takes (`_takesBare`, `_takesAlone` with `kindsTakenByContent`). These functions are written as `switch` statements over the kind names, not as tables.
+In `_resolveOne`, a node that no kind of the slot holds is placed by its kind (`_placeKind`), and so is the literal a number or a boolean builds: it goes into the one kind that takes it and writes nothing of its own (`_takesAlone`, from `kindsTakenAlone`), else into the only kind that takes it bare (`_BARE_ACCEPTS`) unless that one gives way to the slot's default (`_givesWay`, from `kindsGivingWay`), else into the slot's default when that takes it and is no list (`_takesByDefault`, from `kindsTakenByDefault`). `_asContent`, on the way into any builder (`_builderInput`), puts it under the content slot's key where that kind's builder takes no bare value (`heldContentSlot`). `_resolveOneBranch` does the same at a slot of one such kind, which takes whatever its content slot takes (`_takesBare`, `_takesAlone` with `kindsTakenByContent`). These functions are written as `switch` statements over the kind names, not as tables.
 
 A value that is neither a config object nor kinded data hoists into a branch arm only when that arm is the slot's sole branch kind or its declared default arm; a string additionally needs the arm to be string-capable. Any other string goes where a node of the leaf it reads as would go (`_armOfText`), and only through kinds that write nothing: `string_fragment` reads almost any text, and the string around it would add its quotes. The first leaf in rank order that any kind takes decides: the one kind that takes it and writes nothing, else the default, else the string is refused, as a node of it is. At a slot that holds the grammar's word, no other kind takes a string.
 
@@ -13847,15 +13849,21 @@ By kind id, the kind's readable claims (`SlotClaim`), as the grammar's own rows 
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::portableBuildTable`
 
-Builds the portable build table and its diagnostics from the build input. A route with `reads` stamps each of its seats' outer containers with the container's kind (`PortableContainer.kind`), which `readsWhole` tests. A list route's `minimum` is two where its grammar rule needs two items, and where the claim's own tests say the slot holds other than one node (`Guaranteed.many`): python's comparison chain, whose claim takes two comparators side by side, since a comparison with one reads as its operator's path. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). A text goes to a slot's one leaf that is no variant; where every leaf is a variant, to the one the grammar declares the default (rust's `comment.line` builds its text through `lineCommentRegular`). Only a flag builds a presence slot, so a route that seats one as a slot raises `portable-presence-unflagged`, naming the slot's holder and the slot. A preset that takes no step, which a claim testing the claimed node's own text or kind makes, raises `portable-preset-stepless`, naming the path and the kind: a read tests a preset at the slot its last step names and a build sets it there, so a preset with no step can be neither read nor built.
+Builds the portable build table and its diagnostics from the build input. A route with `reads` stamps each of its seats' outer containers with the container's kind (`PortableContainer.kind`), which `readsWhole` tests. A list route's `minimum` is two where its grammar rule needs two items, and where the claim's own tests say the slot holds other than one node (`Guaranteed.many`): python's comparison chain, whose claim takes two comparators side by side, since a comparison with one reads as its operator's path. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). A text goes to a slot's one leaf that is no variant; where every leaf is a variant, to the one the grammar declares the default (rust's `comment.line` builds its text through `lineCommentRegular`). A presence slot is built by a flag, or as an item of a list that claims it (`PortableSeat::presence`), so a route that seats one as a slot of one value raises `portable-presence-unflagged`, naming the slot's holder and the slot. A preset that takes no step, which a claim testing the claimed node's own text or kind makes, raises `portable-preset-stepless`, naming the path and the kind: a read tests a preset at the slot its last step names and a build sets it there, so a preset with no step can be neither read nor built.
 
 A claim's child kind becomes an arm's preset only where its grammar slot admits that kind in the bound node model. A receiver claim written against the source parser (typescript's `(required_parameter pattern: (this))`, rust's `(parameter name: (self))`) names a slot the bound parser splits off into `receiver_parameter_declaration`, so the plain parameter builds no receiver arm: it would build a tree its own parser can't produce. For the same reason, an arm whose read entry names its literal claim's split (`ReadEntry.splitCopy`) gives way to the split's arm on the same path, since the parser reads the claim's text only as the split. Where the split has no arm on the path, the arm stays.
 
-A route that reaches through a node another route of the arm fills whole needs no route of its own for that node's other slots when the whole route takes one value and reads the node's kind: the whole route fills them, and the deep route `requires` it. Two routes landing on one key take separate forms, unless the shorter stops at a key the longer goes on through by a `merge` mount and every seat of the shorter takes only kinds that mount builds, with no leaf, text, token or container: its value then builds through the same mount into the same holder. A claim's child test at a slot is told by the one route that fills the slot whole, whatever routes go on through that slot's `merge` mount, so it adds no preset there. Java's member call takes `function`, `arguments` and `typeArguments` in one form, `typeArguments` only beside `function`; python's docstring, whose filler is a list, and rust's impl, whose routes through `traitClause` go by a keyed mount, keep their forms.
+A route that reaches through a node another route of the arm fills whole needs no route of its own for that node's other slots when the whole route takes one value and reads the node's kind: the whole route fills them, and the deep route `requires` it. Two routes landing on one key take separate forms, unless the shorter stops at a key the longer goes on through by one builder (a `merge` mount's, or that of the child itself where the key holds no list) and every seat of the shorter takes only kinds that builder builds, with no leaf, text, token or container: its value then builds through the same builder into the same holder. Two routes with the same steps share a form where each holds a list there (`holdsList`), whose items they divide; in a place that holds one node each takes a form of its own: java's arm of a switch expression fills its `body` from `body` or, for a `throw`, from `statements`. A claim's child test at a slot is told by the one route that fills the slot whole, whatever routes go on through that slot's `merge` mount, so it adds no preset there. Java's member call takes `function`, `arguments` and `typeArguments` in one form, `typeArguments` only beside `function`; python's docstring, whose filler is a list, and rust's impl, whose routes through `traitClause` go by a keyed mount, keep their forms.
 
-An arm whose kind spells a member as one word (`bindings/routes.ts::spelledMemberText`) states that member and tests it, `{ spelled, value }`, and is tried before the arms that spell none: java's `qualified_super` builds from an `expression.member` whose `property` is `'super'`, and any other `property` falls through to `field_access`. Such an arm is told apart by that test, so it never competes for the path's root build below.
+An arm whose kind spells a member as one word (`bindings/routes.ts::spelledMemberText`) states that member and tests it, `{ spelled, value }`, and is tried before the arms that spell none: java's `qualified_super` builds from an `expression.member` whose `property` is `'super'`, and any other `property` falls through to `field_access`. Such an arm is told apart by that test, so it never competes for the path's root build below. Arms that spell the same member with different words are told apart by the word.
 
 Arms that each hold exactly one slot no other arm of the group holds, that slot a list, are told apart by that list being given: each arm's presence test requires its own list, and an empty list given counts as given. Rust's construction pattern builds `S {}` from `{ type, fields: [] }` and `S()` from `{ type, arguments: [] }`, the read giving each its empty list, and builds at the root; a structure that gives neither list or both is refused.
+
+Of arms that meet in one place, a holder slot that takes them all or the root where none has a holder, and that no other test parts, the one that needs more slots and builds no slot the others don't build is tried first, tested by the slots it needs: a structure that gives them all is that form's, and any other falls through to the wider one. Arms that never stand in one place are left to their places, so the arm that covers the others still builds standing alone (typescript's type parameter against the `infer` form of a conditional type).
+
+A list whose container may be written empty is not needed by its arm: the read gives an empty list for it, and the build writes the empty container. Beside an arm of the same path that has no such slot, giving the list is what tells the arms apart, so there the arm needs it.
+
+A route that takes one value out of a slot holding a list builds that item where it is given and leaves it out where it isn't, unless the claim's own test says the list holds such an item. A route reads every kind its slot shows but those another route of the claim takes. A kind that is shown for copies goes to the other routes where each copy it is shown for there is one they take, so java's typed parameter list, shown as `formal_parameters`, isn't read a second time as a whole. Where several routes, presets and flags fill one list, each carries the place its kinds have among those the slot names (`PortableSlotStep::order`), and the routes of one portable slot through different holders come in the order the grammar writes them, so a list builds in the grammar's order whichever order the claims are written in: java's `<T> @A int f()` holds its annotations before and after its type parameters.
 
 A slot of one value is not required, though the steps to it are, when every seat of it that takes a kind sits in an optional member of its container and takes a kind that is not a text leaf: the read leaves the slot out where the container holds nothing, and the holder builds the container without it. Go's `struct{}` reads `type.object` with no slot and builds back. A seat of text leaves keeps its slot required, since the read gives the text, an empty string where the member holds nothing: rust's `/*!*/` reads its block doc comment with `$value: ''`.
 
@@ -13867,7 +13875,7 @@ An arm is known by its grammar kind, also where a fold shows it. So a slot's hol
 
 Where `decide` reaches a group of arms no splitter parts, every one an arm of one fold building the same slots, it drops each arm no holder slot takes when an arm of the group a holder slot takes builds every input it builds, the same way, and decides the rest: the fold's one builder chooses no grammar kind, so a dropped arm would build the same node from the same values and no seat picks it. The kept arm takes it seat by seat: for each of the dropped arm's routes a route with the same steps, and in it, for each seat, one at the same place that reads text the same way (its default leaf, text leaves, pattern, part and tokens), stands at the same list positions, within the same containers and takes every kind the dropped seat takes; it requires no slot the dropped arm doesn't, and its presets, modifiers, template and content are the dropped arm's. So a seat of two text leaves, which seats text by no default leaf, keeps a seat of one beside it, and a seat naming a supertype keeps the seat that names its concrete kinds (a missed drop, not a lost input). The kept arm must also build wherever the dropped arm builds: an arm no holder slot takes builds at the root, so a kept arm that builds only at its own holders (some holder slot of the path doesn't take it) keeps the dropped arm beside it. An arm whose kinds no such arm builds stays, though its group then has no pick test: dropped, its values would have no form. The drop is made only there, after every pick test, so an arm a test tells apart, its slots taking different kinds, stays as the route for its own kinds' values however its group splits. Typescript's union forms, the list and the leading `|`, fold into `or_type_expression`; every type position takes the list form, so the leading-`|` arm goes and the path builds at the root, where two arms no pick test tells apart would leave it none. Arms of one fold that different holders take each stay, as their holders' own forms.
 
-A path builds at the root through an arm every holder slot of the path takes. Where each arm is missing from some slot, it builds through the one whose built slots include every other arm's, in two cases: no pick test tells the arms apart, or every other arm is a fixed word, so any other text is that arm's. Rust's `identifier` is the second: its `super`, `crate` and `self` arms stay with their holders. Arms a modifier tells apart all build at the root, since a structure names its arm by stating the modifier or leaving it out: typescript's `x is T` and `asserts x`, though the second nests the first and so each is missing from some slot. Where one arm is taken at every holder slot, an arm its slots tell from each of the others builds at the root beside it, though it is missing from a slot itself: of every two such arms, one requires a slot the other lacks, so a structure names its arm by the slots it gives. Rust's `fn(u8)` builds from a structure with no `trait`, though a type's bound takes the `Fn(u8)` form alone. Where each arm is missing from some slot, arms their slots tell apart keep to their holders, and the path has no root build. The slots an arm is taken at are counted once each, though a list with a last seat of its own lists its slot twice.
+A path builds at the root through an arm every holder slot of the path takes. Where each arm is missing from some slot, it builds through the one whose built slots include every other arm's, in two cases: no pick test tells the arms apart, or every other arm is a fixed word, so any other text is that arm's. Rust's `identifier` is the second: its `super`, `crate` and `self` arms stay with their holders. Arms a modifier tells apart all build at the root, whichever slots take them, since a structure names its arm by stating the modifier or leaving it out: typescript's `x is T` and `asserts x`, though the second nests the first and so each is missing from some slot, and java's `--j` beside `j++`, though the operand of a postfix update takes only the postfix form. So do arms told apart by what a slot they require holds, where the kinds the arms take there don't overlap. Where one arm is taken at every holder slot, an arm its slots tell from each of the others builds at the root beside it, though it is missing from a slot itself: of every two such arms, one requires a slot the other lacks, so a structure names its arm by the slots it gives. Rust's `fn(u8)` builds from a structure with no `trait`, though a type's bound takes the `Fn(u8)` form alone. Where each arm is missing from some slot, arms their slots tell apart keep to their holders, and the path has no root build. The slots an arm is taken at are counted once each, though a list with a last seat of its own lists its slot twice.
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::wrapperSeatsDiffering`
 
@@ -14155,7 +14163,7 @@ Type-checks a probe with tsrs and returns its diagnostics, through `tsrsDiagnost
 
 ### `packages/codegen/src/emitters/factories.ts::hoistedListKind`
 
-The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind, and those of them that can be built without the list (`emptied`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
+The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. `forms` lists them only where the wrapper's own slot holds several kinds; without them the wrapper's own setter takes the items. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind, and those of them that can be built without the list (`emptied`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
 
 ### `packages/codegen/src/emitters/factories.ts::chainItemsAt`
 

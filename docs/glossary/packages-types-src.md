@@ -1912,7 +1912,7 @@ The `Statement` namespace of counted loops. It groups the `Loop` namespace. The 
 
 ### `packages/types/src/vocabulary/features/counted-loops/statement.ts::Statement::Loop`
 
-The `Loop` namespace of counted loops. It groups the `Counted` arm, a loop with `initializer`, `condition`, optional `increment` and optional `statements` slots, claimed by the `t` claim tag. The namespace declares no slots of its own.
+The `Loop` namespace of counted loops. It groups the `Counted` arm, a loop whose `initializer`, `condition`, `increment` and `statements` slots may each be left out, since `for (;;)` writes none of the first three. The namespace declares no slots of its own.
 
 ### `packages/types/src/vocabulary/features/error-propagation/statement.ts::Statement`
 
@@ -2486,11 +2486,31 @@ The array-creation-expressions expression of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/array-creation-expressions/expression.ts::Expression::Collection`
 
-The `Collection` namespace of array creation expressions. Its `List` member adds `lengths` to `expression.collection.list`: the length of each dimension an array creation gives (Java's `new int[3][4]`), as javac's `JCNewArray.dims`. The namespace declares no kind of its own.
+The `Collection` namespace of array creation expressions. Its `List` member adds `lengths` to `expression.collection.list`: the length of each dimension an array creation gives (Java's `new int[3][4]`), as javac's `JCNewArray.dims`. A length whose brackets have attributes of their own is a `type.element.dimension` that holds it (`new int @A [3]`). The namespace declares no kind of its own.
 
 ### `packages/types/src/vocabulary/features/array-creation-expressions/index.ts::ArrayCreationExpressions`
 
-The array-creation-expressions feature: a new array, created with the length of each of its dimensions. It adds the `lengths` member of `expression.collection.list`. Java holds it, and on paper C# and C++.
+The array-creation-expressions feature: a new array, created with the length of each of its dimensions. It adds the `lengths` member of `expression.collection.list` and the `length` of a `type.element.dimension`. Java holds it, and on paper C# and C++.
+
+### `packages/types/src/vocabulary/features/array-creation-expressions/type.ts::Type`
+
+The dimension's member under array creation: `length`, the length its brackets give (Java's `new int @A [3]`).
+
+### `packages/types/src/vocabulary/features/array-dimensions/index.ts::ArrayDimensions`
+
+The array-dimensions feature: pairs of brackets that stand apart from the element type, one item for each pair (Java's `int a[][]`, `int f()[]` and `new int[3][]`), and the attributes of a pair (`int @A []`). It gates the path `type.element.dimension`, adds the `dimensions` members, and gives an array type the `attributes` of its own pair. Java holds it, and on paper C# and C++.
+
+### `packages/types/src/vocabulary/features/array-dimensions/declaration.ts::Declaration`
+
+The members array dimensions add to declarations: `dimensions`, the pairs of brackets written after the name of a parameter, a variable or a method, which can't join the type written before it, each a `type.element.dimension`. Their number is the list's length.
+
+### `packages/types/src/vocabulary/features/array-dimensions/expression.ts::Expression`
+
+The member array dimensions add to `expression.collection.list`: `dimensions`, the pairs of brackets of a new array that give no length: those after the lengths (`new int[3][]`), or all of them where an initializer follows.
+
+### `packages/types/src/vocabulary/features/array-dimensions/type.ts::Type`
+
+What array dimensions add to types. `type.element.dimension` is one pair of brackets with its `attributes`, a part of a type and no type by itself. `type.expression.collection.list` gains `attributes`, those of its own pair: `int @A [] @B []` is an array with `@A` whose elements are arrays with `@B`.
 
 ### `packages/types/src/vocabulary/features/attributed-types/index.ts::AttributedTypes`
 
@@ -2522,11 +2542,11 @@ The constant-parameters declaration of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/constant-parameters/declaration.ts::Declaration::Parameter`
 
-The `Parameter` namespace of constant parameters. Its `Constant` kind, `declaration.parameter.constant`, is a parameter the body cannot assign (Java's `final int x`), a parameter in every other respect. The namespace declares no slots of its own.
+The `Parameter` namespace of constant parameters. Its `Constant` kind, `declaration.parameter.constant`, is a parameter the body cannot assign (Java's `final int x`), a parameter in every other respect, and `declaration.parameter.variadic.constant` is the same for a variadic one (`final int... xs`). The namespace declares no slots of its own.
 
 ### `packages/types/src/vocabulary/features/constant-parameters/index.ts::ConstantParameters`
 
-The constant-parameters feature: a parameter the function's body cannot assign. It gates the path `declaration.parameter.constant`. Java holds it (a `final` parameter), and on paper C and C++ (a `const` parameter). Swift's parameters are always constant and rust's are unless `mut`, so neither holds the refinement.
+The constant-parameters feature: a parameter the function's body cannot assign. It gates the paths `declaration.parameter.constant` and `declaration.parameter.variadic.constant`. Java holds it (a `final` parameter), and on paper C and C++ (a `const` parameter). Swift's parameters are always constant and rust's are unless `mut`, so neither holds the refinement.
 
 ### `packages/types/src/vocabulary/features/constructor-names/declaration.ts::Declaration`
 
@@ -2586,7 +2606,7 @@ The declarator-lists declaration of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/declarator-lists/constant-declarator-lists/declaration.ts::Declaration::Constant`
 
-The constant declaration's member under constant declarator lists: `declarators`, the constants one declaration introduces together, each a `declaration.variable` (Go's `const ( a = 1; b = 2 )`, a Java interface's `int A = 1, B = 2;`).
+The constant declaration's member under constant declarator lists: `declarators`, the constants one declaration introduces together. In a Java interface's `int A = 1, B = 2;` each is a `declaration.variable`, as in a variable declaration; in Go's `const ( a = 1; b = 2 )` each is a `declaration.constant` of its own.
 
 ### `packages/types/src/vocabulary/features/declarator-lists/declaration.ts::Declaration::Variable`
 
@@ -2810,27 +2830,27 @@ The `statement.goto` node: a jump to a label (Go's `goto L`), the label in `labe
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration`
 
-The java-declarations declaration of the vocabulary.
+The java-declarations declaration of the vocabulary. A variable, a constant and a module take `attributes`, the annotations on them.
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Member`
 
-The `Member` namespace of Java's declarations. `declaration.member.constructor.compact` is a record's compact constructor. A method gains `dimensions` and the flags `strictfp` and `synchronized`, a field the flag `transient`, and an enum constant its `arguments` and the `members` of its body. The flags are named for javac's `Flags`. C# marks synchronization and serialization with attributes, so they are Java's alone.
+The `Member` namespace of Java's declarations. `declaration.member.constructor.compact` is a record's compact constructor, which writes no parameters, with an access level (`.private`, `.protected`, `.public`). A constructor gains `receiver`, a method `split` and the flags `strictfp` and `synchronized`, a field the flag `transient`, an enum constant its `arguments` and the `members` of its body, and an annotation interface's method (`declaration.member.method.signature`) its `defaultValue`. `split` counts the method's `attributes` written before its type parameters (`@B <T> @A int f()`), since no annotation's kind tells its place. The flags are named for javac's `Flags`. C# marks synchronization and serialization with attributes, so they are Java's alone.
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Parameter`
 
-The parameter's member under Java's declarations: `dimensions`, the count of `[]` written after its name (Java's `int a[]`), which can't join the type. Its `Receiver` member adds `qualifier` to `declaration.parameter.receiver`: the enclosing class's name before `this` (Java's `Outer.this`), one identifier or qualified identifier, as javac holds it in one name expression.
+The `Parameter` namespace of Java's declarations. Its `Receiver` member adds `qualifier` to `declaration.parameter.receiver`: the enclosing class's name before `this` (Java's `Outer.this`), one identifier or qualified identifier, as javac holds it in one name expression. Its `Variadic` member adds `split` to `declaration.parameter.variadic`: how many of its `attributes` stand before the type, the others standing before the `...` (`@B String @A ... xs`).
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Type`
 
-The `Type` namespace of Java's declarations. A class and an interface gain the flags `sealed`, `nonSealed` and `strictfp`, and `permitting`, the types after `permits`. `declaration.type.interface.annotation` is an annotation interface (Java's `@interface`). C#'s `sealed` is Java's `final`, another fact, so Java's `sealed` is Java's alone.
+The `Type` namespace of Java's declarations. A class and an interface gain the flags `sealed`, `nonSealed` and `strictfp`, and `permitting`, the types after `permits`; a class nested in another gains `static`, and an enum `strictfp`. `declaration.type.interface.annotation` is an annotation interface (Java's `@interface`), with an access level (`.private`, `.protected`, `.public`). C#'s `sealed` is Java's `final`, another fact, so Java's `sealed` is Java's alone.
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Variable`
 
-The variable declaration's member under Java's declarations: `dimensions`, the count of `[]` written after its name (Java's `int a[]`).
+The variable declaration's member under Java's declarations: `attributes`, the annotations on it.
 
 ### `packages/types/src/vocabulary/features/java-declarations/index.ts::JavaDeclarations`
 
-The java-declarations feature: what Java's declarations hold that no other language in the feature matrix does. It gates the paths `declaration.member.constructor.compact` and `declaration.type.interface.annotation`, and adds the flags `synchronized`, `transient`, `strictfp`, `sealed` and `nonSealed`, `permitting`, `dimensions`, an enum constant's `arguments` and `members`, and the receiver's `qualifier`.
+The java-declarations feature: what Java's declarations hold that no other language in the feature matrix does. It gates the paths `declaration.member.constructor.compact` and `declaration.type.interface.annotation`, each with its access levels, and adds the flags `synchronized`, `transient`, `strictfp`, `sealed` and `nonSealed`, `permitting`, the `attributes` of variables, constants and modules, an enum constant's `arguments` and `members`, a constructor's `receiver` and the receiver's `qualifier`, an annotation method's `defaultValue`, and `split` where annotations stand in two places.
 
 ### `packages/types/src/vocabulary/features/java-expressions/expression.ts::Expression`
 
@@ -2838,11 +2858,15 @@ The java-expressions expression of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/java-expressions/expression.ts::Expression::Call`
 
-The `Call` namespace of Java's expressions. Its `Construct` member adds to `expression.call.construct` the `attributes` on the created type and `members`, an anonymous class's body (Java's `new @A T() { … }`), as javac's `JCNewClass.def`. The namespace declares no kind of its own.
+The `Call` namespace of Java's expressions. Its `Construct` member adds to `expression.call.construct` the `object` a creation is called on (Java's `outer.new Inner()`), the `attributes` on the created type and `members`, an anonymous class's body (Java's `new @A T() { … }`), as javac's `JCNewClass.encl` and `.def`. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/java-expressions/expression.ts::Expression::Collection`
+
+The member Java's expressions add to `expression.collection.list`: `attributes`, the annotations on the element type of a new array (`new @A int[3]`).
 
 ### `packages/types/src/vocabulary/features/java-expressions/index.ts::JavaExpressions`
 
-The java-expressions feature: what Java's expressions hold that no other language in the feature matrix does. It adds an instance creation's `attributes` and `members`, an anonymous class's body; C#'s anonymous types hold no class body.
+The java-expressions feature: what Java's expressions hold that no other language in the feature matrix does. It adds an instance creation's `object`, `attributes` and `members`, an anonymous class's body, and the `attributes` on a new array's element type; C#'s anonymous types hold no class body.
 
 ### `packages/types/src/vocabulary/features/java-patterns/index.ts::JavaPatterns`
 
@@ -2974,11 +2998,11 @@ The switch-expressions expression of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/switch-expressions/expression.ts::Expression::Switch`
 
-The alias `expression.switch`, of `statement.switch`: Java's switch is an expression where an expression stands (`return switch (i) { … };`), as rust's `if` is.
+`expression.switch`: a switch that gives a value, the `value` it tests and its `cases`, the clauses `statement.switch` holds (Java's `return switch (i) { … };`), as javac's `JCSwitchExpression`. It is a kind of its own and no alias of the statement, since an arm that gives a value and an arm that runs statements are different forms.
 
 ### `packages/types/src/vocabulary/features/switch-expressions/index.ts::SwitchExpressions`
 
-The switch-expressions feature: a switch that stands where an expression stands and yields a value (Java's, C#'s and Swift's switch expressions). It gates the alias `expression.switch`. Java holds it, and on paper C# and Swift.
+The switch-expressions feature: a switch that stands where an expression stands and yields a value (Java's, C#'s and Swift's switch expressions). It gates the path `expression.switch`. Java holds it, and on paper C# and Swift.
 
 ### `packages/types/src/vocabulary/features/valued-breaks/index.ts::ValuedBreaks`
 
@@ -3042,7 +3066,7 @@ The clauses switch patterns add members to: `Clause.Case.Switch`, whose case gai
 
 ### `packages/types/src/vocabulary/features/java-statements/clause.ts::Clause`
 
-The clauses Java's statements add: `Clause.Case.Switch.Rule`, the arrow form `case 1 -> f();` of a switch case, a refinement of `clause.case.switch` whose expression body is its `body`.
+The clauses Java's statements add. `clause.case.switch.rule` is the arrow form `case 1 -> f();` of a switch case, a refinement of `clause.case.switch`: the statements its arm runs are its `statements`, and `body` is only the expression of an arm that gives a value. `clause.catch` gains the `attributes` and the flag `final` of the parameter it declares.
 
 ### `packages/types/src/vocabulary/features/resource-management/disposable-declarations/index.ts::DisposableDeclarations`
 
@@ -3102,7 +3126,7 @@ The primitive-character-types type namespace: the character type's text path.
 
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/index.ts::PrimitiveSizedNumberTypes`
 
-The primitive-sized-number-types vocabulary feature: the numbers of a stated size built into a language, `type.primitive.floating.float32` and `type.primitive.integral` with its 8, 16, 32 and 64-bit refinements. An integer path takes the `unsigned` modifier, which rust's `u8` sets. It extends primitive types, whose `floating` the 32-bit type refines. Java and rust compose it. Typescript doesn't, since its one number type states no size.
+The primitive-sized-number-types vocabulary feature: the numbers of a stated size built into a language, `type.primitive.floating.float32` and the 8, 16, 32 and 64-bit refinements of `type.primitive.integral`. It extends primitive types, whose `floating` the 32-bit type refines, and primitive integer types, whose `integral` the others refine. Java and rust compose it. Typescript doesn't, since its one number type states no size.
 
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/index.ts::PrimitiveSizedNumberTypes::primitive-sized-number-types`
 
@@ -3111,6 +3135,14 @@ The `primitive-sized-number-types` feature key of the primitive-sized-number-typ
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/type.ts::Type`
 
 The primitive-sized-number-types type namespace: the 32-bit floating type and the integers up to 64 bits.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-integer-types/index.ts::PrimitiveIntegerTypes`
+
+The primitive-integer-types vocabulary feature: an integer type of no stated size built into a language, `type.primitive.integral` (python's `int`, Go's `int` and `uint`). It extends primitive types, and the sized number types extend it.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-integer-types/type.ts::Type`
+
+The primitive-integer-types type namespace: the integer's text path, which takes the `unsigned` modifier that Go's `uint` and rust's `u8` set.
 
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-pointer-sized-integer-types/index.ts::PrimitivePointerSizedIntegerTypes`
 
@@ -3207,6 +3239,10 @@ The import statement's `module` under named imports: the module whose exports th
 ### `packages/types/src/vocabulary/features/modules/namespace-imports/import-lists/index.ts::ImportLists`
 
 The feature of a grammar whose one import statement lists several modules, python's `import a, b as c` and go's `import ( … )`, so that each binding names its own module. Typescript has namespace imports without it, since its statement names the one module.
+
+### `packages/types/src/vocabulary/features/modules/namespace-imports/import-lists/statement.ts::Statement`
+
+The import statement's member under import lists: `names`, the bindings it lists, each a namespace, a specifier, a wildcard or a module's name, which stands for itself.
 
 ### `packages/types/src/vocabulary/features/modules/namespace-imports/import-lists/declaration.ts::Declaration::Import::Namespace`
 
@@ -3563,3 +3599,47 @@ The callback that receives each carried node and what it carries.
 ### `packages/types/src/portable.ts::PortableModules`
 
 Kept apart from the language's other hooks, so a strict engine never loads the build functions or the projection.
+
+### `packages/types/src/vocabulary/features/attributes/file-attributes/index.ts::FileAttributes`
+
+The file-attributes feature: an attribute on a whole file or on the package it declares (Java's annotations in `package-info.java`). It adds the `attributes` member of `file`. Java holds it, and on paper C# (`[assembly: …]`) and rust (`#![…]`).
+
+### `packages/types/src/vocabulary/features/attributes/file-attributes/file.ts::File`
+
+The file's member under file attributes: `attributes`, those on the file or on its package declaration.
+
+### `packages/types/src/vocabulary/features/attributes/type-attributes/index.ts::TypeAttributes`
+
+The type-attributes feature: an attribute on an interface or an enum. It adds the `attributes` members of `declaration.type.interface` and `declaration.type.enum`. A class's are class attributes. Java holds it, and on paper C#.
+
+### `packages/types/src/vocabulary/features/attributes/type-attributes/declaration.ts::Declaration`
+
+The members type attributes add: the `attributes` of an interface and of an enum.
+
+### `packages/types/src/vocabulary/features/hexadecimal-floats/index.ts::HexadecimalFloats`
+
+The hexadecimal-floats feature: a float written in base sixteen with a power of two after `p`, as in `0x1.8p3`, which is 12. It gates the path `literal.number.float.hex`. Java and Go hold it, and on paper C++ and Swift.
+
+### `packages/types/src/vocabulary/features/hexadecimal-floats/literal.ts::Literal`
+
+The `literal.number.float.hex` literal, a float in every respect but its notation: its `$value` is the number it means.
+
+### `packages/types/src/vocabulary/features/literal-suffixes/literal.ts::Literal`
+
+The members literal suffixes add to numbers: `suffix`, the letters after a number that name its type (Java's `1L` and `1.5f`, rust's `1u8`), on `literal.number.float`, `literal.number.integer` and the integer's binary, hexadecimal and octal notations.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/wildcard-types/index.ts::WildcardTypes`
+
+The wildcard-types feature: a type argument that stands for any type, or for any type within a bound (Java's `?`, `? extends T` and `? super T`). It gates the path `type.wildcard`. Java holds it.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/wildcard-types/type.ts::Type`
+
+The `type.wildcard` type: its `upperBound` after `extends` or its `lowerBound` after `super`, never both, and its `attributes`, as javac's `JCWildcard`.
+
+### `packages/types/src/vocabulary/features/visibility/type-visibility/index.ts::TypeVisibility`
+
+The type-visibility feature: an access level on an interface, an enum, a record or a class nested in a type. It gates their `.private`, `.protected` and `.public` refinements, so a type's level reads as a member's does. Java holds it, and on paper C#.
+
+### `packages/types/src/vocabulary/features/visibility/type-visibility/declaration.ts::Declaration`
+
+The refinements of type visibility: a class, a record and an interface with each access level, and the protected enum; the enum's other two belong to enumerations.

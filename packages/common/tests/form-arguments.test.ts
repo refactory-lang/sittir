@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { inEngine, type EngineHandle } from '../src/engine-scope.ts';
-import { formArgument, formConfig, isFormConfig, SOURCE } from '../src/utils.ts';
+import { formArgument, formConfig, isFormConfig, SOURCE, taggedContent } from '../src/utils.ts';
 
 const OWN = 7;
 const HELD = 9;
@@ -70,5 +70,21 @@ describe('formArgument reads what a form holding one kind was given', () => {
 		expect(read(item, item)).toEqual({ built: [item, item] });
 		expect(read([item])).toEqual({ built: [[item]] });
 		expect(read(node(HELD), { trailing: true })).toMatchObject({ built: [{ $type: HELD }, { trailing: true }] });
+	});
+});
+
+describe('taggedContent names the one kind a wrapper holds at a place', () => {
+	const LIST = 11;
+	const tagged = (input: unknown): unknown => taggedContent(input, 'elements', OWN, LIST);
+
+	it('tags a config that has no tag, given alone or in the config of the wrapper', () => {
+		expect(tagged({ items: ['x'] })).toEqual({ $type: LIST, items: ['x'] });
+		expect(tagged({ elements: { items: ['x'] } })).toEqual({ elements: { $type: LIST, items: ['x'] } });
+		expect(tagged({ $type: OWN, elements: { items: ['x'] } })).toEqual({ $type: OWN, elements: { $type: LIST, items: ['x'] } });
+	});
+
+	it('hands on everything else as it is given', () => {
+		const given = [node(LIST), node(OWN), { $type: HELD, items: ['x'] }, { elements: node(LIST) }, { elements: ['x'] }, { elements: { $type: HELD } }, {}, ['x'], 'x', 1, null, undefined];
+		for (const input of given) expect(tagged(input)).toBe(input);
 	});
 });

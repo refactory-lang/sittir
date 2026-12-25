@@ -1,4 +1,4 @@
-import type { PortablePath, PortableReadEntry, PortableRows, QueryPlan, QuerySlotEntry, QuerySubject, SlotSubject } from '@sittir/types';
+import type { PortablePath, PortableReadEntry, PortableRows, PortableTable, QueryPlan, QuerySlotEntry, QuerySubject, SlotSubject } from '@sittir/types';
 import { engineOf, isLive } from '../engine-scope.ts';
 import { slotItems, type PlanItems } from '../query-holds.ts';
 import { storedSlotRead } from '../stored-slot.ts';
@@ -54,10 +54,27 @@ const classifiers = new WeakMap<PortableRows, PortableClassifier>();
 export const portablePathOf = (rows: PortableRows, path: string): PortablePath | undefined =>
 	Object.hasOwn(rows.table.paths, path) ? rows.table.paths[path] : undefined;
 
-export const readsAs = (rows: PortableRows, path: string, value: Node | number): boolean => {
+const kindsByText = new WeakMap<PortableTable, ReadonlyMap<string, readonly number[]>>();
+
+const kindsOfText = (table: PortableTable, text: string): readonly number[] => {
+	let byText = kindsByText.get(table);
+	if (byText === undefined) {
+		const kinds = new Map<string, number[]>();
+		const literals = new Set(table.literals);
+		for (const [kind, fixed] of Object.entries(table.fixedText)) if (!literals.has(Number(kind))) (kinds.get(fixed) ?? kinds.set(fixed, []).get(fixed)!).push(Number(kind));
+		kindsByText.set(table, (byText = kinds));
+	}
+	return byText.get(text) ?? [];
+};
+
+const claimedPathsOf = ({ texts = {} }: PortableTable, text: string): readonly string[] => (Object.hasOwn(texts, text) ? texts[text]! : []);
+
+export const readsAs = (rows: PortableRows, path: string, value: Node | number | string): boolean => {
 	const admitted = portablePathOf(rows, path);
+	if (admitted === undefined) return false;
+	if (typeof value === 'string') return kindsOfText(rows.table, value).some((kind) => readsAs(rows, path, kind)) || claimedPathsOf(rows.table, value).some((at) => portableRowHasFacts(path, admitted.targets, at));
 	const kind = typeof value === 'number' ? value : value.$type;
-	if (admitted === undefined || !admitted.ids.includes(kind)) return false;
+	if (!admitted.ids.includes(kind)) return false;
 	return admitted.exact || portableRowHasFacts(path, admitted.targets, classifierOf(rows)(value));
 };
 

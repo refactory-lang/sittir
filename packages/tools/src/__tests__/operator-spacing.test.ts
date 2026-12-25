@@ -19,7 +19,7 @@ const SPACED: Readonly<Record<string, Readonly<Record<string, readonly string[]>
 const UNARY: Readonly<Record<string, readonly [builder: string, operand: string, operators: readonly string[]]>> = {
 	csharp: ['prefixUnaryExpression', 'expression', ['-', '+', '!', '~', '&', '^', '--', '++']],
 	go: ['unaryExpression', 'operand', ['-', '+', '!', '^', '*', '&', '<-']],
-	java: ['unaryExpression', 'operand', ['-', '+', '!', '~']],
+	java: ['unaryExpression', 'argument', ['-', '+', '!', '~']],
 	python: ['unaryOperator', 'argument', ['-', '+', '~']],
 	rust: ['unaryExpression', 'argument', ['-', '!', '*']],
 	typescript: ['unaryExpression', 'argument', ['-', '+', '!', '~']]

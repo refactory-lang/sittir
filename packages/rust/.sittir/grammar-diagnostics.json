@@ -1006,6 +1006,28 @@
   {
     "scope": "grammar",
     "grammar": "rust",
+    "code": "accessor-class-clash",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "accessor 'suffix' holds choice (integer_literal_decimal, integer_literal_hex, integer_literal_binary, integer_literal_octal); single (float_literal); rename the choice side, or name the slot for what it holds",
+    "details": {
+      "name": "suffix",
+      "classes": {
+        "choice": [
+          "integer_literal_decimal",
+          "integer_literal_hex",
+          "integer_literal_binary",
+          "integer_literal_octal"
+        ],
+        "single": [
+          "float_literal"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
     "code": "portable-integer-partial",
     "severity": "warning",
     "canProceed": true,

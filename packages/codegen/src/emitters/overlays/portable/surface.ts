@@ -12,6 +12,7 @@ import { descendants, namespaceTree, type NamespaceNode } from './namespaces.ts'
 
 export interface PortableSurfaceConfig {
 	readonly nodeType: string;
+	readonly claimedTexts: readonly (readonly [text: string, path: string])[];
 	readonly namespaces: ReadonlySet<string>;
 	readonly aliases: readonly VocabularyAlias[];
 	readonly routes: GrammarRoutes;
@@ -27,7 +28,7 @@ export interface PortableSurfaceConfig {
 }
 
 
-export function emitPortableSurface({ nodeType, namespaces, aliases, routes, readTest, factOf, kindIdOf, fixedText, literals, modifiers: flags, modifierTypes: flagTypes, slotModifiers: slotFlags, slotModifierTypes: slotFlagTypes }: PortableSurfaceConfig): string {
+export function emitPortableSurface({ nodeType, claimedTexts, namespaces, aliases, routes, readTest, factOf, kindIdOf, fixedText, literals, modifiers: flags, modifierTypes: flagTypes, slotModifiers: slotFlags, slotModifierTypes: slotFlagTypes }: PortableSurfaceConfig): string {
 	const root = namespaceTree(routes.readEntries, aliases);
 	const aliasPaths = new Set(aliases.map((alias) => alias.path));
 	const nodes = descendants(root);
@@ -52,10 +53,12 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 	};
 	const idsOf = (kinds: readonly string[]): string[] => [...new Set(kinds.map(kindIdOf))];
 	const textById = new Map(fixedText.filter(([id]) => !literals.includes(id)));
-	const textsOf = (kinds: readonly string[]): string => {
-		const texts = [...new Set(idsOf(kinds).flatMap((id) => textById.get(id) ?? []))].sort();
+	const textsOf = (n: NamespaceNode): string => {
+		const claimed = claimedTexts.flatMap(([text, path]) => (portableRowHasFacts(n.path, n.targets, path) ? [text] : []));
+		const texts = [...new Set([...idsOf(n.kinds).flatMap((id) => textById.get(id) ?? []), ...claimed])].sort();
 		return texts.length > 0 ? texts.map(q).join(' | ') : 'never';
 	};
+	const pathsByText = [...Map.groupBy(claimedTexts, ([text]) => text)].map(([text, claims]) => [text, [...new Set(claims.map(([, path]) => path))].sort()] as const).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 	const recordsById = new Map<string, string[]>();
 	const factsById = new Map<string, string[]>();
 	for (const [id, read] of tableReadEntries(routes.readEntries, factOf, kindIdOf)) recordsById.set(id, distinctReadEntries(read).map(entryRecord));
@@ -81,7 +84,7 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 		'}',
 		'',
 		'export interface PortableTexts {',
-		...nodes.map((n) => `\t${q(n.path)}: ${textsOf(n.kinds)};`),
+		...nodes.map((n) => `\t${q(n.path)}: ${textsOf(n)};`),
 		'}',
 		'',
 		'export interface PortableKindsAt {',
@@ -106,6 +109,7 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 		...(factsById.size === 0 ? [] : ['\tfacts: {', ...[...factsById].map(([id, facts]) => `\t\t[${id}]: [${facts.join(', ')}],`), '\t},']),
 		`\tfixedText: { ${fixedText.map(([id, text]) => `[${id}]: ${q(text)}`).join(', ')} },`,
 		`\tliterals: [${literals.join(', ')}],`,
+		...(pathsByText.length === 0 ? [] : [`\ttexts: { ${pathsByText.map(([text, paths]) => `${q(text)}: [${paths.map(q).join(', ')}]`).join(', ')} },`]),
 		'};',
 		'',
 		'export const queryModifiers: QueryModifiers = Object.freeze({',

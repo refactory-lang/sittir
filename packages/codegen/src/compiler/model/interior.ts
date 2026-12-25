@@ -147,13 +147,18 @@ export function interiorOf(node: AssembledNode): NodeInterior | undefined {
 
 export const interiorBody = (tree: readonly InteriorNode[]): string => tree.map(interiorNodePattern).join('');
 
-export type NumberShape = ({ readonly base: 2 | 8 | 10 | 16; readonly prefix: string } | { readonly base: 'float'; readonly whole: string }) & { readonly complete: boolean; readonly signed: boolean };
+export type NumberShape = ({ readonly base: 2 | 8 | 10 | 16; readonly prefix: string } | { readonly base: 'float'; readonly whole: string } | { readonly base: 'float'; readonly prefix: '0x' }) & {
+	readonly complete: boolean;
+	readonly signed: boolean;
+};
 
 const FLOAT_PROBES = ['1.5', '.5', '1e5', '1.5e5'] as const;
 
 const FLOAT_WHOLE_SPELLINGS = ['.0', '.', 'e0'] as const;
 
 const FLOAT_EVERY_PART = '1.5e5';
+
+const HEX_FLOAT_PROBES = ['0x1.8p-3', '0x1p3'] as const;
 
 const INTEGER_BASES: readonly { readonly base: 2 | 8 | 10 | 16; readonly accepts: string; readonly rejects: string; readonly prefixes: readonly string[] }[] = [
 	{ base: 16, accepts: 'ff', rejects: 'g', prefixes: ['0x', '0X', ''] },
@@ -162,7 +167,7 @@ const INTEGER_BASES: readonly { readonly base: 2 | 8 | 10 | 16; readonly accepts
 	{ base: 2, accepts: '11', rejects: '2', prefixes: ['0b', '0B', ''] }
 ];
 
-const SIGN_PROBES = [...INTEGER_BASES.flatMap(({ accepts, prefixes }) => prefixes.map((prefix) => `${prefix}${accepts}`)), ...FLOAT_PROBES];
+const SIGN_PROBES = [...INTEGER_BASES.flatMap(({ accepts, prefixes }) => prefixes.map((prefix) => `${prefix}${accepts}`)), ...FLOAT_PROBES, ...HEX_FLOAT_PROBES];
 
 function spellsSign(pattern: RegExp): boolean {
 	return SIGN_PROBES.some((text) => pattern.test(text) && pattern.test(`-${text}`));
@@ -177,8 +182,10 @@ export function numberShape(pattern: RegExp): NumberShape | undefined {
 			}
 		}
 	}
-	const accepted = pattern.test('a') ? undefined : FLOAT_PROBES.find((text) => pattern.test(text));
-	if (accepted === undefined) return undefined;
+	if (pattern.test('a')) return undefined;
+	if (!FLOAT_PROBES.some((text) => pattern.test(text))) {
+		return HEX_FLOAT_PROBES.some((text) => pattern.test(text)) ? { base: 'float', prefix: '0x', complete: pattern.test(HEX_FLOAT_PROBES[0]), signed: spellsSign(pattern) } : undefined;
+	}
 	return {
 		base: 'float',
 		whole: FLOAT_WHOLE_SPELLINGS.find((spelling) => pattern.test(`1${spelling}`)) ?? '',
@@ -246,11 +253,11 @@ function prefixedDigits(node: AssembledNode): readonly AssembledNonterminal[] {
 	const whole = wholeTextShape(node.kind, node);
 	if (whole === undefined || whole.base === 'float' || whole.prefix === '') return [];
 	const first = interiorOf(node)?.entries[0];
-	if (first === undefined || !('enum' in first) || !first.values.includes(whole.prefix)) return [];
-	const nodeStorage = storageNodeOf(node);
-	const prefix = nodeStorage.slots.find((slot) => slot.name === first.enum);
-	const digits = nodeStorage.slots.filter((slot) => numericSlotShape(slot)?.base === whole.base);
-	return prefix === undefined || digits.length !== 1 ? [] : [prefix, digits[0]!];
+	if (first === undefined || 'flag' in first || !literalTexts(first).includes(whole.prefix)) return [];
+	const { slots } = storageNodeOf(node);
+	const digits = slots.filter((slot) => numericSlotShape(slot)?.base === whole.base);
+	if (digits.length !== 1) return [];
+	return 'lit' in first ? digits : slots.filter((slot) => slot === digits[0] || slot.name === memberName(first));
 }
 
 export function numberSlotsOf(node: AssembledNode, config: boolean): readonly AssembledNonterminal[] {

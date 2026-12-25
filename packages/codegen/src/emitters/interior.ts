@@ -137,13 +137,17 @@ export function collectInteriors(nodeMap: { readonly nodes: ReadonlyMap<string, 
 	}
 	return out;
 }
-export type NumberSignature = 'decimal' | 'hex' | 'octal' | 'binary' | 'float';
+export type NumberSignature = 'decimal' | 'hex' | 'octal' | 'binary' | 'float' | 'hex-float';
 
 const SIGNATURE_OF_BASE = { 2: 'binary', 8: 'octal', 10: 'decimal', 16: 'hex', float: 'float' } as const;
 
+const isHexFloat = (shape: NumberShape): boolean => shape.base === 'float' && 'prefix' in shape;
+
+const signatureOf = (shape: NumberShape): NumberSignature => (isHexFloat(shape) ? 'hex-float' : SIGNATURE_OF_BASE[shape.base]);
+
 export function numberSignature(pattern: RegExp): NumberSignature | undefined {
 	const shape = numberShape(pattern);
-	return shape === undefined ? undefined : SIGNATURE_OF_BASE[shape.base];
+	return shape === undefined ? undefined : signatureOf(shape);
 }
 
 export function numberShapes(nodeMap: NodeMap): ReadonlyMap<string, NumberShape> {
@@ -156,7 +160,7 @@ export function numberShapes(nodeMap: NodeMap): ReadonlyMap<string, NumberShape>
 }
 
 export function numberSignatures(nodeMap: NodeMap): ReadonlyMap<string, NumberSignature> {
-	return new Map([...numberShapes(nodeMap)].map(([kind, shape]) => [kind, SIGNATURE_OF_BASE[shape.base]]));
+	return new Map([...numberShapes(nodeMap)].map(([kind, shape]) => [kind, signatureOf(shape)]));
 }
 
 export function numericLeafKinds(nodeMap: NodeMap): readonly string[] {
@@ -174,7 +178,7 @@ export function numericLeafKinds(nodeMap: NodeMap): readonly string[] {
 export function numberSlotsSpellValue(node: AssembledNode, config: boolean): boolean {
 	const slots = numberSlotsOf(node, config);
 	const whole = wholeTextShape(node.kind, node);
-	if (slots.length === 0) return whole?.base !== 'float' || leafGuard(node.kind, node)!.test('0.5');
+	if (slots.length === 0) return whole?.base !== 'float' || isHexFloat(whole) || leafGuard(node.kind, node)!.test('0.5');
 	if (slots.length !== 1) return true;
 	const own = numericSlotShape(slots[0]!);
 	return whole === undefined || own === undefined || whole.base === own.base;
@@ -192,7 +196,8 @@ export function numericSlotKeys(node: AssembledNode): readonly string[] {
 }
 
 export function numberTextArgs(shape: NumberShape): string {
-	return `${asciiJson(shape.base)}, ${asciiJson(shape.base === 'float' ? shape.whole : shape.prefix)}`;
+	const [base, affix] = shape.base !== 'float' ? [shape.base, shape.prefix] : 'prefix' in shape ? ['hex-float', shape.prefix] : ['float', shape.whole];
+	return `${asciiJson(base)}, ${asciiJson(affix)}`;
 }
 
 export function numberInputTypeOf(shape: NumberShape): TypeExpression {
@@ -239,8 +244,8 @@ export function numericSeatRefusal(node: AssembledNode, nodeMap: NodeMap, surfac
 	return numericRefusalArguments(node, surface === 'loose' ? bareNumberShape(node, nodeMap) : undefined);
 }
 
-export function numberInputTest(shape: NumberShape, value: string): string {
-	return shape.base === 'float' ? `(typeof ${value} === 'number')` : `(typeof ${value} === 'number' || typeof ${value} === 'bigint')`;
+export function numberInputTest(value: string): string {
+	return `(typeof ${value} === 'number' || typeof ${value} === 'bigint')`;
 }
 
 export function numericSlotInputs(node: AssembledNode): readonly (readonly [slot: AssembledNonterminal, input: TypeExpression])[] {

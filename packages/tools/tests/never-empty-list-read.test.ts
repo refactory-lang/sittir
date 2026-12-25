@@ -36,23 +36,32 @@ const SLOTS: Readonly<Record<string, readonly (readonly [kind: string, slot: str
 		['VarSpecArm', 'value']
 	],
 	java: [
+		['AnnotationTypeElementDeclaration', 'dimensions'],
+		['ArrayCreationExpressionSized', 'dimensions'],
 		['ArrayInitializer', 'variableInitializers'],
+		['CatchFormalParameter', 'dimensions'],
 		['ClassDeclaration', 'implements'],
-		['ClassDeclaration', 'permits'],
+		['ClassDeclaration', 'permitting'],
 		['ClassDeclaration', 'typeParameters'],
-		['ConstructorDeclaration', 'throws'],
+		['ConstructorDeclaration', 'thrown'],
 		['ConstructorDeclaration', 'typeParameters'],
 		['ElementValueArrayInitializer', 'elementValues'],
+		['EnhancedForVariable', 'dimensions'],
 		['EnumBody', 'enumConstants'],
-		['EnumDeclaration', 'interfaces'],
-		['InterfaceDeclaration', 'extendsInterfaces'],
-		['InterfaceDeclaration', 'permits'],
+		['EnumDeclaration', 'implements'],
+		['FormalParameter', 'dimensions'],
+		['FormalParametersElementsReceiver', 'formalParametersElementsReceiverGroup'],
+		['InterfaceDeclaration', 'extends'],
+		['InterfaceDeclaration', 'permitting'],
 		['InterfaceDeclaration', 'typeParameters'],
-		['MethodDeclaration', 'throws'],
+		['MethodDeclaration', 'dimensions'],
+		['MethodDeclaration', 'thrown'],
 		['MethodDeclaration', 'typeParameters'],
 		['RecordDeclaration', 'implements'],
 		['RecordDeclaration', 'typeParameters'],
-		['TypeParameter', 'bounds']
+		['ResourceDeclaration', 'dimensions'],
+		['TypeParameter', 'bounds'],
+		['VariableDeclarator', 'dimensions']
 	],
 	python: [
 		['ArgumentList', 'arguments'],
@@ -167,7 +176,11 @@ const SOURCES: Readonly<Record<string, readonly string[]>> = {
 		'@A({1, 2}) class C {}',
 		'class C { <T> C() {} }',
 		'interface I<T> {}',
-		'class C { <T> void m() {} }'
+		'class C { <T> void m() {} }',
+		'@interface A { int f()[]; }',
+		'class C { int[][] a = new int[1][]; int b[]; int f(int x[])[] { return x; } }',
+		'class C { void m() { try (R r[] = x) { } catch (E e[]) { } for (int y[] : z) { } } }',
+		'class C { void m(C this, int x) {} }'
 	],
 	python: ['[a, b] = c', 'for [a, b] in c:\n    pass', 'class C[T]:\n    def __init__[U](self):\n        pass\n    def m[U](self):\n        pass'],
 	rust: [

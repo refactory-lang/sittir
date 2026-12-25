@@ -4712,6 +4712,18 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'callee'>;
 		};
 		readonly 'expression.cast': {
+			readonly type:
+				| V.Read<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'type.expression.collection.list'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
+				| V.Read<GoMap, 'type.expression.collection.object'>
+				| V.Read<GoMap, 'type.expression.function'>
+				| V.Read<GoMap, 'type.expression.instantiation'>
+				| V.Read<GoMap, 'type.expression.parenthesized'>
+				| V.Read<GoMap, 'type.expression.reference'>
+				| V.Unmapped<'go:interface_type_group'>
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'operand' | 'type'>;
 		};
 		readonly 'expression.cast.conversion': {
@@ -5131,10 +5143,6 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'literal.string.escape': {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
-		};
-		readonly 'literal.string.multiline': {
-			readonly elements: never;
-			readonly $forms: V.Form<'rawStringLiteralContent'>;
 		};
 		readonly 'literal.string.raw': {
 			readonly $forms: V.Form<'$value'>;
@@ -5942,7 +5950,6 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'literal.number.integer.octal': never;
 		readonly 'literal.string': never;
 		readonly 'literal.string.escape': never;
-		readonly 'literal.string.multiline': never;
 		readonly 'literal.string.raw': never;
 		readonly 'literal.string.text': never;
 		readonly 'pattern.wildcard': never;
@@ -9352,6 +9359,18 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'expression.call.member': {
 			readonly typeArguments: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.object': 'object';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+			};
+		};
+		readonly 'expression.cast': {
+			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.list.sized': 'sized';

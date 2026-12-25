@@ -936,14 +936,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.cast.type: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.collection.list.body: routed, but its interface does not declare it"
   },
   {
@@ -1089,14 +1081,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "identifier.qualified.package: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.string.multiline.rawStringLiteralContent: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1272,22 +1256,6 @@
     "code": "portable-value-unshaped",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.number.integer.imaginary: its $value is a number, but imaginary_literal_arm9_arm1 has no number shape, so no read or build of it carries one"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "portable-value-unshaped",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.integer.imaginary: its $value is a number, but imaginary_literal_arm9_arm2 has no number shape, so no read or build of it carries one"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "portable-value-unshaped",
-    "severity": "warning",
-    "canProceed": true,
     "message": "literal.number.integer.imaginary: its $value is a number, but imaginary_literal_arm9_arm3 has no number shape, so no read or build of it carries one"
   },
   {
@@ -1297,6 +1265,14 @@
     "severity": "warning",
     "canProceed": true,
     "message": "literal.number.integer: nothing picks among int_literal_arm3, int_literal_arm1, int_literal_arm4, int_literal_arm5, and no holder slot admits them"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "literal.number.integer.imaginary: nothing picks among imaginary_literal_arm6, imaginary_literal_arm7, imaginary_literal_arm8, imaginary_literal_arm9_arm1, imaginary_literal_arm9_arm2, and no holder slot admits them"
   },
   {
     "scope": "grammar",
@@ -3098,14 +3074,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "literal.number.float: literal.number.float's number arm 85 has no slots that spell its value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.string.multiline: rawStringLiteralContent has no exact set"
   },
   {
     "scope": "grammar",

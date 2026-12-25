@@ -5174,10 +5174,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "statementList",
@@ -105365,10 +105362,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -105501,10 +105495,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -105606,10 +105597,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -105807,10 +105795,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -105987,10 +105972,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -106152,10 +106134,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "value",
@@ -106282,10 +106261,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -106395,10 +106371,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -106523,10 +106496,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "operator",
@@ -106674,10 +106644,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -106804,10 +106771,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -106910,10 +106874,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -107048,10 +107009,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -107154,10 +107112,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -107292,10 +107247,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -107398,10 +107350,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -107536,10 +107485,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -107642,10 +107588,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -107780,10 +107723,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -107886,10 +107826,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -108024,10 +107961,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -108130,10 +108064,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -108268,10 +108199,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -108374,10 +108302,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -108512,10 +108437,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -108618,10 +108540,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -108756,10 +108675,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -108862,10 +108778,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -109000,10 +108913,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -109106,10 +109016,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -109228,10 +109135,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "operator",
@@ -109378,10 +109282,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -109492,10 +109393,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -109582,10 +109480,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -109704,10 +109599,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -109794,10 +109686,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -109916,10 +109805,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -110006,10 +109892,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -110128,10 +110011,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -110218,10 +110098,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -110340,10 +110217,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -110430,10 +110304,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -110552,10 +110423,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -110642,10 +110510,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -110764,10 +110629,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -110854,10 +110716,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -110976,10 +110835,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -111066,10 +110922,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -111188,10 +111041,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -111278,10 +111128,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -111400,10 +111247,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -111490,10 +111334,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -111612,10 +111453,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -111702,10 +111540,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -111824,10 +111659,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -111914,10 +111746,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -112036,10 +111865,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -112126,10 +111952,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -112248,10 +112071,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -112338,10 +112158,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -112460,10 +112277,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -112550,10 +112364,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -112672,10 +112483,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -112762,10 +112570,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -112883,10 +112688,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -112972,10 +112774,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -113093,10 +112892,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "right",
@@ -113182,10 +112978,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -113337,10 +113130,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "typeArguments",
@@ -126423,10 +126213,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "type",
@@ -126436,6 +126223,7 @@
 								}
 							],
 							"multiple": false,
+							"list": false,
 							"seats": [
 								{
 									"at": [
@@ -134996,10 +134784,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "trailingComma",
@@ -135203,10 +134988,7 @@
 										}
 									]
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -135390,10 +135172,7 @@
 										}
 									]
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -135580,10 +135359,7 @@
 										}
 									]
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -150849,10 +150625,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "field",
@@ -150991,10 +150764,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -151102,10 +150872,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -151227,10 +150994,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "start",
@@ -151318,10 +151082,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "end",
@@ -151408,10 +151169,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "capacity",
@@ -151499,10 +151257,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -151610,10 +151365,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "index",
@@ -151700,10 +151452,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -151847,10 +151596,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -151959,10 +151705,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -152079,10 +151822,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -152199,10 +151939,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -152319,10 +152056,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -152439,10 +152173,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [
@@ -152559,10 +152290,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -152673,10 +152401,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -153507,7 +153232,7 @@
 			"scalar": true
 		},
 		"literal.number.integer.imaginary": {
-			"root": true,
+			"root": false,
 			"arms": [
 				{
 					"kind": 91,
@@ -153703,69 +153428,40 @@
 					]
 				},
 				{
-					"kind": 100,
-					"builder": "imaginaryLiteralArm9Arm2",
+					"kind": 99,
+					"builder": "imaginaryLiteralArm9Arm1",
+					"numeric": [
+						"content"
+					],
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"content": {
-						"name": "$value",
-						"steps": [
-							{
-								"key": "content"
-							}
-						],
-						"multiple": false,
-						"list": false,
-						"seats": [
-							{
-								"at": [
-									100,
-									"content"
-								],
-								"kinds": [],
-								"text": true
-							}
-						]
-					},
+					"scalar": "float",
 					"when": [
 						{
-							"variant": "imaginary_literal_arm9",
-							"value": 100,
-							"default": true
+							"absent": [],
+							"required": [
+								"$value"
+							]
 						}
 					]
 				},
 				{
-					"kind": 99,
-					"builder": "imaginaryLiteralArm9Arm1",
+					"kind": 100,
+					"builder": "imaginaryLiteralArm9Arm2",
+					"numeric": [
+						"content"
+					],
 					"slots": [],
 					"presets": [],
 					"modifiers": {},
-					"content": {
-						"name": "$value",
-						"steps": [
-							{
-								"key": "content"
-							}
-						],
-						"multiple": false,
-						"list": false,
-						"seats": [
-							{
-								"at": [
-									99,
-									"content"
-								],
-								"kinds": [],
-								"text": true
-							}
-						]
-					},
+					"scalar": "float",
 					"when": [
 						{
-							"variant": "imaginary_literal_arm9",
-							"value": 99
+							"absent": [],
+							"required": [
+								"$value"
+							]
 						}
 					]
 				},
@@ -153795,17 +153491,11 @@
 							}
 						]
 					},
-					"when": [
-						{
-							"variant": "imaginary_literal_arm9",
-							"value": 101
-						}
-					]
+					"when": []
 				}
 			],
 			"builds": {
-				"integer": 91,
-				"float": 96
+				"integer": 91
 			},
 			"scalar": true
 		},
@@ -154103,56 +153793,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		"literal.string.multiline": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 227,
-					"builder": "rawStringLiteral",
-					"slots": [
-						{
-							"name": "rawStringLiteralContent",
-							"steps": [
-								{
-									"key": "rawStringLiteralContent"
-								}
-							],
-							"multiple": false,
-							"seats": [
-								{
-									"at": [
-										227,
-										"rawStringLiteralContent"
-									],
-									"kinds": [
-										73
-									],
-									"leaf": "rawStringLiteralContent",
-									"texts": [
-										73
-									],
-									"pattern": {
-										"source": "^(?:(?:[^`]*))$",
-										"flags": "u"
-									}
-								}
-							]
-						}
-					],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"rawStringLiteralContent"
-							]
-						}
-					],
-					"valueless": true
 				}
 			]
 		},
@@ -154560,10 +154200,7 @@
 										}
 									]
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "condition",
@@ -154650,10 +154287,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "consequence",
@@ -155240,10 +154874,7 @@
 										}
 									]
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -155353,10 +154984,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "body",
@@ -155632,10 +155260,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						}
 					],
 					"presets": [],
@@ -155758,10 +155383,7 @@
 										}
 									]
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "value",
@@ -155849,10 +155471,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "elements",
@@ -156000,10 +155619,7 @@
 										}
 									]
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "alias",
@@ -156105,10 +155721,7 @@
 									],
 									"many": true
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "value",
@@ -156195,10 +155808,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "elements",
@@ -166033,10 +165643,7 @@
 										"flags": "u"
 									}
 								}
-							],
-							"takers": {
-								"float": "literal.number.integer.imaginary"
-							}
+							]
 						},
 						{
 							"name": "element",
@@ -192233,10 +191840,12 @@
 			]
 		}
 	},
+	"admitsOnlyWhitespace": [
+		2
+	],
 	"features": [
 		"AlgebraicDataTypes",
 		"BlockComments",
-		"BoundClauses",
 		"BoundedQuantification",
 		"CFamilyUnaryOperators",
 		"Characters",
@@ -192260,6 +191869,7 @@
 		"GoStatements",
 		"GoTypes",
 		"GotoStatements",
+		"HexadecimalFloats",
 		"IfAlternative",
 		"ImportLists",
 		"ImportTrees",
@@ -192277,11 +191887,16 @@
 		"ModuleDeclarations",
 		"ModuleVisibility",
 		"Modules",
-		"MultilineStrings",
 		"MultiwayBranch",
 		"NamespaceImports",
 		"PackageClauses",
 		"ParametricPolymorphism",
+		"PrimitiveCharacterTypes",
+		"PrimitiveIntegerTypes",
+		"PrimitivePointerSizedIntegerTypes",
+		"PrimitiveSizedNumberTypes",
+		"PrimitiveStringTypes",
+		"PrimitiveTypes",
 		"RawStrings",
 		"References",
 		"SelectionInitializers",
@@ -192297,6 +191912,7 @@
 		"TypeAliases",
 		"TypeAnnotations",
 		"TypeExpressions",
+		"UnionTypes",
 		"UntaggedUnions",
 		"Visibility",
 		"WildcardImports",

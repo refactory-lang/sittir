@@ -333,6 +333,7 @@ export declare namespace Expression.Cast.Conversion {
 	type Parent = V.Expression.Cast<RustMap, 'expression.cast.conversion'>;
 	interface Restated {
 		readonly expression: Fit<Child['expression'], Parent['expression']>;
+		readonly type: Fit<Child['type'], Parent['type']>;
 	}
 }
 

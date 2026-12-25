@@ -240,7 +240,7 @@ coercer), which go in one change for every grammar.
 **Which kind a node goes into.** The first of these that applies decides, in the types and at run time alike:
 
 1. The slot holds the node's own kind: it goes in as it is.
-2. One kind of the slot can hold it: it goes into that one.
+2. One kind of the slot can hold it: it goes into that one. A kind that writes text of its own gives way to the slot's declared default where both hold some of the same nodes: there the default says which of them stand in the slot, and the others are refused. The arm of a java `switch` that runs statements takes a call, as an expression statement, and refuses `x + 1`, which only a `throw` could hold.
 3. Several can, and one of them writes nothing of its own, all the way down: it goes into that one, so what prints is the node's own text.
 4. The slot declares a default (`arm.default`) that is no list and can hold it: it goes into the default. In java, C# and typescript an expression given where a statement goes becomes an expression statement this way (the user, 2026-12-23), so typescript's `ifStatement({ condition, consequence: call })` is `if (c) f();`. A default that is a list says what an array builds, and nothing about a lone node.
 

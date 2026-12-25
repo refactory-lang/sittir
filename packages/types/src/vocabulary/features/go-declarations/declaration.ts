@@ -41,7 +41,7 @@ export namespace Declaration {
 				G,
 				K,
 				'declarators',
-				V.Declaration.Type.Definition<G> | V.Declaration.Type.TypeAlias<G> | V.Declaration.Type.Struct<G> | V.Declaration.Type.Interface<G>
+				V.Declaration.Type.Definition<G> | V.Declaration.Type.TypeAlias.Any<G> | V.Declaration.Type.Struct.Any<G> | V.Declaration.Type.Interface<G>
 			>[];
 		}
 	}

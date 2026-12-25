@@ -108,6 +108,40 @@ describe('a list, by how its builder takes it', () => {
 		expect(writeFrame(code, arm)).toBe(written);
 	});
 
+	it('joins the items several modifiers add to one key, and refuses two modifiers that each state the value there', () => {
+		const arm = armOf();
+		place(arm, 'items', { items: ['x'], from: 'modifier', presence: { stated: 'a' } });
+		place(arm, 'items', { items: ['y'], from: 'modifier', presence: { stated: 'b' } });
+		expect(writeFrame(code, arm)).toBe('arm({ items: [...(a ? [x] as const : []), ...(b ? [y] as const : [])] })');
+		const one = armOf();
+		place(one, 'item', { value: 'x', from: 'modifier', presence: { stated: 'a' } });
+		place(one, 'item', { value: 'y', from: 'modifier', presence: { stated: 'b' } });
+		expect(() => writeFrame(code, one)).toThrow('item is filled twice');
+	});
+
+	it('writes the items several sources put into one list in the order each states, and by source where one states none', () => {
+		const parts: readonly Part<string, string>[] = [
+			{ items: ['final'], from: 'modifier', presence: { stated: 'f' }, order: 3 },
+			{ items: ['public'], from: 'preset', order: 1 },
+			{ items: [{ spread: 'marks' }], order: 0 },
+			{ items: ['native'], presence: { absent: 'n' }, order: 5 }
+		];
+		const ordered = armOf('spread');
+		for (const part of parts) place(ordered, 'items', part);
+		expect(writeFrame(code, ordered)).toBe('spread(...filled(items, [...marks, public, ...(f ? [final] as const : []), ...(n ? [] : [native])]))');
+		const bySource = armOf('spread');
+		for (const { order: _, ...part } of parts) place(bySource, 'items', part);
+		expect(writeFrame(code, bySource)).toBe('spread(public, ...(f ? [final] as const : []), ...marks, ...(n ? [] : [native]))');
+	});
+
+	it('keeps the order in which the slots come, whatever order each states', () => {
+		const arm = armOf('spread');
+		place(arm, 'items', { items: ['public'], from: 'preset', order: 1 });
+		place(arm, 'items', { items: ['native'], order: 5 });
+		place(arm, 'items', { items: [{ spread: 'marks' }], order: 0 });
+		expect(writeFrame(code, arm)).toBe('spread(public, native, ...marks)');
+	});
+
 	it('writes a holder that is one item of a list as an item, and as a list of one where the builder takes the list whole', () => {
 		const item: readonly PortableSlotStep[] = [{ key: 'statements', builder: 'one', many: true }, { key: 'content' }];
 		const list = armOf('spread');

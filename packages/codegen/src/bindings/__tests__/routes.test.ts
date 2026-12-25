@@ -101,6 +101,9 @@ const MODEL = [
 	node('_quoted_text', [], { modelType: 'pattern', shownAs: ['text_fragment'] }),
 	node('text_fragment', [], { modelType: 'pattern' }),
 	node('_chained', [slot('left', ['identifier'])], { shownAs: ['chained'] }),
+	node('_nested_copy', [slot('inner', ['binary'])], { shownAs: ['nested_shown'] }),
+	node('entry_x', [slot('key', ['identifier', 'binary'])]),
+	node('_entry_copy', [slot('key', ['identifier'])], { shownAs: ['entry_x'] }),
 	node('dotted', [], { modelType: 'pattern', shownAs: ['qualified'] }),
 	node('member_ty', [], { modelType: 'pattern', shownAs: ['qualified'] }),
 	node('shown_outer', [slot('mid', ['_mid_copy'])]),
@@ -1305,6 +1308,26 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(statements?.slice(0, 2).some((m) => m.readOnly === true)).toBe(false);
 	});
 
+	it('leaves the kind a nested capture names to that capture, whatever name the capture of any kind beside it gives the rest', async () => {
+		const routes = resolveRoutes(await grammar(['(cond_x) @expression.tuple', '(cond_x alt: (else_x body: (if_x) @statements))', '(cond_x alt: (else_x body: (_) @clause))'].join('\n')));
+		const body = [
+			{ owner: 'cond_x', slot: 'alt' },
+			{ owner: 'else_x', slot: 'body' }
+		];
+		expect(routes.slots.get('cond_x')).toEqual([
+			expect.objectContaining({ route: 'nested', name: 'statements', selector: expect.objectContaining({ kind: 'if_x' }), path: body }),
+			expect.objectContaining({ route: 'nested', name: 'clause', except: ['if_x'], path: body })
+		]);
+	});
+
+	it('leaves the kind to the capture of any kind where the nested capture that names it takes only the nodes that hold one of the kinds it tests', async () => {
+		const routes = resolveRoutes(await grammar('(init_holder) @expression.tuple\n(init_holder body: (init_list item: (_) @arguments item: (full_init (expr)) @fields))'));
+		expect(routes.slots.get('init_holder')?.map((route) => [route.name, 'except' in route ? route.except : undefined])).toEqual([
+			['arguments', ['expr']],
+			['fields', undefined]
+		]);
+	});
+
 	it("keeps every form that holds a list building, a list held through its slot's wrapper included, so the build picks among them by what the items fit, beside a grammar slot the bindings drop", async () => {
 		const routes = resolveRoutes(await grammar('(suite_holder_x) @expression.tuple\n(suite_holder_x body: (suite_blk_x statements: (_) @statements))\n(suite_holder_x body: (suite_inl_x items: (_) @statements))\n(suite_holder_x body: (_) @dropped)'));
 		const statements = routes.slots.get('suite_holder_x')?.filter((m) => m.name === 'statements');
@@ -1537,6 +1560,14 @@ describe("keptKinds over a supertype the slot holds", () => {
 		}
 	});
 
+	it("carries nested captures written apart from a supertype's claim to each form that holds their path, and to no other", async () => {
+		const routes = resolveRoutes(await grammar(['(_arm) @clause.case', '(_arm match: (arm_pattern pattern: (_) @pattern))', '(_arm value: (block statements: (_) @body))'].join('\n')));
+		const nestedIn = (form: string) => routes.slots.get(form)?.flatMap((r) => (r.route === 'nested' ? [[r.name, r.path]] : []));
+		const pattern = (form: string) => ['pattern', [{ owner: form, slot: 'match' }, { owner: 'arm_pattern', slot: 'pattern' }]];
+		expect(nestedIn('arm_comma')).toEqual([pattern('arm_comma')]);
+		expect(nestedIn('arm_block')).toEqual([pattern('arm_block'), ['body', [{ owner: 'arm_block', slot: 'value' }, { owner: 'block', slot: 'statements' }]]]);
+	});
+
 	it("carries a supertype claim's field renames to a form with claims of its own", async () => {
 		const routes = resolveRoutes(
 			await grammar(
@@ -1564,6 +1595,22 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect([...routes.readEntries.keys()].filter((k) => routes.readEntries.get(k)?.some((e) => e.vocab === 'identifier.qualified')).sort()).toEqual(shown);
 		expect(routes.vocabOf.get(name)).toBe('identifier.qualified');
 		expect(unenteredForms(await grammar(`(${name}) @identifier.qualified`), routes)).toEqual([]);
+	});
+
+	it.each([
+		['nested_shown', ['_nested_copy']],
+		['mid_shown', ['_mid_copy', 'mid_shown']]
+	])('routes what a claim on a shown name (%s) captures on every kind shown by it, whichever depth it sits at', async (name, shown) => {
+		const deep = resolveRoutes(await grammar(`(${name} (binary left: (_) @lhs)) @expression.outer`));
+		for (const kind of shown) expect(deep.slots.get(kind)?.map((r) => [r.name, r.route === 'nested' ? r.path : undefined])).toEqual([['lhs', [{ owner: kind, slot: 'inner' }, { owner: 'binary', slot: 'left' }]]]);
+		const direct = resolveRoutes(await grammar(`(${name} inner: (_) @operation) @expression.outer`));
+		for (const kind of shown) expect(direct.slots.get(kind)?.map((r) => r.name)).toEqual(['operation']);
+	});
+
+	it('routes the presence of a kind only where the slot can hold that kind, so not on a copy whose slot leaves it out', async () => {
+		const routes = resolveRoutes(await grammar(['(entry_x) @element.pair', '(entry_x key: (binary) @key @computed)'].join('\n')));
+		expect(routes.slots.get('entry_x')?.map((r) => r.name)).toEqual(['key', 'computed']);
+		expect(routes.slots.get('_entry_copy')?.map((r) => r.name)).toEqual(['key']);
 	});
 
 	it("enters a claim pinning an enum kind's token only on the member that is that token", async () => {
@@ -1702,6 +1749,42 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(routes.slots.get('loop_x')?.filter((m) => m.name === 'body')).toEqual([
 			expect.objectContaining({ route: 'slot', slot: expect.objectContaining({ name: 'body', kinds: ['expr_x', 'if_x'] }), except: ['block_x'], path: [{ owner: 'loop_x', slot: 'body' }] })
 		]);
+	});
+
+	const readUnder = async (bindings: string, kind: string): Promise<unknown> =>
+		(resolveRoutes(await grammar(bindings)).slots.get(kind) ?? []).map((route) => ({ name: route.name, kinds: route.route === 'slot' ? route.slot.kinds : [], except: 'except' in route ? route.except : [] }));
+
+	it.each([
+		{ order: 'before', captures: ['(loop_x body: (if_x) @statements)', '(loop_x body: (_) @clause)'] },
+		{ order: 'after', captures: ['(loop_x body: (_) @clause)', '(loop_x body: (if_x) @statements)'] }
+	])('reads the kind a capture names under that name, and every other kind of the slot under the name of the capture that takes any, stated $order it', async ({ captures }) => {
+		expect(await readUnder(['(loop_x) @expression.tuple', ...captures].join('\n'), 'loop_x')).toEqual([
+			{ name: 'clause', kinds: ['block_x', 'expr_x'], except: ['if_x'] },
+			{ name: 'statements', kinds: ['if_x'], except: ['block_x', 'expr_x'] }
+		]);
+	});
+
+	it('reads each kind of a slot under the capture that names it, where every capture names a kind', async () => {
+		expect(await readUnder('(entry_x) @expression.tuple\n(entry_x (identifier) @name)\n(entry_x (binary) @value)', 'entry_x')).toEqual([
+			{ name: 'value', kinds: ['binary'], except: ['identifier'] },
+			{ name: 'name', kinds: ['identifier'], except: ['binary'] }
+		]);
+	});
+
+	it("reads every kind of a slot under the name its own claim's capture of any kind gives it, whatever a kind-wide capture names", async () => {
+		expect(await readUnder('(loop_x body: (_) @clause) @expression.tuple\n(loop_x body: (if_x) @statements)', 'loop_x')).toEqual([
+			{ name: 'clause', kinds: ['_stmt_x'], except: [] }
+		]);
+	});
+
+	it('reads the kind a capture names where the slot is dropped under any other', async () => {
+		expect(await readUnder('(loop_x) @expression.tuple\n(loop_x body: (if_x) @statements)\n(loop_x body: (_) @dropped)', 'loop_x')).toEqual([
+			{ name: 'statements', kinds: ['if_x'], except: ['block_x', 'expr_x'] }
+		]);
+	});
+
+	it('refuses a capture of any kind where captures of another name take every kind of the slot', async () => {
+		await expect(readUnder('(loop_x) @expression.tuple\n(loop_x body: (_stmt_x) @statements)\n(loop_x body: (_) @clause)', 'loop_x')).rejects.toThrow(/loop_x's capture @clause reaches no slot of its path/);
 	});
 
 	it('drops the whole slot where the kind a @dropped capture names covers every form the slot holds', async () => {
@@ -1976,6 +2059,8 @@ describe('modifier captures', () => {
 		node('static_item', [slot('ref', [], { required: false, terminals: ['ref', 'mut'] }), slot('name', ['identifier'])]),
 		node('fn_item', [slot('mods', ['mods'], { required: false }), slot('name', ['identifier'])]),
 		node('mods', [slot('modifier', [], { multiple: true, terminals: ['async', 'const'] })]),
+		node('import_item', [slot('words', ['import_word'], { required: false, multiple: true }), slot('name', ['identifier'])]),
+		node('import_word', [], { modelType: 'enum', enumMembers: [{ kind: 'async_keyword', text: 'async' }, { kind: 'static_keyword', text: 'static' }] }),
 		node('ref_expr', [], { modelType: 'supertype' }),
 		node('ref_expr_raw', [slot('value', ['identifier'])], { variantOf: 'ref_expr' }),
 		node('ref_expr_mut', [slot('value', ['identifier'])], { variantOf: 'ref_expr' }),
@@ -2040,6 +2125,12 @@ describe('modifier captures', () => {
 			modifier: true
 		});
 		expect(slots?.find((r) => r.name === 'name')).not.toHaveProperty('modifier');
+	});
+
+	it("routes a modifier captured on a word of an enum to the presence of that word's kind, in the slot that holds the enum", async () => {
+		const slots = await slotsOf(['(import_item) @declaration.function', '(import_item words: (import_word "async" @async))'].join('\n'), 'import_item');
+		expect(slots?.find((r) => r.name === 'async')).toEqual({ route: 'kind', name: 'async', kind: 'async_keyword', path: [{ owner: 'import_item', slot: 'words' }], modifier: true });
+		expect(slots?.map((r) => r.name)).toEqual(['name', 'async']);
 	});
 
 	it('marks a modifier captured on a form of a claimed supertype as the supertype\'s modifier', async () => {

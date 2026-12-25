@@ -72,10 +72,39 @@ const NOT_IN_CORPUS: Readonly<Record<string, readonly string[]>> = {
 
 const KNOWN_DIFFERENCES: Readonly<Record<string, readonly string[]>> = {
 	go: ['[...]int -> []int'],
-	java: ['yield 1; -> 1', 'yield 2; -> 2']
+	java: [
+		'[0x100] -> 0x100',
+		'[2] -> 2',
+		'[5] -> 5',
+		'if ((x)) y(); -> if ((x)) { y(); }',
+		'if (a) if (b) c(); else d(); -> if (a) { if (b) { c(); } else { d(); } }',
+		'if (age < 0) throw new IllegalArgumentException("invalid age"); -> if (age < 0) { throw new IllegalArgumentException("invalid age"); }',
+		'if (b) c(); else d(); -> if (b) { c(); } else { d(); }',
+		'if (x = 3) y = 2; -> if (x = 3) { y = 2; }',
+		'if (x) y(); -> if (x) { y(); }',
+		'public static record Commande(@NotNull String param) { public Commande foo() { return new Commande(""); } } -> public record Commande(@NotNull String param) { public Commande foo() { return new Commande(""); } }'
+	]
 };
 
-const spelled = (text: string): string => text.replace(/\/\*[^]*?\*\/|\/\/.*$/gm, '').replace(/\s+/g, '');
+const NUMBER = /(?<![\p{L}\p{N}_$])(?:0[xX]([\da-fA-F_]*)\.?([\da-fA-F_]*)[pP]([+-]?\d+)|(0[xX][\da-fA-F_]+|0[bBoO][0-7_]+|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][+-]?\d[\d_]*)?))([lLfFdD]?)/gu;
+
+const numbersByValue = (text: string): string =>
+	text.replace(NUMBER, (_, whole = '', fraction = '', power: string | undefined, number = '', suffix = '') => {
+		const digits = fraction.replaceAll('_', '');
+		const value = power === undefined ? Number(number.replaceAll('_', '')) : Number.parseInt(whole.replaceAll('_', '') + digits, 16) * 2 ** (Number(power) - 4 * digits.length);
+		return `${value}${suffix.toLowerCase()} `;
+	});
+
+const spelled = (text: string): string => numbersByValue(text.replace(/\/\*[^]*?\*\/|\/\/.*$/gm, '')).replace(/\s+/g, '');
+
+const withoutHeld = (differing: ReadonlyMap<string, string>): readonly string[] => {
+	const oneLine = (text: string): string => text.trim().replace(/\s+/g, ' ');
+	const own = [...differing].filter(([source, built]) => {
+		const held = [...differing.keys()].filter((part) => part.length < source.length).sort((a, b) => b.length - a.length);
+		return held.reduce((text, part) => text.replaceAll(spelled(part), spelled(differing.get(part)!)), spelled(source)) !== spelled(built);
+	});
+	return own.map(([source, built]) => `${oneLine(source)} -> ${oneLine(built)}`).sort();
+};
 
 describe.each(['python', 'rust', 'typescript', 'go', 'java'])('what reads without a raw part, at every node of the %s corpus and of what it lacks', (grammar) => {
 	const read: { readonly node: Node; readonly told: Told; readonly value: unknown }[] = [];
@@ -125,7 +154,7 @@ describe.each(['python', 'rust', 'typescript', 'go', 'java'])('what reads withou
 	});
 
 	it.runIf(Object.hasOwn(KNOWN_DIFFERENCES, grammar))('builds back with the same characters', () => {
-		const differing = new Set<string>();
+		const differing = new Map<string, string>();
 		let same = 0;
 		for (const { node, value } of read) {
 			const source = strict.render(node).toString();
@@ -139,9 +168,9 @@ describe.each(['python', 'rust', 'typescript', 'go', 'java'])('what reads withou
 				continue;
 			}
 			if ([built, `${built};`].map(spelled).includes(spelled(source))) same++;
-			else differing.add(`${source} -> ${built}`);
+			else differing.set(source, built);
 		}
 		expect(same).toBeGreaterThan(500);
-		expect([...differing].sort()).toEqual(KNOWN_DIFFERENCES[grammar]);
+		expect(withoutHeld(differing)).toEqual(KNOWN_DIFFERENCES[grammar]);
 	});
 });

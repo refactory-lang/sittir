@@ -5319,7 +5319,7 @@ What `mergeExclusiveSlots` reads besides the slots: the rule whose slots are bei
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedRequired`
 
-The `required` stamp for a slot folded from two parts. Positions in sequence are all written, so one required part makes the slot required. Arms of a choice are exclusive, so every arm must require it. The stamp is set only when the folded values no longer say so themselves, as for java's `array_creation_expression_arm1.dimensions` (`repeat1` beside an optional position) and rust's `match_block_arms.arms` (`repeat` beside a required last arm).
+The `required` stamp for a slot folded from two parts. Positions in sequence are all written, so one required part makes the slot required. Arms of a choice are exclusive, so every arm must require it. The stamp is set only when the folded values no longer say so themselves, as for python's `comprehension_clauses.content` (one `for` clause beside any number of `for` and `if` clauses) and rust's `match_block_arms.arms` (`repeat` beside a required last arm).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::everyValuePresent`
 
@@ -7668,7 +7668,11 @@ The alternatives a kind's text can begin with (`LeadAlternative`): each literal,
 
 ### `packages/codegen/src/compiler/model/interior.ts::numberShape`
 
-The numeric shape of a guard pattern: an integer written in base 2, 8, 10 or 16 with the prefix the pattern requires (`0x`, `0o`, `0b`, or none), or a float, or nothing. It is found by probing the anchored pattern, never by reading its source: a base is taken when the pattern accepts digits of that base (with the prefix, when it needs one) and rejects a digit outside it, so `0x[0-9a-f]+` is hex with prefix `0x`, a bare `[\da-fA-F]+` is hex with no prefix, `\d+` is decimal, and a pattern that accepts a letter outside the base, or the empty string, has no shape. A float is a pattern that accepts a float numeral and no letter; its shape also carries the spelling a whole number takes in it, probed as `1.0`, `1.` then `1e0` (rust's `float_literal` takes `.0`, so `1` writes `1.0`), or none when the pattern spells no whole number (a leading-point float), leaving a whole number to its plain text for the guard to reject. The one classifier behind bare-number coercion, the number acceptance of builders and the widened config types.
+The numeric shape of a guard pattern: an integer written in base 2, 8, 10 or 16 with the prefix the pattern requires (`0x`, `0o`, `0b`, or none), or a float, or nothing. It is found by probing the anchored pattern, never by reading its source: a base is taken when the pattern accepts digits of that base (with the prefix, when it needs one) and rejects a digit outside it, so `0x[0-9a-f]+` is hex with prefix `0x`, a bare `[\da-fA-F]+` is hex with no prefix, `\d+` is decimal, and a pattern that accepts a letter outside the base, or the empty string, has no shape. A float is a pattern that accepts a float numeral and no letter; its shape also carries the spelling a whole number takes in it, probed as `1.0`, `1.` then `1e0` (rust's `float_literal` takes `.0`, so `1` writes `1.0`), or none when the pattern spells no whole number (a leading-point float), leaving a whole number to its plain text for the guard to reject. A pattern that takes no decimal float but takes a hexadecimal one (probed as `0x1.8p-3` and `0x1p3`) is a float with the prefix `0x`, whose value is written with its significand in base sixteen and a power of two. The one classifier behind bare-number coercion, the number acceptance of builders and the widened config types.
+
+### `packages/codegen/src/compiler/model/interior.ts::NumberShape`
+
+What `numberShape` finds of a guard pattern. `base` says how a value is written: an integer in base 2, 8, 10 or 16 after `prefix`, or a float. A decimal float has `whole`, the spelling a whole number takes in it, and a hexadecimal float has the prefix `0x` in its place, which is how the two are told apart. `complete` says whether the pattern takes every value of the shape, a zero for an integer and a point with an exponent for a float, and `signed` whether it takes a leading minus.
 
 ### `packages/codegen/src/compiler/model/interior.ts::numberShapeOfPattern`
 
@@ -7889,7 +7893,7 @@ The slots a number kind's value is written from, for a kind with a number shape;
 
 ### `packages/codegen/src/compiler/model/interior.ts::prefixedDigits`
 
-The base-prefix slot and the digits slot of a config kind whose prefix is a choice of its own: the whole text has a prefixed integer shape, the interior opens with an enum slot holding that prefix, and one slot holds digits of that base. Empty for any other kind.
+The base prefix and digits of a config kind that spells its prefix itself: the whole text has a prefixed integer shape, its interior opens with that prefix, and one slot holds digits of the base. Where the prefix is a choice of its own the answer is the prefix slot and the digits slot; where it is fixed text, only the digits slot, since the kind's template writes the prefix (java's octal `0`, before its digits and suffix). Empty for any other kind.
 
 ### `packages/codegen/src/compiler/model/render-options-rs.ts::idOf`
 
@@ -7998,13 +8002,23 @@ compound, the element slot for a list, nothing for anything else.
 
 ### `packages/codegen/src/compiler/model/from.ts::bareNodeKindsOf`
 
-The node kinds a slot of several kinds takes besides those it holds: each that one of the slot's kinds is chosen for and that ends in a place which holds it. The kind chosen is the only one that takes the node and writes nothing of its own (`kindsTakenAlone`), else the only one that takes it bare (`bareAccepts`), else the slot's declared default when that takes it and is no list (`kindsTakenByDefault`). The builder routes such a node to that kind, whose own slot then routes it again, so both steps are asked here: a node for which no kind can be chosen, or that the chosen kind can't place in turn, is left out. TypeScript's assignment target is the second case, since a unary expression could go into an object pattern or a non-null expression, both of which a target may be. `undefined` for a slot of one kind, which wraps whatever its kind's own slot takes.
+The node kinds a slot of several kinds takes besides those it holds: each that one of the slot's kinds is chosen for and that ends in a place which holds it. The kind chosen is the only one that takes the node and writes nothing of its own (`kindsTakenAlone`), else the only one that takes it bare (`bareAccepts`) unless that one gives way to the slot's default (`kindsGivingWay`), else the slot's declared default when that takes it and is no list (`kindsTakenByDefault`). The builder routes such a node to that kind, whose own slot then routes it again, so both steps are asked here: a node for which no kind can be chosen, or that the chosen kind can't place in turn, is left out. TypeScript's assignment target is the second case, since a unary expression could go into an object pattern or a non-null expression, both of which a target may be. `undefined` for a slot of one kind, which wraps whatever its kind's own slot takes.
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenAlone`
 
 For each kind, the node kinds it takes without writing anything of its own: what prints is the node's own text. It must hold all the way down, so a kind that takes a node through a second kind counts only if that one writes nothing either. C#'s `constant_pattern` takes a conditional expression only as a parenthesized one, so the parentheses rule it out there. A kind writes nothing when its render rule has no text outside its slots once only its content slot is filled; a layout token (a line break, an indent) is not text, and a list counts when one item needs no separator. The content slot is `bareContentSlot`, so a kind with optional slots beside its content counts though its own builder takes no bare value.
 
 The model asks it to choose a slot's kind for a node or a text, and the coercer has the same answer as code (`_takesAlone`), so types, routes and builders agree.
+
+### `packages/codegen/src/compiler/model/from.ts::kindsGivingWay`
+
+For each kind that is a slot's declared default, the kinds beside it in such a slot that give way to it: those that write text of their own and whose content slot holds some of the kinds the default's holds. Where both take expressions, the default says which expressions stand in the slot. A node that the default refuses is then refused, though the other kind could hold it: java's `throw` holds every expression, but a sum given as the arm of a switch that runs statements is no `throw`. A default that takes other nodes than its neighbour says nothing about the neighbour's, so a computed key beside a quoted one still takes an expression. A default that holds a list has none, because it only says which kind an array builds.
+
+The model asks it when it chooses a slot's kind for a lone node, and the coercer has the same answer as code (`_givesWay`).
+
+### `packages/codegen/src/compiler/model/from.ts::addsNoText`
+
+Whether a kind writes nothing but what it holds: a compound with one content slot, every other slot optional, whose rule writes no fixed text, or a separated list that writes one item without a separator. Such a kind can't be told from its content by its text, so it never gives way to a slot's default (`kindsGivingWay`), an array at a slot reaches the list inside it (`shared.ts::defaultArrayKind`), and a claim that fixes its content's text fixes its own (`overlays/portable/build.ts::portableBuildTable`).
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByDefault`
 

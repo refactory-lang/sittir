@@ -1096,6 +1096,24 @@ function _takesByDefault(holder: string, kind: string | undefined): boolean {
 	}
 }
 
+function _givesWay(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'expression_statement':
+			switch (kind) {
+				case 'break_statement':
+				case 'continue_statement':
+				case 'export_statement_assignment':
+				case 'export_statement_namespace_export':
+				case 'return_statement':
+				case 'throw_statement':
+					return true;
+			}
+			return false;
+		default:
+			return false;
+	}
+}
+
 function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
 	if (v === undefined || v === null || Array.isArray(v)) return v;
 	switch (holder) {
@@ -1169,7 +1187,9 @@ function _placeKind(
 	const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
 	const arm =
 		arms.length <= 1
-			? arms[0]
+			? defaultArm !== undefined && _givesWay(defaultArm, arms[0])
+				? undefined
+				: arms[0]
 			: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
 				(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
 	if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);
@@ -6193,7 +6213,9 @@ export function coerceToEscapeSequence(input: T.EscapeSequence.Loose): ReturnTyp
 		TSKindId.EscapeSequence
 	);
 	return F.buildEscapeSequence(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '0', _value)
+			: _resolveOne<string>(_value, _K2, _K2)
 	);
 }
 
@@ -6662,7 +6684,7 @@ export function coerceToPair<const I extends T.Pair.Loose>(
 	input: I & RefuseUndeclared<I, T.Pair.Loose>
 ): FoldBuilt<I, TSKindId.Pair, T.FoldFacts>;
 
-export function coerceToPair(input: T.Pair.Loose): ReturnType<typeof F.buildPair> {
+export function coerceToPair(input: T.Pair.Loose): T.Pair.Bound {
 	if (!_isLooseConfig<T.Pair.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildPair>;
 	currentHandle()?.admit?.(TSKindId.Pair, [input]);
 	return F.buildPair({
@@ -10540,7 +10562,9 @@ export function coerceToNumberHex<
 		_K69
 	);
 	return F.buildNumberHex(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(16, '', _value)
+			: _resolveOne<string>(_value, _K2, _K2),
 		_spelled === undefined ? options : { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open }
 	) as WithSpelling<
 		ReturnType<typeof F.buildNumberHex>,
@@ -10613,7 +10637,7 @@ export function coerceToNumberFloatPoint(
 		return input as unknown as ReturnType<typeof F.buildNumberFloatPoint>;
 	currentHandle()?.admit?.(TSKindId.NumberFloatPoint, [input]);
 	const _cfg = (
-		typeof input === 'string' || typeof input === 'number'
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
 			? lexedConfig(numberText('float', '.0', input), TOKEN_INTERIORS['number_float_point'], 'number_float_point')
 			: input
 	) as T.NumberFloatPoint.LooseConfig;
@@ -10683,7 +10707,7 @@ export function coerceToNumberFloatLeadingPoint(
 		return input as unknown as ReturnType<typeof F.buildNumberFloatLeadingPoint>;
 	currentHandle()?.admit?.(TSKindId.NumberFloatLeadingPoint, [input]);
 	const _cfg = (
-		typeof input === 'string' || typeof input === 'number'
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
 			? lexedConfig(
 					numberText('float', '', input),
 					TOKEN_INTERIORS['number_float_leading_point'],
@@ -10756,7 +10780,7 @@ export function coerceToNumberFloatScientific(
 		return input as unknown as ReturnType<typeof F.buildNumberFloatScientific>;
 	currentHandle()?.admit?.(TSKindId.NumberFloatScientific, [input]);
 	const _cfg = (
-		typeof input === 'string' || typeof input === 'number'
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
 			? lexedConfig(
 					numberText('float', 'e0', input),
 					TOKEN_INTERIORS['number_float_scientific'],
@@ -10808,7 +10832,9 @@ export function coerceToNumberLegacyOctal(
 		TSKindId.NumberLegacyOctal
 	);
 	return F.buildNumberLegacyOctal(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolveOne<string>(_value, _K2, _K2)
 	);
 }
 
@@ -10936,7 +10962,9 @@ export function coerceToNumberBinary<
 		_K69
 	);
 	return F.buildNumberBinary(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(2, '', _value)
+			: _resolveOne<string>(_value, _K2, _K2),
 		_spelled === undefined ? options : { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open }
 	) as WithSpelling<
 		ReturnType<typeof F.buildNumberBinary>,
@@ -11059,7 +11087,9 @@ export function coerceToNumberOctal<
 		_K69
 	);
 	return F.buildNumberOctal(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolveOne<string>(_value, _K2, _K2),
 		_spelled === undefined ? options : { ...options, radixPrefix: options?.radixPrefix ?? _spelled.open }
 	) as WithSpelling<
 		ReturnType<typeof F.buildNumberOctal>,
@@ -11099,7 +11129,9 @@ export function coerceToNumberBigintHex(input: T.NumberBigintHex.Loose): ReturnT
 		TSKindId.NumberBigintHex
 	);
 	return F.buildNumberBigintHex(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(16, '0x', _value)
+			: _resolveOne<string>(_value, _K2, _K2)
 	);
 }
 
@@ -11137,7 +11169,9 @@ export function coerceToNumberBigintBinary(
 		TSKindId.NumberBigintBinary
 	);
 	return F.buildNumberBigintBinary(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(2, '0b', _value)
+			: _resolveOne<string>(_value, _K2, _K2)
 	);
 }
 
@@ -11175,7 +11209,9 @@ export function coerceToNumberBigintOctal(
 		TSKindId.NumberBigintOctal
 	);
 	return F.buildNumberBigintOctal(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '0o', _value)
+			: _resolveOne<string>(_value, _K2, _K2)
 	);
 }
 
@@ -11213,7 +11249,9 @@ export function coerceToNumberBigintDecimal(
 		TSKindId.NumberBigintDecimal
 	);
 	return F.buildNumberBigintDecimal(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K2, _K2)
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(10, '', _value)
+			: _resolveOne<string>(_value, _K2, _K2)
 	);
 }
 
@@ -14476,9 +14514,7 @@ export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifie
 	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
 ): FoldBuilt<I, TSKindId.QualifiedIdentifier, T.FoldFacts>;
 
-export function coerceToQualifiedIdentifier(
-	input: T.QualifiedIdentifier.Loose
-): ReturnType<typeof F.buildQualifiedIdentifier> {
+export function coerceToQualifiedIdentifier(input: T.QualifiedIdentifier.Loose): T.QualifiedIdentifier.Bound {
 	if (!_isLooseConfig<T.QualifiedIdentifier.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildQualifiedIdentifier>;
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [input]);
@@ -14547,9 +14583,7 @@ export function coerceToOrTypeExpression<const A extends T.OrTypeExpression.Loos
 	...input: A & RefuseUndeclared<A, T.OrTypeExpression.LooseArgs>
 ): FoldBuilt<FoldItems<A, TSKindId.OrTypeExpression, 'types', true, true>, TSKindId.OrTypeExpression, T.FoldFacts>;
 
-export function coerceToOrTypeExpression(
-	...input: T.OrTypeExpression.LooseArgs
-): ReturnType<typeof F.buildOrTypeExpression> {
+export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs): T.OrTypeExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.OrTypeExpression, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
@@ -14616,9 +14650,7 @@ export function coerceToAndTypeExpression<const A extends T.AndTypeExpression.Lo
 	...input: A & RefuseUndeclared<A, T.AndTypeExpression.LooseArgs>
 ): FoldBuilt<FoldItems<A, TSKindId.AndTypeExpression, 'types', true, true>, TSKindId.AndTypeExpression, T.FoldFacts>;
 
-export function coerceToAndTypeExpression(
-	...input: T.AndTypeExpression.LooseArgs
-): ReturnType<typeof F.buildAndTypeExpression> {
+export function coerceToAndTypeExpression(...input: T.AndTypeExpression.LooseArgs): T.AndTypeExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&

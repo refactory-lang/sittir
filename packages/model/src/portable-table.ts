@@ -28,6 +28,7 @@ export interface PortableSlotStep {
 	readonly kinds?: readonly number[];
 	readonly empty?: string;
 	readonly anchor?: StepAnchor;
+	readonly order?: number;
 }
 
 export interface PortableContainer {
@@ -57,6 +58,7 @@ export interface PortableSeat {
 	readonly within?: readonly PortableContainer[];
 	readonly many?: true;
 	readonly final?: true;
+	readonly presence?: true;
 	readonly contents?: Readonly<Record<number, string>>;
 }
 
@@ -156,6 +158,7 @@ export interface PortableBuildArm {
 	readonly scientific?: true;
 	readonly digits?: { readonly base: 2 | 8 | 10 | 16; readonly affix: string };
 	readonly literal?: { readonly value?: boolean | number };
+	readonly text?: string;
 	readonly when: readonly PortablePickTest[];
 	readonly holders?: readonly (readonly [holder: number, key: string])[];
 	readonly slots: readonly PortableSlotRoute[];
@@ -214,6 +217,7 @@ export interface PortableBuildTable {
 	readonly values?: Readonly<Record<string, PortableValueBuild>>;
 	readonly tokens?: Readonly<Record<number, readonly string[]>>;
 	readonly delimiters?: Readonly<Record<number, PortableDelimiterToken>>;
+	readonly admitsOnlyWhitespace?: readonly number[];
 	readonly features?: readonly string[];
 	readonly folds?: Readonly<Record<number, readonly number[]>>;
 	readonly slots?: Readonly<Record<number, Readonly<Record<string, PortableHeldSlot>>>>;

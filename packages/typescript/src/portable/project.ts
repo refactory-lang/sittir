@@ -17589,8 +17589,12 @@ const element_pair$291 = (
 	const value0_0 = node_value;
 	const key_c0 = presentValue(key0_0);
 	const value_c0 = presentValue(value0_0);
-	const key_f0 = key_c0 !== undefined && (Array.isArray(key_c0) || open14(key_c0) !== unfit);
-	const value_f0 = value_c0 !== undefined && (Array.isArray(value_c0) || open0(value_c0) !== unfit);
+	const key_f0 =
+		key_c0 !== undefined &&
+		(Array.isArray(key_c0) ? key_c0.every((at: any) => open14(at) !== unfit) : open14(key_c0) !== unfit);
+	const value_f0 =
+		value_c0 !== undefined &&
+		(Array.isArray(value_c0) ? value_c0.every((at: any) => open0(at) !== unfit) : open0(value_c0) !== unfit);
 	const fallback_need = (key_c0 !== undefined && !key_f0) || (value_c0 !== undefined && !value_f0);
 	const fallback = fallback_need
 		? (() => {
@@ -17601,8 +17605,12 @@ const element_pair$291 = (
 		: undefined;
 	const key_c1 = fallback === undefined ? undefined : fallback.key_c1;
 	const value_c1 = fallback === undefined ? undefined : fallback.value_c1;
-	const key_f1 = key_c1 !== undefined && (Array.isArray(key_c1) || open22(key_c1) !== unfit);
-	const value_f1 = value_c1 !== undefined && (Array.isArray(value_c1) || open0(value_c1) !== unfit);
+	const key_f1 =
+		key_c1 !== undefined &&
+		(Array.isArray(key_c1) ? key_c1.every((at: any) => open22(at) !== unfit) : open22(key_c1) !== unfit);
+	const value_f1 =
+		value_c1 !== undefined &&
+		(Array.isArray(value_c1) ? value_c1.every((at: any) => open0(at) !== unfit) : open0(value_c1) !== unfit);
 	const key_s0 = key_c0 === undefined ? undefined : slotValue(key_c0, seat138, false, false, false);
 	const key_s1 = key_c1 === undefined ? undefined : slotValue(key_c1, seat139, false, false, false);
 	const key_seated =
@@ -19598,8 +19606,14 @@ const identifier_qualified$242 = (
 	const name0_0 = node_name;
 	const qualifier_c0 = presentValue(qualifier0_0);
 	const name_c0 = presentValue(name0_0);
-	const qualifier_f0 = qualifier_c0 !== undefined && (Array.isArray(qualifier_c0) || open0(qualifier_c0) !== unfit);
-	const name_f0 = name_c0 !== undefined && (Array.isArray(name_c0) || open0(name_c0) !== unfit);
+	const qualifier_f0 =
+		qualifier_c0 !== undefined &&
+		(Array.isArray(qualifier_c0)
+			? qualifier_c0.every((at: any) => open0(at) !== unfit)
+			: open0(qualifier_c0) !== unfit);
+	const name_f0 =
+		name_c0 !== undefined &&
+		(Array.isArray(name_c0) ? name_c0.every((at: any) => open0(at) !== unfit) : open0(name_c0) !== unfit);
 	const fallback_need = (qualifier_c0 !== undefined && !qualifier_f0) || (name_c0 !== undefined && !name_f0);
 	const fallback = fallback_need
 		? (() => {
@@ -19625,12 +19639,30 @@ const identifier_qualified$242 = (
 	const name_c1 = fallback === undefined ? undefined : fallback.name_c1;
 	const name_c2 = fallback === undefined ? undefined : fallback.name_c2;
 	const name_c3 = fallback === undefined ? undefined : fallback.name_c3;
-	const qualifier_f1 = qualifier_c1 !== undefined && (Array.isArray(qualifier_c1) || open0(qualifier_c1) !== unfit);
-	const qualifier_f2 = qualifier_c2 !== undefined && (Array.isArray(qualifier_c2) || open0(qualifier_c2) !== unfit);
-	const qualifier_f3 = qualifier_c3 !== undefined && (Array.isArray(qualifier_c3) || open0(qualifier_c3) !== unfit);
-	const name_f1 = name_c1 !== undefined && (Array.isArray(name_c1) || open0(name_c1) !== unfit);
-	const name_f2 = name_c2 !== undefined && (Array.isArray(name_c2) || open0(name_c2) !== unfit);
-	const name_f3 = name_c3 !== undefined && (Array.isArray(name_c3) || open0(name_c3) !== unfit);
+	const qualifier_f1 =
+		qualifier_c1 !== undefined &&
+		(Array.isArray(qualifier_c1)
+			? qualifier_c1.every((at: any) => open0(at) !== unfit)
+			: open0(qualifier_c1) !== unfit);
+	const qualifier_f2 =
+		qualifier_c2 !== undefined &&
+		(Array.isArray(qualifier_c2)
+			? qualifier_c2.every((at: any) => open0(at) !== unfit)
+			: open0(qualifier_c2) !== unfit);
+	const qualifier_f3 =
+		qualifier_c3 !== undefined &&
+		(Array.isArray(qualifier_c3)
+			? qualifier_c3.every((at: any) => open0(at) !== unfit)
+			: open0(qualifier_c3) !== unfit);
+	const name_f1 =
+		name_c1 !== undefined &&
+		(Array.isArray(name_c1) ? name_c1.every((at: any) => open0(at) !== unfit) : open0(name_c1) !== unfit);
+	const name_f2 =
+		name_c2 !== undefined &&
+		(Array.isArray(name_c2) ? name_c2.every((at: any) => open0(at) !== unfit) : open0(name_c2) !== unfit);
+	const name_f3 =
+		name_c3 !== undefined &&
+		(Array.isArray(name_c3) ? name_c3.every((at: any) => open0(at) !== unfit) : open0(name_c3) !== unfit);
 	const qualifier_s0 = qualifier_c0 === undefined ? undefined : slotValue(qualifier_c0, seat211, false, false, false);
 	const qualifier_s1 = qualifier_c1 === undefined ? undefined : slotValue(qualifier_c1, seat212, false, false, false);
 	const qualifier_s2 = qualifier_c2 === undefined ? undefined : slotValue(qualifier_c2, seat213, false, false, false);

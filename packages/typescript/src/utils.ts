@@ -1401,7 +1401,7 @@ export const structure: StructureTable = Object.freeze({
 			['_handlers', 'TryStatement.handlers', 'a built CatchClause', [230]],
 			['_finalizer', 'TryStatement.finalizer', 'a built FinallyClause', [231]]
 		],
-		hoisted: [['finalizer', 'TryStatement.finalizer', 'a built FinallyClause', [209, 231]]],
+		hoisted: [['finalizer', 'TryStatement.finalizer', 'a built FinallyClause', [203, 209, 231]]],
 		config: ['body', 'handlers', 'finalizer']
 	},
 	219: {
@@ -1660,7 +1660,7 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [
 			['attributes', 'Class.attributes', 'a built Decorator', [1, 232, 242, 283, 284]],
 			['typeParameters', 'Class.typeParameters', 'a built TypeParameters', [1, 358, 359, 378]],
-			['heritage', 'Class.heritage', 'a built ClassHeritage', [245, 305, 307, 427]],
+			['heritage', 'Class.heritage', 'a built ClassHeritage', [245, 305, 307, 329, 427]],
 			['body', 'Class.body', 'a built ClassBody', [285, 372]]
 		],
 		config: ['attributes', 'name', 'typeParameters', 'heritage', 'body'],
@@ -1690,7 +1690,7 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [
 			['attributes', 'ClassDeclaration.attributes', 'a built Decorator', [1, 232, 242, 283, 284]],
 			['typeParameters', 'ClassDeclaration.typeParameters', 'a built TypeParameters', [1, 358, 359, 378]],
-			['heritage', 'ClassDeclaration.heritage', 'a built ClassHeritage', [245, 305, 307, 427]],
+			['heritage', 'ClassDeclaration.heritage', 'a built ClassHeritage', [245, 305, 307, 329, 427]],
 			['body', 'ClassDeclaration.body', 'a built ClassBody', [285, 372]]
 		],
 		config: ['attributes', 'name', 'typeParameters', 'heritage', 'body', 'terminator'],
@@ -2358,7 +2358,7 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [
 			['attributes', 'AbstractClassDeclaration.attributes', 'a built Decorator', [1, 232, 242, 283, 284]],
 			['typeParameters', 'AbstractClassDeclaration.typeParameters', 'a built TypeParameters', [1, 358, 359, 378]],
-			['heritage', 'AbstractClassDeclaration.heritage', 'a built ClassHeritage', [245, 305, 307, 427]],
+			['heritage', 'AbstractClassDeclaration.heritage', 'a built ClassHeritage', [245, 305, 307, 329, 427]],
 			['body', 'AbstractClassDeclaration.body', 'a built ClassBody', [285, 372]]
 		],
 		config: ['attributes', 'name', 'typeParameters', 'heritage', 'body'],
@@ -3387,7 +3387,9 @@ export const structure: StructureTable = Object.freeze({
 			['_import_clause', 'ImportStatementClause.importClause', 'a built ImportClause', [197]],
 			['_source', 'ImportStatementClause.source', 'a built String', [271]]
 		],
-		hoisted: [['importClause', 'ImportStatementClause.importClause', 'a built ImportClause', [1, 197, 199, 200, 428]]],
+		hoisted: [
+			['importClause', 'ImportStatementClause.importClause', 'a built ImportClause', [1, 197, 199, 200, 201, 371, 428]]
+		],
 		config: ['importClause', 'source']
 	},
 	412: {
@@ -3585,7 +3587,12 @@ export const structure: StructureTable = Object.freeze({
 			['_import_clause_group', 'ImportClauseDefaultImport.importClauseGroup', 'a built ImportClauseGroup', [380]]
 		],
 		hoisted: [
-			['importClauseGroup', 'ImportClauseDefaultImport.importClauseGroup', 'a built ImportClauseGroup', [199, 200, 380]]
+			[
+				'importClauseGroup',
+				'ImportClauseDefaultImport.importClauseGroup',
+				'a built ImportClauseGroup',
+				[199, 200, 201, 371, 380]
+			]
 		],
 		config: ['identifier', 'importClauseGroup']
 	},

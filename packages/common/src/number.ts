@@ -1,12 +1,14 @@
 import type { PortableDecimalParts } from '@sittir/types';
 
-export type NumberBase = 'float' | 2 | 8 | 10 | 16;
+export type NumberBase = 'float' | 'hex-float' | 2 | 8 | 10 | 16;
 
 /**
  * The literal text a builder writes for a numeric value. `affix` is the
  * prefix an integer base writes before its digits (`0x`), or, for a float,
- * the spelling that makes a whole number a float literal (`.0`). Text and
- * `undefined` pass through for the slot guard to judge.
+ * the spelling that makes a whole number a float literal (`.0`). A
+ * hexadecimal float writes its prefix, then its significand in base sixteen
+ * and its power of two (`0x1.8p3` for 12). Text and `undefined` pass through
+ * for the slot guard to judge.
  *
  * Refused: a negative value, `-0` included (a unary minus applied to a positive literal), a
  * number with no literal spelling (NaN, Infinity), an integer past
@@ -19,10 +21,12 @@ export function numberText<V extends string | number | bigint | undefined>(
 	value: V
 ): V extends number | bigint ? string : V {
 	if (typeof value !== 'number' && typeof value !== 'bigint') return value as never;
-	const refused = numberRefusal(value, base !== 'float', false);
+	const float = base === 'float' || base === 'hex-float';
+	const refused = numberRefusal(value, !float, false);
 	if (refused !== undefined) throw new RangeError(`numberText: ${refused}`);
-	if (base === 'float') {
+	if (float) {
 		if (typeof value === 'bigint') throw new TypeError(`numberText: a bigint (${value}n) cannot spell a float literal; pass a number`);
+		if (base === 'hex-float') return `${affix}${hexFloatSpelling(value)}` as never;
 		const text = String(value);
 		return (Number.isInteger(value) && !text.includes('e') ? `${text}${affix}` : text) as never;
 	}
@@ -30,7 +34,7 @@ export function numberText<V extends string | number | bigint | undefined>(
 	return `${affix}${value.toString(base)}` as never;
 }
 
-export type IntegerBase = Exclude<NumberBase, 'float'>;
+export type IntegerBase = Exclude<NumberBase, 'float' | 'hex-float'>;
 
 const DIGITS: Readonly<Record<IntegerBase, string>> = { 2: '01', 8: '0-7', 10: '0-9', 16: '0-9a-fA-F' };
 
@@ -49,6 +53,28 @@ export function integerValue(base: IntegerBase, affix: string, text: string): bi
 	if (spelling === undefined) spellings.set(key, (spelling = new RegExp(`^(?:${integerSpelling(base, affix)})$`, 'u')));
 	if (!spelling.test(text)) return undefined;
 	return BigInt(`${BIGINT_PREFIX[base]}${text.slice(affix.length).replaceAll('_', '')}`);
+}
+
+const FRACTION_BITS = 0xfffffffffffffn;
+
+function hexFloatSpelling(value: number): string {
+	const bits = new DataView(new ArrayBuffer(8));
+	bits.setFloat64(0, value);
+	const exponent = bits.getUint16(0) >> 4;
+	const fraction = (bits.getBigUint64(0) & FRACTION_BITS).toString(16).padStart(13, '0').replace(/0+$/, '');
+	return `${exponent === 0 ? 0 : 1}${fraction === '' ? '' : `.${fraction}`}p${value === 0 ? 0 : Math.max(exponent, 1) - 1023}`;
+}
+
+export function hexFloatValue(text: string): number | undefined {
+	const [, whole = '', fraction = '', exponent] = /^0x([\da-f]*)\.?([\da-f]*)p([+-]?\d+)$/i.exec(text) ?? [];
+	if (exponent === undefined || whole + fraction === '') return undefined;
+	const significand = BigInt(`0x${whole}${fraction}`);
+	const power = Number(exponent) - 4 * fraction.length;
+	const size = significand.toString(2).length + power;
+	if (significand === 0n || size < -1074) return 0;
+	if (size > 1024) return undefined;
+	const value = power < 0 ? Number(`${significand * 5n ** BigInt(-power)}e${power}`) : Number(significand << BigInt(power));
+	return Number.isFinite(value) ? value : undefined;
 }
 
 export function numberRefusal(value: number | bigint, integer: boolean, signed: boolean): string | undefined {

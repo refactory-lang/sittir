@@ -106,8 +106,8 @@ import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, cl
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
 import { bareTextTables, isAffixedLeaf } from '../compiler/model/bare-text.ts';
-import { bareContentSlot, bareNodeKindsOf, defaultArmKindOf, holdsList, slotResolverKinds, soleKindOf } from '../compiler/model/from.ts';
-import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
+import { addsNoText, bareContentSlot, bareNodeKindsOf, defaultArmKindOf, holdsList, slotResolverKinds, soleKindOf } from '../compiler/model/from.ts';
+import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, soleSlotOf, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
@@ -496,7 +496,7 @@ function isKeywordKindIn(nodeMap: NodeMap, kind: string | undefined): boolean {
 	return node !== undefined && storageNodeOf(node).modelType === 'keyword';
 }
 
-const catalogRowOfId = (id: number | undefined, kindEntries: readonly KindEnumEntry[]): KindEnumEntry | undefined => (id === undefined ? undefined : kindEntries.find((entry) => entry.id === id));
+export const catalogRowOfId = (id: number | undefined, kindEntries: readonly KindEnumEntry[]): KindEnumEntry | undefined => (id === undefined ? undefined : kindEntries.find((entry) => entry.id === id));
 
 export function fixedTextEntryOf(
 	value: NodeOrTerminal,
@@ -767,9 +767,13 @@ export function defaultArrayKind(slot: AssembledNonterminal, nodeMap: NodeMap, k
 	return kind === undefined ? undefined : arrayKindOf(slot, kind, nodeMap, kindEntries);
 }
 
+export function bareArrayTypeOf(kind: AssembledNode, nodeMap: NodeMap, named: TypeExpression = typeIdentifier(kind.typeName)): TypeExpression {
+	return genericType('BareArray', named, ...(fromBareInput(kind, nodeMap) === null ? [literalType(soleSlotOf(kind)!.storageName)] : []));
+}
+
 function arrayKindOf(slot: AssembledNonterminal, kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): AssembledNode | undefined {
 	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries) || fromBareInput(node, nodeMap) === null) return undefined;
+	if (node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries) || (fromBareInput(node, nodeMap) === null && !addsNoText(kind, nodeMap))) return undefined;
 	const target = storageNodeOf(constructorHolderOf(slot, node, nodeMap).kind);
 	return target instanceof AssembledList || (isSlotBearingCompound(target) && target.slots.some(isMultiple)) ? node : undefined;
 }

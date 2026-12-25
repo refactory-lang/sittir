@@ -382,38 +382,11 @@ a bare list is what most callers mean by an array expression).
 				// bounded_type: 2 field(s)
 ```
 
-### `closure_expression` (`packages/rust/grammar.sittir.ts:452`)
+### `closure_expression` (`packages/rust/grammar.sittir.ts`, `edits:`)
 
-```text
-				// closure_expression: prec(closure, seq(
-				//   optional('static'),  // pos 0  →  '0/0' = bare 'static'
-				//   optional('async'),   // pos 1  →  '1/0' = bare 'async'
-				//   optional('move'),    // pos 2  →  '2/0' = bare 'move'
-				//   field('parameters', ...),  // pos 3
-				//   choice(...),               // pos 4 — polymorph split block/expr
-				// ))
-				// Field-promotion wave 1 (016 task #23) + wave-1 follow-up (task
-				// #27): label each standalone optional marker so render preserves
-				// them (`static async move |x| ...` vs `|x| ...`). Naming follows
-				// the `<token>` convention enrich uses for auto-promoted
-				// sites (016 task #30).
-				//
-				// 016 task #35: enrich's optional-keyword pass now descends through
-				// `prec(...)` wrappers — but ONLY at the in-memory codegen surface
-				// (types.ts, factories.ts). The tree-sitter-cli `grammar.json`
-				// generation receives base rules as callbacks BEFORE evaluation,
-				// so enrich's modifications don't reach the synthesized `_kw_*`
-				// hidden rules / FIELD wrappers in grammar.json. Removing this
-				// override leaves the parser emitting bare anon `static`/`async`/
-				// `move` tokens; readUntypedNode promotes them to `$fields.<bare-text>`
-				// (not the fielded keyword slot), the generated `.jinja` template
-				// references the fielded keys → render drops them → round-trip
-				// regresses. Keep this entry until enrich runs on tree-sitter-cli's
-				// post-evaluation rule shape too (deferred).
-				// The `_kw_async` inline declaration above (wave-1
-				// follow-up, task #27) is required to keep `let a = async move
-				// || async move {}` from regressing to ERROR.
-```
+A closure's body is a block or an expression, each with a form of its own;
+`expr` is the default. With a return type the body has to be a block, which only
+the `block` form can say.
 
 ### `extern_modifier` (`packages/rust/grammar.sittir.ts:486`)
 
@@ -955,6 +928,14 @@ arms in place because the choice is a self-referential fold (see
 			// Known-failing generated nodes.test.ts kinds — tracked defects, not
 			// silenced mysteries. Remove an entry + regen when its issue is fixed.
 ```
+
+### `float_literal` (`packages/rust/grammar.sittir.ts`, `renderAs:`)
+
+Upstream's external scanner reads a float, so its parts are authored here: the
+digits (`content`) and the suffix (`suffix`), `1.0f32`. The scanner takes more
+than the language does, any `u`, `i` or `f` with digits behind it, and the
+pattern follows the scanner, because a text it doesn't match would leave the
+node without parts.
 
 ### `_raw_string_literal_start` (`packages/rust/grammar.sittir.ts:1223`)
 

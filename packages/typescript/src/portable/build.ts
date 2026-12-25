@@ -172991,8 +172991,9 @@ const expression_assignment$260 = (
 	const unroutedSlot = unroutedIn(input, ['left', 'right']);
 	if (unroutedSlot !== undefined) return unrouted('expression.assignment', unroutedSlot);
 	return b.assignmentExpression({
-		left: expression_assignment$260_left(input.left),
-		right: expression_assignment$260_right(input.right)
+		left: input.left === undefined ? missing('expression.assignment.left') : expression_assignment$260_left(input.left),
+		right:
+			input.right === undefined ? missing('expression.assignment.right') : expression_assignment$260_right(input.right)
 	});
 };
 const expression_assignment_compound_add$262 = (
@@ -175219,8 +175220,14 @@ const statement_loop_counted$213 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.forStatement({
-		initializer: statement_loop_counted$213_initializer(input.initializer),
-		condition: statement_loop_counted$213_condition(input.condition),
+		initializer:
+			input.initializer === undefined
+				? missing('statement.loop.counted.initializer')
+				: statement_loop_counted$213_initializer(input.initializer),
+		condition:
+			input.condition === undefined
+				? missing('statement.loop.counted.condition')
+				: statement_loop_counted$213_condition(input.condition),
 		increment: input.increment === undefined ? undefined : statement_loop_counted$213_increment(input.increment),
 		body:
 			statements$first === undefined

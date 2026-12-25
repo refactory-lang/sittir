@@ -26,7 +26,7 @@ const classesOf = async (grammar: 'python' | 'rust' | 'typescript'): Promise<Rea
 
 const LOADS = 120_000;
 
-const integer = (options: readonly string[], slots: readonly string[] = []): Classes => ({ options, value: ['content'], slots });
+const digits = (options: readonly string[], slots: readonly string[] = []): Classes => ({ options, value: ['content'], slots });
 
 describe('the slots of a kind on a scalar path, from the model', () => {
 	it('python: options are the radix prefix and the markers, the value is written from the digits, sign and exponent, and imaginary is a slot of its own', async () => {
@@ -35,42 +35,43 @@ describe('the slots of a kind on a scalar path, from the model', () => {
 			float_leading_point: float(['integer', 'fraction', 'exponent_sign', 'exponent']),
 			float_point: float(['integer', 'fraction', 'exponent_sign', 'exponent']),
 			float_scientific: float(['integer', 'exponent_sign', 'exponent']),
-			integer_binary_long: integer(['radix_prefix', 'marker']),
-			integer_binary_plain: integer(['radix_prefix']),
-			integer_decimal_imaginary: integer(['marker']),
-			integer_decimal_long: integer(['marker']),
-			integer_hex_long: integer(['radix_prefix', 'marker']),
-			integer_hex_plain: integer(['radix_prefix']),
-			integer_legacy_octal_long: integer(['marker']),
-			integer_legacy_octal_plain: integer([]),
-			integer_octal_long: integer(['radix_prefix', 'marker']),
-			integer_octal_plain: integer(['radix_prefix'])
+			integer_binary_long: digits(['radix_prefix', 'marker']),
+			integer_binary_plain: digits(['radix_prefix']),
+			integer_decimal_imaginary: digits(['marker']),
+			integer_decimal_long: digits(['marker']),
+			integer_hex_long: digits(['radix_prefix', 'marker']),
+			integer_hex_plain: digits(['radix_prefix']),
+			integer_legacy_octal_long: digits(['marker']),
+			integer_legacy_octal_plain: digits([]),
+			integer_octal_long: digits(['radix_prefix', 'marker']),
+			integer_octal_plain: digits(['radix_prefix'])
 		});
 	}, LOADS);
 
 	it('rust: no option, the value is written from the digits, and suffix is a slot of its own', async () => {
 		expect(await classesOf('rust')).toEqual({
-			integer_literal_binary: integer([], ['suffix']),
-			integer_literal_decimal: integer([], ['suffix']),
-			integer_literal_hex: integer([], ['suffix']),
-			integer_literal_octal: integer([], ['suffix'])
+			float_literal: digits([], ['suffix']),
+			integer_literal_binary: digits([], ['suffix']),
+			integer_literal_decimal: digits([], ['suffix']),
+			integer_literal_hex: digits([], ['suffix']),
+			integer_literal_octal: digits([], ['suffix'])
 		});
 	}, LOADS);
 
 	it('typescript: options are the radix prefix and the exponent marker, and the value is written from the digits, sign and exponent', async () => {
 		const float = (value: readonly string[]): Classes => ({ options: ['marker'], value, slots: [] });
 		expect(await classesOf('typescript')).toEqual({
-			number_bigint_binary: integer([]),
-			number_bigint_decimal: integer([]),
-			number_bigint_hex: integer([]),
-			number_bigint_octal: integer([]),
-			number_binary: integer(['radix_prefix']),
+			number_bigint_binary: digits([]),
+			number_bigint_decimal: digits([]),
+			number_bigint_hex: digits([]),
+			number_bigint_octal: digits([]),
+			number_binary: digits(['radix_prefix']),
 			number_float_leading_point: float(['fraction', 'exponent_sign', 'exponent']),
 			number_float_point: float(['integer', 'fraction', 'exponent_sign', 'exponent']),
 			number_float_scientific: float(['integer', 'exponent_sign', 'exponent']),
-			number_hex: integer(['radix_prefix']),
-			number_legacy_octal: integer([]),
-			number_octal: integer(['radix_prefix'])
+			number_hex: digits(['radix_prefix']),
+			number_legacy_octal: digits([]),
+			number_octal: digits(['radix_prefix'])
 		});
 	}, LOADS);
 });

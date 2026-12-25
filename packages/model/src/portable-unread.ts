@@ -121,9 +121,9 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 	const { folds, slotsOf, kindsIn, numberOf, single, claimsOf, tellsText, readWhole } = facts;
 	const armed = new Set(facts.arms.map((arm) => arm.kind));
 	const builtBy = Map.groupBy(facts.arms, (arm) => arm.builder);
-	const admits = (seat: PortableSeat, kind: number): boolean => seat.kinds.includes(kind) || folds[kind]?.some((member) => seat.kinds.includes(member)) === true;
+	const isAmong = (kind: number, kinds: readonly number[]): boolean => kinds.includes(kind) || folds[kind]?.some((member) => kinds.includes(member)) === true;
 	const heldIn: SeatReads['heldIn'] = (pending, kind) => {
-		const seats = directSeatsOf(pending).filter((seat) => admits(seat, kind) && !pending.some((other) => other.seat === seat && other.containers[0]?.sets?.kind === kind));
+		const seats = directSeatsOf(pending).filter((seat) => isAmong(kind, seat.kinds) && !pending.some((other) => other.seat === seat && other.containers[0]?.sets?.kind === kind));
 		if (seats.some((seat) => seat.refined?.includes(kind) !== true)) return 'always';
 		return seats.length > 0 && claimsOf(kind).length > 0 ? 'claimed' : undefined;
 	};
@@ -135,7 +135,7 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 	const passesWhole: SeatReads['passesWhole'] = (pending, kind, key) => readWhole(kind) && pending.some(({ seat, containers }) => containers.length === 1 && containers[0]!.key === key && seat.at[0] === kind);
 	const kindsReached: SeatReads['kindsReached'] = (root, steps) =>
 		steps.reduce<readonly number[]>(
-			(from, step) => [...new Set(from.flatMap((kind) => (slotsOf(kind).includes(step.key) ? kindsIn(kind, step.key) : [])))].filter((kind) => step.kinds?.includes(kind) !== false).sort((a, b) => a - b),
+			(from, step) => [...new Set(from.flatMap((kind) => (slotsOf(kind).includes(step.key) ? kindsIn(kind, step.key) : [])))].filter((kind) => step.kinds === undefined || isAmong(kind, step.kinds)).sort((a, b) => a - b),
 			[root]
 		);
 
@@ -150,7 +150,7 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 		const { steps, pending, contents, reads, one } = taking;
 		const { empty, kinds } = steps[0]!;
 		if (empty !== undefined && builtBy.get(empty)?.some((arm) => arm.kind === kind) === true) return { enters: [] };
-		if (kinds?.includes(kind) === false) return undefined;
+		if (kinds !== undefined && !isAmong(kind, kinds)) return undefined;
 		if (steps.length > 1) return slotsOf(kind).includes(steps[1]!.key) ? { enters: [{ ...taking, steps: steps.slice(1) }] } : undefined;
 		if (pending === undefined) return { enters: [] };
 		const read = reads?.includes(kind) !== false;
@@ -185,7 +185,7 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 				return holds || plan.min > 2 || !about(plan) ? held : { kinds: plan.min < 2 ? [] : held.kinds, single: true };
 			case 'is':
 				if (!about(plan) || (holds && !held.single)) return held;
-				return { ...held, kinds: held.kinds.filter((kind) => (holds ? plan.types.includes(kind) || folds[kind]?.some((member) => plan.types.includes(member)) === true : !plan.types.includes(kind) || folds[kind] !== undefined)) };
+				return { ...held, kinds: held.kinds.filter((kind) => (holds ? isAmong(kind, plan.types) : !plan.types.includes(kind) || folds[kind] !== undefined)) };
 			default:
 				return held;
 		}

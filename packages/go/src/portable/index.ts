@@ -368,7 +368,6 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm3
 		| TSKindId.EscapeSequenceArm4
 		| TSKindId.EscapeSequenceArm5;
-	'literal.string.multiline': TSKindId.RawStringLiteral;
 	'literal.string.raw': TSKindId.RawStringLiteral;
 	'literal.string.text': TSKindId.InterpretedStringLiteralContent | TSKindId.RawStringLiteralContent;
 	pattern:
@@ -871,7 +870,6 @@ export interface PortableTexts {
 	'literal.number.integer.octal': never;
 	'literal.string': never;
 	'literal.string.escape': never;
-	'literal.string.multiline': never;
 	'literal.string.raw': never;
 	'literal.string.text': never;
 	pattern: '_';
@@ -1214,12 +1212,10 @@ export interface PortableKindsAt {
 	'literal.string': {
 		readonly $path: 'literal.string';
 		readonly escape: PortableKindsAt['literal.string.escape'];
-		readonly multiline: PortableKindsAt['literal.string.multiline'];
 		readonly raw: PortableKindsAt['literal.string.raw'];
 		readonly text: PortableKindsAt['literal.string.text'];
 	};
 	'literal.string.escape': { readonly $path: 'literal.string.escape' };
-	'literal.string.multiline': { readonly $path: 'literal.string.multiline' };
 	'literal.string.raw': { readonly $path: 'literal.string.raw' };
 	'literal.string.text': { readonly $path: 'literal.string.text' };
 	pattern: {
@@ -2111,7 +2107,6 @@ export interface PortableIsAt {
 	> & {};
 	'literal.string': PortableGuard<PortableIds['literal.string'], GoNode, TSKindId, PortableTexts['literal.string']> & {
 		readonly escape: PortableIsAt['literal.string.escape'];
-		readonly multiline: PortableIsAt['literal.string.multiline'];
 		readonly raw: PortableIsAt['literal.string.raw'];
 		readonly text: PortableIsAt['literal.string.text'];
 	};
@@ -2120,12 +2115,6 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['literal.string.escape']
-	> & {};
-	'literal.string.multiline': PortableGuard<
-		PortableIds['literal.string.multiline'],
-		GoNode,
-		TSKindId,
-		PortableTexts['literal.string.multiline']
 	> & {};
 	'literal.string.raw': PortableGuard<
 		PortableIds['literal.string.raw'],
@@ -2780,7 +2769,6 @@ const table: PortableTable = {
 			],
 			exact: true
 		},
-		'literal.string.multiline': { ids: [TSKindId.RawStringLiteral], exact: false },
 		'literal.string.raw': { ids: [TSKindId.RawStringLiteral], exact: true },
 		'literal.string.text': {
 			ids: [TSKindId.InterpretedStringLiteralContent, TSKindId.RawStringLiteralContent],
@@ -3593,10 +3581,7 @@ const table: PortableTable = {
 		[TSKindId.ParenthesizedType]: [{ path: 'type.expression.parenthesized', within: [], test: [] }],
 		[TSKindId.PointerType]: [{ path: 'type.expression.reference', within: [], test: [] }],
 		[TSKindId.QualifiedType]: [{ path: 'identifier.qualified', within: [], test: [] }],
-		[TSKindId.RawStringLiteral]: [
-			{ path: 'literal.string.raw', within: [], test: [] },
-			{ path: 'literal.string.multiline', within: [], test: [] }
-		],
+		[TSKindId.RawStringLiteral]: [{ path: 'literal.string.raw', within: [], test: [] }],
 		[TSKindId.RawStringLiteralContent]: [{ path: 'literal.string.text', within: [], test: [] }],
 		[TSKindId.ReturnStatement]: [{ path: 'statement.return', within: [], test: [] }],
 		[TSKindId.RuneLiteralEscapedBigU]: [{ path: 'literal.character', within: [], test: [] }],

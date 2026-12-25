@@ -59,7 +59,7 @@ import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { keywordPresenceKind, resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
-import { defaultArmKindOf, heldContentSlot, kindsTakenAlone, kindsTakenByContent, kindsTakenByDefault, slotResolverKinds } from '../compiler/model/from.ts';
+import { defaultArmKindOf, heldContentSlot, kindsTakenAlone, kindsTakenByContent, kindsGivingWay, kindsTakenByDefault, slotResolverKinds } from '../compiler/model/from.ts';
 import type { TextKindCheck } from '@sittir/model/from';
 
 export interface EmitFromConfig extends InnerSideCtx {
@@ -192,6 +192,7 @@ const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 		'memberStorage',
 		'numberRefusal',
 		'restItems',
+		'taggedContent',
 		'withOptions'
 	])
 ];
@@ -517,6 +518,12 @@ function arrayBuildsHeldList({ holder, kind, forms }: NonNullable<ReturnType<typ
 	return forms === undefined || slotResolverKinds(holder, nodeMap).branchKinds.length === 1 || defaultArmKindOf(holder, nodeMap) === kind.kind;
 }
 
+function givenWhereOnlyTheListStands({ wrappers, holder, kind, forms }: NonNullable<ReturnType<typeof hoistedListKind>>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	if (forms?.length !== 0 || wrappers.length !== 1) return 'value';
+	const [own, list] = [wrappers[0]!, kind].map((node) => kindDiscriminantCheck(node.kind, kindEntries, nodeMap));
+	return `taggedContent(value, ${asciiJson(holder.propertyName)}, ${own}, ${list})`;
+}
+
 function emitBranchFrom(
 	node: FormChildForFrom | AssembledAlias<FormChildForFrom>,
 	ctx: InnerSideCtx,
@@ -568,7 +575,10 @@ function emitBranchFrom(
 	const { inputType, inputOptional } = buildBranchSignatureParts(node, factory, opt);
 	const resolverSlots = slots;
 	for (const f of resolverSlots) {
-		const body = resolveFieldCall('value', f, isMultiple(f), ctx, intern, true, undefined, kindEntries, typeName);
+		const hoisted = wrapperChainOfSlot(nodeMap, f) !== undefined;
+		const listed = hoisted ? hoistedListKind(node, f, nodeMap) : undefined;
+		const given = listed === undefined ? 'value' : givenWhereOnlyTheListStands(listed, nodeMap, kindEntries);
+		const body = resolveFieldCall(given, f, isMultiple(f), ctx, intern, true, undefined, kindEntries, typeName);
 		const configType = (name: 'LooseConfig' | 'Config'): TypeExpression => lookupType(qualifiedIdentifier(`T.${typeName}`, name), literalType(f.propertyName));
 		// `input` being optional (argumentOptional) only ever leaves ONE
 		// required field forwarding to an empty-constructible target — the
@@ -583,8 +593,7 @@ function emitBranchFrom(
 				implementation: { typeParams: [], params: [{ label: 'value', type: valueType }], returnType: result },
 				body: [`  return ${statement};`]
 			});
-		if (wrapperChainOfSlot(nodeMap, f) !== undefined) {
-			const listed = hoistedListKind(node, f, nodeMap);
+		if (hoisted) {
 			const items =
 				listed === undefined || !arrayBuildsHeldList(listed, nodeMap)
 					? undefined
@@ -598,7 +607,7 @@ function emitBranchFrom(
 			resolvers.push(resolver(admitted, `${body} as ${typeText(admitted)}`));
 		} else {
 			const shape = numericSlotShape(f);
-			resolvers.push(resolver(admitted, shape === undefined ? body : `${numberInputTest(shape, 'value')} ? numberText(${numberTextArgs(shape)}, value) : ${body}`));
+			resolvers.push(resolver(admitted, shape === undefined ? body : `${numberInputTest('value')} ? numberText(${numberTextArgs(shape)}, value) : ${body}`));
 		}
 	}
 	const resolverFor = new Set(resolverSlots.map((f) => f.propertyName));
@@ -672,9 +681,10 @@ function emitBranchFrom(
 			: [{ typeParams: [inputGeneric], params: inputParams(refused(refusal, numericRefusal), optionsParams), returnType: foldBuilt === undefined ? widest : verbatimType(foldBuilt) }];
 	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParams.length === 0 ? refusingParam('input', looseType(node.typeName), { optional: opt === '?', loose, ...(shadowed === undefined ? {} : { words: shadowed }) }) : undefined;
 	const declareWith = (leading: readonly Signature[], implementation: Signature, body: readonly string[]): CoercerBlock => {
-		const overloads = [...leading, ...publicOverloads];
-		const declaration = { name: fn, overloads, implementation, body };
-		return foldBuilt === undefined ? functionItem('branch', declaration) : functionText(declaration);
+		const declaration = { name: fn, overloads: [...leading, ...publicOverloads], implementation, body };
+		return foldBuilt === undefined
+			? functionItem('branch', declaration)
+			: functionText({ ...declaration, implementation: { ...implementation, returnType: qualifiedIdentifier(`T.${typeName}`, 'Bound') } });
 	};
 	let declare = (body: readonly string[]): CoercerBlock =>
 		config === undefined
@@ -749,13 +759,13 @@ function emitBranchFrom(
 			const shape = bareInterior.number;
 			const text = shape === undefined ? 'input' : `numberText(${numberTextArgs(shape)}, input)`;
 			body.push(
-				`  const _cfg = (typeof input === 'string'${shape === undefined ? '' : ` || ${numberInputTest(shape, 'input')}`} ? lexedConfig(${text}, TOKEN_INTERIORS[${asciiJson(node.kind)}], ${asciiJson(node.kind)}) : input) as T.${typeName}.LooseConfig;`
+				`  const _cfg = (typeof input === 'string'${shape === undefined ? '' : ` || ${numberInputTest('input')}`} ? lexedConfig(${text}, TOKEN_INTERIORS[${asciiJson(node.kind)}], ${asciiJson(node.kind)}) : input) as T.${typeName}.LooseConfig;`
 			);
 		}
 		if (bareContent !== undefined) {
 			const bareShape = numericSlotShape(bareContent);
 			body.push(
-				`  const _cfg = (typeof input === 'string'${bareShape === undefined ? '' : ` || ${numberInputTest(bareShape, 'input')}`} ? { ${bareContent.propertyName}: input } : input) as T.${typeName}.LooseConfig;`
+				`  const _cfg = (typeof input === 'string'${bareShape === undefined ? '' : ` || ${numberInputTest('input')}`} ? { ${bareContent.propertyName}: input } : input) as T.${typeName}.LooseConfig;`
 			);
 		}
 		if (canDirectFactoryCall) {
@@ -806,7 +816,7 @@ function emitBranchFrom(
 					: isRequired(soleField)
 						? forwardedChild
 						: `(_child === undefined ? undefined : ${forwardedChild})`;
-			const call = soleShape === undefined ? resolved : `(${numberInputTest(soleShape, '_value')} ? _value : ${resolved})`;
+			const call = soleShape === undefined ? resolved : `(${numberInputTest('_value')} ? numberText(${numberTextArgs(soleShape)}, _value) : ${resolved})`;
 			const directDefault = hoistedSlotDefault(soleField, nodeMap, kindEntries);
 			const guardedCall = directDefault ? `${call} ?? ${directDefault}` : call;
 			body.push(`  return ${factory}(${guardedCall}${callOptions})${spelledType === undefined ? '' : ` as ${typeText(spelledType)}`};`);
@@ -926,7 +936,7 @@ function emitRestParamFromResolver(
 						...emptyOverloads(ctx, kind),
 						{ typeParams: [{ name: 'A', const: true, constraint: looseArgs }], params: [{ label: 'input', rest: true, type: typeIdentifier('A'), refusal: refuseUndeclared('A', looseArgs, looseRefusal(nodeMap)) }], returnType: foldBuilt }
 					],
-					implementation: { typeParams: [], params: [{ label: 'input', rest: true, type: looseArgs }], returnType },
+					implementation: { typeParams: [], params: [{ label: 'input', rest: true, type: looseArgs }], returnType: qualifiedIdentifier(tName, 'Bound') },
 					body
 				});
 	if (!hasNumericDiscriminant || holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)) {
@@ -1157,7 +1167,7 @@ function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, 
 		params: [{ label: 'input', type: input }],
 		returnType: factoryReturnType(factory),
 		body: [
-			`  if (typeof input !== 'string'${shape === undefined ? '' : ` && !${numberInputTest(shape, 'input')}`}) return input as unknown as ${returnType};`,
+			`  if (typeof input !== 'string'${shape === undefined ? '' : ` && !${numberInputTest('input')}`}) return input as unknown as ${returnType};`,
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
 		]
 	}));
@@ -1613,6 +1623,7 @@ function emitArmHelpers(lines: string[], nodeMap: NodeMap, kindEntries: readonly
 	emitTakesHelper(lines, '_takesAlone', asked, nodeMap, kindEntries);
 	emitTakesHelper(lines, '_takesBare', [...nodeMap.nodes].map(([kind, node]) => [kind, kindsTakenByContent(node, nodeMap)] as const), nodeMap, kindEntries, '_takesAlone(holder, kind)');
 	emitTakesHelper(lines, '_takesByDefault', [...defaults].map((kind) => [kind, kindsTakenByDefault(kind, nodeMap)] as const), nodeMap, kindEntries);
+	emitTakesHelper(lines, '_givesWay', kindsGivingWay(nodeMap), nodeMap, kindEntries);
 	lines.push('function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {');
 	lines.push('  if (v === undefined || v === null || Array.isArray(v)) return v;');
 	lines.push('  switch (holder) {');
@@ -1641,7 +1652,7 @@ function emitPlaceKindHelper(lines: string[]): void {
 	);
 	lines.push('  const alone = branchKinds.filter((b) => _takesAlone(b, kindName));');
 	lines.push('  const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);');
-	lines.push('  const arm = arms.length <= 1 ? arms[0] : (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ?? (defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));');
+	lines.push('  const arm = arms.length <= 1 ? (defaultArm !== undefined && _givesWay(defaultArm, arms[0]) ? undefined : arms[0]) : (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ?? (defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));');
 	lines.push('  if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);');
 	lines.push('  if (arms.length > 1 && !isNodeValue(v)) {');
 	lines.push(

@@ -15,7 +15,8 @@ declare enum Kind {
 	Here = 4,
 	HereWord = 5,
 	Items = 6,
-	Call = 7
+	Call = 7,
+	Group = 8
 }
 
 interface Word {
@@ -51,6 +52,13 @@ interface Path {
 	readonly items: () => readonly (Word | Call)[];
 }
 
+interface Group {
+	readonly $type: Kind.Group;
+	readonly _content?: Word | Call;
+	readonly __slotNames__?: { readonly _content: 'content' };
+	readonly content: () => Word | Call | undefined;
+}
+
 /** A path whose name is a word, whose items are words, and which starts at no kind above it. */
 type WordPath = {
 	readonly $type: Kind.Path;
@@ -65,6 +73,12 @@ type StartedPath = {
 	readonly start: () => Word | Kind.Here | Kind.Up;
 };
 
+/** A group that holds no call, and may be empty. */
+type WordGroup = {
+	readonly $type: Kind.Group;
+	readonly content: () => Word | undefined;
+};
+
 interface Texts {
 	readonly [Kind.Up]: 'up';
 	readonly [Kind.Here]: 'here';
@@ -73,18 +87,22 @@ interface Texts {
 interface PathNs extends NodeNs<Path, {}, Texts, Rows, Path, never, Kind.Path> {}
 interface CallNs extends NodeNs<Call, {}, Texts, Rows, Call, never, Kind.Call> {}
 interface ItemsNs extends NodeNs<Items, {}, Texts, Rows, Items, never, Kind.Items> {}
+interface GroupNs extends NodeNs<Group, {}, Texts, Rows, Group, never, Kind.Group> {}
 interface Rows {
 	readonly [Kind.Path]: PathNs;
 	readonly [Kind.Call]: CallNs;
 	readonly [Kind.Items]: ItemsNs;
+	readonly [Kind.Group]: GroupNs;
 }
 
 type Wide = LooseValue<Path, {}, Texts, Rows>;
 type Narrow = LooseValue<WordPath, {}, Texts, Rows>;
 type Started = LooseValue<StartedPath, {}, Texts, Rows>;
+type Grouped = LooseValue<WordGroup, {}, Texts, Rows>;
 declare function wide<const V extends Wide>(value: V & RefuseUndeclared<V, Wide>): void;
 declare function narrow<const V extends Narrow>(value: V & RefuseUndeclared<V, Narrow>): void;
 declare function started<const V extends Started>(value: V & RefuseUndeclared<V, Started>): void;
+declare function grouped<const V extends Grouped>(value: V & RefuseUndeclared<V, Grouped>): void;
 declare const word: Word & HoldsSource;
 declare const call: Call & HoldsSource;
 declare const items: Items & HoldsSource;
@@ -141,4 +159,19 @@ export function aWrapperIsTakenAsTheKindTakesIt(): void {
 	wide({ name: 'a', items });
 	narrow({ name: 'a', items });
 	narrow({ name: 'a', items: { $type: Kind.Items, elements: ['a'] } });
+}
+
+export function aValueThatIsNoConfigIsRefused(): void {
+	grouped({});
+	grouped({ content: 'a' });
+	// @ts-expect-error a word group holds no call
+	grouped({ content: call });
+	// @ts-expect-error a number is no config
+	grouped(5);
+	// @ts-expect-error a text is no config
+	grouped('a');
+	// @ts-expect-error a list is no config
+	grouped([word]);
+	// @ts-expect-error a boolean is no config
+	grouped(true);
 }

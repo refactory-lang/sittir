@@ -1469,6 +1469,27 @@ function _takesByDefault(holder: string, kind: string | undefined): boolean {
 	}
 }
 
+function _givesWay(holder: string, kind: string | undefined): boolean {
+	switch (holder) {
+		case 'expression_statement':
+			switch (kind) {
+				case 'return_statement':
+				case 'throw_statement':
+				case 'yield_statement':
+					return true;
+			}
+			return false;
+		case 'constant_pattern':
+			switch (kind) {
+				case 'var_pattern':
+					return true;
+			}
+			return false;
+		default:
+			return false;
+	}
+}
+
 function _asContent(holder: string, v: _LooseFieldInput): _LooseFieldInput {
 	if (v === undefined || v === null || Array.isArray(v)) return v;
 	switch (holder) {
@@ -1540,7 +1561,9 @@ function _placeKind(
 	const arms = alone.length > 0 ? alone : branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
 	const arm =
 		arms.length <= 1
-			? arms[0]
+			? defaultArm !== undefined && _givesWay(defaultArm, arms[0])
+				? undefined
+				: arms[0]
 			: (arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b) ??
 				(defaultArm !== undefined && _takesByDefault(defaultArm, kindName) ? defaultArm : undefined));
 	if (arm !== undefined && _buildsFrom(arm)) return _resolveByName(arm, v as _LooseFieldInput);
@@ -7138,7 +7161,7 @@ export function coerceToArgument<const I extends T.Argument.Loose>(
 	input: I & RefuseUndeclared<I, T.Argument.Loose>
 ): FoldBuilt<I, TSKindId.Argument, T.FoldFacts>;
 
-export function coerceToArgument(input: T.Argument.Loose): ReturnType<typeof F.buildArgument> {
+export function coerceToArgument(input: T.Argument.Loose): T.Argument.Bound {
 	if (!_isLooseConfig<T.Argument.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildArgument>;
 	currentHandle()?.admit?.(TSKindId.Argument, [input]);
 	return F.buildArgument({
@@ -15115,7 +15138,7 @@ export function coerceToRealLiteralArm1(input: T.RealLiteralArm1.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm1>;
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm1, [input]);
 	const _cfg = (
-		typeof input === 'string' || typeof input === 'number'
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
 			? lexedConfig(numberText('float', '.0', input), TOKEN_INTERIORS['real_literal_arm1'], 'real_literal_arm1')
 			: input
 	) as T.RealLiteralArm1.LooseConfig;
@@ -15181,7 +15204,7 @@ export function coerceToRealLiteralArm2(input: T.RealLiteralArm2.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm2>;
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm2, [input]);
 	const _cfg = (
-		typeof input === 'string' || typeof input === 'number'
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
 			? lexedConfig(numberText('float', '', input), TOKEN_INTERIORS['real_literal_arm2'], 'real_literal_arm2')
 			: input
 	) as T.RealLiteralArm2.LooseConfig;
@@ -15246,7 +15269,7 @@ export function coerceToRealLiteralArm3(input: T.RealLiteralArm3.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm3>;
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm3, [input]);
 	const _cfg = (
-		typeof input === 'string' || typeof input === 'number'
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint'
 			? lexedConfig(numberText('float', 'e0', input), TOKEN_INTERIORS['real_literal_arm3'], 'real_literal_arm3')
 			: input
 	) as T.RealLiteralArm3.LooseConfig;

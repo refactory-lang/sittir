@@ -31435,6 +31435,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'content', '$value'> | V.Form<'$value', 'content'>;
 		};
 		readonly 'literal.number.float': {
+			readonly suffix: string;
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'literal.number.integer': {
@@ -39822,7 +39823,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'literal.boolean.false': false;
 		readonly 'literal.boolean.true': true;
 		readonly 'literal.character': string;
-		readonly 'literal.number.float': string | number;
+		readonly 'literal.number.float': number;
 		readonly 'literal.number.integer': number;
 		readonly 'literal.number.integer.binary': number;
 		readonly 'literal.number.integer.hex': number;

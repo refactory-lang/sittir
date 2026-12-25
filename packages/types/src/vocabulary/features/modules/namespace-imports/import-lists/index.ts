@@ -1,4 +1,5 @@
 export type * from './declaration.ts';
+export type * from './statement.ts';
 
 import type { NamespaceImports } from '../index.ts';
 

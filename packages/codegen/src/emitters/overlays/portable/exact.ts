@@ -106,8 +106,13 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, co
 	const claimersOf = new Map<string, string[]>();
 	for (const [kind, list] of entries) for (const e of list) (claimersOf.get(e.vocab) ?? claimersOf.set(e.vocab, []).get(e.vocab)!).push(kind);
 	const claimed = [...claimersOf.keys()].sort();
-	const viewed = claimed.filter((path) => claimersOf.get(path)!.some((kind) => !textual(kind)));
-	const textPaths = claimed.filter((path) => claimersOf.get(path)!.some(textual));
+	const claimedAsText = (path: string, kind: string): boolean => {
+		const id = findKindEntry(kindEntries, kind)?.id;
+		return table.paths[path]?.arms.some((arm) => arm.kind === id && arm.text !== undefined) === true;
+	};
+	const readAsText = (path: string) => (kind: string): boolean => textual(kind) || claimedAsText(path, kind);
+	const viewed = claimed.filter((path) => !claimersOf.get(path)!.every(readAsText(path)));
+	const textPaths = claimed.filter((path) => claimersOf.get(path)!.some(readAsText(path)));
 	const varies = (kind: string): boolean => {
 		const node = nodeOf(kind);
 		return node !== undefined && node.modelType !== 'enum' && (node.pattern !== null || input.textTokens.has(kind)) && !fixedText.has(kind);
@@ -202,7 +207,7 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 		...slotFactsOf(table.slots),
 		arms: Object.values(table.paths).flatMap((path) => path.arms),
 		claimsOf: (kind) => claims.get(kind) ?? [],
-		tellsText: (kind) => !fixedIds.has(kind) && table.delimiters?.[kind]?.meaning.length !== 0,
+		tellsText: (kind) => !fixedIds.has(kind) && table.delimiters?.[kind]?.meaning.length !== 0 && table.admitsOnlyWhitespace?.includes(kind) !== true,
 		readWhole: (kind) => heldWith.has(kind)
 	});
 	const reasonsCache = new Map<string, readonly RawReason[]>();
@@ -211,7 +216,7 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 		if (cached !== undefined) return cached;
 		const node = nodeOf(kind);
 		const id = idOf(kind);
-		const arms = armsOfKind(kind).filter(([, arm]) => arm.literal === undefined);
+		const arms = armsOfKind(kind).filter(([, arm]) => arm.literal === undefined && arm.text === undefined);
 		const out: RawReason[] = [];
 		if (node === undefined || id === undefined || token(kind)) {
 			reasonsCache.set(kind, out);
@@ -308,7 +313,10 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 					const held = new Set(concreteKinds(model, slotKinds));
 					const tested = route.path === undefined ? undefined : sure.present(route.path);
 					const narrowed = tested !== undefined && tested.length > 0;
-					const read = narrowed ? tested.filter((at) => held.has(at)) : pinned === null ? slotKinds : concreteKinds(model, pinned).filter((at) => held.has(at));
+					const found = narrowed ? tested.filter((at) => held.has(at)) : undefined;
+					const named = pinned === null ? undefined : concreteKinds(model, pinned).filter((at) => held.has(at));
+					const both = named?.filter((at) => found?.includes(at) === true) ?? [];
+					const read = both.length > 0 ? both : (named ?? found ?? slotKinds);
 					const taken = new Set(concreteKinds(model, route.path === undefined ? [] : takenAt(refining, route.path)));
 					const unrefined = taken.size === 0 ? read : concreteKinds(model, read).filter((at) => !taken.has(at));
 					const seated = seatedKindsOf(route, slotKinds);

@@ -1931,6 +1931,20 @@ Each slot of a template layout by name, with the multiplicity the layout gives i
 
 The first difference between any two of a fold's kinds' shapes (`mergeDifference`), or undefined when every pair agrees. Agreement is not passed on: a list one kind leads with its separator agrees with a kind writing none over the same kinds, and that kind agrees with a third whose list holds other kinds, by template alone, while the first and third differ. So every pair is compared, the first kind against the rest before the rest against each other. `linkFold` refuses a `merge` by it and the bindings derivation adds a kind to a group only when it leaves it undefined (`grammar-bindings.ts::foldsInShape`).
 
+### `packages/codegen/src/compiler/merge-shape.ts::HeldFoldShape`
+
+What `heldFoldDifference` compares of one kind: for each slot, by fold, the kinds of that fold the slot holds. The compile fills it from the assembled nodes (`alias-envelopes.ts::heldFoldsOf`), where a fold is its display's name, and the bindings derivation from the slot model, where a fold is the path whose kinds it groups.
+
+### `packages/codegen/src/compiler/merge-shape.ts::heldFoldShape`
+
+A kind's `HeldFoldShape` from a list of what it holds, one entry for each kind a slot holds of a fold. Each caller names the slot, the fold and the kind from its own model.
+
+### `packages/codegen/src/compiler/merge-shape.ts::heldFoldDifference`
+
+The first slot where two kinds of one fold hold different kinds of another fold, as the reason that fold is refused, or undefined when none does. Only the kinds that hold the other fold in that slot are compared, since a kind holding none of it refuses a node of it by kind id. The compile refuses a `merge` by it (`alias-envelopes.ts::linkFolds`), and the bindings derivation leaves a kind out of a merge by it (`grammar-bindings.ts::withoutHeldFoldDifferences`), each over the shapes it reads from its own model, so the derivation proposes no merge the compile refuses.
+
+The refusal may be stricter than the run-time check needs: its message says that check places a node of a fold by its kind id alone, but a narrowing's read carries the fold its slot holds (`emitters/factories.ts::foldReadsUnder`), and the check places the node through that fold's row, by what the node holds (`common/src/verify-structure.ts::placementMisfit`). Whether generation works for the shape without the refusal is untested. The kinds a slot lists through a supertype are not compared, so kinds that reach another fold that way pass. A copy fold is not compared: a copy's narrowing read names what it holds of another fold (`emitters/factories.ts::foldReadsUnder`).
+
 ### `packages/codegen/src/compiler/link.ts::withoutReferences`
 
 The grammar with everything that needs a named external gone from its rules (`dsl/primitives/role.ts::needsSentinel`), and every other reference to one, applied to the `sentinel` externals before link reads any rule. A sequence that needs one goes whole, so none of its other tokens reaches the model. A rule, sequence or choice a removal empties goes with it, and a choice that loses a repetition or optional, which could match nothing, becomes optional; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
@@ -7320,9 +7334,9 @@ Folds an external that a `renderAs:` entry shows under another shown external's 
 
 Moves one reference to a folded copy or external to the kind it is read as. The reference keeps its kind id, so `node-map.ts::foldedKindOf` still tells which one the slot holds; its `copyOf` and cached storage go, and the storage is derived again from the new target.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldKinds`
+### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldsOf`
 
-What one slot holds of each fold it names: for each fold display a value references, the kinds under that fold the slot holds (`node-map.ts::foldedKindOf`), sorted and joined so two slots compare by text. A value that names no fold is left out, and a fold the slot reaches only through a supertype is not followed.
+What an assembled kind holds of each fold its slots name, as `merge-shape.ts::heldFoldDifference` compares it: for each slot value that references a fold's display, the kind under that fold the value stands for (`node-map.ts::foldedKindOf`). A value that names no fold is left out, and a fold a slot reaches only through a supertype is not followed.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::DroppedSubtype`
 
@@ -7335,10 +7349,6 @@ Refuses a supertype that shows two kinds of one `merge` under the fold's name an
 ### `packages/codegen/src/compiler/alias-envelopes.ts::admittedDifference`
 
 The first slot of two kinds of one fold that differs in requiredness, in arity or in the concrete kinds and literals it admits (`heldKindsOf`), as the text `refuseDroppedFoldKinds` reports, or undefined when every slot agrees. The two kinds have the same slot names, which `mergeDifference` checked when the fold was linked.
-
-### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldDifference`
-
-The first slot where the kinds of a `merge` hold different kinds of another fold (`heldFoldKinds`), as the reason `linkFolds` refuses it. Only the kinds that hold the other fold in that slot are compared, since a kind holding none of it refuses a node of it by kind id. The refusal may be stricter than the run-time check needs: its message says that check places a node of a fold by its kind id alone, but a narrowing's read carries the fold its slot holds (`emitters/factories.ts::foldReadsUnder`), and the check places the node through that fold's row, by what the node holds (`common/src/verify-structure.ts::placementMisfit`). Whether generation works for the shape without the refusal is untested, and no grammar has it. The kinds a slot lists through a supertype are not compared, so kinds that reach another fold that way pass. A copy fold is not compared: a copy's narrowing read names what it holds of another fold (`emitters/factories.ts::foldReadsUnder`).
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::mergeRefusal`
 

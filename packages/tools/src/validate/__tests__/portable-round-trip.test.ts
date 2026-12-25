@@ -3,21 +3,20 @@ import { loadCorpusEntries } from '../common.ts';
 import { runPortableRoundTrip } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
+	java: 0,
 	python: 4,
-	rust: 2,
+	rust: 1,
 	typescript: 6
 };
 
 const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
+	java: [],
 	python: [
 		'float_scientific scalar',
 		'interpolation modifiers',
 		'string readOnly'
 	],
-	rust: [
-		'char_literal_plain modifiers',
-		'float_literal scalar'
-	],
+	rust: ['char_literal_plain modifiers'],
 	typescript: ['extends_clause_single unclaimed']
 };
 

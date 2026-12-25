@@ -30,6 +30,7 @@ export type Part<E, C> = ({ readonly value: E } | { readonly items: readonly Giv
 	readonly flat?: true;
 	readonly slot?: string;
 	readonly needs?: readonly (readonly string[])[];
+	readonly order?: number;
 };
 
 export interface Delimiting<C> {
@@ -229,6 +230,18 @@ const listOf = <E, C>(code: FrameCode<E, C>, items: readonly Given<E>[]): E => {
 
 const ORDER: Readonly<Record<Source, number>> = { preset: 0, modifier: 1, slot: 2 };
 
+function inOrder<E, C>(parts: readonly Part<E, C>[]): readonly Part<E, C>[] {
+	const source = ({ from }: Part<E, C>): number => ORDER[from ?? 'slot'];
+	const places = new Map<Part<E, C>, number>();
+	let reached = 0;
+	for (const part of parts) {
+		if (part.order === undefined) return [...parts].sort((a, b) => source(a) - source(b));
+		if (source(part) === ORDER.slot) reached = Math.max(reached, part.order);
+		places.set(part, source(part) === ORDER.slot ? reached : part.order);
+	}
+	return [...parts].sort((a, b) => places.get(a)! - places.get(b)! || source(a) - source(b));
+}
+
 function throughText<E, C>(code: FrameCode<E, C>, part: Part<E, C>, textBuilders: readonly TextBuilder<C>[]): E {
 	if (!('value' in part)) return refuse('a list is filled through a builder that takes a text');
 	if (textBuilders.length === 0) return part.value;
@@ -238,22 +251,25 @@ function throughText<E, C>(code: FrameCode<E, C>, part: Part<E, C>, textBuilders
 }
 
 function writeFilling<E, C>(code: FrameCode<E, C>, key: string, { parts, textBuilders }: Filling<E, C>, lists: boolean, sure: Part<E, C> | undefined): Written<E, C> {
-	const ordered = [...parts].sort((a, b) => ORDER[a.from ?? 'slot'] - ORDER[b.from ?? 'slot']);
+	const ordered = inOrder(parts);
 	const slot = ordered.find((part) => (part.from ?? 'slot') === 'slot');
 	if (ordered.length === 0) {
 		const values = textBuilders.map(({ builder, stated }) => [stated, writeFrame(code, new Frame<E, C>(builder))] as const);
 		return { value: values.reduceRight<E>((rest, [stated, value]) => (stated === undefined ? value : code.choose(stated, value, rest)), code.absent) };
 	}
 	if (ordered.length > 1 && (slot === undefined || 'items' in slot)) {
-		if (slot === undefined && !lists) return refuse(`${key} is filled twice`);
+		if (slot === undefined && !lists && !ordered.every((part) => 'items' in part)) return refuse(`${key} is filled twice`);
 		if (textBuilders.length > 0) return refuse('a list is filled through a builder that takes a text');
+		const unsure = (part: Part<E, C>): Presence<C> | undefined => (part === sure ? undefined : part.presence);
+		const holds = ordered.map((part) => unsure(part) === undefined && itemsOf(part).some((item) => !spreads(item)));
 		const items = ordered.flatMap((part): readonly Given<E>[] => {
-			if (part.presence === undefined || part === sure) return itemsOf(part);
-			if ('items' in part && 'absent' in part.presence && part.items.every(spreads)) return part.items;
+			const presence = unsure(part);
+			if (presence === undefined) return itemsOf(part);
+			if ('items' in part && 'absent' in presence && part.items.every(spreads)) return part.items;
 			const held = listOf(code, itemsOf(part));
-			return [{ spread: guarded(code, part.presence, part.from === 'modifier' ? code.fixed(held) : held, code.list()) }];
+			return [{ spread: guarded(code, presence, part.from === 'modifier' ? code.fixed(held) : held, code.list()) }];
 		});
-		if (!lists || ordered.some((part) => part.presence === undefined || part === sure)) return { value: code.list(...items), items };
+		if (!lists || holds[0] === true || (!holds.includes(true) && ordered.some((part) => unsure(part) === undefined))) return { value: code.list(...items), items };
 		const held = code.filled(key, code.list(...items));
 		return { value: held, items: [{ spread: held }] };
 	}

@@ -42,23 +42,22 @@ describe.each(Object.entries(engines))('an operand reads back as it was built, i
 		cast: {
 			fits: FITS_A_CAST,
 			kind: engine.kinds.CastExpression,
-			slot: 'value',
-			build: (value: unknown) => (engine.build.castExpression as unknown as Build)({ types: ['T'], value }),
+			slot: 'expression',
+			build: (expression: unknown) => (engine.build.castExpression as unknown as Build)({ type: 'T', expression }),
 			text: (value: string) => `(T) ${value}`
 		},
 		'cast to several types': {
 			fits: FITS_A_CAST,
 			kind: engine.kinds.CastExpression,
-			slot: 'value',
-			build: (value: unknown) => (engine.build.castExpression as unknown as Build)({ types: ['A', 'B'], value }),
+			slot: 'expression',
+			build: (expression: unknown) => (engine.build.castExpression as unknown as Build)({ type: engine.build.intersectionType('A', 'B'), expression }),
 			text: (value: string) => `(A & B) ${value}`
 		},
 		postfix: {
 			fits: FITS_A_POSTFIX,
 			kind: engine.kinds.UpdateExpressionPostfix,
-			slot: 'expression',
-			build: (expression: unknown) =>
-				(engine.build.updateExpression.postfix as unknown as Build)({ expression, operator: '++' }),
+			slot: 'argument',
+			build: (argument: unknown) => (engine.build.updateExpression.postfix as unknown as Build)({ argument, operator: '++' }),
 			text: (value: string) => `${value}++`
 		}
 	};
@@ -78,10 +77,10 @@ describe.each(Object.entries(engines))('an operand reads back as it was built, i
 
 	it('takes a signed operand after a primitive type', () => {
 		const built = (engine.build.castExpression as unknown as Build)({
-			types: [engine.kinds.IntKeyword],
-			value: operand('-a')
+			type: engine.kinds.IntKeyword,
+			expression: operand('-a')
 		});
 		expect(textOf(built)).toBe('(int)-a');
-		expect(textOf(reads('(int) -a', engine.kinds.CastExpression)[0]!.value!())).toBe('-a');
+		expect(textOf(reads('(int) -a', engine.kinds.CastExpression)[0]!.expression!())).toBe('-a');
 	});
 });

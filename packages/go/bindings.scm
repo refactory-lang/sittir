@@ -165,7 +165,6 @@
 ((rune_literal_escaped) @literal.character (#set! part "literal.string.escape"))
 (interpreted_string_literal) @literal.string
 (raw_string_literal) @literal.string.raw
-(raw_string_literal) @literal.string.multiline
 (escape_sequence) @literal.string.escape
 (interpreted_string_literal_content) @literal.string.text
 (raw_string_literal_content) @literal.string.text

@@ -9578,16 +9578,22 @@ export function objectImaginaryLiteralArm8$with$content(this: WithMembers, ...ar
 	return callSetter(this, 'content', args);
 }
 
-export function buildImaginaryLiteralArm9Arm1(content: string, affix?: true): T.ImaginaryLiteralArm9Arm1.Bound;
+export function buildImaginaryLiteralArm9Arm1<const N extends string | number>(
+	content: N & NumericLiteral<N, false>,
+	affix?: true
+): T.ImaginaryLiteralArm9Arm1.Bound;
 export function buildImaginaryLiteralArm9Arm1(text: `${string}i`, affix: false): T.ImaginaryLiteralArm9Arm1.Bound;
-export function buildImaginaryLiteralArm9Arm1(input: string, affix: boolean = true): T.ImaginaryLiteralArm9Arm1.Bound {
+export function buildImaginaryLiteralArm9Arm1(
+	input: string | number,
+	affix: boolean = true
+): T.ImaginaryLiteralArm9Arm1.Bound {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`imaginary_literal_arm9_arm1.content: text must be a string: ${describeValue(input)}`);
 		value = unaffixed(input, '', 'i', 'imaginary_literal_arm9_arm1');
 	}
-	const _content = value;
+	const _content = numberText('hex-float', '0x', value);
 	if (typeof _content !== 'string')
 		throw new Error(`imaginary_literal_arm9_arm1.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildImaginaryLiteralArm9Arm1_content.test(_content))
@@ -9620,7 +9626,7 @@ function buildImaginaryLiteralArm9Arm1$with(node: Held, setter: string, args: re
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
+			return applySetter(args, (value: Admit<string | number>) =>
 				rebuilt(node, handle, () => buildImaginaryLiteralArm9Arm1(value))
 			);
 	}
@@ -9633,16 +9639,22 @@ export function objectImaginaryLiteralArm9Arm1$with$content(this: WithMembers, .
 	return callSetter(this, 'content', args);
 }
 
-export function buildImaginaryLiteralArm9Arm2(content: string, affix?: true): T.ImaginaryLiteralArm9Arm2.Bound;
+export function buildImaginaryLiteralArm9Arm2<const N extends string | number>(
+	content: N & NumericLiteral<N, false>,
+	affix?: true
+): T.ImaginaryLiteralArm9Arm2.Bound;
 export function buildImaginaryLiteralArm9Arm2(text: `${string}i`, affix: false): T.ImaginaryLiteralArm9Arm2.Bound;
-export function buildImaginaryLiteralArm9Arm2(input: string, affix: boolean = true): T.ImaginaryLiteralArm9Arm2.Bound {
+export function buildImaginaryLiteralArm9Arm2(
+	input: string | number,
+	affix: boolean = true
+): T.ImaginaryLiteralArm9Arm2.Bound {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`imaginary_literal_arm9_arm2.content: text must be a string: ${describeValue(input)}`);
 		value = unaffixed(input, '', 'i', 'imaginary_literal_arm9_arm2');
 	}
-	const _content = value;
+	const _content = numberText('hex-float', '0x', value);
 	if (typeof _content !== 'string')
 		throw new Error(`imaginary_literal_arm9_arm2.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildImaginaryLiteralArm9Arm2_content.test(_content))
@@ -9675,7 +9687,7 @@ function buildImaginaryLiteralArm9Arm2$with(node: Held, setter: string, args: re
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
+			return applySetter(args, (value: Admit<string | number>) =>
 				rebuilt(node, handle, () => buildImaginaryLiteralArm9Arm2(value))
 			);
 	}

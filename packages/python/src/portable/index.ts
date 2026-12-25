@@ -867,6 +867,7 @@ export interface PortableIds {
 		| TSKindId.String
 		| TSKindId.StringFragment
 		| TSKindId.True
+		| TSKindId.Type
 		| TSKindId.UnionType;
 	'type.constrained': TSKindId.ConstrainedType;
 	'type.expression': TSKindId.GenericType | TSKindId.UnionType;
@@ -907,6 +908,12 @@ export interface PortableIds {
 		| TSKindId.String
 		| TSKindId.StringFragment
 		| TSKindId.True;
+	'type.primitive': TSKindId.Type;
+	'type.primitive.boolean': TSKindId.Type;
+	'type.primitive.floating': TSKindId.Type;
+	'type.primitive.floating.float64': TSKindId.Type;
+	'type.primitive.integral': TSKindId.Type;
+	'type.primitive.string': TSKindId.Type;
 	'type.rest': TSKindId.SplatType;
 	'type.union': TSKindId.UnionType;
 }
@@ -1153,7 +1160,7 @@ export interface PortableTexts {
 	'statement.return': never;
 	'statement.throw': never;
 	'statement.try': never;
-	type: never;
+	type: 'bool' | 'float' | 'int' | 'str';
 	'type.constrained': never;
 	'type.expression': never;
 	'type.expression.binary': never;
@@ -1163,6 +1170,12 @@ export interface PortableTexts {
 	'type.expression.instantiation.nullable': never;
 	'type.identifier': never;
 	'type.literal': never;
+	'type.primitive': 'bool' | 'float' | 'int' | 'str';
+	'type.primitive.boolean': 'bool';
+	'type.primitive.floating': 'float';
+	'type.primitive.floating.float64': 'float';
+	'type.primitive.integral': 'int';
+	'type.primitive.string': 'str';
 	'type.rest': never;
 	'type.union': never;
 }
@@ -1778,6 +1791,7 @@ export interface PortableKindsAt {
 		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
 		readonly literal: PortableKindsAt['type.literal'];
+		readonly primitive: PortableKindsAt['type.primitive'];
 		readonly rest: PortableKindsAt['type.rest'];
 		readonly union: PortableKindsAt['type.union'];
 	};
@@ -1803,6 +1817,21 @@ export interface PortableKindsAt {
 	'type.expression.instantiation.nullable': { readonly $path: 'type.expression.instantiation.nullable' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
 	'type.literal': { readonly $namespace: 'type.literal' };
+	'type.primitive': {
+		readonly $path: 'type.primitive';
+		readonly boolean: PortableKindsAt['type.primitive.boolean'];
+		readonly floating: PortableKindsAt['type.primitive.floating'];
+		readonly integral: PortableKindsAt['type.primitive.integral'];
+		readonly string: PortableKindsAt['type.primitive.string'];
+	};
+	'type.primitive.boolean': { readonly $path: 'type.primitive.boolean' };
+	'type.primitive.floating': {
+		readonly $path: 'type.primitive.floating';
+		readonly float64: PortableKindsAt['type.primitive.floating.float64'];
+	};
+	'type.primitive.floating.float64': { readonly $path: 'type.primitive.floating.float64' };
+	'type.primitive.integral': { readonly $path: 'type.primitive.integral' };
+	'type.primitive.string': { readonly $path: 'type.primitive.string' };
 	'type.rest': { readonly $path: 'type.rest' };
 	'type.union': { readonly $namespace: 'type.union' };
 }
@@ -3426,6 +3455,7 @@ export interface PortableIsAt {
 		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
 		readonly literal: PortableIsAt['type.literal'];
+		readonly primitive: PortableIsAt['type.primitive'];
 		readonly rest: PortableIsAt['type.rest'];
 		readonly union: PortableIsAt['type.union'];
 	};
@@ -3481,6 +3511,47 @@ export interface PortableIsAt {
 		PortableTexts['type.identifier']
 	> & {};
 	'type.literal': PortableGuard<PortableIds['type.literal'], PythonNode, TSKindId, PortableTexts['type.literal']> & {};
+	'type.primitive': PortableGuard<
+		PortableIds['type.primitive'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive']
+	> & {
+		readonly boolean: PortableIsAt['type.primitive.boolean'];
+		readonly floating: PortableIsAt['type.primitive.floating'];
+		readonly integral: PortableIsAt['type.primitive.integral'];
+		readonly string: PortableIsAt['type.primitive.string'];
+	};
+	'type.primitive.boolean': PortableGuard<
+		PortableIds['type.primitive.boolean'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive.boolean']
+	> & {};
+	'type.primitive.floating': PortableGuard<
+		PortableIds['type.primitive.floating'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive.floating']
+	> & { readonly float64: PortableIsAt['type.primitive.floating.float64'] };
+	'type.primitive.floating.float64': PortableGuard<
+		PortableIds['type.primitive.floating.float64'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive.floating.float64']
+	> & {};
+	'type.primitive.integral': PortableGuard<
+		PortableIds['type.primitive.integral'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral']
+	> & {};
+	'type.primitive.string': PortableGuard<
+		PortableIds['type.primitive.string'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.primitive.string']
+	> & {};
 	'type.rest': PortableGuard<PortableIds['type.rest'], PythonNode, TSKindId, PortableTexts['type.rest']> & {};
 	'type.union': PortableGuard<PortableIds['type.union'], PythonNode, TSKindId, PortableTexts['type.union']> & {};
 }
@@ -4555,9 +4626,10 @@ const table: PortableTable = {
 				TSKindId.String,
 				TSKindId.StringFragment,
 				TSKindId.True,
+				TSKindId.Type,
 				TSKindId.UnionType
 			],
-			exact: true,
+			exact: false,
 			targets: ['identifier', 'literal', 'type.expression.binary.logical.or']
 		},
 		'type.constrained': { ids: [TSKindId.ConstrainedType], exact: true },
@@ -4608,6 +4680,12 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
+		'type.primitive': { ids: [TSKindId.Type], exact: false },
+		'type.primitive.boolean': { ids: [TSKindId.Type], exact: false },
+		'type.primitive.floating': { ids: [TSKindId.Type], exact: false },
+		'type.primitive.floating.float64': { ids: [TSKindId.Type], exact: false },
+		'type.primitive.integral': { ids: [TSKindId.Type], exact: false },
+		'type.primitive.string': { ids: [TSKindId.Type], exact: false },
 		'type.rest': { ids: [TSKindId.SplatType], exact: true },
 		'type.union': { ids: [TSKindId.UnionType], exact: true, targets: ['type.expression.binary.logical.or'] }
 	},
@@ -5473,6 +5551,40 @@ const table: PortableTable = {
 		[TSKindId.TryStatement]: [{ path: 'statement.try', within: [], test: [] }],
 		[TSKindId.Tuple]: [{ path: 'expression.collection.tuple', within: [], test: [] }],
 		[TSKindId.TuplePattern]: [{ path: 'pattern.expression.collection.tuple', within: [], test: [] }],
+		[TSKindId.Type]: [
+			{
+				path: 'type.primitive.string',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'eq', text: 'str', slots: { '230': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '230': 0 } } }
+				]
+			},
+			{
+				path: 'type.primitive.boolean',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'eq', text: 'bool', slots: { '230': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '230': 0 } } }
+				]
+			},
+			{
+				path: 'type.primitive.floating.float64',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'eq', text: 'float', slots: { '230': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '230': 0 } } }
+				]
+			},
+			{
+				path: 'type.primitive.integral',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'eq', text: 'int', slots: { '230': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '230': 0 } } }
+				]
+			}
+		],
 		[TSKindId.TypeAliasStatement]: [{ path: 'declaration.type.type_alias', within: [], test: [] }],
 		[TSKindId.TypeConversion]: [{ path: 'expression.interpolation.conversion', within: [], test: [] }],
 		[TSKindId.TypeParamParamSpec]: [{ path: 'declaration.type_parameter.parameters', within: [], test: [] }],
@@ -5788,7 +5900,13 @@ const table: PortableTable = {
 		[TSKindId.IsNot]: 'is not',
 		[TSKindId.InitUKeyword]: '__init__'
 	},
-	literals: [TSKindId.Ellipsis, TSKindId.False, TSKindId.None, TSKindId.True]
+	literals: [TSKindId.Ellipsis, TSKindId.False, TSKindId.None, TSKindId.True],
+	texts: {
+		bool: ['type.primitive.boolean'],
+		float: ['type.primitive.floating.float64'],
+		int: ['type.primitive.integral'],
+		str: ['type.primitive.string']
+	}
 };
 
 export const queryModifiers: QueryModifiers = Object.freeze({

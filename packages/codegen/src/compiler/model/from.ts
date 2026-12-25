@@ -8,7 +8,7 @@ import { isOwnText } from './interior.ts';
 import { onlyNodeKind } from './wrapper-chain.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import type { AssembledNode, AssembledNonterminal } from './node-map.ts';
-import { bareValueSlot, fromBareInput, isSlotBearingCompound, transparentContentKindNames, transparentWrapperContentSlot, classifyKindsForResolver } from './shared.ts';
+import { bareValueSlot, factoryTakesSpreadChildren, fromBareInput, isSlotBearingCompound, soleSlotOf, transparentContentKindNames, transparentWrapperContentSlot, classifyKindsForResolver } from './shared.ts';
 import { classifyFromEmission } from './shared.ts';
 import { AssembledList, AssembledEnvelope, AssembledEnum, isNodeRef, storageKindIdByNameOf, storageKindOfRef, storageNodeOf } from './node-map.ts';
 import type { NodeOrTerminal } from './node-map.ts';
@@ -104,8 +104,34 @@ export function bareNodeKindsOf(slot: DefaultedSlot, nodeMap: NodeMap): readonly
 function takerOf(kind: string, branches: readonly string[], defaultArm: string | undefined, nodeMap: NodeMap, entered: ReadonlySet<string> = new Set()): string | undefined {
 	const alone = branches.filter((branch) => takesAlone(branch, kind, nodeMap, entered));
 	const takers = alone.length > 0 ? alone : branches.filter((branch) => nodeMap.nodes.get(branch)?.bareAccepts?.has(kind) === true);
-	if (takers.length === 1) return takers[0];
+	if (takers.length === 1) return defaultArm !== undefined && givesWay(takers[0]!, defaultArm, nodeMap) ? undefined : takers[0];
 	return defaultArm !== undefined && !holdsList(nodeMap.nodes.get(defaultArm)!, nodeMap) && (alone.includes(defaultArm) || nodeMap.nodes.get(defaultArm)?.bareAccepts?.has(kind) === true) ? defaultArm : undefined;
+}
+
+const givesWayByNodeMap = new WeakMap<NodeMap, Map<string, boolean>>();
+
+function givesWay(branch: string, defaultArm: string, nodeMap: NodeMap): boolean {
+	const known = givesWayByNodeMap.get(nodeMap) ?? new Map<string, boolean>();
+	givesWayByNodeMap.set(nodeMap, known);
+	const key = `${branch} ${defaultArm}`;
+	const held = known.get(key);
+	if (held !== undefined) return held;
+	const byDefault = new Set(branch === defaultArm || addsNoText(branch, nodeMap) || holdsList(nodeMap.nodes.get(defaultArm)!, nodeMap) ? [] : bareSlotKinds(defaultArm, nodeMap));
+	const answer = byDefault.size > 0 && bareSlotKinds(branch, nodeMap)?.some((kind) => byDefault.has(kind)) === true;
+	known.set(key, answer);
+	return answer;
+}
+
+export function kindsGivingWay(nodeMap: NodeMap): ReadonlyMap<string, ReadonlySet<string>> {
+	const giving = new Map<string, Set<string>>();
+	for (const node of nodeMap.nodes.values())
+		for (const slot of storageNodeOf(node).slots) {
+			const defaultArm = defaultArmKindOf(slot, nodeMap);
+			if (defaultArm === undefined) continue;
+			for (const branch of slotResolverKinds(slot, nodeMap).branchKinds)
+				if (givesWay(branch, defaultArm, nodeMap)) (giving.get(defaultArm) ?? giving.set(defaultArm, new Set()).get(defaultArm)!).add(branch);
+		}
+	return giving;
 }
 
 export function kindsTakenByDefault(kind: string, nodeMap: NodeMap): ReadonlySet<string> {
@@ -154,14 +180,14 @@ export function kindsTakenAlone(nodeMap: NodeMap): ReadonlyMap<string, ReadonlyS
 const ruleWalker = new RuleWalker<RenderRule>();
 const addsNoTextByNodeMap = new WeakMap<NodeMap, Map<string, boolean>>();
 
-function addsNoText(kind: string, nodeMap: NodeMap): boolean {
+export function addsNoText(kind: string, nodeMap: NodeMap): boolean {
 	const known = addsNoTextByNodeMap.get(nodeMap) ?? new Map<string, boolean>();
 	addsNoTextByNodeMap.set(nodeMap, known);
 	const held = known.get(kind);
 	if (held !== undefined) return held;
 	const node = nodeMap.nodes.get(kind);
 	const storage = node === undefined ? undefined : storageNodeOf(node);
-	const content = node === undefined ? undefined : bareContentSlot(node, nodeMap);
+	const content = node === undefined ? undefined : (bareContentSlot(node, nodeMap) ?? (factoryTakesSpreadChildren(node, nodeMap) ? soleSlotOf(node) : undefined));
 	const answer =
 		storage instanceof AbstractAssembledCompound &&
 		content !== undefined &&

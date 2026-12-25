@@ -53,6 +53,14 @@ export const TOKEN_INTERIORS = {
 		regex: '^\\\\(?<content>(?:u[0-9a-fA-F]{4}))$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
+	float_literal: {
+		regex:
+			'^(?<content>(?:[0-9][0-9_]*(?:\\.[0-9_]*(?:[eE][+-]?[0-9_]+)?|[eE][+-]?[0-9_]+)))(?<suffix>(?:[uif][0-9]+))?$',
+		slots: [
+			{ name: 'content', propertyName: 'content' },
+			{ name: 'suffix', propertyName: 'suffix' }
+		]
+	},
 	integer_literal_binary: {
 		regex: '^(?<content>(?:0b[01_]+))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$',
 		slots: [

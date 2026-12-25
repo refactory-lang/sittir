@@ -24,6 +24,25 @@ describe('the portable read', () => {
 		expect(python.is.portable.pattern.wildcard('_')).toBe(true);
 	});
 
+	it('reads str, int, float and bool in an annotation as their text, tells them from another name there, and builds them back', () => {
+		const source = 'def f(a: str, b: list[int], c: Any) -> bool:\n    x: float = str(1)\n';
+		const { returnType, parameters, statements } = firstOf(source) as { returnType: unknown; parameters: readonly Read[]; statements: readonly Read[] };
+		expect([returnType, statements[0]!.type, ...parameters.map(({ type }) => type)]).toEqual(['bool', 'float', 'str', { $path: 'type.expression.instantiation', type: 'list', typeArguments: ['int'] }, 'Any']);
+		expect(roundTrip(source)).toBe(source);
+		const { string, integral, floating, boolean } = python.is.portable.type.primitive;
+		const told = (given: Parameters<typeof string>[0]): readonly boolean[] => [string(given), integral(given), floating.float64(given), boolean(given)];
+		const types = [...runtime.engine.parse(source).$query().$descendants.ofType(python.kinds.Type)];
+		expect(types.map((type) => [String(type), told(type)])).toEqual([
+			['str', [true, false, false, false]],
+			['list[int]', [false, false, false, false]],
+			['int', [false, true, false, false]],
+			['Any', [false, false, false, false]],
+			['bool', [false, false, false, true]],
+			['float', [false, false, true, false]]
+		]);
+		expect([told('str'), told('Any')]).toEqual([told(types[0]!), told(types[3]!)]);
+	});
+
 	it('reads True, None and the ellipsis as their path and value, `pass` as its text, and builds them back', () => {
 		const value = (source: string) => (firstOf(source) as Read).value;
 		expect(value('x = True')).toEqual({ $path: 'literal.boolean.true', $value: true });

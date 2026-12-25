@@ -12,7 +12,7 @@ export namespace Declaration {
 		export interface Constant<G extends GrammarMap, K extends Under<'declaration.variable.constant'> = 'declaration.variable.constant'> extends SubKindOf<V.Declaration.Variable<G, K>, 'declarators'> {
 			// claimed by t
 			readonly $path: K;
-			readonly declarators: Slot<
+			readonly declarators?: Slot<
 				G,
 				K,
 				'declarators',

@@ -27,6 +27,7 @@ const input = async (scm: string): Promise<GrammarInput> => ({
 const emit = async (scm: string, namespaces: ReadonlySet<string> = new Set()) =>
 	emitPortableSurface({
 		nodeType: 'TestNode',
+		claimedTexts: [],
 		namespaces,
 		aliases: [],
 		routes: resolveRoutes(await input(scm)),
@@ -97,7 +98,7 @@ describe('emitPortableSurface', () => {
 			textTokens: new Set(),
 			layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 		});
-		const text = emitPortableSurface({ nodeType: 'TestNode', namespaces: new Set(), aliases: [], routes, readTest: () => [], factOf: () => undefined, kindIdOf: () => 'TSKindId.Call', fixedText: [], literals: [], modifiers: [], modifierTypes: [], slotModifiers: [], slotModifierTypes: [] });
+		const text = emitPortableSurface({ nodeType: 'TestNode', claimedTexts: [], namespaces: new Set(), aliases: [], routes, readTest: () => [], factOf: () => undefined, kindIdOf: () => 'TSKindId.Call', fixedText: [], literals: [], modifiers: [], modifierTypes: [], slotModifiers: [], slotModifierTypes: [] });
 		expect(text).toContain('\t"expression.call": TSKindId.Call;');
 		expect(text).toContain('\t\t"expression.call": { ids: [TSKindId.Call], exact: true },');
 		expect(text.match(/\[TSKindId\.Call\]: \[/g)).toHaveLength(1);
@@ -135,7 +136,7 @@ describe('emitPortableSurface', () => {
 	it('types a path by the fixed texts of the kinds read at or under it', async () => {
 		const routes = resolveRoutes(await input(SCM));
 		const text = emitPortableSurface({
-			nodeType: 'TestNode', namespaces: new Set(), aliases: [],
+			nodeType: 'TestNode', claimedTexts: [], namespaces: new Set(), aliases: [],
 			routes,
 			readTest: () => [],
 			factOf: () => undefined,
@@ -178,7 +179,7 @@ describe('emitPortableSurface', () => {
 
 	it('states a claim its container spells once, as a fact, and never also as a read entry', async () => {
 		const text = emitPortableSurface({
-			nodeType: 'TestNode', namespaces: new Set(), aliases: [],
+			nodeType: 'TestNode', claimedTexts: [], namespaces: new Set(), aliases: [],
 			routes: resolveRoutes(await input(['(assign) @expression.assignment.add', '(assign) @expression.assignment'].join('\n'))),
 			readTest: () => [],
 			factOf: (entry) =>
@@ -199,7 +200,7 @@ describe('emitPortableSurface', () => {
 
 	it('declares each kind\'s modifiers on its node interface, so a where condition\'s is takes only them', async () => {
 		const text = emitPortableSurface({
-			nodeType: 'TestNode', namespaces: new Set(), aliases: [],
+			nodeType: 'TestNode', claimedTexts: [], namespaces: new Set(), aliases: [],
 			routes: resolveRoutes(await input(SCM)),
 			readTest: () => [],
 			factOf: () => undefined,
@@ -212,7 +213,7 @@ describe('emitPortableSurface', () => {
 			slotModifierTypes: []
 		});
 		expect(text).toContain(["declare module '../types.js' {", '\tinterface PortableReads extends PortableIds {}', '\tinterface Call {', '\t\treadonly __modifiers__?: "async" | "static";', '\t}', '}'].join('\n'));
-		const none = emitPortableSurface({ nodeType: 'TestNode', namespaces: new Set(), aliases: [], routes: resolveRoutes(await input(SCM)), readTest: () => [], factOf: () => undefined, kindIdOf: (kind) => `TSKindId.${kind[0]!.toUpperCase()}${kind.slice(1)}`, fixedText: [], literals: [], modifiers: [], modifierTypes: [], slotModifiers: [], slotModifierTypes: [] });
+		const none = emitPortableSurface({ nodeType: 'TestNode', claimedTexts: [], namespaces: new Set(), aliases: [], routes: resolveRoutes(await input(SCM)), readTest: () => [], factOf: () => undefined, kindIdOf: (kind) => `TSKindId.${kind[0]!.toUpperCase()}${kind.slice(1)}`, fixedText: [], literals: [], modifiers: [], modifierTypes: [], slotModifiers: [], slotModifierTypes: [] });
 		expect(none).not.toContain('__modifiers__');
 	});
 
