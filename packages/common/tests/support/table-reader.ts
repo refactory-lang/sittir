@@ -16,9 +16,9 @@ class Keyword {
 
 /** Reads a parsed node by a language's read table itself, one condition after the other: what the generated path functions are checked against. */
 export function tableReader({ entries, fixedText }: PortableReadTable, querySlots: QuerySlots): (node: Node) => string | undefined {
-	const itemsIn = (node: Node, { slots }: SlotSubject): readonly unknown[] => {
+	const itemsIn = (node: Node, { slots }: SlotSubject): readonly unknown[] | undefined => {
 		const slot = querySlots[node.$type]?.find(([, number]) => number === slots[node.$type]);
-		if (slot === undefined) return [];
+		if (slot === undefined) return undefined;
 		const [accessor, , keyword, , kind] = slot;
 		const items = accessedValues(node, accessor).filter((item) => item !== null);
 		return keyword === undefined ? items : items.flatMap((item) => Array.from({ length: keywordsRead(item) }, () => new Keyword(keyword, kind)));

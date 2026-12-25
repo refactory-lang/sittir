@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FIELD, PATTERN, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { FIELD, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { AssembledBranch, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import type { SeqRule } from '@sittir/model/rule';
@@ -22,6 +22,15 @@ describe('querySlotRows', () => {
 	it('numbers each slot of a kind by its node field, and names the key the node stores it under', () => {
 		const rows = [...querySlotRows(withSlot('target')).values()];
 		expect(rows).toEqual([[{ accessor: 'target', slot: 0, storageKey: '_target' }]]);
+	});
+
+	it('refuses a repeated keyword without a kind id, which a view could not give one by one', () => {
+		const repeated: SeqRule<'link'> = { type: SEQ, members: [{ type: FIELD, name: 'marks', content: { type: REPEAT1, content: { type: STRING, value: '*' } } }] };
+		const { nodeMap } = withGeneratedIdTables((kindEntries) => {
+			const flat = flatten(repeated);
+			return makeNodeMapWith(new Map<string, AssembledNode>([['probe', new AssembledBranch('probe', flat, flat, { kindEntries })]]));
+		});
+		expect(() => querySlotRows(nodeMap)).toThrow(/probe's slot marks repeats "\*", which has no kind id/);
 	});
 
 	it('refuses a slot read as `is`, the name a where condition tests a modifier by', () => {

@@ -168,6 +168,10 @@ pub enum PlanSpec {
         #[serde(flatten)]
         slots: Slots,
     },
+    Absent {
+        #[serde(flatten)]
+        slots: Slots,
+    },
     Count {
         #[serde(flatten)]
         slots: Slots,
@@ -210,6 +214,7 @@ pub enum Plan {
     Eq { slots: Slots, text: String },
     Match { slots: Slots, pattern: regex::bytes::Regex },
     Present { slots: Slots },
+    Absent { slots: Slots },
     Count { slots: Slots, min: u32 },
     Delimiter(crate::types::Delimiter),
     Is { subject: Subject, types: Vec<crate::types::KindId> },
@@ -259,6 +264,7 @@ impl Plan {
                 pattern: crate::pattern::compile(&pattern)?,
             },
             PlanSpec::Present { slots } => Plan::Present { slots },
+            PlanSpec::Absent { slots } => Plan::Absent { slots },
             PlanSpec::Count { slots, min } => Plan::Count { slots, min },
             PlanSpec::Delimiter { delimiter } => Plan::Delimiter(crate::types::Delimiter(delimiter)),
             PlanSpec::Is { own, slots, types } => Plan::Is {
@@ -279,7 +285,8 @@ impl Plan {
     /// Whether the node `at`, found through `nodes` and read as `kind`,
     /// satisfies the condition: a comparison holds when some value its slot
     /// holds has the text or matches, a presence leaf when the slot holds a
-    /// value, a count leaf when it holds at least `min` values, a delimiter
+    /// value, an absence leaf when the node's slot was read and holds none
+    /// (`slot_hits`), a count leaf when it holds at least `min` values, a delimiter
     /// leaf when the read stamps one of its delimiters on the node, an `is`
     /// leaf when a node or unit the slot holds (or the node itself) has one of
     /// the types, and a child step when its condition holds on one of the
@@ -291,6 +298,10 @@ impl Plan {
             Plan::Eq { slots, text } => any_hit(nodes, at, ctx, slots, |hit| hit.text == text.as_bytes()),
             Plan::Match { slots, pattern } => any_hit(nodes, at, ctx, slots, |hit| pattern.is_match(hit.text)),
             Plan::Present { slots } => any_hit(nodes, at, ctx, slots, |_| true),
+            Plan::Absent { slots } => {
+                let mut empty = true;
+                slot_hits(nodes, at, ctx, slots, &mut |_| empty = false) && empty
+            }
             Plan::Count { slots, min } => {
                 let mut held = 0u32;
                 slot_hits(nodes, at, ctx, slots, &mut |_| held += 1) && held >= *min
@@ -489,6 +500,19 @@ mod tests {
         assert_eq!(eval(&plan(&modifiers), source, "function_item"), [true, false, false]);
         let absent = Plan::Not(Box::new(plan(&modifiers)));
         assert_eq!(eval(&absent, source, "function_item"), [false, true, true]);
+    }
+
+    #[test]
+    fn an_absence_leaf_holds_when_the_node_has_the_slot_and_the_slot_holds_nothing() {
+        let absent = |of: (&str, u16)| plan(&format!(r#"{{"op":"absent",{}}}"#, slots(&[of])));
+        let source = "async fn a() {}\nfn b() {}\n";
+        assert_eq!(eval(&absent(("function_item", 2)), source, "function_item"), [false, true]);
+        assert_eq!(eval(&absent(("parameters", 0)), source, "function_item"), [false, false], "a function has no slot of that number");
+        let negated = Plan::Not(Box::new(absent(("parameters", 0))));
+        assert_eq!(eval(&negated, source, "function_item"), [true, true]);
+        assert_eq!(eval(&absent(("source_file", 0)), "struct A;\n", "source_file"), [false], "the struct is a child the read cannot route");
+        assert_eq!(eval(&absent(("integer_literal", 1)), "const A: u8 = 1u8;\nconst B: i32 = 2;\n", "integer_literal"), [false, true]);
+        assert_eq!(eval(&absent(("match_pattern", 1)), "fn f() { match a { b => c } }\n", "match_pattern"), [false], "an envelope has one slot");
     }
 
     #[test]
