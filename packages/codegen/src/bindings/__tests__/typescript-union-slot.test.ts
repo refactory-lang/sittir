@@ -15,7 +15,7 @@ const slots = (): readonly SlotRecord[] => {
 
 describe('the TypeScript export default declaration, a union slot', () => {
 	it('has no binding entry for the rule but its attributes, whose slot is another one', () => {
-		expect(read('grammar.bindings.ts').match(/export_statement_default_declaration.*/g)).toEqual(['export_statement_default_declaration: { "0/0": field("attributes") },']);
+		expect(read('grammar.bindings.ts').match(/export_statement_default_declaration.*/g)).toEqual(["export_statement_default_declaration: { '0/0': field('attributes') },"]);
 	});
 
 	it('has no declaration field in the generated rule', () => {

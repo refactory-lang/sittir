@@ -1268,3 +1268,7 @@ An emit diagnostic as one line: the path and slot it names, or its module, then 
 ### `packages/codegen/src/emit-generated.ts::emitGenerated`
 
 One module's text from its pinned emitter (`emitModule`). A pinned gap throws `GrammarDiagnosticError`, so a grammar is never left half written: `generate` returns nothing for its caller to write. An emit with no text and no gap is a bug of the emitter and throws an error naming the module.
+
+### `packages/codegen/src/emit-generated.ts::formattedSource`
+
+A generated TypeScript module's text, formatted for the path it is written to. A text the formatter can't read throws, and so does a character past ASCII (`assertAsciiSource`).
