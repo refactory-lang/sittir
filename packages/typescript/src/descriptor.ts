@@ -13,7 +13,7 @@ import { languageGuards } from '@sittir/common/language';
 import * as typescript from './descriptor.js';
 import { TSKindId } from './kinds.js';
 import { guardsWith } from './is.js';
-import { portable, portableGuardsOf } from '@sittir/common/portable';
+import { portableGuards, portableKinds } from './portable/is.js';
 import type { PortableIs, PortableKinds } from './portable/index.js';
 export type * from './types.js';
 export type * from './options.js';
@@ -28,10 +28,10 @@ export const fileTypes: readonly string[] = Object.freeze(['ts']);
 
 export const kinds: typeof TSKindId & {
 	readonly portable: PortableKinds;
-} = Object.freeze({ ...TSKindId, portable: portable.kinds as PortableKinds });
+} = Object.freeze({ ...TSKindId, portable: portableKinds as PortableKinds });
 
 export const is = languageGuards(guardsWith, typescript, (language) => ({
-	portable: portableGuardsOf(language) as PortableIs
+	portable: portableGuards(language) as PortableIs
 }));
 
 export const load: PortableLanguage<TypescriptAPI>['load'] = () => import('./api.js').then((m) => m.hooks);

@@ -83,6 +83,10 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 // caller below and re-exported so this module's public surface keeps it.
 ```
 
+### `packages/tools/src/validate/common.ts::loadPathReader`
+
+Reads a node of a grammar as its vocabulary path: by the generated path function of its kind, or by the one path a kind without a function reads as. `undefined` for a grammar with no bindings.
+
 ### `packages/tools/src/validate/common.ts::SlotArity`
 
 ```text

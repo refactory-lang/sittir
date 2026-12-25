@@ -1,5 +1,5 @@
 import type { QuerySlots } from '@sittir/types';
-import { slotItems } from '../../src/query-holds.ts';
+import { slotItems } from '../../src/record-view.ts';
 import { spanOf } from '../../src/utils.ts';
 
 /** One expected occurrence: where its accessors reach it, its kind, and what it spells. */

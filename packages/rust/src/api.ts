@@ -5,7 +5,8 @@ import { nativeLanguageEngine, type ParsedRoot } from '@sittir/common/engine';
 import type { ir as looseIr } from './ir.js';
 import type { ir as strictIr } from './ir-strict.js';
 import { isMember, membersOf, type is } from './is.js';
-import { rows, queryModifiers, querySlotModifiers, type PortableIs, type PortableKinds } from './portable/index.js';
+import { queryPaths, queryModifiers, querySlotModifiers } from './portable/query.js';
+import type { PortableIs, PortableKinds } from './portable/index.js';
 import type { portableBuild } from './portable/build.js';
 import type { RustMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
@@ -68,11 +69,11 @@ export const hooks: LanguageHooks<RustAPI> = Object.freeze<LanguageHooks<RustAPI
 	createNative: (options) => nativeLanguageEngine<RustAPI, IndentChar>(createRenderEngine(options)),
 	wrap: (root, tree) => wrapNode(root as SourceFileRoot & ParsedRoot, tree as TreeHandle),
 	hydrate: (node, tree) => hydrate(node, tree as TreeHandle),
-	portable: rows,
 	portableModules: Object.freeze({
 		build: () => import('./portable/build.js').then((m) => m.portableBuild),
 		project: () => import('./portable/project.js').then((m) => m.project)
 	}),
+	queryPaths,
 	queryModifiers,
 	querySlotModifiers
 });

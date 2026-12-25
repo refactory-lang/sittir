@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portable } from '@sittir/common/portable';
 import rust from '../src/index.ts';
 
 const rs = await createEngine(rust);
-const isParameter = portable.is.declaration.parameter as unknown as (node: unknown) => boolean;
+const isParameter = rust.is.portable.declaration.parameter as unknown as (node: unknown) => boolean;
 
 describe("a closure's untyped parameter is the closure_parameter envelope", () => {
 	it('reads as a parameter by its own kind, with no placement', () => {

@@ -1,3 +1,4 @@
+import type { PortableReadTable } from '@sittir/model/portable-read-table';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';
@@ -24,17 +25,8 @@ const BINDINGS = [
 	'((primitive_type) @type.size.unsigned (#eq? @type.size.unsigned "usize"))'
 ].join('\n');
 
-const tableOf = (surface: string, name: string): string[] => {
-	const start = surface.indexOf(`export const ${name}: `);
-	return surface
-		.slice(surface.indexOf('\n', start) + 1, surface.indexOf('} satisfies', start))
-		.split('\n')
-		.map((line) => line.trim())
-		.filter((line) => line.length > 0);
-};
-
 describe("a modifier an enum's keyword member carries, decided by the member's fixed text", () => {
-	let surface: string;
+	let read: PortableReadTable;
 	let id: (kind: string) => number;
 
 	beforeAll(async () => {
@@ -45,14 +37,15 @@ describe("a modifier an enum's keyword member carries, decided by the member's f
 		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 		id = (kind) => kindEntries.find((entry) => entry.kind === kind)!.id;
 		const bindings = resolveModifiers(await readBindings(BINDINGS), vocabulary, model);
-		surface = emitPortable({ grammar: 'g', bindings, model, textTokens: new Set(), layoutSlots: [], vocabulary }, nodeMap, kindEntries, new Map()).surface;
+		({ read } = emitPortable({ grammar: 'g', bindings, model, textTokens: new Set(), layoutSlots: [], vocabulary }, nodeMap, kindEntries, new Map()));
 	}, 120_000);
 
 	it('keys the modifier by the stamped kind the reader gives the member, holding always on each member whose text the claim names', () => {
-		expect(tableOf(surface, 'queryModifiers')).toEqual(['[TSKindId.U8Keyword]: {"unsigned":{"op":"and","of":[]}},', '[TSKindId.UsizeKeyword]: {"unsigned":{"op":"and","of":[]}},']);
+		const always = { unsigned: { op: 'and', of: [] } };
+		expect(read.modifiers).toEqual({ [id('u8_keyword')]: always, [id('usize_keyword')]: always });
 	});
 
 	it('lists, on a slot that holds the enum, the ids of the members carrying the modifier, which the native slot test selects by', () => {
-		expect(tableOf(surface, 'querySlotModifiers')).toEqual([`${id('parameter')}: {"type":{"unsigned":{"types":[${id('u8_keyword')},${id('usize_keyword')}],"kinds":[]}}},`]);
+		expect(read.slotModifiers).toEqual({ [id('parameter')]: { type: { unsigned: { types: [id('u8_keyword'), id('usize_keyword')], kinds: [] } } } });
 	});
 });

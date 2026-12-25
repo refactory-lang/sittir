@@ -1,10 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { nodeModelPath } from '../../codegen/src/grammars.ts';
+import { nodeModelPath, readPortableReadTable } from '../../codegen/src/grammars.ts';
 import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { portableOn } from '@sittir/common/testing';
-import { portable, vocabularyPaths } from '@sittir/common/portable';
 import python from '../src/index.ts';
 
 type Spelling = { readonly value: string; readonly canonical?: string; readonly readOnly?: true };
@@ -18,8 +17,8 @@ const quotes = spellingsOf('quote').filter((quote) => quote.readOnly !== true);
 
 type Guard = (node: unknown) => boolean;
 const guard = (path: string): Guard =>
-	path.split('.').reduce<Record<string, unknown>>((node, segment) => node[segment] as Record<string, unknown>, portable.is as never) as unknown as Guard;
-const stringPaths = vocabularyPaths.filter((path) => path === 'literal.string' || path.startsWith('literal.string.'));
+	path.split('.').reduce<Record<string, unknown>>((node, segment) => node[segment] as Record<string, unknown>, python.is.portable as never) as unknown as Guard;
+const stringPaths = Object.keys(readPortableReadTable('python')!.paths).filter((path) => path === 'literal.string' || path.startsWith('literal.string.'));
 
 const py = await createEngine(python);
 

@@ -353,7 +353,6 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 			{ kind: 'namespaceImport', source: './types-internal.js', name: 'T', typeOnly: true },
 			{ kind: 'import', source: '@sittir/common/error-kind', typeOnly: true, specifiers: [{ name: 'ERROR_KIND_ID' }] },
 			{ kind: 'import', source: './is.js', typeOnly: true, specifiers: [{ name: 'KindMembers' }] },
-			{ kind: 'import', source: '@sittir/common/portable', typeOnly: true, specifiers: [{ name: 'PortableQueryIds' }] },
 			{ kind: 'namespaceImport', source: './factories/raw.js', name: 'F$', typeOnly: true },
 			...(referencedBitflagConsts.size > 0 ? [{ kind: 'import' as const, source: './consts.js', typeOnly: false, specifiers: [...referencedBitflagConsts].sort().map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }] : [])
 		],
@@ -898,7 +897,7 @@ function nodeSurfaceInterfaces(node: AssembledNode, ctx: InnerSideCtx, surface: 
 				members.push({
 					name: '$query',
 					readonly: true,
-					type: functionType(genericType('QueryFacet', self, byKindId('Parsed'), genericType('PortableQueryIds', typeIdentifier('PortableReads')), typeIdentifier('KindMembers'), typeIdentifier('FixedTextKindId')))
+					type: functionType(genericType('QueryFacet', self, byKindId('Parsed'), typeIdentifier('PortableReads'), typeIdentifier('KindMembers'), typeIdentifier('FixedTextKindId')))
 				});
 				members.push({ name: '$snapshot', readonly: true, type: functionType(genericType('Snapshot', typeOf)) });
 			}

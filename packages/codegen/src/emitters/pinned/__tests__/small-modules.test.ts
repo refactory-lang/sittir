@@ -45,7 +45,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the small modules through the 
 	});
 
 	it("writes a bound grammar's descriptor, with its portable surface", async () => {
-		const text = await written('src/descriptor.ts', { grammar: 'rust', api: 'RustAPI', fileTypes: ['rs'], portableSurface: './portable/index.js' });
+		const text = await written('src/descriptor.ts', { grammar: 'rust', api: 'RustAPI', fileTypes: ['rs'], portable: { surface: './portable/index.js', is: './portable/is.js' } });
 		for (const line of [
 			'\tPortableEngineOptions,\n\tPortableLanguage\n',
 			"import * as rust from './descriptor.js';",
@@ -54,7 +54,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the small modules through the 
 			"export type { IsGuards } from './is.js';",
 			"export type Engine<M extends ApiSurface = 'default'> = EngineOf<RustAPI, M>;",
 			"export const fileTypes: readonly string[] = Object.freeze(['rs']);",
-			'} = Object.freeze({ ...TSKindId, portable: portable.kinds as PortableKinds });',
+			'} = Object.freeze({ ...TSKindId, portable: portableKinds as PortableKinds });',
 			'export const is = languageGuards(guardsWith, rust, (language) => ({',
 			"export const load: PortableLanguage<RustAPI>['load'] = () => import('./api.js').then((m) => m.hooks);",
 			'(options?: CreateEngineOptions<RustAPI, R, M>): Promise<EngineOf<RustAPI, M>>;',
@@ -69,7 +69,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the small modules through the 
 			"import * as rust from './descriptor.js';",
 			"import { TSKindId } from './kinds.js';",
 			"import { guardsWith } from './is.js';",
-			"import { portable, portableGuardsOf } from '@sittir/common/portable';"
+			"import { portableGuards, portableKinds } from './portable/is.js';"
 		]);
 	});
 

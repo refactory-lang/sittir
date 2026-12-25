@@ -272,13 +272,9 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 
 **The generator's coverage** is merged. Python, rust and typescript have no `portable-emit-unfit-slot` row, and the corpus test expects no structure that only the interpreter builds. Go keeps 95 rows. Java has 63 by master's measure and 70 as counted now: seven of its arms fail only in a holder's slot, on master too, and such an arm now gets a row. The corpus holds no source for two gaps this found, a python pattern's negative key (`case {-1: a}`) and a class's decorated methods, so the two builds were also compared over real files: 60 of python's standard library, 50 of `sittir-core` and 92 of this repo's TypeScript, about 142,000 structures, with the same text and none that only the interpreter builds. The generated build alone builds python's decorated methods with no class around them, since it builds their decorated definition.
 
-**The engine and the removals** are built on `feat/portable-engine`, with Task 7. The engine parses, projects and builds through the generated modules, and both interpreters, the run-time build table and their exports are gone. The build table stays as `.sittir/portable-build-table.json`, a record no package ships and nothing reads at run time. The approved removals of the portable read types, `portablePathHasFacts` and the guards wait for the third PR, which removes what reads them. The method path of rust decides its list form by its receiver: a form that lacks a slot the path requires is left out where the forms that remain hold all of its slots.
+**The engine and the removals** are merged, with Task 7. The engine parses, projects and builds through the generated modules, and both interpreters, the run-time build table and their exports are gone. The build table stays as `.sittir/portable-build-table.json`, a record no package ships and nothing reads at run time. The approved removals of the portable read types, `portablePathHasFacts` and the guards came with the third PR, which removed what read them. The method path of rust decides its list form by its receiver: a form that lacks a slot the path requires is left out where the forms that remain hold all of its slots.
 
-**The reads without tables,** the third PR. It isn't optional (brainstorm, 2026-12-23). `is` and the queries still read each package's `rows` through `classifierOf`, `registerPortableRows` and `portableGuardsOf`, and the generated modules hold data that is read by key at run time. These become code, a `switch` on the kind id as `dispatchNode` has:
-  - `src/portable/index.ts`: `table`, `queryModifiers`, `querySlotModifiers` and `rows`;
-  - `src/portable/project.ts`: `readOnlyTokens`, `meaningFacets` and `readThrough`.
-
-  `portableBuild`, the builders by path, stays. Before it starts, sittir-tooling compares it with sittir-prototype's changes to the query engine, and the two agree on which lands first.
+**The reads without tables,** the third PR, are built on `feat/portable-guards-without-tables`. Each package's `src/portable/` has three more generated files, all switches on the kind id: `paths.ts` (which path a node reads as, where its kind doesn't decide), `is.ts` (the `is.portable` guards and the `kinds.portable` tree) and `query.ts` (`ofType` by path, and the modifier tests). `table`, `rows`, `classifierOf`, `registerPortableRows` and `portableGuardsOf` are gone. `project.ts` reads no table by key any more: what `readOnlyTokens`, `meaningFacets` and `readThrough` held is in functions that switch on the kind id. The read table stays as `.sittir/portable-read-table.json`, a record no package ships and nothing reads at run time. The old interpreter and the generated code gave the same answer to every guard, `ofType`, kind id, text and modifier question over the corpora of the five languages, and importing each package loads fewer bytes and takes less time than before. The counts are in the PR.
 
 **Files:**
 - Modify: `packages/common/src/create-engine.ts` (`api: 'portable'`), the generated descriptor's portable entry
@@ -291,8 +287,8 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
   - `parse(source)` returns `File<G>`, projected whole in the call; `project(node, carried?)` reports kept nodes through `PortableCarried` from `@sittir/types`.
   - Nothing named in the spec's removed rows is exported.
 - [x] **Step 2: Implement.** First (done for python, rust and typescript, above), in every grammar, the count of corpus structures only the interpreter builds is zero, or each remaining path is a row the user has ruled on, as Go's and Java's 152 unclaimed paths are. Then delete the interpreters and move every caller (tools, tests, conformance) to the engine. Remove the Task 4 interpreter comparison, with its rows recorded in the commit.
-- [ ] **Step 3: Three-way verification,** plus the workspace type-check. Commit.
-- [ ] **Step 4: The reads without tables** (above), its own PR.
+- [x] **Step 3: Three-way verification,** plus the workspace type-check. Commit.
+- [x] **Step 4: The reads without tables** (above), its own PR.
 
 ### Task 7: Gates and ratchets
 

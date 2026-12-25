@@ -1,4 +1,4 @@
-import { portablePathHasFacts, portableRowHasFacts } from '@sittir/common/engine';
+import { portablePathHasFacts, portableRowHasFacts } from '../../../bindings/read-entries.ts';
 import { aliasTargets, type VocabularyAlias } from '../../../bindings/vocabulary.ts';
 import type { NamespaceLevel } from '@sittir/model/node-model-portable';
 

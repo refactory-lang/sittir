@@ -93,7 +93,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 			})
 		);
 		for (const line of [
-			"import { rows, queryModifiers, querySlotModifiers, type PortableIs, type PortableKinds } from './portable/index.js';\n",
+			"import { queryPaths, queryModifiers, querySlotModifiers } from './portable/query.js';\n",
+			"import type { PortableIs, PortableKinds } from './portable/index.js';\n",
 			"import { buildBlockComment } from './factories/raw.js';\n",
 			"import { comment } from './factories/coerce.js';\n",
 			'build: (text: string) => buildBlockComment(text as `/*${string}/`, false)',
@@ -102,7 +103,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 			"project: () => import('./portable/project.js').then((m) => m.project)",
 			'readonly map: RustMap;',
 			'readonly build: typeof portableBuild;',
-			'querySlotModifiers\n'
+			'queryPaths,\n\tqueryModifiers,\n\tquerySlotModifiers\n'
 		])
 			expect(text).toContain(line);
 	});
