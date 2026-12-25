@@ -308,7 +308,7 @@ describe('a repeated hoisted group seats as an array of its configs', () => {
 			'export const comparison$seated: Seat<T.Comparison.BuildArgs, ReturnType<typeof F.buildComparison>> = K.comparison$comparators(F.buildComparison, F.buildComparisonComparator);'
 		);
 		expect(wiring).toContain("const comparison: Overlay.Routes<Builders>[\"comparison\"] = $at('comparison$seated');");
-		expect(seatedRows({ nodeMap, generatedIdTables }, 'comparison').buildArgs).toContain('{ comparators: ReadonlyArray<T.ComparisonComparator.BuildArgs[0]');
+		expect(seatedRows({ nodeMap, generatedIdTables }, 'comparison').buildArgs).toContain('{ comparators: NonEmptyArray<(T.ComparisonComparator.BuildArgs[0]');
 	});
 });
 

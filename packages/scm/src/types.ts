@@ -2509,7 +2509,7 @@ export namespace Grouping {
 		config:
 			| ConfigOf<T.Grouping>
 			| (OmitEach<NonNullable<ConfigOf<T.Grouping>>, 'groupingGroups'> & {
-					groupingGroups: ReadonlyArray<
+					groupingGroups: NonEmptyArray<
 						| T.GroupingGroup.BuildArgs[0]
 						| (NonNullable<ConfigOf<T.Grouping>> extends infer Q
 								? Q extends { readonly groupingGroups?: infer E }
@@ -2525,7 +2525,7 @@ export namespace Grouping {
 		config:
 			| T.Grouping.Loose
 			| (OmitEach<NonNullable<T.Grouping.Loose>, 'groupingGroups'> & {
-					groupingGroups: ReadonlyArray<
+					groupingGroups: NonEmptyArray<
 						| T.GroupingGroup.LooseArgs[0]
 						| (NonNullable<T.Grouping.Loose> extends infer Q
 								? Q extends { readonly groupingGroups?: infer E }
@@ -2779,7 +2779,7 @@ export namespace NamedNodeGroupChildren {
 		config:
 			| ConfigOf<T.NamedNodeGroupChildren>
 			| (OmitEach<NonNullable<ConfigOf<T.NamedNodeGroupChildren>>, 'namedNodeExpressions'> & {
-					namedNodeExpressions: ReadonlyArray<
+					namedNodeExpressions: NonEmptyArray<
 						| T.NamedNodeExpressionArm.BuildArgs[0]
 						| (NonNullable<ConfigOf<T.NamedNodeGroupChildren>> extends infer Q
 								? Q extends { readonly namedNodeExpressions?: infer E }
@@ -2795,7 +2795,7 @@ export namespace NamedNodeGroupChildren {
 		config:
 			| T.NamedNodeGroupChildren.Loose
 			| (OmitEach<NonNullable<T.NamedNodeGroupChildren.Loose>, 'namedNodeExpressions'> & {
-					namedNodeExpressions: ReadonlyArray<
+					namedNodeExpressions: NonEmptyArray<
 						| T.NamedNodeExpressionArm.LooseArgs[0]
 						| (NonNullable<T.NamedNodeGroupChildren.Loose> extends infer Q
 								? Q extends { readonly namedNodeExpressions?: infer E }
@@ -2836,7 +2836,7 @@ export namespace NamedNodeGroupAnchoredLast {
 		config:
 			| ConfigOf<T.NamedNodeGroupAnchoredLast>
 			| (OmitEach<NonNullable<ConfigOf<T.NamedNodeGroupAnchoredLast>>, 'namedNodeExpressions'> & {
-					namedNodeExpressions: ReadonlyArray<
+					namedNodeExpressions: readonly (
 						| T.NamedNodeExpressionArm.BuildArgs[0]
 						| (NonNullable<ConfigOf<T.NamedNodeGroupAnchoredLast>> extends infer Q
 								? Q extends { readonly namedNodeExpressions?: infer E }
@@ -2845,14 +2845,14 @@ export namespace NamedNodeGroupAnchoredLast {
 										: never
 									: never
 								: never)
-					>;
+					)[];
 			  })
 	];
 	export type LooseArgs = [
 		config:
 			| T.NamedNodeGroupAnchoredLast.Loose
 			| (OmitEach<NonNullable<T.NamedNodeGroupAnchoredLast.Loose>, 'namedNodeExpressions'> & {
-					namedNodeExpressions: ReadonlyArray<
+					namedNodeExpressions: readonly (
 						| T.NamedNodeExpressionArm.LooseArgs[0]
 						| (NonNullable<T.NamedNodeGroupAnchoredLast.Loose> extends infer Q
 								? Q extends { readonly namedNodeExpressions?: infer E }
@@ -2861,7 +2861,7 @@ export namespace NamedNodeGroupAnchoredLast {
 										: never
 									: never
 								: never)
-					>;
+					)[];
 			  })
 	];
 	export type Kind = TSKindId.NamedNodeGroupAnchoredLast;

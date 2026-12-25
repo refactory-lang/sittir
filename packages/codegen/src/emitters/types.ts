@@ -944,7 +944,8 @@ function hoistedReadType(
 	}
 	const element = spelledReadTypeExpression(last) ?? storageElementType(last);
 	if (isListStorage(slot, nodeMap)) return slotListType(slot, () => element, 'readonly');
-	if (chain.slots.some((link) => isListStorage(link, nodeMap))) return readonlyType(arrayType(element));
+	const list = chain.slots.find((link) => isListStorage(link, nodeMap));
+	if (list !== undefined) return input && hoistedListPresent(chain, slot, input) ? slotListType(list, () => element, 'readonly') : readonlyType(arrayType(element));
 	const isListKind = (kind: string): boolean => {
 		const node = nodeMap.nodes.get(kind);
 		return node !== undefined && storageNodeOf(node) instanceof AssembledList;

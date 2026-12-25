@@ -12462,7 +12462,7 @@ export namespace SourceFile {
 		config?:
 			| Partial<ConfigOf<T.SourceFile>>
 			| (OmitEach<NonNullable<Partial<ConfigOf<T.SourceFile>>>, 'elements'> & {
-					elements: ReadonlyArray<
+					elements: readonly (
 						| T.SourceFileArm1.BuildArgs[0]
 						| (NonNullable<Partial<ConfigOf<T.SourceFile>>> extends infer Q
 								? Q extends { readonly elements?: infer E }
@@ -12471,13 +12471,13 @@ export namespace SourceFile {
 										: never
 									: never
 								: never)
-					>;
+					)[];
 			  })
 			| (OmitEach<
 					NonNullable<
 						| Partial<ConfigOf<T.SourceFile>>
 						| (OmitEach<NonNullable<Partial<ConfigOf<T.SourceFile>>>, 'elements'> & {
-								elements: ReadonlyArray<
+								elements: readonly (
 									| T.SourceFileArm1.BuildArgs[0]
 									| (NonNullable<Partial<ConfigOf<T.SourceFile>>> extends infer Q
 											? Q extends { readonly elements?: infer E }
@@ -12486,17 +12486,17 @@ export namespace SourceFile {
 													: never
 												: never
 											: never)
-								>;
+								)[];
 						  })
 					>,
 					'elements'
 			  > & {
-					elements: ReadonlyArray<
+					elements: readonly (
 						| T.SourceFileArm2.BuildArgs[0]
 						| (NonNullable<
 								| Partial<ConfigOf<T.SourceFile>>
 								| (OmitEach<NonNullable<Partial<ConfigOf<T.SourceFile>>>, 'elements'> & {
-										elements: ReadonlyArray<
+										elements: readonly (
 											| T.SourceFileArm1.BuildArgs[0]
 											| (NonNullable<Partial<ConfigOf<T.SourceFile>>> extends infer Q
 													? Q extends { readonly elements?: infer E }
@@ -12505,7 +12505,7 @@ export namespace SourceFile {
 															: never
 														: never
 													: never)
-										>;
+										)[];
 								  })
 						  > extends infer Q
 								? Q extends { readonly elements?: infer E }
@@ -12514,14 +12514,14 @@ export namespace SourceFile {
 										: never
 									: never
 								: never)
-					>;
+					)[];
 			  })
 	];
 	export type LooseArgs = [
 		config?:
 			| T.SourceFile.Loose
 			| (OmitEach<NonNullable<T.SourceFile.Loose>, 'elements'> & {
-					elements: ReadonlyArray<
+					elements: readonly (
 						| T.SourceFileArm1.LooseArgs[0]
 						| (NonNullable<T.SourceFile.Loose> extends infer Q
 								? Q extends { readonly elements?: infer E }
@@ -12530,13 +12530,13 @@ export namespace SourceFile {
 										: never
 									: never
 								: never)
-					>;
+					)[];
 			  })
 			| (OmitEach<
 					NonNullable<
 						| T.SourceFile.Loose
 						| (OmitEach<NonNullable<T.SourceFile.Loose>, 'elements'> & {
-								elements: ReadonlyArray<
+								elements: readonly (
 									| T.SourceFileArm1.LooseArgs[0]
 									| (NonNullable<T.SourceFile.Loose> extends infer Q
 											? Q extends { readonly elements?: infer E }
@@ -12545,17 +12545,17 @@ export namespace SourceFile {
 													: never
 												: never
 											: never)
-								>;
+								)[];
 						  })
 					>,
 					'elements'
 			  > & {
-					elements: ReadonlyArray<
+					elements: readonly (
 						| T.SourceFileArm2.LooseArgs[0]
 						| (NonNullable<
 								| T.SourceFile.Loose
 								| (OmitEach<NonNullable<T.SourceFile.Loose>, 'elements'> & {
-										elements: ReadonlyArray<
+										elements: readonly (
 											| T.SourceFileArm1.LooseArgs[0]
 											| (NonNullable<T.SourceFile.Loose> extends infer Q
 													? Q extends { readonly elements?: infer E }
@@ -12564,7 +12564,7 @@ export namespace SourceFile {
 															: never
 														: never
 													: never)
-										>;
+										)[];
 								  })
 						  > extends infer Q
 								? Q extends { readonly elements?: infer E }
@@ -12573,7 +12573,7 @@ export namespace SourceFile {
 										: never
 									: never
 								: never)
-					>;
+					)[];
 			  })
 	];
 	export type Kind = TSKindId.SourceFile;

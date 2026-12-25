@@ -34834,7 +34834,7 @@ export namespace QueryExpression {
 		config:
 			| ConfigOf<T.QueryExpression>
 			| (OmitEach<NonNullable<ConfigOf<T.QueryExpression>>, 'queryBodyGroups'> & {
-					queryBodyGroups: ReadonlyArray<
+					queryBodyGroups: readonly (
 						| T.QueryBodyGroup.BuildArgs[0]
 						| (NonNullable<ConfigOf<T.QueryExpression>> extends infer Q
 								? Q extends { readonly queryBodyGroups?: infer E }
@@ -34843,14 +34843,14 @@ export namespace QueryExpression {
 										: never
 									: never
 								: never)
-					>;
+					)[];
 			  })
 	];
 	export type LooseArgs = [
 		config:
 			| T.QueryExpression.Loose
 			| (OmitEach<NonNullable<T.QueryExpression.Loose>, 'queryBodyGroups'> & {
-					queryBodyGroups: ReadonlyArray<
+					queryBodyGroups: readonly (
 						| T.QueryBodyGroup.LooseArgs[0]
 						| (NonNullable<T.QueryExpression.Loose> extends infer Q
 								? Q extends { readonly queryBodyGroups?: infer E }
@@ -34859,7 +34859,7 @@ export namespace QueryExpression {
 										: never
 									: never
 								: never)
-					>;
+					)[];
 			  })
 	];
 	export type Kind = TSKindId.QueryExpression;

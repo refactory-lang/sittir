@@ -4,14 +4,14 @@ import type { PortableMountCall } from '@sittir/model/portable-table';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
-import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
 import { pascalCase } from '../../compiler/model/casing.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
-import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
+import { arrayTypeOf, coercerShadow, slotMinimum, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
 import { quoteKey } from '../../util/identifier-shape.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
-import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, listHasOptions, omitRegistered, rowTuple, valueKindEntry, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
+import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, omitRegistered, rowTuple, valueKindEntry, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
 import { coOptionalBranchOfNode, formArgumentsOf, type FormArguments } from '../../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf, type BuilderForm, type SlotPin } from '../../compiler/model/refine-forms.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindIdRef } from '../kind-discriminant.ts';
@@ -793,7 +793,7 @@ function elementsShape(
 	groupKeys: readonly string[],
 	m: string,
 	spread: boolean,
-	list: { readonly nonEmpty: boolean; readonly options: boolean; readonly optionsRequired: boolean } | undefined,
+	minimum: 0 | 1 | 2,
 	ownerTypeName?: string
 ): SeatShape {
 	if (spread) {
@@ -808,8 +808,10 @@ function elementsShape(
 			spread: true
 		};
 	}
-	const seated = (p: string, c: string): string =>
-		`${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ReadonlyArray<${c}[0] | (NonNullable<${p}> extends infer Q ? (Q extends { readonly ${k}?: infer E } ? (E extends readonly (infer I)[] ? I : never) : never) : never)> })`;
+	const seated = (p: string, c: string): string => {
+		const item = `${c}[0] | (NonNullable<${p}> extends infer Q ? (Q extends { readonly ${k}?: infer E } ? (E extends readonly (infer I)[] ? I : never) : never) : never)`;
+		return `${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ${arrayTypeOf(minimum, `(${item})`, 'readonly')} })`;
+	};
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) => {`,
@@ -905,9 +907,7 @@ function seatEmission(
 					configKeysOf(seat.group),
 					m,
 					forwardedTarget !== undefined || parentStorage instanceof AssembledList || classifyFactoryShape(parent, nodeMap) === 'spread',
-					parentStorage instanceof AssembledList
-						? { nonEmpty: parentStorage.nonEmpty, options: listHasOptions(parentStorage), optionsRequired: separatorRequired(parentStorage) }
-						: undefined,
+					isRequired(seat.slot) ? slotMinimum(seat.slot) : 0,
 					forwardedTarget === undefined ? undefined : parent.typeName
 				);
 	return {
