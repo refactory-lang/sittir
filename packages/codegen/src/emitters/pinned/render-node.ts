@@ -1,26 +1,31 @@
 import type * as Rust from '@sittir/rust';
 import type { NodeRsEmitInput, NodeRsItem, RustArgumentInput, RustAttributeInput, RustDeclarationInput, RustTypeInput, SizeAssertionInput } from '../inputs/render-module.ts';
 import { pinnedGapsOf } from './code.ts';
-import type { PinnedRead, PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
+import type { PinnedPrint, PinnedRead, PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
+import { renderEntriesOf } from './render-entries.ts';
 import { renderFunctionsOf } from './render-functions.ts';
-import { rustKit } from './rust-code.ts';
+import { prepareFunctionOf } from './render-prepare.ts';
+import { renderTraitsOf } from './render-traits.ts';
+import { rustKit, type RustType } from './rust-code.ts';
 
-type Statement = Rust.AttributeItem.Bound | Rust.StructItemBrace.Bound | Rust.EnumItem.Bound | Rust.ConstItem.Bound | Rust.FunctionItem.Bound;
-type Type = string | Rust.Type.Bound;
+type Statement = Extract<Rust.Statement.Bound, { readonly $trivia: unknown }>;
+type Laid = { readonly [K in NodeRsItem['kind']]: (item: Extract<NodeRsItem, { readonly kind: K }>) => readonly Statement[] };
 type Token = Rust.DelimTokenTree.Bound | Rust.StringLiteral.Bound | Rust.IntegerLiteral.Bound | Rust.TSKindId;
 
 const RULE = 'the byte rule in boxed-payloads.ts sizes it';
 
-export function emitNodeRs(builders: PinnedRustBuilders, input: NodeRsEmitInput, pin: string, kinds: PinnedRustKinds, read: PinnedRead): EmitBuilt {
+export function emitNodeRs(builders: PinnedRustBuilders, input: NodeRsEmitInput, pin: string, kinds: PinnedRustKinds, read: PinnedRead, print: PinnedPrint): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { num, str, core, inCore } = rustKit(t);
+	const { num, str, inCore, inRoot } = rustKit(t);
 	const functions = renderFunctionsOf(t, kinds);
+	const traits = renderTraitsOf(t, kinds);
+	const entries = renderEntriesOf(t, kinds);
+	const prepareFunction = prepareFunctionOf(t, kinds);
 	const tree = t.delimTokenTree;
-	const parsed = <T>(text: string): readonly T[] => read(text) as unknown as readonly T[];
 
-	const typeOf = ({ path, name, args }: RustTypeInput): Type => {
-		const named = path === undefined ? name : path.length === 1 ? t.qualifiedIdentifier({ qualifier: core, name }) : inCore(path[1], name);
+	const typeOf = ({ path, name, args }: RustTypeInput): RustType => {
+		const named = path === undefined ? name : path.length === 1 ? inRoot(name) : inCore(path[1], name);
 		const [first, ...rest] = args.map((arg) => (arg === true ? kinds.TrueKeyword : typeOf(arg)));
 		return first === undefined ? named : t.genericType({ type: named, typeArguments: [first, ...rest] });
 	};
@@ -100,27 +105,48 @@ export function emitNodeRs(builders: PinnedRustBuilders, input: NodeRsEmitInput,
 		];
 	};
 
-	const statementsOf = (item: NodeRsItem): readonly Statement[] => {
-		switch (item.kind) {
-			case 'text':
-				return parsed(item.text);
-			case 'declaration':
-				return declaration(item);
-			case 'size':
-				return size(item);
-			case 'render':
-				return [functions.render(item)];
-			case 'renderLeaf':
-				return [functions.leaf(item)];
-			case 'renderFixed':
-				return [functions.fixed(item)];
-		}
+	const spaced = (statement: Statement): Statement => statement.$trivia.leading('\n\n', ...statement.$trivia.leading());
+	const apart = ([first, ...rest]: readonly Statement[]): readonly Statement[] => [first!, ...rest.map(spaced)];
+	const recordsCodec = (items: readonly NodeRsItem[]): readonly Statement[] =>
+		read(`::sittir_core::records_codec! {\n${print(t.sourceFile({ statements: laid(items) }))}}`) as unknown as readonly Statement[];
+	const grammarNodes = (trivia: string, nodes: readonly string[]): Statement =>
+		t.expressionStatement.withSemi(
+			t.macroInvocation({ callee: inRoot('grammar_nodes'), arguments: tree.paren(word(trivia), kinds.Semi, ...separated(kinds.Comma, nodes.map((name) => [word(name)]))) })
+		);
+
+	const written: Laid = {
+		head: ({ grammar }) => entries.head(grammar),
+		declaration,
+		alias: ({ name, type }) => [t.typeItem({ visibilityModifier: 'pub', name, value: typeOf(type) })],
+		kindOf: (item) => [traits.kindOf(item)],
+		renderImpl: (item) => [traits.render(item)],
+		choiceFunction: (item) => [traits.choice(item)],
+		delimiterToken: (item) => [traits.delimiterToken(item)],
+		renderRecord: (item) => apart(entries.records(item)),
+		recordsCodec: ({ items }) => recordsCodec(items),
+		prepareImpl: (item) => [traits.prepare(item)],
+		prepareFunction: (item) => [prepareFunction(item)],
+		seatTarget: (item) => [traits.seatTarget(item)],
+		edged: (item) => [traits.edged(item)],
+		setFacet: (item) => [traits.setFacet(item)],
+		fromTriviaText: (item) => [traits.fromTriviaText(item)],
+		triviaSeam: (item) => [traits.triviaSeam(item)],
+		render: (item) => [functions.render(item)],
+		renderLeaf: (item) => [functions.leaf(item)],
+		renderFixed: (item) => [functions.fixed(item)],
+		wordMatcher: (item) => [entries.wordMatcher(item)],
+		dispatch: () => apart(entries.dispatch()),
+		nodeParts: (item) => apart(entries.parts(item)),
+		grammarNodes: ({ trivia, nodes }) => [grammarNodes(trivia, nodes)],
+		size
 	};
-	const statements = input.items.flatMap((item, at) => {
-		const [first, ...rest] = statementsOf(item);
-		if (first === undefined) return [];
-		const joined = at === 0 || (item.kind === 'size' && input.items[at - 1]!.kind === 'size');
-		return [joined ? first : first.$trivia.leading('\n\n', ...first.$trivia.leading()), ...rest];
-	});
-	return { root: t.sourceFile({ statements }), diagnostics: [] };
+	const statementsOf = <K extends NodeRsItem['kind']>(item: Extract<NodeRsItem, { readonly kind: K }>) => (written[item.kind as K] as Laid[K])(item);
+	const laid = (items: readonly NodeRsItem[]): readonly Statement[] =>
+		items.flatMap((item, at) => {
+			const [first, ...rest] = statementsOf(item);
+			if (first === undefined) return [];
+			const joined = at === 0 || (item.kind === 'size' && items[at - 1]!.kind === 'size');
+			return [joined ? first : spaced(first), ...rest];
+		});
+	return { root: t.sourceFile({ statements: laid(input.items) }), diagnostics: [] };
 }

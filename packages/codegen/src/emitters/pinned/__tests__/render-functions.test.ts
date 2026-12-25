@@ -61,8 +61,8 @@ const body: readonly RenderStatementInput[] = [
 const items: readonly NodeRsItem[] = [
 	{ kind: 'render', name: 'render_x', fields: 'XFields', views, body },
 	{ kind: 'render', name: 'render_y', fields: 'YFields', views: [], body: [] },
-	{ kind: 'renderLeaf', name: 'render_word', writes: 'text', fields: 'WordFields', kindId: 12 },
-	{ kind: 'renderLeaf', name: 'render_flag', writes: 'choice', type: 'FlagEnum' },
+	{ kind: 'renderLeaf', name: 'render_word', fields: 'WordFields', kindId: 12 },
+	{ kind: 'renderLeaf', name: 'render_plain', fields: 'PlainFields' },
 	{ kind: 'renderFixed', name: 'render_pass', own: { kindId: 153 }, role: 'Owner', body: [{ tag: 'text', text: 'pass' }] },
 	{ kind: 'renderFixed', name: 'render_bare', role: 'Token', body: [TIGHT, { tag: 'text', text: '\\' }] },
 	{ kind: 'renderFixed', name: 'render_indent', own: { kindId: 7, depth: true }, role: 'Owner', body: [{ tag: 'indent' }, { tag: 'seam', kinds: { bits: 120 } }] }
@@ -101,7 +101,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render functions through t
 				`leading:::sittir_core::view::Leading::No,trailing:::sittir_core::view::Trailing::No,head:Some(options::SITE_HEAD),tail:Some(options::SITE_TAIL),` +
 				`units:::sittir_core::layout::BodyLayout::list_units(node.layout(),"_items"),join:::sittir_core::render::JoinArm::BOTH`
 		);
-		expect(bodyOf('render_x')).toContain('letnone=ListView{items:NO_ITEMS,');
+		expect(bodyOf('render_x')).toContain('letnone=ListView{items:::sittir_core::view::NO_ITEMS,');
 		expect(bodyOf('render_x')).toMatch(/letnone=[^;]*units:None,/);
 	});
 
@@ -145,9 +145,9 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render functions through t
 		);
 	});
 
-	it('writes a leaf from its text or its choice', () => {
+	it('writes a leaf\'s text, after its kind when it has edges to read', () => {
 		expect(bodyOf('render_word')).toBe(`fnrender_word<N:WordFields+?Sized>(t:&N,w:${sink})${result}{w.leaf_kind(::sittir_core::types::KindId(12));w.text(t.text())}`);
-		expect(bodyOf('render_flag')).toBe(`fnrender_flag(t:&FlagEnum,w:${sink})${result}{t.render(w)}`);
+		expect(bodyOf('render_plain')).toBe(`fnrender_plain<N:PlainFields+?Sized>(t:&N,w:${sink})${result}{w.text(t.text())}`);
 	});
 
 	it('writes a fixed literal under its own layout, and ends a body without text in an explicit result', () => {

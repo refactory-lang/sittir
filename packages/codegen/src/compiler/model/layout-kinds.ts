@@ -186,15 +186,11 @@ export type LayoutKindsRef = { readonly member: LayoutKindsMember } | { readonly
 
 export const rustLayoutKinds = (ref: LayoutKindsRef): string => `${LAYOUT_KINDS_PATH}::${'member' in ref ? ref.member : `from_bits(${ref.bits})`}`;
 
-export const TIGHT_KINDS = rustLayoutKinds({ member: 'TIGHT' });
-
 export function layoutKindsRefOfText(text: string): LayoutKindsRef {
 	const breaks = [...text].filter((c) => c === '\n').length;
 	if (breaks === 0) return { member: text === '' ? 'TIGHT' : text.includes('\t') ? 'TAB' : 'SPACE' };
 	return { member: breaks === 1 ? 'NEWLINE' : breaks === 2 ? 'BLANKLINE' : 'DOUBLE_BLANKLINE' };
 }
-
-export const layoutKindsOfText = (text: string): string => rustLayoutKinds(layoutKindsRefOfText(text));
 
 export function breakingKindsRefOfText(text: string): LayoutKindsRef {
 	const breaks = Math.min(3, Math.max(1, [...text].filter((c) => c === '\n').length));
