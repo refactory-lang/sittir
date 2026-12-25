@@ -936,7 +936,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['modifier', 1, undefined, '_modifier'],
 		['content', 2, undefined, '_content']
 	],
-	615: [['arguments', 0, undefined, '_arguments']]
+	616: [['arguments', 0, undefined, '_arguments']]
 });
 
 export const structure: StructureTable = Object.freeze({
@@ -3123,7 +3123,7 @@ export const structure: StructureTable = Object.freeze({
 				'_left',
 				'AssignmentExpression.left',
 				'a built Expression / BinaryExpression / ElementBindingExpression',
-				[399, 404, 615]
+				[399, 404, 616]
 			],
 			['_right', 'AssignmentExpression.right', 'a built Expression', [399]]
 		],
@@ -3390,7 +3390,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'ConditionalAccessExpression.content',
 				'a built MemberBindingExpression / ElementBindingExpression',
-				[445, 615]
+				[445, 616]
 			]
 		],
 		config: ['condition', 'content']
@@ -5167,7 +5167,7 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [['whenClause', 'SwitchSectionCase.whenClause', 'a built WhenClause', [399, 433]]],
 		config: ['pattern', 'whenClause']
 	},
-	615: {
+	616: {
 		kind: 'element_binding_expression',
 		required: [['_arguments', 'arguments']],
 		single: [['_arguments', 'ElementBindingExpression.arguments']],

@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "b434fc5211985517a1ce0910878d8a340efc50c3c7f57fa6d65b24cf51ada4cc",
-		"wasm": "32449f4bb1d387be4863c25f3c1a08116bdebb04063a77501ae8f91f3386c702"
+		"source": "c13ca813472ace3e8771f00a0fe9e836550c39d94c92cf6bf946476c5e3ad5df",
+		"wasm": "167cc6c0acd09202aa19aa7d16469635368ae4ea1faa818d58b2a5b065a5e388"
 	},
-	"inputs": "82138ad0207e23003101aa993057c33a111bdeca625c0e0b71f325973be1a42d",
+	"inputs": "2f285a184e81a7a1e9d0d535c7450cd03f599c477978e2d1f2c772fbc71203c9",
 	"seams": [
 		{"seam":"__for_statement_conditions_optional1:members.0","next":"proven"},
 		{"seam":"__for_statement_conditions_optional1:members.1/content/members.1","next":"proven"},
@@ -347,7 +347,7 @@
 		"with_initializers"
 	],
 	"blocked": [
-		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2435,2475,2491,2492,2493,2556,2557,2580,2679,2750,2758,2783,2792,2794,2826,2827,2894,2905,2967,3101,3102,3103,3140,4104,4276,4304,4307,4309,4321,4322,4547,4816,4823,4825,4852],"reasons":["the tight text does not parse as built"]}
+		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2435,2474,2493,2496,2497,2556,2557,2580,2681,2754,2761,2774,2783,2794,2826,2827,2895,2902,2967,3101,3102,3103,3140,4108,4285,4304,4306,4307,4309,4317,4571,4820,4826,4827,4885],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"character_literal:members.1/members.0","previous":"'","next":"0","witness":"corpus","reason":"the space lexes into the next token"},

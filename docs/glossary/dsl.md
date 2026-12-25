@@ -4748,7 +4748,15 @@ of `mintStructuredChoiceArm`; either declines on a match. A pattern covering
 only part of the body declines nothing, and the pattern is replaced inside the
 minted group.
 
+### `packages/codegen/src/dsl/enrich.ts::rulesHeldByFields`
+
+The hidden rules that some reference holds under a field, directly or through another hidden rule. tree-sitter gives a child the label nearest to it, so a label that enrichment puts on a node inside such a rule takes the node out of the field. C#'s `for` has the field `update` around its whole list of updates: once the list is hoisted into a hidden rule and its items get a label of their own, only the first one still reads as `update`. So the passes that name nodes leave these rules alone, as they stop at a field within one rule. An optional keyword keeps its label there, because it is a fact beside the nodes and none of them. A visible or aliased rule is a node of its own, and what it holds is not the field's.
+
+`enrich` asks twice: about the rules as written, and again after the hoists, which move what a field holds into new hidden rules.
+
 ### `packages/codegen/src/dsl/enrich.ts::applyFieldWrapPasses`
+
+For a rule that a field holds (`rulesHeldByFields`), only the keyword pass runs.
 
 #### body
 
