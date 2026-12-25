@@ -193,14 +193,16 @@ pub enum PlanSpec {
     Or { of: Vec<PlanSpec> },
 }
 
-/// Which of the nodes a child step's slot holds it tests: the first, the
-/// last, or the one node when the slot holds exactly one.
+/// Which of the nodes and units a child step's slot holds it tests: the
+/// first, the last, every one after the first, or the one value when the slot
+/// holds exactly one.
 #[derive(serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum Anchor {
     First,
     Last,
     Only,
+    Rest,
 }
 
 /// A [`PlanSpec`] with its patterns compiled.
@@ -247,14 +249,14 @@ struct Hit<'s> {
 }
 
 impl Plan {
-    /// Compile a recorded plan. A pattern the `regex` crate cannot compile (a
+    /// Compile a recorded plan. A pattern with no native equal (a
     /// back-reference, a look-around) is refused, never matched differently.
     pub fn compile(spec: PlanSpec) -> Result<Plan, String> {
         Ok(match spec {
             PlanSpec::Eq { slots, text } => Plan::Eq { slots, text },
             PlanSpec::Match { slots, pattern } => Plan::Match {
                 slots,
-                pattern: regex::bytes::Regex::new(&pattern).map_err(|e| e.to_string())?,
+                pattern: crate::pattern::compile(&pattern)?,
             },
             PlanSpec::Present { slots } => Plan::Present { slots },
             PlanSpec::Count { slots, min } => Plan::Count { slots, min },
@@ -274,15 +276,17 @@ impl Plan {
         })
     }
 
-    /// Whether the node `at`, found through `nodes`, satisfies the
-    /// condition: a comparison holds when some value its slot holds has the
-    /// text or matches, a presence leaf when the slot holds a value, a count
-    /// leaf when it holds at least `min` values, a delimiter leaf when the
-    /// read stamps one of its delimiters on the node, an `is` leaf when a
-    /// node the slot holds (or the node itself) has one of the types, and a
-    /// child step when its condition holds on one of the slot's nodes its
-    /// anchor keeps.
-    pub fn holds(&self, nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>) -> bool {
+    /// Whether the node `at`, found through `nodes` and read as `kind`,
+    /// satisfies the condition: a comparison holds when some value its slot
+    /// holds has the text or matches, a presence leaf when the slot holds a
+    /// value, a count leaf when it holds at least `min` values, a delimiter
+    /// leaf when the read stamps one of its delimiters on the node, an `is`
+    /// leaf when a node or unit the slot holds (or the node itself) has one of
+    /// the types, and a child step when its condition holds on one of the
+    /// slot's nodes and units its anchor keeps. The kind of a node its
+    /// holder's read stores as a unit is that unit's id, which its coordinate
+    /// doesn't carry.
+    pub fn holds(&self, nodes: &mut dyn Nodes<'_>, at: &Kid, kind: crate::types::KindId, ctx: &QueryCtx<'_>) -> bool {
         match self {
             Plan::Eq { slots, text } => any_hit(nodes, at, ctx, slots, |hit| hit.text == text.as_bytes()),
             Plan::Match { slots, pattern } => any_hit(nodes, at, ctx, slots, |hit| pattern.is_match(hit.text)),
@@ -293,28 +297,29 @@ impl Plan {
             }
             Plan::Delimiter(delimiter) => (ctx.delimiter)(nodes, at).is_some_and(|stamped| stamped.has(*delimiter)),
             Plan::Is { subject: Subject::Slots(slots), types } => any_hit(nodes, at, ctx, slots, |hit| hit.node.is_some_and(|(_, kind)| types.contains(&kind))),
-            Plan::Is { subject: Subject::Own, types } => types.contains(&(ctx.stamp)(at)),
+            Plan::Is { subject: Subject::Own, types } => types.contains(&kind),
             Plan::Child { slots, anchor, of } => {
                 let mut held = Vec::new();
-                if !slot_hits(nodes, at, ctx, slots, &mut |hit| held.extend(hit.node.map(|(index, _)| index))) {
+                if !slot_hits(nodes, at, ctx, slots, &mut |hit| held.extend(hit.node)) {
                     return false;
                 }
                 let tested = match anchor {
                     None => &held[..],
                     Some(Anchor::First) => &held[..held.len().min(1)],
                     Some(Anchor::Last) => &held[held.len().saturating_sub(1)..],
+                    Some(Anchor::Rest) => &held[held.len().min(1)..],
                     Some(Anchor::Only) if held.len() == 1 => &held[..],
                     Some(Anchor::Only) => &[],
                 };
-                let found = tested.iter().any(|&index| {
+                let found = tested.iter().any(|&(index, kind)| {
                     let held = nodes.kid(index);
-                    of.holds(nodes, &held, ctx)
+                    of.holds(nodes, &held, kind, ctx)
                 });
                 found
             }
-            Plan::Not(of) => !of.holds(nodes, at, ctx),
-            Plan::And(of) => of.iter().all(|p| p.holds(nodes, at, ctx)),
-            Plan::Or(of) => of.iter().any(|p| p.holds(nodes, at, ctx)),
+            Plan::Not(of) => !of.holds(nodes, at, kind, ctx),
+            Plan::And(of) => of.iter().all(|p| p.holds(nodes, at, kind, ctx)),
+            Plan::Or(of) => of.iter().any(|p| p.holds(nodes, at, kind, ctx)),
         }
     }
 }
@@ -471,7 +476,7 @@ mod tests {
         for index in (0..crate::read::descendant_count(&tree.root_node())).map(crate::types::NodeIndex::new) {
             let at = nodes.kid(index);
             if crate::read::kind_name(language(), at.display) == Some(kind) {
-                out.push(plan.holds(&mut nodes, &at, &ctx));
+                out.push(plan.holds(&mut nodes, &at, stamp(&at), &ctx));
             }
         }
         out
@@ -512,6 +517,18 @@ mod tests {
         assert_eq!(eval(&plan(&receiver), source, "function_item"), [false, true]);
         let named = format!(r#"{{"op":"is","types":[{}],{}}}"#, id("identifier"), slots(&[("function_item", 0)]));
         assert_eq!(eval(&plan(&named), source, "function_item"), [true, true]);
+    }
+
+    #[test]
+    fn a_child_step_tests_a_unit_as_the_id_the_read_stores_for_it() {
+        let typed = |own: KindId| {
+            let of = format!(r#"{{"op":"is","self":true,"types":[{own}]}}"#);
+            plan(&format!(r#"{{"op":"child",{},"of":{of}}}"#, slots(&[("parameter", 1)])))
+        };
+        let source = "fn f(a: u8, b: T) {}";
+        assert_eq!(eval(&typed(member()), source, "parameter"), [true, false]);
+        assert_eq!(eval(&typed(id("primitive_type")), source, "parameter"), [false, false], "the parser's kind for a unit is not the id the read stores");
+        assert_eq!(eval(&typed(id("type_identifier")), source, "parameter"), [false, true]);
     }
 
     #[test]
@@ -562,6 +579,17 @@ mod tests {
         assert_eq!(eval(&typed("first", "u8"), source, "parameters"), [true, true]);
         assert_eq!(eval(&typed("first", "i32"), source, "parameters"), [false, false]);
         assert_eq!(eval(&typed("last", "i32"), source, "parameters"), [false, true]);
+    }
+
+    #[test]
+    fn a_rest_anchor_skips_the_first_node_the_slot_holds() {
+        let source = "fn none() {}\nfn one(a: u8) {}\nfn two(a: u8, b: i32) {}\nfn three(a: u8, b: i32, c: f32) {}\n";
+        let rest = |of: &str| plan(&format!(r#"{{"op":"child",{},"anchor":"rest","of":{of}}}"#, slots(&[("parameters", 0)])));
+        let typed = |text: &str| rest(&format!(r#"{{"op":"eq",{},"text":"{text}"}}"#, slots(&[("parameter", 1)])));
+        assert_eq!(eval(&rest(r#"{"op":"and","of":[]}"#), source, "parameters"), [false, false, true, true], "it reaches nothing past no node or one");
+        assert_eq!(eval(&typed("u8"), source, "parameters"), [false; 4], "a first node that matches is not tested");
+        assert_eq!(eval(&typed("i32"), source, "parameters"), [false, false, true, true]);
+        assert_eq!(eval(&typed("f32"), source, "parameters"), [false, false, false, true], "every node past the first is tested");
     }
 
     #[test]
