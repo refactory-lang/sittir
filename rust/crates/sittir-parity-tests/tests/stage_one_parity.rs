@@ -237,6 +237,40 @@ fn an_edge_under_a_kind_gated_arm_reads_the_arm_the_cell_s_kind_picks() {
     );
 }
 
+/// A display kind's edges read from its record as its tree gives them, and
+/// a chain that differs places through its stamped kind's arms what the
+/// tree's places: Rust's method declarations with and without a body, in a
+/// trait and in an impl, Python's method declaration, bare and decorated,
+/// and Go's type constraint.
+#[test]
+fn a_display_kind_s_edges_read_as_its_tree_gives_them() {
+    fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[&str], displays: &[KindId]) {
+        let sources: Vec<String> = sources.iter().map(|source| (*source).to_owned()).collect();
+        let chains = edge_chains::<G, N>(name, grammar, options, &sources);
+        let listed: Vec<_> = chains.listed.iter().chain(&chains.reordered).filter(|chain| displays.contains(&chain.in_source[0].stamp)).collect();
+        assert!(listed.is_empty(), "{name}: a display kind's edge ends elsewhere than its tree's: {listed:#?}");
+        for display in displays {
+            assert!(chains.compared.iter().any(|level| level.stamp == *display), "{name}: an edge of {display:?} compared");
+        }
+    }
+    use sittir_rust::render::kind_ids as rust;
+    check::<_, sittir_rust::render::AnyNode>(
+        "rust",
+        sittir_rust::RustGrammar,
+        sittir_rust::render::options::defaults,
+        &["trait T { fn m(&self); pub fn n(&self) {} }\nimpl S { async fn o(&self) {} }\n"],
+        &[rust::_METHOD_DECLARATION, rust::_SIGNATURE_METHOD_DECLARATION],
+    );
+    check::<_, sittir_python::render::AnyNode>(
+        "python",
+        sittir_python::PythonGrammar,
+        sittir_python::render::options::defaults,
+        &["class C:\n    def m(self):\n        pass\n\n    @property\n    def n(self):\n        pass\n"],
+        &[sittir_python::render::kind_ids::_METHOD_DECLARATION],
+    );
+    check::<_, sittir_go::render::AnyNode>("go", sittir_go::GoGrammar, sittir_go::render::options::defaults, &["package p\n\nfunc f[T int | ~string, U any]() {}\n"], &[sittir_go::render::kind_ids::_TYPE_CONSTRAINT]);
+}
+
 #[test]
 fn an_edge_chain_at_a_root_after_leading_whitespace_is_read_from_the_whole_source() {
     use sittir_core::engine::Backing as _;

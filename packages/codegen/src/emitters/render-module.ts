@@ -1010,6 +1010,7 @@ function boundaryTableFor(
 	return boundaryTableOf({
 		templates,
 		members,
+		displays: new Map([...nodeMap.nodes.values()].flatMap((node) => (node.modelType === 'alias' && node.kindId !== undefined ? [[node.kind, node.storageNode.kind] as const] : []))),
 		kindOf: (kind) => {
 			const found = known.get(kind) ?? { id: nodeMap.nodes.get(kind)?.kindId ?? facts.idByKind.get(kind), hidden: isSurfaceHiddenIn(kind, nodeMap) };
 			known.set(kind, found);

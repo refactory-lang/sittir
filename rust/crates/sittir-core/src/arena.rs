@@ -70,7 +70,9 @@ pub use prep::{own_seat, prepare_root, record_snapshot_edge, seat_through, view_
 pub use prepared::{PrepPlace, Prepared, PreparedNode, PreparedSlot};
 pub use view::{built_leaf_place, checked_record, held_changed, leaf_place, place_of, record_of, row_of, source_root, ParsedRow, RecordCtx, RecordItems, RecordLayout, RecordSlot, RecordView, VerbatimRecord};
 pub use write::{LayoutField, Link, Linked, RecordSink, WriteCell, captured_cell, coordinate_cell, leaf_cell, write_list, write_record, write_slot};
-pub use run_nodes::{slot_into, slots_into, NodeSite, RunNodes, RunTable, SlotNode, SIDES_KEPT};
+pub use run_nodes::{slot_into, slots_into, NodeSite, RunNodes, RunTable, SlotHit, SlotNode, SIDES_KEPT};
+#[cfg(any(test, feature = "read-counts"))]
+pub use run_nodes::slot_values_into;
 pub use text_ref::TextRef;
 pub use side::{read_breaks, read_entry_starts, read_source, replaced_list_of_read, read_spans, replaced_list, Replaced, RowFields, SideRecord, SideSlot, Sides};
 

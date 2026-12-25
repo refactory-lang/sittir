@@ -155,9 +155,6 @@ pub struct Hydration<'a> {
     /// Where the walk keeps the read's root's starts (`SideRecord::starts`),
     /// in the order it placed each side and set each item apart.
     starts: Option<Vec<u32>>,
-    /// The grammar's named kinds (`EngineGrammar::named_kind`), by which a
-    /// leaf's slot shows its named flag (`CellShape::shows_named`).
-    named_kind: fn(KindId) -> bool,
     /// The grammar's whitespace table (`EngineGrammar::WHITESPACE`), by which
     /// a token's text goes on after the line break it ends in
     /// (`Kid::breaks_inside_text`).
@@ -211,9 +208,9 @@ struct Beside {
     /// Whether it is at the top of its holder's run: met with no row open.
     top: bool,
     /// Whether a leaf cell of its holder states every fact its row holds:
-    /// its `TextRef` the row's kind, its slot the row's field and named flag
-    /// (`CellShape::shows_named`), the source whether it abuts the next
-    /// token (`NodeFacts::abuts_next_in`), and the row no alias.
+    /// its `TextRef` the row's kind, its slot the row's field, the source
+    /// whether it abuts the next token (`NodeFacts::abuts_next_in`), and the
+    /// row named, as every leaf a slot holds is, and no alias.
     stated: bool,
     /// Whether a cell of its holder states it in its place, so the written
     /// run holds no entry of it: the record the cell names, or the row of a
@@ -432,17 +429,16 @@ impl OpenRun {
     /// `facts`, so its side record keeps none: a record its walk was handed
     /// the slot of (`cell`), under no extra or `ERROR`, of the kind its
     /// facts name, `kind`, with no alias, no extra, `MISSING` or abutting
-    /// token and holding no error, its field its slot's and its named flag
-    /// its kind's (`EngineGrammar::named_kind`), so that a record met with
-    /// no slot in hand states it too.
-    fn states(&self, facts: NodeFacts, kind: KindId, held_by_error: bool, named_kind: fn(KindId) -> bool) -> bool {
+    /// token and holding no error, its field its slot's, and named, as every
+    /// record a slot holds is.
+    fn states(&self, facts: NodeFacts, kind: KindId, held_by_error: bool) -> bool {
         self.cell.is_some_and(|cell| {
             !(self.within || held_by_error)
                 && facts.alias.is_none()
                 && !(facts.extra || facts.missing || facts.holds_error || facts.abuts_next)
                 && facts.kind == kind
                 && facts.field == cell.field
-                && facts.named == named_kind(kind)
+                && facts.named
         })
     }
 
@@ -944,7 +940,7 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto, whitespace: &'static crate::render::WhitespaceTable) -> Self {
-        Self { tree, whitespace, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, starts: None, named_kind: |_| false, slot: None }
+        Self { tree, whitespace, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, starts: None, slot: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -1079,7 +1075,7 @@ impl<'a> Hydration<'a> {
     /// and its slot's shape, whether the cell states that row
     /// (`Beside::stated`).
     fn describe(&mut self, draft: Draft, row: NodeIndex, site: CellSite, leaf: Option<(KindId, CellShape)>) -> Result<(), ArenaError> {
-        let (text, named_kind, whitespace) = (self.text, self.named_kind, self.whitespace);
+        let (text, whitespace) = (self.text, self.whitespace);
         let outside = ArenaError::Malformed { what: "cell row outside its holder's run", word: row.0 };
         let open = self.runs[..self.open].iter_mut().rfind(|open| open.at == draft.at).ok_or(outside.clone())?;
         if open.index == Some(row) {
@@ -1090,7 +1086,7 @@ impl<'a> Hydration<'a> {
         if let RunEntry::Row { site: described, facts, span, .. } = &mut open.entries[entry] {
             *described = Some(site);
             if let Some((kind, cell)) = leaf {
-                let stated = facts.alias.is_none() && facts.kind == kind && facts.field == cell.field && facts.named == cell.shows_named(kind, named_kind) && facts.abuts_next == NodeFacts::abuts_next_in(text, *span, kind, whitespace);
+                let stated = facts.alias.is_none() && facts.kind == kind && facts.field == cell.field && facts.named && facts.abuts_next == NodeFacts::abuts_next_in(text, *span, kind, whitespace);
                 open.beside[entry].stated = stated;
                 open.stated |= stated;
             }
@@ -1423,7 +1419,7 @@ impl<'a> Hydration<'a> {
                 }
                 let starts = (!starts.is_empty()).then_some(starts);
                 let entries = run.written_run();
-                let node = run.facts.filter(|&facts| !run.states(facts, kind, held_by_error, self.named_kind));
+                let node = run.facts.filter(|&facts| !run.states(facts, kind, held_by_error));
                 let record = SideRecord { at, parent, held_by_error, node, flanks, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, starts, ..side };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
@@ -1700,8 +1696,7 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 /// `into` in one walk, each naming the read's own side record `read` and
 /// stamped with its depth move, by the depth members of
 /// `kinds`, each run holding the slot content and trivia its cells cannot
-/// state, a leaf's named flag shown by the grammar's named kinds,
-/// `named_kind`, and where a token's text goes on after its line break by its
+/// state, and where a token's text goes on after its line break by its
 /// table, `whitespace`: the root's record, `None` when it has none. Each extra and
 /// `ERROR` it places goes to `placed`, and where each list item the source
 /// sets apart is kept to `apart`.
@@ -1710,10 +1705,10 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 ///
 /// What the hydration refuses; what it wrote before stays written.
 #[allow(clippy::too_many_arguments, reason = "the walk's inputs and the two lists it hands back")]
-pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, named_kind: fn(KindId) -> bool, whitespace: &'static crate::render::WhitespaceTable, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>, room: &mut HydrationRoom) -> Result<Option<Address>, HydrateError> {
+pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, whitespace: &'static crate::render::WhitespaceTable, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>, room: &mut HydrationRoom) -> Result<Option<Address>, HydrateError> {
     crate::read::goto(cursor, NodeIndex::ROOT);
     let places = kinds.named_extras || cursor.node().has_error();
-    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, starts: Some(Vec::new()), named_kind, runs: std::mem::take(&mut room.runs), ..Hydration::new(into, whitespace) };
+    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, starts: Some(Vec::new()), runs: std::mem::take(&mut room.runs), ..Hydration::new(into, whitespace) };
     records.meet(cursor)?;
     ctx.begin_read();
     ctx.at = None;

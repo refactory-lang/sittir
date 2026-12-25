@@ -553,6 +553,24 @@ pub fn same_nodes<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine:
         .collect()
 }
 
+/// Each node `records` lists beside the same node of `tree`, by their
+/// indices, as `same_nodes` matches them, leaving out a node `tree` holds
+/// none for.
+#[must_use]
+pub fn tree_nodes<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine::Backing<G>>(tree: &sittir_core::engine::ParsedTree<G>, records: &B) -> std::collections::HashMap<sittir_core::types::NodeIndex, sittir_core::types::NodeIndex> {
+    let ctx = tree.read_ctx();
+    let of_tree = read_kids::<G, _>(tree);
+    let mut from = 0;
+    read_kids::<G, _>(records)
+        .into_iter()
+        .filter_map(|kid| {
+            let at = if kid.index == sittir_core::types::NodeIndex::ROOT { Some(0) } else { of_tree[from..].iter().position(|other| (other.grammar, ctx.stamped_kind(other.grammar, other.display), other.start, other.end) == (kid.grammar, kid.display, kid.start, kid.end)).map(|at| from + at) }?;
+            from = at + 1;
+            Some((kid.index, of_tree[at].index))
+        })
+        .collect()
+}
+
 /// An edge chain a read's records give otherwise than the position walk of
 /// the tree they were read from: the source, the side, and both chains.
 #[cfg(feature = "arena")]
@@ -613,7 +631,7 @@ fn placed(options: &sittir_core::options::ResolvedOptions, table: &sittir_core::
         pairs.reverse();
     }
     for pair in pairs {
-        let Some(arms) = [pair[0].stamp, pair[0].grammar].into_iter().find_map(|kind| options.boundary_arms(kind, side)) else { continue };
+        let Some(arms) = options.boundary_arms(pair[0].stamp, side) else { continue };
         out.extend(ResolvedOptions::boundary_marks(arms, pair[1].stamp, pair[1].field).iter().filter(|mark| match **mark {
             BoundaryMark::Site(site) | BoundaryMark::Flank(site) => ![table.indent, table.dedent].contains(&options.site_arm(site).arm),
             BoundaryMark::Seam(_) => true,

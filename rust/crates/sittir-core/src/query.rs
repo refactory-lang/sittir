@@ -428,6 +428,17 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
     }
 }
 
+/// Visits each value the slot holds on the node `at`, found through
+/// `nodes`, as `slot_hits` visits them: the node that spells it, by its
+/// descendant index and kind, none for a group of a token's text, and its
+/// bytes. `false` where `slot_hits` answers that the node holds nothing
+/// there.
+#[cfg(any(test, feature = "read-counts"))]
+#[must_use]
+pub fn slot_values(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Slots, visit: &mut impl FnMut(Option<(crate::types::NodeIndex, crate::types::KindId)>, &[u8])) -> bool {
+    slot_hits(nodes, at, ctx, slots, &mut |hit| visit(hit.node, hit.text))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

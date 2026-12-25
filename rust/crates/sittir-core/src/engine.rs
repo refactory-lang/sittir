@@ -3471,7 +3471,7 @@ impl<G: EngineGrammar> Engine<G> {
             root
         } else {
             let (mut placed, mut apart) = (Vec::new(), Vec::new());
-            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::named_kind, G::WHITESPACE, &mut writer, &mut placed, &mut apart, &mut self.room) {
+            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::WHITESPACE, &mut writer, &mut placed, &mut apart, &mut self.room) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };

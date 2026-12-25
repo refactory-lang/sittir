@@ -3,7 +3,7 @@
 //! row keeps every row, as an extra and an `ERROR` and every record under one
 //! do. In any other record a
 //! leaf a cell names has no row: its kind and span are its `TextRef`'s, its
-//! field and named flag its slot's, and whether it abuts the next token its
+//! field its slot's, it is named, and whether it abuts the next token is its
 //! span's in the source (`NodeFacts::abuts_next_in`), except where those
 //! differ from the leaf's facts, as an aliased leaf's grammar kind, which its
 //! `TextRef` does not hold. What the navigation readers answer is
@@ -73,7 +73,7 @@ fn rows_against_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: 
             for (facts, span, site) in rows {
                 let Some(cell) = site.and_then(|site| shape.cells.iter().find(|cell| cell.word == site.word)) else { continue };
                 let stamped = facts.stamped_kind();
-                if facts.alias.is_none() && facts.field == cell.field && facts.named == cell.shows_named(stamped, G::named_kind) && facts.abuts_next == NodeFacts::abuts_next_in(source.as_bytes(), span, stamped, G::WHITESPACE) {
+                if facts.alias.is_none() && facts.field == cell.field && facts.named && facts.abuts_next == NodeFacts::abuts_next_in(source.as_bytes(), span, stamped, G::WHITESPACE) {
                     found.push(format!("{name}: a record of {} keeps the row of the {} {} in its {} at {}..{}, {}", G::kind_name(kind), G::kind_name(stamped), &source[span.range()], cell.key, span.start, span.end, at(source)));
                 }
             }

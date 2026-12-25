@@ -12840,6 +12840,10 @@ The state index after the member, when it has one.
 
 A kind's id and hidden flag, as the boundary walk reads them.
 
+### `packages/codegen/src/emitters/boundary-arms.ts::BoundaryInputs::displays`
+
+Each display kind, by name, with the name of the kind it shows: an alias node's kind and its storage node's kind (`node.modelType === 'alias'`, `node.storageNode`), for every alias node that has a kind id. A record of the shown kind is stamped with the display kind where its node shows it, and the writer asks the boundary table by that stamped kind alone, so the display kind needs a row of its own.
+
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundaryKind::id`
 
 The kind's id, or undefined.
@@ -12850,7 +12854,7 @@ Whether the kind is hidden.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundaryInputs`
 
-The inputs the boundary walk needs: templates, members, kind lookup, token ids and concrete-kind expansion.
+The inputs the boundary walk needs: templates, members, each display kind with the kind it shows, kind lookup, token ids and concrete-kind expansion.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundaryInputs::templates`
 
@@ -12914,7 +12918,7 @@ The dropped arms, with their reasons.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::boundaryTableOf`
 
-Builds the boundary table from the inputs, recording each dropped arm.
+Builds the boundary table from the inputs, recording each dropped arm. A display kind (`BoundaryInputs::displays`) whose own row places no arm on a side takes the arms the kind it shows places there; a side its own row places some keeps them. The rows come out ordered by kind id. Why: the writer reads a record's boundary arms by its stamped kind alone (`spacing.rs::boundary_marks`), one lookup an edge; a display kind with no arms of its own would place nothing where the kind it shows places arms, so the table gives it that kind's, and the codegen census (`boundary-row-census.test.ts`) refuses a stamped kind that lacks a side its shown kind has.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::memberMarks`
 

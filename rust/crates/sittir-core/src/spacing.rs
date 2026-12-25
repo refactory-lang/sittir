@@ -1802,8 +1802,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
 
     /// Places what `outer`'s template writes on `side` between its edge and
     /// `inner`, its child at that edge: the arm for `inner` in the row of
-    /// `outer`'s stamped kind, or of its grammar kind when the stamp's row
-    /// places nothing on that side (`ResolvedOptions::boundary_marks`).
+    /// `outer`'s stamped kind (`ResolvedOptions::boundary_marks`). A display
+    /// kind's row holds the arms of the kind it shows on each side its own
+    /// places nothing.
     fn boundary_marks(
         &mut self,
         options: &crate::options::ResolvedOptions,
@@ -1811,7 +1812,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         inner: crate::render::EdgeLevel,
         side: crate::options::Side,
     ) {
-        let Some(arms) = [outer.stamp, outer.grammar].into_iter().find_map(|kind| options.boundary_arms(kind, side)) else {
+        let Some(arms) = options.boundary_arms(outer.stamp, side) else {
             return;
         };
         for mark in crate::options::ResolvedOptions::boundary_marks(arms, inner.stamp, inner.field) {

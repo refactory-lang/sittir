@@ -195,14 +195,13 @@ struct Walk<'a> {
 /// its holder's run, with the slot of the cell that names it and the item
 /// there where the listing knows them; a row of a run, with the record whose run holds it and
 /// the word it starts at there; a leaf a cell names that no row describes,
-/// by its site, with its `TextRef`'s kind and span, its slot's field and
-/// whether its slot shows it named; or a unit or flag with no row, by its
-/// site and kind.
+/// by its site, with its `TextRef`'s kind and span and its slot's field; or
+/// a unit or flag with no row, by its site and kind.
 #[derive(Clone, Copy)]
 enum Listed {
     Record { at: Address, cell: Option<(CellShape, u32)> },
     Row { holder: Address, word: u32, facts: NodeFacts, span: Span, inner: u32 },
-    Leaf { site: crate::trivia_store::Site<Address>, kind: KindId, span: Span, field: Option<FieldId>, named: bool },
+    Leaf { site: crate::trivia_store::Site<Address>, kind: KindId, span: Span, field: Option<FieldId> },
     Unit { site: NodeSite, kind: KindId, alias: Option<KindId>, field: Option<FieldId>, listed: bool },
 }
 
@@ -225,9 +224,9 @@ impl Listed {
     }
 
     /// The leaf of `kind` at `span` that item `item` of the slot `cell` of
-    /// the record at `at` names, `named` being the parser's fact for a kind.
-    fn leaf(at: Address, cell: CellShape, item: u32, kind: KindId, span: Span, named: fn(KindId) -> bool) -> Self {
-        Listed::Leaf { site: crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) }, kind, span, field: cell.field, named: cell.shows_named(kind, named) }
+    /// the record at `at` names.
+    fn leaf(at: Address, cell: CellShape, item: u32, kind: KindId, span: Span) -> Self {
+        Listed::Leaf { site: crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) }, kind, span, field: cell.field }
     }
 
     /// The unit of `kind` that item `item` of the slot `cell` of the record
@@ -255,14 +254,24 @@ fn malformed(what: &'static str, at: Address) -> ArenaError {
 }
 
 /// A slot's node [`slots_into`] visits: where it is kept, the kind its
-/// record's header, its cell or its slot holds, and the field and named
-/// flag its slot gives it (`CellShape::shows_named`).
+/// record's header, its cell or its slot holds, its slot's field, and
+/// whether it is named: a record or leaf always, a unit, flag or count where
+/// its slot shows its kind as named (`CellShape::shows_named`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SlotNode {
     pub site: NodeSite,
     pub kind: KindId,
     pub field: Option<FieldId>,
     pub named: bool,
+}
+
+/// One value a slot holds, as the slot decoder reads it: a node, or a text
+/// that is no node, borrowed from the arena or from the slot's spelling: a
+/// text cell's bytes, or a set text flag's spelling.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SlotHit<'a> {
+    Node(SlotNode),
+    Text(&'a [u8]),
 }
 
 /// Visits the nodes the slots of the record at `at` hold, in its shape's
@@ -302,6 +311,28 @@ pub fn slot_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, sl
     }
 }
 
+/// Visits each value the slot numbered `number` of the record at `at`
+/// holds, in order: each node as [`slot_into`] reads it, and each text a
+/// text cell or a set text flag holds; `opaque` says whether the record is
+/// a token whose spelling alone stands for it. `None` when the slot is
+/// unavailable: the record is opaque, or its kind has no record shape or no
+/// slot numbered `number`. Else whether the walk completed, `false` when a
+/// visit stopped it.
+///
+/// # Errors
+///
+/// What [`slot_into`] refuses, and what reading a text cell's `TextRef`
+/// refuses.
+#[cfg(any(test, feature = "read-counts"))]
+pub fn slot_values_into<'a>(arena: &'a dyn ArenaRead, shape: super::ReadShape, at: Address, number: crate::types::SlotId, opaque: bool, visit: &mut dyn FnMut(SlotHit<'a>) -> Result<bool, ArenaError>) -> Result<Option<bool>, ArenaError> {
+    if opaque {
+        return Ok(None);
+    }
+    let Some(held) = HeldSlots::of(arena, shape, at)? else { return Ok(None) };
+    let Some(&slot) = held.record.slots.get(number.index()) else { return Ok(None) };
+    held.values(slot, true, visit).map(Some)
+}
+
 /// A record as its slots are read: its shape, its own node's site and its
 /// words, read once however many of its slots are visited.
 struct HeldSlots<'a> {
@@ -322,18 +353,32 @@ impl<'a> HeldSlots<'a> {
     }
 
     fn visit(&self, slot: BodySlot, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
+        self.values(slot, false, &mut |hit| match hit {
+            SlotHit::Node(node) => visit(node),
+            SlotHit::Text(_) => Ok(true),
+        })
+    }
+
+    /// Visits each value `slot` holds: each node, and where `texts` asks for
+    /// them each text a text cell or a set text flag holds, whose `TextRef`
+    /// is read only then.
+    fn values<V: FnMut(SlotHit<'a>) -> Result<bool, ArenaError> + ?Sized>(&self, slot: BodySlot, texts: bool, visit: &mut V) -> Result<bool, ArenaError> {
         let (arena, at) = (self.arena, self.at);
         let word = |word: u32, what: &'static str| self.words.get(word as usize).copied().ok_or(malformed(what, at));
         match slot {
-            BodySlot::TextFlag { .. } => {}
+            BodySlot::TextFlag { word: flag, bit, spelling } => {
+                if texts && word(flag, "flag word")? >> bit & 1 == 1 {
+                    return visit(SlotHit::Text(spelling.as_bytes()));
+                }
+            }
             BodySlot::Flag { word: flag, bit, kind, field, .. } => {
                 if word(flag, "flag word")? >> bit & 1 == 1 {
-                    return visit(SlotNode { site: NodeSite::Flag { holder: at, word: flag, bit }, kind, field, named: (self.named)(kind) });
+                    return visit(SlotHit::Node(SlotNode { site: NodeSite::Flag { holder: at, word: flag, bit }, kind, field, named: (self.named)(kind) }));
                 }
             }
             BodySlot::Count { word: count, kind, field, .. } => {
                 for item in 0..word(count, "count word")? {
-                    if !visit(SlotNode { site: NodeSite::Count { holder: at, word: count, item }, kind, field, named: (self.named)(kind) })? {
+                    if !visit(SlotHit::Node(SlotNode { site: NodeSite::Count { holder: at, word: count, item }, kind, field, named: (self.named)(kind) }))? {
                         return Ok(false);
                     }
                 }
@@ -342,13 +387,13 @@ impl<'a> HeldSlots<'a> {
                 let cell = *self.record.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
                 let held = word(cell.word, "cell word")?;
                 if !cell.run {
-                    if let Some(node) = self.held_by(cell, 0, Cell::decode(CellWord(held), arena)?)? {
-                        return visit(node);
+                    if let Some(hit) = self.held_by(cell, 0, Cell::decode(CellWord(held), arena)?, texts)? {
+                        return visit(hit);
                     }
                 } else if held != 0 {
                     for (item, value) in ListCell::of_word(CellWord(held), arena)?.cells(arena)?.enumerate() {
-                        if let Some(node) = self.held_by(cell, item, Cell::decode(value, arena)?)? {
-                            if !visit(node)? {
+                        if let Some(hit) = self.held_by(cell, item, Cell::decode(value, arena)?, texts)? {
+                            if !visit(hit)? {
                                 return Ok(false);
                             }
                         }
@@ -359,16 +404,17 @@ impl<'a> HeldSlots<'a> {
         Ok(true)
     }
 
-    fn held_by(&self, cell: CellShape, item: usize, held: Cell) -> Result<Option<SlotNode>, ArenaError> {
+    fn held_by(&self, cell: CellShape, item: usize, held: Cell, texts: bool) -> Result<Option<SlotHit<'a>>, ArenaError> {
         let item = crate::types::narrow(item);
         let site = crate::trivia_store::Site { holder: self.at, word: cell.word, item: crate::types::ItemIndex(item) };
-        let (site, kind) = match held {
-            Cell::Unit { kind } if kind != KindId::BLANK => (NodeSite::Unit(site), kind),
-            Cell::Leaf { kind, .. } if self.own != Some(CellSite { word: cell.word, item }) => (NodeSite::Leaf(site), kind),
-            Cell::Child { at: child, .. } => (NodeSite::Record(child), self.arena.header_kind(child)?),
+        let (site, kind, named) = match held {
+            Cell::Unit { kind } if kind != KindId::BLANK => (NodeSite::Unit(site), kind, cell.shows_named(kind, self.named)),
+            Cell::Leaf { kind, .. } if self.own != Some(CellSite { word: cell.word, item }) => (NodeSite::Leaf(site), kind, true),
+            Cell::Child { at: child, .. } => (NodeSite::Record(child), self.arena.header_kind(child)?, true),
+            Cell::Text { text } if texts => return Ok(Some(SlotHit::Text(self.arena.resolve_text(text)?))),
             _ => return Ok(None),
         };
-        Ok(Some(SlotNode { site, kind, field: cell.field, named: cell.shows_named(kind, self.named) }))
+        Ok(Some(SlotHit::Node(SlotNode { site, kind, field: cell.field, named })))
     }
 }
 
@@ -681,7 +727,7 @@ impl<'a> Walk<'a> {
         if let Some(&index) = self.table.ids.get(&NodeSite::Leaf(site)) {
             return Ok(index);
         }
-        let (shape_of, named) = self.shape;
+        let (shape_of, _) = self.shape;
         let holder = site.holder;
         let shape = shape_of(self.arena.header_kind(holder)?).ok_or(malformed("a leaf's holder shape", holder))?;
         let cell = *shape.cells.iter().find(|cell| cell.word == site.word).ok_or(malformed("a leaf's cell word", holder))?;
@@ -689,7 +735,7 @@ impl<'a> Walk<'a> {
             return Err(malformed("a leaf's site", holder));
         };
         let span = Self::leaf_span(self.arena, text)?;
-        Ok(self.meet(NodeSite::Leaf(site), Self::leaf_facts(kind, cell.field, cell.shows_named(kind, named)), span, CHILDLESS, Parent::Unknown))
+        Ok(self.meet(NodeSite::Leaf(site), Self::leaf_facts(kind, cell.field), span, CHILDLESS, Parent::Unknown))
     }
 
     /// The byte span the leaf `TextRef` at `text` names.
@@ -698,12 +744,12 @@ impl<'a> Walk<'a> {
     }
 
     /// The facts of a leaf a cell names that no row describes: its
-    /// `TextRef`'s kind, its slot's field and named as its slot shows it, no
-    /// extra, `MISSING` or error, since a record that holds those keeps its
-    /// rows; and no `abuts_next`, which only `line_starts` reads, from the
-    /// source (`NodeFacts::abuts_next_in`).
-    fn leaf_facts(kind: KindId, field: Option<FieldId>, named: bool) -> NodeFacts {
-        NodeFacts { kind, field, alias: None, named, extra: false, missing: false, holds_error: false, abuts_next: false }
+    /// `TextRef`'s kind, its slot's field, named, no extra, `MISSING` or
+    /// error, since a record that holds those keeps its rows; and no
+    /// `abuts_next`, which only `line_starts` reads, from the source
+    /// (`NodeFacts::abuts_next_in`).
+    fn leaf_facts(kind: KindId, field: Option<FieldId>) -> NodeFacts {
+        NodeFacts { kind, field, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false }
     }
 
     /// Where the table keeps the side record of the record at `at`, its
@@ -833,7 +879,7 @@ impl<'a> Walk<'a> {
 
     /// The id of the node whose record is at `at`, met under `parent`: its
     /// side record's node facts, or, for a record that keeps none, its
-    /// header's kind, named as its kind is, with the field of `cell`, the
+    /// header's kind, named, with the field of `cell`, the
     /// slot naming it at its item there, or else of its holder's cell naming
     /// it, for a record met as a child. A record named on its own has no
     /// field until a listing of its holder meets it. The cell stays its step
@@ -844,7 +890,6 @@ impl<'a> Walk<'a> {
         let (facts, listed) = if let Some(facts) = stored {
             (facts, false)
         } else {
-            let (_, named) = self.shape;
             let kind = self.arena.header_kind(at)?;
             let (field, listed) = match (cell, parent) {
                 (Some((cell, _)), _) => (cell.field, true),
@@ -854,7 +899,7 @@ impl<'a> Walk<'a> {
                 }
                 (None, Parent::Root | Parent::Unknown) => (None, false),
             };
-            (NodeFacts { kind, field, alias: None, named: named(kind), extra: false, missing: false, holds_error: false, abuts_next: false }, listed)
+            (NodeFacts { kind, field, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false }, listed)
         };
         let index = self.meet(NodeSite::Record(at), facts, span, UNCOUNTED, parent);
         let met = &mut self.table.met[index.0 as usize];
@@ -949,14 +994,14 @@ impl<'a> Walk<'a> {
     /// the first leaf other than the record's own node, or record, found is
     /// it: finding it reads none of the items past it.
     fn placed_edge(&mut self, at: Address, own: Option<CellSite>, side: Side) -> Result<Option<Listed>, ArenaError> {
-        let (shape_of, named) = self.shape;
+        let (shape_of, _) = self.shape;
         let arena = self.arena;
         let Some(shape) = shape_of(arena.header_kind(at)?) else { return Ok(None) };
         let words = arena.words(at, shape.words)?;
         let placed = |cell: CellShape, item: usize, held: Cell| -> Result<Option<Listed>, ArenaError> {
             let item = crate::types::narrow(item);
             Ok(match held {
-                Cell::Leaf { kind, text, .. } if own != Some(CellSite { word: cell.word, item }) => Some(Listed::leaf(at, cell, item, kind, Self::leaf_span(arena, text)?, named)),
+                Cell::Leaf { kind, text, .. } if own != Some(CellSite { word: cell.word, item }) => Some(Listed::leaf(at, cell, item, kind, Self::leaf_span(arena, text)?)),
                 Cell::Child { at: child, .. } => Some(Listed::Record { at: child, cell: Some((cell, item)) }),
                 _ => None,
             })
@@ -1013,7 +1058,7 @@ impl<'a> Walk<'a> {
                 if !Self::list_ending_by(self.arena, at, span.start, rest, seen, visit)? {
                     return Ok(false);
                 }
-                visit(Listed::leaf(at, cell, item, kind, span, self.shape.1))
+                visit(Listed::leaf(at, cell, item, kind, span))
             }
             Cell::Child { at: child, .. } => {
                 let arena = self.arena;
@@ -1155,7 +1200,7 @@ impl<'a> Walk<'a> {
         let kid = match one {
             Listed::Record { at, cell } => self.record(at, Parent::Node(parent), cell)?,
             Listed::Row { holder, word, facts, span, inner } => self.meet(NodeSite::Row { holder, word }, facts, span, row_count(inner), Parent::Node(parent)),
-            Listed::Leaf { site, kind, span, field, named } => self.meet(NodeSite::Leaf(site), Self::leaf_facts(kind, field, named), span, CHILDLESS, Parent::Node(parent)),
+            Listed::Leaf { site, kind, span, field } => self.meet(NodeSite::Leaf(site), Self::leaf_facts(kind, field), span, CHILDLESS, Parent::Node(parent)),
             Listed::Unit { site, kind, alias, field, listed } => {
                 let facts = NodeFacts { kind, field, alias, named: listed || named(alias.unwrap_or(kind)), extra: false, missing: false, holds_error: false, abuts_next: false };
                 self.meet(site, facts, Span { start: at, end: at }, CHILDLESS, Parent::Node(parent))
