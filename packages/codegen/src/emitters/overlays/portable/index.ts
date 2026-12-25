@@ -19,7 +19,7 @@ import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSub
 import { emitPortableSurface } from './surface.ts';
 import { emitPortableMap, type PortableMapOutput } from './portable-map.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE } from './grammar-map.ts';
-import type { ExactSet, ExactSlots } from './exact.ts';
+import type { ExactSlots } from './exact.ts';
 import { type PortableBuildTable, readsEmptyWhenAbsent, tableSeats } from '@sittir/model/portable-table';
 import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';

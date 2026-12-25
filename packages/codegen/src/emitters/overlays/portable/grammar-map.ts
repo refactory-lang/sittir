@@ -162,8 +162,8 @@ function namedArmsOf(texts: Iterable<string>, held: MapArms['held'], stated: Map
 	const named = new Map<string, Map<string, readonly string[]>>();
 	const unread = new Map(held);
 	const visit = (text: string): void => {
-		for (const [read, { path, kinds }] of [...unread]) {
-			if (!unread.has(read) || !text.includes(read)) continue;
+		for (const [read, { path, kinds }] of unread) {
+			if (!text.includes(read)) continue;
 			unread.delete(read);
 			for (const kind of kinds) {
 				const at = named.get(path) ?? named.set(path, new Map()).get(path)!;
