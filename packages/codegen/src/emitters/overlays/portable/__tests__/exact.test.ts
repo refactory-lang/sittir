@@ -76,6 +76,11 @@ describe('exactSlotsOf', () => {
 		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('range_expression_unbounded');
 	});
 
+	it('makes a kind raw as unread where a node its routes pass can hold what no slot takes, and leaves it out where a claim takes that node whole', () => {
+		expect(reasonsAt(exact, 'argument', 'value', 'if_expression')).toEqual(['unread']);
+		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('call_expression');
+	});
+
 	it('keeps a kind out of raw when the text it reads is always there: a metavariable reads its name as its $value', () => {
 		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('metavariable');
 	});
@@ -133,6 +138,13 @@ describe('exactSlotsOf, python', () => {
 		expect(statements.filter((path) => path.startsWith('declaration.member.'))).toEqual([]);
 	});
 
+	it("counts nothing unread that the claims rule out or that tells no text: an index list with one item, an empty suite, a delegate's own yield", () => {
+		const statements = setIn(python, 'statement.block', 'statements').raw.map((arm) => arm.kind);
+		for (const kind of ['if_statement', 'function_definition']) expect(statements).not.toContain(kind);
+		const values = setIn(python, 'argument.named', 'value').raw.map((arm) => arm.kind);
+		for (const kind of ['subscript', 'yield']) expect(values).not.toContain(kind);
+	});
+
 	it("narrows a slot to the kind its claim's pattern pins: a constant's name is an identifier", () => {
 		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
 	});
@@ -149,6 +161,10 @@ describe('exactSlotsOf, typescript', () => {
 		const kinds = setIn(typescript, 'clause.case.switch', 'statements').raw.map((arm) => arm.kind);
 		expect(kinds).not.toContain('lexical_declaration');
 		expect(kinds).not.toContain('export_statement_default_declaration');
+	});
+
+	it('makes an arrow function raw as unread, since its parameters can hold a receiver the lambda has no slot for', () => {
+		expect(reasonsAt(typescript, 'declaration.variable', 'value', 'arrow_function')).toEqual(['unread']);
 	});
 
 	it('puts an unclaimed kind in unmapped and never in raw', () => {

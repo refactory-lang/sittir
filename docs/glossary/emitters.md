@@ -14095,6 +14095,10 @@ The build table.
 
 The diagnostics raised while building the table.
 
+### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildOutput::claims`
+
+By kind id, the kind's readable claims (`SlotClaim`), as the grammar's own rows hold them.
+
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::portableBuildTable`
 
 Builds the portable build table and its diagnostics from the build input. A route with `reads` stamps each of its seats' outer containers with the container's kind (`PortableContainer.kind`), which `readsWhole` tests. A list route's `minimum` is two where its grammar rule needs two items, and where the claim's own tests say the slot holds other than one node (`Guaranteed.many`): python's comparison chain, whose claim takes two comparators side by side, since a comparison with one reads as its operator's path. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). A text goes to a slot's one leaf that is no variant; where every leaf is a variant, to the one the grammar declares the default (rust's `comment.line` builds its text through `lineCommentRegular`). Only a flag builds a presence slot, so a route that seats one as a slot raises `portable-presence-unflagged`, naming the slot's holder and the slot. A preset that takes no step, which a claim testing the claimed node's own text or kind makes, raises `portable-preset-stepless`, naming the path and the kind: a read tests a preset at the slot its last step names and a build sets it there, so a preset with no step can be neither read nor built.

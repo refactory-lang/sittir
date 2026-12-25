@@ -671,6 +671,72 @@ Whether a route builds a list slot's only item: the slot's declared arity is a l
 
 Whether two routes reach different grammar slots: their steps part at some key, so neither runs through the other's slot. Two routes one of which runs through the other reach the same slot, one deeper, and the read keeps the deeper. The read joins a list slot's routes, and the build splits a list across them, only where they reach apart. The table emitter asks it too: a list slot whose two routes one owner builds together, reaching apart and seating a kind in common, is divided by the holder's count (`PortableSlotRoute::split`).
 
+### `packages/model/src/portable-unread.ts::SlotCondition`
+
+One condition of a claim's test on the claimed node itself: a plan over the nodes its steps reach.
+
+### `packages/model/src/portable-unread.ts::SlotClaim`
+
+A readable claim of a kind: the path it names, the conditions that must all hold, and the indices of the kind's other claims that refine it, any of which reads the node in its place when it holds.
+
+### `packages/model/src/portable-unread.ts::slotClaimsOf`
+
+A kind's claims from its readable entries (`facts.ts::readableEntries`), with each entry's refinements stamped as indices. The generated reader's input and the read types take theirs from here.
+
+### `packages/model/src/portable-unread.ts::SeatFacts`
+
+What the analysis of unread content asks of a grammar: its folds, its build arms, each kind's slots with what they can hold, each kind's claims, whether a node of a kind tells any text (a kind with one fixed text is stored as an id, and a delimiter without meaning is spelled from its content), and whether a container is read whole by its own reader.
+
+### `packages/model/src/portable-unread.ts::slotFactsOf`
+
+The slot questions of `SeatFacts`, answered from the build table's `slots`.
+
+### `packages/model/src/portable-unread.ts::PendingSeat`
+
+A seat with the containers still to open before its kinds are reached.
+
+### `packages/model/src/portable-unread.ts::seatChainOf`
+
+The containers a value passes to reach a seat, outermost first, each step of a container's `through` as a container of its own.
+
+### `packages/model/src/portable-unread.ts::pendingSeatsOf`
+
+A route's seats as a value enters the slot: each with its whole chain, and once more without the first container where a builder makes that container, since the slot may hold the element without it.
+
+### `packages/model/src/portable-unread.ts::containerSeatsOf`
+
+The seats a container reaches when it is read on its own: each seat from every place in its chain.
+
+### `packages/model/src/portable-unread.ts::directSeatsOf`
+
+The seats with no container left to open.
+
+### `packages/model/src/portable-unread.ts::seatKeysOf`
+
+The accessors the next container opens through, each once.
+
+### `packages/model/src/portable-unread.ts::armReadsSlots`
+
+The accessors of the arm's own node that its routes, presets and number read.
+
+### `packages/model/src/portable-unread.ts::UnreadCheck`
+
+What a reader tests at one accessor of a node to know that nothing is left unread there: `lost`, that no route reads the slot, so any meaning in it is dropped; `several`, that a route which takes one value finds more than one item of the kinds it takes; or `within`, the cases to test on the nodes the slot holds, at the place its `anchor` names.
+
+### `packages/model/src/portable-unread.ts::UnreadCase`
+
+What to test on a passed node of one kind. A case without `checks` is a kind no route takes. `unlessClaimed` skips a node some path claims, since the reader then reads the node by that path.
+
+### `packages/model/src/portable-unread.ts::SeatReads`
+
+What `seatReadsOf` answers: whether a kind is held at a seat as it is, which accessors open it, the seats entered through one, whether a container is passed whole, the kinds steps can reach, and the unread checks of an arm, of a container read on its own, and of a container read whole beside its element.
+
+### `packages/model/src/portable-unread.ts::seatReadsOf`
+
+How values reach a grammar's seats, and what a read of an arm can leave unread. It follows an arm's routes over the kinds each slot can hold and names every slot of a passed node that no route reads, every kind no route takes, and every one-value route whose slot can hold several items. The generated reader writes these as its checks and the read types take the `unread` arm from the same answer, so the two never differ.
+
+A claim's own test narrows what its slots hold, and so does the failure of a claim that refines it: python's `yield` read as `expression.yield.delegate` holds only a delegate, and one read as `expression.yield` holds none. A node a route opens unless some path claims it holds only what the kind's claims leave: python's `subscripts` with two items is a tuple, so one that is opened has a single item. A place no route takes is left to the claim: python's method reads its first parameter as `self` by its path. A route that takes a list's last item is refused at generation, since nothing yet checks the items before it.
+
 ### `packages/model/src/portable-forms.ts::modifierFormOf`
 
 The flag that picks the form a route's steps build through, and the state the route needs it in. A flag's preset whose every step names a builder places that form, as rust's kind-tested `negative` places `impl_item_negative_clause` at an impl's `trait`. A route whose steps start at the same keys through the same builders needs the flag `set`; one whose steps reach those keys through another builder needs it unset, since one step holds one form. A preset with a step that names no builder places a keyword, not a form, and decides nothing. It imports nothing: each parameter is typed by the members it reads, so each caller passes its own steps. The table emitter does not report two owners as undecided when a flag tells them apart (`portable-owner-undecided`).
@@ -2999,6 +3065,14 @@ The build table stamps it under the builder's key (`PortableBuildTable::branches
 ### `packages/model/src/portable-table.ts::PortableBuildTable::branches`
 
 The optional branch of each builder whose config holds one (`PortableBranch`), by name.
+
+### `packages/model/src/portable-table.ts::PortableHeldSlot`
+
+What one slot of a kind can hold: its number among the kind's slots (`SlotSubject`), the kinds of its values as they are stored, and `many` where it can hold more than one.
+
+### `packages/model/src/portable-table.ts::PortableBuildTable::slots`
+
+By kind id, each slot of the kind under its accessor. Nodes that share a kind id share the entry, which holds what any of them can. The reader's emitter and the read types learn from it what a passed node can hold beside what a route reads (`seatReadsOf`).
 
 ### `packages/model/src/portable-table.ts::PortableSlotStep::anchor`
 

@@ -1,6 +1,7 @@
-import { type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
+import { type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
 import { asciiJson } from '../../../util/generated-source.ts';
 import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
+import { type SlotClaim, slotClaimsOf } from '@sittir/model/portable-unread';
 import type { PortableCondition, QueryPlan, QuerySubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@sittir/model/delimiter';
@@ -15,7 +16,7 @@ import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import { renderBodyOf } from '../../templates.ts';
 import type { Body } from '@sittir/model/render-body';
-import { nodeSlotShapeOf } from '../../render-module.ts';
+import { nodeSlotNumbers, nodeSlotShapeOf } from '../../render-module.ts';
 import type { SlotModel, TemplateFact } from '../../../bindings/facts.ts';
 import type { ModelMount, ModelSlot } from '@sittir/model/node-model-portable';
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
@@ -82,6 +83,7 @@ export interface PortableBuildInput {
 export interface PortableBuildOutput {
 	readonly table: PortableBuildTable;
 	readonly diagnostics: readonly PickDiagnostic[];
+	readonly claims: ReadonlyMap<number, readonly SlotClaim[]>;
 	readonly presetCarried: ReadonlySet<ReadEntry>;
 	readonly totalIntegerReads: ReadonlySet<number>;
 	readonly freeTextClosedBy: ReadonlyMap<ReadEntry, readonly string[]>;
@@ -2075,6 +2077,18 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			return node.kindId === undefined || members.length === 0 ? [] : [[node.kindId, members] as const];
 		})
 		.sort(([a], [b]) => a - b);
+	const slots: Record<number, Record<string, PortableHeldSlot>> = {};
+	for (const node of nodeMap.nodes.values()) {
+		if (node.kindId === undefined) continue;
+		const at = (slots[node.kindId] ??= {});
+		const numbers = nodeSlotNumbers(node, nodeMap);
+		for (const slot of storageNodeOf(node).slots) {
+			const named = [...valueParseKindsOf(slot), ...slot.values.flatMap((ref) => (isNodeRef(ref) ? (storageKindOfValue(ref) ?? []) : []))];
+			const known = at[slot.propertyName];
+			const kinds = sortedIds([...(known?.kinds ?? []), ...membershipKindsOf(named, nodeMap).flatMap((kind) => typeOf(kind) ?? [])]);
+			at[slot.propertyName] = { number: numbers.get(slot.storageName)!, kinds, ...(known?.many === true || isMultiple(slot) ? { many: true as const } : {}) };
+		}
+	}
 	const unstamped: PortableBuildTable = {
 		builders: Object.fromEntries([...builders].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
 		...(optionKeys.size === 0 ? {} : { options: Object.fromEntries([...optionKeys].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
@@ -2085,6 +2099,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		...(delimiters.length === 0 ? {} : { delimiters: Object.fromEntries(delimiters) }),
 		features,
 		...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) }),
+		slots,
 		...(wordSites.length === 0 ? {} : { wordSites, slotWords })
 	};
 	const takesValue = (path: string, arm: PortableBuildArm): boolean =>
@@ -2108,6 +2123,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	return {
 		table,
 		diagnostics: [...diagnostics, ...unclaimedIn(table, (id) => structuralKinds.get(id)), ...wrapperSeatsDiffering(table, (id) => kindEntries.find((entry) => entry.id === id)?.kind ?? String(id))],
+		claims: new Map([...tableEntries].map(([id, list]) => [id, slotClaimsOf(readableEntries(list.map((entry) => ({ path: entry.vocab, refines: entry.refines, within: entry.claim.within, test: readTest(entry) }))))])),
 		presetCarried,
 		totalIntegerReads,
 		freeTextClosedBy,

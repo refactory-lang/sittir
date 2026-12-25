@@ -200,6 +200,12 @@ export interface PortableBranch {
 	readonly options: readonly string[];
 }
 
+export interface PortableHeldSlot {
+	readonly number: number;
+	readonly kinds: readonly number[];
+	readonly many?: true;
+}
+
 export interface PortableBuildTable {
 	readonly builders: Readonly<Record<string, PortableCallShape>>;
 	readonly options?: Readonly<Record<string, readonly string[]>>;
@@ -210,6 +216,7 @@ export interface PortableBuildTable {
 	readonly delimiters?: Readonly<Record<number, PortableDelimiterToken>>;
 	readonly features?: readonly string[];
 	readonly folds?: Readonly<Record<number, readonly number[]>>;
+	readonly slots?: Readonly<Record<number, Readonly<Record<string, PortableHeldSlot>>>>;
 	readonly wordSites?: readonly { readonly site: string; readonly words: number }[];
 	readonly slotWords?: readonly Readonly<Record<string, string | number>>[];
 }

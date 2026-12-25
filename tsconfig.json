@@ -19,6 +19,7 @@
 			"@sittir/model/portable-forms": ["./packages/model/src/portable-forms.ts"],
 			"@sittir/model/portable-seats": ["./packages/model/src/portable-seats.ts"],
 			"@sittir/model/portable-table": ["./packages/model/src/portable-table.ts"],
+			"@sittir/model/portable-unread": ["./packages/model/src/portable-unread.ts"],
 			"@sittir/model/render-body": ["./packages/model/src/render-body.ts"],
 			"@sittir/model/rule": ["./packages/model/src/rule.ts"],
 			"@sittir/model/rule-annotations-brand": ["./packages/model/src/rule-annotations-brand.ts"],

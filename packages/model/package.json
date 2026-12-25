@@ -153,6 +153,11 @@
 			"import": "./src/portable-table.ts",
 			"default": "./src/portable-table.ts"
 		},
+		"./portable-unread": {
+			"types": "./src/portable-unread.ts",
+			"import": "./src/portable-unread.ts",
+			"default": "./src/portable-unread.ts"
+		},
 		"./render-body": {
 			"types": "./src/render-body.ts",
 			"import": "./src/render-body.ts",

@@ -58,7 +58,7 @@ export const valueText = (item: unknown, fixedText: (kind: number) => string | u
 };
 
 export const valueKinds = (item: unknown): readonly number[] =>
-	item instanceof PresentKeyword ? (item.kind === undefined ? [] : [item.kind]) : typeof item === 'number' ? [item] : hasKind(item) ? [item.$type] : [];
+	item instanceof PresentKeyword ? (item.kind === undefined ? [] : [item.kind]) : item instanceof Carrying ? [item.element.$type] : typeof item === 'number' ? [item] : hasKind(item) ? [item.$type] : [];
 
 export const delimitersOf = (item: unknown): readonly number[] => {
 	const stamped = hasKind(item) ? (item as { readonly delimiter?: unknown }).delimiter : undefined;
@@ -83,10 +83,29 @@ export const presentItems = (value: unknown): readonly unknown[] => asList(value
 export const keywordItems = (value: unknown, keyword: string, kind: number | undefined): readonly PresentKeyword[] =>
 	asList(value).flatMap((item) => (item === true ? [new PresentKeyword(keyword, kind)] : []));
 
-const followed = (at: unknown, read: (node: unknown) => unknown): unknown => (Array.isArray(at) ? at.flatMap((each) => asList(read(each) ?? each)) : (read(at) ?? at));
+export const unfit: unique symbol = Symbol('unfit');
 
-export const opened = (item: unknown, first: unknown, many: boolean, ...reads: readonly ((node: unknown) => unknown)[]): unknown =>
-	first === undefined || first === null ? (many ? [] : undefined) : reads.reduce(followed, first);
+type Open = (item: unknown) => unknown;
+
+export const listed = (held: unknown, many: boolean): unknown => (held === undefined || held === null ? (many ? [] : undefined) : held);
+
+export const openedIn = (held: unknown, open: Open, many: boolean): unknown =>
+	held === undefined || held === null ? listed(held, many) : Array.isArray(held) ? held.flatMap((item) => openedOr(item, open)) : open(held);
+
+export const openedOr = (item: unknown, open: Open): unknown => {
+	const found = open(item);
+	return found === unfit ? item : found;
+};
+
+export const unreadIn = (items: unknown, unreadOf: (item: ReadNode) => string | undefined): string | undefined => {
+	for (const item of asList(items)) {
+		const slot = isNode(item) ? unreadOf(item) : undefined;
+		if (slot !== undefined) return slot;
+	}
+	return undefined;
+};
+
+export const severalIn = (items: unknown, admits: (kind: number) => boolean = () => true): boolean => asList(items).filter((item) => valueKinds(item).some(admits)).length > 1;
 
 export const templated = (structure: Readonly<Record<string, unknown>>, slot: string, pattern: RegExp, holes: readonly string[], label: string): Readonly<Record<string, unknown>> => {
 	const text = structure[slot];
@@ -251,7 +270,12 @@ export const slotValue = (value: unknown, seat: (item: unknown) => unknown, list
 };
 
 export const mapped = (found: unknown, spell: (item: unknown) => unknown): unknown => {
-	const each = (item: unknown): unknown => (hasKind(item) && erred(item) ? item : spell(item));
+	const each = (item: unknown): unknown => {
+		const element = item instanceof Carrying ? item.element : item;
+		if (hasKind(element) && erred(element)) return item;
+		const spelled = spell(element);
+		return item instanceof Carrying && hasKind(spelled) ? new Carrying(spelled, item.modifiers) : spelled;
+	};
 	return Array.isArray(found) ? found.map(each) : found === undefined ? undefined : each(found);
 };
 

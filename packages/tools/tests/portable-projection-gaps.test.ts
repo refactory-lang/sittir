@@ -16,7 +16,7 @@ type Project = (value: unknown, carried?: (node: Node, carry: unknown) => void) 
 type Change = (table: PortableBuildTable) => PortableBuildTable;
 type Read = { readonly [slot: string]: unknown };
 
-type Grammar = 'python' | 'rust';
+type Grammar = 'python' | 'rust' | 'go' | 'typescript';
 
 mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: true });
 const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-gaps-'));
@@ -118,7 +118,16 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 			...input,
 			entries: { ...input.entries, [rust.kinds.StringLiteral]: [{ path: 'literal.string', test: [], refinedBy: [], kindId: false }] }
 		}));
-	const committed = () => generated('rust', 'rust-committed', unchanged);
+	const committed = (grammar: Grammar = 'rust') => generated(grammar, `${grammar}-committed`, unchanged);
+	const readOf = async (grammar: Grammar, source: string, kind: string) => {
+		const project = await committed(grammar);
+		using engine = await createEngine(await languageByName(grammar as string), { api: 'strict', nodeStorage });
+		const file = engine.parse(source) as unknown as Node & { $query(): { readonly $descendants: Iterable<unknown> } };
+		const node = [...file.$query().$descendants].find((held): held is Node => typeof held === 'object' && held !== null && engine.trivia.kindName((held as Node).$type) === kind)!;
+		const carries: { readonly text: string; readonly carry: unknown }[] = [];
+		const read = project(node, (held, carry) => carries.push({ text: String(engine.render(held as never)).trim(), carry }));
+		return { read, carries };
+	};
 
 	it("reads a node its own arm's seats miss through its fold's other arm", async () => {
 		const { statements, carries } = await readsOf('python', await pythonOnce(), 'f = lambda a: a\n');
@@ -230,6 +239,31 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		['an arm whose presets the node contradicts', rustTwice, 'const X: () = c"foo";', { reason: 'preset' }, 'c"foo"']
 	] as const)('keeps a node with %s whole', async (_case, project, source, carry, text) => {
 		expect((await readsOf('rust', await project(), `${source}\n`)).carries).toEqual([{ text, carry }]);
+	});
+
+	it.each([
+		['arguments no slot reads', 'go', 'package a\nvar c = g(1, y)\n', 'call_expression', 'g(1, y)', 'arguments'],
+		['two results where the slot takes one', 'go', 'package a\nfunc f() (int, error) {}\n', 'function_declaration', 'func f() (int, error) {}', 'returnType'],
+		['two targets where the slot takes one', 'go', 'package a\nfunc f() { a, b = b, a }\n', 'assignment_statement', 'a, b = b, a', 'left'],
+		['a receiver among parameters that take none', 'rust', 'type F = fn(self: X);\n', 'function_type_pointer', 'fn(self: X)', 'elements'],
+		['a label on the body a path passes', 'rust', "fn f() 'a: {}\n", 'function_item', "fn f() 'a: {}", 'label'],
+		['a receiver a lambda has no slot for', 'typescript', 'const f = (this: X) => 1;\n', 'arrow_function', '(this: X) => 1', 'elements']
+	] as const)('keeps a node whole that holds %s', async (_case, grammar, source, kind, text, slot) => {
+		expect((await readOf(grammar, source, kind)).carries).toEqual([{ text, carry: { reason: 'unread', slot } }]);
+	});
+
+	it('reads the same kinds where the slots take all they hold', async () => {
+		const clean = async (grammar: Grammar, source: string, kind: string) => {
+			const { read, carries } = await readOf(grammar, source, kind);
+			expect(carries).toEqual([]);
+			return read;
+		};
+		expect(await clean('go', 'package a\nfunc f() (error) {}\n', 'function_declaration')).toMatchObject({ returnType: { $path: 'declaration.parameter', type: 'error' } });
+		expect(await clean('go', 'package a\nfunc f() { a = b }\n', 'assignment_statement')).toEqual({ $path: 'expression.assignment', left: 'a', operator: '=', right: 'b' });
+		expect(await clean('go', 'package a\ntype A = Foo[Bar[T]]\n', 'generic_type')).toEqual({ $path: 'type.expression.instantiation', type: 'Foo', typeArguments: [{ $path: 'type.expression.instantiation', type: 'Bar', typeArguments: ['T'] }] });
+		expect(await clean('rust', 'fn f() { h(#[a] x); }\n', 'call_expression')).toMatchObject({ $path: 'expression.call', arguments: [{ $path: 'argument', attributes: [{ $path: 'attribute', path: 'a' }], value: 'x' }] });
+		expect(await clean('python', 'a[1, 2]\n', 'subscript')).toMatchObject({ $path: 'expression.subscript', index: { $path: 'expression.collection.tuple.bare' } });
+		expect(await clean('python', 'if x:\n', 'if_statement')).toMatchObject({ $path: 'statement.if', statements: [] });
 	});
 });
 

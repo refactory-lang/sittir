@@ -1831,7 +1831,7 @@ A value's text: a keyword's text, a string, a kind's fixed text, or a node's sou
 
 ### `packages/common/src/portable/project-values.ts::valueKinds`
 
-The kinds a value is: a keyword's kind, a kind id, or a node's `$type`.
+The kinds a value is: a keyword's kind, a kind id, a node's `$type`, or the `$type` of the element a container sets modifiers on (`Carrying`).
 
 ### `packages/common/src/portable/project-values.ts::delimitersOf`
 
@@ -2205,9 +2205,29 @@ A slot value as its items, without nulls.
 
 A keyword slot's values: one `PresentKeyword` for each item that reads `true`.
 
-### `packages/common/src/portable/project-values.ts::opened`
+### `packages/common/src/portable/project-values.ts::unfit`
 
-The values a container holds, given what its first accessor read: each further accessor is applied to what was reached, item by item over a list, keeping an item that does not have it. A container that read nothing is returned as it is.
+What an opener returns for a value its seats take neither as it is nor through a container.
+
+### `packages/common/src/portable/project-values.ts::listed`
+
+What an accessor of a container read, as a read of the container gives it: nothing is an empty list where a seat takes many items, and `undefined` otherwise.
+
+### `packages/common/src/portable/project-values.ts::openedIn`
+
+What a container holds, opened further: each item of a list through `openedOr`, a lone value by the opener alone, so a container whose one value fits no seat is `unfit` itself.
+
+### `packages/common/src/portable/project-values.ts::openedOr`
+
+An item opened, or the item itself where the opener finds it `unfit`. The slot then holds the item raw, which its reader keeps as a kind no path claims.
+
+### `packages/common/src/portable/project-values.ts::unreadIn`
+
+The first slot an unread check names among the nodes of a value, or `undefined`. Texts, kind ids and keywords are no nodes and are passed over.
+
+### `packages/common/src/portable/project-values.ts::severalIn`
+
+Whether a slot holds more than one item of the kinds a one-value route takes, so that the read would keep the first and drop the rest.
 
 ### `packages/common/src/portable/project-values.ts::leafText`
 
@@ -2275,7 +2295,7 @@ A route's value as the slot holds it: each item seated by the route's seat funct
 
 ### `packages/common/src/portable/project-values.ts::mapped`
 
-A seated value spelled item by item. An erred node is left as it is, so the read of it keeps it as an error rather than spelling it.
+A seated value spelled item by item. An erred node is left as it is, so the read of it keeps it as an error rather than spelling it. An element a container sets modifiers on (`Carrying`) is spelled inside it and keeps them.
 
 ### `packages/common/src/portable/project-values.ts::templated`
 

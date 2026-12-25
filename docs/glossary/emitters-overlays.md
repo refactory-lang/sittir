@@ -295,6 +295,10 @@ The grammar input the bindings were derived from, which supplies the model the r
 
 The node map that gives each kind its type name and, through the kind entries, its kind id.
 
+### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::PortableMapInput::claims`
+
+The build's `claims` (`PortableBuildOutput::claims`).
+
 ### `packages/codegen/src/emitters/overlays/portable/portable-map.ts::PortableMapInput::covered`
 
 The read entries no node of their kind reaches, which the exact sets leave out: a base entry whose refinements cover every case of its kind (`covered.ts::familyCoverageOf`), and an entry whose child tests its kind can't pass (`routes.ts::holdsChildTests`).
@@ -543,7 +547,7 @@ A type a union or an intersection takes as one member. The pinned `or_type_expre
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEntry`
 
-One readable entry of a kind, as the generated reader tests it: the path it names, the tests that hold it (each a plan over the slots its steps reach), and the indices of the kind's other entries that refine it. An entry is named only when it holds and no held entry refines it, which is the order the table's classifier decides by.
+One readable entry of a kind, as the generated reader tests it: the claim (`SlotClaim`), and whether its test decides by the node's own kind alone. An entry is named only when it holds and no held entry refines it, which is the order the table's classifier decides by.
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput`
 
@@ -554,6 +558,8 @@ What the generated reader is emitted from, all of it computed from a grammar's p
 Writes a grammar's reader module through the pinned builders: one `pathOf<Kind>` function per kind with readable entries, each test compiled from its query plan into plain expressions over the value helpers, kind sets of more than three kinds as shared `switch` functions, fixed text as a `switch` function, and a `pathOf` that switches on the node's `$type`, kept only when the input retains it. The module holds no table: everything the classifier reads at run time is decided here. Every builder call records the names its arguments read, so the module is built by reference: a block keeps a `const` only when a statement that is kept reads its name, the module keeps a declaration only when a kept statement reads it (or the input retains it), a parameter nothing in its body reads is written with a `_` prefix, and the value imports are the names the kept statements read. A name another statement reads keeps the declarations it reads in turn, so dropping one declaration can drop the declarations only it read.
 
 An arm's reader returns the structure only when the slots it does not read hold nothing that matters (`lostIn`); otherwise it keeps the node whole and reports the slot as unread. A slot that every holder of the node takes out of it is left out of that check: java's member access inside a call holds the call's type arguments, which the call reads as its own. Nothing takes such a slot when the node is read on its own, so the check runs at the root of a read instead. A kind some holders take the slot from and others don't is refused at generation, since the arm's reader can't tell which one holds the node.
+
+The nodes a route passes on its way to what it reads are checked too (`portable-unread.ts::seatReadsOf`): go's `g(1, y)` reads its callee through a node that also holds the arguments, which `expression.call` has no slot for, so the call is kept raw as `unread` at `arguments`. A check is written only where the grammar lets a slot hold content no route takes, so an arm that can lose nothing carries none. A container opens only where one of its seats is reached through it: a `Bar[T]` among type arguments stays the instantiation it is, and is not opened to `Bar`. A container that carries nothing beside its element is read on its own only at the root of a read; one that also holds slots, or items that state facts, is kept whole with them wherever it stands.
 
 ### `packages/codegen/src/emitters/overlays/portable/covered.ts::FamilyCoverage`
 
@@ -573,7 +579,7 @@ The kinds a read entry's refinements take at a path: the entries of the same kin
 
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::exactSlotsOf`
 
-The exact set of each declared, non-flag slot of every vocabulary path the grammar reads or claims: the paths, texts, scalars and unmapped kinds the slot holds, and the raw arms with the reasons their kinds don't build back. A claim placed inside a container (`within`) counts where the slot reaches the kind through that container, and nowhere else: a python class's `members` hold `declaration.member.accessor.getter`, which a method reads as only inside its decorated definition, and a function's `statements` do not. A slot's kinds are those its read entries' routes reach at that path, narrowed by each entry's own tests (`guaranteedBy`). A base path's slot leaves out the kinds its entry's refinements take there (`refinedBy`), since the base never reads them. So typescript's `declaration.variable.name` holds only `identifier`, and `pattern.expression.collection.list` and `pattern.expression.collection.object` are `declaration.variable.pattern`'s. The grammar map types each slot from these sets. A raw arm's reasons follow what the portable reader keeps raw (`emitPortableProjection`). A kind the build table lists under `tokens` reads `opaque`. A kind gets `scalar` when one of its arms reads a number that can fail, and when its path reads a number (`PortableBuildPath::scalar`) but none of its own arms there has a number shape (`portable-value-unshaped`): java's `0` keeps its `decimal_integer_literal_arm1` raw. A slot only a flag's route steps into counts as unread, since the reader tests it only when that flag is set: java's `public class A {}` keeps its `class_declaration` raw, as `unread` at `modifiers`, where only `abstract` is claimed. Where a slot's arms narrow a fold differently, the set's `narrowings` lists the combinations every arm admits; two narrowings of a list slot never combine. A narrower copy of a container narrows only the paths the container itself reads as, if it has any: its items go in without it, so java's type arguments that need a type leave the types they hold as they are. An empty list means no node of the fold fits every arm, so the fold goes in there as a structure only, whose kind its holder's arm picks. Generation stops only where such a slot has nothing left to take: no text, scalar or unmapped kind, and no path whose arms build a structure.
+The exact set of each declared, non-flag slot of every vocabulary path the grammar reads or claims: the paths, texts, scalars and unmapped kinds the slot holds, and the raw arms with the reasons their kinds don't build back. A claim placed inside a container (`within`) counts where the slot reaches the kind through that container, and nowhere else: a python class's `members` hold `declaration.member.accessor.getter`, which a method reads as only inside its decorated definition, and a function's `statements` do not. A slot's kinds are those its read entries' routes reach at that path, narrowed by each entry's own tests (`guaranteedBy`). A base path's slot leaves out the kinds its entry's refinements take there (`refinedBy`), since the base never reads them. So typescript's `declaration.variable.name` holds only `identifier`, and `pattern.expression.collection.list` and `pattern.expression.collection.object` are `declaration.variable.pattern`'s. The grammar map types each slot from these sets. A raw arm's reasons follow what the portable reader keeps raw (`emitPortableProjection`). A kind the build table lists under `tokens` reads `opaque`. A kind gets `scalar` when one of its arms reads a number that can fail, and when its path reads a number (`PortableBuildPath::scalar`) but none of its own arms there has a number shape (`portable-value-unshaped`): java's `0` keeps its `decimal_integer_literal_arm1` raw. A slot only a flag's route steps into counts as unread, since the reader tests it only when that flag is set: java's `public class A {}` keeps its `class_declaration` raw, as `unread` at `modifiers`, where only `abstract` is claimed. So does content a node the arm's routes pass can hold (`seatReadsOf`): rust's `if` lists its raw arm because its block may have a label, which `statement.if` has no slot for. Where a slot's arms narrow a fold differently, the set's `narrowings` lists the combinations every arm admits; two narrowings of a list slot never combine. A narrower copy of a container narrows only the paths the container itself reads as, if it has any: its items go in without it, so java's type arguments that need a type leave the types they hold as they are. An empty list means no node of the fold fits every arm, so the fold goes in there as a structure only, whose kind its holder's arm picks. Generation stops only where such a slot has nothing left to take: no text, scalar or unmapped kind, and no path whose arms build a structure.
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm`
 
@@ -659,9 +665,9 @@ By delimiter token kind id, the facet that spells the token's content and the ki
 
 By kind id, the accessors whose slot is hoisted, so that its stored read is the generated one and not the accessor.
 
-### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::single`
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::slots`
 
-By kind id, the accessors whose slot holds one value.
+The build table's `slots` (`PortableBuildTable::slots`).
 
 ### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::uncoveredListPresets`
 

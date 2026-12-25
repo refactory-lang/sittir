@@ -1,4 +1,5 @@
-import { type PortableBuildArm, nullaryBuilt, readableModifiers, textBuilt } from '@sittir/model/portable-table';
+import { type PortableBuildArm, nullaryBuilt, readableModifiers, tableSeats, textBuilt } from '@sittir/model/portable-table';
+import { seatReadsOf, slotFactsOf } from '@sittir/model/portable-unread';
 import { readableEntries } from '@sittir/common/engine';
 import type { PortableCarry } from '@sittir/types';
 import { type ModelNode, type SlotModel } from '../../../bindings/facts.ts';
@@ -181,17 +182,17 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, co
 }
 
 export function exactSlotsOf(input: PortableMapInput, reads: ExactReads = exactReadsOf(input)): ExactSlots {
-	const { routes, input: grammarInput, nodeMap, kindEntries, table, presetCarried, totalIntegerReads, freeTextClosedBy, modifiers: flags } = input;
+	const { routes, input: grammarInput, nodeMap, kindEntries, table, claims, presetCarried, totalIntegerReads, freeTextClosedBy, modifiers: flags } = input;
 	const { model, vocabulary } = grammarInput;
 	const { own, readPaths, entriesFor, readPathsOf, placedPathsOf, literalTextsOf, slotLevelOf, readsIn, readsHeld, viewClassOf } = reads;
 	const nodeOf = (kind: string): ModelNode | undefined => modelNode(model, kind);
 	const idOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const token = (kind: string): boolean => nodeOf(kind)?.modelType === 'enum' || literalTextsOf(kind) !== undefined;
-	const armsOfKind = (kind: string): readonly PortableBuildArm[] => {
+	const armsOfKind = (kind: string): readonly (readonly [path: string, arm: PortableBuildArm])[] => {
 		const id = idOf(kind);
 		const list = entriesFor(kind);
 		if (id === undefined || list === undefined) return [];
-		return readPathsOf(list).flatMap((path) => (table.paths[path]?.arms ?? []).filter((arm) => arm.kind === id));
+		return readPathsOf(list).flatMap((path) => (table.paths[path]?.arms ?? []).flatMap((arm) => (arm.kind === id ? [[path, arm] as const] : [])));
 	};
 	const reached = (kind: string): ReadonlySet<string> => {
 		const out = new Set<string>();
@@ -201,13 +202,23 @@ export function exactSlotsOf(input: PortableMapInput, reads: ExactReads = exactR
 		}
 		return out;
 	};
+	const fixedIds = new Set(fixedTextKinds(nodeMap, kindEntries).flatMap(([kind]) => idOf(kind) ?? []));
+	const heldWith = new Set(tableSeats(table).flatMap((seat) => ((seat.within?.at(-1)?.slots?.length ?? 0) > 0 ? [seat.at[0]] : [])));
+	const { unreadInArm } = seatReadsOf({
+		folds: table.folds ?? {},
+		...slotFactsOf(table.slots),
+		arms: Object.values(table.paths).flatMap((path) => path.arms),
+		claimsOf: (kind) => claims.get(kind) ?? [],
+		tellsText: (kind) => !fixedIds.has(kind) && table.delimiters?.[kind]?.meaning.length !== 0,
+		readWhole: (kind) => heldWith.has(kind)
+	});
 	const reasonsCache = new Map<string, readonly RawReason[]>();
 	const reasonsOf = (kind: string): readonly RawReason[] => {
 		const cached = reasonsCache.get(kind);
 		if (cached !== undefined) return cached;
 		const node = nodeOf(kind);
 		const id = idOf(kind);
-		const arms = armsOfKind(kind);
+		const arms = armsOfKind(kind).filter(([, arm]) => arm.literal === undefined);
 		const out: RawReason[] = [];
 		if (node === undefined || id === undefined || token(kind)) {
 			reasonsCache.set(kind, out);
@@ -222,7 +233,7 @@ export function exactSlotsOf(input: PortableMapInput, reads: ExactReads = exactR
 		const held = node.slots.flatMap((slot) => concreteKinds(model, slot.kinds));
 		if (table.tokens?.[id] !== undefined) out.push('opaque');
 		if (held.some((k) => { const held = idOf(k); return held !== undefined && table.delimiters?.[held]?.readOnly !== undefined; })) out.push('readOnly');
-		const structural = arms.filter((arm) => arm.literal === undefined);
+		const structural = arms.map(([, arm]) => arm);
 		if ((entriesFor(kind) ?? []).some((entry) => presetCarried.has(entry))) out.push('preset');
 		const unshaped = readPathsOf(entriesFor(kind) ?? []).some((path) => {
 			const read = table.paths[path];
@@ -236,7 +247,7 @@ export function exactSlotsOf(input: PortableMapInput, reads: ExactReads = exactR
 		const readable = new Set(structural.flatMap(readableModifiers));
 		if ((flags.get(kind) ?? []).some((flag) => !readable.has(flag))) out.push('modifiers');
 		const touched = reached(kind);
-		if (structural.length > 0 && node.slots.some((slot) => !touched.has(slot.name) && concreteKinds(model, slot.kinds).some((k) => !token(k)))) out.push('unread');
+		if (structural.length > 0 && (node.slots.some((slot) => !touched.has(slot.name) && concreteKinds(model, slot.kinds).some((k) => !token(k))) || arms.some(([path, arm]) => unreadInArm(path, arm).length > 0))) out.push('unread');
 		reasonsCache.set(kind, out);
 		return out;
 	};

@@ -1,4 +1,5 @@
 import type { PortableBuildTable } from '@sittir/model/portable-table';
+import type { SlotClaim } from '@sittir/model/portable-unread';
 import type { PortableCondition } from '@sittir/types';
 import type { GrammarInput, GrammarRoutes, ReadEntry } from '../../../bindings/routes.ts';
 import type { KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
@@ -13,6 +14,7 @@ export interface PortableMapInput {
 	readonly kindEntries: readonly KindEnumEntry[];
 	readonly readTest: (entry: ReadEntry) => readonly PortableCondition[];
 	readonly table: PortableBuildTable;
+	readonly claims: ReadonlyMap<number, readonly SlotClaim[]>;
 	readonly presetCarried: ReadonlySet<ReadEntry>;
 	readonly covered: ReadonlySet<ReadEntry>;
 	readonly totalIntegerReads: ReadonlySet<number>;
