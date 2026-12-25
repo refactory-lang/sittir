@@ -561,8 +561,8 @@ pub(super) fn holder_of(site: NodeSite) -> Address {
 pub(super) fn cell_naming(arena: &dyn ArenaRead, (shape_of, _): super::ReadShape, holder: Address, at: Address) -> Result<Option<(CellShape, u32)>, ArenaError> {
     let Some(shape) = shape_of(arena.header_kind(holder)?) else { return Ok(None) };
     let mut found = None;
-    super::cell::parsed_cell_walk(arena, holder, shape, |walked| {
-        if let super::cell::ParsedCell::Cell(cell, item, Cell::Child { at: child, .. }) = walked {
+    super::cell::parsed_cell_walk(arena, holder, shape, |cell, item, walked| {
+        if let Cell::Child { at: child, .. } = walked {
             if child == at {
                 found = Some((cell, item));
             }
@@ -1433,10 +1433,10 @@ impl<'a> Walk<'a> {
                 }
             }
             described.sort_unstable();
-            super::cell::parsed_cell_walk(arena, at, shape, |walked| {
+            super::cell::parsed_cell_walk(arena, at, shape, |cell, item, walked| {
                 match walked {
-                    super::cell::ParsedCell::Cell(_, _, Cell::Child { at: child, .. }) => records.push(child),
-                    super::cell::ParsedCell::Cell(cell, item, Cell::Leaf { kind, text, .. }) => {
+                    Cell::Child { at: child, .. } => records.push(child),
+                    Cell::Leaf { kind, text, .. } => {
                         let site = CellSite { word: cell.word, item };
                         if own != Some(site) && described.binary_search(&site).is_err() {
                             let span = Self::leaf_span(arena, text)?;

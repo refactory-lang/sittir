@@ -799,13 +799,13 @@ export function createNativeEngine<
 					);
 				}
 				const kind = (node as AnyUntypedNode).$type as number;
-				const text = (): number => {
+				const withText = <T>(use: (textRef: number) => T): T => {
 					refuseReleasedLeaf(node as unknown as LeafHandle, built.arena);
-					return built.arena.placeTextRef(node as object, kind, built.text).at;
+					return built.arena.withLeafTextRef(kind, built.text, use);
 				};
 				return createRenderHandle(
-					() => built.arena.withKeptSides(leafWireSides(node as object), (sides) => renderBuiltLeaf.call(engine, built.arena.owner, kind, text(), sides, changed.leading, changed.trailing, perCall)),
-					(path, create) => built.arena.withKeptSides(leafWireSides(node as object), (sides) => renderBuiltLeafToFile.call(engine, built.arena.owner, kind, text(), sides, changed.leading, changed.trailing, path, create, perCall)),
+					() => built.arena.withKeptSides(leafWireSides(node as object), (sides) => withText((text) => renderBuiltLeaf.call(engine, built.arena.owner, kind, text, sides, changed.leading, changed.trailing, perCall))),
+					(path, create) => built.arena.withKeptSides(leafWireSides(node as object), (sides) => withText((text) => renderBuiltLeafToFile.call(engine, built.arena.owner, kind, text, sides, changed.leading, changed.trailing, path, create, perCall))),
 					writeText
 				);
 			}

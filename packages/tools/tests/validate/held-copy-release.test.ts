@@ -136,10 +136,10 @@ describe('a side of a built record naming a read record by its coordinate', () =
 		expect(() => arena.refuseReleased(owned)).toThrow();
 	});
 
-	it('gives back every text count it took when it refuses a later text', async () => {
+	it('frees every TextRef it wrote when it refuses a later text', async () => {
 		using made = await createEngine(python, { nodeStorage: 'arena' });
 		const engine = made as unknown as Engine;
-		type Kept = { readonly format: { readonly textRef: { readonly lengthBits: number } }; writeSide(at: number, side: string, entries: readonly object[], read: undefined): void; withKeptSides(sides: object, use: () => void): void; holdText(at: number): void; dropCell(cell: number, list: boolean): void };
+		type Kept = { readonly format: { readonly textRef: { readonly lengthBits: number } }; writeSide(at: number, side: string, entries: readonly object[], read: undefined): void; withKeptSides(sides: object, use: () => void): void; textRef(kind: number, text: string): number; dropCell(cell: number, list: boolean): void };
 		const { format } = arenaRefOf(engine.build.expressionStatement(engine.build.identifier('b')))!.arena as unknown as Kept;
 		const entries = [
 			{ $type: python.kinds.Comment, $text: '# c' },
@@ -148,12 +148,13 @@ describe('a side of a built record naming a read record by its coordinate', () =
 		for (const write of [(arena: Kept, at: number) => arena.writeSide(at, 'leading', entries, undefined), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));
 			const { arena, at } = arenaRefOf(built)! as unknown as { arena: Kept; at: number };
-			const held = vi.spyOn(arena, 'holdText');
+			const written = vi.spyOn(arena, 'textRef');
 			const dropped = vi.spyOn(arena, 'dropCell');
 			expect(() => write(arena, at)).toThrow(/a TextRef's head holds a kind/);
-			expect(held.mock.calls.length).toBeGreaterThan(0);
-			expect(dropped.mock.calls.map(([cell]) => cell >>> 2).sort()).toEqual(held.mock.calls.map(([text]) => text).sort());
-			held.mockRestore();
+			const placed = written.mock.results.flatMap((result) => (result.type === 'return' ? [result.value as number] : []));
+			expect(placed.length).toBeGreaterThan(0);
+			expect(dropped.mock.calls.map(([cell]) => cell >>> 2).sort()).toEqual(placed.sort());
+			written.mockRestore();
 			dropped.mockRestore();
 			built[Symbol.dispose]();
 		}

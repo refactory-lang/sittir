@@ -119,13 +119,13 @@ pub(crate) mod mask {
     pub const NEXT: u32 = 1 << 23;
     pub const REPLACED: u32 = 1 << 24;
     pub const SPANS_AND_STARTS: u32 = 1 << 25;
-    pub const TEXT_REFS: u32 = 1 << 26;
     pub const BREAKS_LF: u32 = 1 << 27;
     pub const AT_SITE: u32 = 1 << 28;
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    pub const ALL: u32 = (1 << 29) - 1;
+    /// Every field a side record holds: bit 26 names none.
+    pub const ALL: u32 = ((1 << 29) - 1) & !(1 << 26);
     /// A source side record (`super::READ_SIDE_MASK`) whose source spells
     /// each line break outside its tokens `\r\n`; refused in any other side
     /// record and beside `BREAKS_LF` (`super::read_mask`).
@@ -292,10 +292,9 @@ impl RowFields {
     }
 
     /// The row of `cells`, as `place_row` places it, written over the run
-    /// `old` instead when one count holds `old`, its holder is the only one
-    /// to name it, and its length is no less than `cells`': `old`'s items'
-    /// counts given back and its length now `cells`'. A later longer row is
-    /// placed anew.
+    /// `old`, which its side record alone holds, instead when its length is
+    /// no less than `cells`': `old`'s items' counts given back and its
+    /// length now `cells`'. A later longer row is placed anew.
     ///
     /// # Errors
     ///
@@ -305,7 +304,7 @@ impl RowFields {
         let Some(run) = old.filter(|run| run.0 != 0 && !cells.is_empty()) else { return Self::place_row(writer, cells) };
         let at = run.address();
         let len = u32::try_from(cells.len()).map_err(|_| ArenaError::Full)?;
-        if writer.chunks_mut().count_of(at)? != 1 || ArenaRead::word(writer, at)? < len {
+        if ArenaRead::word(writer, at)? < len {
             return Self::place_row(writer, cells);
         }
         writer.chunks_mut().release_items(at)?;
@@ -321,11 +320,12 @@ impl RowFields {
     /// the rows `old` (`of_record`), holds the rows `rows` in their place,
     /// each row new to it already placed and held once. A side record of
     /// rows names the side record it was written over, whose count word 1
-    /// held. One held only by `at` and of the same fields is rewritten in
-    /// place; any other is written anew, holding once more each run it
-    /// keeps and the side record under it, and `at`'s count of the old one
-    /// given back. A run the record no longer names is released. Each
-    /// entry is placed through `writer`.
+    /// held, and `at` alone holds it. One of the same fields is rewritten in
+    /// place; one of other fields is written anew, and the runs it keeps and
+    /// the side record under it move to the new one, the old one's own words
+    /// given back without what it names. With no rows left, the side record
+    /// under them moves to `at`. A run the record no longer names is
+    /// released. Each entry is placed through `writer`.
     ///
     /// # Errors
     ///
@@ -344,32 +344,24 @@ impl RowFields {
             }
             return Ok(());
         };
+        let mut kept: Vec<u32> = rows.cells().map(|now| now.0).collect();
+        kept.sort_unstable();
+        let dropped: Vec<(Held, bool)> = old.cells().filter(|&was| was.0 != 0 && kept.binary_search(&was.0).is_err()).map(|was| (Held::Run(was.address()), false)).collect();
         if !rows.holds_rows() {
-            let under = rows.next.unwrap_or(Address::NONE);
-            if under != Address::NONE {
-                writer.chunks_mut().hold(under)?;
-            }
-            super::set_side_of(writer, at, under)?;
-            return writer.chunks_mut().release(Held::Side(side), false);
+            super::set_side_of(writer, at, rows.next.unwrap_or(Address::NONE))?;
+            writer.chunks_mut().retire(side)?;
+            return writer.chunks_mut().release_batch(dropped);
         }
         let words = rows.words()?;
         let same_fields = words.len() == old.words()?.len() && old.sites.iter().map(|&(key, _)| key).eq(rows.sites.iter().map(|&(key, _)| key)) && [old.leading, old.trailing, old.inner].map(|row| row.is_some()) == [rows.leading, rows.trailing, rows.inner].map(|row| row.is_some());
-        if same_fields && writer.chunks_mut().count_of(side)? == 1 {
-            let dropped: Vec<CellWord> = old.cells().zip(rows.cells()).filter(|&(was, now)| was != now && was.0 != 0).map(|(was, _)| was).collect();
+        if same_fields {
             writer.words_mut(side, u32::try_from(words.len()).map_err(|_| ArenaError::Full)?)?.copy_from_slice(&words);
-            return writer.chunks_mut().release_batch(dropped.into_iter().map(|run| (Held::Run(run.address()), false)));
+        } else {
+            let new = writer.push(&words)?;
+            super::set_side_of(writer, at, new)?;
+            writer.chunks_mut().retire(side)?;
         }
-        let mut was: Vec<CellWord> = old.cells().collect();
-        was.sort_unstable_by_key(|cell| cell.0);
-        for kept in rows.cells().filter(|&cell| cell.0 != 0 && was.binary_search_by_key(&cell.0, |was| was.0).is_ok()) {
-            writer.chunks_mut().hold(kept.address())?;
-        }
-        if let Some(next) = rows.next {
-            writer.chunks_mut().hold(next)?;
-        }
-        let new = writer.push(&words)?;
-        super::set_side_of(writer, at, new)?;
-        writer.chunks_mut().release(Held::Side(side), false)
+        writer.chunks_mut().release_batch(dropped)
     }
 
     /// The side record's words: its mask, then `next`, `leading`,
@@ -852,13 +844,14 @@ pub(super) fn fill_replaced(space: &mut dyn RecordSpace, source: Address, list: 
 /// where the original names the one at `from`, and each record its run names
 /// is 0 there, and in `named` with the word that is to name its copy. The
 /// parent stays the original's: it only says that the record is not its
-/// source's root.
+/// source's root. Answers the span the copy holds, whose entry's hold is
+/// the copy's to take.
 ///
 /// # Errors
 ///
 /// `ArenaError::Malformed` for a side record of rows, and for one that names
 /// no source side record or another; and what reading it refuses.
-pub(super) fn copied_fields(arena: &dyn ArenaRead, at: Address, from: Address, to: Address, words: &mut Vec<u32>, named: &mut Vec<(u32, Address)>) -> Result<(), ArenaError> {
+pub(super) fn copied_fields(arena: &dyn ArenaRead, at: Address, from: Address, to: Address, words: &mut Vec<u32>, named: &mut Vec<(u32, Address)>) -> Result<Option<TextRef>, ArenaError> {
     words.clear();
     named.clear();
     let mut fields = Fields::of(arena, at);
@@ -869,10 +862,12 @@ pub(super) fn copied_fields(arena: &dyn ArenaRead, at: Address, from: Address, t
     pass_fields_before(&mut fields, flags, mask::READ)?;
     let read = fields.offset as usize;
     let mut fields = Fields { offset: 1, ..Fields::of(arena, at) };
-    let mut run = None;
+    let (mut span, mut run) = (None, None);
     each_field(&mut fields, at, flags, #[inline(always)] |field| {
-        if let Field::Run(found) = field {
-            run = Some(found);
+        match field {
+            Field::At(words) => span = Some(read_span(words)?),
+            Field::Run(found) => run = Some(found),
+            _ => {}
         }
         Ok(())
     })?;
@@ -896,7 +891,7 @@ pub(super) fn copied_fields(arena: &dyn ArenaRead, at: Address, from: Address, t
             }
         }
     }
-    Ok(())
+    Ok(span)
 }
 
 /// The mask of a read's own side record (`SideRecord::of_read`).
@@ -968,9 +963,6 @@ pub struct SideRecord {
     /// and starts, which the read's end writes; none until then
     /// (`SideRecord::fill_spans_and_starts`).
     pub spans_and_starts: Option<Address>,
-    /// The side record of a read's spans and starts: the `TextRef` chunks the
-    /// read wrote into, each of which it holds one count of.
-    pub text_refs: Vec<u32>,
     /// A parsed node's record: the site of its cell that names the record's
     /// own node, when one does.
     pub at_site: Option<CellSite>,
@@ -1238,11 +1230,6 @@ impl SideRecord {
             flags |= mask::SPANS_AND_STARTS;
             words(&[at.0]);
         }
-        if !self.text_refs.is_empty() {
-            flags |= mask::TEXT_REFS;
-            words(&[u32::try_from(self.text_refs.len()).map_err(|_| ArenaError::Full)?]);
-            words(&self.text_refs);
-        }
         if flags & mask::BREAKS_CRLF != 0 && flags & !mask::BREAKS_CRLF != READ_SIDE_MASK {
             return Err(ArenaError::Unwritable("line breaks spelled `\\r\\n` on a side record that is no source side record"));
         }
@@ -1430,7 +1417,6 @@ impl SideRecord {
                 Field::AtSite(word) => record.at_site = Some(read_site(word)?),
                 Field::Spans(_) | Field::Starts(_) => {}
                 Field::SpansAndStarts(at) => record.spans_and_starts = Some(Address(at)),
-                Field::TextRefs(chunks) => record.text_refs = chunks.to_vec(),
             }
             Ok(())
         })?;
@@ -1801,7 +1787,6 @@ enum Field<'a> {
     Spans(SpansAt),
     Starts(StartsAt),
     SpansAndStarts(u32),
-    TextRefs(&'a [u32]),
 }
 
 /// Hands `visit` each field the mask `flags` names, in the order the side
@@ -1896,13 +1881,6 @@ fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: i
     if has(mask::SPANS_AND_STARTS) {
         let [written] = fields.array()?;
         visit(Field::SpansAndStarts(written))?;
-    }
-    if has(mask::TEXT_REFS) {
-        let [len] = fields.array()?;
-        if len == 0 {
-            return Err(malformed("side record TextRef chunks", len));
-        }
-        visit(Field::TextRefs(fields.take(len)?))?;
     }
     Ok(())
 }
@@ -2224,7 +2202,6 @@ mod tests {
             rows: RowFields::default(),
             replaced: Some(CellWord(0)),
             spans_and_starts: Some(Address(66)),
-            text_refs: vec![4, 9],
         }
     }
 

@@ -602,13 +602,18 @@ export const arenaOf = (node: object): Arena | undefined => handleArenaOf(node) 
 export function nodeIdentity(item: unknown, arena: Arena | undefined): unknown {
 	if (isUnitItem(item)) return item;
 	if (!isRecord(item)) return undefined;
-	const at = coordinateOf(item);
+	const at = coordinateOf(item) as (NodeCoordinate & { readonly $node?: number; readonly $site?: CellSite }) | undefined;
 	if (at?.$treeHandle !== undefined) return nodeNameOf(treeTokenOf(item), at.$treeHandle);
 	if (arena === undefined || arenaOf(item) !== arena) return dataOf(item);
-	if (at !== undefined) return `node:${coordinateIndex(at, arena.format.nodeId)}`;
-	const built = arenaRefOf(item)?.at ?? (isLeafHandle(item) && item.$site !== undefined ? siteOf(item.$site).join(':') : undefined);
-	return built === undefined ? item : `node:${built}`;
+	if (at !== undefined) return cellNameOf(at.$node!, at.$site);
+	const built = arenaRefOf(item)?.at;
+	if (built !== undefined) return cellNameOf(built);
+	if (!isLeafHandle(item) || item.$site === undefined) return item;
+	const [holder, word, place] = siteOf(item.$site);
+	return cellNameOf(holder!, [word!, place!]);
 }
+
+export const cellNameOf = (record: number, site?: CellSite): string => (site === undefined ? `node:${record}` : `node:${record}:${site[0]}:${site[1]}`);
 
 export function isSameItem(item: unknown, other: unknown, arena: Arena | undefined): boolean {
 	if (item === other) return item !== undefined;
@@ -673,7 +678,7 @@ interface ItemOrigin {
 	readonly same: boolean;
 }
 
-interface ItemNames<Item> {
+export interface ItemNames<Item> {
 	readonly own: (item: Item) => unknown;
 	readonly source: (item: Item) => unknown;
 }

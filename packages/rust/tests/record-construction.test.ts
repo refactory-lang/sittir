@@ -191,20 +191,20 @@ describe('record construction', () => {
 
 	it('writes a TextRef whose entry lies in a string chunk that only the full TextRef chunk it opens past holds', async () => {
 		using engine = await rust.createEngine({ nodeStorage: 'arena' });
-		type Texts = { textRef(kind: number, text: string): { readonly at: number; readonly data: ArrayLike<number> }; textOf(at: number): string };
+		type Texts = { textRef(kind: number, text: string): number; textRefs(at: number): ArrayLike<number> | undefined; textOf(at: number): string };
 		const b = engine.build;
 		const seed = b.functionItem({ name: b.identifier('seed'), parameters: b.parameters(), body: b.block() });
 		const arena = arenaRefOf(seed)!.arena as unknown as Texts;
 		engine.release(seed);
 		const name = (index: number) => `n${String(index).padStart(59, '0')}`;
-		const full = arena.textRef(TSKindId.Identifier, name(0)).data;
-		for (let index = 1; index < full.length / 2 - 1; index++) expect(arena.textRef(TSKindId.Identifier, name(index)).data).toBe(full);
+		const full = arena.textRefs(arena.textRef(TSKindId.Identifier, name(0)))!;
+		for (let index = 1; index < full.length / 2 - 1; index++) expect(arena.textRefs(arena.textRef(TSKindId.Identifier, name(index)))).toBe(full);
 		const other = arena.textRef(TSKindId.PrimitiveType, name(0));
-		expect(other.data === full).toBe(false);
-		expect(arena.textOf(other.at)).toBe(name(0));
+		expect(arena.textRefs(other) === full).toBe(false);
+		expect(arena.textOf(other)).toBe(name(0));
 		let index = 0;
-		while (arena.textRef(TSKindId.Identifier, `m${index}`).data === other.data) index++;
-		expect(arena.textOf(arena.textRef(TSKindId.Identifier, 'after').at)).toBe('after');
+		while (arena.textRefs(arena.textRef(TSKindId.Identifier, `m${index}`)) === arena.textRefs(other)) index++;
+		expect(arena.textOf(arena.textRef(TSKindId.Identifier, 'after'))).toBe('after');
 	});
 
 	it('takes how it stores built nodes from its storage alone, ignoring a construction key as it ignores any key it does not know', async () => {
@@ -451,7 +451,7 @@ describe('record construction', () => {
 		expect(arena.textOf(other)).toBe('f');
 	});
 
-	it("names a read record placed at a kind not its own by its own leaf's TextRef, with the record's own sides", async () => {
+	it("names a read record placed at a kind not its own by a copy of its own leaf's TextRef, with the record's own sides", async () => {
 		using rs = await rust.createEngine();
 		const item = functionItemOf(rs, '// own\nfn f() {}');
 		const { arena } = arenaRefOf(rs.build.block())!;
@@ -463,7 +463,9 @@ describe('record construction', () => {
 		const record = arena.draft(TSKindId.Arguments, 3);
 		const text = arena.leafTextRef(record, 2, 0, holder, undefined, kind);
 		const cell = decodeCell(arena, arena.words(holder, site[0] + 1)[wordOf(holder, arena.format) + site[0]]!);
-		expect(cell).toMatchObject({ form: 'leaf', kind, text });
+		expect(cell).toMatchObject({ form: 'leaf', kind });
+		const { text: holderText } = cell as { readonly text: number };
+		expect([text === holderText, arena.textOf(text)]).toEqual([false, arena.textOf(holderText)]);
 		const { run, len } = decodeListCell(arena, decodeSideRows(arena, arena.words(holder, 2)[wordOf(holder, arena.format) + 1]!)!.leading!);
 		const words = arena.words(run, len);
 		const own = Array.from({ length: len }, (_, item) => words[wordOf(run, arena.format) + item]!);

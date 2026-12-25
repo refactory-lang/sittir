@@ -482,33 +482,23 @@ pub(super) fn cells_in(arena: &dyn ArenaRead, words: &[u32], record: RecordShape
     Ok(())
 }
 
-/// What a walk over a parsed record's cells visits: each cell, decoded,
-/// with its slot's shape and its item, and each list slot's run, at the
-/// entry its list cell names, its length word.
-#[derive(Debug, Clone, Copy)]
-pub(super) enum ParsedCell {
-    Cell(CellShape, u32, Cell),
-    Run(Address),
-}
-
-/// Visits each cell of the parsed record at `at`, of shape `record`: a
-/// slot's one cell as item 0, and a list slot's run, then each of its items'
-/// cells.
+/// Visits each cell of the parsed record at `at`, of shape `record`, decoded,
+/// with its slot's shape and its item: a slot's one cell as item 0, and each
+/// item's cell of a list slot's run.
 ///
 /// # Errors
 ///
 /// What reading the record or a run or decoding a cell refuses, and
 /// `ArenaError::Malformed` for a cell word past the record; and what
 /// `visit` refuses.
-pub(super) fn parsed_cell_walk(arena: &dyn ArenaRead, at: Address, record: RecordShape, mut visit: impl FnMut(ParsedCell) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
+pub(super) fn parsed_cell_walk(arena: &dyn ArenaRead, at: Address, record: RecordShape, mut visit: impl FnMut(CellShape, u32, Cell) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
     record_cells(arena, at, record, Lists::Runs, |shape, _, word| {
         if !shape.run {
-            return visit(ParsedCell::Cell(shape, 0, Cell::decode(word, arena)?));
+            return visit(shape, 0, Cell::decode(word, arena)?);
         }
         let Some(run) = run_of(word)? else { return Ok(()) };
-        visit(ParsedCell::Run(run))?;
         for (item, n) in ListCell::of_run(run, arena)?.cells(arena)?.zip(0..) {
-            visit(ParsedCell::Cell(shape, n, Cell::decode(item, arena)?))?;
+            visit(shape, n, Cell::decode(item, arena)?)?;
         }
         Ok(())
     })

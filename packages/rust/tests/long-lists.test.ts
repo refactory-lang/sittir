@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { cellFormatOf } from '@sittir/common/engine';
+import { cellFormatOf, wordOf } from '@sittir/common/engine';
+import { builtRecordOf } from '@sittir/common/utils';
+import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { updateDraft } from '../../common/src/with-draft.ts';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
@@ -152,11 +154,39 @@ describe('a long run, in arena storage', () => {
 		expect(memory(rs)).toBeGreaterThan(before);
 	});
 
+	const eightUpdates = async (): Promise<{ runs: number[]; kept: number; line: string }> => {
+		using rs = await opened();
+		const b = rs.build;
+		const root = b.sourceFile({ statements: Array.from({ length: 6400 }, (_, n) => b.expressionStatement.terminated(b.identifier(`x${n}`))) });
+		const runOf = (): number => {
+			const { arena, at } = arenaRefOf(root)!;
+			const [word] = arena.placesOf(root.$type).find((place): place is readonly [number, boolean, string] => typeof place[0] === 'number' && place[1] === true)!;
+			return arena.words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
+		};
+		const items = (): unknown[] => root.statements().map((item: object) => builtRecordOf(item, arenaRefOf(root)!.arena));
+		const [run, before] = [runOf(), items()];
+		for (const n of [1, 800, 1600, 2400, 3200, 4000, 4800, 6399]) updateDraft(root as never, (draft: any, build: any) => void (draft.statements[n] = build.expressionStatement.terminated(build.identifier(`y${n}`))));
+		const after = items();
+		return { runs: [run, runOf()], kept: after.filter((item, n) => item === before[n]).length, line: String(rs.render(root)).split('\n')[800]! };
+	};
+
+	it('a list of 6,400 items keeps its other 6,392 items through eight updates', async () => {
+		const { kept, line } = await eightUpdates();
+		expect([kept, line]).toEqual([6392, 'y800;']);
+	});
+
+	// An update publishes a new root record over a run of its own, and releases the old root with its run.
+	it.fails('a list of 6,400 items keeps its run through eight updates in place', async () => {
+		const { runs } = await eightUpdates();
+		expect(runs[1]).toBe(runs[0]);
+	});
+
 	it("a long run's chunk is freed with its last holder", async () => {
 		using rs = await opened();
 		const root = rs.parse(functions(ITEMS));
 		const read = [...root.statements()];
 		const kept = freshChunk(rs, root);
+		rs.release(root.$with.statements(...read));
 		const before = memory(rs);
 		const holder = root.$with.statements(...read.reverse());
 		expect(memory(rs)).toBeGreaterThan(before);

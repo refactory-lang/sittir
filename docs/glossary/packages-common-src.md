@@ -684,13 +684,17 @@ Gives an item an edit copied the name of the item it was copied from, which `ite
 
 ### `packages/common/src/node-data.ts::originsOf`
 
-Where each item a list is given comes from: its place in the list that is set, and whether it is that very item (`same`) or an edit of it. `undefined` is an item the list did not give. It takes time and memory linear in the two lists. The one rule for a list whose items stand in wrappers (`inOwnWrappers`) and one whose items don't (`unitPlaces`, where `wrappers` and `contents` are the same list). `names` says what names an item itself (`own`) and what names the one it came from (`source`): for a node's views `nodeIdentity` and `itemIdentity`, for a record's cells the address each holds, a copy's the one it was copied from, and what that record was rebuilt from (`Arena.rebuiltFrom`).
+Where each item a list is given comes from: its place in the list that is set, and whether it is that very item (`same`) or an edit of it. `undefined` is an item the list did not give. It takes time and memory linear in the two lists. The one rule for a list whose items stand in wrappers (`inOwnWrappers`) and one whose items don't (`unitPlaces`, where `wrappers` and `contents` are the same list). `names` says what names an item itself (`own`) and what names the one it came from (`source`): for a node's views `nodeIdentity` and `itemIdentity`, for a record's cells the record or the site each is (`cellNameOf`), which names a given item too, and what that record was rebuilt from (`Arena.rebuiltFrom`). The items given are asked, and not what the edit made of them, since a copy lies at an address of its own.
 
 A place is claimed once, in this order: by its wrapper given whole, by its content, then by an edit of either. So an unchanged item is never passed over for an edit of it, and a node a list holds more than once takes its places in order. An edit's place says only where the units after it stand, so edits are looked for only where both lists hold a unit.
 
 Units have no identity. An item with a place starts a run, and a unit is the unit of its kind at the same count in the run after the last such item before it, or after the start. An item with no place starts none, so a new item put between a kept node and a unit leaves the unit in that node's run. A unit no run places pairs, in order, with a unit of its kind nothing placed, so two different units that swapped places both keep their sides.
 
 Identical units align by order within a run: nothing tells two units of one kind apart, so removing or reordering identical units among themselves keeps their sides by position, not by the unit the caller meant. Removing the first of two commented `;` units keeps the first unit's comment on the `;` that remains. Two edits of one node that stand in one list are told apart by order as well. A draft knows which unit it moved and has no such limit (`KnownItems`).
+
+### `packages/common/src/node-data.ts::ItemNames`
+
+What names an item of a list itself (`own`) and what names the item it came from (`source`), for `originsOf`. Two items with one name are one; an item without a name is never found again.
 
 ### `packages/common/src/node-data.ts::KindView`
 
@@ -1424,7 +1428,7 @@ Notes the comments of a built leaf placed in the record being written, from the 
 
 ### `packages/common/src/built-arena.ts::storeCell`
 
-Writes one slot's cell into a fresh record at the literal word offset a generated builder passes: nothing for no value (a fresh record is zeroed, which is an absent cell), a unit for a kind id, a captured string for text, a built leaf for a leaf literal or a placed leaf's view, its text interned once per kind, and a child for a compound node, each naming the record of a node this arena's builders made. Which cell a value takes is a fact of the value, not of the layout, so it is decided here; the layout's offsets stay literal in the builder. A node from another arena or engine, or one no builder made, is refused.
+Writes one slot's cell into a fresh record at the literal word offset a generated builder passes: nothing for no value (a fresh record is zeroed, which is an absent cell), a unit for a kind id, a captured string for text, a built leaf for a leaf literal or a placed leaf's view, its text interned once, with a `TextRef` of its own for each placement, and a child for a compound node, each naming the record of a node this arena's builders made. Which cell a value takes is a fact of the value, not of the layout, so it is decided here; the layout's offsets stay literal in the builder. A node from another arena or engine, or one no builder made, is refused.
 
 ### `packages/common/src/built-arena.ts::storeList`
 
@@ -1628,7 +1632,7 @@ Whether a record lives in a chunk a read wrote, which the arena reads through `A
 
 ### `packages/common/src/built-arena.ts::Arena::rebuiltFrom`
 
-The key (`nodeKey`) of the read node a built record was rebuilt from, as its side record names it (`BuiltSide.sides`); `undefined` for a record a read left and for one built anew. A rebuilt node read back from its holder is another view, which carries no place of its own, so its record is what still tells where it came from. Both sides of `originsOf` ask it: a node's views through `itemIdentity`, and an edited record's cells, which name a copy by the record it was copied from first.
+The key (`nodeKey`) of the read node a built record was rebuilt from, as its side record names it (`BuiltSide.sides`); `undefined` for a record a read left and for one built anew. A rebuilt node read back from its holder is another view, which carries no place of its own, so its record is what still tells where it came from. Both sides of `originsOf` ask it: a node's views through `itemIdentity`, and an edited record's cells with the items given for them.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::parse`
 
@@ -1648,7 +1652,7 @@ What a records parse answers: the address of the root's record, null when the ro
 
 ### `packages/common/src/built-arena.ts::ParsedChunk`
 
-A chunk of a parsed source's records or TextRefs, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk; and `allocation`, the chunk's allocation identity, which the arena keeps by chunk number for the links it makes (`Arena::linkOf`). A chunk of its sources answers its `meta` alone: JavaScript never holds a source's bytes, and reads an entry's text through `ArenaRecords.entryText`; the meta's view tells it whether the chunk is still held. The arena counts parsed records through `meta` as it counts a builder's: a cell that names a parsed record and a side record that does each take one more count of it (`Arena.hold`), and drop it when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
+A chunk of a parsed source's records or TextRefs, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, or for a `TextRef` chunk its live count and start bitmap, and for a chunk of its sources its live entries and one count slot for each 8 bytes, both views over native memory with no copy, as `arenaWords` answers a builder's chunk; and `allocation`, the chunk's allocation identity, which the arena keeps by chunk number for the links it makes (`Arena::linkOf`). A chunk of its sources answers its `meta` alone: JavaScript never holds a source's bytes, and reads an entry's text through `ArenaRecords.entryText`; the meta's view tells it whether the chunk is still held. The arena counts parsed records through `meta` as it counts a builder's: a cell that names a parsed record and a side record that does each take one more count of it (`Arena.hold`), and drop it when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
 
 ### `packages/common/src/built-arena.ts::Arena::place`
 
@@ -1667,7 +1671,7 @@ A build that throws has moved nothing: each root it took stands alone again. Whe
 
 ### `packages/common/src/built-arena.ts::Arena::placeCopy`
 
-The address of a copy of the record at `at`, parsed or built, made with everything below it for a cell of the drafted `record`. A record an edit writes notes what each copy was made from (`BuiltDraft.origins`), since a comment beside an item moves with that item.
+The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it.
 
 ### `packages/common/src/built-arena.ts::Arena::holdsRootWithoutView`
 
@@ -1695,11 +1699,27 @@ The kind, the source entry and the byte span of it that a read's `TextRef` names
 
 ### `packages/common/src/built-arena.ts::Arena::entry`
 
-The pool entry of a text in a string chunk builders append to, interned by its text alone, so built leaves of every kind with one text share it: the text's length in bytes as one word, then its UTF-8 bytes, padded to a word. It is written at the open string chunk's written mark, in place when the text encodes into the room left, and an entry whose chunk was freed is written anew.
+The live pool entry of a text in a string chunk builders append to, interned by its text alone, so built leaves of every kind with one text name one entry: the text's length in bytes as one word, then its UTF-8 bytes, padded to a word and to two words at least, so at most one entry starts in each 8 bytes of a chunk, at the first or the second word of the count slot its byte over 8 names. It is written at the open string chunk's written mark, in place when the text fits the room left: a text of at most 32 units, each ASCII, unit by unit (`LONGEST_TEXT_ENCODED_BY_UNIT`), since `TextEncoder.encodeInto` costs about a thousand instructions a call before its first byte and the loop about thirty a unit; any other through `encodeInto`, which writes over what the loop wrote when the loop stops at a unit past ASCII. The entry is placed live and held by none: its slot says which of its two words the entry starts at and counts its holds plus one, and the chunk's live entries go up by one. Each `TextRef` naming it then holds it once (`holdText`). A text whose pool entry retired, its slot cleared by its last hold's drop, or whose chunk was freed, is written anew; the pool's key for it is checked against the slot before it is answered and swept with its chunk.
 
 ### `packages/common/src/built-arena.ts::Arena::textRef`
 
-The whole `TextRef` of a kind naming the pool entry of a text (`entry`), interned per kind and entry, so a built leaf placed twice names one `TextRef`. The arena writes it as two words into a `TextRef` chunk it opened (`ArenaRecords.textRefs`): the head, its kind above the reserved length `whole`, then the entry's address. A `TextRef` chunk holds one count of each string chunk its `TextRef`s name, taken at the first, and native releases those counts by walking the chunk's `TextRef`s when the chunk frees. A `TextRef` whose chunk was freed is written anew. Opening a new `TextRef` chunk seals the full one, which frees at seal when nothing counts it, and its walk can free the string chunk the entry lies in; an entry its chunk no longer holds is interned anew before the `TextRef` names it. A kind past what the head's kind bits hold is refused before its text is interned, so a refused `TextRef` leaves no pool entry behind.
+A new whole `TextRef` of a kind naming the pool entry of a text (`entry`), for the one cell that is to name it: one per placement, never shared, so the cell that names it owns it and frees it when it names it no more (`dropCell`). It answers the `TextRef`'s address. The arena writes it as two words into a `TextRef` chunk it opened (`ArenaRecords.textRefs`): the head, its kind above the reserved length `whole`, then the entry's address; it holds the entry once, then sets the `TextRef`'s start bit and the chunk's live count. It takes the `TextRef`'s room before it finds or places the entry, so a refused `TextRef` chunk leaves no entry placed and held by none, and the entry is found after any release that opening the chunk crossed. A kind past what the head's kind bits hold is refused before either.
+
+### `packages/common/src/built-arena.ts::Arena::dropCell`
+
+Gives up what a cell held: a record's or run's count (the native release frees one left unheld), or the `TextRef` it owns, freed: forgotten by address first, its start bit cleared and its chunk's live count lowered, then its entry's hold given back, in place below a full slot, where the last hold retires the entry, and through the release batch at a full slot, where native code takes it from the overflow map first. Native code finishes each in the order given (`held.text` with `held.dropped`): it frees a sealed chunk left with none live and forgets the pool key of an entry its own pool held.
+
+### `packages/common/src/built-arena.ts::Arena::holdText`
+
+Takes one more hold of the live pool entry at an address, a builder's or a parsed source's, for a `TextRef` that names it; refused for an address no live entry starts at. The holds are counted in the entry's `u16` slot in the string chunk's meta, which native code shares: one bit for an entry that starts at the slot's second word and the holds plus one in the other 15, full at 32,766 holds; at a full slot each further hold goes to native code's overflow map (`bump`, crossed with the counts past a record's count byte), so no count sticks at its limit.
+
+### `packages/common/src/built-arena.ts::Arena::holdCell`
+
+Takes what a second holder of a cell holds, and answers the cell that holder keeps: a record or run held once more, by the same cell; for a leaf's or captured text's `TextRef`, a copy of its own holding the entry once more, the cell naming the copy with the same edges. A unit and an absent slot hold nothing.
+
+### `packages/common/src/built-arena.ts::Arena::withLeafTextRef`
+
+Calls a function with a `TextRef` of a kind over a built leaf's text, for the length of the call: the one the leaf's holder names while that one is live and of that kind, else a new one (`placeTextRef`), freed once the function returns or throws. An engine's render of a built leaf alone takes its `TextRef` through it, so a render leaves no `TextRef` and no hold behind. It crosses the releases waiting first (`ArenaRecords.cross`), so a `TextRef` whose holder's release is waiting is not lent.
 
 ### `packages/common/src/built-arena.ts::Arena::namesOwnNode`
 
@@ -1739,7 +1759,7 @@ Replaces one side of a node, named by its key, with the entries a `$trivia` writ
 
 A parsed node's side is a range of its source that the side's entries replace. The arena writes an entry into the parse's list of replaced ranges: the node, its side, the byte the side starts at, and a row holding the entries whole, with no header codes. A trailing side starts where the node ends. A leading or inner side starts where the first record the parse placed there starts, else where the node starts. A leaf's span comes from its cell, and a unit's, which no cell keeps, from native (`ArenaRecords.unitSpan`), the only native call such a write makes. A list one count holds that already has an entry for the side is written over, its row too where it can be. Any other list is written anew in a builder's chunk, holding each row it keeps once more, and the old list is given back (`held.replaced`). The parse's records keep the rows it placed. An inner side of a unit or a leaf takes no entries. Whether a node's inner side may take entries is asked before the write reaches the arena (`writeTrivia`).
 
-An entry is kept as a cell, the same way a cell slot keeps a value: a layout member as its unit, a kind with text as a leaf entry, which holds its string chunk once more, and a comment's record as one that is the side's own. A comment the side already holds, or that the parse placed there, stays that record. So putting a comment before those there leaves them what they were, their place in the source included, and giving back what a write took away restores it. A comment a builder made, placed for the first time, moves to the side as a node moves to a cell (`Arena::place`), and its handle becomes a view of the entry there. Any other, a read's or one already placed, is copied: its typed children and their comments with it, its list settings, and each text that is a slice of a read's source as a whole text of the pool. A comment whose kind has no slots, and an `ERROR`, is copied as its text. So a comment put in several places is a record of its own at each, and none of them keeps the read it came from. A C# directive is several tokens, and what stands between them, blanks and a comment of its own, is in none of its slots (`triviaWithoutFullForm`), so a copy of one would lose it. A parsed one is held once more instead: it prints from the source it was read from, and keeps that read. Any other entry, or a node named by a site, is refused before anything is written.
+An entry is kept as a cell, the same way a cell slot keeps a value: a layout member as its unit, a kind with text as a leaf entry, with a `TextRef` of its own that holds its entry once more, and a comment's record as one that is the side's own. A comment the side already holds, or that the parse placed there, stays that record. So putting a comment before those there leaves them what they were, their place in the source included, and giving back what a write took away restores it. A comment a builder made, placed for the first time, moves to the side as a node moves to a cell (`Arena::place`), and its handle becomes a view of the entry there. Any other, a read's or one already placed, is copied: its typed children and their comments with it, its list settings, and each text that is a slice of a read's source as a whole text of the pool. A comment whose kind has no slots, and an `ERROR`, is copied as its text. So a comment put in several places is a record of its own at each, and none of them keeps the read it came from. A C# directive is several tokens, and what stands between them, blanks and a comment of its own, is in none of its slots (`triviaWithoutFullForm`), so a copy of one would lose it. A parsed one is held once more instead: it prints from the source it was read from, and keeps that read. Any other entry, or a node named by a site, is refused before anything is written.
 
 A leading or trailing side of gap members alone, no more than the header keeps codes for, goes into the header's layout codes and has no row. Any other side, an inner or an empty one among them, is a row that holds the whole side, and the header keeps no codes for it. The row is written over the old one when one count holds the old run and the new one is no longer; otherwise it is placed anew and the old one released. The record's side record of rows is written in place when only this record holds it and its fields stay the same. Otherwise it is written anew over the side record it names, and the old one is given back.
 
@@ -1765,7 +1785,7 @@ The bytes in its source of the unit a key names (`NativeEngineLike.readUnitSpan`
 
 ### `packages/common/src/built-arena.ts::Arena::withKeptSides`
 
-The sides of a lone built leaf rendered as a root, which has no holder and so no site to keep them at, kept for the one render that reads them. Each entry is kept as `writeSide` keeps it (`#keptEntries`): a layout member as its unit and a text entry as a leaf entry holding its string chunk. Unlike a side write, a record is held once more as it is, neither copied nor given its handle's count, because the sides last only for the render. Every count the cells hold is given back once the callback returns, even when it throws. The engine passes the cells to `renderBuiltLeaf`, so native reads the entries in chunks JavaScript opened and never writes one itself.
+The sides of a lone built leaf rendered as a root, which has no holder and so no site to keep them at, kept for the one render that reads them. Each entry is kept as `writeSide` keeps it (`#keptEntries`): a layout member as its unit and a text entry as a leaf entry with a `TextRef` of its own holding its entry. Unlike a side write, a record is held once more as it is, neither copied nor given its handle's count, because the sides last only for the render. Every count the cells hold is given back once the callback returns, even when it throws. The engine passes the cells to `renderBuiltLeaf`, so native reads the entries in chunks JavaScript opened and never writes one itself.
 
 ### `packages/common/src/built-arena.ts::refuseOtherEngine`
 
@@ -1835,11 +1855,11 @@ Drops one count of the entry at `at`, which `held` names the form of (`#dropCoun
 
 ### `packages/common/src/built-arena.ts::Arena::placeTextRef`
 
-The built text a leaf placed under a built record names: the leaf's own `$textRef` while it still names a live `TextRef`, else the whole `TextRef` of the leaf's kind and its text (`textOfBuilt`), which becomes the leaf's `$textRef`. So a leaf placed twice names one `TextRef`. A placed leaf whose holder was released never reaches it: its callers, a built record's placement (`cellOf`) and an engine's render of the leaf alone, refuse it first (`refuseReleasedLeaf`), as its text read does. It crosses the releases waiting first (`ArenaRecords.cross`).
+A new `TextRef` of a kind for a placement of the built leaf whose text is given: a copy of the `TextRef` its holder names while that one is live, its words copied and its head's kind replaced, holding its entry once more; else a new whole `TextRef` over its text (`textRef`). Each placement of a leaf owns the `TextRef` it gets. A placed leaf whose holder was released never reaches it: its caller, a built record's placement (`cellOf`), refuses it first (`refuseReleasedLeaf`), and writes the leaf's sides at its site before the `TextRef`, so a refused side leaves no `TextRef` behind.
 
 ### `packages/common/src/built-arena.ts::Arena::textRefAt`
 
-The built text of the `TextRef` at an address, a builder's or native's: its address, its text and the words of its `TextRef` chunk. The text is read here, from the fields of the one decode of the `TextRef` that also gives its kind and entry (`#textOfFields`, which `textOf` shares), so acquiring a placed leaf (`leafAt`) reads its text and its first `$text` finds it carried. Its text is not left for that first read: the read would then sit inside `leafText`, the one `$text` of every built leaf, and make it too large for V8 to inline where `$text` is called, so every read of every built leaf's text, a literal's included, would be a call. It is kept per `TextRef` chunk, so asking again while the `TextRef` lives answers the same object. An address in no `TextRef` chunk is refused: a built cell names no `TextRef` there.
+The built text of the live `TextRef` at an address, a builder's or native's: its address, its text and the words of its `TextRef` chunk; an address no live `TextRef` starts at is refused. The text is read here, from the fields of the one decode of the `TextRef` that also gives its kind and entry (`#textOfFields`, which `textOf` shares), so acquiring a placed leaf (`leafAt`) reads its text and its first `$text` finds it carried. It is kept by address until the `TextRef` is freed (`dropCell`), which forgets it before the address could name another.
 
 ### `packages/common/src/built-arena.ts::Arena::textOfBuilt`
 
@@ -1887,9 +1907,7 @@ Runs `place`, and while it runs, `leafTextRef` keeps what it read of the last ho
 
 ### `packages/common/src/built-arena.ts::Arena::leafTextRef`
 
-Names a read's node placed in a built record by a `TextRef`, the one its holder's cell names: the leaf at the node's site, or, for a record named with no site at a kind not its own, the record's own node at the site its side record gives it (`#ownSite`). Placed at a kind other than that `TextRef`'s, the node gets a `TextRef` of the placed kind over the same slice: the cell's words with the head's kind replaced (`#retypedTextRef`), written beside the builders' `TextRef`s. That `TextRef` chunk takes one count of the read's source string chunk the first time it names an entry there (`#countEntry`), as native's `write_text_ref` does and native's chunk free gives back (`named_strings`), so the source outlives the read. It takes one count of the `TextRef` chunk for the built cell, as any built cell naming a `TextRef` does, and nothing keeps the read's holder record. It refuses an item a node's name cannot give (`leafItemPastNames`; `storeList` refuses one before it writes the list), a record named with no site whose side record names no own node, and a site whose cell names no text.
-
-The node's sides are occurrence facts of its site, as a unit's are, so they move as a unit's do: each side of it that holds an entry, whether the read gave it or a write did, the record's own sides for its own node, is kept on the draft for the site in the built record as the cells the read holds it in, and `view` writes them there, each comment copied. Those cells are the row's as they are, or, for a side of the record's own node that its header keeps, the gap kinds as units. For a side the read's list of replaced ranges holds, its row is used in place of the record's. The read and its list are looked up once per leaf. Inside `placingLeaves` they are looked up once per run of a holder's leaves, until a write or a release drops them. A write on the placed leaf goes to that site from then on, and a write on the read's node stays the read's; object storage, which holds the read's node itself, shares it both ways. The placed leaf is a built leaf: it has no read coordinate, so its NodeId, `$equals` against the read's node, query address (a built leaf has no `$query`) and coordinate span are a built leaf's. A record's own node placed into a copy of that same record brings no sides to its site: the copy has them as the record's own. Where a new list holds the own node of the list it replaces, the comments stay at the leaf, and the list takes none (`takeOver`). Native's record writer places a read's leaf the same way, but holds each comment's record once more (`arena::write::coordinate_cell`, `read_text_ref`, `TriviaStore::kept_sides`, `TriviaStore::write_kept_sides_in`).
+A new `TextRef` of a kind over the text of a parsed node placed in a built record, for the cell that is to name it: a copy of the `TextRef` its holder's cell names, at the node's site, or, for a record named with no site at a kind not its own, at the site its side record gives the record's own node (`#ownSite`), its head's kind replaced. The copy holds the source's entry once more, so it lives on past the parsed tree's release. Each side the node holds is kept on the drafted record for its site before the copy is made.
 
 ### `packages/common/src/built-arena.ts::placedCoordinateOf`
 
@@ -2088,6 +2106,10 @@ Native crosses the data when the render handle is first asked for text, which ca
 ### `packages/common/src/node-data.ts::nodeIdentity`
 
 What says that two values are the same item of one holder, whichever view each came through: a unit's kind id (or `true` for a flag), and for a node its place. In object storage that is the handle a read node names, which holds the number of its tree, and with a copy also the number of the copy's token (`nodeNameOf`), so a node and its copy are two items; in arena storage it is the address of the record or of the leaf's cell, and only in `arena`, since two engines' arenas give out the same addresses. A node of another arena, a node a builder just returned and a raw node are each only themselves. An edited node is not the node it came from, which sets it apart from `itemIdentity`: that one follows a node through a rebuild. `undefined` stands for a value that is no item, such as text.
+
+### `packages/common/src/node-data.ts::cellNameOf`
+
+What names a node in arena storage: the record it is, or the record that holds it with the word and item of its cell, for a leaf. A view, a coordinate, a leaf's handle and a cell of a record that stand for one node give one name.
 
 ### `packages/common/src/node-data.ts::inOwnWrappers`
 
@@ -3526,9 +3548,7 @@ The place rows of a kind builders write slot by slot, or `undefined` for one the
 
 ### `packages/common/src/built-arena.ts::Arena::updating`
 
-Runs `build`, which makes and publishes what an `$update` puts in the place of the tree at `start`, as one scope. The update releases the old tree at its commit (`replaceRoot`), so until then a node of it placed in the new one is held once more, neither copied nor moved. When the scope ends, a record the callback put in two places is copied for each place but one.
-
-What `build` makes belongs to the commit scope the tree was made in. So a root of a scope opened since moves into the tree and outlives its scope there.
+Runs `build`, which makes and publishes what an `$update` puts in the place of the tree at `start`, as one scope, with the releases waiting crossed to native before its first write and the update's own crossed before it returns. The update releases the old tree at its commit (`replaceRoot`), so until then a node of it placed in the new one is held once more, neither copied nor moved. When the scope ends, a record the callback put in two places is copied for each place but one.
 
 ### `packages/common/src/built-arena.ts::Arena::call`
 

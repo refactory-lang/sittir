@@ -570,6 +570,8 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_entry_starts_until_its
     use sittir_core::engine::Backing;
     let source = "fn f() {\n    // c\n    g(1);\n}\n";
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+    let opened = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parsed tree that opens the TextRef chunk native writers append to").root.expect("a root");
+    engine.written().release(Held::Record(opened), true).expect("its release");
     let before = engine.written().built().allocated_bytes();
     let parse = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
     let root = parse.root.expect("a root");

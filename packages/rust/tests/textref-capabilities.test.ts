@@ -706,17 +706,26 @@ describe('the read a native entry is given, in arena storage', async () => {
 	it('keeps a held render and a released view from what a later read left at their address', async () => {
 		using fresh = await rust.createEngine({ nodeStorage: 'arena' });
 		const { root, item } = functionIn('fn first(a: i32) { one(); }\n', fresh);
-		const at = routeOf(root).$at;
+		const [at, itemAt] = [routeOf(root).$at, routeOf(item).$at];
 		const held = fresh.render(dataOf(item));
 		fresh.release(root);
 		expect(() => String(held)).toThrow(/released/);
-		let landed = false;
-		for (let n = 0; n < 200_000 && !landed; n++) {
-			const next = fresh.parse('fn later(b: u8) { two(); }\n');
-			landed = routeOf(next).$at === at;
-			if (!landed) fresh.release(next);
-		}
-		expect(landed).toBe(true);
+		// Chunk numbers come back first freed, first given once the fresh ones run out. The tree of `;` writes no TextRef,
+		// so it takes two numbers each time round; one that writes TextRefs takes a third whenever its TextRef chunk fills.
+		const roundsUntilLanding = (): number => {
+			for (let rounds = 0; rounds < 200_000; rounds++) {
+				const next = fresh.parse(';\n');
+				const landed = routeOf(next).$at === at;
+				fresh.release(next);
+				if (landed) return rounds;
+			}
+			throw new Error(`no parsed tree landed at ${at}`);
+		};
+		roundsUntilLanding();
+		const between = roundsUntilLanding();
+		for (let round = 0; round < between; round++) fresh.release(fresh.parse(';\n'));
+		const later = fresh.parse('fn later(b: u8) { two(); }\n');
+		expect([routeOf(later).$at, routeOf(later.statements()[0]).$at]).toEqual([at, itemAt]);
 		expect(() => String(held)).toThrow(/released/);
 		for (const view of [root, item]) expect(() => arenaOf(root).refuseStaleRoute(view)).toThrow(/released/);
 	}, 120_000);

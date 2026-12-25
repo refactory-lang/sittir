@@ -5,7 +5,7 @@ import java from '../../java/src/index.ts';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
-import { withDraft } from '../src/with-draft.ts';
+import { updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const GRAMMARS: Readonly<Record<string, any>> = { csharp, go, java, python, rust, typescript };
@@ -299,17 +299,30 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			expect(String(once.$with.elements([engine.build.identifier('w'), ...once.elements()]))).toBe('[w, x.z, true /* 2 */]');
 		});
 
+		it.each(['x', 'x.y'])('finds a keyword by the item %s before it, in a parsed list and in a built one', async (item) => {
+			using found = await find('typescript', `[true /* 1 */, ${item}, true /* 2 */];\n`, 'Array');
+			const { engine, node } = found;
+			const built = node.$with.elements([...node.elements(), engine.build.identifier('z')]);
+			for (const list of [node, built]) {
+				const [, kept, two] = list.elements();
+				expect(String(list.$with.elements([kept, two]))).toBe(`[${item}, true /* 2 */]`);
+			}
+		});
+
 		describe('with items dropped, moved, edited and put in at random', () => {
 			const call = (items: string): string => `fn f() { g(${items}); }\n`;
 			const array = (items: string): string => `[${items}];\n`;
 			const itemsOf = (node: any): readonly any[] => [...node];
 			const elementsOf = (node: any): readonly any[] => node.elements();
 			const assigned = (node: any, items: readonly unknown[]): unknown => withDraft(node, (draft: any) => void (draft.elements = items));
+			const updated = (root: any, change: (draft: any) => void): unknown => (updateDraft(root, change), root);
 			const LISTS = {
 				'a list with wrappers': ['rust', call, 'ArgumentsElements', itemsOf, (node: any, items: readonly unknown[]) => node.$with.items(...items)],
 				'a list with wrappers, set in a draft,': ['rust', call, 'Arguments', itemsOf, assigned],
+				'a list with wrappers, set in an update of its file,': ['rust', call, 'Arguments', itemsOf, (_: any, items: readonly unknown[], root: any) => updated(root, ({ statements: [fn] }) => void (fn.body.statements[0].content.expression.arguments = items))],
 				'a list without': ['typescript', array, 'Array', elementsOf, (node: any, items: readonly unknown[]) => node.$with.elements(items)],
-				'a list without, set in a draft,': ['typescript', array, 'Array', elementsOf, assigned]
+				'a list without, set in a draft,': ['typescript', array, 'Array', elementsOf, assigned],
+				'a list without, set in an update of its file,': ['typescript', array, 'Array', elementsOf, (_: any, items: readonly unknown[], root: any) => updated(root, ({ statements: [statement] }) => void (statement.expression.elements = items))]
 			} as const;
 			const notesOf = (list: string): readonly string[] => list.split(',').map((item) => /\/\* (\d+) \*\//.exec(item)?.[1] ?? '');
 
@@ -325,16 +338,17 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 				};
 				const wrong: string[] = [];
 				for (let run = 0; run < 300; run++) {
-					const texts = Array.from({ length: 1 + below(6) }, (_, at) => (below(3) > 0 ? ['true', 'false'][below(2)]! : `x.p${at}`));
-					const isNode = (at: number): boolean => texts[at]!.startsWith('x');
+					const texts = Array.from({ length: 1 + below(6) }, (_, at) => (below(3) > 0 ? ['true', 'false'][below(2)]! : [`x.p${at}`, `y${at}`][below(2)]!));
+					const isNode = (at: number): boolean => /^[xy]/.test(texts[at]!);
 					const from: (number | undefined)[] = texts.map((_, at) => [below(3) === 0 ? below(9) : at, at] as const).filter(() => below(3) > 0).sort(([one], [other]) => one - other).map(([, at]) => at);
 					for (let count = below(3); count > 0; count--) from.splice(below(from.length + 1), 0, undefined);
 					if (from.length === 0) continue;
 					const text = source(texts.map((item, at) => `${item} /* ${at} */`).join(', '));
-					const node = engine.parse(text).$query().$descendants.ofType(lang.kinds[kind]).at(0);
+					const root = engine.parse(text);
+					const node = root.$query().$descendants.ofType(lang.kinds[kind]).at(0);
 					const own = read(node);
-					const given = from.map((at) => (at === undefined ? engine.build.identifier('z') : isNode(at) && below(4) === 0 ? own[at].$with.property('e') : own[at]));
-					const made = String(write(node, given));
+					const given = from.map((at) => (at === undefined ? engine.build.identifier('z') : texts[at]!.startsWith('x') && below(4) === 0 ? own[at].$with.property('e') : own[at]));
+					const made = String(write(node, given, root));
 					const notes = notesOf(made);
 					const nodeBefore = (at: number, isKept: (at: number) => boolean): number => (at < 0 || isKept(at) ? at : nodeBefore(at - 1, isKept));
 					const runOf = (at: number): number | undefined => from[nodeBefore(at, (before) => from[before] !== undefined && isNode(from[before]))];
@@ -345,7 +359,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 						const kept = from.flatMap((other, there) => (other !== undefined && texts[other] === texts[at] && runOf(there) === runOf(place) ? [other] : []));
 						return runOf(place) === homeOf(at) && String(held) === String(kept) ? notes[place] === String(at) : texts[Number(notes[place])] === texts[at];
 					});
-					if (!right || new Set(notes.filter(Boolean)).size !== notes.filter(Boolean).length) wrong.push(`${text.trim()} set to items ${from.map((at) => at ?? 'new')} is ${made}`);
+					if (!right || new Set(notes.filter(Boolean)).size !== notes.filter(Boolean).length) wrong.push(`${text.trim()} set to items ${from.map((at) => at ?? 'new')} is ${made.trim()}`);
 				}
 				engine.dispose();
 				expect(wrong).toEqual([]);

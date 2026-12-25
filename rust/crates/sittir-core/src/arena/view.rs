@@ -529,10 +529,8 @@ pub(super) fn parsed_cells(arena: &dyn ArenaRead, at: Address, shape: fn(KindId)
     let kind = arena.header_kind(at)?;
     let record = shape(kind).ok_or(malformed("record shape", u32::from(kind.0)))?;
     let mut cells = Vec::new();
-    super::cell::parsed_cell_walk(arena, at, record, |walked| {
-        if let super::cell::ParsedCell::Cell(shape, n, cell) = walked {
-            cells.push((shape, n, cell));
-        }
+    super::cell::parsed_cell_walk(arena, at, record, |shape, n, cell| {
+        cells.push((shape, n, cell));
         Ok(())
     })?;
     Ok(cells)

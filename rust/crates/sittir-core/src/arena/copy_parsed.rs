@@ -73,7 +73,8 @@ struct ParsedCopier<'a> {
     written: Vec<(Address, Address)>,
     /// The bytes of each node copied, of which the entry starts are kept.
     bytes: Vec<Span>,
-    /// What the copied sides hold once more, taken when the copy is whole.
+    /// The copies of records a second row names, each held once more when
+    /// the copy is whole.
     held: Vec<Address>,
     owed: Vec<(CellWord, Address, u32)>,
     /// The room for a record's words, a list's, a side record's, and the
@@ -92,7 +93,8 @@ impl ArenaChunks {
     /// Copies each record of `asked`, parsed records whose source side record
     /// is at `from`, with every record under it, its sides and what they
     /// name, and gives the copies one source side record of their own over
-    /// the same source. A copy names each `TextRef` its original names.
+    /// the same source. A copy names a copy of each `TextRef` its original
+    /// names, and holds the source's entry for each as its original does.
     ///
     /// # Errors
     ///
@@ -139,7 +141,7 @@ impl ArenaChunks {
         };
         let ParsedCopier { writer, held, owed, .. } = copy;
         writer.finish(source, None)?;
-        held.into_iter().try_for_each(|at| self.hold_cell(at))?;
+        held.into_iter().try_for_each(|at| self.hold(at))?;
         Ok(ParsedCopies { records, owed })
     }
 }
@@ -243,13 +245,14 @@ impl ParsedCopier<'_> {
     }
 
     /// What the word `word` of the entry at `at` holds for the cell `cell` of
-    /// its original: a leaf's or captured text's `TextRef`, a unit and an
-    /// absent slot stay as they are; for a record, the word is owed.
+    /// its original: a copy of a leaf's or captured text's `TextRef`
+    /// (`copy_text`); a unit and an absent slot as they are; for a record,
+    /// the word is owed.
     fn copy_cell(&mut self, cell: CellWord, at: Address, word: u32) -> Result<u32, ArenaError> {
         let named = cell.address();
         match self.writer.chunk_kind(named.chunk()) {
             Some(ChunkKind::Units) => Ok(cell.0),
-            Some(ChunkKind::TextRefs) => self.writer.names_text_ref(named).map(|()| cell.0),
+            Some(ChunkKind::TextRefs) => self.copy_text(cell),
             Some(ChunkKind::Words) => self.owe(named, at, word, Some(cell.edges())).map(|()| 0),
             Some(ChunkKind::Strings) | None => Err(ArenaError::Malformed { what: "copied cell", word: cell.0 }),
         }
@@ -289,7 +292,9 @@ impl ParsedCopier<'_> {
             Some(rows) => rows.next.ok_or(malformed("copied rows over no side record", side))?,
         };
         let (mut words, mut entries) = (std::mem::take(&mut self.fields), std::mem::take(&mut self.entries));
-        copied_fields(&self.writer, under, self.from, self.to, &mut words, &mut entries)?;
+        if let Some(span) = copied_fields(&self.writer, under, self.from, self.to, &mut words, &mut entries)? {
+            self.writer.holds_text(span.entry())?;
+        }
         let len = narrow(words.len());
         let fields = self.writer.alloc(len)?;
         for &(word, record) in &entries {
@@ -344,8 +349,8 @@ impl ParsedCopier<'_> {
     }
 
     /// What the word `word` of the copied row at `at` holds for the entry
-    /// `cell` of its original: a layout member as it is; text by its
-    /// `TextRef`, held once more; a record of the source copied from by its
+    /// `cell` of its original: a layout member as it is; text by a copy of
+    /// its `TextRef` (`copy_text`); a record of the source copied from by its
     /// copy, which the row holds once more where the node copied has it, and
     /// which is copied beside the node where it has not. An entry that names a
     /// built record or one of another source side record is absent, and its
@@ -354,10 +359,7 @@ impl ParsedCopier<'_> {
         let named = cell.address();
         let copy = match self.writer.chunk_kind(named.chunk()) {
             Some(ChunkKind::Units) => return Ok(cell.0),
-            Some(ChunkKind::TextRefs) => {
-                self.held.push(named);
-                return Ok(cell.0);
-            }
+            Some(ChunkKind::TextRefs) => return self.copy_text(cell),
             Some(ChunkKind::Words) if self.writer.parsed_chunk(named.chunk()) && RunNodes::read_of(&self.writer, named)? == self.from => {
                 if let Some(&copy) = self.extras.get(&named) {
                     self.held.push(copy);
@@ -374,6 +376,13 @@ impl ParsedCopier<'_> {
             }
             Some(ChunkKind::Strings) | None => return Err(ArenaError::Malformed { what: "copied entry", word: cell.0 }),
         };
+        Ok(CellWord::of(copy, ChangedEdges::default())?.0 | cell.edges())
+    }
+
+    /// The cell of a copy of the `TextRef` the cell `cell` names, with its
+    /// edges, written for the copied tree (`ParsedWriter::copy_text_ref`).
+    fn copy_text(&mut self, cell: CellWord) -> Result<u32, ArenaError> {
+        let copy = self.writer.copy_text_ref(cell.address())?;
         Ok(CellWord::of(copy, ChangedEdges::default())?.0 | cell.edges())
     }
 }
@@ -472,6 +481,7 @@ pub(super) mod tests {
         list[0] = narrow(list.len() - 1);
         let list = if list[0] == 0 { CellWord(0) } else { ListCell::word(writer.push(&list).expect("a run")).expect("a list cell") };
         let bytes = writer.slice(KindId::BLANK, Span { start: node.bytes.start, end: node.bytes.end }).expect("a span");
+        writer.holds_text(bytes.entry()).expect("held by the side record's span");
         let side = SideRecord { at: Some(bytes), parent, read: Some(read), run, held_by_error: node.in_error, ..SideRecord::default() };
         let side = side.write_in(writer).expect("its side record");
         writer.names_read();
@@ -514,7 +524,7 @@ pub(super) mod tests {
 
     /// What an entry and all it holds spell, whatever their addresses: a
     /// record met again is its number among those met, save in a row a write
-    /// gave, which is spelled on its own.
+    /// gave, which is spelled on its own; a `TextRef` is what it names.
     pub(in crate::arena) struct Spelling<'a> {
         arena: &'a ArenaChunks,
         records: Vec<Address>,
@@ -541,6 +551,9 @@ pub(super) mod tests {
         }
 
         pub fn cell(&mut self, cell: CellWord) -> String {
+            if self.arena.chunk_kind(cell.address().chunk()) == Some(ChunkKind::TextRefs) {
+                return format!("={:?}^{}", self.arena.text_ref_at(cell.address()).expect("a TextRef"), cell.edges());
+            }
             if self.arena.chunk(cell.address().chunk()).is_none() {
                 return format!("={}", cell.0);
             }
@@ -706,7 +719,7 @@ pub(super) mod tests {
                 assert_eq!(spelled(&arena, copy).0, node);
                 arena.release(Held::Record(copy), false).expect("released");
             }
-            assert_eq!((parsed_live(&arena), arena.allocated_bytes()), (0, whole), "nothing is left, the source and the TextRefs gone with the last");
+            assert_eq!((parsed_live(&arena), arena.allocated_bytes() - arena.open_text_refs_bytes(), arena.live_text_refs()), (0, whole, 0), "nothing is left but the TextRef chunk native writers append to, with none live: the source and the TextRefs gone with the last");
         }
     }
 
@@ -741,11 +754,11 @@ pub(super) mod tests {
         let other = parsed(&mut arena);
         let source = read_source(&arena, side).expect("its source");
         let counted = |arena: &mut ArenaChunks| -> Vec<u8> { records.iter().map(|&at| arena.count_of(at).expect("a count")).collect() };
-        let before = (parsed_live(&arena), arena.allocated_bytes(), arena.text_count(source.chunk()), counted(&mut arena));
+        let before = (parsed_live(&arena), arena.allocated_bytes(), arena.live_text_refs(), arena.text_holds(source), counted(&mut arena));
         for (n, what, word) in [(NODE, "copied record outside its source's spans", other.records[FIRST].0), (BESIDE, "copied record's source side record", other.side.0)] {
             assert_eq!(arena.copy_parsed(side, &[records[NODE], other.records[n]]).expect_err("a record of another tree"), ArenaError::Malformed { what, word });
         }
-        assert_eq!((parsed_live(&arena), arena.allocated_bytes(), arena.text_count(source.chunk()), counted(&mut arena)), before);
+        assert_eq!((parsed_live(&arena), arena.allocated_bytes(), arena.live_text_refs(), arena.text_holds(source), counted(&mut arena)), before);
         arena.release(Held::Record(other.records[0]), true).expect("released");
         let refused = arena.copy_parsed(other.side, &[other.records[0]]);
         assert!(refused.is_err(), "a released tree");

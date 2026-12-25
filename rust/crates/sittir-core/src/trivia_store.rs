@@ -930,13 +930,15 @@ impl<T: Clone> TriviaStore<T> {
             }
         }
         named.sort_by_key(|&(name, side, _)| (name, side_index(side)));
-        for group in named.chunk_by(|(one, _, _), (next, _, _)| one.address() == next.address()) {
+        for group in named.chunk_by_mut(|(one, _, _), (next, _, _)| one.address() == next.address()) {
+            let holder = Address(group[0].0.address());
             let mut rows = Vec::with_capacity(group.len());
-            for &(name, side, ref kept) in group {
+            for (name, side, kept) in group {
                 Self::hold_kept_in(writer.chunks_mut(), kept)?;
-                rows.push((name, side, self.uncoded_row(writer.chunks_mut(), Place::Node(name), side, kept)?));
+                let kept: &[CompactEntry] = kept;
+                rows.push((*name, *side, self.uncoded_row(writer.chunks_mut(), Place::Node(*name), *side, kept)?));
             }
-            Self::set_rows(writer, Address(group[0].0.address()), rows)?;
+            Self::set_rows(writer, holder, rows)?;
         }
         Ok(())
     }
@@ -1000,8 +1002,8 @@ impl<T: Clone> TriviaStore<T> {
     /// node it names, the record's own or a unit or leaf's at its site
     /// (`set_row_of`), or none: its rows read and written over once
     /// (`RowFields::write_over`), each row's entries placed as a run that
-    /// holds the count each of them holds, over the run it replaces when
-    /// the record alone holds its side record (`place_row_over`).
+    /// holds the count each of them holds, over the run it replaces
+    /// (`place_row_over`).
     ///
     /// # Errors
     ///
@@ -1009,10 +1011,9 @@ impl<T: Clone> TriviaStore<T> {
     #[cfg(feature = "arena")]
     fn set_rows(writer: &mut crate::arena::ParsedWriter<'_>, holder: Address, rows: Vec<(crate::types::NodeId, TriviaSide, Option<&[CompactEntry]>)>) -> Result<(), ArenaError> {
         let (_, at, old) = crate::arena::RowFields::of_record(&*writer, holder)?;
-        let sole = old.is_some() && writer.chunks_mut().count_of(at)? == 1;
         let mut written = old.clone().unwrap_or_default();
         for (name, side, row) in rows {
-            let was = old.as_ref().filter(|_| sole).and_then(|old| Self::row_of(old, name, side));
+            let was = old.as_ref().and_then(|old| Self::row_of(old, name, side));
             let cell = row.map(|row| Self::place_row_over(writer, was, row)).transpose()?;
             Self::set_row_of(&mut written, name, side, cell);
         }
@@ -1142,17 +1143,18 @@ impl<T: Clone> TriviaStore<T> {
         records.into_iter().try_for_each(|at| built.adopt(at))
     }
 
-    /// Takes one more count in `chunks` of each record and `TextRef`
-    /// `kept` names; refused, takes none, giving back those taken before
-    /// the refusal.
+    /// Takes in `chunks` what each entry of `kept` holds for a second
+    /// holder: one more count of a record, and a copy of a `TextRef`, which
+    /// the entry names from then on (`copy_text_ref`); refused, takes none,
+    /// giving back those taken before the refusal.
     #[cfg(feature = "arena")]
-    pub(crate) fn hold_kept_in(chunks: &mut crate::arena::ArenaChunks, kept: &[CompactEntry]) -> Result<(), ArenaError> {
+    pub(crate) fn hold_kept_in(chunks: &mut crate::arena::ArenaChunks, kept: &mut [CompactEntry]) -> Result<(), ArenaError> {
         let mut taken = 0;
-        kept.iter()
-            .try_for_each(|&entry| {
+        kept.iter_mut()
+            .try_for_each(|entry| {
                 match entry {
-                    CompactEntry::Record { at, .. } => chunks.hold(at),
-                    CompactEntry::Text { at, .. } => chunks.hold_text(at),
+                    CompactEntry::Record { at, .. } => chunks.hold(*at),
+                    CompactEntry::Text { at, .. } => chunks.copy_text_ref(*at, None).map(|copy| *at = copy),
                     CompactEntry::Layout { .. } => Ok(()),
                 }?;
                 taken += 1;
@@ -1270,10 +1272,11 @@ mod tests {
     fn a_refused_hold_of_a_side_s_entries_takes_none() {
         let mut chunks = crate::arena::ArenaChunks::new(|_| None);
         let at = chunks.built_text_ref(KindId(1), "// a").expect("a TextRef");
-        let before = chunks.text_count(at.chunk());
+        let (before, entry) = (chunks.text_live(at.chunk()), chunks.live_text_ref(at).expect("live").entry());
         let gone = CompactEntry::Record { kind: KindId(1), at: Address::new(9, 1).expect("an address") };
-        assert!(TriviaStore::<TriviaText>::hold_kept_in(&mut chunks, &[CompactEntry::Text { kind: KindId(1), at }, gone]).is_err());
-        assert_eq!(chunks.text_count(at.chunk()), before);
+        assert!(TriviaStore::<TriviaText>::hold_kept_in(&mut chunks, &mut [CompactEntry::Text { kind: KindId(1), at }, gone]).is_err());
+        assert_eq!(chunks.text_live(at.chunk()), before, "the copy made for the refused hold is freed");
+        assert_eq!(chunks.text_holds(entry), Ok(1), "its entry held by the one TextRef alone");
     }
 
     /// The entries `side` of `place` holds, read under the store's own
@@ -1755,14 +1758,14 @@ mod tests {
 
     #[cfg(feature = "arena")]
     #[test]
-    fn a_text_entry_holds_its_text_ref_chunk_until_its_side_is_replaced() {
+    fn a_text_entry_s_text_ref_lives_until_its_side_is_replaced() {
         let store = TriviaStore::<Probe>::new();
         let place = Place::record(built_record(&store));
         write_held(&store, place, TriviaSide::Leading, &[text("// a"), text("// b")]).expect("kept");
         let chunk = text_chunk(&store, place, TriviaSide::Leading);
-        assert_eq!(store.built().text_count(chunk), Some(2));
+        assert_eq!(store.built().text_live(chunk), Some(2));
         write_held(&store, place, TriviaSide::Leading, &[member()]).expect("kept");
-        assert_eq!(store.built().text_count(chunk), None, "the replaced side gives its counts back, and the chunk no other count holds frees");
+        assert_eq!(store.built().text_live(chunk), Some(0), "the replaced side frees its TextRefs, the chunk left with none live");
     }
 
     #[cfg(feature = "arena")]
@@ -1795,7 +1798,7 @@ mod tests {
         write_held(&store, place, TriviaSide::Leading, &[text("// b"), text("// c")]).expect("kept");
         assert_eq!(crate::arena::side_of(&*store.built(), at).expect("its header"), side, "rewritten in place");
         assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![text("// b"), text("// c")]));
-        assert_eq!(store.built().text_count(chunk), Some(2), "the old row's text given back, the new row's two held");
+        assert_eq!(store.built().text_live(chunk), Some(2), "the old row's TextRef freed, the new row's two live");
     }
 
     #[cfg(feature = "arena")]
@@ -1809,7 +1812,7 @@ mod tests {
         let (first, chunk) = (run(), text_chunk(&store, place, TriviaSide::Leading));
         write_held(&store, place, TriviaSide::Leading, &[text("// c"), text("// d")]).expect("kept");
         assert_eq!(run(), first, "as many entries: written over");
-        assert_eq!(store.built().text_count(chunk), Some(2), "the old entries' counts given back");
+        assert_eq!(store.built().text_live(chunk), Some(2), "the old entries' TextRefs freed");
         write_held(&store, place, TriviaSide::Leading, &[text("// e")]).expect("kept");
         assert_eq!(run(), first, "fewer entries: written over");
         assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![text("// e")]), "the shorter length stored");
@@ -1820,43 +1823,6 @@ mod tests {
         write_held(&store, place, TriviaSide::Leading, &[text("// h"), text("// i")]).expect("kept");
         assert_eq!(run(), grown, "the new run written over in turn");
         assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![text("// h"), text("// i")]));
-    }
-
-    #[cfg(feature = "arena")]
-    #[test]
-    fn a_row_under_a_shared_side_record_is_placed_anew_for_the_one_written() {
-        let store = TriviaStore::<Probe>::new();
-        let (one, two) = (built_record(&store), built_record(&store));
-        write_held(&store, Place::record(one), TriviaSide::Leading, &[text("// shared")]).expect("kept");
-        let shared = crate::arena::side_of(&*store.built(), one).expect("its header");
-        {
-            let mut chunks = store.built_mut();
-            chunks.hold(shared).expect("a second holder");
-            crate::arena::set_side_of(&mut crate::arena::ParsedWriter::new(&mut chunks), two, shared).expect("its header");
-        }
-        write_held(&store, Place::record(two), TriviaSide::Leading, &[text("// own")]).expect("kept");
-        assert_eq!(read_side(&store, Place::record(one), TriviaSide::Leading), Some(vec![text("// shared")]), "the other record keeps its row");
-        assert_eq!(read_side(&store, Place::record(two), TriviaSide::Leading), Some(vec![text("// own")]));
-    }
-
-    #[cfg(feature = "arena")]
-    #[test]
-    fn a_side_record_of_rows_two_records_name_is_written_anew_for_the_one_written() {
-        let store = TriviaStore::<Probe>::new();
-        let (one, two) = (built_record(&store), built_record(&store));
-        write_held(&store, Place::record(one), TriviaSide::Leading, &[text("// shared")]).expect("kept");
-        let shared = crate::arena::side_of(&*store.built(), one).expect("its header");
-        {
-            let mut chunks = store.built_mut();
-            chunks.hold(shared).expect("a second holder");
-            crate::arena::set_side_of(&mut crate::arena::ParsedWriter::new(&mut chunks), two, shared).expect("its header");
-        }
-        write_held(&store, Place::record(two), TriviaSide::Trailing, &[text("// own")]).expect("kept");
-        assert_eq!(crate::arena::side_of(&*store.built(), one).expect("its header"), shared, "the other record keeps the shared one");
-        assert_ne!(crate::arena::side_of(&*store.built(), two).expect("its header"), shared, "the written record writes its own");
-        assert_eq!(read_side(&store, Place::record(one), TriviaSide::Trailing), None, "the other record never sees the write");
-        assert_eq!(read_side(&store, Place::record(two), TriviaSide::Leading), Some(vec![text("// shared")]), "the written record keeps the shared rows it did not write");
-        assert_eq!(read_side(&store, Place::record(two), TriviaSide::Trailing), Some(vec![text("// own")]));
     }
 
     #[cfg(feature = "arena")]

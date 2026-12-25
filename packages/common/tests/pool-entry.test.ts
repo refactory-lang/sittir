@@ -41,3 +41,17 @@ describe('two reads of one text share its pool entry and nothing else', () => {
 		expect(survivor.$render().toString()).toBe(rendered[1 - released]);
 	});
 });
+
+describe("a built leaf's pool entry", () => {
+	it.each([
+		['32 units, each ASCII', (n: number) => String(n).padStart(32, 'a')],
+		['33 units, each ASCII', (n: number) => String(n).padStart(33, 'b')],
+		['31 ASCII units, then one past ASCII', (n: number) => `${String(n).padStart(31, 'c')}é`],
+		['units past ASCII', (n: number) => `café_名前${n}`]
+	] as const)('holds the UTF-8 bytes native renders, in more entries than one string chunk holds: %s', async (_, name) => {
+		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
+		const names = Array.from({ length: 600 }, (_, n) => name(n));
+		const root = rs.build.sourceFile({ statements: names.map((text) => rs.build.expressionStatement.terminated(rs.build.identifier(text))) });
+		expect(rs.render(root).toString()).toBe(names.map((text) => `${text};\n`).join(''));
+	});
+});

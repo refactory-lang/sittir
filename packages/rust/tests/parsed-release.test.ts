@@ -73,8 +73,10 @@ describe.each(['arena', 'object'] as const)('a parsed root released, %s storage'
 describe('a parsed root released, arena storage', () => {
 	it('frees every chunk its parse took', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
+		const source = 'fn a() { x; }\n// c\nfn b() {}\n';
+		rs.release(rs.parse(source));
 		const before = chunks(rs);
-		const root: any = rs.parse('fn a() { x; }\n// c\nfn b() {}\n');
+		const root: any = rs.parse(source);
 		expect(chunks(rs)).toBeGreaterThan(before);
 		rs.release(root);
 		expect(chunks(rs)).toBe(before);

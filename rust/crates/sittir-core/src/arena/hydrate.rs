@@ -254,13 +254,14 @@ pub trait HydrateInto: RecordSpace {
     /// shape.
     fn shape(&self, kind: KindId) -> Option<super::RecordShape>;
 
-    /// The span `span` of a record the read writes, a slice of its source's
-    /// entry of the blank kind, which its side record holds.
+    /// The span `span` of a parsed record, a slice of its source's entry of
+    /// the blank kind, which its side record holds: one more hold of that
+    /// entry, taken as the tree ends.
     ///
     /// # Errors
     ///
-    /// What `ParsedWriter::slice` refuses.
-    fn span(&self, span: Span) -> Result<TextRef, ArenaError>;
+    /// What `ParsedWriter::slice` and `ParsedWriter::holds_text` refuse.
+    fn span(&mut self, span: Span) -> Result<TextRef, ArenaError>;
 }
 
 impl HydrateInto for super::ParsedWriter<'_> {
@@ -288,8 +289,10 @@ impl HydrateInto for super::ParsedWriter<'_> {
         super::ParsedWriter::shape(self, kind)
     }
 
-    fn span(&self, span: Span) -> Result<TextRef, ArenaError> {
-        super::ParsedWriter::slice(self, KindId::BLANK, span)
+    fn span(&mut self, span: Span) -> Result<TextRef, ArenaError> {
+        let text = super::ParsedWriter::slice(self, KindId::BLANK, span)?;
+        super::ParsedWriter::holds_text(self, text.entry())?;
+        Ok(text)
     }
 }
 
@@ -1372,6 +1375,10 @@ impl<'a> Hydration<'a> {
             self.errors.pop();
             self.finish(error, error_span, parsed_side(None, None), KindId::ERROR)?;
         }
+        let shape = self.tree.shape(kind);
+        if shape.is_none() && kind != KindId::ERROR {
+            return Err(ArenaError::Malformed { what: "a parsed record of a kind with no shape", word: u32::from(kind.0) }.into());
+        }
         let at = Some(self.tree.span(span)?);
         let found = opened(&self.runs[..self.open], draft.at);
         let names_read = if found.is_some() { self.read.is_some() } else { side.read.is_some() };
@@ -1382,7 +1389,7 @@ impl<'a> Hydration<'a> {
                 let (holders, ended) = self.runs.split_at_mut(found);
                 let run = &mut ended[0];
                 run.close_to(u32::MAX);
-                run.leave_named_out(self.tree.shape(kind), held_by_error);
+                run.leave_named_out(shape, held_by_error);
                 run.number();
                 Self::end_apart(run, &mut self.starts, &mut self.apart, &mut *self.tree)?;
                 let from = self.placed.len();

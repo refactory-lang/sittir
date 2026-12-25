@@ -191,10 +191,16 @@ fn a_small_read_in_a_new_engine_takes_less_memory_than_one_shared_chunk() {
 
 /// Reads and releases one source after another until a read's directory
 /// lands at `read`, and answers that read, left live: every chunk number
-/// comes back once the fresh ones run out, so a later read can take a
-/// released read's addresses.
+/// comes back once the fresh ones run out, the first freed first, so
+/// builder words chunks are opened and sealed until the last fresh number is
+/// handed out, and the next tree takes the numbers a released one freed.
 fn read_until_at(engine: &mut Engine<RustGrammar>, read: Address) -> sittir_core::engine::ParsedRecords {
     use sittir_core::arena::count::Held;
+    use sittir_core::arena::MAX_BUILT_CHUNKS;
+    {
+        let mut built = engine.written().built_mut();
+        while built.alloc_words(1).expect("a builder words chunk").chunk < MAX_BUILT_CHUNKS - 1 {}
+    }
     for n in 0..200_000 {
         let next = engine.parse_records::<AnyNode>(&format!("fn h{n}() {{\n    k({n});\n}}\n")).expect("a parse");
         if next.read == read {

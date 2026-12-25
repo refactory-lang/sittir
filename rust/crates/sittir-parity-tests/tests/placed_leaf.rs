@@ -76,8 +76,9 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
             let wrote = (coordinate.kind.expect("a kind"), coordinate.span, leaf);
             placed += 1;
             sided_in_all += usize::from(sided);
+            let own = arena.text_ref_at(own_text).expect("the parsed leaf's TextRef");
             match Cell::decode(sittir_core::arena::CellWord(arena.words(at, 3).expect("its words")[2]), arena).expect("a cell") {
-                Cell::Leaf { kind, text, .. } if (kind, text) == (held_kind, own_text) => {}
+                Cell::Leaf { kind, text, .. } if kind == held_kind && text != own_text && arena.text_ref_at(text) == Ok(own) => {}
                 cell => differ.push(format!("{name} {wrote:?}: named by {cell:?}, its own TextRef {own_text:?} of {held_kind:?}")),
             }
             let copied = store.sides(Place::site(Site { holder: at, word: 2, item: ItemIndex(0) }), arena).expect("the site's sides").unwrap_or_default();
@@ -92,7 +93,7 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
 }
 
 #[test]
-fn a_placed_leaf_is_named_by_its_text_ref_and_its_sides_are_copied_to_its_site() {
+fn a_placed_leaf_is_named_by_a_copy_of_its_text_ref_and_its_sides_are_copied_to_its_site() {
     let checked = [
         ("python", placed_leaves::<sittir_python::PythonGrammar, sittir_python::render::AnyNode>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults)),
         ("regex", placed_leaves::<sittir_regex::RegexGrammar, sittir_regex::render::AnyNode>("regex", sittir_regex::RegexGrammar, sittir_regex::render::options::defaults)),
@@ -103,7 +104,7 @@ fn a_placed_leaf_is_named_by_its_text_ref_and_its_sides_are_copied_to_its_site()
     let mut sided_in_all = 0;
     for (name, (differ, sided, placed)) in checked {
         assert!(placed > 0, "{name}: its fixtures place leaves");
-        assert!(differ.is_empty(), "{name}: leaves placed otherwise than by their TextRef with their sides at their site:\n  {}", differ.join("\n  "));
+        assert!(differ.is_empty(), "{name}: leaves placed otherwise than by a copy of their TextRef with their sides at their site:\n  {}", differ.join("\n  "));
         sided_in_all += sided;
     }
     assert!(sided_in_all > 0, "the fixtures place leaves with a side");

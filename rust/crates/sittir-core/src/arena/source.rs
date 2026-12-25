@@ -1,11 +1,11 @@
-//! The string pool: each text native code holds, a read's source or a
+//! The string pool: each text native code holds, a parsed source or a
 //! built leaf's, is one entry in a built arena's string chunks, interned by
 //! its text: its length in bytes, a word, then its UTF-8 bytes padded to a
-//! word, with no kind. An entry names no record and no read: a read's own
-//! side record names its source's entry (`SideRecord::of_read`). Small
-//! entries share the string chunk the arena keeps open for them; an entry
-//! too long for one takes a chunk of its own. The pool forgets an entry when
-//! its chunk frees, and a built `TextRef` when its chunk or its entry's does.
+//! word, and to two words for the empty text, with no kind. An entry names
+//! no record and no tree: a source side record names its source's entry
+//! (`SideRecord::of_read`). Small entries share the string chunk the arena
+//! keeps open for them; an entry too long for one takes a chunk of its own.
+//! The pool forgets an entry with its last hold, before its chunk can free.
 
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, ChunkMem, TextRef, STRING_CHUNK_BYTES};
 use crate::types::KindId;
@@ -62,35 +62,26 @@ impl ArenaChunks {
         Ok(at)
     }
 
-    /// The whole `TextRef` of `kind` naming the pool entry of `text`, written
-    /// once for each kind and entry, with one count of its chunk for the
-    /// cell that names it.
+    /// A new whole `TextRef` of `kind` naming the pool entry of `text`, for
+    /// the one cell that is to name it (`write_text_ref`).
     ///
     /// # Errors
     ///
     /// What `intern` refuses, and what writing the `TextRef` refuses.
     pub fn built_text_ref(&mut self, kind: KindId, text: &str) -> Result<Address, ArenaError> {
         let entry = self.pool_entry(text)?;
-        let at = if let Some(&at) = self.built_text_refs.get(&(kind, entry)) {
-            at
-        } else {
-            let at = self.write_text_ref(&TextRef::Whole { kind, entry })?;
-            self.built_text_refs.insert((kind, entry), at);
-            at
-        };
-        self.hold_text(at)?;
-        Ok(at)
+        self.write_text_ref(&TextRef::Whole { kind, entry })
     }
 
-    /// The pool entry of `text`, written when the pool holds none, with no
-    /// count taken.
+    /// The live pool entry of `text`, written and placed when the pool holds
+    /// none, with no hold taken.
     fn pool_entry(&mut self, text: &str) -> Result<Address, ArenaError> {
         let hash = self.pool_hasher.hash_one(text.as_bytes());
         if let Some(&at) = self.pool.find(hash, |&at| self.entry_text(at).is_ok_and(|entry| entry == text.as_bytes())) {
             return Ok(at);
         }
         let len = u32::try_from(text.len()).map_err(|_| ArenaError::Full)?;
-        let size = HEAD_BYTES.checked_add(padded(len)).ok_or(ArenaError::Full)?;
+        let size = HEAD_BYTES.checked_add(padded(len)).ok_or(ArenaError::Full)?.max(super::count::ENTRY_MIN_BYTES);
         let (chunk, byte) = match self.sources {
             _ if size > STRING_CHUNK_BYTES => (self.alloc_parsed_bytes(size)?, 0),
             Some((chunk, used)) if used + size <= STRING_CHUNK_BYTES => {
@@ -108,8 +99,9 @@ impl ArenaChunks {
         // SAFETY: the arena's mutable borrow is held, so no other slice of
         // the chunk is live, and a native call runs no JavaScript.
         let out = unsafe { &mut mem.slice_mut()[byte as usize..(byte + size) as usize] };
-        out[..HEAD_BYTES as usize].copy_from_slice(&len.to_le_bytes());
+        *out.first_chunk_mut().ok_or(ArenaError::Full)? = len.to_le_bytes();
         out[HEAD_BYTES as usize..(HEAD_BYTES + len) as usize].copy_from_slice(text.as_bytes());
+        self.place_entry(at)?;
         let mut pool = std::mem::take(&mut self.pool);
         pool.insert_unique(hash, at, |&at| self.pool_hash(at));
         self.pool = pool;
@@ -121,16 +113,18 @@ impl ArenaChunks {
         self.pool_hasher.hash_one(self.entry_text(at).unwrap_or_default())
     }
 
-    /// Forgets each pool entry and built `TextRef` that chunk `chunk`, now
-    /// freed, held, and each built `TextRef` naming an entry there.
-    pub(super) fn forget_pool(&mut self, chunk: u32) {
-        self.pool.retain(|at| at.chunk() != chunk);
-        self.built_text_refs.retain(|&(_, entry), at| at.chunk() != chunk && entry.chunk() != chunk);
+    /// Forgets the pool entry at `at`, whose last hold is gone; an entry
+    /// the pool does not hold, a builder's, is left as it is.
+    pub(super) fn forget_entry(&mut self, at: Address) {
+        let hash = self.pool_hash(at);
+        if let Ok(entry) = self.pool.find_entry(hash, |&held| held == at) {
+            entry.remove();
+        }
     }
 
     fn alloc_parsed_bytes(&mut self, len: u32) -> Result<u32, ArenaError> {
         let chunk = self.number(len)?;
-        self.put(chunk, ArenaChunk::Bytes { mem: ChunkMem::zeroed(len as usize), cells: ChunkMem::zeroed(super::count::CELLS_META_BYTES), parsed: true });
+        self.put(chunk, super::count::strings_chunk(len, true));
         Ok(chunk)
     }
 }

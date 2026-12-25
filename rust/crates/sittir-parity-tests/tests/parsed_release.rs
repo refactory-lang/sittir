@@ -2,19 +2,33 @@
 //! and every entry the parse left with it, its source included, is released
 //! with it, each by its one holder. Every fixture source of every grammar,
 //! parsed and its root released, leaves the arena as it was before the
-//! parse, and a second release of the root does nothing.
+//! parse, and a second release of the root does nothing. The `TextRef` chunk
+//! native writers append to stays open until a new one replaces it, so it is
+//! first grown to its largest size, which a full one gives way to without
+//! changing the bytes.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::count::Held;
-use sittir_core::arena::HydrateNode;
+use sittir_core::arena::{Address, HydrateNode, CHUNK_WORDS};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::options::ResolvedOptions;
 use sittir_parity_tests::fixture_sources;
+
+/// Grows the `TextRef` chunk native writers append to to its largest size,
+/// as sources that write that many `TextRef`s do, and frees what it wrote.
+fn grow_text_refs<G: EngineGrammar>(engine: &mut Engine<G>) {
+    let mut built = engine.written().built_mut();
+    let written: Vec<Address> = (0..CHUNK_WORDS).map(|_| built.built_text_ref(sittir_core::types::KindId(1), "grown").expect("a TextRef")).collect();
+    for at in written {
+        built.release(Held::Text(at), false).expect("freed");
+    }
+}
 
 fn every_parse_is_released_whole<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> usize {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let sources = fixture_sources(name);
     assert!(!sources.is_empty(), "{name} has fixtures");
+    grow_text_refs(&mut engine);
     let mut kept = Vec::new();
     for source in &sources {
         let before = engine.written().built().allocated_bytes();

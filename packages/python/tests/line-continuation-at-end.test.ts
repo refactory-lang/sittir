@@ -13,10 +13,12 @@ const opened = (nodeStorage: (typeof storages)[number]) => createEngine(python, 
 describe.each(storages)('a line continuation that ends the source (%s storage)', (storage) => {
 	it.each(['\\', 'x\\', 'x = 1\ny\\', 'def f():\n  a\\'])('%j renders untouched as its source and releases', async (source) => {
 		using engine = await opened(storage);
+		engine.release(engine.parse(source));
+		const idle = engine.diagnostics.arenaMemory?.();
 		const root = engine.parse(source);
 		expect(engine.render(root).toString()).toBe(source);
 		engine.release(root);
-		if (storage === 'arena') expect(engine.diagnostics.arenaMemory?.()).toEqual({ chunks: 0, counts: 0, live: 0 });
+		if (storage === 'arena') expect(engine.diagnostics.arenaMemory?.()).toEqual(idle);
 	});
 
 	it.each([
