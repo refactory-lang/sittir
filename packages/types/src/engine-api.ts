@@ -263,7 +263,7 @@ export interface StructureRow {
 	readonly texts?: readonly (readonly [storageKey: string, label: string, texts: readonly string[]])[];
 	/** The arms of the kind's required choice, each as `[holds, needs]`: the `[storageKey, slot]` pairs it holds and the storage keys it needs. Every slot the node fills is held by one arm, and that arm's needed slots are filled; an empty list, `false` and a count of 0 fill nothing. */
 	readonly arms?: readonly (readonly [holds: readonly (readonly [storageKey: string, slot: string])[], needs: readonly string[]])[];
-	/** `[propertyName, label, expected, kinds]`: a value a hoisted slot's setter or builder takes, when it is a node, is one of `kinds` (membership): the hoisted content and each wrapper on the slot's chain. */
+	/** `[propertyName, label, expected, kinds]`: a value a hoisted slot's setter or builder takes, when it is a node, is one of `kinds` (membership): the hoisted content, each wrapper on the slot's chain, and the items of the list an array builds there. */
 	readonly hoisted?: readonly (readonly [propertyName: string, label: string, expected: string, kinds: readonly number[]])[];
 	/** `[storageKey, label, fold, held]`: a node of the fold `fold` that the slot stores fits one of the grammar kinds `held` names, as the fold's row reads them (`narrowings`). A copy shown as its source has no name of its own, so it is named by what it holds: `a pointer_type whose type is identifier / qualified_type / generic_type`. */
 	readonly folds?: readonly (readonly [storageKey: string, label: string, fold: number, held: readonly string[]])[];
