@@ -18,7 +18,7 @@ const TERMINATED: [string, string][] = [
 describe.each(engines)('a walk over a list whose last member ends in a newline (%s)', (_, engine) => {
 	it.each(TERMINATED)('takes the terminator arm of %s as its one token', (_, source) => {
 		const root = engine.parse(source);
-		const [arm, ...others] = [...root.$query().$descendants.ofType(engine.kinds.ImportSpecListArm)];
+		const [arm, ...others] = [...root.$query().$descendants.ofType(engine.kinds.ImportSpecs)];
 		expect(others).toEqual([]);
 		expect([...engine.query(arm!).$descendants]).toEqual([]);
 		expect([...root.$query().$descendants.ofType(engine.kinds.SourceFileText)]).toHaveLength(2);

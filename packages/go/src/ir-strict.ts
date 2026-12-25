@@ -4,4 +4,4 @@ import * as builders from './factories/strict.js';
 // `ir.*`: flat namespace: every grammar kind exposed as `ir.<camelCaseKind>`.
 // `ir.<supertype>.*`: grouped namespaces: each member re-keyed by its supertype-stripped short name (e.g. `ir.expression.binary` === `ir.binaryExpression`).
 // The strict engine's builder namespace: an entry takes built nodes, never text to coerce.
-export const ir: Ir<typeof builders> = builderNamespace(builders, false);
+export const ir: Ir<typeof builders> = builderNamespace(builders);

@@ -17,18 +17,18 @@ describe.each(['object', 'arena'] as const)('a Go statement list rebuilt with it
 		['a()\n\tb()', 'a()\nb()']
 	])('keeps its comments and blank lines: %j', async (statements, expected) => {
 		using separate = await createEngine(go, { nodeStorage });
-		const [list] = separate.parse(`package p\n\nfunc f() {\n\t${statements}\n}\n`).$query().$descendants.ofType(kinds.Statements) as Iterable<List>;
+		const [list] = separate.parse(`package p\n\nfunc f() {\n\t${statements}\n}\n`).$query().$descendants.ofType(kinds.StatementList) as Iterable<List>;
 		expect(list!.$with.items(...list!).$render()).toBe(expected);
 	});
 });
 
 describe('a Go statement list', () => {
 	it('built, writes one newline between statements', () => {
-		expect(ir.statements(statement('a'), statement('b')).$render!()).toBe('a\nb');
+		expect(ir.statementList(statement('a'), statement('b')).$render!()).toBe('a\nb');
 	});
 
 	it('built with the line-break terminator as its separator, writes one newline, not the kind name', () => {
-		expect(ir.statements({ separator: kinds.SourceFileText }, statement('a'), statement('b')).$render!()).toBe('a\nb');
+		expect(ir.statementList({ separator: kinds.SourceFileText }, statement('a'), statement('b')).$render!()).toBe('a\nb');
 	});
 
 	it.each([
@@ -37,7 +37,7 @@ describe('a Go statement list', () => {
 	])('parsed, keeps its source: %j', (source, statements) => {
 		const tree = engine.parse(source);
 		expect(tree.$render!()).toBe(source);
-		const [list] = [...tree.$query().$descendants.ofType(kinds.Statements)];
+		const [list] = [...tree.$query().$descendants.ofType(kinds.StatementList)];
 		expect(list!.$render!()).toBe(statements);
 	});
 });

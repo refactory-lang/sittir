@@ -8,6 +8,8 @@ import type { NamespaceMap } from './types.js';
 import type { NarrowTo } from '@sittir/types';
 // KindMembers: each supertype and enum kind, mapped to the kind ids it holds for.
 export interface KindMembers {
+	[TSKindId.ConstSpec]: TSKindId.ConstSpecExplicit | TSKindId.ConstSpecImplicit;
+	[TSKindId.VarSpec]: TSKindId.VarSpecTyped | TSKindId.VarSpecInferred;
 	[TSKindId.SimpleType]:
 		| TSKindId.Identifier
 		| TSKindId.GenericType
@@ -22,7 +24,24 @@ export interface KindMembers {
 		| TSKindId.ChannelTypeSendOnly
 		| TSKindId.ChannelTypeReceiveOnly
 		| TSKindId.FunctionType
-		| TSKindId.NegatedType;
+		| TSKindId.NegatedType
+		| TSKindId.BoolKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.Int8Keyword
+		| TSKindId.Int16Keyword
+		| TSKindId.Int32Keyword
+		| TSKindId.Int64Keyword
+		| TSKindId.UintKeyword
+		| TSKindId.Uint8Keyword
+		| TSKindId.Uint16Keyword
+		| TSKindId.Uint32Keyword
+		| TSKindId.Uint64Keyword
+		| TSKindId.UintptrKeyword
+		| TSKindId.Float32Keyword
+		| TSKindId.Float64Keyword
+		| TSKindId.RuneKeyword;
+	[TSKindId.FieldDeclaration]: TSKindId.FieldDeclarationNamed | TSKindId.FieldDeclarationEmbedded;
 	[TSKindId.ChannelType]:
 		| TSKindId.ChannelTypeBidirectional
 		| TSKindId.ChannelTypeSendOnly
@@ -35,13 +54,17 @@ export interface KindMembers {
 		| TSKindId.SendStatement
 		| TSKindId.IncStatement
 		| TSKindId.DecStatement
-		| TSKindId.AssignmentStatement
+		| TSKindId.AssignmentStatementPlain
+		| TSKindId.AssignmentStatementCompound
 		| TSKindId.ShortVarDeclaration
 		| TSKindId.ReturnStatement
 		| TSKindId.GoStatement
 		| TSKindId.DeferStatement
 		| TSKindId.IfStatement
-		| TSKindId.ForStatement
+		| TSKindId.ForStatementCondition
+		| TSKindId.ForStatementClause
+		| TSKindId.ForStatementRange
+		| TSKindId.ForStatementBare
 		| TSKindId.ExpressionSwitchStatement
 		| TSKindId.TypeSwitchStatement
 		| TSKindId.SelectStatement
@@ -57,15 +80,25 @@ export interface KindMembers {
 		| TSKindId.SendStatement
 		| TSKindId.IncStatement
 		| TSKindId.DecStatement
-		| TSKindId.AssignmentStatement
+		| TSKindId.AssignmentStatementPlain
+		| TSKindId.AssignmentStatementCompound
 		| TSKindId.ShortVarDeclaration;
+	[TSKindId.AssignmentStatement]: TSKindId.AssignmentStatementPlain | TSKindId.AssignmentStatementCompound;
+	[TSKindId.ForStatement]:
+		| TSKindId.ForStatementCondition
+		| TSKindId.ForStatementClause
+		| TSKindId.ForStatementRange
+		| TSKindId.ForStatementBare;
+	[TSKindId.RangeClause]: TSKindId.RangeClauseBare | TSKindId.RangeClauseAssign | TSKindId.RangeClauseDefine;
 	[TSKindId.Expression]:
 		| TSKindId.UnaryExpression
 		| TSKindId.BinaryExpression
 		| TSKindId.SelectorExpression
 		| TSKindId.IndexExpression
-		| TSKindId.SliceExpression
-		| TSKindId.CallExpression
+		| TSKindId.SliceExpressionSimple
+		| TSKindId.SliceExpressionFull
+		| TSKindId.CallExpressionAllocation
+		| TSKindId.CallExpressionCall
 		| TSKindId.TypeAssertionExpression
 		| TSKindId.TypeConversionExpression
 		| TSKindId.TypeInstantiationExpression
@@ -74,91 +107,92 @@ export interface KindMembers {
 		| TSKindId.FuncLiteral
 		| TSKindId.RawStringLiteral
 		| TSKindId.InterpretedStringLiteral
-		| TSKindId.IntLiteralArm1
-		| TSKindId.IntLiteralArm2
-		| TSKindId.IntLiteralArm3
-		| TSKindId.IntLiteralArm4
-		| TSKindId.IntLiteralArm5
-		| TSKindId.FloatLiteralArm1
-		| TSKindId.FloatLiteralArm2
-		| TSKindId.FloatLiteralArm3
-		| TSKindId.FloatLiteralArm4Arm1
-		| TSKindId.FloatLiteralArm4Arm2
-		| TSKindId.FloatLiteralArm4Arm3
-		| TSKindId.ImaginaryLiteralArm1
-		| TSKindId.ImaginaryLiteralArm2
-		| TSKindId.ImaginaryLiteralArm3
-		| TSKindId.ImaginaryLiteralArm4
-		| TSKindId.ImaginaryLiteralArm5
-		| TSKindId.ImaginaryLiteralArm6
-		| TSKindId.ImaginaryLiteralArm7
-		| TSKindId.ImaginaryLiteralArm8
-		| TSKindId.ImaginaryLiteralArm9Arm1
-		| TSKindId.ImaginaryLiteralArm9Arm2
-		| TSKindId.ImaginaryLiteralArm9Arm3
+		| TSKindId.IntLiteralDecimal
+		| TSKindId.IntLiteralBinary
+		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralLegacyOctal
+		| TSKindId.IntLiteralHex
+		| TSKindId.FloatLiteralPoint
+		| TSKindId.FloatLiteralLeadingPoint
+		| TSKindId.FloatLiteralScientific
+		| TSKindId.FloatLiteralHex
+		| TSKindId.ImaginaryLiteralDecimal
+		| TSKindId.ImaginaryLiteralBinary
+		| TSKindId.ImaginaryLiteralOctal
+		| TSKindId.ImaginaryLiteralHex
+		| TSKindId.ImaginaryLiteralFloatPoint
+		| TSKindId.ImaginaryLiteralFloatLeadingPoint
+		| TSKindId.ImaginaryLiteralFloatScientific
+		| TSKindId.ImaginaryLiteralFloatHex
 		| TSKindId.RuneLiteralPlain
-		| TSKindId.RuneLiteralEscapedHexByte
-		| TSKindId.RuneLiteralEscapedOctalByte
-		| TSKindId.RuneLiteralEscapedLittleU
-		| TSKindId.RuneLiteralEscapedBigU
-		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHex
+		| TSKindId.RuneLiteralEscapedOctal
+		| TSKindId.RuneLiteralEscapedUnicodeFixed
+		| TSKindId.RuneLiteralEscapedUnicodeWide
+		| TSKindId.RuneLiteralEscapedSimple
 		| TSKindId.Nil
 		| TSKindId.True
 		| TSKindId.False
 		| TSKindId.Iota
 		| TSKindId.ParenthesizedExpression;
+	[TSKindId.CallExpression]: TSKindId.CallExpressionAllocation | TSKindId.CallExpressionCall;
+	[TSKindId.SliceExpression]: TSKindId.SliceExpressionSimple | TSKindId.SliceExpressionFull;
 	[TSKindId.EscapeSequence]:
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5;
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide;
 	[TSKindId.IntLiteral]:
-		| TSKindId.IntLiteralArm1
-		| TSKindId.IntLiteralArm2
-		| TSKindId.IntLiteralArm3
-		| TSKindId.IntLiteralArm4
-		| TSKindId.IntLiteralArm5;
+		| TSKindId.IntLiteralDecimal
+		| TSKindId.IntLiteralBinary
+		| TSKindId.IntLiteralOctal
+		| TSKindId.IntLiteralLegacyOctal
+		| TSKindId.IntLiteralHex;
 	[TSKindId.FloatLiteral]:
-		| TSKindId.FloatLiteralArm1
-		| TSKindId.FloatLiteralArm2
-		| TSKindId.FloatLiteralArm3
-		| TSKindId.FloatLiteralArm4Arm1
-		| TSKindId.FloatLiteralArm4Arm2
-		| TSKindId.FloatLiteralArm4Arm3;
+		| TSKindId.FloatLiteralPoint
+		| TSKindId.FloatLiteralLeadingPoint
+		| TSKindId.FloatLiteralScientific
+		| TSKindId.FloatLiteralHex;
 	[TSKindId.ImaginaryLiteral]:
-		| TSKindId.ImaginaryLiteralArm1
-		| TSKindId.ImaginaryLiteralArm2
-		| TSKindId.ImaginaryLiteralArm3
-		| TSKindId.ImaginaryLiteralArm4
-		| TSKindId.ImaginaryLiteralArm5
-		| TSKindId.ImaginaryLiteralArm6
-		| TSKindId.ImaginaryLiteralArm7
-		| TSKindId.ImaginaryLiteralArm8
-		| TSKindId.ImaginaryLiteralArm9Arm1
-		| TSKindId.ImaginaryLiteralArm9Arm2
-		| TSKindId.ImaginaryLiteralArm9Arm3;
+		| TSKindId.ImaginaryLiteralDecimal
+		| TSKindId.ImaginaryLiteralBinary
+		| TSKindId.ImaginaryLiteralOctal
+		| TSKindId.ImaginaryLiteralHex
+		| TSKindId.ImaginaryLiteralFloatPoint
+		| TSKindId.ImaginaryLiteralFloatLeadingPoint
+		| TSKindId.ImaginaryLiteralFloatScientific
+		| TSKindId.ImaginaryLiteralFloatHex;
 	[TSKindId.RuneLiteral]:
 		| TSKindId.RuneLiteralPlain
-		| TSKindId.RuneLiteralEscapedHexByte
-		| TSKindId.RuneLiteralEscapedOctalByte
-		| TSKindId.RuneLiteralEscapedLittleU
-		| TSKindId.RuneLiteralEscapedBigU
-		| TSKindId.RuneLiteralEscapedChar;
-	[TSKindId.FloatLiteralArm4]:
-		| TSKindId.FloatLiteralArm4Arm1
-		| TSKindId.FloatLiteralArm4Arm2
-		| TSKindId.FloatLiteralArm4Arm3;
-	[TSKindId.ImaginaryLiteralArm9]:
-		| TSKindId.ImaginaryLiteralArm9Arm1
-		| TSKindId.ImaginaryLiteralArm9Arm2
-		| TSKindId.ImaginaryLiteralArm9Arm3;
+		| TSKindId.RuneLiteralEscapedHex
+		| TSKindId.RuneLiteralEscapedOctal
+		| TSKindId.RuneLiteralEscapedUnicodeFixed
+		| TSKindId.RuneLiteralEscapedUnicodeWide
+		| TSKindId.RuneLiteralEscapedSimple;
 	[TSKindId.RuneLiteralEscaped]:
-		| TSKindId.RuneLiteralEscapedHexByte
-		| TSKindId.RuneLiteralEscapedOctalByte
-		| TSKindId.RuneLiteralEscapedLittleU
-		| TSKindId.RuneLiteralEscapedBigU
-		| TSKindId.RuneLiteralEscapedChar;
+		| TSKindId.RuneLiteralEscapedHex
+		| TSKindId.RuneLiteralEscapedOctal
+		| TSKindId.RuneLiteralEscapedUnicodeFixed
+		| TSKindId.RuneLiteralEscapedUnicodeWide
+		| TSKindId.RuneLiteralEscapedSimple;
+	[TSKindId.PrimitiveType]:
+		| TSKindId.BoolKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.Int8Keyword
+		| TSKindId.Int16Keyword
+		| TSKindId.Int32Keyword
+		| TSKindId.Int64Keyword
+		| TSKindId.UintKeyword
+		| TSKindId.Uint8Keyword
+		| TSKindId.Uint16Keyword
+		| TSKindId.Uint32Keyword
+		| TSKindId.Uint64Keyword
+		| TSKindId.UintptrKeyword
+		| TSKindId.Float32Keyword
+		| TSKindId.Float64Keyword
+		| TSKindId.RuneKeyword;
 }
 
 // IsGuards: per-kind + supertype type-narrowing guards.
@@ -195,41 +229,21 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.PackageClause;
 	};
-	readonly importDeclaration: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ImportDeclaration;
-		};
-		importSpec<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ImportDeclaration;
-		};
-		importSpecList<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ImportDeclaration;
-		};
+	importDeclaration<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImportDeclaration;
 	};
 	importSpec<
 		T extends
@@ -247,7 +261,34 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ImportSpec;
 	};
-	importSpecList<
+	readonly importSpecList: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ImportSpecList;
+		};
+		importSpecs<
+			T extends {
+				readonly $type: number;
+			}
+		>(
+			v: T
+		): v is T & {
+			readonly $type: TSKindId.ImportSpecList;
+		};
+	};
+	constDeclaration<
 		T extends
 			| {
 					readonly $type: number;
@@ -261,45 +302,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ImportSpecList;
+		readonly $type: TSKindId.ConstDeclaration;
 	};
-	readonly constDeclaration: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ConstDeclaration;
-		};
-		constSpec<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstDeclaration;
-		};
-		arm<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstDeclaration;
-		};
-	};
-	constSpec<
+	varDeclaration<
 		T extends
 			| {
 					readonly $type: number;
@@ -313,81 +318,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ConstSpec;
-	};
-	readonly varDeclaration: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.VarDeclaration;
-		};
-		readonly varSpec: {
-			<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.VarDeclaration;
-			};
-			arm<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.VarDeclaration;
-			};
-		};
-		varSpecList<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.VarDeclaration;
-		};
-	};
-	readonly varSpec: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.VarSpec;
-		};
-		arm<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.VarSpec;
-		};
+		readonly $type: TSKindId.VarDeclaration;
 	};
 	varSpecList<
 		T extends
@@ -533,50 +464,21 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.TypeAlias;
 	};
-	readonly typeDeclaration: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.TypeDeclaration;
-		};
-		typeSpec<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.TypeDeclaration;
-		};
-		typeAlias<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.TypeDeclaration;
-		};
-		arm<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.TypeDeclaration;
-		};
+	typeDeclaration<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.TypeDeclaration;
 	};
 	typeSpec<
 		T extends
@@ -754,23 +656,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.NegatedType;
 	};
-	fieldDeclarationList<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.FieldDeclarationList;
-	};
-	readonly fieldDeclaration: {
+	readonly fieldDeclarationList: {
 		<
 			T extends
 				| {
@@ -785,33 +671,44 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.FieldDeclaration;
+			readonly $type: TSKindId.FieldDeclarationList;
 		};
-		arm<
+		fieldDeclarations<
 			T extends {
 				readonly $type: number;
 			}
 		>(
 			v: T
 		): v is T & {
-			readonly $type: TSKindId.FieldDeclaration;
+			readonly $type: TSKindId.FieldDeclarationList | TSKindId.FieldDeclarations;
 		};
 	};
-	interfaceType<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.InterfaceType;
+	readonly interfaceType: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.InterfaceType;
+		};
+		interfaceElems<
+			T extends {
+				readonly $type: number;
+			}
+		>(
+			v: T
+		): v is T & {
+			readonly $type: TSKindId.InterfaceType;
+		};
 	};
 	methodElem<
 		T extends
@@ -829,21 +726,32 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.MethodElem;
 	};
-	typeElem<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.TypeElem;
+	readonly typeElem: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.TypeElem;
+		};
+		union<
+			T extends {
+				readonly $type: number;
+			}
+		>(
+			v: T
+		): v is T & {
+			readonly $type: TSKindId.TypeElem | TSKindId.TypeElemUnion;
+		};
 	};
 	mapType<
 		T extends
@@ -893,61 +801,21 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.Block;
 	};
-	readonly statementList: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.StatementList;
-		};
-		readonly arm: {
-			<
-				T extends {
+	statementList<
+		T extends
+			| {
 					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.StatementList | TSKindId.StatementListArm;
-			};
-			statements<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.StatementList | TSKindId.StatementListArm;
-			};
-			statementListGroup<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.StatementList | TSKindId.StatementListArm;
-			};
-		};
-		emptyLabeledStatement<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.StatementList | TSKindId.EmptyLabeledStatement;
-		};
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.StatementList;
 	};
 	expressionStatement<
 		T extends
@@ -998,7 +866,16 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.ReceiveStatement;
 		};
-		group<
+		assign<
+			T extends {
+				readonly $type: number;
+			}
+		>(
+			v: T
+		): v is T & {
+			readonly $type: TSKindId.ReceiveStatement;
+		};
+		define<
 			T extends {
 				readonly $type: number;
 			}
@@ -1039,22 +916,6 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.DecStatement;
-	};
-	assignmentStatement<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.AssignmentStatement;
 	};
 	shortVarDeclaration<
 		T extends
@@ -1216,53 +1077,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.IfStatement;
 	};
-	readonly forStatement: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ForStatement;
-		};
-		forClause<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ForStatement;
-		};
-		readonly rangeClause: {
-			<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ForStatement;
-			};
-			receiveStatementGroup<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ForStatement;
-			};
-		};
-	};
 	forClause<
 		T extends
 			| {
@@ -1278,33 +1092,6 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.ForClause;
-	};
-	readonly rangeClause: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.RangeClause;
-		};
-		receiveStatementGroup<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.RangeClause;
-		};
 	};
 	expressionSwitchStatement<
 		T extends
@@ -1434,42 +1221,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ParenthesizedExpression;
 	};
-	readonly callExpression: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.CallExpression;
-		};
-		arm1<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.CallExpression;
-		};
-		arm2<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.CallExpression;
-		};
-	};
 	variadicArgument<
 		T extends
 			| {
@@ -1549,22 +1300,6 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.IndexExpression;
-	};
-	sliceExpression<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.SliceExpression;
 	};
 	typeAssertionExpression<
 		T extends
@@ -1663,14 +1398,14 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.LiteralElement;
 		};
-		literalValue<
+		elidedLiteralValue<
 			T extends {
 				readonly $type: number;
 			}
 		>(
 			v: T
 		): v is T & {
-			readonly $type: TSKindId.LiteralElement | TSKindId.LiteralValue;
+			readonly $type: TSKindId.LiteralElement | TSKindId.ElidedLiteralValue;
 		};
 	};
 	keyedElement<
@@ -1785,406 +1520,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.InterpretedStringLiteral;
 	};
-	escapeSequenceArm1<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.EscapeSequenceArm1;
-	};
-	escapeSequenceArm2<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.EscapeSequenceArm2;
-	};
-	escapeSequenceArm3<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.EscapeSequenceArm3;
-	};
-	escapeSequenceArm4<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.EscapeSequenceArm4;
-	};
-	escapeSequenceArm5<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.EscapeSequenceArm5;
-	};
-	floatLiteralArm1<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.FloatLiteralArm1;
-	};
-	floatLiteralArm3<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.FloatLiteralArm3;
-	};
-	floatLiteralArm4Arm1<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.FloatLiteralArm4Arm1;
-	};
-	floatLiteralArm4Arm2<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.FloatLiteralArm4Arm2;
-	};
-	floatLiteralArm4Arm3<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.FloatLiteralArm4Arm3;
-	};
-	imaginaryLiteralArm1<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm1;
-	};
-	imaginaryLiteralArm2<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm2;
-	};
-	imaginaryLiteralArm3<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm3;
-	};
-	imaginaryLiteralArm4<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm4;
-	};
-	imaginaryLiteralArm5<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm5;
-	};
-	imaginaryLiteralArm6<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm6;
-	};
-	imaginaryLiteralArm7<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm7;
-	};
-	imaginaryLiteralArm8<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm8;
-	};
-	imaginaryLiteralArm9Arm1<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm9Arm1;
-	};
-	imaginaryLiteralArm9Arm2<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm9Arm2;
-	};
-	imaginaryLiteralArm9Arm3<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImaginaryLiteralArm9Arm3;
-	};
-	commentArm1<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.CommentArm1;
-	};
-	commentArm2<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.CommentArm2;
-	};
-	sourceFileArm1<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.SourceFileArm1;
-	};
-	sourceFileArm2<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.SourceFileArm2;
-	};
 	importSpecs<
 		T extends
 			| {
@@ -2232,22 +1567,6 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.ParameterListElements;
-	};
-	typeDeclarationElements<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.TypeDeclarationElements;
 	};
 	typeElems<
 		T extends
@@ -2297,54 +1616,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.InterfaceElems;
 	};
-	statements<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.Statements;
-	};
-	callExpressionArm1<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.CallExpressionArm1;
-	};
-	callExpressionArm2<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.CallExpressionArm2;
-	};
 	argumentListElements<
 		T extends
 			| {
@@ -2393,198 +1664,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.LiteralValueElements;
 	};
-	importSpecListGroup<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImportSpecListGroup;
-	};
-	constDeclarationArm<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ConstDeclarationArm;
-	};
-	constSpecGroup<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ConstSpecGroup;
-	};
-	varSpecArm<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.VarSpecArm;
-	};
-	typeDeclarationGroup<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.TypeDeclarationGroup;
-	};
-	typeDeclarationArm<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.TypeDeclarationArm;
-	};
-	fieldDeclarationListGroup<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.FieldDeclarationListGroup;
-	};
-	fieldDeclarationArm<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.FieldDeclarationArm;
-	};
-	interfaceTypeGroup<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.InterfaceTypeGroup;
-	};
-	statementListGroup<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.StatementListGroup;
-	};
-	statementListArm<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.StatementListArm;
-	};
-	receiveStatementGroup<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ReceiveStatementGroup;
-	};
 	specialArgumentListGroup<
 		T extends
 			| {
@@ -2600,6 +1679,150 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.SpecialArgumentListGroup;
+	};
+	constSpecList<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ConstSpecList;
+	};
+	constSpecs<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ConstSpecs;
+	};
+	varSpecs<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.VarSpecs;
+	};
+	typeSpecList<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.TypeSpecList;
+	};
+	typeSpecs<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.TypeSpecs;
+	};
+	assignmentStatementPlain<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.AssignmentStatementPlain;
+	};
+	assignmentStatementCompound<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.AssignmentStatementCompound;
+	};
+	callExpressionAllocation<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.CallExpressionAllocation;
+	};
+	callExpressionCall<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.CallExpressionCall;
 	};
 	channelTypeBidirectional<
 		T extends
@@ -2649,6 +1872,534 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ChannelTypeReceiveOnly;
 	};
+	commentLine<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.CommentLine;
+	};
+	commentBlock<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.CommentBlock;
+	};
+	constSpecImplicit<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ConstSpecImplicit;
+	};
+	constSpecExplicit<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ConstSpecExplicit;
+	};
+	escapeSequenceSimple<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.EscapeSequenceSimple;
+	};
+	escapeSequenceOctal<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.EscapeSequenceOctal;
+	};
+	escapeSequenceHex<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.EscapeSequenceHex;
+	};
+	escapeSequenceUnicodeFixed<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.EscapeSequenceUnicodeFixed;
+	};
+	escapeSequenceUnicodeWide<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.EscapeSequenceUnicodeWide;
+	};
+	fieldDeclarationNamed<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.FieldDeclarationNamed;
+	};
+	fieldDeclarationEmbedded<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.FieldDeclarationEmbedded;
+	};
+	floatLiteralPoint<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.FloatLiteralPoint;
+	};
+	floatLiteralLeadingPoint<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.FloatLiteralLeadingPoint;
+	};
+	floatLiteralScientific<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.FloatLiteralScientific;
+	};
+	forStatementBare<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ForStatementBare;
+	};
+	forStatementCondition<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ForStatementCondition;
+	};
+	forStatementClause<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ForStatementClause;
+	};
+	forStatementRange<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ForStatementRange;
+	};
+	imaginaryLiteralDecimal<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImaginaryLiteralDecimal;
+	};
+	imaginaryLiteralBinary<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImaginaryLiteralBinary;
+	};
+	imaginaryLiteralOctal<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImaginaryLiteralOctal;
+	};
+	imaginaryLiteralHex<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImaginaryLiteralHex;
+	};
+	imaginaryLiteralFloatPoint<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImaginaryLiteralFloatPoint;
+	};
+	imaginaryLiteralFloatLeadingPoint<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImaginaryLiteralFloatLeadingPoint;
+	};
+	imaginaryLiteralFloatScientific<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImaginaryLiteralFloatScientific;
+	};
+	imaginaryLiteralFloatHex<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImaginaryLiteralFloatHex;
+	};
+	intLiteralBinary<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.IntLiteralBinary;
+	};
+	intLiteralOctal<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.IntLiteralOctal;
+	};
+	intLiteralLegacyOctal<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.IntLiteralLegacyOctal;
+	};
+	intLiteralHex<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.IntLiteralHex;
+	};
+	rangeClauseBare<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.RangeClauseBare;
+	};
+	rangeClauseAssign<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.RangeClauseAssign;
+	};
+	rangeClauseDefine<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.RangeClauseDefine;
+	};
 	runeLiteralPlain<
 		T extends
 			| {
@@ -2665,7 +2416,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.RuneLiteralPlain;
 	};
-	runeLiteralEscapedHexByte<
+	runeLiteralEscapedHex<
 		T extends
 			| {
 					readonly $type: number;
@@ -2679,9 +2430,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.RuneLiteralEscapedHexByte;
+		readonly $type: TSKindId.RuneLiteralEscapedHex;
 	};
-	runeLiteralEscapedOctalByte<
+	runeLiteralEscapedOctal<
 		T extends
 			| {
 					readonly $type: number;
@@ -2695,9 +2446,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.RuneLiteralEscapedOctalByte;
+		readonly $type: TSKindId.RuneLiteralEscapedOctal;
 	};
-	runeLiteralEscapedLittleU<
+	runeLiteralEscapedUnicodeFixed<
 		T extends
 			| {
 					readonly $type: number;
@@ -2711,9 +2462,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.RuneLiteralEscapedLittleU;
+		readonly $type: TSKindId.RuneLiteralEscapedUnicodeFixed;
 	};
-	runeLiteralEscapedBigU<
+	runeLiteralEscapedUnicodeWide<
 		T extends
 			| {
 					readonly $type: number;
@@ -2727,9 +2478,9 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.RuneLiteralEscapedBigU;
+		readonly $type: TSKindId.RuneLiteralEscapedUnicodeWide;
 	};
-	runeLiteralEscapedChar<
+	runeLiteralEscapedSimple<
 		T extends
 			| {
 					readonly $type: number;
@@ -2743,7 +2494,151 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.RuneLiteralEscapedChar;
+		readonly $type: TSKindId.RuneLiteralEscapedSimple;
+	};
+	sliceExpressionSimple<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.SliceExpressionSimple;
+	};
+	sliceExpressionFull<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.SliceExpressionFull;
+	};
+	varSpecTyped<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.VarSpecTyped;
+	};
+	varSpecInferred<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.VarSpecInferred;
+	};
+	elidedLiteralValue<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ElidedLiteralValue;
+	};
+	receiveStatementAssign<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ReceiveStatementAssign;
+	};
+	receiveStatementDefine<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ReceiveStatementDefine;
+	};
+	defaultCommunicationCase<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.DefaultCommunicationCase;
+	};
+	typeElemUnion<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.TypeElemUnion;
 	};
 	typeConstraint<
 		T extends
@@ -2769,7 +2664,7 @@ export interface IsGuards {
 	): v is {
 		readonly $type: number;
 	};
-	readonly type: {
+	readonly constSpec: {
 		<
 			T extends
 				| {
@@ -2778,26 +2673,8 @@ export interface IsGuards {
 				| number
 		>(
 			v: T
-		): v is NarrowTo<
-			T,
-			| TSKindId.Identifier
-			| TSKindId.GenericType
-			| TSKindId.QualifiedType
-			| TSKindId.PointerType
-			| TSKindId.StructType
-			| TSKindId.InterfaceType
-			| TSKindId.ArrayType
-			| TSKindId.SliceType
-			| TSKindId.MapType
-			| TSKindId.ChannelTypeBidirectional
-			| TSKindId.ChannelTypeSendOnly
-			| TSKindId.ChannelTypeReceiveOnly
-			| TSKindId.FunctionType
-			| TSKindId.NegatedType
-			| TSKindId.ParenthesizedType
-		>;
-		simple: IsGuards['simpleType'];
-		parenthesized<
+		): v is NarrowTo<T, KindMembers[TSKindId.ConstSpec]>;
+		explicit<
 			T extends
 				| {
 						readonly $type: number;
@@ -2811,10 +2688,26 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ParenthesizedType;
+			readonly $type: TSKindId.ConstSpecExplicit;
+		};
+		implicit<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ConstSpecImplicit;
 		};
 	};
-	readonly simpleType: {
+	readonly varSpec: {
 		<
 			T extends
 				| {
@@ -2823,8 +2716,8 @@ export interface IsGuards {
 				| number
 		>(
 			v: T
-		): v is NarrowTo<T, KindMembers[TSKindId.SimpleType]>;
-		identifier<
+		): v is NarrowTo<T, KindMembers[TSKindId.VarSpec]>;
+		typed<
 			T extends
 				| {
 						readonly $type: number;
@@ -2838,9 +2731,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.Identifier;
+			readonly $type: TSKindId.VarSpecTyped;
 		};
-		generic<
+		inferred<
 			T extends
 				| {
 						readonly $type: number;
@@ -2854,9 +2747,71 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.GenericType;
+			readonly $type: TSKindId.VarSpecInferred;
 		};
-		qualified<
+	};
+	type<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is NarrowTo<
+		T,
+		| TSKindId.Identifier
+		| TSKindId.GenericType
+		| TSKindId.QualifiedType
+		| TSKindId.PointerType
+		| TSKindId.StructType
+		| TSKindId.InterfaceType
+		| TSKindId.ArrayType
+		| TSKindId.SliceType
+		| TSKindId.MapType
+		| TSKindId.ChannelTypeBidirectional
+		| TSKindId.ChannelTypeSendOnly
+		| TSKindId.ChannelTypeReceiveOnly
+		| TSKindId.FunctionType
+		| TSKindId.NegatedType
+		| TSKindId.BoolKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.Int8Keyword
+		| TSKindId.Int16Keyword
+		| TSKindId.Int32Keyword
+		| TSKindId.Int64Keyword
+		| TSKindId.UintKeyword
+		| TSKindId.Uint8Keyword
+		| TSKindId.Uint16Keyword
+		| TSKindId.Uint32Keyword
+		| TSKindId.Uint64Keyword
+		| TSKindId.UintptrKeyword
+		| TSKindId.Float32Keyword
+		| TSKindId.Float64Keyword
+		| TSKindId.RuneKeyword
+		| TSKindId.ParenthesizedType
+	>;
+	simpleType<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is NarrowTo<T, KindMembers[TSKindId.SimpleType]>;
+	readonly fieldDeclaration: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is NarrowTo<T, KindMembers[TSKindId.FieldDeclaration]>;
+		named<
 			T extends
 				| {
 						readonly $type: number;
@@ -2870,9 +2825,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.QualifiedType;
+			readonly $type: TSKindId.FieldDeclarationNamed;
 		};
-		pointer<
+		embedded<
 			T extends
 				| {
 						readonly $type: number;
@@ -2886,120 +2841,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.PointerType;
-		};
-		struct<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.StructType;
-		};
-		interface<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.InterfaceType;
-		};
-		array<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ArrayType;
-		};
-		slice<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.SliceType;
-		};
-		map<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.MapType;
-		};
-		channel: IsGuards['channelType'];
-		function<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.FunctionType;
-		};
-		negated<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.NegatedType;
+			readonly $type: TSKindId.FieldDeclarationEmbedded;
 		};
 	};
 	readonly channelType: {
@@ -3144,22 +2986,7 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.DecStatement;
 		};
-		assignment<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.AssignmentStatement;
-		};
+		assignment: IsGuards['assignmentStatement'];
 		shortVar<
 			T extends
 				| {
@@ -3177,6 +3004,183 @@ export interface IsGuards {
 			readonly $type: TSKindId.ShortVarDeclaration;
 		};
 	};
+	readonly assignmentStatement: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is NarrowTo<T, KindMembers[TSKindId.AssignmentStatement]>;
+		plain<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.AssignmentStatementPlain;
+		};
+		compound<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.AssignmentStatementCompound;
+		};
+	};
+	readonly forStatement: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is NarrowTo<T, KindMembers[TSKindId.ForStatement]>;
+		condition<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ForStatementCondition;
+		};
+		clause<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ForStatementClause;
+		};
+		range<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ForStatementRange;
+		};
+		bare<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ForStatementBare;
+		};
+	};
+	readonly rangeClause: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is NarrowTo<T, KindMembers[TSKindId.RangeClause]>;
+		bare<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.RangeClauseBare;
+		};
+		assign<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.RangeClauseAssign;
+		};
+		define<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.RangeClauseDefine;
+		};
+	};
 	expression<
 		T extends
 			| {
@@ -3186,6 +3190,92 @@ export interface IsGuards {
 	>(
 		v: T
 	): v is NarrowTo<T, KindMembers[TSKindId.Expression]>;
+	readonly callExpression: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is NarrowTo<T, KindMembers[TSKindId.CallExpression]>;
+		allocation<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.CallExpressionAllocation;
+		};
+		call<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.CallExpressionCall;
+		};
+	};
+	readonly sliceExpression: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is NarrowTo<T, KindMembers[TSKindId.SliceExpression]>;
+		simple<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.SliceExpressionSimple;
+		};
+		full<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.SliceExpressionFull;
+		};
+	};
 	readonly escapeSequence: {
 		<
 			T extends
@@ -3196,7 +3286,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.EscapeSequence]>;
-		arm1<
+		simple<
 			T extends
 				| {
 						readonly $type: number;
@@ -3210,9 +3300,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.EscapeSequenceArm1;
+			readonly $type: TSKindId.EscapeSequenceSimple;
 		};
-		arm2<
+		octal<
 			T extends
 				| {
 						readonly $type: number;
@@ -3226,9 +3316,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.EscapeSequenceArm2;
+			readonly $type: TSKindId.EscapeSequenceOctal;
 		};
-		arm3<
+		hex<
 			T extends
 				| {
 						readonly $type: number;
@@ -3242,9 +3332,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.EscapeSequenceArm3;
+			readonly $type: TSKindId.EscapeSequenceHex;
 		};
-		arm4<
+		unicodeFixed<
 			T extends
 				| {
 						readonly $type: number;
@@ -3258,9 +3348,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.EscapeSequenceArm4;
+			readonly $type: TSKindId.EscapeSequenceUnicodeFixed;
 		};
-		arm5<
+		unicodeWide<
 			T extends
 				| {
 						readonly $type: number;
@@ -3274,7 +3364,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.EscapeSequenceArm5;
+			readonly $type: TSKindId.EscapeSequenceUnicodeWide;
 		};
 	};
 	readonly intLiteral: {
@@ -3287,7 +3377,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.IntLiteral]>;
-		arm1<
+		decimal<
 			T extends
 				| {
 						readonly $type: number;
@@ -3301,18 +3391,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.IntLiteralArm1;
+			readonly $type: TSKindId.IntLiteralDecimal;
 		};
-		arm2<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is NarrowTo<T, TSKindId.IntLiteralArm2>;
-		arm3<
+		binary<
 			T extends
 				| {
 						readonly $type: number;
@@ -3326,9 +3407,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.IntLiteralArm3;
+			readonly $type: TSKindId.IntLiteralBinary;
 		};
-		arm4<
+		octal<
 			T extends
 				| {
 						readonly $type: number;
@@ -3342,9 +3423,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.IntLiteralArm4;
+			readonly $type: TSKindId.IntLiteralOctal;
 		};
-		arm5<
+		legacyOctal<
 			T extends
 				| {
 						readonly $type: number;
@@ -3358,7 +3439,23 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.IntLiteralArm5;
+			readonly $type: TSKindId.IntLiteralLegacyOctal;
+		};
+		hex<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.IntLiteralHex;
 		};
 	};
 	readonly floatLiteral: {
@@ -3371,7 +3468,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.FloatLiteral]>;
-		arm1<
+		point<
 			T extends
 				| {
 						readonly $type: number;
@@ -3385,9 +3482,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.FloatLiteralArm1;
+			readonly $type: TSKindId.FloatLiteralPoint;
 		};
-		arm2<
+		leadingPoint<
 			T extends
 				| {
 						readonly $type: number;
@@ -3401,9 +3498,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.FloatLiteralArm2;
+			readonly $type: TSKindId.FloatLiteralLeadingPoint;
 		};
-		arm3<
+		scientific<
 			T extends
 				| {
 						readonly $type: number;
@@ -3417,9 +3514,24 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.FloatLiteralArm3;
+			readonly $type: TSKindId.FloatLiteralScientific;
 		};
-		arm4: IsGuards['floatLiteralArm4'];
+		hex<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.FloatLiteralHex;
+		};
 	};
 	readonly imaginaryLiteral: {
 		<
@@ -3431,7 +3543,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.ImaginaryLiteral]>;
-		arm1<
+		decimal<
 			T extends
 				| {
 						readonly $type: number;
@@ -3445,9 +3557,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm1;
+			readonly $type: TSKindId.ImaginaryLiteralDecimal;
 		};
-		arm2<
+		binary<
 			T extends
 				| {
 						readonly $type: number;
@@ -3461,9 +3573,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm2;
+			readonly $type: TSKindId.ImaginaryLiteralBinary;
 		};
-		arm3<
+		octal<
 			T extends
 				| {
 						readonly $type: number;
@@ -3477,9 +3589,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm3;
+			readonly $type: TSKindId.ImaginaryLiteralOctal;
 		};
-		arm4<
+		hex<
 			T extends
 				| {
 						readonly $type: number;
@@ -3493,9 +3605,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm4;
+			readonly $type: TSKindId.ImaginaryLiteralHex;
 		};
-		arm5<
+		floatPoint<
 			T extends
 				| {
 						readonly $type: number;
@@ -3509,9 +3621,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm5;
+			readonly $type: TSKindId.ImaginaryLiteralFloatPoint;
 		};
-		arm6<
+		floatLeadingPoint<
 			T extends
 				| {
 						readonly $type: number;
@@ -3525,9 +3637,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm6;
+			readonly $type: TSKindId.ImaginaryLiteralFloatLeadingPoint;
 		};
-		arm7<
+		floatScientific<
 			T extends
 				| {
 						readonly $type: number;
@@ -3541,9 +3653,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm7;
+			readonly $type: TSKindId.ImaginaryLiteralFloatScientific;
 		};
-		arm8<
+		floatHex<
 			T extends
 				| {
 						readonly $type: number;
@@ -3557,9 +3669,8 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm8;
+			readonly $type: TSKindId.ImaginaryLiteralFloatHex;
 		};
-		arm9: IsGuards['imaginaryLiteralArm9'];
 	};
 	readonly runeLiteral: {
 		<
@@ -3598,8 +3709,8 @@ export interface IsGuards {
 				| number
 		>(
 			v: T
-		): v is NarrowTo<T, TSKindId.CommentArm1 | TSKindId.CommentArm2>;
-		arm1<
+		): v is NarrowTo<T, TSKindId.CommentLine | TSKindId.CommentBlock>;
+		line<
 			T extends
 				| {
 						readonly $type: number;
@@ -3613,9 +3724,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.CommentArm1;
+			readonly $type: TSKindId.CommentLine;
 		};
-		arm2<
+		block<
 			T extends
 				| {
 						readonly $type: number;
@@ -3629,125 +3740,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.CommentArm2;
-		};
-	};
-	readonly floatLiteralArm4: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is NarrowTo<T, KindMembers[TSKindId.FloatLiteralArm4]>;
-		arm1<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.FloatLiteralArm4Arm1;
-		};
-		arm2<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.FloatLiteralArm4Arm2;
-		};
-		arm3<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.FloatLiteralArm4Arm3;
-		};
-	};
-	readonly imaginaryLiteralArm9: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is NarrowTo<T, KindMembers[TSKindId.ImaginaryLiteralArm9]>;
-		arm1<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm9Arm1;
-		};
-		arm2<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm9Arm2;
-		};
-		arm3<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ImaginaryLiteralArm9Arm3;
+			readonly $type: TSKindId.CommentBlock;
 		};
 	};
 	readonly runeLiteralEscaped: {
@@ -3760,7 +3753,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.RuneLiteralEscaped]>;
-		hexByte<
+		hex<
 			T extends
 				| {
 						readonly $type: number;
@@ -3774,9 +3767,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.RuneLiteralEscapedHexByte;
+			readonly $type: TSKindId.RuneLiteralEscapedHex;
 		};
-		octalByte<
+		octal<
 			T extends
 				| {
 						readonly $type: number;
@@ -3790,9 +3783,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.RuneLiteralEscapedOctalByte;
+			readonly $type: TSKindId.RuneLiteralEscapedOctal;
 		};
-		littleU<
+		unicodeFixed<
 			T extends
 				| {
 						readonly $type: number;
@@ -3806,9 +3799,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.RuneLiteralEscapedLittleU;
+			readonly $type: TSKindId.RuneLiteralEscapedUnicodeFixed;
 		};
-		bigU<
+		unicodeWide<
 			T extends
 				| {
 						readonly $type: number;
@@ -3822,9 +3815,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.RuneLiteralEscapedBigU;
+			readonly $type: TSKindId.RuneLiteralEscapedUnicodeWide;
 		};
-		char<
+		simple<
 			T extends
 				| {
 						readonly $type: number;
@@ -3838,7 +3831,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.RuneLiteralEscapedChar;
+			readonly $type: TSKindId.RuneLiteralEscapedSimple;
 		};
 	};
 	layout<
@@ -3996,7 +3989,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.InterpretedStringLiteralContent;
 	};
-	importSpecListArm<
+	primitiveType<
 		T extends
 			| {
 					readonly $type: number;
@@ -4004,51 +3997,73 @@ export interface IsGuards {
 			| number
 	>(
 		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImportSpecListArm;
-	};
+	): v is NarrowTo<T, KindMembers[TSKindId.PrimitiveType]>;
+	defaultCaseLabel<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is NarrowTo<T, TSKindId.DefaultCaseLabel>;
 }
 
-const _supertype_type_ids = new Set<number>([1, 158, 226, 160, 164, 168, 161, 163, 171, 265, 266, 267, 173, 165, 156]);
-const _supertype_simpleType_ids = new Set<number>([1, 158, 226, 160, 164, 168, 161, 163, 171, 265, 266, 267, 173, 165]);
-const _supertype_channelType_ids = new Set<number>([265, 266, 267]);
+const _supertype_constSpec_ids = new Set<number>([270, 269]);
+const _supertype_varSpec_ids = new Set<number>([284, 285]);
+const _supertype_type_ids = new Set<number>([
+	1, 169, 237, 171, 175, 179, 172, 174, 182, 266, 267, 268, 184, 176, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+	28, 29, 30, 31, 167
+]);
+const _supertype_simpleType_ids = new Set<number>([
+	1, 169, 237, 171, 175, 179, 172, 174, 182, 266, 267, 268, 184, 176, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+	28, 29, 30, 31
+]);
+const _supertype_fieldDeclaration_ids = new Set<number>([272, 273]);
+const _supertype_channelType_ids = new Set<number>([266, 267, 268]);
 const _supertype_statement_ids = new Set<number>([
-	140, 153, 142, 179, 180, 182, 183, 184, 185, 192, 193, 194, 195, 196, 199, 202, 205, 186, 188, 189, 190, 191, 174, 177
+	151, 164, 153, 190, 191, 193, 194, 262, 263, 196, 203, 204, 205, 206, 275, 276, 277, 274, 210, 213, 216, 197, 199,
+	200, 201, 202, 185, 188
 ]);
-const _supertype_simpleStatement_ids = new Set<number>([179, 180, 182, 183, 184, 185]);
+const _supertype_simpleStatement_ids = new Set<number>([190, 191, 193, 194, 262, 263, 196]);
+const _supertype_assignmentStatement_ids = new Set<number>([262, 263]);
+const _supertype_forStatement_ids = new Set<number>([275, 276, 277, 274]);
+const _supertype_rangeClause_ids = new Set<number>([278, 279, 280]);
 const _supertype_expression_ids = new Set<number>([
-	224, 225, 213, 214, 215, 209, 216, 217, 218, 1, 219, 223, 227, 228, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91,
-	92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 117, 118, 119, 120, 121, 122, 69, 70, 71, 72, 208
+	235, 236, 224, 225, 282, 283, 264, 265, 227, 228, 229, 1, 230, 234, 238, 239, 122, 123, 124, 125, 126, 109, 110, 111,
+	112, 114, 115, 116, 117, 118, 119, 120, 121, 128, 129, 130, 131, 132, 133, 82, 83, 84, 85, 219
 ]);
-const _supertype_escapeSequence_ids = new Set<number>([75, 76, 77, 78, 79]);
-const _supertype_intLiteral_ids = new Set<number>([80, 81, 82, 83, 84]);
-const _supertype_floatLiteral_ids = new Set<number>([85, 86, 87, 88, 89, 90]);
-const _supertype_imaginaryLiteral_ids = new Set<number>([91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101]);
-const _supertype_runeLiteral_ids = new Set<number>([117, 118, 119, 120, 121, 122]);
-const _supertype_comment_ids = new Set<number>([102, 103]);
-const _supertype_floatLiteralArm4_ids = new Set<number>([88, 89, 90]);
-const _supertype_imaginaryLiteralArm9_ids = new Set<number>([99, 100, 101]);
-const _supertype_runeLiteralEscaped_ids = new Set<number>([118, 119, 120, 121, 122]);
-const _supertype_layout_ids = new Set<number>([124, 125, 126, 127, 128, 129, 130, 131]);
+const _supertype_callExpression_ids = new Set<number>([264, 265]);
+const _supertype_sliceExpression_ids = new Set<number>([282, 283]);
+const _supertype_escapeSequence_ids = new Set<number>([104, 105, 106, 107, 108]);
+const _supertype_intLiteral_ids = new Set<number>([122, 123, 124, 125, 126]);
+const _supertype_floatLiteral_ids = new Set<number>([109, 110, 111, 112]);
+const _supertype_imaginaryLiteral_ids = new Set<number>([114, 115, 116, 117, 118, 119, 120, 121]);
+const _supertype_runeLiteral_ids = new Set<number>([128, 129, 130, 131, 132, 133]);
+const _supertype_comment_ids = new Set<number>([101, 102]);
+const _supertype_runeLiteralEscaped_ids = new Set<number>([129, 130, 131, 132, 133]);
+const _supertype_layout_ids = new Set<number>([135, 136, 137, 138, 139, 140, 141, 142]);
 const _members = new Map<number, ReadonlySet<number>>([
+	[TSKindId.ConstSpec, _supertype_constSpec_ids],
+	[TSKindId.VarSpec, _supertype_varSpec_ids],
 	[TSKindId.SimpleType, _supertype_simpleType_ids],
+	[TSKindId.FieldDeclaration, _supertype_fieldDeclaration_ids],
 	[TSKindId.ChannelType, _supertype_channelType_ids],
 	[TSKindId.Statement, _supertype_statement_ids],
 	[TSKindId.SimpleStatement, _supertype_simpleStatement_ids],
+	[TSKindId.AssignmentStatement, _supertype_assignmentStatement_ids],
+	[TSKindId.ForStatement, _supertype_forStatement_ids],
+	[TSKindId.RangeClause, _supertype_rangeClause_ids],
 	[TSKindId.Expression, _supertype_expression_ids],
+	[TSKindId.CallExpression, _supertype_callExpression_ids],
+	[TSKindId.SliceExpression, _supertype_sliceExpression_ids],
 	[TSKindId.EscapeSequence, _supertype_escapeSequence_ids],
 	[TSKindId.IntLiteral, _supertype_intLiteral_ids],
 	[TSKindId.FloatLiteral, _supertype_floatLiteral_ids],
 	[TSKindId.ImaginaryLiteral, _supertype_imaginaryLiteral_ids],
 	[TSKindId.RuneLiteral, _supertype_runeLiteral_ids],
-	[TSKindId.FloatLiteralArm4, _supertype_floatLiteralArm4_ids],
-	[TSKindId.ImaginaryLiteralArm9, _supertype_imaginaryLiteralArm9_ids],
-	[TSKindId.RuneLiteralEscaped, _supertype_runeLiteralEscaped_ids]
+	[TSKindId.RuneLiteralEscaped, _supertype_runeLiteralEscaped_ids],
+	[TSKindId.PrimitiveType, new Set<number>([16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31])]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {
@@ -4106,18 +4121,12 @@ export function guardsWith(test: KindTest): IsGuards {
 		(kinds: ReadonlySet<number>) =>
 		(v: unknown): boolean =>
 			test(v, kinds);
-	const _kind_ParenthesizedType_guard = _g(TSKindId.ParenthesizedType);
-	const _kind_Identifier_guard = _g(TSKindId.Identifier);
-	const _kind_GenericType_guard = _g(TSKindId.GenericType);
-	const _kind_QualifiedType_guard = _g(TSKindId.QualifiedType);
-	const _kind_PointerType_guard = _g(TSKindId.PointerType);
-	const _kind_StructType_guard = _g(TSKindId.StructType);
-	const _kind_InterfaceType_guard = _g(TSKindId.InterfaceType);
-	const _kind_ArrayType_guard = _g(TSKindId.ArrayType);
-	const _kind_SliceType_guard = _g(TSKindId.SliceType);
-	const _kind_MapType_guard = _g(TSKindId.MapType);
-	const _kind_FunctionType_guard = _g(TSKindId.FunctionType);
-	const _kind_NegatedType_guard = _g(TSKindId.NegatedType);
+	const _kind_ConstSpecExplicit_guard = _g(TSKindId.ConstSpecExplicit);
+	const _kind_ConstSpecImplicit_guard = _g(TSKindId.ConstSpecImplicit);
+	const _kind_VarSpecTyped_guard = _g(TSKindId.VarSpecTyped);
+	const _kind_VarSpecInferred_guard = _g(TSKindId.VarSpecInferred);
+	const _kind_FieldDeclarationNamed_guard = _g(TSKindId.FieldDeclarationNamed);
+	const _kind_FieldDeclarationEmbedded_guard = _g(TSKindId.FieldDeclarationEmbedded);
 	const _kind_ChannelTypeBidirectional_guard = _g(TSKindId.ChannelTypeBidirectional);
 	const _kind_ChannelTypeSendOnly_guard = _g(TSKindId.ChannelTypeSendOnly);
 	const _kind_ChannelTypeReceiveOnly_guard = _g(TSKindId.ChannelTypeReceiveOnly);
@@ -4125,53 +4134,57 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_SendStatement_guard = _g(TSKindId.SendStatement);
 	const _kind_IncStatement_guard = _g(TSKindId.IncStatement);
 	const _kind_DecStatement_guard = _g(TSKindId.DecStatement);
-	const _kind_AssignmentStatement_guard = _g(TSKindId.AssignmentStatement);
 	const _kind_ShortVarDeclaration_guard = _g(TSKindId.ShortVarDeclaration);
-	const _kind_EscapeSequenceArm1_guard = _g(TSKindId.EscapeSequenceArm1);
-	const _kind_EscapeSequenceArm2_guard = _g(TSKindId.EscapeSequenceArm2);
-	const _kind_EscapeSequenceArm3_guard = _g(TSKindId.EscapeSequenceArm3);
-	const _kind_EscapeSequenceArm4_guard = _g(TSKindId.EscapeSequenceArm4);
-	const _kind_EscapeSequenceArm5_guard = _g(TSKindId.EscapeSequenceArm5);
-	const _kind_IntLiteralArm1_guard = _g(TSKindId.IntLiteralArm1);
-	const _kind_IntLiteralArm2_guard = _mg(TSKindId.IntLiteralArm2);
-	const _kind_IntLiteralArm3_guard = _g(TSKindId.IntLiteralArm3);
-	const _kind_IntLiteralArm4_guard = _g(TSKindId.IntLiteralArm4);
-	const _kind_IntLiteralArm5_guard = _g(TSKindId.IntLiteralArm5);
-	const _kind_FloatLiteralArm1_guard = _g(TSKindId.FloatLiteralArm1);
-	const _kind_FloatLiteralArm2_guard = _g(TSKindId.FloatLiteralArm2);
-	const _kind_FloatLiteralArm3_guard = _g(TSKindId.FloatLiteralArm3);
-	const _kind_ImaginaryLiteralArm1_guard = _g(TSKindId.ImaginaryLiteralArm1);
-	const _kind_ImaginaryLiteralArm2_guard = _g(TSKindId.ImaginaryLiteralArm2);
-	const _kind_ImaginaryLiteralArm3_guard = _g(TSKindId.ImaginaryLiteralArm3);
-	const _kind_ImaginaryLiteralArm4_guard = _g(TSKindId.ImaginaryLiteralArm4);
-	const _kind_ImaginaryLiteralArm5_guard = _g(TSKindId.ImaginaryLiteralArm5);
-	const _kind_ImaginaryLiteralArm6_guard = _g(TSKindId.ImaginaryLiteralArm6);
-	const _kind_ImaginaryLiteralArm7_guard = _g(TSKindId.ImaginaryLiteralArm7);
-	const _kind_ImaginaryLiteralArm8_guard = _g(TSKindId.ImaginaryLiteralArm8);
+	const _kind_AssignmentStatementPlain_guard = _g(TSKindId.AssignmentStatementPlain);
+	const _kind_AssignmentStatementCompound_guard = _g(TSKindId.AssignmentStatementCompound);
+	const _kind_ForStatementCondition_guard = _g(TSKindId.ForStatementCondition);
+	const _kind_ForStatementClause_guard = _g(TSKindId.ForStatementClause);
+	const _kind_ForStatementRange_guard = _g(TSKindId.ForStatementRange);
+	const _kind_ForStatementBare_guard = _g(TSKindId.ForStatementBare);
+	const _kind_RangeClauseBare_guard = _g(TSKindId.RangeClauseBare);
+	const _kind_RangeClauseAssign_guard = _g(TSKindId.RangeClauseAssign);
+	const _kind_RangeClauseDefine_guard = _g(TSKindId.RangeClauseDefine);
+	const _kind_CallExpressionAllocation_guard = _g(TSKindId.CallExpressionAllocation);
+	const _kind_CallExpressionCall_guard = _g(TSKindId.CallExpressionCall);
+	const _kind_SliceExpressionSimple_guard = _g(TSKindId.SliceExpressionSimple);
+	const _kind_SliceExpressionFull_guard = _g(TSKindId.SliceExpressionFull);
+	const _kind_EscapeSequenceSimple_guard = _g(TSKindId.EscapeSequenceSimple);
+	const _kind_EscapeSequenceOctal_guard = _g(TSKindId.EscapeSequenceOctal);
+	const _kind_EscapeSequenceHex_guard = _g(TSKindId.EscapeSequenceHex);
+	const _kind_EscapeSequenceUnicodeFixed_guard = _g(TSKindId.EscapeSequenceUnicodeFixed);
+	const _kind_EscapeSequenceUnicodeWide_guard = _g(TSKindId.EscapeSequenceUnicodeWide);
+	const _kind_IntLiteralDecimal_guard = _g(TSKindId.IntLiteralDecimal);
+	const _kind_IntLiteralBinary_guard = _g(TSKindId.IntLiteralBinary);
+	const _kind_IntLiteralOctal_guard = _g(TSKindId.IntLiteralOctal);
+	const _kind_IntLiteralLegacyOctal_guard = _g(TSKindId.IntLiteralLegacyOctal);
+	const _kind_IntLiteralHex_guard = _g(TSKindId.IntLiteralHex);
+	const _kind_FloatLiteralPoint_guard = _g(TSKindId.FloatLiteralPoint);
+	const _kind_FloatLiteralLeadingPoint_guard = _g(TSKindId.FloatLiteralLeadingPoint);
+	const _kind_FloatLiteralScientific_guard = _g(TSKindId.FloatLiteralScientific);
+	const _kind_FloatLiteralHex_guard = _g(TSKindId.FloatLiteralHex);
+	const _kind_ImaginaryLiteralDecimal_guard = _g(TSKindId.ImaginaryLiteralDecimal);
+	const _kind_ImaginaryLiteralBinary_guard = _g(TSKindId.ImaginaryLiteralBinary);
+	const _kind_ImaginaryLiteralOctal_guard = _g(TSKindId.ImaginaryLiteralOctal);
+	const _kind_ImaginaryLiteralHex_guard = _g(TSKindId.ImaginaryLiteralHex);
+	const _kind_ImaginaryLiteralFloatPoint_guard = _g(TSKindId.ImaginaryLiteralFloatPoint);
+	const _kind_ImaginaryLiteralFloatLeadingPoint_guard = _g(TSKindId.ImaginaryLiteralFloatLeadingPoint);
+	const _kind_ImaginaryLiteralFloatScientific_guard = _g(TSKindId.ImaginaryLiteralFloatScientific);
+	const _kind_ImaginaryLiteralFloatHex_guard = _g(TSKindId.ImaginaryLiteralFloatHex);
 	const _kind_RuneLiteralPlain_guard = _g(TSKindId.RuneLiteralPlain);
-	const _kind_CommentArm1_guard = _g(TSKindId.CommentArm1);
-	const _kind_CommentArm2_guard = _g(TSKindId.CommentArm2);
-	const _kind_FloatLiteralArm4Arm1_guard = _g(TSKindId.FloatLiteralArm4Arm1);
-	const _kind_FloatLiteralArm4Arm2_guard = _g(TSKindId.FloatLiteralArm4Arm2);
-	const _kind_FloatLiteralArm4Arm3_guard = _g(TSKindId.FloatLiteralArm4Arm3);
-	const _kind_ImaginaryLiteralArm9Arm1_guard = _g(TSKindId.ImaginaryLiteralArm9Arm1);
-	const _kind_ImaginaryLiteralArm9Arm2_guard = _g(TSKindId.ImaginaryLiteralArm9Arm2);
-	const _kind_ImaginaryLiteralArm9Arm3_guard = _g(TSKindId.ImaginaryLiteralArm9Arm3);
-	const _kind_RuneLiteralEscapedHexByte_guard = _g(TSKindId.RuneLiteralEscapedHexByte);
-	const _kind_RuneLiteralEscapedOctalByte_guard = _g(TSKindId.RuneLiteralEscapedOctalByte);
-	const _kind_RuneLiteralEscapedLittleU_guard = _g(TSKindId.RuneLiteralEscapedLittleU);
-	const _kind_RuneLiteralEscapedBigU_guard = _g(TSKindId.RuneLiteralEscapedBigU);
-	const _kind_RuneLiteralEscapedChar_guard = _g(TSKindId.RuneLiteralEscapedChar);
+	const _kind_CommentLine_guard = _g(TSKindId.CommentLine);
+	const _kind_CommentBlock_guard = _g(TSKindId.CommentBlock);
+	const _kind_RuneLiteralEscapedHex_guard = _g(TSKindId.RuneLiteralEscapedHex);
+	const _kind_RuneLiteralEscapedOctal_guard = _g(TSKindId.RuneLiteralEscapedOctal);
+	const _kind_RuneLiteralEscapedUnicodeFixed_guard = _g(TSKindId.RuneLiteralEscapedUnicodeFixed);
+	const _kind_RuneLiteralEscapedUnicodeWide_guard = _g(TSKindId.RuneLiteralEscapedUnicodeWide);
+	const _kind_RuneLiteralEscapedSimple_guard = _g(TSKindId.RuneLiteralEscapedSimple);
 	const _kind_SourceFile_guard = _g(TSKindId.SourceFile);
 	const _kind_PackageClause_guard = _g(TSKindId.PackageClause);
-	const _kind_ImportSpec_guard = _g(TSKindId.ImportSpec);
 	const _kind_ImportDeclaration_guard = _g(TSKindId.ImportDeclaration);
+	const _kind_ImportSpec_guard = _g(TSKindId.ImportSpec);
+	const _kind_ImportSpecs_guard = _g(TSKindId.ImportSpecs);
 	const _kind_ImportSpecList_guard = _g(TSKindId.ImportSpecList);
-	const _kind_ConstSpec_guard = _g(TSKindId.ConstSpec);
 	const _kind_ConstDeclaration_guard = _g(TSKindId.ConstDeclaration);
-	const _kind_ConstDeclarationArm_guard = _g(TSKindId.ConstDeclarationArm);
-	const _kind_VarSpecArm_guard = _g(TSKindId.VarSpecArm);
-	const _kind_VarSpec_guard = _g(TSKindId.VarSpec);
 	const _kind_VarDeclaration_guard = _g(TSKindId.VarDeclaration);
 	const _kind_VarSpecList_guard = _g(TSKindId.VarSpecList);
 	const _kind_FunctionDeclaration_guard = _g(TSKindId.FunctionDeclaration);
@@ -4182,26 +4195,34 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ParameterDeclaration_guard = _g(TSKindId.ParameterDeclaration);
 	const _kind_VariadicParameterDeclaration_guard = _g(TSKindId.VariadicParameterDeclaration);
 	const _kind_TypeAlias_guard = _g(TSKindId.TypeAlias);
-	const _kind_TypeSpec_guard = _g(TSKindId.TypeSpec);
 	const _kind_TypeDeclaration_guard = _g(TSKindId.TypeDeclaration);
-	const _kind_TypeDeclarationArm_guard = _g(TSKindId.TypeDeclarationArm);
+	const _kind_TypeSpec_guard = _g(TSKindId.TypeSpec);
 	const _kind_ExpressionList_guard = _g(TSKindId.ExpressionList);
+	const _kind_ParenthesizedType_guard = _g(TSKindId.ParenthesizedType);
+	const _kind_GenericType_guard = _g(TSKindId.GenericType);
 	const _kind_TypeArguments_guard = _g(TSKindId.TypeArguments);
+	const _kind_PointerType_guard = _g(TSKindId.PointerType);
+	const _kind_ArrayType_guard = _g(TSKindId.ArrayType);
 	const _kind_ImplicitLengthArrayType_guard = _g(TSKindId.ImplicitLengthArrayType);
+	const _kind_SliceType_guard = _g(TSKindId.SliceType);
+	const _kind_StructType_guard = _g(TSKindId.StructType);
+	const _kind_NegatedType_guard = _g(TSKindId.NegatedType);
+	const _kind_FieldDeclarations_guard = _g(TSKindId.FieldDeclarations);
 	const _kind_FieldDeclarationList_guard = _g(TSKindId.FieldDeclarationList);
-	const _kind_FieldDeclarationArm_guard = _g(TSKindId.FieldDeclarationArm);
-	const _kind_FieldDeclaration_guard = _g(TSKindId.FieldDeclaration);
+	const _kind_InterfaceElems_guard = _g(TSKindId.InterfaceElems);
+	const _kind_InterfaceType_guard = _g(TSKindId.InterfaceType);
 	const _kind_MethodElem_guard = _g(TSKindId.MethodElem);
+	const _kind_TypeElemUnion_guard = _g(TSKindId.TypeElemUnion);
 	const _kind_TypeElem_guard = _g(TSKindId.TypeElem);
+	const _kind_MapType_guard = _g(TSKindId.MapType);
+	const _kind_FunctionType_guard = _g(TSKindId.FunctionType);
 	const _kind_Block_guard = _g(TSKindId.Block);
-	const _kind_Statements_guard = _g(TSKindId.Statements);
-	const _kind_StatementListArm_guard = _g(TSKindId.StatementListArm);
-	const _kind_StatementListGroup_guard = _g(TSKindId.StatementListGroup);
 	const _kind_StatementList_guard = _g(TSKindId.StatementList);
-	const _kind_EmptyLabeledStatement_guard = _g(TSKindId.EmptyLabeledStatement);
-	const _kind_ReceiveStatementGroup_guard = _g(TSKindId.ReceiveStatementGroup);
+	const _kind_ReceiveStatementAssign_guard = _g(TSKindId.ReceiveStatementAssign);
 	const _kind_ReceiveStatement_guard = _g(TSKindId.ReceiveStatement);
+	const _kind_ReceiveStatementDefine_guard = _g(TSKindId.ReceiveStatementDefine);
 	const _kind_LabeledStatement_guard = _g(TSKindId.LabeledStatement);
+	const _kind_EmptyLabeledStatement_guard = _g(TSKindId.EmptyLabeledStatement);
 	const _kind_BreakStatement_guard = _g(TSKindId.BreakStatement);
 	const _kind_ContinueStatement_guard = _g(TSKindId.ContinueStatement);
 	const _kind_GotoStatement_guard = _g(TSKindId.GotoStatement);
@@ -4210,8 +4231,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_DeferStatement_guard = _g(TSKindId.DeferStatement);
 	const _kind_IfStatement_guard = _g(TSKindId.IfStatement);
 	const _kind_ForClause_guard = _g(TSKindId.ForClause);
-	const _kind_ForStatement_guard = _g(TSKindId.ForStatement);
-	const _kind_RangeClause_guard = _g(TSKindId.RangeClause);
 	const _kind_ExpressionSwitchStatement_guard = _g(TSKindId.ExpressionSwitchStatement);
 	const _kind_ExpressionCase_guard = _g(TSKindId.ExpressionCase);
 	const _kind_DefaultCase_guard = _g(TSKindId.DefaultCase);
@@ -4220,223 +4239,185 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_SelectStatement_guard = _g(TSKindId.SelectStatement);
 	const _kind_CommunicationCase_guard = _g(TSKindId.CommunicationCase);
 	const _kind_ParenthesizedExpression_guard = _g(TSKindId.ParenthesizedExpression);
-	const _kind_CallExpressionArm1_guard = _g(TSKindId.CallExpressionArm1);
-	const _kind_CallExpression_guard = _g(TSKindId.CallExpression);
-	const _kind_CallExpressionArm2_guard = _g(TSKindId.CallExpressionArm2);
 	const _kind_VariadicArgument_guard = _g(TSKindId.VariadicArgument);
 	const _kind_SpecialArgumentList_guard = _g(TSKindId.SpecialArgumentList);
 	const _kind_ArgumentList_guard = _g(TSKindId.ArgumentList);
 	const _kind_SelectorExpression_guard = _g(TSKindId.SelectorExpression);
 	const _kind_IndexExpression_guard = _g(TSKindId.IndexExpression);
-	const _kind_SliceExpression_guard = _g(TSKindId.SliceExpression);
 	const _kind_TypeAssertionExpression_guard = _g(TSKindId.TypeAssertionExpression);
 	const _kind_TypeConversionExpression_guard = _g(TSKindId.TypeConversionExpression);
 	const _kind_TypeInstantiationExpression_guard = _g(TSKindId.TypeInstantiationExpression);
 	const _kind_CompositeLiteral_guard = _g(TSKindId.CompositeLiteral);
 	const _kind_LiteralValue_guard = _g(TSKindId.LiteralValue);
+	const _kind_ElidedLiteralValue_guard = _g(TSKindId.ElidedLiteralValue);
 	const _kind_LiteralElement_guard = _g(TSKindId.LiteralElement);
 	const _kind_KeyedElement_guard = _g(TSKindId.KeyedElement);
 	const _kind_FuncLiteral_guard = _g(TSKindId.FuncLiteral);
 	const _kind_UnaryExpression_guard = _g(TSKindId.UnaryExpression);
 	const _kind_BinaryExpression_guard = _g(TSKindId.BinaryExpression);
+	const _kind_QualifiedType_guard = _g(TSKindId.QualifiedType);
 	const _kind_RawStringLiteral_guard = _g(TSKindId.RawStringLiteral);
 	const _kind_InterpretedStringLiteral_guard = _g(TSKindId.InterpretedStringLiteral);
-	const _kind_SourceFileArm1_guard = _g(TSKindId.SourceFileArm1);
-	const _kind_SourceFileArm2_guard = _g(TSKindId.SourceFileArm2);
-	const _kind_ImportSpecs_guard = _g(TSKindId.ImportSpecs);
 	const _kind_TypeParameterDeclarations_guard = _g(TSKindId.TypeParameterDeclarations);
 	const _kind_ParameterListElements_guard = _g(TSKindId.ParameterListElements);
-	const _kind_TypeDeclarationElements_guard = _g(TSKindId.TypeDeclarationElements);
 	const _kind_TypeElems_guard = _g(TSKindId.TypeElems);
-	const _kind_FieldDeclarations_guard = _g(TSKindId.FieldDeclarations);
-	const _kind_InterfaceElems_guard = _g(TSKindId.InterfaceElems);
 	const _kind_ArgumentListElements_guard = _g(TSKindId.ArgumentListElements);
 	const _kind_Types_guard = _g(TSKindId.Types);
 	const _kind_LiteralValueElements_guard = _g(TSKindId.LiteralValueElements);
-	const _kind_ImportSpecListGroup_guard = _g(TSKindId.ImportSpecListGroup);
-	const _kind_ConstSpecGroup_guard = _g(TSKindId.ConstSpecGroup);
-	const _kind_TypeDeclarationGroup_guard = _g(TSKindId.TypeDeclarationGroup);
-	const _kind_FieldDeclarationListGroup_guard = _g(TSKindId.FieldDeclarationListGroup);
-	const _kind_InterfaceTypeGroup_guard = _g(TSKindId.InterfaceTypeGroup);
 	const _kind_SpecialArgumentListGroup_guard = _g(TSKindId.SpecialArgumentListGroup);
+	const _kind_ConstSpecList_guard = _g(TSKindId.ConstSpecList);
+	const _kind_ConstSpecs_guard = _g(TSKindId.ConstSpecs);
+	const _kind_VarSpecs_guard = _g(TSKindId.VarSpecs);
+	const _kind_TypeSpecList_guard = _g(TSKindId.TypeSpecList);
+	const _kind_TypeSpecs_guard = _g(TSKindId.TypeSpecs);
+	const _kind_DefaultCommunicationCase_guard = _g(TSKindId.DefaultCommunicationCase);
 	const _kind_TypeConstraint_guard = _g(TSKindId.TypeConstraint);
 	const _kind_SourceFileText_guard = _g(TSKindId.SourceFileText);
 	const _kind_Dot_guard = _mg(TSKindId.Dot);
 	const _kind_BlankIdentifier_guard = _mg(TSKindId.BlankIdentifier);
 	const _kind_EmptyStatement_guard = _mg(TSKindId.EmptyStatement);
 	const _kind_FallthroughStatement_guard = _mg(TSKindId.FallthroughStatement);
+	const _kind_Identifier_guard = _g(TSKindId.Identifier);
 	const _kind_Nil_guard = _mg(TSKindId.Nil);
 	const _kind_True_guard = _mg(TSKindId.True);
 	const _kind_False_guard = _mg(TSKindId.False);
 	const _kind_Iota_guard = _mg(TSKindId.Iota);
 	const _kind_RawStringLiteralContent_guard = _g(TSKindId.RawStringLiteralContent);
 	const _kind_InterpretedStringLiteralContent_guard = _g(TSKindId.InterpretedStringLiteralContent);
-	const _kind_ImportSpecListArm_guard = _g(TSKindId.ImportSpecListArm);
-	const _form_ImportDeclaration_guard = _vg(_g(TSKindId.ImportDeclaration), {
-		importSpec: _at(_kind_ImportDeclaration_guard, 'content', _kind_ImportSpec_guard),
-		importSpecList: _at(_kind_ImportDeclaration_guard, 'content', _kind_ImportSpecList_guard)
+	const _kind_PrimitiveType_guard = _mg(TSKindId.PrimitiveType);
+	const _kind_DefaultCaseLabel_guard = _mg(TSKindId.DefaultCaseLabel);
+	const _form_ImportSpecList_guard = _vg(_g(TSKindId.ImportSpecList), {
+		importSpecs: _at(_kind_ImportSpecList_guard, 'importSpecs', _kind_ImportSpecs_guard, false, '_import_specs')
 	});
-	const _form_ConstDeclaration_guard = _vg(_g(TSKindId.ConstDeclaration), {
-		constSpec: _at(_kind_ConstDeclaration_guard, 'content', _kind_ConstSpec_guard),
-		arm: _at(_kind_ConstDeclaration_guard, 'content', _kind_ConstDeclarationArm_guard)
-	});
-	const _form_VarDeclaration_guard = _vg(_g(TSKindId.VarDeclaration), {
-		varSpec: _at(
-			_kind_VarDeclaration_guard,
-			'content',
-			_vg(_g(TSKindId.VarSpec), { arm: _at(_kind_VarSpec_guard, 'content', _kind_VarSpecArm_guard) })
-		),
-		varSpecList: _at(_kind_VarDeclaration_guard, 'content', _kind_VarSpecList_guard)
-	});
-	const _form_VarSpec_guard = _vg(_g(TSKindId.VarSpec), {
-		arm: _at(_kind_VarSpec_guard, 'content', _kind_VarSpecArm_guard)
-	});
-	const _form_TypeDeclaration_guard = _vg(_g(TSKindId.TypeDeclaration), {
-		typeSpec: _at(_kind_TypeDeclaration_guard, 'content', _kind_TypeSpec_guard),
-		typeAlias: _at(_kind_TypeDeclaration_guard, 'content', _kind_TypeAlias_guard),
-		arm: _at(_kind_TypeDeclaration_guard, 'content', _kind_TypeDeclarationArm_guard)
-	});
-	const _form_FieldDeclaration_guard = _vg(_g(TSKindId.FieldDeclaration), {
-		arm: _at(
-			_kind_FieldDeclaration_guard,
-			'fieldDeclarationArm',
-			_kind_FieldDeclarationArm_guard,
-			false,
-			'_field_declaration_arm'
+	const _form_FieldDeclarationList_guard = _vg(_g(TSKindId.FieldDeclarationList), {
+		fieldDeclarations: _at(
+			_kind_FieldDeclarationList_guard,
+			'fieldDeclarations',
+			_kind_FieldDeclarations_guard,
+			true,
+			'_field_declarations'
 		)
 	});
-	const _form_StatementList_guard = _vg(_g(TSKindId.StatementList), {
-		arm: _at(
-			_kind_StatementList_guard,
-			'content',
-			_vg(_g(TSKindId.StatementListArm), {
-				statements: _at(_kind_StatementListArm_guard, 'statements', _kind_Statements_guard, false, '_statements'),
-				statementListGroup: _at(_kind_StatementListArm_guard, 'statementListGroup', _kind_StatementListGroup_guard)
-			}),
-			true
-		),
-		emptyLabeledStatement: _at(_kind_StatementList_guard, 'content', _kind_EmptyLabeledStatement_guard, true)
+	const _form_InterfaceType_guard = _vg(_g(TSKindId.InterfaceType), {
+		interfaceElems: _at(
+			_kind_InterfaceType_guard,
+			'interfaceElems',
+			_kind_InterfaceElems_guard,
+			false,
+			'_interface_elems'
+		)
+	});
+	const _form_TypeElem_guard = _vg(_g(TSKindId.TypeElem), {
+		union: _at(_kind_TypeElem_guard, 'content', _kind_TypeElemUnion_guard, true)
 	});
 	const _form_ReceiveStatement_guard = _vg(_g(TSKindId.ReceiveStatement), {
-		group: _at(_kind_ReceiveStatement_guard, 'receiveStatementGroup', _kind_ReceiveStatementGroup_guard)
-	});
-	const _form_ForStatement_guard = _vg(_g(TSKindId.ForStatement), {
-		forClause: _at(_kind_ForStatement_guard, 'content', _kind_ForClause_guard),
-		rangeClause: _at(
-			_kind_ForStatement_guard,
-			'content',
-			_vg(_g(TSKindId.RangeClause), {
-				receiveStatementGroup: _at(_kind_RangeClause_guard, 'receiveStatementGroup', _kind_ReceiveStatementGroup_guard)
-			})
-		)
-	});
-	const _form_RangeClause_guard = _vg(_g(TSKindId.RangeClause), {
-		receiveStatementGroup: _at(_kind_RangeClause_guard, 'receiveStatementGroup', _kind_ReceiveStatementGroup_guard)
-	});
-	const _form_CallExpression_guard = _vg(_g(TSKindId.CallExpression), {
-		arm1: _at(_kind_CallExpression_guard, 'content', _kind_CallExpressionArm1_guard),
-		arm2: _at(_kind_CallExpression_guard, 'content', _kind_CallExpressionArm2_guard)
+		assign: _at(_kind_ReceiveStatement_guard, 'content', _kind_ReceiveStatementAssign_guard),
+		define: _at(_kind_ReceiveStatement_guard, 'content', _kind_ReceiveStatementDefine_guard)
 	});
 	const _form_LiteralElement_guard = _vg(_g(TSKindId.LiteralElement), {
-		literalValue: _at(_kind_LiteralElement_guard, 'content', _kind_LiteralValue_guard, true)
+		elidedLiteralValue: _at(_kind_LiteralElement_guard, 'content', _kind_ElidedLiteralValue_guard, true)
 	});
-	const _supertype_channelType_guard = _vg(_mg(172), {
+	const _supertype_constSpec_guard = _vg(_mg(152), {
+		explicit: _kind_ConstSpecExplicit_guard,
+		implicit: _kind_ConstSpecImplicit_guard
+	});
+	const _supertype_varSpec_guard = _vg(_mg(154), {
+		typed: _kind_VarSpecTyped_guard,
+		inferred: _kind_VarSpecInferred_guard
+	});
+	const _supertype_fieldDeclaration_guard = _vg(_mg(178), {
+		named: _kind_FieldDeclarationNamed_guard,
+		embedded: _kind_FieldDeclarationEmbedded_guard
+	});
+	const _supertype_channelType_guard = _vg(_mg(183), {
 		bidirectional: _kind_ChannelTypeBidirectional_guard,
 		sendOnly: _kind_ChannelTypeSendOnly_guard,
 		receiveOnly: _kind_ChannelTypeReceiveOnly_guard
 	});
-	const _supertype_simpleStatement_guard = _vg(_mg(178), {
+	const _supertype_assignmentStatement_guard = _vg(_mg(195), {
+		plain: _kind_AssignmentStatementPlain_guard,
+		compound: _kind_AssignmentStatementCompound_guard
+	});
+	const _supertype_forStatement_guard = _vg(_mg(207), {
+		condition: _kind_ForStatementCondition_guard,
+		clause: _kind_ForStatementClause_guard,
+		range: _kind_ForStatementRange_guard,
+		bare: _kind_ForStatementBare_guard
+	});
+	const _supertype_rangeClause_guard = _vg(_mg(209), {
+		bare: _kind_RangeClauseBare_guard,
+		assign: _kind_RangeClauseAssign_guard,
+		define: _kind_RangeClauseDefine_guard
+	});
+	const _supertype_callExpression_guard = _vg(_mg(220), {
+		allocation: _kind_CallExpressionAllocation_guard,
+		call: _kind_CallExpressionCall_guard
+	});
+	const _supertype_sliceExpression_guard = _vg(_mg(226), {
+		simple: _kind_SliceExpressionSimple_guard,
+		full: _kind_SliceExpressionFull_guard
+	});
+	const _supertype_escapeSequence_guard = _vg(_mg(240), {
+		simple: _kind_EscapeSequenceSimple_guard,
+		octal: _kind_EscapeSequenceOctal_guard,
+		hex: _kind_EscapeSequenceHex_guard,
+		unicodeFixed: _kind_EscapeSequenceUnicodeFixed_guard,
+		unicodeWide: _kind_EscapeSequenceUnicodeWide_guard
+	});
+	const _supertype_intLiteral_guard = _vg(_mg(241), {
+		decimal: _kind_IntLiteralDecimal_guard,
+		binary: _kind_IntLiteralBinary_guard,
+		octal: _kind_IntLiteralOctal_guard,
+		legacyOctal: _kind_IntLiteralLegacyOctal_guard,
+		hex: _kind_IntLiteralHex_guard
+	});
+	const _supertype_floatLiteral_guard = _vg(_mg(242), {
+		point: _kind_FloatLiteralPoint_guard,
+		leadingPoint: _kind_FloatLiteralLeadingPoint_guard,
+		scientific: _kind_FloatLiteralScientific_guard,
+		hex: _kind_FloatLiteralHex_guard
+	});
+	const _supertype_imaginaryLiteral_guard = _vg(_mg(243), {
+		decimal: _kind_ImaginaryLiteralDecimal_guard,
+		binary: _kind_ImaginaryLiteralBinary_guard,
+		octal: _kind_ImaginaryLiteralOctal_guard,
+		hex: _kind_ImaginaryLiteralHex_guard,
+		floatPoint: _kind_ImaginaryLiteralFloatPoint_guard,
+		floatLeadingPoint: _kind_ImaginaryLiteralFloatLeadingPoint_guard,
+		floatScientific: _kind_ImaginaryLiteralFloatScientific_guard,
+		floatHex: _kind_ImaginaryLiteralFloatHex_guard
+	});
+	const _supertype_comment_guard = _vg(_sg(_supertype_comment_ids), {
+		line: _kind_CommentLine_guard,
+		block: _kind_CommentBlock_guard
+	});
+	const _supertype_runeLiteralEscaped_guard = _vg(_mg(281), {
+		hex: _kind_RuneLiteralEscapedHex_guard,
+		octal: _kind_RuneLiteralEscapedOctal_guard,
+		unicodeFixed: _kind_RuneLiteralEscapedUnicodeFixed_guard,
+		unicodeWide: _kind_RuneLiteralEscapedUnicodeWide_guard,
+		simple: _kind_RuneLiteralEscapedSimple_guard
+	});
+	const _supertype_simpleStatement_guard = _vg(_mg(189), {
 		expression: _kind_ExpressionStatement_guard,
 		send: _kind_SendStatement_guard,
 		inc: _kind_IncStatement_guard,
 		dec: _kind_DecStatement_guard,
-		assignment: _kind_AssignmentStatement_guard,
+		assignment: _supertype_assignmentStatement_guard,
 		shortVar: _kind_ShortVarDeclaration_guard
 	});
-	const _supertype_escapeSequence_guard = _vg(_mg(229), {
-		arm1: _kind_EscapeSequenceArm1_guard,
-		arm2: _kind_EscapeSequenceArm2_guard,
-		arm3: _kind_EscapeSequenceArm3_guard,
-		arm4: _kind_EscapeSequenceArm4_guard,
-		arm5: _kind_EscapeSequenceArm5_guard
-	});
-	const _supertype_intLiteral_guard = _vg(_mg(230), {
-		arm1: _kind_IntLiteralArm1_guard,
-		arm2: _kind_IntLiteralArm2_guard,
-		arm3: _kind_IntLiteralArm3_guard,
-		arm4: _kind_IntLiteralArm4_guard,
-		arm5: _kind_IntLiteralArm5_guard
-	});
-	const _supertype_comment_guard = _vg(_sg(_supertype_comment_ids), {
-		arm1: _kind_CommentArm1_guard,
-		arm2: _kind_CommentArm2_guard
-	});
-	const _supertype_floatLiteralArm4_guard = _vg(_mg(234), {
-		arm1: _kind_FloatLiteralArm4Arm1_guard,
-		arm2: _kind_FloatLiteralArm4Arm2_guard,
-		arm3: _kind_FloatLiteralArm4Arm3_guard
-	});
-	const _supertype_imaginaryLiteralArm9_guard = _vg(_mg(235), {
-		arm1: _kind_ImaginaryLiteralArm9Arm1_guard,
-		arm2: _kind_ImaginaryLiteralArm9Arm2_guard,
-		arm3: _kind_ImaginaryLiteralArm9Arm3_guard
-	});
-	const _supertype_runeLiteralEscaped_guard = _vg(_mg(268), {
-		hexByte: _kind_RuneLiteralEscapedHexByte_guard,
-		octalByte: _kind_RuneLiteralEscapedOctalByte_guard,
-		littleU: _kind_RuneLiteralEscapedLittleU_guard,
-		bigU: _kind_RuneLiteralEscapedBigU_guard,
-		char: _kind_RuneLiteralEscapedChar_guard
-	});
-	const _supertype_simpleType_guard = _vg(_mg(157), {
-		identifier: _kind_Identifier_guard,
-		generic: _kind_GenericType_guard,
-		qualified: _kind_QualifiedType_guard,
-		pointer: _kind_PointerType_guard,
-		struct: _kind_StructType_guard,
-		interface: _kind_InterfaceType_guard,
-		array: _kind_ArrayType_guard,
-		slice: _kind_SliceType_guard,
-		map: _kind_MapType_guard,
-		channel: _supertype_channelType_guard,
-		function: _kind_FunctionType_guard,
-		negated: _kind_NegatedType_guard
-	});
-	const _supertype_floatLiteral_guard = _vg(_mg(231), {
-		arm1: _kind_FloatLiteralArm1_guard,
-		arm2: _kind_FloatLiteralArm2_guard,
-		arm3: _kind_FloatLiteralArm3_guard,
-		arm4: _supertype_floatLiteralArm4_guard
-	});
-	const _supertype_imaginaryLiteral_guard = _vg(_mg(232), {
-		arm1: _kind_ImaginaryLiteralArm1_guard,
-		arm2: _kind_ImaginaryLiteralArm2_guard,
-		arm3: _kind_ImaginaryLiteralArm3_guard,
-		arm4: _kind_ImaginaryLiteralArm4_guard,
-		arm5: _kind_ImaginaryLiteralArm5_guard,
-		arm6: _kind_ImaginaryLiteralArm6_guard,
-		arm7: _kind_ImaginaryLiteralArm7_guard,
-		arm8: _kind_ImaginaryLiteralArm8_guard,
-		arm9: _supertype_imaginaryLiteralArm9_guard
-	});
-	const _supertype_runeLiteral_guard = _vg(_mg(233), {
+	const _supertype_runeLiteral_guard = _vg(_mg(244), {
 		plain: _kind_RuneLiteralPlain_guard,
 		escaped: _supertype_runeLiteralEscaped_guard
-	});
-	const _supertype_type_guard = _vg(_sg(_supertype_type_ids), {
-		simple: _supertype_simpleType_guard,
-		parenthesized: _kind_ParenthesizedType_guard
 	});
 	return Object.freeze({
 		sourceFile: _kind_SourceFile_guard,
 		packageClause: _kind_PackageClause_guard,
-		importDeclaration: _form_ImportDeclaration_guard,
+		importDeclaration: _kind_ImportDeclaration_guard,
 		importSpec: _kind_ImportSpec_guard,
-		importSpecList: _kind_ImportSpecList_guard,
-		constDeclaration: _form_ConstDeclaration_guard,
-		constSpec: _kind_ConstSpec_guard,
-		varDeclaration: _form_VarDeclaration_guard,
-		varSpec: _form_VarSpec_guard,
+		importSpecList: _form_ImportSpecList_guard,
+		constDeclaration: _kind_ConstDeclaration_guard,
+		varDeclaration: _kind_VarDeclaration_guard,
 		varSpecList: _kind_VarSpecList_guard,
 		functionDeclaration: _kind_FunctionDeclaration_guard,
 		methodDeclaration: _kind_MethodDeclaration_guard,
@@ -4446,7 +4427,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		parameterDeclaration: _kind_ParameterDeclaration_guard,
 		variadicParameterDeclaration: _kind_VariadicParameterDeclaration_guard,
 		typeAlias: _kind_TypeAlias_guard,
-		typeDeclaration: _form_TypeDeclaration_guard,
+		typeDeclaration: _kind_TypeDeclaration_guard,
 		typeSpec: _kind_TypeSpec_guard,
 		expressionList: _kind_ExpressionList_guard,
 		parenthesizedType: _kind_ParenthesizedType_guard,
@@ -4458,21 +4439,19 @@ export function guardsWith(test: KindTest): IsGuards {
 		sliceType: _kind_SliceType_guard,
 		structType: _kind_StructType_guard,
 		negatedType: _kind_NegatedType_guard,
-		fieldDeclarationList: _kind_FieldDeclarationList_guard,
-		fieldDeclaration: _form_FieldDeclaration_guard,
-		interfaceType: _kind_InterfaceType_guard,
+		fieldDeclarationList: _form_FieldDeclarationList_guard,
+		interfaceType: _form_InterfaceType_guard,
 		methodElem: _kind_MethodElem_guard,
-		typeElem: _kind_TypeElem_guard,
+		typeElem: _form_TypeElem_guard,
 		mapType: _kind_MapType_guard,
 		functionType: _kind_FunctionType_guard,
 		block: _kind_Block_guard,
-		statementList: _form_StatementList_guard,
+		statementList: _kind_StatementList_guard,
 		expressionStatement: _kind_ExpressionStatement_guard,
 		sendStatement: _kind_SendStatement_guard,
 		receiveStatement: _form_ReceiveStatement_guard,
 		incStatement: _kind_IncStatement_guard,
 		decStatement: _kind_DecStatement_guard,
-		assignmentStatement: _kind_AssignmentStatement_guard,
 		shortVarDeclaration: _kind_ShortVarDeclaration_guard,
 		labeledStatement: _kind_LabeledStatement_guard,
 		emptyLabeledStatement: _kind_EmptyLabeledStatement_guard,
@@ -4483,9 +4462,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		goStatement: _kind_GoStatement_guard,
 		deferStatement: _kind_DeferStatement_guard,
 		ifStatement: _kind_IfStatement_guard,
-		forStatement: _form_ForStatement_guard,
 		forClause: _kind_ForClause_guard,
-		rangeClause: _form_RangeClause_guard,
 		expressionSwitchStatement: _kind_ExpressionSwitchStatement_guard,
 		expressionCase: _kind_ExpressionCase_guard,
 		defaultCase: _kind_DefaultCase_guard,
@@ -4494,13 +4471,11 @@ export function guardsWith(test: KindTest): IsGuards {
 		selectStatement: _kind_SelectStatement_guard,
 		communicationCase: _kind_CommunicationCase_guard,
 		parenthesizedExpression: _kind_ParenthesizedExpression_guard,
-		callExpression: _form_CallExpression_guard,
 		variadicArgument: _kind_VariadicArgument_guard,
 		specialArgumentList: _kind_SpecialArgumentList_guard,
 		argumentList: _kind_ArgumentList_guard,
 		selectorExpression: _kind_SelectorExpression_guard,
 		indexExpression: _kind_IndexExpression_guard,
-		sliceExpression: _kind_SliceExpression_guard,
 		typeAssertionExpression: _kind_TypeAssertionExpression_guard,
 		typeConversionExpression: _kind_TypeConversionExpression_guard,
 		typeInstantiationExpression: _kind_TypeInstantiationExpression_guard,
@@ -4514,66 +4489,76 @@ export function guardsWith(test: KindTest): IsGuards {
 		qualifiedType: _kind_QualifiedType_guard,
 		rawStringLiteral: _kind_RawStringLiteral_guard,
 		interpretedStringLiteral: _kind_InterpretedStringLiteral_guard,
-		escapeSequenceArm1: _kind_EscapeSequenceArm1_guard,
-		escapeSequenceArm2: _kind_EscapeSequenceArm2_guard,
-		escapeSequenceArm3: _kind_EscapeSequenceArm3_guard,
-		escapeSequenceArm4: _kind_EscapeSequenceArm4_guard,
-		escapeSequenceArm5: _kind_EscapeSequenceArm5_guard,
-		floatLiteralArm1: _kind_FloatLiteralArm1_guard,
-		floatLiteralArm3: _kind_FloatLiteralArm3_guard,
-		floatLiteralArm4Arm1: _kind_FloatLiteralArm4Arm1_guard,
-		floatLiteralArm4Arm2: _kind_FloatLiteralArm4Arm2_guard,
-		floatLiteralArm4Arm3: _kind_FloatLiteralArm4Arm3_guard,
-		imaginaryLiteralArm1: _kind_ImaginaryLiteralArm1_guard,
-		imaginaryLiteralArm2: _kind_ImaginaryLiteralArm2_guard,
-		imaginaryLiteralArm3: _kind_ImaginaryLiteralArm3_guard,
-		imaginaryLiteralArm4: _kind_ImaginaryLiteralArm4_guard,
-		imaginaryLiteralArm5: _kind_ImaginaryLiteralArm5_guard,
-		imaginaryLiteralArm6: _kind_ImaginaryLiteralArm6_guard,
-		imaginaryLiteralArm7: _kind_ImaginaryLiteralArm7_guard,
-		imaginaryLiteralArm8: _kind_ImaginaryLiteralArm8_guard,
-		imaginaryLiteralArm9Arm1: _kind_ImaginaryLiteralArm9Arm1_guard,
-		imaginaryLiteralArm9Arm2: _kind_ImaginaryLiteralArm9Arm2_guard,
-		imaginaryLiteralArm9Arm3: _kind_ImaginaryLiteralArm9Arm3_guard,
-		commentArm1: _kind_CommentArm1_guard,
-		commentArm2: _kind_CommentArm2_guard,
-		sourceFileArm1: _kind_SourceFileArm1_guard,
-		sourceFileArm2: _kind_SourceFileArm2_guard,
 		importSpecs: _kind_ImportSpecs_guard,
 		typeParameterDeclarations: _kind_TypeParameterDeclarations_guard,
 		parameterListElements: _kind_ParameterListElements_guard,
-		typeDeclarationElements: _kind_TypeDeclarationElements_guard,
 		typeElems: _kind_TypeElems_guard,
 		fieldDeclarations: _kind_FieldDeclarations_guard,
 		interfaceElems: _kind_InterfaceElems_guard,
-		statements: _kind_Statements_guard,
-		callExpressionArm1: _kind_CallExpressionArm1_guard,
-		callExpressionArm2: _kind_CallExpressionArm2_guard,
 		argumentListElements: _kind_ArgumentListElements_guard,
 		types: _kind_Types_guard,
 		literalValueElements: _kind_LiteralValueElements_guard,
-		importSpecListGroup: _kind_ImportSpecListGroup_guard,
-		constDeclarationArm: _kind_ConstDeclarationArm_guard,
-		constSpecGroup: _kind_ConstSpecGroup_guard,
-		varSpecArm: _kind_VarSpecArm_guard,
-		typeDeclarationGroup: _kind_TypeDeclarationGroup_guard,
-		typeDeclarationArm: _kind_TypeDeclarationArm_guard,
-		fieldDeclarationListGroup: _kind_FieldDeclarationListGroup_guard,
-		fieldDeclarationArm: _kind_FieldDeclarationArm_guard,
-		interfaceTypeGroup: _kind_InterfaceTypeGroup_guard,
-		statementListGroup: _kind_StatementListGroup_guard,
-		statementListArm: _kind_StatementListArm_guard,
-		receiveStatementGroup: _kind_ReceiveStatementGroup_guard,
 		specialArgumentListGroup: _kind_SpecialArgumentListGroup_guard,
+		constSpecList: _kind_ConstSpecList_guard,
+		constSpecs: _kind_ConstSpecs_guard,
+		varSpecs: _kind_VarSpecs_guard,
+		typeSpecList: _kind_TypeSpecList_guard,
+		typeSpecs: _kind_TypeSpecs_guard,
+		assignmentStatementPlain: _kind_AssignmentStatementPlain_guard,
+		assignmentStatementCompound: _kind_AssignmentStatementCompound_guard,
+		callExpressionAllocation: _kind_CallExpressionAllocation_guard,
+		callExpressionCall: _kind_CallExpressionCall_guard,
 		channelTypeBidirectional: _kind_ChannelTypeBidirectional_guard,
 		channelTypeSendOnly: _kind_ChannelTypeSendOnly_guard,
 		channelTypeReceiveOnly: _kind_ChannelTypeReceiveOnly_guard,
+		commentLine: _kind_CommentLine_guard,
+		commentBlock: _kind_CommentBlock_guard,
+		constSpecImplicit: _kind_ConstSpecImplicit_guard,
+		constSpecExplicit: _kind_ConstSpecExplicit_guard,
+		escapeSequenceSimple: _kind_EscapeSequenceSimple_guard,
+		escapeSequenceOctal: _kind_EscapeSequenceOctal_guard,
+		escapeSequenceHex: _kind_EscapeSequenceHex_guard,
+		escapeSequenceUnicodeFixed: _kind_EscapeSequenceUnicodeFixed_guard,
+		escapeSequenceUnicodeWide: _kind_EscapeSequenceUnicodeWide_guard,
+		fieldDeclarationNamed: _kind_FieldDeclarationNamed_guard,
+		fieldDeclarationEmbedded: _kind_FieldDeclarationEmbedded_guard,
+		floatLiteralPoint: _kind_FloatLiteralPoint_guard,
+		floatLiteralLeadingPoint: _kind_FloatLiteralLeadingPoint_guard,
+		floatLiteralScientific: _kind_FloatLiteralScientific_guard,
+		forStatementBare: _kind_ForStatementBare_guard,
+		forStatementCondition: _kind_ForStatementCondition_guard,
+		forStatementClause: _kind_ForStatementClause_guard,
+		forStatementRange: _kind_ForStatementRange_guard,
+		imaginaryLiteralDecimal: _kind_ImaginaryLiteralDecimal_guard,
+		imaginaryLiteralBinary: _kind_ImaginaryLiteralBinary_guard,
+		imaginaryLiteralOctal: _kind_ImaginaryLiteralOctal_guard,
+		imaginaryLiteralHex: _kind_ImaginaryLiteralHex_guard,
+		imaginaryLiteralFloatPoint: _kind_ImaginaryLiteralFloatPoint_guard,
+		imaginaryLiteralFloatLeadingPoint: _kind_ImaginaryLiteralFloatLeadingPoint_guard,
+		imaginaryLiteralFloatScientific: _kind_ImaginaryLiteralFloatScientific_guard,
+		imaginaryLiteralFloatHex: _kind_ImaginaryLiteralFloatHex_guard,
+		intLiteralBinary: _kind_IntLiteralBinary_guard,
+		intLiteralOctal: _kind_IntLiteralOctal_guard,
+		intLiteralLegacyOctal: _kind_IntLiteralLegacyOctal_guard,
+		intLiteralHex: _kind_IntLiteralHex_guard,
+		rangeClauseBare: _kind_RangeClauseBare_guard,
+		rangeClauseAssign: _kind_RangeClauseAssign_guard,
+		rangeClauseDefine: _kind_RangeClauseDefine_guard,
 		runeLiteralPlain: _kind_RuneLiteralPlain_guard,
-		runeLiteralEscapedHexByte: _kind_RuneLiteralEscapedHexByte_guard,
-		runeLiteralEscapedOctalByte: _kind_RuneLiteralEscapedOctalByte_guard,
-		runeLiteralEscapedLittleU: _kind_RuneLiteralEscapedLittleU_guard,
-		runeLiteralEscapedBigU: _kind_RuneLiteralEscapedBigU_guard,
-		runeLiteralEscapedChar: _kind_RuneLiteralEscapedChar_guard,
+		runeLiteralEscapedHex: _kind_RuneLiteralEscapedHex_guard,
+		runeLiteralEscapedOctal: _kind_RuneLiteralEscapedOctal_guard,
+		runeLiteralEscapedUnicodeFixed: _kind_RuneLiteralEscapedUnicodeFixed_guard,
+		runeLiteralEscapedUnicodeWide: _kind_RuneLiteralEscapedUnicodeWide_guard,
+		runeLiteralEscapedSimple: _kind_RuneLiteralEscapedSimple_guard,
+		sliceExpressionSimple: _kind_SliceExpressionSimple_guard,
+		sliceExpressionFull: _kind_SliceExpressionFull_guard,
+		varSpecTyped: _kind_VarSpecTyped_guard,
+		varSpecInferred: _kind_VarSpecInferred_guard,
+		elidedLiteralValue: _kind_ElidedLiteralValue_guard,
+		receiveStatementAssign: _kind_ReceiveStatementAssign_guard,
+		receiveStatementDefine: _kind_ReceiveStatementDefine_guard,
+		defaultCommunicationCase: _kind_DefaultCommunicationCase_guard,
+		typeElemUnion: _kind_TypeElemUnion_guard,
 		typeConstraint: _kind_TypeConstraint_guard,
 		kind: (
 			v: {
@@ -4581,20 +4566,26 @@ export function guardsWith(test: KindTest): IsGuards {
 			},
 			k: number
 		): boolean => typeof v !== 'number' && test(v, _kinds(k)),
-		type: _supertype_type_guard,
-		simpleType: _supertype_simpleType_guard,
+		constSpec: _supertype_constSpec_guard,
+		varSpec: _supertype_varSpec_guard,
+		type: _sg(_supertype_type_ids),
+		simpleType: _mg(168),
+		fieldDeclaration: _supertype_fieldDeclaration_guard,
 		channelType: _supertype_channelType_guard,
-		statement: _mg(176),
+		statement: _mg(187),
 		simpleStatement: _supertype_simpleStatement_guard,
-		expression: _mg(207),
+		assignmentStatement: _supertype_assignmentStatement_guard,
+		forStatement: _supertype_forStatement_guard,
+		rangeClause: _supertype_rangeClause_guard,
+		expression: _mg(218),
+		callExpression: _supertype_callExpression_guard,
+		sliceExpression: _supertype_sliceExpression_guard,
 		escapeSequence: _supertype_escapeSequence_guard,
 		intLiteral: _supertype_intLiteral_guard,
 		floatLiteral: _supertype_floatLiteral_guard,
 		imaginaryLiteral: _supertype_imaginaryLiteral_guard,
 		runeLiteral: _supertype_runeLiteral_guard,
 		comment: _supertype_comment_guard,
-		floatLiteralArm4: _supertype_floatLiteralArm4_guard,
-		imaginaryLiteralArm9: _supertype_imaginaryLiteralArm9_guard,
 		runeLiteralEscaped: _supertype_runeLiteralEscaped_guard,
 		layout: _sg(_supertype_layout_ids),
 		sourceFileText: _kind_SourceFileText_guard,
@@ -4609,7 +4600,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		iota: _kind_Iota_guard,
 		rawStringLiteralContent: _kind_RawStringLiteralContent_guard,
 		interpretedStringLiteralContent: _kind_InterpretedStringLiteralContent_guard,
-		importSpecListArm: _kind_ImportSpecListArm_guard
+		primitiveType: _kind_PrimitiveType_guard,
+		defaultCaseLabel: _kind_DefaultCaseLabel_guard
 	}) as unknown as IsGuards;
 }
 

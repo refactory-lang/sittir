@@ -8,15 +8,19 @@ const engines = {
 	object: await sharedEngine(() => createEngine(language, { nodeStorage: 'object' }))
 };
 
-describe.each(Object.entries(engines))('%s source file', (_, { build }) => {
-	const declaration = () => ({ topLevelDeclaration: build.packageClause({ identifier: 'main' }), terminator: build.sourceFileText('\n') });
-	const statement = () => ({ statement: build.breakStatement(), terminator: build.sourceFileText('\n') });
+describe.each(Object.entries(engines))('%s source file', (_, { build, kinds }) => {
+	const statements = () => [build.packageClause({ name: 'main' }), build.breakStatement()] as const;
 
-	it('builds each element from its arm config, the arm told apart by its keys', () => {
-		expect(build.sourceFile({ elements: [declaration(), statement()] }).$render()).toBe('package main\nbreak\n');
+	it('lists its package clause, imports, declarations and statements', () => {
+		expect(build.sourceFile({ statements: statements() }).$render()).toBe('package main\nbreak\n');
+		expect(build.sourceFile(...statements()).$render()).toBe('package main\nbreak\n');
 	});
 
-	it('takes the arm configs through its elements setter', () => {
-		expect(build.sourceFile({}).$with.elements(declaration(), statement()).$render()).toBe('package main\nbreak\n');
+	it('takes them through its setter', () => {
+		expect(build.sourceFile().$with.statements(...statements()).$render()).toBe('package main\nbreak\n');
+	});
+
+	it('separates them by a semicolon where told to', () => {
+		expect(build.sourceFile({ separator: kinds.Semi }, ...statements()).$render().replace(/\s+/g, '')).toBe('packagemain;break');
 	});
 });

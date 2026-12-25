@@ -16,9 +16,7 @@ export const buildDot = O.buildDot;
 export const buildBlankIdentifier = O.buildBlankIdentifier;
 export const buildImportSpecList = dispatched(() => backend().buildImportSpecList);
 export const buildConstDeclaration = dispatched(() => backend().buildConstDeclaration);
-export const buildConstSpec = dispatched(() => backend().buildConstSpec);
 export const buildVarDeclaration = dispatched(() => backend().buildVarDeclaration);
-export const buildVarSpec = dispatched(() => backend().buildVarSpec);
 export const buildVarSpecList = dispatched(() => backend().buildVarSpecList);
 export const buildFunctionDeclaration = dispatched(() => backend().buildFunctionDeclaration);
 export const buildMethodDeclaration = dispatched(() => backend().buildMethodDeclaration);
@@ -41,7 +39,6 @@ export const buildSliceType = dispatched(() => backend().buildSliceType);
 export const buildStructType = dispatched(() => backend().buildStructType);
 export const buildNegatedType = dispatched(() => backend().buildNegatedType);
 export const buildFieldDeclarationList = dispatched(() => backend().buildFieldDeclarationList);
-export const buildFieldDeclaration = dispatched(() => backend().buildFieldDeclaration);
 export const buildInterfaceType = dispatched(() => backend().buildInterfaceType);
 export const buildMethodElem = dispatched(() => backend().buildMethodElem);
 export const buildTypeElem = dispatched(() => backend().buildTypeElem);
@@ -55,7 +52,6 @@ export const buildSendStatement = dispatched(() => backend().buildSendStatement)
 export const buildReceiveStatement = dispatched(() => backend().buildReceiveStatement);
 export const buildIncStatement = dispatched(() => backend().buildIncStatement);
 export const buildDecStatement = dispatched(() => backend().buildDecStatement);
-export const buildAssignmentStatement = dispatched(() => backend().buildAssignmentStatement);
 export const buildShortVarDeclaration = dispatched(() => backend().buildShortVarDeclaration);
 export const buildLabeledStatement = dispatched(() => backend().buildLabeledStatement);
 export const buildEmptyLabeledStatement = dispatched(() => backend().buildEmptyLabeledStatement);
@@ -67,9 +63,7 @@ export const buildReturnStatement = dispatched(() => backend().buildReturnStatem
 export const buildGoStatement = dispatched(() => backend().buildGoStatement);
 export const buildDeferStatement = dispatched(() => backend().buildDeferStatement);
 export const buildIfStatement = dispatched(() => backend().buildIfStatement);
-export const buildForStatement = dispatched(() => backend().buildForStatement);
 export const buildForClause = dispatched(() => backend().buildForClause);
-export const buildRangeClause = dispatched(() => backend().buildRangeClause);
 export const buildExpressionSwitchStatement = dispatched(() => backend().buildExpressionSwitchStatement);
 export const buildExpressionCase = dispatched(() => backend().buildExpressionCase);
 export const buildDefaultCase = dispatched(() => backend().buildDefaultCase);
@@ -78,13 +72,11 @@ export const buildTypeCase = dispatched(() => backend().buildTypeCase);
 export const buildSelectStatement = dispatched(() => backend().buildSelectStatement);
 export const buildCommunicationCase = dispatched(() => backend().buildCommunicationCase);
 export const buildParenthesizedExpression = dispatched(() => backend().buildParenthesizedExpression);
-export const buildCallExpression = dispatched(() => backend().buildCallExpression);
 export const buildVariadicArgument = dispatched(() => backend().buildVariadicArgument);
 export const buildSpecialArgumentList = dispatched(() => backend().buildSpecialArgumentList);
 export const buildArgumentList = dispatched(() => backend().buildArgumentList);
 export const buildSelectorExpression = dispatched(() => backend().buildSelectorExpression);
 export const buildIndexExpression = dispatched(() => backend().buildIndexExpression);
-export const buildSliceExpression = dispatched(() => backend().buildSliceExpression);
 export const buildTypeAssertionExpression = dispatched(() => backend().buildTypeAssertionExpression);
 export const buildTypeConversionExpression = dispatched(() => backend().buildTypeConversionExpression);
 export const buildTypeInstantiationExpression = dispatched(() => backend().buildTypeInstantiationExpression);
@@ -106,73 +98,81 @@ export const buildFalse = O.buildFalse;
 export const buildIota = O.buildIota;
 export const buildRawStringLiteralContent = dispatched(() => backend().buildRawStringLiteralContent);
 export const buildInterpretedStringLiteralContent = dispatched(() => backend().buildInterpretedStringLiteralContent);
-export const buildEscapeSequenceArm1 = dispatched(() => backend().buildEscapeSequenceArm1);
-export const buildEscapeSequenceArm2 = dispatched(() => backend().buildEscapeSequenceArm2);
-export const buildEscapeSequenceArm3 = dispatched(() => backend().buildEscapeSequenceArm3);
-export const buildEscapeSequenceArm4 = dispatched(() => backend().buildEscapeSequenceArm4);
-export const buildEscapeSequenceArm5 = dispatched(() => backend().buildEscapeSequenceArm5);
-export const buildIntLiteralArm1 = dispatched(() => backend().buildIntLiteralArm1);
-export const buildIntLiteralArm2 = O.buildIntLiteralArm2;
-export const buildIntLiteralArm3 = dispatched(() => backend().buildIntLiteralArm3);
-export const buildIntLiteralArm4 = dispatched(() => backend().buildIntLiteralArm4);
-export const buildIntLiteralArm5 = dispatched(() => backend().buildIntLiteralArm5);
-export const buildFloatLiteralArm1 = dispatched(() => backend().buildFloatLiteralArm1);
-export const buildFloatLiteralArm2 = dispatched(() => backend().buildFloatLiteralArm2);
-export const buildFloatLiteralArm3 = dispatched(() => backend().buildFloatLiteralArm3);
-export const buildFloatLiteralArm4Arm1 = dispatched(() => backend().buildFloatLiteralArm4Arm1);
-export const buildFloatLiteralArm4Arm2 = dispatched(() => backend().buildFloatLiteralArm4Arm2);
-export const buildFloatLiteralArm4Arm3 = dispatched(() => backend().buildFloatLiteralArm4Arm3);
-export const buildImaginaryLiteralArm1 = dispatched(() => backend().buildImaginaryLiteralArm1);
-export const buildImaginaryLiteralArm2 = dispatched(() => backend().buildImaginaryLiteralArm2);
-export const buildImaginaryLiteralArm3 = dispatched(() => backend().buildImaginaryLiteralArm3);
-export const buildImaginaryLiteralArm4 = dispatched(() => backend().buildImaginaryLiteralArm4);
-export const buildImaginaryLiteralArm5 = dispatched(() => backend().buildImaginaryLiteralArm5);
-export const buildImaginaryLiteralArm6 = dispatched(() => backend().buildImaginaryLiteralArm6);
-export const buildImaginaryLiteralArm7 = dispatched(() => backend().buildImaginaryLiteralArm7);
-export const buildImaginaryLiteralArm8 = dispatched(() => backend().buildImaginaryLiteralArm8);
-export const buildImaginaryLiteralArm9Arm1 = dispatched(() => backend().buildImaginaryLiteralArm9Arm1);
-export const buildImaginaryLiteralArm9Arm2 = dispatched(() => backend().buildImaginaryLiteralArm9Arm2);
-export const buildImaginaryLiteralArm9Arm3 = dispatched(() => backend().buildImaginaryLiteralArm9Arm3);
-export const buildCommentArm1 = dispatched(() => backend().buildCommentArm1);
-export const buildCommentArm2 = dispatched(() => backend().buildCommentArm2);
-export const buildSourceFileArm1 = dispatched(() => backend().buildSourceFileArm1);
-export const buildSourceFileArm2 = dispatched(() => backend().buildSourceFileArm2);
 export const buildImportSpecs = dispatched(() => backend().buildImportSpecs);
 export const buildTypeParameterDeclarations = dispatched(() => backend().buildTypeParameterDeclarations);
 export const buildParameterListElements = dispatched(() => backend().buildParameterListElements);
-export const buildTypeDeclarationElements = dispatched(() => backend().buildTypeDeclarationElements);
 export const buildTypeElems = dispatched(() => backend().buildTypeElems);
 export const buildFieldDeclarations = dispatched(() => backend().buildFieldDeclarations);
 export const buildInterfaceElems = dispatched(() => backend().buildInterfaceElems);
-export const buildStatements = dispatched(() => backend().buildStatements);
-export const buildCallExpressionArm1 = dispatched(() => backend().buildCallExpressionArm1);
-export const buildCallExpressionArm2 = dispatched(() => backend().buildCallExpressionArm2);
 export const buildArgumentListElements = dispatched(() => backend().buildArgumentListElements);
 export const buildTypes = dispatched(() => backend().buildTypes);
 export const buildLiteralValueElements = dispatched(() => backend().buildLiteralValueElements);
-export const buildImportSpecListArm = dispatched(() => backend().buildImportSpecListArm);
-export const buildImportSpecListGroup = dispatched(() => backend().buildImportSpecListGroup);
-export const buildConstDeclarationArm = dispatched(() => backend().buildConstDeclarationArm);
-export const buildConstSpecGroup = dispatched(() => backend().buildConstSpecGroup);
-export const buildVarSpecArm = dispatched(() => backend().buildVarSpecArm);
-export const buildTypeDeclarationGroup = dispatched(() => backend().buildTypeDeclarationGroup);
-export const buildTypeDeclarationArm = dispatched(() => backend().buildTypeDeclarationArm);
-export const buildFieldDeclarationListGroup = dispatched(() => backend().buildFieldDeclarationListGroup);
-export const buildFieldDeclarationArm = dispatched(() => backend().buildFieldDeclarationArm);
-export const buildInterfaceTypeGroup = dispatched(() => backend().buildInterfaceTypeGroup);
-export const buildStatementListGroup = dispatched(() => backend().buildStatementListGroup);
-export const buildStatementListArm = dispatched(() => backend().buildStatementListArm);
-export const buildReceiveStatementGroup = dispatched(() => backend().buildReceiveStatementGroup);
 export const buildSpecialArgumentListGroup = dispatched(() => backend().buildSpecialArgumentListGroup);
+export const buildConstSpecList = dispatched(() => backend().buildConstSpecList);
+export const buildConstSpecs = dispatched(() => backend().buildConstSpecs);
+export const buildVarSpecs = dispatched(() => backend().buildVarSpecs);
+export const buildTypeSpecList = dispatched(() => backend().buildTypeSpecList);
+export const buildTypeSpecs = dispatched(() => backend().buildTypeSpecs);
+export const buildAssignmentStatementPlain = dispatched(() => backend().buildAssignmentStatementPlain);
+export const buildAssignmentStatementCompound = dispatched(() => backend().buildAssignmentStatementCompound);
+export const buildCallExpressionAllocation = dispatched(() => backend().buildCallExpressionAllocation);
+export const buildCallExpressionCall = dispatched(() => backend().buildCallExpressionCall);
 export const buildChannelTypeBidirectional = dispatched(() => backend().buildChannelTypeBidirectional);
 export const buildChannelTypeSendOnly = dispatched(() => backend().buildChannelTypeSendOnly);
 export const buildChannelTypeReceiveOnly = dispatched(() => backend().buildChannelTypeReceiveOnly);
+export const buildCommentLine = dispatched(() => backend().buildCommentLine);
+export const buildCommentBlock = dispatched(() => backend().buildCommentBlock);
+export const buildConstSpecImplicit = dispatched(() => backend().buildConstSpecImplicit);
+export const buildConstSpecExplicit = dispatched(() => backend().buildConstSpecExplicit);
+export const buildDefaultCaseLabel = O.buildDefaultCaseLabel;
+export const buildEscapeSequenceSimple = dispatched(() => backend().buildEscapeSequenceSimple);
+export const buildEscapeSequenceOctal = dispatched(() => backend().buildEscapeSequenceOctal);
+export const buildEscapeSequenceHex = dispatched(() => backend().buildEscapeSequenceHex);
+export const buildEscapeSequenceUnicodeFixed = dispatched(() => backend().buildEscapeSequenceUnicodeFixed);
+export const buildEscapeSequenceUnicodeWide = dispatched(() => backend().buildEscapeSequenceUnicodeWide);
+export const buildFieldDeclarationNamed = dispatched(() => backend().buildFieldDeclarationNamed);
+export const buildFieldDeclarationEmbedded = dispatched(() => backend().buildFieldDeclarationEmbedded);
+export const buildFloatLiteralPoint = dispatched(() => backend().buildFloatLiteralPoint);
+export const buildFloatLiteralLeadingPoint = dispatched(() => backend().buildFloatLiteralLeadingPoint);
+export const buildFloatLiteralScientific = dispatched(() => backend().buildFloatLiteralScientific);
+export const buildFloatLiteralHex = dispatched(() => backend().buildFloatLiteralHex);
+export const buildForStatementBare = dispatched(() => backend().buildForStatementBare);
+export const buildForStatementCondition = dispatched(() => backend().buildForStatementCondition);
+export const buildForStatementClause = dispatched(() => backend().buildForStatementClause);
+export const buildForStatementRange = dispatched(() => backend().buildForStatementRange);
+export const buildImaginaryLiteralDecimal = dispatched(() => backend().buildImaginaryLiteralDecimal);
+export const buildImaginaryLiteralBinary = dispatched(() => backend().buildImaginaryLiteralBinary);
+export const buildImaginaryLiteralOctal = dispatched(() => backend().buildImaginaryLiteralOctal);
+export const buildImaginaryLiteralHex = dispatched(() => backend().buildImaginaryLiteralHex);
+export const buildImaginaryLiteralFloatPoint = dispatched(() => backend().buildImaginaryLiteralFloatPoint);
+export const buildImaginaryLiteralFloatLeadingPoint = dispatched(
+	() => backend().buildImaginaryLiteralFloatLeadingPoint
+);
+export const buildImaginaryLiteralFloatScientific = dispatched(() => backend().buildImaginaryLiteralFloatScientific);
+export const buildImaginaryLiteralFloatHex = dispatched(() => backend().buildImaginaryLiteralFloatHex);
+export const buildIntLiteralDecimal = dispatched(() => backend().buildIntLiteralDecimal);
+export const buildIntLiteralBinary = dispatched(() => backend().buildIntLiteralBinary);
+export const buildIntLiteralOctal = dispatched(() => backend().buildIntLiteralOctal);
+export const buildIntLiteralLegacyOctal = dispatched(() => backend().buildIntLiteralLegacyOctal);
+export const buildIntLiteralHex = dispatched(() => backend().buildIntLiteralHex);
+export const buildRangeClauseBare = dispatched(() => backend().buildRangeClauseBare);
+export const buildRangeClauseAssign = dispatched(() => backend().buildRangeClauseAssign);
+export const buildRangeClauseDefine = dispatched(() => backend().buildRangeClauseDefine);
 export const buildRuneLiteralPlain = dispatched(() => backend().buildRuneLiteralPlain);
-export const buildRuneLiteralEscapedHexByte = dispatched(() => backend().buildRuneLiteralEscapedHexByte);
-export const buildRuneLiteralEscapedOctalByte = dispatched(() => backend().buildRuneLiteralEscapedOctalByte);
-export const buildRuneLiteralEscapedLittleU = dispatched(() => backend().buildRuneLiteralEscapedLittleU);
-export const buildRuneLiteralEscapedBigU = dispatched(() => backend().buildRuneLiteralEscapedBigU);
-export const buildRuneLiteralEscapedChar = dispatched(() => backend().buildRuneLiteralEscapedChar);
+export const buildRuneLiteralEscapedHex = dispatched(() => backend().buildRuneLiteralEscapedHex);
+export const buildRuneLiteralEscapedOctal = dispatched(() => backend().buildRuneLiteralEscapedOctal);
+export const buildRuneLiteralEscapedUnicodeFixed = dispatched(() => backend().buildRuneLiteralEscapedUnicodeFixed);
+export const buildRuneLiteralEscapedUnicodeWide = dispatched(() => backend().buildRuneLiteralEscapedUnicodeWide);
+export const buildRuneLiteralEscapedSimple = dispatched(() => backend().buildRuneLiteralEscapedSimple);
+export const buildSliceExpressionSimple = dispatched(() => backend().buildSliceExpressionSimple);
+export const buildSliceExpressionFull = dispatched(() => backend().buildSliceExpressionFull);
+export const buildVarSpecTyped = dispatched(() => backend().buildVarSpecTyped);
+export const buildVarSpecInferred = dispatched(() => backend().buildVarSpecInferred);
+export const buildElidedLiteralValue = dispatched(() => backend().buildElidedLiteralValue);
+export const buildReceiveStatementAssign = dispatched(() => backend().buildReceiveStatementAssign);
+export const buildReceiveStatementDefine = dispatched(() => backend().buildReceiveStatementDefine);
+export const buildDefaultCommunicationCase = dispatched(() => backend().buildDefaultCommunicationCase);
+export const buildTypeElemUnion = dispatched(() => backend().buildTypeElemUnion);
 export const buildTight = O.buildTight;
 export const buildSpace = O.buildSpace;
 export const buildTab = O.buildTab;
@@ -193,9 +193,7 @@ export const _factoryMap = {
 	blank_identifier: buildBlankIdentifier,
 	import_spec_list: buildImportSpecList,
 	const_declaration: buildConstDeclaration,
-	const_spec: buildConstSpec,
 	var_declaration: buildVarDeclaration,
-	var_spec: buildVarSpec,
 	var_spec_list: buildVarSpecList,
 	function_declaration: buildFunctionDeclaration,
 	method_declaration: buildMethodDeclaration,
@@ -218,7 +216,6 @@ export const _factoryMap = {
 	struct_type: buildStructType,
 	negated_type: buildNegatedType,
 	field_declaration_list: buildFieldDeclarationList,
-	field_declaration: buildFieldDeclaration,
 	interface_type: buildInterfaceType,
 	method_elem: buildMethodElem,
 	type_elem: buildTypeElem,
@@ -232,7 +229,6 @@ export const _factoryMap = {
 	receive_statement: buildReceiveStatement,
 	inc_statement: buildIncStatement,
 	dec_statement: buildDecStatement,
-	assignment_statement: buildAssignmentStatement,
 	short_var_declaration: buildShortVarDeclaration,
 	labeled_statement: buildLabeledStatement,
 	empty_labeled_statement: buildEmptyLabeledStatement,
@@ -244,9 +240,7 @@ export const _factoryMap = {
 	go_statement: buildGoStatement,
 	defer_statement: buildDeferStatement,
 	if_statement: buildIfStatement,
-	for_statement: buildForStatement,
 	for_clause: buildForClause,
-	range_clause: buildRangeClause,
 	expression_switch_statement: buildExpressionSwitchStatement,
 	expression_case: buildExpressionCase,
 	default_case: buildDefaultCase,
@@ -255,13 +249,11 @@ export const _factoryMap = {
 	select_statement: buildSelectStatement,
 	communication_case: buildCommunicationCase,
 	parenthesized_expression: buildParenthesizedExpression,
-	call_expression: buildCallExpression,
 	variadic_argument: buildVariadicArgument,
 	special_argument_list: buildSpecialArgumentList,
 	argument_list: buildArgumentList,
 	selector_expression: buildSelectorExpression,
 	index_expression: buildIndexExpression,
-	slice_expression: buildSliceExpression,
 	type_assertion_expression: buildTypeAssertionExpression,
 	type_conversion_expression: buildTypeConversionExpression,
 	type_instantiation_expression: buildTypeInstantiationExpression,
@@ -282,73 +274,79 @@ export const _factoryMap = {
 	iota: buildIota,
 	raw_string_literal_content: buildRawStringLiteralContent,
 	interpreted_string_literal_content: buildInterpretedStringLiteralContent,
-	escape_sequence_arm1: buildEscapeSequenceArm1,
-	escape_sequence_arm2: buildEscapeSequenceArm2,
-	escape_sequence_arm3: buildEscapeSequenceArm3,
-	escape_sequence_arm4: buildEscapeSequenceArm4,
-	escape_sequence_arm5: buildEscapeSequenceArm5,
-	int_literal_arm1: buildIntLiteralArm1,
-	int_literal_arm2: buildIntLiteralArm2,
-	int_literal_arm3: buildIntLiteralArm3,
-	int_literal_arm4: buildIntLiteralArm4,
-	int_literal_arm5: buildIntLiteralArm5,
-	float_literal_arm1: buildFloatLiteralArm1,
-	float_literal_arm2: buildFloatLiteralArm2,
-	float_literal_arm3: buildFloatLiteralArm3,
-	float_literal_arm4_arm1: buildFloatLiteralArm4Arm1,
-	float_literal_arm4_arm2: buildFloatLiteralArm4Arm2,
-	float_literal_arm4_arm3: buildFloatLiteralArm4Arm3,
-	imaginary_literal_arm1: buildImaginaryLiteralArm1,
-	imaginary_literal_arm2: buildImaginaryLiteralArm2,
-	imaginary_literal_arm3: buildImaginaryLiteralArm3,
-	imaginary_literal_arm4: buildImaginaryLiteralArm4,
-	imaginary_literal_arm5: buildImaginaryLiteralArm5,
-	imaginary_literal_arm6: buildImaginaryLiteralArm6,
-	imaginary_literal_arm7: buildImaginaryLiteralArm7,
-	imaginary_literal_arm8: buildImaginaryLiteralArm8,
-	imaginary_literal_arm9_arm1: buildImaginaryLiteralArm9Arm1,
-	imaginary_literal_arm9_arm2: buildImaginaryLiteralArm9Arm2,
-	imaginary_literal_arm9_arm3: buildImaginaryLiteralArm9Arm3,
-	comment_arm1: buildCommentArm1,
-	comment_arm2: buildCommentArm2,
-	source_file_arm1: buildSourceFileArm1,
-	source_file_arm2: buildSourceFileArm2,
 	import_specs: buildImportSpecs,
 	type_parameter_declarations: buildTypeParameterDeclarations,
 	parameter_list_elements: buildParameterListElements,
-	type_declaration_elements: buildTypeDeclarationElements,
 	type_elems: buildTypeElems,
 	field_declarations: buildFieldDeclarations,
 	interface_elems: buildInterfaceElems,
-	statements: buildStatements,
-	call_expression_arm1: buildCallExpressionArm1,
-	call_expression_arm2: buildCallExpressionArm2,
 	argument_list_elements: buildArgumentListElements,
 	types: buildTypes,
 	literal_value_elements: buildLiteralValueElements,
-	import_spec_list_arm: buildImportSpecListArm,
-	import_spec_list_group: buildImportSpecListGroup,
-	const_declaration_arm: buildConstDeclarationArm,
-	const_spec_group: buildConstSpecGroup,
-	var_spec_arm: buildVarSpecArm,
-	type_declaration_group: buildTypeDeclarationGroup,
-	type_declaration_arm: buildTypeDeclarationArm,
-	field_declaration_list_group: buildFieldDeclarationListGroup,
-	field_declaration_arm: buildFieldDeclarationArm,
-	interface_type_group: buildInterfaceTypeGroup,
-	statement_list_group: buildStatementListGroup,
-	statement_list_arm: buildStatementListArm,
-	receive_statement_group: buildReceiveStatementGroup,
 	special_argument_list_group: buildSpecialArgumentListGroup,
+	const_spec_list: buildConstSpecList,
+	const_specs: buildConstSpecs,
+	var_specs: buildVarSpecs,
+	type_spec_list: buildTypeSpecList,
+	type_specs: buildTypeSpecs,
+	assignment_statement_plain: buildAssignmentStatementPlain,
+	assignment_statement_compound: buildAssignmentStatementCompound,
+	call_expression_allocation: buildCallExpressionAllocation,
+	call_expression_call: buildCallExpressionCall,
 	channel_type_bidirectional: buildChannelTypeBidirectional,
 	channel_type_send_only: buildChannelTypeSendOnly,
 	channel_type_receive_only: buildChannelTypeReceiveOnly,
+	comment_line: buildCommentLine,
+	comment_block: buildCommentBlock,
+	const_spec_implicit: buildConstSpecImplicit,
+	const_spec_explicit: buildConstSpecExplicit,
+	default_case_label: buildDefaultCaseLabel,
+	escape_sequence_simple: buildEscapeSequenceSimple,
+	escape_sequence_octal: buildEscapeSequenceOctal,
+	escape_sequence_hex: buildEscapeSequenceHex,
+	escape_sequence_unicode_fixed: buildEscapeSequenceUnicodeFixed,
+	escape_sequence_unicode_wide: buildEscapeSequenceUnicodeWide,
+	field_declaration_named: buildFieldDeclarationNamed,
+	field_declaration_embedded: buildFieldDeclarationEmbedded,
+	float_literal_point: buildFloatLiteralPoint,
+	float_literal_leading_point: buildFloatLiteralLeadingPoint,
+	float_literal_scientific: buildFloatLiteralScientific,
+	float_literal_hex: buildFloatLiteralHex,
+	for_statement_bare: buildForStatementBare,
+	for_statement_condition: buildForStatementCondition,
+	for_statement_clause: buildForStatementClause,
+	for_statement_range: buildForStatementRange,
+	imaginary_literal_decimal: buildImaginaryLiteralDecimal,
+	imaginary_literal_binary: buildImaginaryLiteralBinary,
+	imaginary_literal_octal: buildImaginaryLiteralOctal,
+	imaginary_literal_hex: buildImaginaryLiteralHex,
+	imaginary_literal_float_point: buildImaginaryLiteralFloatPoint,
+	imaginary_literal_float_leading_point: buildImaginaryLiteralFloatLeadingPoint,
+	imaginary_literal_float_scientific: buildImaginaryLiteralFloatScientific,
+	imaginary_literal_float_hex: buildImaginaryLiteralFloatHex,
+	int_literal_decimal: buildIntLiteralDecimal,
+	int_literal_binary: buildIntLiteralBinary,
+	int_literal_octal: buildIntLiteralOctal,
+	int_literal_legacy_octal: buildIntLiteralLegacyOctal,
+	int_literal_hex: buildIntLiteralHex,
+	range_clause_bare: buildRangeClauseBare,
+	range_clause_assign: buildRangeClauseAssign,
+	range_clause_define: buildRangeClauseDefine,
 	rune_literal_plain: buildRuneLiteralPlain,
-	rune_literal_escaped_hex_byte: buildRuneLiteralEscapedHexByte,
-	rune_literal_escaped_octal_byte: buildRuneLiteralEscapedOctalByte,
-	rune_literal_escaped_little_u: buildRuneLiteralEscapedLittleU,
-	rune_literal_escaped_big_u: buildRuneLiteralEscapedBigU,
-	rune_literal_escaped_char: buildRuneLiteralEscapedChar,
+	rune_literal_escaped_hex: buildRuneLiteralEscapedHex,
+	rune_literal_escaped_octal: buildRuneLiteralEscapedOctal,
+	rune_literal_escaped_unicode_fixed: buildRuneLiteralEscapedUnicodeFixed,
+	rune_literal_escaped_unicode_wide: buildRuneLiteralEscapedUnicodeWide,
+	rune_literal_escaped_simple: buildRuneLiteralEscapedSimple,
+	slice_expression_simple: buildSliceExpressionSimple,
+	slice_expression_full: buildSliceExpressionFull,
+	var_spec_typed: buildVarSpecTyped,
+	var_spec_inferred: buildVarSpecInferred,
+	elided_literal_value: buildElidedLiteralValue,
+	receive_statement_assign: buildReceiveStatementAssign,
+	receive_statement_define: buildReceiveStatementDefine,
+	default_communication_case: buildDefaultCommunicationCase,
+	type_elem_union: buildTypeElemUnion,
 	_tight: buildTight,
 	_space: buildSpace,
 	_tab: buildTab,

@@ -2,7 +2,7 @@
 import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
-import type { EmptyForm, Seat } from '@sittir/types';
+import type { EmptyForm, Seat, ShadowedTextsAt } from '@sittir/types';
 import type * as T from '../types.js';
 export {
 	coerceToSourceFile as buildSourceFile,
@@ -14,9 +14,7 @@ export {
 	coerceToBlankIdentifier as buildBlankIdentifier,
 	coerceToImportSpecList as buildImportSpecList,
 	coerceToConstDeclaration as buildConstDeclaration,
-	coerceToConstSpec as buildConstSpec,
 	coerceToVarDeclaration as buildVarDeclaration,
-	coerceToVarSpec as buildVarSpec,
 	coerceToVarSpecList as buildVarSpecList,
 	coerceToFunctionDeclaration as buildFunctionDeclaration,
 	coerceToMethodDeclaration as buildMethodDeclaration,
@@ -39,7 +37,6 @@ export {
 	coerceToStructType as buildStructType,
 	coerceToNegatedType as buildNegatedType,
 	coerceToFieldDeclarationList as buildFieldDeclarationList,
-	coerceToFieldDeclaration as buildFieldDeclaration,
 	coerceToInterfaceType as buildInterfaceType,
 	coerceToMethodElem as buildMethodElem,
 	coerceToTypeElem as buildTypeElem,
@@ -53,7 +50,6 @@ export {
 	coerceToReceiveStatement as buildReceiveStatement,
 	coerceToIncStatement as buildIncStatement,
 	coerceToDecStatement as buildDecStatement,
-	coerceToAssignmentStatement as buildAssignmentStatement,
 	coerceToShortVarDeclaration as buildShortVarDeclaration,
 	coerceToLabeledStatement as buildLabeledStatement,
 	coerceToEmptyLabeledStatement as buildEmptyLabeledStatement,
@@ -65,9 +61,7 @@ export {
 	coerceToGoStatement as buildGoStatement,
 	coerceToDeferStatement as buildDeferStatement,
 	coerceToIfStatement as buildIfStatement,
-	coerceToForStatement as buildForStatement,
 	coerceToForClause as buildForClause,
-	coerceToRangeClause as buildRangeClause,
 	coerceToExpressionSwitchStatement as buildExpressionSwitchStatement,
 	coerceToExpressionCase as buildExpressionCase,
 	coerceToDefaultCase as buildDefaultCase,
@@ -76,13 +70,11 @@ export {
 	coerceToSelectStatement as buildSelectStatement,
 	coerceToCommunicationCase as buildCommunicationCase,
 	coerceToParenthesizedExpression as buildParenthesizedExpression,
-	coerceToCallExpression as buildCallExpression,
 	coerceToVariadicArgument as buildVariadicArgument,
 	coerceToSpecialArgumentList as buildSpecialArgumentList,
 	coerceToArgumentList as buildArgumentList,
 	coerceToSelectorExpression as buildSelectorExpression,
 	coerceToIndexExpression as buildIndexExpression,
-	coerceToSliceExpression as buildSliceExpression,
 	coerceToTypeAssertionExpression as buildTypeAssertionExpression,
 	coerceToTypeConversionExpression as buildTypeConversionExpression,
 	coerceToTypeInstantiationExpression as buildTypeInstantiationExpression,
@@ -103,73 +95,79 @@ export {
 	coerceToIota as buildIota,
 	coerceToRawStringLiteralContent as buildRawStringLiteralContent,
 	coerceToInterpretedStringLiteralContent as buildInterpretedStringLiteralContent,
-	coerceToEscapeSequenceArm1 as buildEscapeSequenceArm1,
-	coerceToEscapeSequenceArm2 as buildEscapeSequenceArm2,
-	coerceToEscapeSequenceArm3 as buildEscapeSequenceArm3,
-	coerceToEscapeSequenceArm4 as buildEscapeSequenceArm4,
-	coerceToEscapeSequenceArm5 as buildEscapeSequenceArm5,
-	coerceToIntLiteralArm1 as buildIntLiteralArm1,
-	coerceToIntLiteralArm2 as buildIntLiteralArm2,
-	coerceToIntLiteralArm3 as buildIntLiteralArm3,
-	coerceToIntLiteralArm4 as buildIntLiteralArm4,
-	coerceToIntLiteralArm5 as buildIntLiteralArm5,
-	coerceToFloatLiteralArm1 as buildFloatLiteralArm1,
-	coerceToFloatLiteralArm2 as buildFloatLiteralArm2,
-	coerceToFloatLiteralArm3 as buildFloatLiteralArm3,
-	coerceToFloatLiteralArm4Arm1 as buildFloatLiteralArm4Arm1,
-	coerceToFloatLiteralArm4Arm2 as buildFloatLiteralArm4Arm2,
-	coerceToFloatLiteralArm4Arm3 as buildFloatLiteralArm4Arm3,
-	coerceToImaginaryLiteralArm1 as buildImaginaryLiteralArm1,
-	coerceToImaginaryLiteralArm2 as buildImaginaryLiteralArm2,
-	coerceToImaginaryLiteralArm3 as buildImaginaryLiteralArm3,
-	coerceToImaginaryLiteralArm4 as buildImaginaryLiteralArm4,
-	coerceToImaginaryLiteralArm5 as buildImaginaryLiteralArm5,
-	coerceToImaginaryLiteralArm6 as buildImaginaryLiteralArm6,
-	coerceToImaginaryLiteralArm7 as buildImaginaryLiteralArm7,
-	coerceToImaginaryLiteralArm8 as buildImaginaryLiteralArm8,
-	coerceToImaginaryLiteralArm9Arm1 as buildImaginaryLiteralArm9Arm1,
-	coerceToImaginaryLiteralArm9Arm2 as buildImaginaryLiteralArm9Arm2,
-	coerceToImaginaryLiteralArm9Arm3 as buildImaginaryLiteralArm9Arm3,
-	coerceToCommentArm1 as buildCommentArm1,
-	coerceToCommentArm2 as buildCommentArm2,
-	coerceToSourceFileArm1 as buildSourceFileArm1,
-	coerceToSourceFileArm2 as buildSourceFileArm2,
 	coerceToImportSpecs as buildImportSpecs,
 	coerceToTypeParameterDeclarations as buildTypeParameterDeclarations,
 	coerceToParameterListElements as buildParameterListElements,
-	coerceToTypeDeclarationElements as buildTypeDeclarationElements,
 	coerceToTypeElems as buildTypeElems,
 	coerceToFieldDeclarations as buildFieldDeclarations,
 	coerceToInterfaceElems as buildInterfaceElems,
-	coerceToStatements as buildStatements,
-	coerceToCallExpressionArm1 as buildCallExpressionArm1,
-	coerceToCallExpressionArm2 as buildCallExpressionArm2,
 	coerceToArgumentListElements as buildArgumentListElements,
 	coerceToTypes as buildTypes,
 	coerceToLiteralValueElements as buildLiteralValueElements,
-	coerceToImportSpecListArm as buildImportSpecListArm,
-	coerceToImportSpecListGroup as buildImportSpecListGroup,
-	coerceToConstDeclarationArm as buildConstDeclarationArm,
-	coerceToConstSpecGroup as buildConstSpecGroup,
-	coerceToVarSpecArm as buildVarSpecArm,
-	coerceToTypeDeclarationGroup as buildTypeDeclarationGroup,
-	coerceToTypeDeclarationArm as buildTypeDeclarationArm,
-	coerceToFieldDeclarationListGroup as buildFieldDeclarationListGroup,
-	coerceToFieldDeclarationArm as buildFieldDeclarationArm,
-	coerceToInterfaceTypeGroup as buildInterfaceTypeGroup,
-	coerceToStatementListGroup as buildStatementListGroup,
-	coerceToStatementListArm as buildStatementListArm,
-	coerceToReceiveStatementGroup as buildReceiveStatementGroup,
 	coerceToSpecialArgumentListGroup as buildSpecialArgumentListGroup,
+	coerceToConstSpecList as buildConstSpecList,
+	coerceToConstSpecs as buildConstSpecs,
+	coerceToVarSpecs as buildVarSpecs,
+	coerceToTypeSpecList as buildTypeSpecList,
+	coerceToTypeSpecs as buildTypeSpecs,
+	coerceToAssignmentStatementPlain as buildAssignmentStatementPlain,
+	coerceToAssignmentStatementCompound as buildAssignmentStatementCompound,
+	coerceToCallExpressionAllocation as buildCallExpressionAllocation,
+	coerceToCallExpressionCall as buildCallExpressionCall,
 	coerceToChannelTypeBidirectional as buildChannelTypeBidirectional,
 	coerceToChannelTypeSendOnly as buildChannelTypeSendOnly,
 	coerceToChannelTypeReceiveOnly as buildChannelTypeReceiveOnly,
+	coerceToCommentLine as buildCommentLine,
+	coerceToCommentBlock as buildCommentBlock,
+	coerceToConstSpecImplicit as buildConstSpecImplicit,
+	coerceToConstSpecExplicit as buildConstSpecExplicit,
+	coerceToDefaultCaseLabel as buildDefaultCaseLabel,
+	coerceToEscapeSequenceSimple as buildEscapeSequenceSimple,
+	coerceToEscapeSequenceOctal as buildEscapeSequenceOctal,
+	coerceToEscapeSequenceHex as buildEscapeSequenceHex,
+	coerceToEscapeSequenceUnicodeFixed as buildEscapeSequenceUnicodeFixed,
+	coerceToEscapeSequenceUnicodeWide as buildEscapeSequenceUnicodeWide,
+	coerceToFieldDeclarationNamed as buildFieldDeclarationNamed,
+	coerceToFieldDeclarationEmbedded as buildFieldDeclarationEmbedded,
+	coerceToFloatLiteralPoint as buildFloatLiteralPoint,
+	coerceToFloatLiteralLeadingPoint as buildFloatLiteralLeadingPoint,
+	coerceToFloatLiteralScientific as buildFloatLiteralScientific,
+	coerceToFloatLiteralHex as buildFloatLiteralHex,
+	coerceToForStatementBare as buildForStatementBare,
+	coerceToForStatementCondition as buildForStatementCondition,
+	coerceToForStatementClause as buildForStatementClause,
+	coerceToForStatementRange as buildForStatementRange,
+	coerceToImaginaryLiteralDecimal as buildImaginaryLiteralDecimal,
+	coerceToImaginaryLiteralBinary as buildImaginaryLiteralBinary,
+	coerceToImaginaryLiteralOctal as buildImaginaryLiteralOctal,
+	coerceToImaginaryLiteralHex as buildImaginaryLiteralHex,
+	coerceToImaginaryLiteralFloatPoint as buildImaginaryLiteralFloatPoint,
+	coerceToImaginaryLiteralFloatLeadingPoint as buildImaginaryLiteralFloatLeadingPoint,
+	coerceToImaginaryLiteralFloatScientific as buildImaginaryLiteralFloatScientific,
+	coerceToImaginaryLiteralFloatHex as buildImaginaryLiteralFloatHex,
+	coerceToIntLiteralDecimal as buildIntLiteralDecimal,
+	coerceToIntLiteralBinary as buildIntLiteralBinary,
+	coerceToIntLiteralOctal as buildIntLiteralOctal,
+	coerceToIntLiteralLegacyOctal as buildIntLiteralLegacyOctal,
+	coerceToIntLiteralHex as buildIntLiteralHex,
+	coerceToRangeClauseBare as buildRangeClauseBare,
+	coerceToRangeClauseAssign as buildRangeClauseAssign,
+	coerceToRangeClauseDefine as buildRangeClauseDefine,
 	coerceToRuneLiteralPlain as buildRuneLiteralPlain,
-	coerceToRuneLiteralEscapedHexByte as buildRuneLiteralEscapedHexByte,
-	coerceToRuneLiteralEscapedOctalByte as buildRuneLiteralEscapedOctalByte,
-	coerceToRuneLiteralEscapedLittleU as buildRuneLiteralEscapedLittleU,
-	coerceToRuneLiteralEscapedBigU as buildRuneLiteralEscapedBigU,
-	coerceToRuneLiteralEscapedChar as buildRuneLiteralEscapedChar,
+	coerceToRuneLiteralEscapedHex as buildRuneLiteralEscapedHex,
+	coerceToRuneLiteralEscapedOctal as buildRuneLiteralEscapedOctal,
+	coerceToRuneLiteralEscapedUnicodeFixed as buildRuneLiteralEscapedUnicodeFixed,
+	coerceToRuneLiteralEscapedUnicodeWide as buildRuneLiteralEscapedUnicodeWide,
+	coerceToRuneLiteralEscapedSimple as buildRuneLiteralEscapedSimple,
+	coerceToSliceExpressionSimple as buildSliceExpressionSimple,
+	coerceToSliceExpressionFull as buildSliceExpressionFull,
+	coerceToVarSpecTyped as buildVarSpecTyped,
+	coerceToVarSpecInferred as buildVarSpecInferred,
+	coerceToElidedLiteralValue as buildElidedLiteralValue,
+	coerceToReceiveStatementAssign as buildReceiveStatementAssign,
+	coerceToReceiveStatementDefine as buildReceiveStatementDefine,
+	coerceToDefaultCommunicationCase as buildDefaultCommunicationCase,
+	coerceToTypeElemUnion as buildTypeElemUnion,
 	coerceToTight as buildTight,
 	coerceToSpace as buildSpace,
 	coerceToTab as buildTab,
@@ -180,63 +178,17 @@ export {
 	coerceToDedent as buildDedent,
 	coerceToTypeConstraint as buildTypeConstraint
 } from './coerce.js';
-export const importSpecList$seated: EmptyForm<
-	T.EmptyImportSpecList,
-	Seat<T.ImportSpecList.LooseArgs, ReturnType<typeof C.coerceToImportSpecList>>
-> = withEmptyForm(
-	K.importSpecList$flatten$importSpecListGroup(C.coerceToImportSpecList, C.coerceToImportSpecListGroup)
-);
-
-export const sourceFile$seated: EmptyForm<
-	T.EmptySourceFile,
-	Seat<T.SourceFile.LooseArgs, ReturnType<typeof C.coerceToSourceFile>>
-> = withEmptyForm(
-	K.sourceFile$elements$SourceFileArm2(
-		K.sourceFile$elements$SourceFileArm1(C.coerceToSourceFile, C.coerceToSourceFileArm1),
-		C.coerceToSourceFileArm2
-	)
-);
-
-export const constSpec$seated: Seat<
-	T.ConstSpec.LooseArgs,
-	ReturnType<typeof C.coerceToConstSpec>
-> = K.constSpec$flatten$constSpecGroup(C.coerceToConstSpec, C.coerceToConstSpecGroup);
-
-export const typeDeclarationGroup$seated: Seat<
-	T.TypeDeclarationGroup.LooseArgs,
-	ReturnType<typeof C.coerceToTypeDeclarationGroup>
-> = K.typeDeclarationGroup$elements(C.coerceToTypeDeclarationGroup, C.coerceToTypeDeclarationElements);
-
-export const typeDeclarationArm$seated: EmptyForm<
-	T.EmptyTypeDeclarationArm,
-	Seat<T.TypeDeclarationArm.LooseArgs, ReturnType<typeof C.coerceToTypeDeclarationArm>>
-> = withEmptyForm(
-	K.typeDeclarationArm$flatten$typeDeclarationGroup(C.coerceToTypeDeclarationArm, typeDeclarationGroup$seated)
-);
-
-export const fieldDeclarationList$seated: EmptyForm<
-	T.EmptyFieldDeclarationList,
-	Seat<T.FieldDeclarationList.LooseArgs, ReturnType<typeof C.coerceToFieldDeclarationList>>
-> = withEmptyForm(
-	K.fieldDeclarationList$flatten$fieldDeclarationListGroup(
-		C.coerceToFieldDeclarationList,
-		C.coerceToFieldDeclarationListGroup
-	)
-);
-
-export const fieldDeclaration$seated: Seat<
-	T.FieldDeclaration.LooseArgs,
-	ReturnType<typeof C.coerceToFieldDeclaration>
-> = K.fieldDeclaration$branch(C.coerceToFieldDeclaration);
-
-export const interfaceType$seated: EmptyForm<
-	T.EmptyInterfaceType,
-	Seat<T.InterfaceType.LooseArgs, ReturnType<typeof C.coerceToInterfaceType>>
-> = withEmptyForm(K.interfaceType$flatten$interfaceTypeGroup(C.coerceToInterfaceType, C.coerceToInterfaceTypeGroup));
-
 export const specialArgumentList$seated: EmptyForm<
 	T.EmptySpecialArgumentList,
-	Seat<T.SpecialArgumentList.LooseArgs, ReturnType<typeof C.coerceToSpecialArgumentList>>
+	Seat<
+		T.SpecialArgumentList.LooseArgs,
+		ReturnType<typeof C.coerceToSpecialArgumentList>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SpecialArgumentList, 'specialArgumentListGroup'>
+	>
 > = withEmptyForm(
 	K.specialArgumentList$flatten$specialArgumentListGroup(
 		C.coerceToSpecialArgumentList,
@@ -244,12 +196,25 @@ export const specialArgumentList$seated: EmptyForm<
 	)
 );
 
-export const sliceExpression$seated: Seat<
-	T.SliceExpression.LooseArgs,
-	ReturnType<typeof C.coerceToSliceExpression>
-> = K.sliceExpression$branch(C.coerceToSliceExpression);
-
 export const typeInstantiationExpression$seated: Seat<
 	T.TypeInstantiationExpression.LooseArgs,
 	ReturnType<typeof C.coerceToTypeInstantiationExpression>
 > = K.typeInstantiationExpression$types(C.coerceToTypeInstantiationExpression, C.coerceToTypes);
+
+export const floatLiteralPoint$seated: Seat<
+	T.FloatLiteralPoint.LooseArgs,
+	ReturnType<typeof C.coerceToFloatLiteralPoint>,
+	false,
+	false,
+	{ integer: true; fraction: true; exponent: true },
+	'exponent'
+> = K.floatLiteralPoint$branch(C.coerceToFloatLiteralPoint);
+
+export const floatLiteralLeadingPoint$seated: Seat<
+	T.FloatLiteralLeadingPoint.LooseArgs,
+	ReturnType<typeof C.coerceToFloatLiteralLeadingPoint>,
+	false,
+	false,
+	{ fraction: true; exponent: true },
+	'exponent'
+> = K.floatLiteralLeadingPoint$branch(C.coerceToFloatLiteralLeadingPoint);

@@ -4,4 +4,4 @@ import * as builders from './factories/loose.js';
 // `ir.*`: flat namespace: every grammar kind exposed as `ir.<camelCaseKind>`.
 // `ir.<supertype>.*`: grouped namespaces: each member re-keyed by its supertype-stripped short name (e.g. `ir.expression.binary` === `ir.binaryExpression`).
 // The default engine's builder namespace: an entry takes loose input and coerces it.
-export const ir: Ir<typeof builders> = builderNamespace(builders, true);
+export const ir: Ir<typeof builders> = builderNamespace(builders);

@@ -2,19 +2,16 @@
 import * as F from '../raw.js';
 import * as K from './routes.js';
 import { delegate } from '@sittir/common/utils';
-import { TSKindId } from '../../types.js';
 import type * as Overlay from './groups.js';
 import type { AnyBuilders } from './routes.js';
 export interface Ir<Builders extends AnyBuilders> {
-	readonly sourceFile: Overlay.Routes<Builders>['sourceFile'];
+	readonly sourceFile: Builders['buildSourceFile'];
 	readonly packageClause: Builders['buildPackageClause'];
-	readonly importDeclaration: Overlay.Routes<Builders>['importDeclaration'];
+	readonly importDeclaration: Builders['buildImportDeclaration'];
 	readonly importSpec: Builders['buildImportSpec'];
 	readonly importSpecList: Overlay.Routes<Builders>['importSpecList'];
-	readonly constDeclaration: Overlay.Routes<Builders>['constDeclaration'];
-	readonly constSpec: Overlay.Routes<Builders>['constSpec'];
-	readonly varDeclaration: Overlay.Routes<Builders>['varDeclaration'];
-	readonly varSpec: Overlay.Routes<Builders>['varSpec'];
+	readonly constDeclaration: Builders['buildConstDeclaration'];
+	readonly varDeclaration: Builders['buildVarDeclaration'];
 	readonly varSpecList: Builders['buildVarSpecList'];
 	readonly functionDeclaration: Builders['buildFunctionDeclaration'];
 	readonly methodDeclaration: Builders['buildMethodDeclaration'];
@@ -24,7 +21,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly parameterDeclaration: Builders['buildParameterDeclaration'];
 	readonly variadicParameterDeclaration: Builders['buildVariadicParameterDeclaration'];
 	readonly typeAlias: Builders['buildTypeAlias'];
-	readonly typeDeclaration: Overlay.Routes<Builders>['typeDeclaration'];
+	readonly typeDeclaration: Builders['buildTypeDeclaration'];
 	readonly typeSpec: Builders['buildTypeSpec'];
 	readonly expressionList: Builders['buildExpressionList'];
 	readonly parenthesizedType: Builders['buildParenthesizedType'];
@@ -37,20 +34,18 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly structType: Builders['buildStructType'];
 	readonly negatedType: Builders['buildNegatedType'];
 	readonly fieldDeclarationList: Overlay.Routes<Builders>['fieldDeclarationList'];
-	readonly fieldDeclaration: Overlay.Routes<Builders>['fieldDeclaration'];
 	readonly interfaceType: Overlay.Routes<Builders>['interfaceType'];
 	readonly methodElem: Builders['buildMethodElem'];
-	readonly typeElem: Builders['buildTypeElem'];
+	readonly typeElem: Overlay.Routes<Builders>['typeElem'];
 	readonly mapType: Builders['buildMapType'];
 	readonly functionType: Builders['buildFunctionType'];
 	readonly block: Builders['buildBlock'];
-	readonly statementList: Overlay.Routes<Builders>['statementList'];
+	readonly statementList: Builders['buildStatementList'];
 	readonly expressionStatement: Builders['buildExpressionStatement'];
 	readonly sendStatement: Builders['buildSendStatement'];
 	readonly receiveStatement: Overlay.Routes<Builders>['receiveStatement'];
 	readonly incStatement: Builders['buildIncStatement'];
 	readonly decStatement: Builders['buildDecStatement'];
-	readonly assignmentStatement: Builders['buildAssignmentStatement'];
 	readonly shortVarDeclaration: Builders['buildShortVarDeclaration'];
 	readonly labeledStatement: Builders['buildLabeledStatement'];
 	readonly emptyLabeledStatement: Builders['buildEmptyLabeledStatement'];
@@ -61,9 +56,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly goStatement: Builders['buildGoStatement'];
 	readonly deferStatement: Builders['buildDeferStatement'];
 	readonly ifStatement: Builders['buildIfStatement'];
-	readonly forStatement: Overlay.Routes<Builders>['forStatement'];
 	readonly forClause: Builders['buildForClause'];
-	readonly rangeClause: Overlay.Routes<Builders>['rangeClause'];
 	readonly expressionSwitchStatement: Builders['buildExpressionSwitchStatement'];
 	readonly expressionCase: Builders['buildExpressionCase'];
 	readonly defaultCase: Builders['buildDefaultCase'];
@@ -72,13 +65,11 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly selectStatement: Builders['buildSelectStatement'];
 	readonly communicationCase: Builders['buildCommunicationCase'];
 	readonly parenthesizedExpression: Builders['buildParenthesizedExpression'];
-	readonly callExpression: Overlay.Routes<Builders>['callExpression'];
 	readonly variadicArgument: Builders['buildVariadicArgument'];
 	readonly specialArgumentList: Overlay.Routes<Builders>['specialArgumentList'];
 	readonly argumentList: Builders['buildArgumentList'];
 	readonly selectorExpression: Builders['buildSelectorExpression'];
 	readonly indexExpression: Builders['buildIndexExpression'];
-	readonly sliceExpression: Overlay.Routes<Builders>['sliceExpression'];
 	readonly typeAssertionExpression: Builders['buildTypeAssertionExpression'];
 	readonly typeConversionExpression: Builders['buildTypeConversionExpression'];
 	readonly typeInstantiationExpression: Overlay.Routes<Builders>['typeInstantiationExpression'];
@@ -92,41 +83,72 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly qualifiedType: Builders['buildQualifiedType'];
 	readonly rawStringLiteral: Builders['buildRawStringLiteral'];
 	readonly interpretedStringLiteral: Builders['buildInterpretedStringLiteral'];
-	readonly floatLiteralArm1: Builders['buildFloatLiteralArm1'];
-	readonly floatLiteralArm4Arm1: Builders['buildFloatLiteralArm4Arm1'];
-	readonly floatLiteralArm4Arm2: Builders['buildFloatLiteralArm4Arm2'];
-	readonly floatLiteralArm4Arm3: Builders['buildFloatLiteralArm4Arm3'];
 	readonly importSpecs: Builders['buildImportSpecs'];
 	readonly typeParameterDeclarations: Builders['buildTypeParameterDeclarations'];
 	readonly parameterListElements: Builders['buildParameterListElements'];
-	readonly typeDeclarationElements: Builders['buildTypeDeclarationElements'];
 	readonly typeElems: Builders['buildTypeElems'];
 	readonly fieldDeclarations: Builders['buildFieldDeclarations'];
 	readonly interfaceElems: Builders['buildInterfaceElems'];
-	readonly statements: Builders['buildStatements'];
 	readonly argumentListElements: Builders['buildArgumentListElements'];
 	readonly types: Builders['buildTypes'];
 	readonly literalValueElements: Builders['buildLiteralValueElements'];
-	readonly constDeclarationArm: Builders['buildConstDeclarationArm'];
-	readonly fieldDeclarationArm: Builders['buildFieldDeclarationArm'];
+	readonly constSpecList: Builders['buildConstSpecList'];
+	readonly constSpecs: Builders['buildConstSpecs'];
+	readonly varSpecs: Builders['buildVarSpecs'];
+	readonly typeSpecList: Builders['buildTypeSpecList'];
+	readonly typeSpecs: Builders['buildTypeSpecs'];
+	readonly assignmentStatementPlain: Builders['buildAssignmentStatementPlain'];
+	readonly assignmentStatementCompound: Builders['buildAssignmentStatementCompound'];
+	readonly callExpressionAllocation: Builders['buildCallExpressionAllocation'];
+	readonly callExpressionCall: Builders['buildCallExpressionCall'];
 	readonly channelTypeBidirectional: Builders['buildChannelTypeBidirectional'];
 	readonly channelTypeSendOnly: Builders['buildChannelTypeSendOnly'];
 	readonly channelTypeReceiveOnly: Builders['buildChannelTypeReceiveOnly'];
-	readonly runeLiteralEscapedChar: Builders['buildRuneLiteralEscapedChar'];
-	readonly typeConstraint: Builders['buildTypeConstraint'];
+	readonly constSpecImplicit: Builders['buildConstSpecImplicit'];
+	readonly constSpecExplicit: Builders['buildConstSpecExplicit'];
+	readonly fieldDeclarationNamed: Builders['buildFieldDeclarationNamed'];
+	readonly fieldDeclarationEmbedded: Builders['buildFieldDeclarationEmbedded'];
+	readonly floatLiteralPoint: Overlay.Routes<Builders>['floatLiteralPoint'];
+	readonly floatLiteralLeadingPoint: Overlay.Routes<Builders>['floatLiteralLeadingPoint'];
+	readonly floatLiteralScientific: Builders['buildFloatLiteralScientific'];
+	readonly forStatementBare: Builders['buildForStatementBare'];
+	readonly forStatementCondition: Builders['buildForStatementCondition'];
+	readonly forStatementClause: Builders['buildForStatementClause'];
+	readonly forStatementRange: Builders['buildForStatementRange'];
+	readonly imaginaryLiteralBinary: Builders['buildImaginaryLiteralBinary'];
+	readonly imaginaryLiteralOctal: Builders['buildImaginaryLiteralOctal'];
+	readonly imaginaryLiteralHex: Builders['buildImaginaryLiteralHex'];
+	readonly intLiteralBinary: Builders['buildIntLiteralBinary'];
+	readonly intLiteralOctal: Builders['buildIntLiteralOctal'];
+	readonly intLiteralHex: Builders['buildIntLiteralHex'];
+	readonly rangeClauseBare: Builders['buildRangeClauseBare'];
+	readonly rangeClauseAssign: Builders['buildRangeClauseAssign'];
+	readonly rangeClauseDefine: Builders['buildRangeClauseDefine'];
+	readonly runeLiteralEscapedSimple: Builders['buildRuneLiteralEscapedSimple'];
+	readonly sliceExpressionSimple: Builders['buildSliceExpressionSimple'];
+	readonly sliceExpressionFull: Builders['buildSliceExpressionFull'];
+	readonly varSpecTyped: Builders['buildVarSpecTyped'];
+	readonly varSpecInferred: Builders['buildVarSpecInferred'];
+	readonly elidedLiteralValue: Builders['buildElidedLiteralValue'];
+	readonly defaultCommunicationCase: Builders['buildDefaultCommunicationCase'];
+	readonly typeConstraint: Overlay.Routes<Builders>['typeConstraint'];
+	readonly constSpec: Overlay.Routes<Builders>['constSpec'];
+	readonly varSpec: Overlay.Routes<Builders>['varSpec'];
+	readonly fieldDeclaration: Overlay.Routes<Builders>['fieldDeclaration'];
 	readonly channelType: Overlay.Routes<Builders>['channelType'];
-	readonly simpleStatement: Overlay.Routes<Builders>['simpleStatement'];
+	readonly assignmentStatement: Overlay.Routes<Builders>['assignmentStatement'];
+	readonly forStatement: Overlay.Routes<Builders>['forStatement'];
+	readonly rangeClause: Overlay.Routes<Builders>['rangeClause'];
+	readonly callExpression: Overlay.Routes<Builders>['callExpression'];
+	readonly sliceExpression: Overlay.Routes<Builders>['sliceExpression'];
 	readonly escapeSequence: Overlay.Routes<Builders>['escapeSequence'];
 	readonly intLiteral: Overlay.Routes<Builders>['intLiteral'];
-	readonly comment: Overlay.Routes<Builders>['comment'];
-	readonly floatLiteralArm4: Overlay.Routes<Builders>['floatLiteralArm4'];
-	readonly imaginaryLiteralArm9: Overlay.Routes<Builders>['imaginaryLiteralArm9'];
-	readonly runeLiteralEscaped: Overlay.Routes<Builders>['runeLiteralEscaped'];
-	readonly simpleType: Overlay.Routes<Builders>['simpleType'];
 	readonly floatLiteral: Overlay.Routes<Builders>['floatLiteral'];
 	readonly imaginaryLiteral: Overlay.Routes<Builders>['imaginaryLiteral'];
+	readonly comment: Overlay.Routes<Builders>['comment'];
+	readonly runeLiteralEscaped: Overlay.Routes<Builders>['runeLiteralEscaped'];
+	readonly simpleStatement: Overlay.Routes<Builders>['simpleStatement'];
 	readonly runeLiteral: Overlay.Routes<Builders>['runeLiteral'];
-	readonly type: Overlay.Routes<Builders>['type'];
 	readonly dot: typeof F.buildDot;
 	readonly blankIdentifier: typeof F.buildBlankIdentifier;
 	readonly emptyStatement: typeof F.buildEmptyStatement;
@@ -135,469 +157,242 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly true: typeof F.buildTrue;
 	readonly false: typeof F.buildFalse;
 	readonly iota: typeof F.buildIota;
-	readonly escapeSequenceArm1: typeof F.buildEscapeSequenceArm1;
-	readonly escapeSequenceArm2: typeof F.buildEscapeSequenceArm2;
-	readonly escapeSequenceArm3: typeof F.buildEscapeSequenceArm3;
-	readonly escapeSequenceArm4: typeof F.buildEscapeSequenceArm4;
-	readonly escapeSequenceArm5: typeof F.buildEscapeSequenceArm5;
-	readonly floatLiteralArm3: typeof F.buildFloatLiteralArm3;
-	readonly imaginaryLiteralArm1: typeof F.buildImaginaryLiteralArm1;
-	readonly imaginaryLiteralArm2: typeof F.buildImaginaryLiteralArm2;
-	readonly imaginaryLiteralArm3: typeof F.buildImaginaryLiteralArm3;
-	readonly imaginaryLiteralArm4: typeof F.buildImaginaryLiteralArm4;
-	readonly imaginaryLiteralArm5: typeof F.buildImaginaryLiteralArm5;
-	readonly imaginaryLiteralArm6: typeof F.buildImaginaryLiteralArm6;
-	readonly imaginaryLiteralArm7: typeof F.buildImaginaryLiteralArm7;
-	readonly imaginaryLiteralArm8: typeof F.buildImaginaryLiteralArm8;
-	readonly imaginaryLiteralArm9Arm1: typeof F.buildImaginaryLiteralArm9Arm1;
-	readonly imaginaryLiteralArm9Arm2: typeof F.buildImaginaryLiteralArm9Arm2;
-	readonly imaginaryLiteralArm9Arm3: typeof F.buildImaginaryLiteralArm9Arm3;
-	readonly commentArm1: typeof F.buildCommentArm1;
-	readonly commentArm2: typeof F.buildCommentArm2;
+	readonly defaultCaseLabel: typeof F.buildDefaultCaseLabel;
+	readonly commentLine: typeof F.buildCommentLine;
+	readonly commentBlock: typeof F.buildCommentBlock;
+	readonly escapeSequenceSimple: typeof F.buildEscapeSequenceSimple;
+	readonly escapeSequenceOctal: typeof F.buildEscapeSequenceOctal;
+	readonly escapeSequenceHex: typeof F.buildEscapeSequenceHex;
+	readonly escapeSequenceUnicodeFixed: typeof F.buildEscapeSequenceUnicodeFixed;
+	readonly escapeSequenceUnicodeWide: typeof F.buildEscapeSequenceUnicodeWide;
+	readonly imaginaryLiteralDecimal: typeof F.buildImaginaryLiteralDecimal;
+	readonly imaginaryLiteralFloatPoint: typeof F.buildImaginaryLiteralFloatPoint;
+	readonly imaginaryLiteralFloatLeadingPoint: typeof F.buildImaginaryLiteralFloatLeadingPoint;
+	readonly imaginaryLiteralFloatScientific: typeof F.buildImaginaryLiteralFloatScientific;
+	readonly imaginaryLiteralFloatHex: typeof F.buildImaginaryLiteralFloatHex;
+	readonly intLiteralLegacyOctal: typeof F.buildIntLiteralLegacyOctal;
 	readonly runeLiteralPlain: typeof F.buildRuneLiteralPlain;
-	readonly runeLiteralEscapedHexByte: typeof F.buildRuneLiteralEscapedHexByte;
-	readonly runeLiteralEscapedOctalByte: typeof F.buildRuneLiteralEscapedOctalByte;
-	readonly runeLiteralEscapedLittleU: typeof F.buildRuneLiteralEscapedLittleU;
-	readonly runeLiteralEscapedBigU: typeof F.buildRuneLiteralEscapedBigU;
+	readonly runeLiteralEscapedHex: typeof F.buildRuneLiteralEscapedHex;
+	readonly runeLiteralEscapedOctal: typeof F.buildRuneLiteralEscapedOctal;
+	readonly runeLiteralEscapedUnicodeFixed: typeof F.buildRuneLiteralEscapedUnicodeFixed;
+	readonly runeLiteralEscapedUnicodeWide: typeof F.buildRuneLiteralEscapedUnicodeWide;
 	readonly sourceFileText: typeof F.buildSourceFileText;
 	readonly identifier: typeof F.buildIdentifier;
 	readonly rawStringLiteralContent: typeof F.buildRawStringLiteralContent;
 	readonly interpretedStringLiteralContent: typeof F.buildInterpretedStringLiteralContent;
-	readonly importSpecListArm: typeof F.buildImportSpecListArm;
+	readonly type: Overlay.Group<Builders, 'type'>;
+	readonly simpleType: Overlay.Group<Builders, 'simpleType'>;
 	readonly statement: Overlay.Group<Builders, 'statement'>;
 	readonly expression: Overlay.Group<Builders, 'expression'>;
 	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function builderNamespace<Builders extends AnyBuilders>($builders: Builders, $loose: boolean): Ir<Builders> {
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
 	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
-	const importSpecList: Overlay.Routes<Builders>['importSpecList'] = $at('importSpecList$seated');
-	const importDeclaration$importSpec: Overlay.Routes<Builders>['importDeclaration$importSpec'] =
-		K.importDeclaration$importSpec(F.buildImportDeclaration, $at('buildImportSpec'));
-	const importDeclaration$importSpecList: Overlay.Routes<Builders>['importDeclaration$importSpecList'] =
-		K.importDeclaration$importSpecList(F.buildImportDeclaration, importSpecList);
-	const importDeclaration: Overlay.Routes<Builders>['importDeclaration'] = Object.freeze(
-		Object.assign(delegate($at('buildImportDeclaration')), {
-			importSpec: importDeclaration$importSpec,
-			importSpecList: importDeclaration$importSpecList
+	const importSpecList$importSpecs: Overlay.Routes<Builders>['importSpecList$importSpecs'] =
+		K.importSpecList$importSpecs(F.buildImportSpecList, $at('buildImportSpecs'));
+	const importSpecList: Overlay.Routes<Builders>['importSpecList'] = Object.freeze(
+		Object.assign(delegate($at('buildImportSpecList')), { importSpecs: importSpecList$importSpecs } as const)
+	);
+	const fieldDeclarationList$fieldDeclarations: Overlay.Routes<Builders>['fieldDeclarationList$fieldDeclarations'] =
+		K.fieldDeclarationList$fieldDeclarations(F.buildFieldDeclarationList, $at('buildFieldDeclarations'));
+	const fieldDeclarationList: Overlay.Routes<Builders>['fieldDeclarationList'] = Object.freeze(
+		Object.assign(delegate($at('buildFieldDeclarationList')), {
+			fieldDeclarations: fieldDeclarationList$fieldDeclarations
 		} as const)
 	);
-	const sourceFile$packageClause: Overlay.Routes<Builders>['sourceFile$packageClause'] = K.sourceFile$packageClause(
-		$at('sourceFile$seated'),
-		$at('buildPackageClause')
+	const interfaceType$interfaceElems: Overlay.Routes<Builders>['interfaceType$interfaceElems'] =
+		K.interfaceType$interfaceElems(F.buildInterfaceType, $at('buildInterfaceElems'));
+	const interfaceType: Overlay.Routes<Builders>['interfaceType'] = Object.freeze(
+		Object.assign(delegate($at('buildInterfaceType')), { interfaceElems: interfaceType$interfaceElems } as const)
 	);
-	const sourceFile$functionDeclaration: Overlay.Routes<Builders>['sourceFile$functionDeclaration'] =
-		K.sourceFile$functionDeclaration($at('sourceFile$seated'), $at('buildFunctionDeclaration'));
-	const sourceFile$methodDeclaration: Overlay.Routes<Builders>['sourceFile$methodDeclaration'] =
-		K.sourceFile$methodDeclaration($at('sourceFile$seated'), $at('buildMethodDeclaration'));
-	const sourceFile$importDeclaration: Overlay.Routes<Builders>['sourceFile$importDeclaration'] =
-		K.sourceFile$importDeclaration($at('sourceFile$seated'), $at('buildImportDeclaration'));
-	const sourceFile$importDeclaration$importSpec: Overlay.Routes<Builders>['sourceFile$importDeclaration$importSpec'] =
-		K.sourceFile$importDeclaration$importSpec($at('sourceFile$seated'), importDeclaration.importSpec);
-	const sourceFile$importDeclaration$importSpecList: Overlay.Routes<Builders>['sourceFile$importDeclaration$importSpecList'] =
-		K.sourceFile$importDeclaration$importSpecList($at('sourceFile$seated'), importDeclaration.importSpecList);
-	const sourceFile: Overlay.Routes<Builders>['sourceFile'] = Object.freeze(
-		Object.assign(delegate($at('sourceFile$seated')), {
-			packageClause: sourceFile$packageClause,
-			functionDeclaration: sourceFile$functionDeclaration,
-			methodDeclaration: sourceFile$methodDeclaration,
-			importDeclaration: Object.freeze(
-				Object.assign(sourceFile$importDeclaration, {
-					importSpec: sourceFile$importDeclaration$importSpec,
-					importSpecList: sourceFile$importDeclaration$importSpecList
-				} as const)
-			)
+	const typeElem$union: Overlay.Routes<Builders>['typeElem$union'] = K.typeElem$union(
+		F.buildTypeElem,
+		$at('buildTypeElemUnion')
+	);
+	const typeElem$parenthesized: Overlay.Routes<Builders>['typeElem$parenthesized'] = K.typeElem$parenthesized(
+		F.buildTypeElem,
+		$at('buildParenthesizedType')
+	);
+	const typeElem: Overlay.Routes<Builders>['typeElem'] = Object.freeze(
+		Object.assign(delegate($at('buildTypeElem')), {
+			union: typeElem$union,
+			simple: Object.freeze({} as const),
+			parenthesized: typeElem$parenthesized
 		} as const)
 	);
-	const constSpec: Overlay.Routes<Builders>['constSpec'] = $at('constSpec$seated');
-	const constDeclaration$constSpec: Overlay.Routes<Builders>['constDeclaration$constSpec'] =
-		K.constDeclaration$constSpec(F.buildConstDeclaration, constSpec);
-	const constDeclaration$arm: Overlay.Routes<Builders>['constDeclaration$arm'] = K.constDeclaration$arm(
-		F.buildConstDeclaration,
-		$at('buildConstDeclarationArm')
+	const receiveStatement$assign: Overlay.Routes<Builders>['receiveStatement$assign'] = K.receiveStatement$assign(
+		F.buildReceiveStatement,
+		$at('buildReceiveStatementAssign')
 	);
-	const constDeclaration: Overlay.Routes<Builders>['constDeclaration'] = Object.freeze(
-		Object.assign(delegate($at('buildConstDeclaration')), {
-			constSpec: constDeclaration$constSpec,
-			arm: constDeclaration$arm
-		} as const)
+	const receiveStatement$define: Overlay.Routes<Builders>['receiveStatement$define'] = K.receiveStatement$define(
+		F.buildReceiveStatement,
+		$at('buildReceiveStatementDefine')
 	);
-	const varSpec$arm: Overlay.Routes<Builders>['varSpec$arm'] = K.varSpec$arm(
-		$at('buildVarSpec'),
-		$at('buildVarSpecArm')
-	);
-	const varSpec: Overlay.Routes<Builders>['varSpec'] = Object.freeze(
-		Object.assign(delegate($at('buildVarSpec')), { arm: varSpec$arm } as const)
-	);
-	const varDeclaration$varSpec: Overlay.Routes<Builders>['varDeclaration$varSpec'] = K.varDeclaration$varSpec(
-		F.buildVarDeclaration,
-		$at('buildVarSpec')
-	);
-	const varDeclaration$varSpecList: Overlay.Routes<Builders>['varDeclaration$varSpecList'] =
-		K.varDeclaration$varSpecList(F.buildVarDeclaration, $at('buildVarSpecList'));
-	const varDeclaration$varSpec$arm: Overlay.Routes<Builders>['varDeclaration$varSpec$arm'] =
-		K.varDeclaration$varSpec$arm(F.buildVarDeclaration, varSpec.arm);
-	const varDeclaration: Overlay.Routes<Builders>['varDeclaration'] = Object.freeze(
-		Object.assign(delegate($at('buildVarDeclaration')), {
-			varSpec: Object.freeze(Object.assign(varDeclaration$varSpec, { arm: varDeclaration$varSpec$arm } as const)),
-			varSpecList: varDeclaration$varSpecList
-		} as const)
-	);
-	const typeDeclarationArm: Overlay.Routes<Builders>['typeDeclarationArm'] = $at('typeDeclarationArm$seated');
-	const typeDeclaration$typeSpec: Overlay.Routes<Builders>['typeDeclaration$typeSpec'] = K.typeDeclaration$typeSpec(
-		F.buildTypeDeclaration,
-		$at('buildTypeSpec')
-	);
-	const typeDeclaration$typeAlias: Overlay.Routes<Builders>['typeDeclaration$typeAlias'] = K.typeDeclaration$typeAlias(
-		F.buildTypeDeclaration,
-		$at('buildTypeAlias')
-	);
-	const typeDeclaration$arm: Overlay.Routes<Builders>['typeDeclaration$arm'] = K.typeDeclaration$arm(
-		F.buildTypeDeclaration,
-		typeDeclarationArm
-	);
-	const typeDeclaration: Overlay.Routes<Builders>['typeDeclaration'] = Object.freeze(
-		Object.assign(delegate($at('buildTypeDeclaration')), {
-			typeSpec: typeDeclaration$typeSpec,
-			typeAlias: typeDeclaration$typeAlias,
-			arm: typeDeclaration$arm
-		} as const)
-	);
-	const fieldDeclarationList: Overlay.Routes<Builders>['fieldDeclarationList'] = $at('fieldDeclarationList$seated');
-	const fieldDeclaration$arm: Overlay.Routes<Builders>['fieldDeclaration$arm'] = K.fieldDeclaration$arm(
-		$at('fieldDeclaration$seated'),
-		$at('buildFieldDeclarationArm')
-	);
-	const fieldDeclaration: Overlay.Routes<Builders>['fieldDeclaration'] = Object.freeze(
-		Object.assign(delegate($at('fieldDeclaration$seated')), { arm: fieldDeclaration$arm } as const)
-	);
-	const interfaceType: Overlay.Routes<Builders>['interfaceType'] = $at('interfaceType$seated');
-	const statementListGroup$semi: Overlay.Routes<Builders>['statementListGroup$semi'] = K.statementListGroup$semi(
-		$at('buildStatementListGroup'),
-		TSKindId.StatementListGroup,
-		{ sourceFileText: TSKindId.Semi },
-		$loose
-	);
-	const statementListGroup$null: Overlay.Routes<Builders>['statementListGroup$null'] = K.statementListGroup$null(
-		$at('buildStatementListGroup'),
-		TSKindId.StatementListGroup,
-		{ sourceFileText: TSKindId.Null },
-		$loose
-	);
-	const statementListGroup: Overlay.Routes<Builders>['statementListGroup'] = Object.freeze({
-		semi: statementListGroup$semi,
-		null: statementListGroup$null
-	} as const);
-	const statementListArm$statements: Overlay.Routes<Builders>['statementListArm$statements'] =
-		K.statementListArm$statements($at('buildStatementListArm'), $at('buildStatements'));
-	const statementListArm$statementListGroup: Overlay.Routes<Builders>['statementListArm$statementListGroup'] =
-		K.statementListArm$statementListGroup($at('buildStatementListArm'), $at('buildStatementListGroup'));
-	const statementListArm$statementListGroup$semi: Overlay.Routes<Builders>['statementListArm$statementListGroup$semi'] =
-		K.statementListArm$statementListGroup$semi($at('buildStatementListArm'), statementListGroup.semi);
-	const statementListArm$statementListGroup$null: Overlay.Routes<Builders>['statementListArm$statementListGroup$null'] =
-		K.statementListArm$statementListGroup$null($at('buildStatementListArm'), statementListGroup.null);
-	const statementListArm$statements$applied: Overlay.Routes<Builders>['statementListArm$statements$applied'] =
-		K.statementListArm$statements($at('buildStatementListArm'), $at('buildStatements'));
-	const statementListArm$statementsstatementListGroup: Overlay.Routes<Builders>['statementListArm$statementsstatementListGroup'] =
-		K.statementListArm$statementsstatementListGroup(
-			statementListArm$statements$applied,
-			$at('buildStatementListGroup')
-		);
-	const statementListArm$statementsstatementListGroup$semi: Overlay.Routes<Builders>['statementListArm$statementsstatementListGroup$semi'] =
-		K.statementListArm$statementsstatementListGroup$semi(statementListArm$statements$applied, statementListGroup.semi);
-	const statementListArm$statementsstatementListGroup$null: Overlay.Routes<Builders>['statementListArm$statementsstatementListGroup$null'] =
-		K.statementListArm$statementsstatementListGroup$null(statementListArm$statements$applied, statementListGroup.null);
-	const statementListArm: Overlay.Routes<Builders>['statementListArm'] = Object.freeze({
-		statements: Object.freeze(
-			Object.assign(statementListArm$statements, {
-				statementListGroup: statementListArm$statementsstatementListGroup,
-				statementListGroup$semi: statementListArm$statementsstatementListGroup$semi,
-				statementListGroup$null: statementListArm$statementsstatementListGroup$null
-			} as const)
-		),
-		statementListGroup: Object.freeze(
-			Object.assign(statementListArm$statementListGroup, {
-				semi: statementListArm$statementListGroup$semi,
-				null: statementListArm$statementListGroup$null
-			} as const)
-		)
-	} as const);
-	const statementList$arm: Overlay.Routes<Builders>['statementList$arm'] = K.statementList$arm(
-		F.buildStatementList,
-		$at('buildStatementListArm')
-	);
-	const statementList$emptyLabeledStatement: Overlay.Routes<Builders>['statementList$emptyLabeledStatement'] =
-		K.statementList$emptyLabeledStatement(F.buildStatementList, $at('buildEmptyLabeledStatement'));
-	const statementList$arm$statements: Overlay.Routes<Builders>['statementList$arm$statements'] =
-		K.statementList$arm$statements(F.buildStatementList, statementListArm.statements);
-	const statementList$arm$statementListGroup: Overlay.Routes<Builders>['statementList$arm$statementListGroup'] =
-		K.statementList$arm$statementListGroup(F.buildStatementList, statementListArm.statementListGroup);
-	const statementList$arm$statementListGroup$semi: Overlay.Routes<Builders>['statementList$arm$statementListGroup$semi'] =
-		K.statementList$arm$statementListGroup$semi(F.buildStatementList, statementListArm.statementListGroup.semi);
-	const statementList$arm$statementListGroup$null: Overlay.Routes<Builders>['statementList$arm$statementListGroup$null'] =
-		K.statementList$arm$statementListGroup$null(F.buildStatementList, statementListArm.statementListGroup.null);
-	const statementList$arm$statements$statementListGroup: Overlay.Routes<Builders>['statementList$arm$statements$statementListGroup'] =
-		K.statementList$arm$statements$statementListGroup(
-			F.buildStatementList,
-			statementListArm.statements.statementListGroup
-		);
-	const statementList$arm$statements$statementListGroup$semi: Overlay.Routes<Builders>['statementList$arm$statements$statementListGroup$semi'] =
-		K.statementList$arm$statements$statementListGroup$semi(
-			F.buildStatementList,
-			statementListArm.statements.statementListGroup$semi
-		);
-	const statementList$arm$statements$statementListGroup$null: Overlay.Routes<Builders>['statementList$arm$statements$statementListGroup$null'] =
-		K.statementList$arm$statements$statementListGroup$null(
-			F.buildStatementList,
-			statementListArm.statements.statementListGroup$null
-		);
-	const statementList: Overlay.Routes<Builders>['statementList'] = Object.freeze(
-		Object.assign(delegate($at('buildStatementList')), {
-			arm: Object.freeze(
-				Object.assign(statementList$arm, {
-					statements: Object.freeze(
-						Object.assign(statementList$arm$statements, {
-							statementListGroup: statementList$arm$statements$statementListGroup,
-							statementListGroup$semi: statementList$arm$statements$statementListGroup$semi,
-							statementListGroup$null: statementList$arm$statements$statementListGroup$null
-						} as const)
-					),
-					statementListGroup: Object.freeze(
-						Object.assign(statementList$arm$statementListGroup, {
-							semi: statementList$arm$statementListGroup$semi,
-							null: statementList$arm$statementListGroup$null
-						} as const)
-					)
-				} as const)
-			),
-			emptyLabeledStatement: statementList$emptyLabeledStatement
-		} as const)
-	);
-	const receiveStatementGroup$eq: Overlay.Routes<Builders>['receiveStatementGroup$eq'] = K.receiveStatementGroup$eq(
-		$at('buildReceiveStatementGroup'),
-		$at('buildExpressionList'),
-		TSKindId.ExpressionList,
-		TSKindId.ReceiveStatementGroup,
-		{ operator: TSKindId.Eq },
-		$loose
-	);
-	const receiveStatementGroup$colonEq: Overlay.Routes<Builders>['receiveStatementGroup$colonEq'] =
-		K.receiveStatementGroup$colonEq(
-			$at('buildReceiveStatementGroup'),
-			$at('buildExpressionList'),
-			TSKindId.ExpressionList,
-			TSKindId.ReceiveStatementGroup,
-			{ operator: TSKindId.ColonEq },
-			$loose
-		);
-	const receiveStatementGroup: Overlay.Routes<Builders>['receiveStatementGroup'] = Object.freeze({
-		eq: receiveStatementGroup$eq,
-		colonEq: receiveStatementGroup$colonEq
-	} as const);
-	const receiveStatement$group: Overlay.Routes<Builders>['receiveStatement$group'] = K.receiveStatement$group(
-		$at('buildReceiveStatement'),
-		$at('buildReceiveStatementGroup')
-	);
-	const receiveStatement$group$eq: Overlay.Routes<Builders>['receiveStatement$group$eq'] = K.receiveStatement$group$eq(
-		$at('buildReceiveStatement'),
-		receiveStatementGroup.eq
-	);
-	const receiveStatement$group$colonEq: Overlay.Routes<Builders>['receiveStatement$group$colonEq'] =
-		K.receiveStatement$group$colonEq($at('buildReceiveStatement'), receiveStatementGroup.colonEq);
 	const receiveStatement: Overlay.Routes<Builders>['receiveStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildReceiveStatement')), {
-			group: Object.freeze(
-				Object.assign(receiveStatement$group, {
-					eq: receiveStatement$group$eq,
-					colonEq: receiveStatement$group$colonEq
-				} as const)
-			)
-		} as const)
-	);
-	const rangeClause$receiveStatementGroup: Overlay.Routes<Builders>['rangeClause$receiveStatementGroup'] =
-		K.rangeClause$receiveStatementGroup($at('buildRangeClause'), $at('buildReceiveStatementGroup'));
-	const rangeClause$receiveStatementGroup$eq: Overlay.Routes<Builders>['rangeClause$receiveStatementGroup$eq'] =
-		K.rangeClause$receiveStatementGroup$eq($at('buildRangeClause'), receiveStatementGroup.eq);
-	const rangeClause$receiveStatementGroup$colonEq: Overlay.Routes<Builders>['rangeClause$receiveStatementGroup$colonEq'] =
-		K.rangeClause$receiveStatementGroup$colonEq($at('buildRangeClause'), receiveStatementGroup.colonEq);
-	const rangeClause: Overlay.Routes<Builders>['rangeClause'] = Object.freeze(
-		Object.assign(delegate($at('buildRangeClause')), {
-			receiveStatementGroup: Object.freeze(
-				Object.assign(rangeClause$receiveStatementGroup, {
-					eq: rangeClause$receiveStatementGroup$eq,
-					colonEq: rangeClause$receiveStatementGroup$colonEq
-				} as const)
-			)
-		} as const)
-	);
-	const forStatement$forClause: Overlay.Routes<Builders>['forStatement$forClause'] = K.forStatement$forClause(
-		$at('buildForStatement'),
-		$at('buildForClause')
-	);
-	const forStatement$rangeClause: Overlay.Routes<Builders>['forStatement$rangeClause'] = K.forStatement$rangeClause(
-		$at('buildForStatement'),
-		$at('buildRangeClause')
-	);
-	const forStatement$rangeClause$receiveStatementGroup: Overlay.Routes<Builders>['forStatement$rangeClause$receiveStatementGroup'] =
-		K.forStatement$rangeClause$receiveStatementGroup($at('buildForStatement'), rangeClause.receiveStatementGroup);
-	const forStatement$rangeClause$receiveStatementGroup$eq: Overlay.Routes<Builders>['forStatement$rangeClause$receiveStatementGroup$eq'] =
-		K.forStatement$rangeClause$receiveStatementGroup$eq($at('buildForStatement'), rangeClause.receiveStatementGroup.eq);
-	const forStatement$rangeClause$receiveStatementGroup$colonEq: Overlay.Routes<Builders>['forStatement$rangeClause$receiveStatementGroup$colonEq'] =
-		K.forStatement$rangeClause$receiveStatementGroup$colonEq(
-			$at('buildForStatement'),
-			rangeClause.receiveStatementGroup.colonEq
-		);
-	const forStatement: Overlay.Routes<Builders>['forStatement'] = Object.freeze(
-		Object.assign(delegate($at('buildForStatement')), {
-			forClause: forStatement$forClause,
-			rangeClause: Object.freeze(
-				Object.assign(forStatement$rangeClause, {
-					receiveStatementGroup: Object.freeze(
-						Object.assign(forStatement$rangeClause$receiveStatementGroup, {
-							eq: forStatement$rangeClause$receiveStatementGroup$eq,
-							colonEq: forStatement$rangeClause$receiveStatementGroup$colonEq
-						} as const)
-					)
-				} as const)
-			)
-		} as const)
-	);
-	const callExpression$arm1: Overlay.Routes<Builders>['callExpression$arm1'] = K.callExpression$arm1(
-		F.buildCallExpression,
-		$at('buildCallExpressionArm1')
-	);
-	const callExpression$arm2: Overlay.Routes<Builders>['callExpression$arm2'] = K.callExpression$arm2(
-		F.buildCallExpression,
-		$at('buildCallExpressionArm2')
-	);
-	const callExpression: Overlay.Routes<Builders>['callExpression'] = Object.freeze(
-		Object.assign(delegate($at('buildCallExpression')), {
-			arm1: callExpression$arm1,
-			arm2: callExpression$arm2
+			assign: receiveStatement$assign,
+			define: receiveStatement$define
 		} as const)
 	);
 	const specialArgumentList: Overlay.Routes<Builders>['specialArgumentList'] = $at('specialArgumentList$seated');
-	const sliceExpression: Overlay.Routes<Builders>['sliceExpression'] = $at('sliceExpression$seated');
 	const typeInstantiationExpression: Overlay.Routes<Builders>['typeInstantiationExpression'] = $at(
 		'typeInstantiationExpression$seated'
 	);
-	const literalElement$literalValue: Overlay.Routes<Builders>['literalElement$literalValue'] =
-		K.literalElement$literalValue(F.buildLiteralElement, $at('buildLiteralValue'));
+	const literalElement$elidedLiteralValue: Overlay.Routes<Builders>['literalElement$elidedLiteralValue'] =
+		K.literalElement$elidedLiteralValue(F.buildLiteralElement, $at('buildElidedLiteralValue'));
 	const literalElement: Overlay.Routes<Builders>['literalElement'] = Object.freeze(
-		Object.assign(delegate($at('buildLiteralElement')), { literalValue: literalElement$literalValue } as const)
+		Object.assign(delegate($at('buildLiteralElement')), {
+			elidedLiteralValue: literalElement$elidedLiteralValue
+		} as const)
 	);
-	const channelType: Overlay.Routes<Builders>['channelType'] = Object.freeze({
-		bidirectional: $at('buildChannelTypeBidirectional'),
-		sendOnly: $at('buildChannelTypeSendOnly'),
-		receiveOnly: $at('buildChannelTypeReceiveOnly')
-	} as const);
+	const floatLiteralPoint: Overlay.Routes<Builders>['floatLiteralPoint'] = $at('floatLiteralPoint$seated');
+	const floatLiteralLeadingPoint: Overlay.Routes<Builders>['floatLiteralLeadingPoint'] = $at(
+		'floatLiteralLeadingPoint$seated'
+	);
+	const typeConstraint$union: Overlay.Routes<Builders>['typeConstraint$union'] = K.typeConstraint$union(
+		F.buildTypeConstraint,
+		$at('buildTypeElemUnion')
+	);
+	const typeConstraint$parenthesized: Overlay.Routes<Builders>['typeConstraint$parenthesized'] =
+		K.typeConstraint$parenthesized(F.buildTypeConstraint, $at('buildParenthesizedType'));
+	const typeConstraint: Overlay.Routes<Builders>['typeConstraint'] = Object.freeze(
+		Object.assign(delegate($at('buildTypeConstraint')), {
+			union: typeConstraint$union,
+			simple: Object.freeze({} as const),
+			parenthesized: typeConstraint$parenthesized
+		} as const)
+	);
+	const constSpec: Overlay.Routes<Builders>['constSpec'] = Object.freeze(
+		Object.assign(delegate($at('buildConstSpecExplicit')), {
+			explicit: $at('buildConstSpecExplicit'),
+			implicit: $at('buildConstSpecImplicit')
+		} as const)
+	);
+	const varSpec: Overlay.Routes<Builders>['varSpec'] = Object.freeze(
+		Object.assign(delegate($at('buildVarSpecTyped')), {
+			typed: $at('buildVarSpecTyped'),
+			inferred: $at('buildVarSpecInferred')
+		} as const)
+	);
+	const fieldDeclaration: Overlay.Routes<Builders>['fieldDeclaration'] = Object.freeze(
+		Object.assign(delegate($at('buildFieldDeclarationNamed')), {
+			named: $at('buildFieldDeclarationNamed'),
+			embedded: $at('buildFieldDeclarationEmbedded')
+		} as const)
+	);
+	const channelType: Overlay.Routes<Builders>['channelType'] = Object.freeze(
+		Object.assign(delegate($at('buildChannelTypeBidirectional')), {
+			bidirectional: $at('buildChannelTypeBidirectional'),
+			sendOnly: $at('buildChannelTypeSendOnly'),
+			receiveOnly: $at('buildChannelTypeReceiveOnly')
+		} as const)
+	);
+	const assignmentStatement: Overlay.Routes<Builders>['assignmentStatement'] = Object.freeze(
+		Object.assign(delegate($at('buildAssignmentStatementPlain')), {
+			plain: $at('buildAssignmentStatementPlain'),
+			compound: $at('buildAssignmentStatementCompound')
+		} as const)
+	);
+	const forStatement: Overlay.Routes<Builders>['forStatement'] = Object.freeze(
+		Object.assign(delegate($at('buildForStatementBare')), {
+			condition: $at('buildForStatementCondition'),
+			clause: $at('buildForStatementClause'),
+			range: $at('buildForStatementRange'),
+			bare: $at('buildForStatementBare')
+		} as const)
+	);
+	const rangeClause: Overlay.Routes<Builders>['rangeClause'] = Object.freeze(
+		Object.assign(delegate($at('buildRangeClauseBare')), {
+			bare: $at('buildRangeClauseBare'),
+			assign: $at('buildRangeClauseAssign'),
+			define: $at('buildRangeClauseDefine')
+		} as const)
+	);
+	const callExpression: Overlay.Routes<Builders>['callExpression'] = Object.freeze(
+		Object.assign(delegate($at('buildCallExpressionCall')), {
+			allocation: $at('buildCallExpressionAllocation'),
+			call: $at('buildCallExpressionCall')
+		} as const)
+	);
+	const sliceExpression: Overlay.Routes<Builders>['sliceExpression'] = Object.freeze(
+		Object.assign(delegate($at('buildSliceExpressionSimple')), {
+			simple: $at('buildSliceExpressionSimple'),
+			full: $at('buildSliceExpressionFull')
+		} as const)
+	);
+	const escapeSequence: Overlay.Routes<Builders>['escapeSequence'] = Object.freeze(
+		Object.assign(delegate(F.buildEscapeSequenceSimple), {
+			simple: F.buildEscapeSequenceSimple,
+			octal: F.buildEscapeSequenceOctal,
+			hex: F.buildEscapeSequenceHex,
+			unicodeFixed: F.buildEscapeSequenceUnicodeFixed,
+			unicodeWide: F.buildEscapeSequenceUnicodeWide
+		} as const)
+	);
+	const intLiteral: Overlay.Routes<Builders>['intLiteral'] = Object.freeze(
+		Object.assign(delegate(F.buildIntLiteralDecimal), {
+			decimal: F.buildIntLiteralDecimal,
+			binary: $at('buildIntLiteralBinary'),
+			octal: $at('buildIntLiteralOctal'),
+			legacyOctal: F.buildIntLiteralLegacyOctal,
+			hex: $at('buildIntLiteralHex')
+		} as const)
+	);
+	const floatLiteral: Overlay.Routes<Builders>['floatLiteral'] = Object.freeze(
+		Object.assign(delegate(floatLiteralPoint), {
+			point: floatLiteralPoint,
+			leadingPoint: floatLiteralLeadingPoint,
+			scientific: $at('buildFloatLiteralScientific'),
+			hex: F.buildFloatLiteralHex
+		} as const)
+	);
+	const imaginaryLiteral: Overlay.Routes<Builders>['imaginaryLiteral'] = Object.freeze(
+		Object.assign(delegate(F.buildImaginaryLiteralDecimal), {
+			decimal: F.buildImaginaryLiteralDecimal,
+			binary: $at('buildImaginaryLiteralBinary'),
+			octal: $at('buildImaginaryLiteralOctal'),
+			hex: $at('buildImaginaryLiteralHex'),
+			floatPoint: F.buildImaginaryLiteralFloatPoint,
+			floatLeadingPoint: F.buildImaginaryLiteralFloatLeadingPoint,
+			floatScientific: F.buildImaginaryLiteralFloatScientific,
+			floatHex: F.buildImaginaryLiteralFloatHex
+		} as const)
+	);
+	const comment: Overlay.Routes<Builders>['comment'] = Object.freeze(
+		Object.assign(delegate(F.buildCommentLine), { line: F.buildCommentLine, block: F.buildCommentBlock } as const)
+	);
+	const runeLiteralEscaped: Overlay.Routes<Builders>['runeLiteralEscaped'] = Object.freeze(
+		Object.assign(delegate($at('buildRuneLiteralEscapedSimple')), {
+			hex: F.buildRuneLiteralEscapedHex,
+			octal: F.buildRuneLiteralEscapedOctal,
+			unicodeFixed: F.buildRuneLiteralEscapedUnicodeFixed,
+			unicodeWide: F.buildRuneLiteralEscapedUnicodeWide,
+			simple: $at('buildRuneLiteralEscapedSimple')
+		} as const)
+	);
 	const simpleStatement: Overlay.Routes<Builders>['simpleStatement'] = Object.freeze({
 		expression: $at('buildExpressionStatement'),
 		send: $at('buildSendStatement'),
 		inc: $at('buildIncStatement'),
 		dec: $at('buildDecStatement'),
-		assignment: $at('buildAssignmentStatement'),
+		assignment: assignmentStatement,
 		shortVar: $at('buildShortVarDeclaration')
 	} as const);
-	const escapeSequence: Overlay.Routes<Builders>['escapeSequence'] = Object.freeze(
-		Object.assign(delegate(F.buildEscapeSequenceArm1), {
-			arm1: F.buildEscapeSequenceArm1,
-			arm2: F.buildEscapeSequenceArm2,
-			arm3: F.buildEscapeSequenceArm3,
-			arm4: F.buildEscapeSequenceArm4,
-			arm5: F.buildEscapeSequenceArm5
-		} as const)
-	);
-	const intLiteral: Overlay.Routes<Builders>['intLiteral'] = Object.freeze(
-		Object.assign(delegate(F.buildIntLiteralArm3), {
-			arm1: F.buildIntLiteralArm1,
-			arm2: F.buildIntLiteralArm2,
-			arm3: F.buildIntLiteralArm3,
-			arm4: F.buildIntLiteralArm4,
-			arm5: F.buildIntLiteralArm5
-		} as const)
-	);
-	const comment: Overlay.Routes<Builders>['comment'] = Object.freeze(
-		Object.assign(delegate(F.buildCommentArm1), { arm1: F.buildCommentArm1, arm2: F.buildCommentArm2 } as const)
-	);
-	const floatLiteralArm4: Overlay.Routes<Builders>['floatLiteralArm4'] = Object.freeze(
-		Object.assign(delegate($at('buildFloatLiteralArm4Arm2')), {
-			arm1: $at('buildFloatLiteralArm4Arm1'),
-			arm2: $at('buildFloatLiteralArm4Arm2'),
-			arm3: $at('buildFloatLiteralArm4Arm3')
-		} as const)
-	);
-	const imaginaryLiteralArm9: Overlay.Routes<Builders>['imaginaryLiteralArm9'] = Object.freeze(
-		Object.assign(delegate(F.buildImaginaryLiteralArm9Arm2), {
-			arm1: F.buildImaginaryLiteralArm9Arm1,
-			arm2: F.buildImaginaryLiteralArm9Arm2,
-			arm3: F.buildImaginaryLiteralArm9Arm3
-		} as const)
-	);
-	const runeLiteralEscaped: Overlay.Routes<Builders>['runeLiteralEscaped'] = Object.freeze(
-		Object.assign(delegate(F.buildRuneLiteralEscapedHexByte), {
-			hexByte: F.buildRuneLiteralEscapedHexByte,
-			octalByte: F.buildRuneLiteralEscapedOctalByte,
-			littleU: F.buildRuneLiteralEscapedLittleU,
-			bigU: F.buildRuneLiteralEscapedBigU,
-			char: $at('buildRuneLiteralEscapedChar')
-		} as const)
-	);
-	const simpleType: Overlay.Routes<Builders>['simpleType'] = Object.freeze({
-		identifier: F.buildIdentifier,
-		generic: $at('buildGenericType'),
-		qualified: $at('buildQualifiedType'),
-		pointer: $at('buildPointerType'),
-		struct: $at('buildStructType'),
-		interface: interfaceType,
-		array: $at('buildArrayType'),
-		slice: $at('buildSliceType'),
-		map: $at('buildMapType'),
-		channel: channelType,
-		function: $at('buildFunctionType'),
-		negated: $at('buildNegatedType')
-	} as const);
-	const floatLiteral: Overlay.Routes<Builders>['floatLiteral'] = Object.freeze(
-		Object.assign(delegate(F.buildFloatLiteralArm2), {
-			arm1: $at('buildFloatLiteralArm1'),
-			arm2: F.buildFloatLiteralArm2,
-			arm3: F.buildFloatLiteralArm3,
-			arm4: floatLiteralArm4
-		} as const)
-	);
-	const imaginaryLiteral: Overlay.Routes<Builders>['imaginaryLiteral'] = Object.freeze(
-		Object.assign(delegate(F.buildImaginaryLiteralArm1), {
-			arm1: F.buildImaginaryLiteralArm1,
-			arm2: F.buildImaginaryLiteralArm2,
-			arm3: F.buildImaginaryLiteralArm3,
-			arm4: F.buildImaginaryLiteralArm4,
-			arm5: F.buildImaginaryLiteralArm5,
-			arm6: F.buildImaginaryLiteralArm6,
-			arm7: F.buildImaginaryLiteralArm7,
-			arm8: F.buildImaginaryLiteralArm8,
-			arm9: imaginaryLiteralArm9
-		} as const)
-	);
 	const runeLiteral: Overlay.Routes<Builders>['runeLiteral'] = Object.freeze(
 		Object.assign(delegate(F.buildRuneLiteralPlain), {
 			plain: F.buildRuneLiteralPlain,
 			escaped: runeLiteralEscaped
 		} as const)
 	);
-	const type: Overlay.Routes<Builders>['type'] = Object.freeze({
-		simple: simpleType,
-		parenthesized: $at('buildParenthesizedType')
-	} as const);
 	return Object.freeze({
-		sourceFile: sourceFile,
+		sourceFile: $at('buildSourceFile'),
 		packageClause: $at('buildPackageClause'),
-		importDeclaration: importDeclaration,
+		importDeclaration: $at('buildImportDeclaration'),
 		importSpec: $at('buildImportSpec'),
 		importSpecList: importSpecList,
-		constDeclaration: constDeclaration,
-		constSpec: constSpec,
-		varDeclaration: varDeclaration,
-		varSpec: varSpec,
+		constDeclaration: $at('buildConstDeclaration'),
+		varDeclaration: $at('buildVarDeclaration'),
 		varSpecList: $at('buildVarSpecList'),
 		functionDeclaration: $at('buildFunctionDeclaration'),
 		methodDeclaration: $at('buildMethodDeclaration'),
@@ -607,7 +402,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		parameterDeclaration: $at('buildParameterDeclaration'),
 		variadicParameterDeclaration: $at('buildVariadicParameterDeclaration'),
 		typeAlias: $at('buildTypeAlias'),
-		typeDeclaration: typeDeclaration,
+		typeDeclaration: $at('buildTypeDeclaration'),
 		typeSpec: $at('buildTypeSpec'),
 		expressionList: $at('buildExpressionList'),
 		parenthesizedType: $at('buildParenthesizedType'),
@@ -620,20 +415,18 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		structType: $at('buildStructType'),
 		negatedType: $at('buildNegatedType'),
 		fieldDeclarationList: fieldDeclarationList,
-		fieldDeclaration: fieldDeclaration,
 		interfaceType: interfaceType,
 		methodElem: $at('buildMethodElem'),
-		typeElem: $at('buildTypeElem'),
+		typeElem: typeElem,
 		mapType: $at('buildMapType'),
 		functionType: $at('buildFunctionType'),
 		block: $at('buildBlock'),
-		statementList: statementList,
+		statementList: $at('buildStatementList'),
 		expressionStatement: $at('buildExpressionStatement'),
 		sendStatement: $at('buildSendStatement'),
 		receiveStatement: receiveStatement,
 		incStatement: $at('buildIncStatement'),
 		decStatement: $at('buildDecStatement'),
-		assignmentStatement: $at('buildAssignmentStatement'),
 		shortVarDeclaration: $at('buildShortVarDeclaration'),
 		labeledStatement: $at('buildLabeledStatement'),
 		emptyLabeledStatement: $at('buildEmptyLabeledStatement'),
@@ -644,9 +437,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		goStatement: $at('buildGoStatement'),
 		deferStatement: $at('buildDeferStatement'),
 		ifStatement: $at('buildIfStatement'),
-		forStatement: forStatement,
 		forClause: $at('buildForClause'),
-		rangeClause: rangeClause,
 		expressionSwitchStatement: $at('buildExpressionSwitchStatement'),
 		expressionCase: $at('buildExpressionCase'),
 		defaultCase: $at('buildDefaultCase'),
@@ -655,13 +446,11 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		selectStatement: $at('buildSelectStatement'),
 		communicationCase: $at('buildCommunicationCase'),
 		parenthesizedExpression: $at('buildParenthesizedExpression'),
-		callExpression: callExpression,
 		variadicArgument: $at('buildVariadicArgument'),
 		specialArgumentList: specialArgumentList,
 		argumentList: $at('buildArgumentList'),
 		selectorExpression: $at('buildSelectorExpression'),
 		indexExpression: $at('buildIndexExpression'),
-		sliceExpression: sliceExpression,
 		typeAssertionExpression: $at('buildTypeAssertionExpression'),
 		typeConversionExpression: $at('buildTypeConversionExpression'),
 		typeInstantiationExpression: typeInstantiationExpression,
@@ -675,41 +464,72 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		qualifiedType: $at('buildQualifiedType'),
 		rawStringLiteral: $at('buildRawStringLiteral'),
 		interpretedStringLiteral: $at('buildInterpretedStringLiteral'),
-		floatLiteralArm1: $at('buildFloatLiteralArm1'),
-		floatLiteralArm4Arm1: $at('buildFloatLiteralArm4Arm1'),
-		floatLiteralArm4Arm2: $at('buildFloatLiteralArm4Arm2'),
-		floatLiteralArm4Arm3: $at('buildFloatLiteralArm4Arm3'),
 		importSpecs: $at('buildImportSpecs'),
 		typeParameterDeclarations: $at('buildTypeParameterDeclarations'),
 		parameterListElements: $at('buildParameterListElements'),
-		typeDeclarationElements: $at('buildTypeDeclarationElements'),
 		typeElems: $at('buildTypeElems'),
 		fieldDeclarations: $at('buildFieldDeclarations'),
 		interfaceElems: $at('buildInterfaceElems'),
-		statements: $at('buildStatements'),
 		argumentListElements: $at('buildArgumentListElements'),
 		types: $at('buildTypes'),
 		literalValueElements: $at('buildLiteralValueElements'),
-		constDeclarationArm: $at('buildConstDeclarationArm'),
-		fieldDeclarationArm: $at('buildFieldDeclarationArm'),
+		constSpecList: $at('buildConstSpecList'),
+		constSpecs: $at('buildConstSpecs'),
+		varSpecs: $at('buildVarSpecs'),
+		typeSpecList: $at('buildTypeSpecList'),
+		typeSpecs: $at('buildTypeSpecs'),
+		assignmentStatementPlain: $at('buildAssignmentStatementPlain'),
+		assignmentStatementCompound: $at('buildAssignmentStatementCompound'),
+		callExpressionAllocation: $at('buildCallExpressionAllocation'),
+		callExpressionCall: $at('buildCallExpressionCall'),
 		channelTypeBidirectional: $at('buildChannelTypeBidirectional'),
 		channelTypeSendOnly: $at('buildChannelTypeSendOnly'),
 		channelTypeReceiveOnly: $at('buildChannelTypeReceiveOnly'),
-		runeLiteralEscapedChar: $at('buildRuneLiteralEscapedChar'),
-		typeConstraint: $at('buildTypeConstraint'),
+		constSpecImplicit: $at('buildConstSpecImplicit'),
+		constSpecExplicit: $at('buildConstSpecExplicit'),
+		fieldDeclarationNamed: $at('buildFieldDeclarationNamed'),
+		fieldDeclarationEmbedded: $at('buildFieldDeclarationEmbedded'),
+		floatLiteralPoint: floatLiteralPoint,
+		floatLiteralLeadingPoint: floatLiteralLeadingPoint,
+		floatLiteralScientific: $at('buildFloatLiteralScientific'),
+		forStatementBare: $at('buildForStatementBare'),
+		forStatementCondition: $at('buildForStatementCondition'),
+		forStatementClause: $at('buildForStatementClause'),
+		forStatementRange: $at('buildForStatementRange'),
+		imaginaryLiteralBinary: $at('buildImaginaryLiteralBinary'),
+		imaginaryLiteralOctal: $at('buildImaginaryLiteralOctal'),
+		imaginaryLiteralHex: $at('buildImaginaryLiteralHex'),
+		intLiteralBinary: $at('buildIntLiteralBinary'),
+		intLiteralOctal: $at('buildIntLiteralOctal'),
+		intLiteralHex: $at('buildIntLiteralHex'),
+		rangeClauseBare: $at('buildRangeClauseBare'),
+		rangeClauseAssign: $at('buildRangeClauseAssign'),
+		rangeClauseDefine: $at('buildRangeClauseDefine'),
+		runeLiteralEscapedSimple: $at('buildRuneLiteralEscapedSimple'),
+		sliceExpressionSimple: $at('buildSliceExpressionSimple'),
+		sliceExpressionFull: $at('buildSliceExpressionFull'),
+		varSpecTyped: $at('buildVarSpecTyped'),
+		varSpecInferred: $at('buildVarSpecInferred'),
+		elidedLiteralValue: $at('buildElidedLiteralValue'),
+		defaultCommunicationCase: $at('buildDefaultCommunicationCase'),
+		typeConstraint: typeConstraint,
+		constSpec: constSpec,
+		varSpec: varSpec,
+		fieldDeclaration: fieldDeclaration,
 		channelType: channelType,
-		simpleStatement: simpleStatement,
+		assignmentStatement: assignmentStatement,
+		forStatement: forStatement,
+		rangeClause: rangeClause,
+		callExpression: callExpression,
+		sliceExpression: sliceExpression,
 		escapeSequence: escapeSequence,
 		intLiteral: intLiteral,
-		comment: comment,
-		floatLiteralArm4: floatLiteralArm4,
-		imaginaryLiteralArm9: imaginaryLiteralArm9,
-		runeLiteralEscaped: runeLiteralEscaped,
-		simpleType: simpleType,
 		floatLiteral: floatLiteral,
 		imaginaryLiteral: imaginaryLiteral,
+		comment: comment,
+		runeLiteralEscaped: runeLiteralEscaped,
+		simpleStatement: simpleStatement,
 		runeLiteral: runeLiteral,
-		type: type,
 		dot: F.buildDot,
 		blankIdentifier: F.buildBlankIdentifier,
 		emptyStatement: F.buildEmptyStatement,
@@ -718,39 +538,48 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		true: F.buildTrue,
 		false: F.buildFalse,
 		iota: F.buildIota,
-		escapeSequenceArm1: F.buildEscapeSequenceArm1,
-		escapeSequenceArm2: F.buildEscapeSequenceArm2,
-		escapeSequenceArm3: F.buildEscapeSequenceArm3,
-		escapeSequenceArm4: F.buildEscapeSequenceArm4,
-		escapeSequenceArm5: F.buildEscapeSequenceArm5,
-		floatLiteralArm3: F.buildFloatLiteralArm3,
-		imaginaryLiteralArm1: F.buildImaginaryLiteralArm1,
-		imaginaryLiteralArm2: F.buildImaginaryLiteralArm2,
-		imaginaryLiteralArm3: F.buildImaginaryLiteralArm3,
-		imaginaryLiteralArm4: F.buildImaginaryLiteralArm4,
-		imaginaryLiteralArm5: F.buildImaginaryLiteralArm5,
-		imaginaryLiteralArm6: F.buildImaginaryLiteralArm6,
-		imaginaryLiteralArm7: F.buildImaginaryLiteralArm7,
-		imaginaryLiteralArm8: F.buildImaginaryLiteralArm8,
-		imaginaryLiteralArm9Arm1: F.buildImaginaryLiteralArm9Arm1,
-		imaginaryLiteralArm9Arm2: F.buildImaginaryLiteralArm9Arm2,
-		imaginaryLiteralArm9Arm3: F.buildImaginaryLiteralArm9Arm3,
-		commentArm1: F.buildCommentArm1,
-		commentArm2: F.buildCommentArm2,
+		defaultCaseLabel: F.buildDefaultCaseLabel,
+		commentLine: F.buildCommentLine,
+		commentBlock: F.buildCommentBlock,
+		escapeSequenceSimple: F.buildEscapeSequenceSimple,
+		escapeSequenceOctal: F.buildEscapeSequenceOctal,
+		escapeSequenceHex: F.buildEscapeSequenceHex,
+		escapeSequenceUnicodeFixed: F.buildEscapeSequenceUnicodeFixed,
+		escapeSequenceUnicodeWide: F.buildEscapeSequenceUnicodeWide,
+		imaginaryLiteralDecimal: F.buildImaginaryLiteralDecimal,
+		imaginaryLiteralFloatPoint: F.buildImaginaryLiteralFloatPoint,
+		imaginaryLiteralFloatLeadingPoint: F.buildImaginaryLiteralFloatLeadingPoint,
+		imaginaryLiteralFloatScientific: F.buildImaginaryLiteralFloatScientific,
+		imaginaryLiteralFloatHex: F.buildImaginaryLiteralFloatHex,
+		intLiteralLegacyOctal: F.buildIntLiteralLegacyOctal,
 		runeLiteralPlain: F.buildRuneLiteralPlain,
-		runeLiteralEscapedHexByte: F.buildRuneLiteralEscapedHexByte,
-		runeLiteralEscapedOctalByte: F.buildRuneLiteralEscapedOctalByte,
-		runeLiteralEscapedLittleU: F.buildRuneLiteralEscapedLittleU,
-		runeLiteralEscapedBigU: F.buildRuneLiteralEscapedBigU,
+		runeLiteralEscapedHex: F.buildRuneLiteralEscapedHex,
+		runeLiteralEscapedOctal: F.buildRuneLiteralEscapedOctal,
+		runeLiteralEscapedUnicodeFixed: F.buildRuneLiteralEscapedUnicodeFixed,
+		runeLiteralEscapedUnicodeWide: F.buildRuneLiteralEscapedUnicodeWide,
 		sourceFileText: F.buildSourceFileText,
 		identifier: F.buildIdentifier,
 		rawStringLiteralContent: F.buildRawStringLiteralContent,
 		interpretedStringLiteralContent: F.buildInterpretedStringLiteralContent,
-		importSpecListArm: F.buildImportSpecListArm,
+		type: Object.freeze({ parenthesized: $at('buildParenthesizedType') } as const),
+		simpleType: Object.freeze({
+			identifier: F.buildIdentifier,
+			generic: $at('buildGenericType'),
+			qualified: $at('buildQualifiedType'),
+			pointer: $at('buildPointerType'),
+			struct: $at('buildStructType'),
+			interface: interfaceType,
+			array: $at('buildArrayType'),
+			slice: $at('buildSliceType'),
+			map: $at('buildMapType'),
+			channel: channelType,
+			function: $at('buildFunctionType'),
+			negated: $at('buildNegatedType')
+		} as const),
 		statement: Object.freeze({
-			const: constDeclaration,
-			type: typeDeclaration,
-			var: varDeclaration,
+			const: $at('buildConstDeclaration'),
+			type: $at('buildTypeDeclaration'),
+			var: $at('buildVarDeclaration'),
 			simple: simpleStatement,
 			return: $at('buildReturnStatement'),
 			go: $at('buildGoStatement'),

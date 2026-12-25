@@ -1,7 +1,27 @@
 {
   "grammar": "go",
   "kinds": {
-    "_pointer_type_field_declaration_arm": {
+    "_parameter_list_elements_without_variadic": {
+      "container": {
+        "slot": "item",
+        "kinds": [
+          "parameter_declaration"
+        ],
+        "terminals": [],
+        "list": true
+      }
+    },
+    "_parameter_list_without_variadic": {
+      "container": {
+        "slot": "elements",
+        "kinds": [
+          "_parameter_list_elements_without_variadic"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "_pointer_type_field_declaration_embedded": {
       "vocab": "type.expression.reference",
       "read": [
         {
@@ -19,12 +39,45 @@
           "slot": "type",
           "path": [
             {
-              "owner": "_pointer_type_field_declaration_arm",
+              "owner": "_pointer_type_field_declaration_embedded",
               "slot": "type"
             }
           ]
         }
       ]
+    },
+    "_result_type_parameter": {
+      "vocab": "declaration.parameter",
+      "read": [
+        {
+          "vocab": "declaration.parameter",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "type",
+          "route": "slot",
+          "slot": "type",
+          "path": [
+            {
+              "owner": "_result_type_parameter",
+              "slot": "type"
+            }
+          ]
+        }
+      ],
+      "container": {
+        "slot": "type",
+        "kinds": [
+          "_simple_type"
+        ],
+        "terminals": [],
+        "list": false
+      }
     },
     "argument_list": {
       "container": {
@@ -83,8 +136,8 @@
         }
       ]
     },
-    "assignment_statement": {
-      "vocab": "expression.assignment",
+    "assignment_statement_compound": {
+      "vocab": "expression.assignment.compound",
       "read": [
         {
           "vocab": "expression.assignment.compound.add",
@@ -105,7 +158,7 @@
                 "op": "eq",
                 "text": "+=",
                 "slots": {
-                  "184": 1
+                  "263": 1
                 }
               }
             }
@@ -130,7 +183,7 @@
                 "op": "eq",
                 "text": "-=",
                 "slots": {
-                  "184": 1
+                  "263": 1
                 }
               }
             }
@@ -155,7 +208,7 @@
                 "op": "eq",
                 "text": "*=",
                 "slots": {
-                  "184": 1
+                  "263": 1
                 }
               }
             }
@@ -180,7 +233,7 @@
                 "op": "eq",
                 "text": "/=",
                 "slots": {
-                  "184": 1
+                  "263": 1
                 }
               }
             }
@@ -205,7 +258,7 @@
                 "op": "eq",
                 "text": "%=",
                 "slots": {
-                  "184": 1
+                  "263": 1
                 }
               }
             }
@@ -230,7 +283,32 @@
                 "op": "eq",
                 "text": "&=",
                 "slots": {
-                  "184": 1
+                  "263": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.assignment.compound.bitwise_and_not",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "&^="
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "&^=",
+                "slots": {
+                  "263": 1
                 }
               }
             }
@@ -255,7 +333,7 @@
                 "op": "eq",
                 "text": "|=",
                 "slots": {
-                  "184": 1
+                  "263": 1
                 }
               }
             }
@@ -280,7 +358,7 @@
                 "op": "eq",
                 "text": "^=",
                 "slots": {
-                  "184": 1
+                  "263": 1
                 }
               }
             }
@@ -305,7 +383,7 @@
                 "op": "eq",
                 "text": "<<=",
                 "slots": {
-                  "184": 1
+                  "263": 1
                 }
               }
             }
@@ -330,12 +408,41 @@
                 "op": "eq",
                 "text": ">>=",
                 "slots": {
-                  "184": 1
+                  "263": 1
                 }
               }
             }
           ]
+        }
+      ],
+      "slots": [
+        {
+          "name": "left",
+          "route": "slot",
+          "slot": "left",
+          "path": [
+            {
+              "owner": "assignment_statement_compound",
+              "slot": "left"
+            }
+          ]
         },
+        {
+          "name": "right",
+          "route": "slot",
+          "slot": "right",
+          "path": [
+            {
+              "owner": "assignment_statement_compound",
+              "slot": "right"
+            }
+          ]
+        }
+      ]
+    },
+    "assignment_statement_plain": {
+      "vocab": "expression.assignment",
+      "read": [
         {
           "vocab": "expression.assignment",
           "toplevel": true,
@@ -346,34 +453,23 @@
       ],
       "slots": [
         {
-          "name": "left",
+          "name": "targets",
           "route": "slot",
           "slot": "left",
           "path": [
             {
-              "owner": "assignment_statement",
+              "owner": "assignment_statement_plain",
               "slot": "left"
             }
           ]
         },
         {
-          "name": "operator",
-          "route": "slot",
-          "slot": "operator",
-          "path": [
-            {
-              "owner": "assignment_statement",
-              "slot": "operator"
-            }
-          ]
-        },
-        {
-          "name": "right",
+          "name": "values",
           "route": "slot",
           "slot": "right",
           "path": [
             {
-              "owner": "assignment_statement",
+              "owner": "assignment_statement_plain",
               "slot": "right"
             }
           ]
@@ -389,356 +485,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "expression.binary.arithmetic.add",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "+"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "+",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.arithmetic.subtract",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "-"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "-",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.arithmetic.multiply",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "*"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "*",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.arithmetic.divide",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "/"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "/",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.arithmetic.modulo",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "%"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "%",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.comparison.equal",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "=="
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "==",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.comparison.not_equal",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "!="
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "!=",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.comparison.less",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "<"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "<",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.comparison.greater",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": ">"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": ">",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.comparison.less_equal",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "<="
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "<=",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.comparison.greater_equal",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": ">="
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": ">=",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.bitwise.and",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "&"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "&",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.bitwise.or",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "|"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "|",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "expression.binary.bitwise.xor",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "^"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "^",
-                "slots": {
-                  "225": 1
-                }
-              }
-            }
-          ]
         },
         {
           "vocab": "expression.binary.shift.left",
@@ -759,7 +505,7 @@
                 "op": "eq",
                 "text": "<<",
                 "slots": {
-                  "225": 1
+                  "236": 1
                 }
               }
             }
@@ -784,7 +530,382 @@
                 "op": "eq",
                 "text": ">>",
                 "slots": {
-                  "225": 1
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.arithmetic.add",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "+"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "+",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.arithmetic.subtract",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "-"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "-",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.arithmetic.multiply",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "*"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "*",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.arithmetic.divide",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "/"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "/",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.arithmetic.modulo",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "%"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "%",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.comparison.equal",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "=="
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "==",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.comparison.not_equal",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "!="
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "!=",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.comparison.less",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "<"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "<",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.comparison.greater",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": ">"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": ">",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.comparison.less_equal",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "<="
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "<=",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.comparison.greater_equal",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": ">="
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": ">=",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.bitwise.and",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "&"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "&",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.bitwise.and_not",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "&^"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "&^",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.bitwise.or",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "|"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "|",
+                "slots": {
+                  "236": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.binary.bitwise.xor",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "^"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "^",
+                "slots": {
+                  "236": 1
                 }
               }
             }
@@ -809,7 +930,7 @@
                 "op": "eq",
                 "text": "&&",
                 "slots": {
-                  "225": 1
+                  "236": 1
                 }
               }
             }
@@ -834,16 +955,43 @@
                 "op": "eq",
                 "text": "||",
                 "slots": {
-                  "225": 1
+                  "236": 1
                 }
               }
             }
           ]
         }
       ],
+      "covered": [
+        {
+          "path": "expression.binary",
+          "cases": 19,
+          "refinements": [
+            "expression.binary.arithmetic.add",
+            "expression.binary.arithmetic.divide",
+            "expression.binary.arithmetic.modulo",
+            "expression.binary.arithmetic.multiply",
+            "expression.binary.arithmetic.subtract",
+            "expression.binary.bitwise.and",
+            "expression.binary.bitwise.and_not",
+            "expression.binary.bitwise.or",
+            "expression.binary.bitwise.xor",
+            "expression.binary.comparison.equal",
+            "expression.binary.comparison.greater",
+            "expression.binary.comparison.greater_equal",
+            "expression.binary.comparison.less",
+            "expression.binary.comparison.less_equal",
+            "expression.binary.comparison.not_equal",
+            "expression.binary.logical.and",
+            "expression.binary.logical.or",
+            "expression.binary.shift.left",
+            "expression.binary.shift.right"
+          ]
+        }
+      ],
       "slots": [
         {
-          "name": "left",
+          "name": "operand",
           "route": "slot",
           "slot": "left",
           "path": [
@@ -854,7 +1002,7 @@
           ]
         },
         {
-          "name": "right",
+          "name": "count",
           "route": "slot",
           "slot": "right",
           "path": [
@@ -872,17 +1020,6 @@
             {
               "owner": "binary_expression",
               "slot": "left"
-            }
-          ]
-        },
-        {
-          "name": "operator",
-          "route": "slot",
-          "slot": "operator",
-          "path": [
-            {
-              "owner": "binary_expression",
-              "slot": "operator"
             }
           ]
         },
@@ -925,7 +1062,7 @@
       ],
       "slots": [
         {
-          "name": "statementList",
+          "name": "statements",
           "route": "slot",
           "slot": "statement_list",
           "path": [
@@ -944,6 +1081,26 @@
         "terminals": [],
         "list": false
       }
+    },
+    "bool_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.boolean",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
     },
     "break_statement": {
       "vocab": "statement.break",
@@ -978,7 +1135,7 @@
         "list": false
       }
     },
-    "call_expression": {
+    "call_expression_allocation": {
       "vocab": "expression.call",
       "read": [
         {
@@ -987,7 +1144,95 @@
           "within": [],
           "pins": [],
           "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "callee",
+          "route": "slot",
+          "slot": "callee",
+          "path": [
+            {
+              "owner": "call_expression_allocation",
+              "slot": "callee"
+            }
+          ]
         },
+        {
+          "name": "arguments",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "special_argument_list_group",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "arguments",
+              "kind": "special_argument_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "special_argument_list_group",
+          "slot": "type",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "call_expression_allocation",
+              "slot": "arguments"
+            },
+            {
+              "owner": "special_argument_list",
+              "slot": "special_argument_list_group"
+            },
+            {
+              "owner": "special_argument_list_group",
+              "slot": "type"
+            }
+          ]
+        },
+        {
+          "name": "arguments",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "special_argument_list_group",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "arguments",
+              "kind": "special_argument_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "special_argument_list_group",
+          "slot": "sizes",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "call_expression_allocation",
+              "slot": "arguments"
+            },
+            {
+              "owner": "special_argument_list",
+              "slot": "special_argument_list_group"
+            },
+            {
+              "owner": "special_argument_list_group",
+              "slot": "sizes"
+            }
+          ]
+        }
+      ]
+    },
+    "call_expression_call": {
+      "vocab": "expression.call",
+      "read": [
         {
           "vocab": "expression.call.member",
           "toplevel": true,
@@ -1000,114 +1245,109 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  247
+                  224
                 ],
                 "slots": {
-                  "209": 0
+                  "265": 0
                 }
               }
-            },
-            {
-              "up": 0,
-              "via": [
-                {
-                  "slots": {
-                    "209": 0
-                  }
-                }
-              ],
-              "plan": {
-                "op": "is",
-                "types": [
-                  213
-                ],
-                "slots": {
-                  "247": 0
-                }
-              }
-            }
-          ]
-        }
-      ],
-      "slots": [
-        {
-          "name": "content",
-          "route": "slot",
-          "slot": "content",
-          "except": [
-            "call_expression_arm2"
-          ],
-          "path": [
-            {
-              "owner": "call_expression",
-              "slot": "content"
             }
           ]
         },
         {
+          "vocab": "expression.call",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
           "name": "callee",
-          "route": "nested",
-          "via": [
-            {
-              "field": null,
-              "kind": "call_expression_arm2",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "call_expression_arm2",
-          "slot": "function",
-          "multiple": false,
+          "route": "slot",
+          "slot": "callee",
           "path": [
             {
-              "owner": "call_expression",
-              "slot": "content"
-            },
-            {
-              "owner": "call_expression_arm2",
-              "slot": "function"
+              "owner": "call_expression_call",
+              "slot": "callee"
             }
           ]
         },
         {
           "name": "typeArguments",
+          "route": "slot",
+          "slot": "type_arguments",
+          "path": [
+            {
+              "owner": "call_expression_call",
+              "slot": "type_arguments"
+            }
+          ]
+        },
+        {
+          "name": "arguments",
           "route": "nested",
           "via": [
             {
               "field": null,
-              "kind": "call_expression_arm2",
+              "kind": "argument_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "arguments",
+              "kind": "argument_list",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "call_expression_arm2",
-          "slot": "type_arguments",
+          "parent": "argument_list_elements",
+          "slot": "item",
           "multiple": false,
           "path": [
             {
-              "owner": "call_expression",
-              "slot": "content"
+              "owner": "call_expression_call",
+              "slot": "arguments"
             },
             {
-              "owner": "call_expression_arm2",
-              "slot": "type_arguments"
+              "owner": "argument_list",
+              "slot": "elements"
+            },
+            {
+              "owner": "argument_list_elements",
+              "slot": "item"
+            }
+          ]
+        }
+      ]
+    },
+    "channel_type_bidirectional": {
+      "vocab": "type.channel",
+      "read": [
+        {
+          "vocab": "type.channel",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "element",
+          "route": "slot",
+          "slot": "element",
+          "path": [
+            {
+              "owner": "channel_type_bidirectional",
+              "slot": "element"
             }
           ]
         }
       ],
       "container": {
-        "slot": "content",
-        "kinds": [
-          "call_expression_arm1",
-          "call_expression_arm2"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
-    "channel_type_bidirectional": {
-      "container": {
-        "slot": "value",
+        "slot": "element",
         "kinds": [
           "_type"
         ],
@@ -1116,8 +1356,31 @@
       }
     },
     "channel_type_receive_only": {
+      "vocab": "type.channel.receive_only",
+      "read": [
+        {
+          "vocab": "type.channel.receive_only",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "element",
+          "route": "slot",
+          "slot": "element",
+          "path": [
+            {
+              "owner": "channel_type_receive_only",
+              "slot": "element"
+            }
+          ]
+        }
+      ],
       "container": {
-        "slot": "value",
+        "slot": "element",
         "kinds": [
           "_type"
         ],
@@ -1126,8 +1389,31 @@
       }
     },
     "channel_type_send_only": {
+      "vocab": "type.channel.send_only",
+      "read": [
+        {
+          "vocab": "type.channel.send_only",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "element",
+          "route": "slot",
+          "slot": "element",
+          "path": [
+            {
+              "owner": "channel_type_send_only",
+              "slot": "element"
+            }
+          ]
+        }
+      ],
       "container": {
-        "slot": "value",
+        "slot": "element",
         "kinds": [
           "_type"
         ],
@@ -1135,7 +1421,20 @@
         "list": false
       }
     },
-    "comment_arm1": {
+    "comment_block": {
+      "vocab": "comment.block",
+      "read": [
+        {
+          "vocab": "comment.block",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "comment_line": {
       "vocab": "comment.line",
       "read": [
         {
@@ -1148,18 +1447,41 @@
       ],
       "slots": []
     },
-    "comment_arm2": {
-      "vocab": "comment.block",
+    "communication_case": {
+      "vocab": "clause.case.select",
       "read": [
         {
-          "vocab": "comment.block",
+          "vocab": "clause.case.select",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         }
       ],
-      "slots": []
+      "slots": [
+        {
+          "name": "communication",
+          "route": "slot",
+          "slot": "communication",
+          "path": [
+            {
+              "owner": "communication_case",
+              "slot": "communication"
+            }
+          ]
+        },
+        {
+          "name": "statements",
+          "route": "slot",
+          "slot": "statement_list",
+          "path": [
+            {
+              "owner": "communication_case",
+              "slot": "statement_list"
+            }
+          ]
+        }
+      ]
     },
     "composite_literal": {
       "vocab": "expression.collection",
@@ -1176,10 +1498,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  171
+                  182
                 ],
                 "slots": {
-                  "219": 0
+                  "230": 0
                 }
               }
             }
@@ -1197,10 +1519,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  163
+                  174
                 ],
                 "slots": {
-                  "219": 0
+                  "230": 0
                 }
               }
             }
@@ -1218,10 +1540,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  161
+                  172
                 ],
                 "slots": {
-                  "219": 0
+                  "230": 0
                 }
               }
             }
@@ -1239,10 +1561,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  162
+                  173
                 ],
                 "slots": {
-                  "219": 0
+                  "230": 0
                 }
               }
             }
@@ -1263,7 +1585,7 @@
                   1
                 ],
                 "slots": {
-                  "219": 0
+                  "230": 0
                 }
               }
             }
@@ -1281,10 +1603,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  226
+                  237
                 ],
                 "slots": {
-                  "219": 0
+                  "230": 0
                 }
               }
             }
@@ -1302,10 +1624,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  158
+                  169
                 ],
                 "slots": {
-                  "219": 0
+                  "230": 0
                 }
               }
             }
@@ -1323,10 +1645,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  164
+                  175
                 ],
                 "slots": {
-                  "219": 0
+                  "230": 0
                 }
               }
             }
@@ -1346,40 +1668,158 @@
           ]
         },
         {
-          "name": "body",
-          "route": "slot",
-          "slot": "body",
+          "name": "fields",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "literal_value_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "literal_value",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "literal_value_elements",
+          "slot": "item",
+          "multiple": true,
           "path": [
             {
               "owner": "composite_literal",
               "slot": "body"
+            },
+            {
+              "owner": "literal_value",
+              "slot": "elements"
+            },
+            {
+              "owner": "literal_value_elements",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "elements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "literal_value_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "literal_value",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "literal_value_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "composite_literal",
+              "slot": "body"
+            },
+            {
+              "owner": "literal_value",
+              "slot": "elements"
+            },
+            {
+              "owner": "literal_value_elements",
+              "slot": "item"
             }
           ]
         }
       ]
     },
     "const_declaration": {
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "const_spec",
-          "const_declaration_arm"
-        ],
-        "terminals": [],
-        "list": false
-      }
+      "vocab": "declaration.constant",
+      "read": [
+        {
+          "vocab": "declaration.constant",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "declarators",
+          "route": "slot",
+          "slot": "declarators",
+          "except": [
+            "const_spec_list",
+            "const_spec"
+          ],
+          "path": [
+            {
+              "owner": "const_declaration",
+              "slot": "declarators"
+            }
+          ]
+        },
+        {
+          "name": "declarators",
+          "route": "slot",
+          "slot": "declarators",
+          "except": [
+            "const_spec_list",
+            "const_spec_explicit",
+            "const_spec_implicit"
+          ],
+          "path": [
+            {
+              "owner": "const_declaration",
+              "slot": "declarators"
+            }
+          ]
+        },
+        {
+          "name": "declarators",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "const_specs",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "declarators",
+              "kind": "const_spec_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "const_specs",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "const_declaration",
+              "slot": "declarators"
+            },
+            {
+              "owner": "const_spec_list",
+              "slot": "const_specs"
+            },
+            {
+              "owner": "const_specs",
+              "slot": "item"
+            }
+          ]
+        }
+      ]
     },
-    "const_declaration_arm": {
-      "container": {
-        "slot": "const_spec",
-        "kinds": [
-          "const_spec"
-        ],
-        "terminals": [],
-        "list": true
-      }
-    },
-    "const_spec": {
+    "const_spec_explicit": {
       "vocab": "declaration.constant",
       "read": [
         {
@@ -1395,7 +1835,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "141": 0
+                  "270": 0
                 }
               }
             }
@@ -1414,7 +1854,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "141": 0
+                  "270": 0
                 }
               }
             }
@@ -1435,23 +1875,128 @@
           "slot": "name",
           "path": [
             {
-              "owner": "const_spec",
+              "owner": "const_spec_explicit",
               "slot": "name"
             }
           ]
         },
         {
-          "name": "constSpecGroup",
-          "route": "slot",
-          "slot": "const_spec_group",
+          "name": "values",
+          "route": "nested",
+          "via": [
+            {
+              "field": "value",
+              "kind": "expression_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "expression_list",
+          "slot": "expression",
+          "multiple": false,
           "path": [
             {
-              "owner": "const_spec",
-              "slot": "const_spec_group"
+              "owner": "const_spec_explicit",
+              "slot": "value"
+            },
+            {
+              "owner": "expression_list",
+              "slot": "expression"
             }
           ]
         }
       ]
+    },
+    "const_spec_implicit": {
+      "vocab": "declaration.constant",
+      "read": [
+        {
+          "vocab": "declaration.constant.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[A-Z]",
+                "slots": {
+                  "269": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.constant.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[a-z_]",
+                "slots": {
+                  "269": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.constant",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "names",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "const_spec_implicit",
+              "slot": "name"
+            }
+          ]
+        }
+      ],
+      "container": {
+        "slot": "name",
+        "kinds": [
+          "identifier"
+        ],
+        "terminals": [],
+        "list": true
+      }
+    },
+    "const_spec_list": {
+      "container": {
+        "slot": "const_specs",
+        "kinds": [
+          "const_specs"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "const_specs": {
+      "container": {
+        "slot": "item",
+        "kinds": [
+          "const_spec"
+        ],
+        "terminals": [],
+        "list": true
+      }
     },
     "continue_statement": {
       "vocab": "statement.continue",
@@ -1499,19 +2044,19 @@
       ],
       "slots": [
         {
-          "name": "expression",
+          "name": "argument",
           "route": "slot",
-          "slot": "expression",
+          "slot": "argument",
           "path": [
             {
               "owner": "dec_statement",
-              "slot": "expression"
+              "slot": "argument"
             }
           ]
         }
       ],
       "container": {
-        "slot": "expression",
+        "slot": "argument",
         "kinds": [
           "_expression"
         ],
@@ -1532,12 +2077,65 @@
       ],
       "slots": [
         {
-          "name": "statementList",
+          "name": "statements",
           "route": "slot",
           "slot": "statement_list",
           "path": [
             {
               "owner": "default_case",
+              "slot": "statement_list"
+            }
+          ]
+        },
+        {
+          "name": "labels",
+          "route": "kind",
+          "kind": "default_case_label",
+          "path": null,
+          "spelled": true
+        }
+      ],
+      "container": {
+        "slot": "statement_list",
+        "kinds": [
+          "statement_list"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "default_case_label": {
+      "vocab": "clause.case.label.default",
+      "read": [
+        {
+          "vocab": "clause.case.label.default",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "default_communication_case": {
+      "vocab": "clause.case.select",
+      "read": [
+        {
+          "vocab": "clause.case.select",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "statements",
+          "route": "slot",
+          "slot": "statement_list",
+          "path": [
+            {
+              "owner": "default_communication_case",
               "slot": "statement_list"
             }
           ]
@@ -1553,8 +2151,31 @@
       }
     },
     "defer_statement": {
+      "vocab": "statement.defer",
+      "read": [
+        {
+          "vocab": "statement.defer",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "call",
+          "route": "slot",
+          "slot": "call",
+          "path": [
+            {
+              "owner": "defer_statement",
+              "slot": "call"
+            }
+          ]
+        }
+      ],
       "container": {
-        "slot": "expression",
+        "slot": "call",
         "kinds": [
           "_expression"
         ],
@@ -1562,7 +2183,77 @@
         "list": false
       }
     },
+    "elided_literal_value": {
+      "vocab": "expression.collection.elided",
+      "read": [
+        {
+          "vocab": "expression.collection.elided",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "elements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "literal_value_elements",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "literal_value_elements",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "elided_literal_value",
+              "slot": "elements"
+            },
+            {
+              "owner": "literal_value_elements",
+              "slot": "item"
+            }
+          ]
+        }
+      ],
+      "container": {
+        "slot": "elements",
+        "kinds": [
+          "literal_value_elements"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
     "empty_labeled_statement": {
+      "vocab": "statement.labeled",
+      "read": [
+        {
+          "vocab": "statement.labeled",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "label",
+          "route": "slot",
+          "slot": "label",
+          "path": [
+            {
+              "owner": "empty_labeled_statement",
+              "slot": "label"
+            }
+          ]
+        }
+      ],
       "container": {
         "slot": "label",
         "kinds": [
@@ -1585,7 +2276,7 @@
       ],
       "slots": []
     },
-    "escape_sequence_arm1": {
+    "escape_sequence_hex": {
       "vocab": "literal.string.escape",
       "read": [
         {
@@ -1598,7 +2289,7 @@
       ],
       "slots": []
     },
-    "escape_sequence_arm2": {
+    "escape_sequence_octal": {
       "vocab": "literal.string.escape",
       "read": [
         {
@@ -1611,7 +2302,7 @@
       ],
       "slots": []
     },
-    "escape_sequence_arm3": {
+    "escape_sequence_simple": {
       "vocab": "literal.string.escape",
       "read": [
         {
@@ -1624,7 +2315,7 @@
       ],
       "slots": []
     },
-    "escape_sequence_arm4": {
+    "escape_sequence_unicode_fixed": {
       "vocab": "literal.string.escape",
       "read": [
         {
@@ -1637,7 +2328,7 @@
       ],
       "slots": []
     },
-    "escape_sequence_arm5": {
+    "escape_sequence_unicode_wide": {
       "vocab": "literal.string.escape",
       "read": [
         {
@@ -1663,7 +2354,7 @@
       ],
       "slots": [
         {
-          "name": "value",
+          "name": "labels",
           "route": "slot",
           "slot": "value",
           "path": [
@@ -1674,7 +2365,7 @@
           ]
         },
         {
-          "name": "statementList",
+          "name": "statements",
           "route": "slot",
           "slot": "statement_list",
           "path": [
@@ -1741,17 +2432,30 @@
           ]
         },
         {
-          "name": "elements",
+          "name": "cases",
           "route": "slot",
-          "slot": "elements",
+          "slot": "cases",
           "path": [
             {
               "owner": "expression_switch_statement",
-              "slot": "elements"
+              "slot": "cases"
             }
           ]
         }
       ]
+    },
+    "fallthrough_statement": {
+      "vocab": "statement.fallthrough",
+      "read": [
+        {
+          "vocab": "statement.fallthrough",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
     },
     "false": {
       "vocab": "literal.boolean.false",
@@ -1766,7 +2470,53 @@
       ],
       "slots": []
     },
-    "field_declaration": {
+    "field_declaration_embedded": {
+      "vocab": "declaration.member.field",
+      "read": [
+        {
+          "vocab": "declaration.member.field",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "type",
+          "route": "slot",
+          "slot": "type",
+          "path": [
+            {
+              "owner": "field_declaration_embedded",
+              "slot": "type"
+            }
+          ]
+        },
+        {
+          "name": "tag",
+          "route": "slot",
+          "slot": "tag",
+          "path": [
+            {
+              "owner": "field_declaration_embedded",
+              "slot": "tag"
+            }
+          ]
+        }
+      ]
+    },
+    "field_declaration_list": {
+      "container": {
+        "slot": "field_declarations",
+        "kinds": [
+          "field_declarations"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "field_declaration_named": {
       "vocab": "declaration.member.field",
       "read": [
         {
@@ -1782,20 +2532,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "167": 0
-                }
-              }
-            },
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  1
-                ],
-                "slots": {
-                  "167": 0
+                  "272": 0
                 }
               }
             }
@@ -1814,20 +2551,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "167": 0
-                }
-              }
-            },
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  1
-                ],
-                "slots": {
-                  "167": 0
+                  "272": 0
                 }
               }
             }
@@ -1848,7 +2572,7 @@
           "slot": "name",
           "path": [
             {
-              "owner": "field_declaration",
+              "owner": "field_declaration_named",
               "slot": "name"
             }
           ]
@@ -1859,19 +2583,8 @@
           "slot": "type",
           "path": [
             {
-              "owner": "field_declaration",
+              "owner": "field_declaration_named",
               "slot": "type"
-            }
-          ]
-        },
-        {
-          "name": "fieldDeclarationArm",
-          "route": "slot",
-          "slot": "field_declaration_arm",
-          "path": [
-            {
-              "owner": "field_declaration",
-              "slot": "field_declaration_arm"
             }
           ]
         },
@@ -1881,22 +2594,12 @@
           "slot": "tag",
           "path": [
             {
-              "owner": "field_declaration",
+              "owner": "field_declaration_named",
               "slot": "tag"
             }
           ]
         }
       ]
-    },
-    "field_declaration_list": {
-      "container": {
-        "slot": "field_declaration_list_group",
-        "kinds": [
-          "field_declaration_list_group"
-        ],
-        "terminals": [],
-        "list": false
-      }
     },
     "field_declarations": {
       "container": {
@@ -1908,7 +2611,73 @@
         "list": true
       }
     },
-    "float_literal_arm1": {
+    "float32_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.floating.float32",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "float64_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.floating.float64",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "float_literal_hex": {
+      "vocab": "literal.number.float.hex",
+      "read": [
+        {
+          "vocab": "literal.number.float.hex",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "float_literal_leading_point": {
+      "vocab": "literal.number.float.leading_point",
+      "read": [
+        {
+          "vocab": "literal.number.float.leading_point",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "float_literal_point": {
       "vocab": "literal.number.float",
       "read": [
         {
@@ -1921,11 +2690,11 @@
       ],
       "slots": []
     },
-    "float_literal_arm2": {
-      "vocab": "literal.number.float",
+    "float_literal_scientific": {
+      "vocab": "literal.number.float.scientific",
       "read": [
         {
-          "vocab": "literal.number.float",
+          "vocab": "literal.number.float.scientific",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1934,103 +2703,9 @@
       ],
       "slots": []
     },
-    "float_literal_arm3": {
-      "vocab": "literal.number.float",
-      "read": [
-        {
-          "vocab": "literal.number.float",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "float_literal_arm4_arm1": {
-      "vocab": "literal.number.float",
-      "read": [
-        {
-          "vocab": "literal.number.float",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "float_literal_arm4_arm2": {
-      "vocab": "literal.number.float",
-      "read": [
-        {
-          "vocab": "literal.number.float",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "float_literal_arm4_arm3": {
-      "vocab": "literal.number.float",
-      "read": [
-        {
-          "vocab": "literal.number.float",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "for_statement": {
+    "for_statement_bare": {
       "vocab": "statement.loop",
       "read": [
-        {
-          "vocab": "statement.loop.counted",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  197
-                ],
-                "slots": {
-                  "196": 0
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "statement.loop.for_each",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  198
-                ],
-                "slots": {
-                  "196": 0
-                }
-              }
-            }
-          ]
-        },
         {
           "vocab": "statement.loop",
           "toplevel": true,
@@ -2041,24 +2716,465 @@
       ],
       "slots": [
         {
-          "name": "content",
-          "route": "slot",
-          "slot": "content",
+          "name": "statements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "statement_list",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_list",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
-              "owner": "for_statement",
-              "slot": "content"
+              "owner": "for_statement_bare",
+              "slot": "body"
+            },
+            {
+              "owner": "block",
+              "slot": "statement_list"
+            },
+            {
+              "owner": "statement_list",
+              "slot": "item"
+            }
+          ]
+        }
+      ],
+      "container": {
+        "slot": "body",
+        "kinds": [
+          "block"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "for_statement_clause": {
+      "vocab": "statement.loop.counted",
+      "read": [
+        {
+          "vocab": "statement.loop.counted",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "initializer",
+          "route": "nested",
+          "via": [
+            {
+              "field": "clause",
+              "kind": "for_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "for_clause",
+          "slot": "initializer",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_clause",
+              "slot": "clause"
+            },
+            {
+              "owner": "for_clause",
+              "slot": "initializer"
             }
           ]
         },
         {
-          "name": "body",
-          "route": "slot",
-          "slot": "body",
+          "name": "condition",
+          "route": "nested",
+          "via": [
+            {
+              "field": "clause",
+              "kind": "for_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "for_clause",
+          "slot": "condition",
+          "multiple": false,
           "path": [
             {
-              "owner": "for_statement",
+              "owner": "for_statement_clause",
+              "slot": "clause"
+            },
+            {
+              "owner": "for_clause",
+              "slot": "condition"
+            }
+          ]
+        },
+        {
+          "name": "increment",
+          "route": "nested",
+          "via": [
+            {
+              "field": "clause",
+              "kind": "for_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "for_clause",
+          "slot": "update",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_clause",
+              "slot": "clause"
+            },
+            {
+              "owner": "for_clause",
+              "slot": "update"
+            }
+          ]
+        },
+        {
+          "name": "statements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "statement_list",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_list",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_clause",
               "slot": "body"
+            },
+            {
+              "owner": "block",
+              "slot": "statement_list"
+            },
+            {
+              "owner": "statement_list",
+              "slot": "item"
+            }
+          ]
+        }
+      ]
+    },
+    "for_statement_condition": {
+      "vocab": "statement.loop.while",
+      "read": [
+        {
+          "vocab": "statement.loop.while",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "condition",
+          "route": "slot",
+          "slot": "condition",
+          "path": [
+            {
+              "owner": "for_statement_condition",
+              "slot": "condition"
+            }
+          ]
+        },
+        {
+          "name": "statements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "statement_list",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_list",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_condition",
+              "slot": "body"
+            },
+            {
+              "owner": "block",
+              "slot": "statement_list"
+            },
+            {
+              "owner": "statement_list",
+              "slot": "item"
+            }
+          ]
+        }
+      ]
+    },
+    "for_statement_range": {
+      "vocab": "statement.loop.for_each",
+      "read": [
+        {
+          "vocab": "statement.loop.for_each",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "define",
+          "route": "kind",
+          "kind": "range_clause_define",
+          "path": [
+            {
+              "owner": "for_statement_range",
+              "slot": "clause"
+            }
+          ],
+          "modifier": true
+        },
+        {
+          "name": "iterable",
+          "route": "nested",
+          "via": [
+            {
+              "field": "clause",
+              "kind": "range_clause_bare",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "range_clause_bare",
+          "slot": "iterable",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_range",
+              "slot": "clause"
+            },
+            {
+              "owner": "range_clause_bare",
+              "slot": "iterable"
+            }
+          ]
+        },
+        {
+          "name": "key",
+          "route": "nested",
+          "via": [
+            {
+              "field": "clause",
+              "kind": "range_clause_assign",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "range_clause_assign",
+          "slot": "key",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_range",
+              "slot": "clause"
+            },
+            {
+              "owner": "range_clause_assign",
+              "slot": "key"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "route": "nested",
+          "via": [
+            {
+              "field": "clause",
+              "kind": "range_clause_assign",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "range_clause_assign",
+          "slot": "value",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_range",
+              "slot": "clause"
+            },
+            {
+              "owner": "range_clause_assign",
+              "slot": "value"
+            }
+          ]
+        },
+        {
+          "name": "iterable",
+          "route": "nested",
+          "via": [
+            {
+              "field": "clause",
+              "kind": "range_clause_assign",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "range_clause_assign",
+          "slot": "iterable",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_range",
+              "slot": "clause"
+            },
+            {
+              "owner": "range_clause_assign",
+              "slot": "iterable"
+            }
+          ]
+        },
+        {
+          "name": "key",
+          "route": "nested",
+          "via": [
+            {
+              "field": "clause",
+              "kind": "range_clause_define",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "range_clause_define",
+          "slot": "key",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_range",
+              "slot": "clause"
+            },
+            {
+              "owner": "range_clause_define",
+              "slot": "key"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "route": "nested",
+          "via": [
+            {
+              "field": "clause",
+              "kind": "range_clause_define",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "range_clause_define",
+          "slot": "value",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_range",
+              "slot": "clause"
+            },
+            {
+              "owner": "range_clause_define",
+              "slot": "value"
+            }
+          ]
+        },
+        {
+          "name": "iterable",
+          "route": "nested",
+          "via": [
+            {
+              "field": "clause",
+              "kind": "range_clause_define",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "range_clause_define",
+          "slot": "iterable",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_range",
+              "slot": "clause"
+            },
+            {
+              "owner": "range_clause_define",
+              "slot": "iterable"
+            }
+          ]
+        },
+        {
+          "name": "statements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "statement_list",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_list",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement_range",
+              "slot": "body"
+            },
+            {
+              "owner": "block",
+              "slot": "statement_list"
+            },
+            {
+              "owner": "statement_list",
+              "slot": "item"
             }
           ]
         }
@@ -2077,35 +3193,121 @@
       ],
       "slots": [
         {
-          "name": "parameters",
+          "name": "results",
           "route": "slot",
-          "slot": "parameters",
+          "slot": "results",
+          "except": [
+            "_parameter_list_without_variadic"
+          ],
+          "path": [
+            {
+              "owner": "func_literal",
+              "slot": "results"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "func_literal",
               "slot": "parameters"
+            },
+            {
+              "owner": "parameter_list",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameter_list_elements",
+              "slot": "item"
             }
           ]
         },
         {
-          "name": "returnType",
-          "route": "slot",
-          "slot": "return_type",
+          "name": "results",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "results",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "func_literal",
-              "slot": "return_type"
+              "slot": "results"
+            },
+            {
+              "owner": "_parameter_list_without_variadic",
+              "slot": "elements"
+            },
+            {
+              "owner": "_parameter_list_elements_without_variadic",
+              "slot": "item"
             }
           ]
         },
         {
-          "name": "body",
-          "route": "slot",
-          "slot": "body",
+          "name": "statements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "statement_list",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_list",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "func_literal",
               "slot": "body"
+            },
+            {
+              "owner": "block",
+              "slot": "statement_list"
+            },
+            {
+              "owner": "statement_list",
+              "slot": "item"
             }
           ]
         }
@@ -2114,6 +3316,70 @@
     "function_declaration": {
       "vocab": "declaration.function",
       "read": [
+        {
+          "vocab": "declaration.function.signature.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "not",
+                "of": {
+                  "op": "present",
+                  "slots": {
+                    "156": 4
+                  }
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[A-Z]",
+                "slots": {
+                  "156": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.function.signature.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "not",
+                "of": {
+                  "op": "present",
+                  "slots": {
+                    "156": 4
+                  }
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[a-z_]",
+                "slots": {
+                  "156": 0
+                }
+              }
+            }
+          ]
+        },
         {
           "vocab": "declaration.function.public",
           "toplevel": true,
@@ -2127,7 +3393,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "145": 0
+                  "156": 0
                 }
               }
             }
@@ -2146,7 +3412,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "145": 0
+                  "156": 0
                 }
               }
             }
@@ -2173,7 +3439,7 @@
                 "of": {
                   "op": "present",
                   "slots": {
-                    "145": 4
+                    "156": 4
                   }
                 }
               }
@@ -2216,35 +3482,121 @@
           ]
         },
         {
-          "name": "parameters",
+          "name": "results",
           "route": "slot",
-          "slot": "parameters",
+          "slot": "results",
+          "except": [
+            "_parameter_list_without_variadic"
+          ],
+          "path": [
+            {
+              "owner": "function_declaration",
+              "slot": "results"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "function_declaration",
               "slot": "parameters"
+            },
+            {
+              "owner": "parameter_list",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameter_list_elements",
+              "slot": "item"
             }
           ]
         },
         {
-          "name": "returnType",
-          "route": "slot",
-          "slot": "return_type",
+          "name": "results",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "results",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "function_declaration",
-              "slot": "return_type"
+              "slot": "results"
+            },
+            {
+              "owner": "_parameter_list_without_variadic",
+              "slot": "elements"
+            },
+            {
+              "owner": "_parameter_list_elements_without_variadic",
+              "slot": "item"
             }
           ]
         },
         {
-          "name": "body",
-          "route": "slot",
-          "slot": "body",
+          "name": "statements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "statement_list",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_list",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "function_declaration",
               "slot": "body"
+            },
+            {
+              "owner": "block",
+              "slot": "statement_list"
+            },
+            {
+              "owner": "statement_list",
+              "slot": "item"
             }
           ]
         }
@@ -2263,24 +3615,86 @@
       ],
       "slots": [
         {
-          "name": "parameters",
+          "name": "results",
           "route": "slot",
-          "slot": "parameters",
+          "slot": "results",
+          "except": [
+            "_parameter_list_without_variadic"
+          ],
           "path": [
             {
               "owner": "function_type",
-              "slot": "parameters"
+              "slot": "results"
             }
           ]
         },
         {
-          "name": "result",
-          "route": "slot",
-          "slot": "result",
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "function_type",
-              "slot": "result"
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameter_list",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameter_list_elements",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "results",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "results",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "function_type",
+              "slot": "results"
+            },
+            {
+              "owner": "_parameter_list_without_variadic",
+              "slot": "elements"
+            },
+            {
+              "owner": "_parameter_list_elements_without_variadic",
+              "slot": "item"
             }
           ]
         }
@@ -2323,8 +3737,31 @@
       ]
     },
     "go_statement": {
+      "vocab": "statement.go",
+      "read": [
+        {
+          "vocab": "statement.go",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "call",
+          "route": "slot",
+          "slot": "call",
+          "path": [
+            {
+              "owner": "go_statement",
+              "slot": "call"
+            }
+          ]
+        }
+      ],
       "container": {
-        "slot": "expression",
+        "slot": "call",
         "kinds": [
           "_expression"
         ],
@@ -2333,8 +3770,31 @@
       }
     },
     "goto_statement": {
+      "vocab": "statement.goto",
+      "read": [
+        {
+          "vocab": "statement.goto",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "label",
+          "route": "slot",
+          "slot": "label",
+          "path": [
+            {
+              "owner": "goto_statement",
+              "slot": "label"
+            }
+          ]
+        }
+      ],
       "container": {
-        "slot": "identifier",
+        "slot": "label",
         "kinds": [
           "identifier"
         ],
@@ -2390,30 +3850,105 @@
           ]
         },
         {
-          "name": "consequence",
-          "route": "slot",
-          "slot": "consequence",
-          "path": [
-            {
-              "owner": "if_statement",
-              "slot": "consequence"
-            }
-          ]
-        },
-        {
           "name": "alternative",
           "route": "slot",
           "slot": "alternative",
+          "except": [
+            "block"
+          ],
           "path": [
             {
               "owner": "if_statement",
               "slot": "alternative"
             }
           ]
+        },
+        {
+          "name": "statements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "statement_list",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "consequence",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_list",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "if_statement",
+              "slot": "consequence"
+            },
+            {
+              "owner": "block",
+              "slot": "statement_list"
+            },
+            {
+              "owner": "statement_list",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "statement_list",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "alternative",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_list",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "if_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "block",
+              "slot": "statement_list"
+            },
+            {
+              "owner": "statement_list",
+              "slot": "item"
+            }
+          ]
         }
       ]
     },
-    "imaginary_literal_arm1": {
+    "imaginary_literal_binary": {
+      "vocab": "literal.number.integer.imaginary.binary",
+      "read": [
+        {
+          "vocab": "literal.number.integer.imaginary.binary",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "imaginary_literal_decimal": {
       "vocab": "literal.number.integer.imaginary",
       "read": [
         {
@@ -2426,11 +3961,103 @@
       ],
       "slots": []
     },
-    "imaginary_literal_arm2": {
-      "vocab": "literal.number.integer.imaginary",
+    "imaginary_literal_float_hex": {
+      "vocab": "literal.number.float.hex",
       "read": [
         {
-          "vocab": "literal.number.integer.imaginary",
+          "vocab": "literal.number.float.hex",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "imaginary",
+          "route": "presence",
+          "via": [],
+          "token": "i",
+          "path": null,
+          "modifier": true,
+          "spelled": true
+        }
+      ]
+    },
+    "imaginary_literal_float_leading_point": {
+      "vocab": "literal.number.float.leading_point",
+      "read": [
+        {
+          "vocab": "literal.number.float.leading_point",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "imaginary",
+          "route": "presence",
+          "via": [],
+          "token": "i",
+          "path": null,
+          "modifier": true,
+          "spelled": true
+        }
+      ]
+    },
+    "imaginary_literal_float_point": {
+      "vocab": "literal.number.float",
+      "read": [
+        {
+          "vocab": "literal.number.float",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "imaginary",
+          "route": "presence",
+          "via": [],
+          "token": "i",
+          "path": null,
+          "modifier": true,
+          "spelled": true
+        }
+      ]
+    },
+    "imaginary_literal_float_scientific": {
+      "vocab": "literal.number.float.scientific",
+      "read": [
+        {
+          "vocab": "literal.number.float.scientific",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "imaginary",
+          "route": "presence",
+          "via": [],
+          "token": "i",
+          "path": null,
+          "modifier": true,
+          "spelled": true
+        }
+      ]
+    },
+    "imaginary_literal_hex": {
+      "vocab": "literal.number.integer.imaginary.hex",
+      "read": [
+        {
+          "vocab": "literal.number.integer.imaginary.hex",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2439,115 +4066,11 @@
       ],
       "slots": []
     },
-    "imaginary_literal_arm3": {
-      "vocab": "literal.number.integer.imaginary",
+    "imaginary_literal_octal": {
+      "vocab": "literal.number.integer.imaginary.octal",
       "read": [
         {
-          "vocab": "literal.number.integer.imaginary",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "imaginary_literal_arm4": {
-      "vocab": "literal.number.integer.imaginary",
-      "read": [
-        {
-          "vocab": "literal.number.integer.imaginary",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "imaginary_literal_arm5": {
-      "vocab": "literal.number.integer.imaginary",
-      "read": [
-        {
-          "vocab": "literal.number.integer.imaginary",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "imaginary_literal_arm6": {
-      "vocab": "literal.number.integer.imaginary",
-      "read": [
-        {
-          "vocab": "literal.number.integer.imaginary",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "imaginary_literal_arm7": {
-      "vocab": "literal.number.integer.imaginary",
-      "read": [
-        {
-          "vocab": "literal.number.integer.imaginary",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "imaginary_literal_arm8": {
-      "vocab": "literal.number.integer.imaginary",
-      "read": [
-        {
-          "vocab": "literal.number.integer.imaginary",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "imaginary_literal_arm9_arm1": {
-      "vocab": "literal.number.integer.imaginary",
-      "read": [
-        {
-          "vocab": "literal.number.integer.imaginary",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "imaginary_literal_arm9_arm2": {
-      "vocab": "literal.number.integer.imaginary",
-      "read": [
-        {
-          "vocab": "literal.number.integer.imaginary",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "imaginary_literal_arm9_arm3": {
-      "vocab": "literal.number.integer.imaginary",
-      "read": [
-        {
-          "vocab": "literal.number.integer.imaginary",
+          "vocab": "literal.number.integer.imaginary.octal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2557,10 +4080,10 @@
       "slots": []
     },
     "implicit_length_array_type": {
-      "vocab": "type.expression.collection.list",
+      "vocab": "type.expression.collection.list.sized",
       "read": [
         {
-          "vocab": "type.expression.collection.list",
+          "vocab": "type.expression.collection.list.sized",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2602,26 +4125,55 @@
       ],
       "slots": [
         {
-          "name": "content",
+          "name": "names",
           "route": "slot",
-          "slot": "content",
+          "slot": "names",
+          "except": [
+            "import_spec_list"
+          ],
           "path": [
             {
               "owner": "import_declaration",
-              "slot": "content"
+              "slot": "names"
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "import_specs",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "names",
+              "kind": "import_spec_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "import_specs",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "import_declaration",
+              "slot": "names"
+            },
+            {
+              "owner": "import_spec_list",
+              "slot": "import_specs"
+            },
+            {
+              "owner": "import_specs",
+              "slot": "item"
             }
           ]
         }
-      ],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "import_spec",
-          "import_spec_list"
-        ],
-        "terminals": [],
-        "list": false
-      }
+      ]
     },
     "import_spec": {
       "vocab": "declaration.import.namespace",
@@ -2638,10 +4190,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  137
+                  148
                 ],
                 "slots": {
-                  "136": 0
+                  "147": 0
                 }
               }
             }
@@ -2682,9 +4234,9 @@
     },
     "import_spec_list": {
       "container": {
-        "slot": "import_spec_list_group",
+        "slot": "import_specs",
         "kinds": [
-          "import_spec_list_group"
+          "import_specs"
         ],
         "terminals": [],
         "list": false
@@ -2713,19 +4265,19 @@
       ],
       "slots": [
         {
-          "name": "expression",
+          "name": "argument",
           "route": "slot",
-          "slot": "expression",
+          "slot": "argument",
           "path": [
             {
               "owner": "inc_statement",
-              "slot": "expression"
+              "slot": "argument"
             }
           ]
         }
       ],
       "container": {
-        "slot": "expression",
+        "slot": "argument",
         "kinds": [
           "_expression"
         ],
@@ -2746,13 +4298,13 @@
       ],
       "slots": [
         {
-          "name": "operand",
+          "name": "object",
           "route": "slot",
-          "slot": "operand",
+          "slot": "object",
           "path": [
             {
               "owner": "index_expression",
-              "slot": "operand"
+              "slot": "object"
             }
           ]
         },
@@ -2769,7 +4321,107 @@
         }
       ]
     },
-    "int_literal_arm1": {
+    "int16_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral.int16",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "int32_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral.int32",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "int64_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral.int64",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "int8_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral.int8",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "int_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "int_literal_binary": {
       "vocab": "literal.number.integer.binary",
       "read": [
         {
@@ -2778,18 +4430,11 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "literal.number.integer",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": []
     },
-    "int_literal_arm2": {
+    "int_literal_decimal": {
       "vocab": "literal.number.integer",
       "read": [
         {
@@ -2802,40 +4447,7 @@
       ],
       "slots": []
     },
-    "int_literal_arm3": {
-      "vocab": "literal.number.integer",
-      "read": [
-        {
-          "vocab": "literal.number.integer",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "int_literal_arm4": {
-      "vocab": "literal.number.integer.octal",
-      "read": [
-        {
-          "vocab": "literal.number.integer.octal",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "literal.number.integer",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "int_literal_arm5": {
+    "int_literal_hex": {
       "vocab": "literal.number.integer.hex",
       "read": [
         {
@@ -2844,9 +4456,28 @@
           "within": [],
           "pins": [],
           "test": []
-        },
+        }
+      ],
+      "slots": []
+    },
+    "int_literal_legacy_octal": {
+      "vocab": "literal.number.integer.octal.legacy",
+      "read": [
         {
-          "vocab": "literal.number.integer",
+          "vocab": "literal.number.integer.octal.legacy",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "int_literal_octal": {
+      "vocab": "literal.number.integer.octal",
+      "read": [
+        {
+          "vocab": "literal.number.integer.octal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2867,10 +4498,72 @@
       }
     },
     "interface_type": {
+      "vocab": "type.declaration.interface",
+      "read": [
+        {
+          "vocab": "type.declaration.interface",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "extends",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "interface_elems",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "interface_elems",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "interface_type",
+              "slot": "interface_elems"
+            },
+            {
+              "owner": "interface_elems",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "members",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "interface_elems",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "interface_elems",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "interface_type",
+              "slot": "interface_elems"
+            },
+            {
+              "owner": "interface_elems",
+              "slot": "item"
+            }
+          ]
+        }
+      ],
       "container": {
-        "slot": "interface_type_group",
+        "slot": "interface_elems",
         "kinds": [
-          "interface_type_group"
+          "interface_elems"
         ],
         "terminals": [],
         "list": false
@@ -2915,6 +4608,19 @@
       "read": [
         {
           "vocab": "literal.string.text",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "iota": {
+      "vocab": "identifier",
+      "read": [
+        {
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2983,13 +4689,13 @@
           ]
         },
         {
-          "name": "statement",
+          "name": "body",
           "route": "slot",
-          "slot": "statement",
+          "slot": "body",
           "path": [
             {
               "owner": "labeled_statement",
-              "slot": "statement"
+              "slot": "body"
             }
           ]
         }
@@ -3000,7 +4706,7 @@
         "slot": "content",
         "kinds": [
           "_expression",
-          "literal_value"
+          "elided_literal_value"
         ],
         "terminals": [],
         "list": false
@@ -3027,9 +4733,109 @@
         "list": true
       }
     },
+    "map_type": {
+      "vocab": "type.expression.collection.map",
+      "read": [
+        {
+          "vocab": "type.expression.collection.map",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "key",
+          "route": "slot",
+          "slot": "key",
+          "path": [
+            {
+              "owner": "map_type",
+              "slot": "key"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "route": "slot",
+          "slot": "value",
+          "path": [
+            {
+              "owner": "map_type",
+              "slot": "value"
+            }
+          ]
+        }
+      ]
+    },
     "method_declaration": {
       "vocab": "declaration.member.method",
       "read": [
+        {
+          "vocab": "declaration.member.method.signature.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "not",
+                "of": {
+                  "op": "present",
+                  "slots": {
+                    "157": 4
+                  }
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[A-Z]",
+                "slots": {
+                  "157": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.signature.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "not",
+                "of": {
+                  "op": "present",
+                  "slots": {
+                    "157": 4
+                  }
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[a-z_]",
+                "slots": {
+                  "157": 1
+                }
+              }
+            }
+          ]
+        },
         {
           "vocab": "declaration.member.method.public",
           "toplevel": true,
@@ -3043,7 +4849,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "146": 1
+                  "157": 1
                 }
               }
             }
@@ -3062,7 +4868,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "146": 1
+                  "157": 1
                 }
               }
             }
@@ -3074,20 +4880,30 @@
           "within": [],
           "pins": [],
           "test": []
+        },
+        {
+          "vocab": "declaration.member.method.signature",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "not",
+                "of": {
+                  "op": "present",
+                  "slots": {
+                    "157": 4
+                  }
+                }
+              }
+            }
+          ]
         }
       ],
       "slots": [
-        {
-          "name": "receiver",
-          "route": "slot",
-          "slot": "receiver",
-          "path": [
-            {
-              "owner": "method_declaration",
-              "slot": "receiver"
-            }
-          ]
-        },
         {
           "name": "name",
           "route": "slot",
@@ -3100,35 +4916,156 @@
           ]
         },
         {
-          "name": "parameters",
+          "name": "results",
           "route": "slot",
-          "slot": "parameters",
+          "slot": "results",
+          "except": [
+            "_parameter_list_without_variadic"
+          ],
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "results"
+            }
+          ]
+        },
+        {
+          "name": "receiver",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "receiver",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "receiver"
+            },
+            {
+              "owner": "_parameter_list_without_variadic",
+              "slot": "elements"
+            },
+            {
+              "owner": "_parameter_list_elements_without_variadic",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "method_declaration",
               "slot": "parameters"
+            },
+            {
+              "owner": "parameter_list",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameter_list_elements",
+              "slot": "item"
             }
           ]
         },
         {
-          "name": "returnType",
-          "route": "slot",
-          "slot": "return_type",
+          "name": "results",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "results",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "method_declaration",
-              "slot": "return_type"
+              "slot": "results"
+            },
+            {
+              "owner": "_parameter_list_without_variadic",
+              "slot": "elements"
+            },
+            {
+              "owner": "_parameter_list_elements_without_variadic",
+              "slot": "item"
             }
           ]
         },
         {
-          "name": "body",
-          "route": "slot",
-          "slot": "body",
+          "name": "statements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "statement_list",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_list",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "method_declaration",
               "slot": "body"
+            },
+            {
+              "owner": "block",
+              "slot": "statement_list"
+            },
+            {
+              "owner": "statement_list",
+              "slot": "item"
             }
           ]
         }
@@ -3137,6 +5074,44 @@
     "method_elem": {
       "vocab": "declaration.member.method.signature",
       "read": [
+        {
+          "vocab": "declaration.member.method.signature.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[A-Z]",
+                "slots": {
+                  "180": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.signature.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[a-z_]",
+                "slots": {
+                  "180": 0
+                }
+              }
+            }
+          ]
+        },
         {
           "vocab": "declaration.member.method.signature",
           "toplevel": true,
@@ -3158,30 +5133,115 @@
           ]
         },
         {
-          "name": "parameters",
+          "name": "results",
           "route": "slot",
-          "slot": "parameters",
+          "slot": "results",
+          "except": [
+            "_parameter_list_without_variadic"
+          ],
           "path": [
             {
               "owner": "method_elem",
-              "slot": "parameters"
+              "slot": "results"
             }
           ]
         },
         {
-          "name": "returnType",
-          "route": "slot",
-          "slot": "return_type",
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "method_elem",
-              "slot": "return_type"
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameter_list",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameter_list_elements",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "results",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameter_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "results",
+              "kind": "parameter_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameter_list_elements",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "method_elem",
+              "slot": "results"
+            },
+            {
+              "owner": "_parameter_list_without_variadic",
+              "slot": "elements"
+            },
+            {
+              "owner": "_parameter_list_elements_without_variadic",
+              "slot": "item"
             }
           ]
         }
       ]
     },
     "negated_type": {
+      "vocab": "type.expression.unary.underlying",
+      "read": [
+        {
+          "vocab": "type.expression.unary.underlying",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "type",
+          "route": "slot",
+          "slot": "type",
+          "path": [
+            {
+              "owner": "negated_type",
+              "slot": "type"
+            }
+          ]
+        }
+      ],
       "container": {
         "slot": "type",
         "kinds": [
@@ -3206,7 +5266,7 @@
     },
     "package_clause": {
       "container": {
-        "slot": "identifier",
+        "slot": "name",
         "kinds": [
           "identifier"
         ],
@@ -3383,13 +5443,13 @@
       ],
       "slots": [
         {
-          "name": "package",
+          "name": "qualifier",
           "route": "slot",
-          "slot": "package",
+          "slot": "qualifier",
           "path": [
             {
               "owner": "qualified_type",
-              "slot": "package"
+              "slot": "qualifier"
             }
           ]
         },
@@ -3405,6 +5465,16 @@
           ]
         }
       ]
+    },
+    "range_clause_bare": {
+      "container": {
+        "slot": "iterable",
+        "kinds": [
+          "_expression"
+        ],
+        "terminals": [],
+        "list": false
+      }
     },
     "raw_string_literal": {
       "vocab": "literal.string.raw",
@@ -3440,6 +5510,104 @@
       ],
       "slots": []
     },
+    "receive_statement": {
+      "container": {
+        "slot": "content",
+        "kinds": [
+          "receive_statement_assign",
+          "receive_statement_define",
+          "_expression"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "receive_statement_assign": {
+      "vocab": "expression.assignment",
+      "read": [
+        {
+          "vocab": "expression.assignment",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "targets",
+          "route": "slot",
+          "slot": "left",
+          "path": [
+            {
+              "owner": "receive_statement_assign",
+              "slot": "left"
+            }
+          ]
+        },
+        {
+          "name": "values",
+          "route": "slot",
+          "slot": "values",
+          "path": [
+            {
+              "owner": "receive_statement_assign",
+              "slot": "values"
+            }
+          ]
+        }
+      ]
+    },
+    "receive_statement_define": {
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "values",
+          "route": "slot",
+          "slot": "values",
+          "path": [
+            {
+              "owner": "receive_statement_define",
+              "slot": "values"
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "route": "nested",
+          "via": [
+            {
+              "field": "left",
+              "kind": "expression_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "expression_list",
+          "slot": "expression",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "receive_statement_define",
+              "slot": "left"
+            },
+            {
+              "owner": "expression_list",
+              "slot": "expression"
+            }
+          ]
+        }
+      ]
+    },
     "return_statement": {
       "vocab": "statement.return",
       "read": [
@@ -3453,7 +5621,7 @@
       ],
       "slots": [
         {
-          "name": "expressionList",
+          "name": "values",
           "route": "slot",
           "slot": "expression_list",
           "path": [
@@ -3473,7 +5641,27 @@
         "list": false
       }
     },
-    "rune_literal_escaped_big_u": {
+    "rune_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.character",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "rune_literal_escaped_hex": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3491,14 +5679,14 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_escaped_big_u",
+              "owner": "rune_literal_escaped_hex",
               "slot": "content"
             }
           ]
         }
       ]
     },
-    "rune_literal_escaped_char": {
+    "rune_literal_escaped_octal": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3516,14 +5704,14 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_escaped_char",
+              "owner": "rune_literal_escaped_octal",
               "slot": "content"
             }
           ]
         }
       ]
     },
-    "rune_literal_escaped_hex_byte": {
+    "rune_literal_escaped_simple": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3541,14 +5729,14 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_escaped_hex_byte",
+              "owner": "rune_literal_escaped_simple",
               "slot": "content"
             }
           ]
         }
       ]
     },
-    "rune_literal_escaped_little_u": {
+    "rune_literal_escaped_unicode_fixed": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3566,14 +5754,14 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_escaped_little_u",
+              "owner": "rune_literal_escaped_unicode_fixed",
               "slot": "content"
             }
           ]
         }
       ]
     },
-    "rune_literal_escaped_octal_byte": {
+    "rune_literal_escaped_unicode_wide": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3591,7 +5779,7 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_escaped_octal_byte",
+              "owner": "rune_literal_escaped_unicode_wide",
               "slot": "content"
             }
           ]
@@ -3624,11 +5812,34 @@
       ]
     },
     "select_statement": {
+      "vocab": "statement.select",
+      "read": [
+        {
+          "vocab": "statement.select",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "cases",
+          "route": "slot",
+          "slot": "cases",
+          "path": [
+            {
+              "owner": "select_statement",
+              "slot": "cases"
+            }
+          ]
+        }
+      ],
       "container": {
-        "slot": "elements",
+        "slot": "cases",
         "kinds": [
           "communication_case",
-          "default_case"
+          "default_communication_case"
         ],
         "terminals": [],
         "list": true
@@ -3647,24 +5858,60 @@
       ],
       "slots": [
         {
-          "name": "operand",
+          "name": "object",
           "route": "slot",
-          "slot": "operand",
+          "slot": "object",
           "path": [
             {
               "owner": "selector_expression",
-              "slot": "operand"
+              "slot": "object"
             }
           ]
         },
         {
-          "name": "field",
+          "name": "property",
           "route": "slot",
-          "slot": "field",
+          "slot": "property",
           "path": [
             {
               "owner": "selector_expression",
-              "slot": "field"
+              "slot": "property"
+            }
+          ]
+        }
+      ]
+    },
+    "send_statement": {
+      "vocab": "statement.send",
+      "read": [
+        {
+          "vocab": "statement.send",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "channel",
+          "route": "slot",
+          "slot": "channel",
+          "path": [
+            {
+              "owner": "send_statement",
+              "slot": "channel"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "route": "slot",
+          "slot": "value",
+          "path": [
+            {
+              "owner": "send_statement",
+              "slot": "value"
             }
           ]
         }
@@ -3683,18 +5930,7 @@
       ],
       "slots": [
         {
-          "name": "left",
-          "route": "slot",
-          "slot": "left",
-          "path": [
-            {
-              "owner": "short_var_declaration",
-              "slot": "left"
-            }
-          ]
-        },
-        {
-          "name": "right",
+          "name": "values",
           "route": "slot",
           "slot": "right",
           "path": [
@@ -3703,10 +5939,35 @@
               "slot": "right"
             }
           ]
+        },
+        {
+          "name": "names",
+          "route": "nested",
+          "via": [
+            {
+              "field": "left",
+              "kind": "expression_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "expression_list",
+          "slot": "expression",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "short_var_declaration",
+              "slot": "left"
+            },
+            {
+              "owner": "expression_list",
+              "slot": "expression"
+            }
+          ]
         }
       ]
     },
-    "slice_expression": {
+    "slice_expression_full": {
       "vocab": "expression.slice",
       "read": [
         {
@@ -3719,13 +5980,13 @@
       ],
       "slots": [
         {
-          "name": "operand",
+          "name": "object",
           "route": "slot",
-          "slot": "operand",
+          "slot": "object",
           "path": [
             {
-              "owner": "slice_expression",
-              "slot": "operand"
+              "owner": "slice_expression_full",
+              "slot": "object"
             }
           ]
         },
@@ -3735,19 +5996,19 @@
           "slot": "start",
           "path": [
             {
-              "owner": "slice_expression",
+              "owner": "slice_expression_full",
               "slot": "start"
             }
           ]
         },
         {
-          "name": "end",
+          "name": "stop",
           "route": "slot",
-          "slot": "end",
+          "slot": "stop",
           "path": [
             {
-              "owner": "slice_expression",
-              "slot": "end"
+              "owner": "slice_expression_full",
+              "slot": "stop"
             }
           ]
         },
@@ -3757,8 +6018,55 @@
           "slot": "capacity",
           "path": [
             {
-              "owner": "slice_expression",
+              "owner": "slice_expression_full",
               "slot": "capacity"
+            }
+          ]
+        }
+      ]
+    },
+    "slice_expression_simple": {
+      "vocab": "expression.slice",
+      "read": [
+        {
+          "vocab": "expression.slice",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "object",
+          "route": "slot",
+          "slot": "object",
+          "path": [
+            {
+              "owner": "slice_expression_simple",
+              "slot": "object"
+            }
+          ]
+        },
+        {
+          "name": "start",
+          "route": "slot",
+          "slot": "start",
+          "path": [
+            {
+              "owner": "slice_expression_simple",
+              "slot": "start"
+            }
+          ]
+        },
+        {
+          "name": "stop",
+          "route": "slot",
+          "slot": "stop",
+          "path": [
+            {
+              "owner": "slice_expression_simple",
+              "slot": "stop"
             }
           ]
         }
@@ -3810,28 +6118,29 @@
       ],
       "slots": [
         {
-          "name": "elements",
+          "name": "statements",
           "route": "slot",
-          "slot": "elements",
+          "slot": "statements",
           "path": [
             {
               "owner": "source_file",
-              "slot": "elements"
-            }
-          ]
-        },
-        {
-          "name": "topLevelDeclaration",
-          "route": "slot",
-          "slot": "top_level_declaration",
-          "path": [
-            {
-              "owner": "source_file",
-              "slot": "top_level_declaration"
+              "slot": "statements"
             }
           ]
         }
-      ]
+      ],
+      "container": {
+        "slot": "statements",
+        "kinds": [
+          "_statement",
+          "package_clause",
+          "function_declaration",
+          "method_declaration",
+          "import_declaration"
+        ],
+        "terminals": [],
+        "list": true
+      }
     },
     "special_argument_list": {
       "container": {
@@ -3845,24 +6154,34 @@
     },
     "statement_list": {
       "container": {
-        "slot": "content",
-        "kinds": [
-          "statement_list_arm",
-          "empty_labeled_statement"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
-    "statements": {
-      "container": {
         "slot": "item",
         "kinds": [
-          "_statement"
+          "_statement",
+          "empty_labeled_statement"
         ],
         "terminals": [],
         "list": true
       }
+    },
+    "string_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.string",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
     },
     "struct_type": {
       "vocab": "type.expression.collection.object",
@@ -3877,19 +6196,43 @@
       ],
       "slots": [
         {
-          "name": "fieldDeclarationList",
-          "route": "slot",
-          "slot": "field_declaration_list",
+          "name": "members",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "field_declarations",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "members",
+              "kind": "field_declaration_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "field_declarations",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "struct_type",
-              "slot": "field_declaration_list"
+              "slot": "members"
+            },
+            {
+              "owner": "field_declaration_list",
+              "slot": "field_declarations"
+            },
+            {
+              "owner": "field_declarations",
+              "slot": "item"
             }
           ]
         }
       ],
       "container": {
-        "slot": "field_declaration_list",
+        "slot": "members",
         "kinds": [
           "field_declaration_list"
         ],
@@ -3926,7 +6269,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "152": 0
+                  "163": 0
                 }
               }
             }
@@ -3945,7 +6288,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "152": 0
+                  "163": 0
                 }
               }
             }
@@ -3983,13 +6326,13 @@
           ]
         },
         {
-          "name": "type",
+          "name": "value",
           "route": "slot",
-          "slot": "type",
+          "slot": "value",
           "path": [
             {
               "owner": "type_alias",
-              "slot": "type"
+              "slot": "value"
             }
           ]
         }
@@ -4006,10 +6349,10 @@
       }
     },
     "type_assertion_expression": {
-      "vocab": "expression.cast",
+      "vocab": "expression.cast.assertion",
       "read": [
         {
-          "vocab": "expression.cast",
+          "vocab": "expression.cast.assertion",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4018,13 +6361,13 @@
       ],
       "slots": [
         {
-          "name": "operand",
+          "name": "expression",
           "route": "slot",
-          "slot": "operand",
+          "slot": "expression",
           "path": [
             {
               "owner": "type_assertion_expression",
-              "slot": "operand"
+              "slot": "expression"
             }
           ]
         },
@@ -4054,18 +6397,18 @@
       ],
       "slots": [
         {
-          "name": "types",
+          "name": "labels",
           "route": "slot",
-          "slot": "type",
+          "slot": "labels",
           "path": [
             {
               "owner": "type_case",
-              "slot": "type"
+              "slot": "labels"
             }
           ]
         },
         {
-          "name": "statementList",
+          "name": "statements",
           "route": "slot",
           "slot": "statement_list",
           "path": [
@@ -4078,36 +6421,14 @@
       ]
     },
     "type_constraint": {
-      "vocab": "clause.bounds",
-      "read": [
-        {
-          "vocab": "clause.bounds",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "types",
-          "route": "slot",
-          "slot": "type",
-          "path": [
-            {
-              "owner": "type_constraint",
-              "slot": "type"
-            }
-          ]
-        }
-      ],
       "container": {
-        "slot": "type",
+        "slot": "content",
         "kinds": [
+          "type_elem_union",
           "_type"
         ],
         "terminals": [],
-        "list": true
+        "list": false
       }
     },
     "type_conversion_expression": {
@@ -4134,65 +6455,118 @@
           ]
         },
         {
-          "name": "operand",
+          "name": "expression",
           "route": "slot",
-          "slot": "operand",
+          "slot": "expression",
           "path": [
             {
               "owner": "type_conversion_expression",
-              "slot": "operand"
-            }
-          ]
-        },
-        {
-          "name": "trailingComma",
-          "route": "slot",
-          "slot": "trailing_comma",
-          "path": [
-            {
-              "owner": "type_conversion_expression",
-              "slot": "trailing_comma"
+              "slot": "expression"
             }
           ]
         }
       ]
     },
     "type_declaration": {
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "type_spec",
-          "type_alias",
-          "type_declaration_arm"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
-    "type_declaration_arm": {
-      "container": {
-        "slot": "type_declaration_group",
-        "kinds": [
-          "type_declaration_group"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
-    "type_declaration_elements": {
-      "container": {
-        "slot": "item",
-        "kinds": [
-          "type_spec",
-          "type_alias"
-        ],
-        "terminals": [],
-        "list": true
-      }
+      "vocab": "declaration.type.list",
+      "read": [
+        {
+          "vocab": "declaration.type.list",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "declarators",
+          "route": "slot",
+          "slot": "declarators",
+          "except": [
+            "type_spec_list"
+          ],
+          "path": [
+            {
+              "owner": "type_declaration",
+              "slot": "declarators"
+            }
+          ]
+        },
+        {
+          "name": "declarators",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "type_specs",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "declarators",
+              "kind": "type_spec_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "type_specs",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "type_declaration",
+              "slot": "declarators"
+            },
+            {
+              "owner": "type_spec_list",
+              "slot": "type_specs"
+            },
+            {
+              "owner": "type_specs",
+              "slot": "item"
+            }
+          ]
+        }
+      ]
     },
     "type_elem": {
       "container": {
-        "slot": "type",
+        "slot": "content",
+        "kinds": [
+          "type_elem_union",
+          "_type"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "type_elem_union": {
+      "vocab": "type.expression.binary.logical.or",
+      "read": [
+        {
+          "vocab": "type.expression.binary.logical.or",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "types",
+          "route": "slot",
+          "slot": "types",
+          "path": [
+            {
+              "owner": "type_elem_union",
+              "slot": "types"
+            }
+          ]
+        }
+      ],
+      "container": {
+        "slot": "types",
         "kinds": [
           "_type"
         ],
@@ -4223,18 +6597,18 @@
       ],
       "slots": [
         {
-          "name": "type",
+          "name": "function",
           "route": "slot",
-          "slot": "type",
+          "slot": "function",
           "path": [
             {
               "owner": "type_instantiation_expression",
-              "slot": "type"
+              "slot": "function"
             }
           ]
         },
         {
-          "name": "types",
+          "name": "typeArguments",
           "route": "slot",
           "slot": "types",
           "path": [
@@ -4303,7 +6677,7 @@
       }
     },
     "type_spec": {
-      "vocab": "declaration",
+      "vocab": "declaration.type.definition",
       "read": [
         {
           "vocab": "declaration.type.struct.public",
@@ -4318,7 +6692,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "154": 0
+                  "165": 0
                 }
               }
             },
@@ -4328,10 +6702,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  164
+                  175
                 ],
                 "slots": {
-                  "154": 2
+                  "165": 2
                 }
               }
             }
@@ -4350,7 +6724,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "154": 0
+                  "165": 0
                 }
               }
             },
@@ -4360,10 +6734,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  164
+                  175
                 ],
                 "slots": {
-                  "154": 2
+                  "165": 2
                 }
               }
             }
@@ -4381,10 +6755,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  164
+                  175
                 ],
                 "slots": {
-                  "154": 2
+                  "165": 2
                 }
               }
             }
@@ -4402,17 +6776,17 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  168
+                  179
                 ],
                 "slots": {
-                  "154": 2
+                  "165": 2
                 }
               }
             }
           ]
         },
         {
-          "vocab": "declaration",
+          "vocab": "declaration.type.definition",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4443,29 +6817,7 @@
           ]
         },
         {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "type_spec",
-              "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "typeParameters",
-          "route": "slot",
-          "slot": "type_parameters",
-          "path": [
-            {
-              "owner": "type_spec",
-              "slot": "type_parameters"
-            }
-          ]
-        },
-        {
-          "name": "type",
+          "name": "value",
           "route": "slot",
           "slot": "type",
           "path": [
@@ -4474,14 +6826,150 @@
               "slot": "type"
             }
           ]
+        },
+        {
+          "name": "extends",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "interface_elems",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "type",
+              "kind": "interface_type",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "interface_elems",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "type_spec",
+              "slot": "type"
+            },
+            {
+              "owner": "interface_type",
+              "slot": "interface_elems"
+            },
+            {
+              "owner": "interface_elems",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "members",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "interface_elems",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "type",
+              "kind": "interface_type",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "interface_elems",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "type_spec",
+              "slot": "type"
+            },
+            {
+              "owner": "interface_type",
+              "slot": "interface_elems"
+            },
+            {
+              "owner": "interface_elems",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "fields",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "field_declarations",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "members",
+              "kind": "field_declaration_list",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "type",
+              "kind": "struct_type",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "field_declarations",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "type_spec",
+              "slot": "type"
+            },
+            {
+              "owner": "struct_type",
+              "slot": "members"
+            },
+            {
+              "owner": "field_declaration_list",
+              "slot": "field_declarations"
+            },
+            {
+              "owner": "field_declarations",
+              "slot": "item"
+            }
+          ]
         }
       ]
     },
+    "type_spec_list": {
+      "container": {
+        "slot": "type_specs",
+        "kinds": [
+          "type_specs"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "type_specs": {
+      "container": {
+        "slot": "item",
+        "kinds": [
+          "type_spec",
+          "type_alias"
+        ],
+        "terminals": [],
+        "list": true
+      }
+    },
     "type_switch_statement": {
-      "vocab": "statement.switch",
+      "vocab": "statement.switch.type",
       "read": [
         {
-          "vocab": "statement.switch",
+          "vocab": "statement.switch.type",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4501,17 +6989,6 @@
           ]
         },
         {
-          "name": "alias",
-          "route": "slot",
-          "slot": "alias",
-          "path": [
-            {
-              "owner": "type_switch_statement",
-              "slot": "alias"
-            }
-          ]
-        },
-        {
           "name": "value",
           "route": "slot",
           "slot": "value",
@@ -4523,13 +7000,38 @@
           ]
         },
         {
-          "name": "elements",
+          "name": "cases",
           "route": "slot",
-          "slot": "elements",
+          "slot": "cases",
           "path": [
             {
               "owner": "type_switch_statement",
-              "slot": "elements"
+              "slot": "cases"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "nested",
+          "via": [
+            {
+              "field": "alias",
+              "kind": "expression_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "expression_list",
+          "slot": "expression",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "type_switch_statement",
+              "slot": "alias"
+            },
+            {
+              "owner": "expression_list",
+              "slot": "expression"
             }
           ]
         }
@@ -4544,6 +7046,126 @@
         "terminals": [],
         "list": true
       }
+    },
+    "uint16_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral.int16",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "uint32_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral.int32",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "uint64_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral.int64",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "uint8_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral.int8",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "uint_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
+    "uintptr_keyword": {
+      "vocab": "type.primitive",
+      "read": [
+        {
+          "vocab": "type.primitive.integral.size",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        },
+        {
+          "vocab": "type.primitive",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
     },
     "unary_expression": {
       "vocab": "expression.unary",
@@ -4574,7 +7196,7 @@
                 "op": "eq",
                 "text": "-",
                 "slots": {
-                  "224": 0
+                  "235": 0
                 }
               }
             }
@@ -4599,7 +7221,7 @@
                 "op": "eq",
                 "text": "+",
                 "slots": {
-                  "224": 0
+                  "235": 0
                 }
               }
             }
@@ -4624,7 +7246,7 @@
                 "op": "eq",
                 "text": "!",
                 "slots": {
-                  "224": 0
+                  "235": 0
                 }
               }
             }
@@ -4649,7 +7271,7 @@
                 "op": "eq",
                 "text": "^",
                 "slots": {
-                  "224": 0
+                  "235": 0
                 }
               }
             }
@@ -4674,7 +7296,7 @@
                 "op": "eq",
                 "text": "*",
                 "slots": {
-                  "224": 0
+                  "235": 0
                 }
               }
             }
@@ -4699,50 +7321,148 @@
                 "op": "eq",
                 "text": "&",
                 "slots": {
-                  "224": 0
+                  "235": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "expression.unary.receive",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "<-"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "<-",
+                "slots": {
+                  "235": 0
                 }
               }
             }
           ]
         }
       ],
+      "covered": [
+        {
+          "path": "expression.unary",
+          "cases": 7,
+          "refinements": [
+            "expression.reference",
+            "expression.unary.bitwise_not",
+            "expression.unary.deref",
+            "expression.unary.negation",
+            "expression.unary.not",
+            "expression.unary.plus",
+            "expression.unary.receive"
+          ]
+        }
+      ],
       "slots": [
         {
-          "name": "operator",
+          "name": "argument",
           "route": "slot",
-          "slot": "operator",
+          "slot": "argument",
           "path": [
             {
               "owner": "unary_expression",
-              "slot": "operator"
-            }
-          ]
-        },
-        {
-          "name": "operand",
-          "route": "slot",
-          "slot": "operand",
-          "path": [
-            {
-              "owner": "unary_expression",
-              "slot": "operand"
+              "slot": "argument"
             }
           ]
         }
       ]
     },
     "var_declaration": {
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "var_spec",
-          "var_spec_list"
-        ],
-        "terminals": [],
-        "list": false
-      }
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "declarators",
+          "route": "slot",
+          "slot": "declarators",
+          "except": [
+            "var_spec_list",
+            "var_spec"
+          ],
+          "path": [
+            {
+              "owner": "var_declaration",
+              "slot": "declarators"
+            }
+          ]
+        },
+        {
+          "name": "declarators",
+          "route": "slot",
+          "slot": "declarators",
+          "except": [
+            "var_spec_list",
+            "var_spec_inferred",
+            "var_spec_typed"
+          ],
+          "path": [
+            {
+              "owner": "var_declaration",
+              "slot": "declarators"
+            }
+          ]
+        },
+        {
+          "name": "declarators",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "var_specs",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "declarators",
+              "kind": "var_spec_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "var_specs",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "var_declaration",
+              "slot": "declarators"
+            },
+            {
+              "owner": "var_spec_list",
+              "slot": "var_specs"
+            },
+            {
+              "owner": "var_specs",
+              "slot": "item"
+            }
+          ]
+        }
+      ]
     },
-    "var_spec": {
+    "var_spec_inferred": {
       "vocab": "declaration.variable",
       "read": [
         {
@@ -4758,7 +7478,7 @@
                 "op": "match",
                 "pattern": "^[A-Z]",
                 "slots": {
-                  "143": 0
+                  "285": 0
                 }
               }
             }
@@ -4777,7 +7497,7 @@
                 "op": "match",
                 "pattern": "^[a-z_]",
                 "slots": {
-                  "143": 0
+                  "285": 0
                 }
               }
             }
@@ -4798,19 +7518,33 @@
           "slot": "name",
           "path": [
             {
-              "owner": "var_spec",
+              "owner": "var_spec_inferred",
               "slot": "name"
             }
           ]
         },
         {
-          "name": "content",
-          "route": "slot",
-          "slot": "content",
+          "name": "values",
+          "route": "nested",
+          "via": [
+            {
+              "field": "value",
+              "kind": "expression_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "expression_list",
+          "slot": "expression",
+          "multiple": false,
           "path": [
             {
-              "owner": "var_spec",
-              "slot": "content"
+              "owner": "var_spec_inferred",
+              "slot": "value"
+            },
+            {
+              "owner": "expression_list",
+              "slot": "expression"
             }
           ]
         }
@@ -4818,7 +7552,116 @@
     },
     "var_spec_list": {
       "container": {
-        "slot": "var_spec",
+        "slot": "var_specs",
+        "kinds": [
+          "var_specs"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "var_spec_typed": {
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.variable.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[A-Z]",
+                "slots": {
+                  "284": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.variable.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^[a-z_]",
+                "slots": {
+                  "284": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "names",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "var_spec_typed",
+              "slot": "name"
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "route": "slot",
+          "slot": "type",
+          "path": [
+            {
+              "owner": "var_spec_typed",
+              "slot": "type"
+            }
+          ]
+        },
+        {
+          "name": "values",
+          "route": "nested",
+          "via": [
+            {
+              "field": "value",
+              "kind": "expression_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "expression_list",
+          "slot": "expression",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "var_spec_typed",
+              "slot": "value"
+            },
+            {
+              "owner": "expression_list",
+              "slot": "expression"
+            }
+          ]
+        }
+      ]
+    },
+    "var_specs": {
+      "container": {
+        "slot": "item",
         "kinds": [
           "var_spec"
         ],
@@ -4906,27 +7749,27 @@
       },
       {
         "depth": 2,
-        "paths": 47,
-        "kinds": 43,
-        "refinements": 9
+        "paths": 55,
+        "kinds": 73,
+        "refinements": 1
       },
       {
         "depth": 3,
-        "paths": 48,
-        "kinds": 45,
-        "refinements": 26
+        "paths": 67,
+        "kinds": 56,
+        "refinements": 35
       },
       {
         "depth": 4,
-        "paths": 43,
-        "kinds": 24,
-        "refinements": 13
+        "paths": 61,
+        "kinds": 34,
+        "refinements": 23
       },
       {
         "depth": 5,
-        "paths": 1,
-        "kinds": 1,
-        "refinements": 1
+        "paths": 8,
+        "kinds": 9,
+        "refinements": 7
       }
     ]
   }

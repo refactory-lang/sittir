@@ -199,9 +199,12 @@ export const goEnrichedShape = {
 					members: [
 						{
 							type: 'SYMBOL',
-							name: 'import_spec_list_group',
+							name: 'import_specs',
 							annotations: {
-								symbolSource: 'group-lift'
+								symbolSource: 'group-lift',
+								variant: 'import_specs',
+								variantOf: 'import_spec_list',
+								definedBy: 'enrich'
 							}
 						},
 						{
@@ -1428,9 +1431,12 @@ export const goEnrichedShape = {
 					members: [
 						{
 							type: 'SYMBOL',
-							name: 'field_declaration_list_group',
+							name: 'field_declarations',
 							annotations: {
-								symbolSource: 'group-lift'
+								symbolSource: 'group-lift',
+								variant: 'field_declarations',
+								variantOf: 'field_declaration_list',
+								definedBy: 'enrich'
 							}
 						},
 						{
@@ -1546,9 +1552,12 @@ export const goEnrichedShape = {
 					members: [
 						{
 							type: 'SYMBOL',
-							name: 'interface_type_group',
+							name: 'interface_elems',
 							annotations: {
-								symbolSource: 'group-lift'
+								symbolSource: 'group-lift',
+								variant: 'interface_elems',
+								variantOf: 'interface_type',
+								definedBy: 'enrich'
 							}
 						},
 						{
@@ -1873,22 +1882,115 @@ export const goEnrichedShape = {
 			type: 'CHOICE',
 			members: [
 				{
-					type: 'SYMBOL',
-					name: 'statement_list_arm',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm',
-						variantOf: 'statement_list',
-						definedBy: 'enrich'
-					}
+					type: 'SEQ',
+					members: [
+						{
+							type: 'FIELD',
+							name: 'item',
+							content: {
+								type: 'SYMBOL',
+								name: '_statement'
+							},
+							annotations: {
+								fieldSource: 'enriched'
+							}
+						},
+						{
+							type: 'REPEAT',
+							content: {
+								type: 'SEQ',
+								members: [
+									{
+										type: 'CHOICE',
+										members: [
+											{
+												type: 'SYMBOL',
+												name: 'source_file_text'
+											},
+											{
+												type: 'STRING',
+												value: ';'
+											},
+											{
+												type: 'STRING',
+												value: '\u0000'
+											}
+										]
+									},
+									{
+										type: 'FIELD',
+										name: 'item',
+										content: {
+											type: 'SYMBOL',
+											name: '_statement'
+										},
+										annotations: {
+											fieldSource: 'enriched'
+										}
+									}
+								]
+							}
+						},
+						{
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'SEQ',
+									members: [
+										{
+											type: 'CHOICE',
+											members: [
+												{
+													type: 'SYMBOL',
+													name: 'source_file_text'
+												},
+												{
+													type: 'STRING',
+													value: ';'
+												},
+												{
+													type: 'STRING',
+													value: '\u0000'
+												}
+											]
+										},
+										{
+											type: 'CHOICE',
+											members: [
+												{
+													type: 'FIELD',
+													name: 'item',
+													content: {
+														type: 'SYMBOL',
+														name: 'empty_labeled_statement'
+													},
+													annotations: {
+														fieldSource: 'enriched'
+													}
+												},
+												{
+													type: 'BLANK'
+												}
+											]
+										}
+									]
+								},
+								{
+									type: 'BLANK'
+								}
+							]
+						}
+					]
 				},
 				{
-					type: 'SYMBOL',
-					name: 'empty_labeled_statement',
+					type: 'FIELD',
+					name: 'item',
+					content: {
+						type: 'SYMBOL',
+						name: 'empty_labeled_statement'
+					},
 					annotations: {
-						variant: 'empty_labeled_statement',
-						variantOf: 'statement_list',
-						definedBy: 'enrich'
+						fieldSource: 'enriched'
 					}
 				}
 			]
@@ -4443,7 +4545,8 @@ export const goEnrichedShape = {
 					annotations: {
 						symbolSource: 'group-lift',
 						variant: 'arm1',
-						variantOf: 'int_literal'
+						variantOf: 'int_literal',
+						default: true
 					}
 				},
 				{
@@ -4461,8 +4564,7 @@ export const goEnrichedShape = {
 					annotations: {
 						symbolSource: 'group-lift',
 						variant: 'arm3',
-						variantOf: 'int_literal',
-						default: true
+						variantOf: 'int_literal'
 					}
 				},
 				{
@@ -4503,8 +4605,7 @@ export const goEnrichedShape = {
 					annotations: {
 						symbolSource: 'group-lift',
 						variant: 'arm2',
-						variantOf: 'float_literal',
-						default: true
+						variantOf: 'float_literal'
 					}
 				},
 				{
@@ -4522,7 +4623,8 @@ export const goEnrichedShape = {
 					annotations: {
 						symbolSource: 'group-lift',
 						variant: 'arm4',
-						variantOf: 'float_literal'
+						variantOf: 'float_literal',
+						default: true
 					}
 				}
 			]
@@ -4600,15 +4702,6 @@ export const goEnrichedShape = {
 					annotations: {
 						symbolSource: 'group-lift',
 						variant: 'arm8',
-						variantOf: 'imaginary_literal'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'imaginary_literal_arm9',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm9',
 						variantOf: 'imaginary_literal'
 					}
 				}
@@ -4711,7 +4804,7 @@ export const goEnrichedShape = {
 					},
 					{
 						type: 'PATTERN',
-						value: '[^xuU]'
+						value: '[abfnrtv\\\\"]'
 					}
 				]
 			},
@@ -4730,8 +4823,15 @@ export const goEnrichedShape = {
 						value: '\\'
 					},
 					{
-						type: 'PATTERN',
-						value: '\\d{2,3}'
+						type: 'FIELD',
+						name: 'content',
+						content: {
+							type: 'PATTERN',
+							value: '[0-7]{3}'
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
 				]
 			},
@@ -4750,8 +4850,15 @@ export const goEnrichedShape = {
 						value: '\\'
 					},
 					{
-						type: 'PATTERN',
-						value: 'x[0-9a-fA-F]{2,}'
+						type: 'FIELD',
+						name: 'content',
+						content: {
+							type: 'PATTERN',
+							value: 'x[0-9a-fA-F]{2}'
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
 				]
 			},
@@ -4770,8 +4877,15 @@ export const goEnrichedShape = {
 						value: '\\'
 					},
 					{
-						type: 'PATTERN',
-						value: 'u[0-9a-fA-F]{4}'
+						type: 'FIELD',
+						name: 'content',
+						content: {
+							type: 'PATTERN',
+							value: 'u[0-9a-fA-F]{4}'
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
 				]
 			},
@@ -4790,8 +4904,15 @@ export const goEnrichedShape = {
 						value: '\\'
 					},
 					{
-						type: 'PATTERN',
-						value: 'U[0-9a-fA-F]{8}'
+						type: 'FIELD',
+						name: 'content',
+						content: {
+							type: 'PATTERN',
+							value: 'U[0-9a-fA-F]{8}'
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					}
 				]
 			},
@@ -4803,71 +4924,8 @@ export const goEnrichedShape = {
 		int_literal_arm1: {
 			type: 'TOKEN',
 			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '0'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'b'
-							},
-							{
-								type: 'STRING',
-								value: 'B'
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: '_'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[01]'
-							},
-							{
-								type: 'REPEAT',
-								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'STRING',
-													value: '_'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										},
-										{
-											type: 'PATTERN',
-											value: '[01]'
-										}
-									]
-								}
-							}
-						]
-					}
-				]
+				type: 'PATTERN',
+				value: '0|[1-9](_?[0-9])*'
 			},
 			annotations: {
 				tokenForm: true,
@@ -4877,8 +4935,33 @@ export const goEnrichedShape = {
 		int_literal_arm2: {
 			type: 'TOKEN',
 			content: {
-				type: 'STRING',
-				value: '0'
+				type: 'SEQ',
+				members: [
+					{
+						type: 'FIELD',
+						name: 'radix_prefix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'STRING',
+									value: '0b'
+								},
+								{
+									type: 'STRING',
+									value: '0B'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
+					},
+					{
+						type: 'PATTERN',
+						value: '_?[01](_?[01])*'
+					}
+				]
 			},
 			annotations: {
 				tokenForm: true,
@@ -4891,66 +4974,28 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'PATTERN',
-						value: '[1-9]'
+						type: 'FIELD',
+						name: 'radix_prefix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'STRING',
+									value: '0o'
+								},
+								{
+									type: 'STRING',
+									value: '0O'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					},
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: '_'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
-													]
-												}
-											}
-										]
-									}
-								]
-							},
-							{
-								type: 'BLANK'
-							}
-						]
+						type: 'PATTERN',
+						value: '_?[0-7](_?[0-7])*'
 					}
 				]
 			},
@@ -4969,70 +5014,8 @@ export const goEnrichedShape = {
 						value: '0'
 					},
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'o'
-									},
-									{
-										type: 'STRING',
-										value: 'O'
-									}
-								]
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: '_'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[0-7]'
-							},
-							{
-								type: 'REPEAT',
-								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'STRING',
-													value: '_'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										},
-										{
-											type: 'PATTERN',
-											value: '[0-7]'
-										}
-									]
-								}
-							}
-						]
+						type: 'PATTERN',
+						value: '_?[0-7](_?[0-7])*'
 					}
 				]
 			},
@@ -5047,66 +5030,28 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'STRING',
-						value: '0'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'x'
-							},
-							{
-								type: 'STRING',
-								value: 'X'
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: '_'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[0-9a-fA-F]'
-							},
-							{
-								type: 'REPEAT',
-								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'STRING',
-													value: '_'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										},
-										{
-											type: 'PATTERN',
-											value: '[0-9a-fA-F]'
-										}
-									]
+						type: 'FIELD',
+						name: 'radix_prefix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'STRING',
+									value: '0x'
+								},
+								{
+									type: 'STRING',
+									value: '0X'
 								}
-							}
-						]
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
+					},
+					{
+						type: 'PATTERN',
+						value: '_?[0-9a-fA-F](_?[0-9a-fA-F])*'
 					}
 				]
 			},
@@ -5121,82 +5066,38 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[0-9]'
-							},
-							{
-								type: 'REPEAT',
-								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'STRING',
-													value: '_'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										},
-										{
-											type: 'PATTERN',
-											value: '[0-9]'
-										}
-									]
-								}
-							}
-						]
+						type: 'FIELD',
+						name: 'integer',
+						content: {
+							type: 'PATTERN',
+							value: '[0-9](_?[0-9])*'
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					},
 					{
 						type: 'STRING',
 						value: '.'
 					},
 					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9]'
-												}
-											]
-										}
-									}
-								]
-							},
-							{
-								type: 'BLANK'
-							}
-						]
+						type: 'FIELD',
+						name: 'fraction',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'PATTERN',
+									value: '[0-9](_?[0-9])*'
+								},
+								{
+									type: 'BLANK'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					},
 					{
 						type: 'CHOICE',
@@ -5205,71 +5106,63 @@ export const goEnrichedShape = {
 								type: 'SEQ',
 								members: [
 									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: 'e'
-											},
-											{
-												type: 'STRING',
-												value: 'E'
-											}
-										]
+										type: 'FIELD',
+										name: 'marker',
+										content: {
+											type: 'CHOICE',
+											members: [
+												{
+													type: 'STRING',
+													value: 'e'
+												},
+												{
+													type: 'STRING',
+													value: 'E'
+												}
+											]
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
 									},
 									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '+'
-													},
-													{
-														type: 'STRING',
-														value: '-'
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
+										type: 'FIELD',
+										name: 'exponent_sign',
+										content: {
+											type: 'CHOICE',
+											members: [
+												{
+													type: 'CHOICE',
 													members: [
 														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
+															type: 'STRING',
+															value: '-'
 														},
 														{
-															type: 'PATTERN',
-															value: '[0-9]'
+															type: 'STRING',
+															value: '+'
 														}
 													]
+												},
+												{
+													type: 'BLANK'
 												}
-											}
-										]
+											]
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
+									},
+									{
+										type: 'FIELD',
+										name: 'exponent',
+										content: {
+											type: 'PATTERN',
+											value: '[0-9](_?[0-9])*'
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
 									}
 								]
 							},
@@ -5291,107 +5184,89 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[0-9]'
-							},
-							{
-								type: 'REPEAT',
-								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'STRING',
-													value: '_'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										},
-										{
-											type: 'PATTERN',
-											value: '[0-9]'
-										}
-									]
-								}
-							}
-						]
+						type: 'STRING',
+						value: '.'
 					},
 					{
-						type: 'SEQ',
+						type: 'FIELD',
+						name: 'fraction',
+						content: {
+							type: 'PATTERN',
+							value: '[0-9](_?[0-9])*'
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
+					},
+					{
+						type: 'CHOICE',
 						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'e'
-									},
-									{
-										type: 'STRING',
-										value: 'E'
-									}
-								]
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: '+'
-											},
-											{
-												type: 'STRING',
-												value: '-'
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
 							{
 								type: 'SEQ',
 								members: [
 									{
-										type: 'PATTERN',
-										value: '[0-9]'
+										type: 'FIELD',
+										name: 'marker',
+										content: {
+											type: 'CHOICE',
+											members: [
+												{
+													type: 'STRING',
+													value: 'e'
+												},
+												{
+													type: 'STRING',
+													value: 'E'
+												}
+											]
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
 									},
 									{
-										type: 'REPEAT',
+										type: 'FIELD',
+										name: 'exponent_sign',
 										content: {
-											type: 'SEQ',
+											type: 'CHOICE',
 											members: [
 												{
 													type: 'CHOICE',
 													members: [
 														{
 															type: 'STRING',
-															value: '_'
+															value: '-'
 														},
 														{
-															type: 'BLANK'
+															type: 'STRING',
+															value: '+'
 														}
 													]
 												},
 												{
-													type: 'PATTERN',
-													value: '[0-9]'
+													type: 'BLANK'
 												}
 											]
+										},
+										annotations: {
+											fieldSource: 'override'
+										}
+									},
+									{
+										type: 'FIELD',
+										name: 'exponent',
+										content: {
+											type: 'PATTERN',
+											value: '[0-9](_?[0-9])*'
+										},
+										annotations: {
+											fieldSource: 'override'
 										}
 									}
 								]
+							},
+							{
+								type: 'BLANK'
 							}
 						]
 					}
@@ -5408,119 +5283,77 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'STRING',
-						value: '.'
+						type: 'FIELD',
+						name: 'integer',
+						content: {
+							type: 'PATTERN',
+							value: '[0-9](_?[0-9])*'
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
 					},
 					{
 						type: 'SEQ',
 						members: [
 							{
-								type: 'PATTERN',
-								value: '[0-9]'
+								type: 'FIELD',
+								name: 'marker',
+								content: {
+									type: 'CHOICE',
+									members: [
+										{
+											type: 'STRING',
+											value: 'e'
+										},
+										{
+											type: 'STRING',
+											value: 'E'
+										}
+									]
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
 							},
 							{
-								type: 'REPEAT',
+								type: 'FIELD',
+								name: 'exponent_sign',
 								content: {
-									type: 'SEQ',
+									type: 'CHOICE',
 									members: [
 										{
 											type: 'CHOICE',
 											members: [
 												{
 													type: 'STRING',
-													value: '_'
+													value: '-'
 												},
 												{
-													type: 'BLANK'
+													type: 'STRING',
+													value: '+'
 												}
 											]
 										},
 										{
-											type: 'PATTERN',
-											value: '[0-9]'
+											type: 'BLANK'
 										}
 									]
+								},
+								annotations: {
+									fieldSource: 'override'
 								}
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: 'e'
-											},
-											{
-												type: 'STRING',
-												value: 'E'
-											}
-										]
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '+'
-													},
-													{
-														type: 'STRING',
-														value: '-'
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
-													]
-												}
-											}
-										]
-									}
-								]
 							},
 							{
-								type: 'BLANK'
+								type: 'FIELD',
+								name: 'exponent',
+								content: {
+									type: 'PATTERN',
+									value: '[0-9](_?[0-9])*'
+								},
+								annotations: {
+									fieldSource: 'override'
+								}
 							}
 						]
 					}
@@ -5532,525 +5365,11 @@ export const goEnrichedShape = {
 			}
 		},
 		float_literal_arm4: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'float_literal_arm4_arm1',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm1',
-						variantOf: 'float_literal_arm4'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'float_literal_arm4_arm2',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm2',
-						variantOf: 'float_literal_arm4',
-						default: true
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'float_literal_arm4_arm3',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm3',
-						variantOf: 'float_literal_arm4'
-					}
-				}
-			],
-			annotations: {
-				tokenForm: true
-			}
-		},
-		float_literal_arm4_arm1: {
 			type: 'TOKEN',
 			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '0'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'x'
-							},
-							{
-								type: 'STRING',
-								value: 'X'
-							}
-						]
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '_'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9a-fA-F]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9a-fA-F]'
-												}
-											]
-										}
-									}
-								]
-							},
-							{
-								type: 'STRING',
-								value: '.'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9a-fA-F]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9a-fA-F]'
-														}
-													]
-												}
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
-						]
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'p'
-									},
-									{
-										type: 'STRING',
-										value: 'P'
-									}
-								]
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: '+'
-											},
-											{
-												type: 'STRING',
-												value: '-'
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9]'
-												}
-											]
-										}
-									}
-								]
-							}
-						]
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		float_literal_arm4_arm2: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '0'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'x'
-							},
-							{
-								type: 'STRING',
-								value: 'X'
-							}
-						]
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '_'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9a-fA-F]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9a-fA-F]'
-												}
-											]
-										}
-									}
-								]
-							}
-						]
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'p'
-									},
-									{
-										type: 'STRING',
-										value: 'P'
-									}
-								]
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: '+'
-											},
-											{
-												type: 'STRING',
-												value: '-'
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9]'
-												}
-											]
-										}
-									}
-								]
-							}
-						]
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		float_literal_arm4_arm3: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '0'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'x'
-							},
-							{
-								type: 'STRING',
-								value: 'X'
-							}
-						]
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '.'
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9a-fA-F]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9a-fA-F]'
-												}
-											]
-										}
-									}
-								]
-							}
-						]
-					},
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'p'
-									},
-									{
-										type: 'STRING',
-										value: 'P'
-									}
-								]
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: '+'
-											},
-											{
-												type: 'STRING',
-												value: '-'
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9]'
-												}
-											]
-										}
-									}
-								]
-							}
-						]
-					}
-				]
+				type: 'PATTERN',
+				value:
+					'0[xX](_?[0-9a-fA-F](_?[0-9a-fA-F])*(\\.([0-9a-fA-F](_?[0-9a-fA-F])*)?)?|\\.[0-9a-fA-F](_?[0-9a-fA-F])*)[pP][+-]?[0-9](_?[0-9])*'
 			},
 			annotations: {
 				tokenForm: true,
@@ -6063,37 +5382,8 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[0-9]'
-							},
-							{
-								type: 'REPEAT',
-								content: {
-									type: 'SEQ',
-									members: [
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'STRING',
-													value: '_'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										},
-										{
-											type: 'PATTERN',
-											value: '[0-9]'
-										}
-									]
-								}
-							}
-						]
+						type: 'PATTERN',
+						value: '[0-9](_?[0-9])*'
 					},
 					{
 						type: 'STRING',
@@ -6112,71 +5402,28 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'b'
-									},
-									{
-										type: 'STRING',
-										value: 'B'
-									}
-								]
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '_'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[01]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[01]'
-												}
-											]
-										}
-									}
-								]
-							}
-						]
+						type: 'FIELD',
+						name: 'radix_prefix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'STRING',
+									value: '0b'
+								},
+								{
+									type: 'STRING',
+									value: '0B'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
+					},
+					{
+						type: 'PATTERN',
+						value: '_?[01](_?[01])*'
 					},
 					{
 						type: 'STRING',
@@ -6195,71 +5442,28 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '[1-9]'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'BLANK'
-													}
-												]
-											},
-											{
-												type: 'SEQ',
-												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-9]'
-													},
-													{
-														type: 'REPEAT',
-														content: {
-															type: 'SEQ',
-															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-9]'
-																}
-															]
-														}
-													}
-												]
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
-						]
+						type: 'FIELD',
+						name: 'radix_prefix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'STRING',
+									value: '0o'
+								},
+								{
+									type: 'STRING',
+									value: '0O'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
+					},
+					{
+						type: 'PATTERN',
+						value: '_?[0-7](_?[0-7])*'
 					},
 					{
 						type: 'STRING',
@@ -6278,79 +5482,28 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: 'o'
-											},
-											{
-												type: 'STRING',
-												value: 'O'
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '_'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-7]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-7]'
-												}
-											]
-										}
-									}
-								]
-							}
-						]
+						type: 'FIELD',
+						name: 'radix_prefix',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'STRING',
+									value: '0x'
+								},
+								{
+									type: 'STRING',
+									value: '0X'
+								}
+							]
+						},
+						annotations: {
+							fieldSource: 'override'
+						}
+					},
+					{
+						type: 'PATTERN',
+						value: '_?[0-9a-fA-F](_?[0-9a-fA-F])*'
 					},
 					{
 						type: 'STRING',
@@ -6369,71 +5522,8 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'x'
-									},
-									{
-										type: 'STRING',
-										value: 'X'
-									}
-								]
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '_'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9a-fA-F]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9a-fA-F]'
-												}
-											]
-										}
-									}
-								]
-							}
-						]
+						type: 'PATTERN',
+						value: '[0-9](_?[0-9])*\\.([0-9](_?[0-9])*)?([eE][+-]?[0-9](_?[0-9])*)?'
 					},
 					{
 						type: 'STRING',
@@ -6452,167 +5542,8 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9]'
-												}
-											]
-										}
-									}
-								]
-							},
-							{
-								type: 'STRING',
-								value: '.'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
-													]
-												}
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: 'e'
-													},
-													{
-														type: 'STRING',
-														value: 'E'
-													}
-												]
-											},
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'CHOICE',
-														members: [
-															{
-																type: 'STRING',
-																value: '+'
-															},
-															{
-																type: 'STRING',
-																value: '-'
-															}
-														]
-													},
-													{
-														type: 'BLANK'
-													}
-												]
-											},
-											{
-												type: 'SEQ',
-												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-9]'
-													},
-													{
-														type: 'REPEAT',
-														content: {
-															type: 'SEQ',
-															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-9]'
-																}
-															]
-														}
-													}
-												]
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
-						]
+						type: 'PATTERN',
+						value: '\\.[0-9](_?[0-9])*([eE][+-]?[0-9](_?[0-9])*)?'
 					},
 					{
 						type: 'STRING',
@@ -6631,114 +5562,8 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9]'
-												}
-											]
-										}
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: 'e'
-											},
-											{
-												type: 'STRING',
-												value: 'E'
-											}
-										]
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '+'
-													},
-													{
-														type: 'STRING',
-														value: '-'
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
-													]
-												}
-											}
-										]
-									}
-								]
-							}
-						]
+						type: 'PATTERN',
+						value: '[0-9](_?[0-9])*[eE][+-]?[0-9](_?[0-9])*'
 					},
 					{
 						type: 'STRING',
@@ -6757,679 +5582,9 @@ export const goEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '.'
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9]'
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SEQ',
-											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9]'
-												}
-											]
-										}
-									}
-								]
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: 'e'
-													},
-													{
-														type: 'STRING',
-														value: 'E'
-													}
-												]
-											},
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'CHOICE',
-														members: [
-															{
-																type: 'STRING',
-																value: '+'
-															},
-															{
-																type: 'STRING',
-																value: '-'
-															}
-														]
-													},
-													{
-														type: 'BLANK'
-													}
-												]
-											},
-											{
-												type: 'SEQ',
-												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-9]'
-													},
-													{
-														type: 'REPEAT',
-														content: {
-															type: 'SEQ',
-															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-9]'
-																}
-															]
-														}
-													}
-												]
-											}
-										]
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: 'i'
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		imaginary_literal_arm9: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'imaginary_literal_arm9_arm1',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm1',
-						variantOf: 'imaginary_literal_arm9'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'imaginary_literal_arm9_arm2',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm2',
-						variantOf: 'imaginary_literal_arm9',
-						default: true
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'imaginary_literal_arm9_arm3',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'arm3',
-						variantOf: 'imaginary_literal_arm9'
-					}
-				}
-			],
-			annotations: {
-				tokenForm: true
-			}
-		},
-		imaginary_literal_arm9_arm1: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'x'
-									},
-									{
-										type: 'STRING',
-										value: 'X'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: '_'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9a-fA-F]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9a-fA-F]'
-														}
-													]
-												}
-											}
-										]
-									},
-									{
-										type: 'STRING',
-										value: '.'
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'SEQ',
-												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'REPEAT',
-														content: {
-															type: 'SEQ',
-															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-9a-fA-F]'
-																}
-															]
-														}
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: 'p'
-											},
-											{
-												type: 'STRING',
-												value: 'P'
-											}
-										]
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '+'
-													},
-													{
-														type: 'STRING',
-														value: '-'
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
-													]
-												}
-											}
-										]
-									}
-								]
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: 'i'
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		imaginary_literal_arm9_arm2: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'x'
-									},
-									{
-										type: 'STRING',
-										value: 'X'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: '_'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9a-fA-F]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9a-fA-F]'
-														}
-													]
-												}
-											}
-										]
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: 'p'
-											},
-											{
-												type: 'STRING',
-												value: 'P'
-											}
-										]
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '+'
-													},
-													{
-														type: 'STRING',
-														value: '-'
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
-													]
-												}
-											}
-										]
-									}
-								]
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: 'i'
-					}
-				]
-			},
-			annotations: {
-				tokenForm: true,
-				hoisted: true
-			}
-		},
-		imaginary_literal_arm9_arm3: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'SEQ',
-						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: 'x'
-									},
-									{
-										type: 'STRING',
-										value: 'X'
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'STRING',
-										value: '.'
-									},
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9a-fA-F]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9a-fA-F]'
-														}
-													]
-												}
-											}
-										]
-									}
-								]
-							},
-							{
-								type: 'SEQ',
-								members: [
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: 'p'
-											},
-											{
-												type: 'STRING',
-												value: 'P'
-											}
-										]
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '+'
-													},
-													{
-														type: 'STRING',
-														value: '-'
-													}
-												]
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
-									{
-										type: 'SEQ',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
-											{
-												type: 'REPEAT',
-												content: {
-													type: 'SEQ',
-													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
-													]
-												}
-											}
-										]
-									}
-								]
-							}
-						]
+						type: 'PATTERN',
+						value:
+							'0[xX](_?[0-9a-fA-F](_?[0-9a-fA-F])*(\\.([0-9a-fA-F](_?[0-9a-fA-F])*)?)?|\\.[0-9a-fA-F](_?[0-9a-fA-F])*)[pP][+-]?[0-9](_?[0-9])*'
 					},
 					{
 						type: 'STRING',
@@ -8002,6 +6157,43 @@ export const goEnrichedShape = {
 							}
 						]
 					}
+				},
+				{
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'SYMBOL',
+									name: 'source_file_text',
+									annotations: {
+										variantOf: 'import_specs',
+										definedBy: 'enrich'
+									}
+								},
+								{
+									type: 'STRING',
+									value: ';',
+									annotations: {
+										variantOf: 'import_specs',
+										definedBy: 'enrich'
+									}
+								},
+								{
+									type: 'STRING',
+									value: '\u0000',
+									annotations: {
+										variantOf: 'import_specs',
+										definedBy: 'enrich'
+									}
+								}
+							]
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				}
 			],
 			annotations: {
@@ -8269,6 +6461,43 @@ export const goEnrichedShape = {
 							}
 						]
 					}
+				},
+				{
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'SYMBOL',
+									name: 'source_file_text',
+									annotations: {
+										variantOf: 'type_declaration_elements',
+										definedBy: 'enrich'
+									}
+								},
+								{
+									type: 'STRING',
+									value: ';',
+									annotations: {
+										variantOf: 'type_declaration_elements',
+										definedBy: 'enrich'
+									}
+								},
+								{
+									type: 'STRING',
+									value: '\u0000',
+									annotations: {
+										variantOf: 'type_declaration_elements',
+										definedBy: 'enrich'
+									}
+								}
+							]
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				}
 			],
 			annotations: {
@@ -8390,6 +6619,43 @@ export const goEnrichedShape = {
 							}
 						]
 					}
+				},
+				{
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'SYMBOL',
+									name: 'source_file_text',
+									annotations: {
+										variantOf: 'field_declarations',
+										definedBy: 'enrich'
+									}
+								},
+								{
+									type: 'STRING',
+									value: ';',
+									annotations: {
+										variantOf: 'field_declarations',
+										definedBy: 'enrich'
+									}
+								},
+								{
+									type: 'STRING',
+									value: '\u0000',
+									annotations: {
+										variantOf: 'field_declarations',
+										definedBy: 'enrich'
+									}
+								}
+							]
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				}
 			],
 			annotations: {
@@ -8457,73 +6723,43 @@ export const goEnrichedShape = {
 							}
 						]
 					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		statements: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'item',
-					content: {
-						type: 'SYMBOL',
-						name: '_statement'
-					},
-					annotations: {
-						fieldSource: 'enriched'
-					}
 				},
 				{
-					type: 'REPEAT',
-					content: {
-						type: 'SEQ',
-						members: [
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SYMBOL',
-										name: 'source_file_text',
-										annotations: {
-											variantOf: 'statements',
-											definedBy: 'enrich'
-										}
-									},
-									{
-										type: 'STRING',
-										value: ';',
-										annotations: {
-											variantOf: 'statements',
-											definedBy: 'enrich'
-										}
-									},
-									{
-										type: 'STRING',
-										value: '\u0000',
-										annotations: {
-											variantOf: 'statements',
-											definedBy: 'enrich'
-										}
-									}
-								]
-							},
-							{
-								type: 'FIELD',
-								name: 'item',
-								content: {
+					type: 'CHOICE',
+					members: [
+						{
+							type: 'CHOICE',
+							members: [
+								{
 									type: 'SYMBOL',
-									name: '_statement'
+									name: 'source_file_text',
+									annotations: {
+										variantOf: 'interface_elems',
+										definedBy: 'enrich'
+									}
 								},
-								annotations: {
-									fieldSource: 'enriched'
+								{
+									type: 'STRING',
+									value: ';',
+									annotations: {
+										variantOf: 'interface_elems',
+										definedBy: 'enrich'
+									}
+								},
+								{
+									type: 'STRING',
+									value: '\u0000',
+									annotations: {
+										variantOf: 'interface_elems',
+										definedBy: 'enrich'
+									}
 								}
-							}
-						]
-					}
+							]
+						},
+						{
+							type: 'BLANK'
+						}
+					]
 				}
 			],
 			annotations: {
@@ -8888,74 +7124,6 @@ export const goEnrichedShape = {
 				hoisted: true
 			}
 		},
-		import_spec_list_arm: {
-			type: 'CHOICE',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'source_file_text',
-					annotations: {
-						variantOf: 'import_spec_list_arm',
-						definedBy: 'enrich'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ';',
-					annotations: {
-						variantOf: 'import_spec_list_arm',
-						definedBy: 'enrich'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '\u0000',
-					annotations: {
-						variantOf: 'import_spec_list_arm',
-						definedBy: 'enrich'
-					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		import_spec_list_group: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'import_specs',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'import_specs',
-						variantOf: 'import_spec_list_group',
-						definedBy: 'enrich'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'import_spec_list_arm',
-							annotations: {
-								symbolSource: 'group-lift',
-								variant: 'import_spec_list_arm',
-								variantOf: 'import_spec_list_group',
-								definedBy: 'enrich'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
 		const_declaration_arm: {
 			type: 'SEQ',
 			members: [
@@ -9084,46 +7252,6 @@ export const goEnrichedShape = {
 				hoisted: true
 			}
 		},
-		type_declaration_group: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'FIELD',
-					name: 'elements',
-					content: {
-						type: 'SYMBOL',
-						name: 'type_declaration_elements',
-						annotations: {
-							symbolSource: 'group-lift'
-						}
-					},
-					annotations: {
-						fieldSource: 'enriched'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'import_spec_list_arm',
-							annotations: {
-								symbolSource: 'group-lift',
-								variant: 'import_spec_list_arm',
-								variantOf: 'type_declaration_group',
-								definedBy: 'enrich'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
 		type_declaration_arm: {
 			type: 'SEQ',
 			members: [
@@ -9135,10 +7263,17 @@ export const goEnrichedShape = {
 					type: 'CHOICE',
 					members: [
 						{
-							type: 'SYMBOL',
-							name: 'type_declaration_group',
+							type: 'FIELD',
+							name: 'elements',
+							content: {
+								type: 'SYMBOL',
+								name: 'type_declaration_elements',
+								annotations: {
+									symbolSource: 'group-lift'
+								}
+							},
 							annotations: {
-								symbolSource: 'group-lift'
+								fieldSource: 'enriched'
 							}
 						},
 						{
@@ -9149,42 +7284,6 @@ export const goEnrichedShape = {
 				{
 					type: 'STRING',
 					value: ')'
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		field_declaration_list_group: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'field_declarations',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'field_declarations',
-						variantOf: 'field_declaration_list_group',
-						definedBy: 'enrich'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'import_spec_list_arm',
-							annotations: {
-								symbolSource: 'group-lift',
-								variant: 'import_spec_list_arm',
-								variantOf: 'field_declaration_list_group',
-								definedBy: 'enrich'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
 				}
 			],
 			annotations: {
@@ -9226,127 +7325,6 @@ export const goEnrichedShape = {
 							}
 						]
 					}
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		interface_type_group: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'interface_elems',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'interface_elems',
-						variantOf: 'interface_type_group',
-						definedBy: 'enrich'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'import_spec_list_arm',
-							annotations: {
-								symbolSource: 'group-lift',
-								variant: 'import_spec_list_arm',
-								variantOf: 'interface_type_group',
-								definedBy: 'enrich'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		statement_list_group: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'source_file_text',
-							annotations: {
-								variantOf: 'statement_list_group',
-								definedBy: 'enrich'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ';',
-							annotations: {
-								variantOf: 'statement_list_group',
-								definedBy: 'enrich'
-							}
-						},
-						{
-							type: 'STRING',
-							value: '\u0000',
-							annotations: {
-								variantOf: 'statement_list_group',
-								definedBy: 'enrich'
-							}
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'empty_labeled_statement'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
-			],
-			annotations: {
-				hoisted: true
-			}
-		},
-		statement_list_arm: {
-			type: 'SEQ',
-			members: [
-				{
-					type: 'SYMBOL',
-					name: 'statements',
-					annotations: {
-						symbolSource: 'group-lift',
-						variant: 'statements',
-						variantOf: 'statement_list_arm',
-						definedBy: 'enrich'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'statement_list_group',
-							annotations: {
-								symbolSource: 'group-lift',
-								variant: 'statement_list_group',
-								variantOf: 'statement_list_arm',
-								definedBy: 'enrich'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
 				}
 			],
 			annotations: {

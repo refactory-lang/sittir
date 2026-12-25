@@ -2,133 +2,147 @@
 import type { TokenInterior } from '@sittir/common/utils';
 /** Slot structure of every token whose lexed text carries literal affixes, flags or enums around its content. */
 export const TOKEN_INTERIORS = {
-	comment_arm1: { regex: '^//(?<content>(?:[^\\x0A]*))$', slots: [{ name: 'content', propertyName: 'content' }] },
-	comment_arm2: {
+	comment_block: {
 		regex: '^/\\*(?<content>(?:[^*]*\\*+(?:[^/*][^*]*\\*+)*))/$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	escape_sequence_arm1: {
-		regex: '^\\\\(?<content>(?:[^xuU]))$',
+	comment_line: { regex: '^//(?<content>(?:[^\\x0A]*))$', slots: [{ name: 'content', propertyName: 'content' }] },
+	escape_sequence_hex: {
+		regex: '^\\\\(?<content>(?:x[0-9a-fA-F]{2}))$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	escape_sequence_arm2: {
-		regex: '^\\\\(?<content>(?:[0-9]{2,3}))$',
+	escape_sequence_octal: {
+		regex: '^\\\\(?<content>(?:[0-7]{3}))$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	escape_sequence_arm3: {
-		regex: '^\\\\(?<content>(?:x[0-9a-fA-F]{2,}))$',
+	escape_sequence_simple: {
+		regex: '^\\\\(?<content>(?:[abfnrtv\\\\"]))$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	escape_sequence_arm4: {
+	escape_sequence_unicode_fixed: {
 		regex: '^\\\\(?<content>(?:u[0-9a-fA-F]{4}))$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	escape_sequence_arm5: {
+	escape_sequence_unicode_wide: {
 		regex: '^\\\\(?<content>(?:U[0-9a-fA-F]{8}))$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	float_literal_arm1: {
+	float_literal_leading_point: {
 		regex:
-			'^(?<content>(?:[0-9])(?:(?:_)?(?:[0-9]))*)\\.(?<content2>(?:(?:[0-9])(?:(?:_)?(?:[0-9]))*)?(?:(?:e|E)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)?)$',
+			'^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$',
 		slots: [
-			{ name: 'content', propertyName: 'content' },
-			{ name: 'content2', propertyName: 'content2' }
+			{ name: 'fraction', propertyName: 'fraction' },
+			{ name: 'marker', propertyName: 'marker' },
+			{ name: 'exponent_sign', propertyName: 'exponentSign' },
+			{ name: 'exponent', propertyName: 'exponent' }
 		]
 	},
-	float_literal_arm3: {
-		regex: '^\\.(?<content>(?:[0-9])(?:(?:_)?(?:[0-9]))*(?:(?:e|E)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)?)$',
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	float_literal_arm4_arm1: {
+	float_literal_point: {
 		regex:
-			'^0(?<prefix>x|X)(?<content>(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*\\.(?:(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*)?(?:p|P)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$',
+			'^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$',
 		slots: [
-			{ name: 'prefix', propertyName: 'prefix' },
+			{ name: 'integer', propertyName: 'integer' },
+			{ name: 'fraction', propertyName: 'fraction' },
+			{ name: 'marker', propertyName: 'marker' },
+			{ name: 'exponent_sign', propertyName: 'exponentSign' },
+			{ name: 'exponent', propertyName: 'exponent' }
+		]
+	},
+	float_literal_scientific: {
+		regex:
+			'^(?<integer>(?:[0-9](?:_?[0-9])*))(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))$',
+		slots: [
+			{ name: 'integer', propertyName: 'integer' },
+			{ name: 'marker', propertyName: 'marker' },
+			{ name: 'exponent_sign', propertyName: 'exponentSign' },
+			{ name: 'exponent', propertyName: 'exponent' }
+		]
+	},
+	imaginary_literal_binary: {
+		regex: '^(?<radix_prefix>0b|0B)(?<content>(?:_?[01](?:_?[01])*))i$',
+		slots: [
+			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
 			{ name: 'content', propertyName: 'content' }
 		]
 	},
-	float_literal_arm4_arm2: {
+	imaginary_literal_decimal: {
+		regex: '^(?<content>(?:[0-9](?:_?[0-9])*))i$',
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	imaginary_literal_float_hex: {
 		regex:
-			'^0(?<prefix>x|X)(?<content>(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$',
+			'^(?<content>(?:0[xX](?:_?[0-9a-fA-F](?:_?[0-9a-fA-F])*(?:\\.(?:[0-9a-fA-F](?:_?[0-9a-fA-F])*)?)?|\\.[0-9a-fA-F](?:_?[0-9a-fA-F])*)[pP][+-]?[0-9](?:_?[0-9])*))i$',
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	imaginary_literal_float_leading_point: {
+		regex: '^(?<content>(?:\\.[0-9](?:_?[0-9])*(?:[eE][+-]?[0-9](?:_?[0-9])*)?))i$',
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	imaginary_literal_float_point: {
+		regex: '^(?<content>(?:[0-9](?:_?[0-9])*\\.(?:[0-9](?:_?[0-9])*)?(?:[eE][+-]?[0-9](?:_?[0-9])*)?))i$',
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	imaginary_literal_float_scientific: {
+		regex: '^(?<content>(?:[0-9](?:_?[0-9])*[eE][+-]?[0-9](?:_?[0-9])*))i$',
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	imaginary_literal_hex: {
+		regex: '^(?<radix_prefix>0x|0X)(?<content>(?:_?[0-9a-fA-F](?:_?[0-9a-fA-F])*))i$',
 		slots: [
-			{ name: 'prefix', propertyName: 'prefix' },
+			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
 			{ name: 'content', propertyName: 'content' }
 		]
 	},
-	float_literal_arm4_arm3: {
-		regex:
-			'^0(?<prefix>x|X)(?<content>\\.(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$',
+	imaginary_literal_octal: {
+		regex: '^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7](?:_?[0-7])*))i$',
 		slots: [
-			{ name: 'prefix', propertyName: 'prefix' },
+			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
 			{ name: 'content', propertyName: 'content' }
 		]
 	},
-	imaginary_literal_arm1: {
-		regex: '^(?<content>(?:[0-9])(?:(?:_)?(?:[0-9]))*)i$',
+	int_literal_binary: {
+		regex: '^(?<radix_prefix>0b|0B)(?<content>(?:_?[01](?:_?[01])*))$',
+		slots: [
+			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
+			{ name: 'content', propertyName: 'content' }
+		]
+	},
+	int_literal_hex: {
+		regex: '^(?<radix_prefix>0x|0X)(?<content>(?:_?[0-9a-fA-F](?:_?[0-9a-fA-F])*))$',
+		slots: [
+			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
+			{ name: 'content', propertyName: 'content' }
+		]
+	},
+	int_literal_legacy_octal: {
+		regex: '^0(?<content>(?:_?[0-7](?:_?[0-7])*))$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	imaginary_literal_arm2: {
-		regex: '^(?<content>0(?:b|B)(?:_)?(?:[01])(?:(?:_)?(?:[01]))*)i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
+	int_literal_octal: {
+		regex: '^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7](?:_?[0-7])*))$',
+		slots: [
+			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
+			{ name: 'content', propertyName: 'content' }
+		]
 	},
-	imaginary_literal_arm3: {
-		regex: '^(?<content>(?:[1-9])(?:(?:_)?(?:[0-9])(?:(?:_)?(?:[0-9]))*)?)i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	imaginary_literal_arm4: {
-		regex: '^(?<content>0(?:(?:o|O))?(?:_)?(?:[0-7])(?:(?:_)?(?:[0-7]))*)i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	imaginary_literal_arm5: {
-		regex: '^(?<content>0(?:x|X)(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*)i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	imaginary_literal_arm6: {
-		regex:
-			'^(?<content>(?:[0-9])(?:(?:_)?(?:[0-9]))*\\.(?:(?:[0-9])(?:(?:_)?(?:[0-9]))*)?(?:(?:e|E)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)?)i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	imaginary_literal_arm7: {
-		regex: '^(?<content>(?:[0-9])(?:(?:_)?(?:[0-9]))*(?:e|E)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	imaginary_literal_arm8: {
-		regex: '^(?<content>\\.(?:[0-9])(?:(?:_)?(?:[0-9]))*(?:(?:e|E)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)?)i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	imaginary_literal_arm9_arm1: {
-		regex:
-			'^(?<content>0(?:x|X)(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*\\.(?:(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*)?(?:p|P)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	imaginary_literal_arm9_arm2: {
-		regex:
-			'^(?<content>0(?:x|X)(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	imaginary_literal_arm9_arm3: {
-		regex:
-			'^(?<content>0(?:x|X)\\.(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)i$',
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	rune_literal_escaped_big_u: {
-		regex: "^'\\\\(?<content>(?:U[0-9a-fA-F]{8}))'$",
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	rune_literal_escaped_char: {
-		regex: "^'\\\\(?<content>a|b|f|n|r|t|v|\\\\|'|\")'$",
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	rune_literal_escaped_hex_byte: {
+	rune_literal_escaped_hex: {
 		regex: "^'\\\\(?<content>(?:x[0-9a-fA-F]{2}))'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	rune_literal_escaped_little_u: {
+	rune_literal_escaped_octal: {
+		regex: "^'\\\\(?<content>(?:[0-7]{3}))'$",
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	rune_literal_escaped_simple: {
+		regex: "^'\\\\(?<content>a|b|f|n|r|t|v|\\\\|'|\")'$",
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	rune_literal_escaped_unicode_fixed: {
 		regex: "^'\\\\(?<content>(?:u[0-9a-fA-F]{4}))'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	rune_literal_escaped_octal_byte: {
-		regex: "^'\\\\(?<content>(?:[0-7]{3}))'$",
+	rune_literal_escaped_unicode_wide: {
+		regex: "^'\\\\(?<content>(?:U[0-9a-fA-F]{8}))'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	rune_literal_plain: { regex: "^'(?<content>(?:[^'\\\\]))'$", slots: [{ name: 'content', propertyName: 'content' }] }
@@ -138,9 +152,11 @@ export const TOKEN_INTERIORS = {
 
 /** The kinds whose template renders an inner side, where an empty node of the kind holds its trivia. */
 export const INNER_SITES: ReadonlySet<string> = new Set<string>([
+	'_parameter_list_without_variadic',
 	'argument_list',
 	'block',
-	'const_declaration_arm',
+	'const_spec_list',
+	'elided_literal_value',
 	'expression_switch_statement',
 	'field_declaration_list',
 	'for_clause',
@@ -151,6 +167,6 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'select_statement',
 	'source_file',
 	'special_argument_list',
-	'type_declaration_arm',
+	'type_spec_list',
 	'var_spec_list'
 ]);

@@ -2,8 +2,6 @@
 
 import {
 	restItems,
-	fillsSlot,
-	refuseLostArm,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -12,6 +10,7 @@ import {
 	indexOf,
 	hydrateWith,
 	hydrateSlotWith,
+	hydrateSlotsWith,
 	inTreeEngine,
 	currentHandle,
 	listSlotWith,
@@ -81,7 +80,7 @@ import {
 } from '@sittir/common/utils';
 import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
-import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray } from '@sittir/types';
+import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@sittir/types';
 import { TSKindId } from './kinds.js';
 import type { EmptySourceFile } from './types.js';
 import { Delimiter } from '@sittir/common/utils';
@@ -98,6 +97,9 @@ const _wrap = (data: object, tree: TreeHandle): unknown => wrapNode(data as _Unt
 function hydrateSlot<T>(node: object, key: string, tree: TreeHandle): ParsedOfData<T> {
 	return hydrateSlotWith(node, key, tree, _wrap) as ParsedOfData<T>;
 }
+function hydrateSlots<T>(node: object, key: string, tree: TreeHandle): readonly ParsedOfData<T>[] {
+	return hydrateSlotsWith(node, key, tree, _wrap) as readonly ParsedOfData<T>[];
+}
 /** A stored value as an accessor returns it: a coordinate read `depth` levels down and wrapped, a node wrapped, anything else as it is. */
 export function hydrate<T>(value: T, tree: TreeHandle, depth?: number): ParsedOfData<T> {
 	return hydrateWith(value, tree, _wrap, depth) as ParsedOfData<T>;
@@ -109,14 +111,48 @@ function viewSlots<T>(view: RecordHandle, word: number, run: boolean): readonly 
 	return childItems(view, word, run, _wrap) as readonly ParsedOfData<T>[];
 }
 
+function wrapSourceFile$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'statements'), undefined);
+}
 export function wrapSourceFile(data: T.SourceFile, tree: TreeHandle): T.SourceFile.Parsed {
 	const handle = currentHandle();
+	const listedLength = storedElements(data._statements).length;
 	const node = {
 		...data,
 		$type: TSKindId.SourceFile as const,
 		$with: undefined as unknown as object,
-		elements: O.objectSourceFile$elements,
-		topLevelDeclaration: O.objectSourceFile$topLevelDeclaration,
+		statements: O.objectSourceFile$statements,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectSourceFile$separator,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -127,6 +163,8 @@ export function wrapSourceFile(data: T.SourceFile, tree: TreeHandle): T.SourceFi
 		$engine: handle && objectEngine,
 		$save: handleSave,
 		$errors: (data as { readonly $errors?: unknown }).$errors,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -136,11 +174,13 @@ export function wrapSourceFile(data: T.SourceFile, tree: TreeHandle): T.SourceFi
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		elements: O.objectSourceFile$with$elements,
-		topLevelDeclaration: O.objectSourceFile$with$topLevelDeclaration,
+		statements: O.objectSourceFile$with$statements,
+		separator: O.objectSourceFile$with$separator,
+		delimiter: O.objectSourceFile$with$delimiter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(node, wrapSourceFile$listRead);
 	return node as unknown as T.SourceFile.Parsed;
 }
 function wrapSourceFile$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -148,38 +188,58 @@ function wrapSourceFile$with(node: Held, setter: string, args: readonly unknown[
 	const data = node[INPUT] as T.SourceFile;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'elements':
-			return applySetter(args, (...args: unknown[]) =>
+		case 'statements':
+			return applySetter(args, (...v: NonNullable<T.SourceFile['_statements']>[number][]) =>
 				rebuilt(node, handle, () =>
-					elementsWith(
-						node,
-						args,
-						{ slot: 'elements', keys: ['statement', 'terminator'], make: RAW.buildSourceFileArm1 },
-						(...args: never[]) =>
-							elementsWith(
-								node,
-								args,
-								{ slot: 'elements', keys: ['topLevelDeclaration', 'terminator'], make: RAW.buildSourceFileArm2 },
-								(...v: NonNullable<T.SourceFile['_elements']>[number][]) =>
-									wrapSourceFile(
-										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.SourceFile, 'elements', restItems(v)) },
-										tree
-									)
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
+						? withOptions(
+								wrapSourceFile(
+									{
+										...$edited(data),
+										_statements: admitSlot(
+											handle,
+											TSKindId.SourceFile,
+											'statements',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
 							)
-					)
+						: wrapSourceFile(
+								{ ...$edited(data), _statements: admitSlot(handle, TSKindId.SourceFile, 'statements', restItems(v)) },
+								tree
+							)
 				)
 			);
-		case 'topLevelDeclaration':
-			return applySetter(args, (v: NonNullable<T.SourceFile['_top_level_declaration']>) =>
-				rebuilt(node, handle, () =>
-					wrapSourceFile(
+		case 'separator':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
 						{
-							...$edited(data),
-							_top_level_declaration: admitSlot(handle, TSKindId.SourceFile, 'topLevelDeclaration', v)
-						},
-						tree
-					)
-				)
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['separator']
+					>
+				) => rebuilt(node, handle, () => wrapSourceFile({ ...$edited(data), _separator: v }, tree))
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['delimiter']
+					>
+				) => rebuilt(node, handle, () => wrapSourceFile({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`source_file has no $with.${setter}`);
@@ -191,7 +251,7 @@ export function wrapPackageClause(data: T.PackageClause, tree: TreeHandle): T.Pa
 		...data,
 		$type: TSKindId.PackageClause as const,
 		$with: undefined as unknown as object,
-		identifier: O.objectPackageClause$identifier,
+		name: O.objectPackageClause$name,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -208,7 +268,7 @@ export function wrapPackageClause(data: T.PackageClause, tree: TreeHandle): T.Pa
 		[WITH]: wrapPackageClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { identifier: O.objectPackageClause$with$identifier, [RECEIVER]: node };
+	node.$with = { name: O.objectPackageClause$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.PackageClause.Parsed;
 }
@@ -217,13 +277,10 @@ function wrapPackageClause$with(node: Held, setter: string, args: readonly unkno
 	const data = node[INPUT] as T.PackageClause;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'identifier':
-			return applySetter(args, (v: NonNullable<T.PackageClause['_identifier']>) =>
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.PackageClause['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapPackageClause(
-						{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.PackageClause, 'identifier', v) },
-						tree
-					)
+					wrapPackageClause({ ...$edited(data), _name: admitSlot(handle, TSKindId.PackageClause, 'name', v) }, tree)
 				)
 			);
 	}
@@ -236,7 +293,7 @@ export function wrapImportDeclaration(data: T.ImportDeclaration, tree: TreeHandl
 		...data,
 		$type: TSKindId.ImportDeclaration as const,
 		$with: undefined as unknown as object,
-		content: O.objectImportDeclaration$content,
+		names: O.objectImportDeclaration$names,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -253,7 +310,7 @@ export function wrapImportDeclaration(data: T.ImportDeclaration, tree: TreeHandl
 		[WITH]: wrapImportDeclaration$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectImportDeclaration$with$content, [RECEIVER]: node };
+	node.$with = { names: O.objectImportDeclaration$with$names, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImportDeclaration.Parsed;
 }
@@ -262,11 +319,11 @@ function wrapImportDeclaration$with(node: Held, setter: string, args: readonly u
 	const data = node[INPUT] as T.ImportDeclaration;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImportDeclaration['_content']>) =>
+		case 'names':
+			return applySetter(args, (v: NonNullable<T.ImportDeclaration['_names']>) =>
 				rebuilt(node, handle, () =>
 					wrapImportDeclaration(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImportDeclaration, 'content', v) },
+						{ ...$edited(data), _names: admitSlot(handle, TSKindId.ImportDeclaration, 'names', v) },
 						tree
 					)
 				)
@@ -324,17 +381,55 @@ function wrapImportSpec$with(node: Held, setter: string, args: readonly unknown[
 	throw new Error(`import_spec has no $with.${setter}`);
 }
 
+const wrapImportSpecList$wrapper = {
+	kind: TSKindId.ImportSpec,
+	content: 'module',
+	decorations: [{ accessor: 'name', storage: '_name', many: false }]
+};
+function wrapImportSpecList$listRead(this: { readonly importSpecs: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.importSpecs(), 'items'), wrapImportSpecList$wrapper);
+}
 export function wrapImportSpecList(data: T.ImportSpecList, tree: TreeHandle): T.ImportSpecList.Parsed {
 	const handle = currentHandle();
+	const listView = ownerView(data._import_specs, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
 	const node = {
 		...data,
 		$type: TSKindId.ImportSpecList as const,
 		$with: undefined as unknown as object,
-		importSpecListGroup: O.objectImportSpecList$importSpecListGroup,
-		importSpecs: data._import_spec_list_group === undefined ? undefined : O.objectImportSpecList$importSpecs,
-		importSpecListArm:
-			data._import_spec_list_group === undefined ? undefined : O.objectImportSpecList$importSpecListArm,
-		$has: hasSlot,
+		importSpecs: O.objectImportSpecList$importSpecs,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectImportSpecList$separator,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -343,6 +438,8 @@ export function wrapImportSpecList(data: T.ImportSpecList, tree: TreeHandle): T.
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -351,90 +448,67 @@ export function wrapImportSpecList(data: T.ImportSpecList, tree: TreeHandle): T.
 		[WITH]: wrapImportSpecList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		importSpecListGroup: O.objectImportSpecList$with$importSpecListGroup,
-		importSpecs: O.objectImportSpecList$with$importSpecs,
-		importSpecListArm: O.objectImportSpecList$with$importSpecListArm,
-		[RECEIVER]: node
-	};
+	node.$with = { importSpecs: O.objectImportSpecList$with$importSpecs, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), wrapImportSpecList$wrapper, wrapImportSpecList$listRead)
+	);
 	return node as unknown as T.ImportSpecList.Parsed;
 }
 function wrapImportSpecList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const data = node[INPUT] as T.ImportSpecList;
 	const tree = node[READ_TREE] as TreeHandle;
-	const readGroup_importSpecListGroup = () =>
-		hydrateSlot<T.ImportSpecListGroup | undefined>(node, '_import_spec_list_group', tree);
 	switch (setter) {
-		case 'importSpecListGroup':
-			return applySetter(args, (v: NonNullable<T.ImportSpecList['_import_spec_list_group']>) =>
-				rebuilt(node, handle, () =>
-					wrapImportSpecList(
-						{
-							...$edited(data),
-							_import_spec_list_group: admitSlot(handle, TSKindId.ImportSpecList, 'importSpecListGroup', v)
-						},
-						tree
-					)
-				)
-			);
 		case 'importSpecs':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					seatWith(
-						{
-							slot: 'importSpecListGroup',
-							stored: '_import_spec_list_group',
-							make: RAW.buildImportSpecListGroup,
-							keys: [
-								{ name: 'importSpecs', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'importSpecs',
-						args,
-						(v: NonNullable<T.ImportSpecList['_import_spec_list_group']>) =>
-							wrapImportSpecList(
+			return hoistedWith(
+				node,
+				'importSpecs',
+				'_import_specs',
+				'items',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
 								{
-									...$edited(data),
-									_import_spec_list_group: admitSlot(handle, TSKindId.ImportSpecList, 'importSpecListGroup', v)
+									slot: 'importSpecs',
+									kind: TSKindId.ImportSpecs as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildImportSpecs,
+									element: { make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } }
 								},
-								tree
-							),
-						() => readGroup_importSpecListGroup.call(node)
-					)
-				)
-			);
-		case 'importSpecListArm':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					seatWith(
-						{
-							slot: 'importSpecListGroup',
-							stored: '_import_spec_list_group',
-							make: RAW.buildImportSpecListGroup,
-							keys: [
-								{ name: 'importSpecs', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'importSpecListArm',
-						args,
-						(v: NonNullable<T.ImportSpecList['_import_spec_list_group']>) =>
-							wrapImportSpecList(
-								{
-									...$edited(data),
-									_import_spec_list_group: admitSlot(handle, TSKindId.ImportSpecList, 'importSpecListGroup', v)
-								},
-								tree
-							),
-						() => readGroup_importSpecListGroup.call(node)
-					)
-				)
+								(v: NonNullable<T.ImportSpecList['_import_specs']>) =>
+									wrapImportSpecList(
+										{ ...$edited(data), _import_specs: admitSlot(handle, TSKindId.ImportSpecList, 'importSpecs', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildImportSpecs as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ImportSpecs
 			);
 	}
 	throw new Error(`import_spec_list has no $with.${setter}`);
+}
+
+function wrapImportSpecList$importSpecs$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ImportSpecs | undefined>(this, '_import_specs', tree);
 }
 
 export function wrapConstDeclaration(data: T.ConstDeclaration, tree: TreeHandle): T.ConstDeclaration.Parsed {
@@ -443,7 +517,7 @@ export function wrapConstDeclaration(data: T.ConstDeclaration, tree: TreeHandle)
 		...data,
 		$type: TSKindId.ConstDeclaration as const,
 		$with: undefined as unknown as object,
-		content: O.objectConstDeclaration$content,
+		declarators: O.objectConstDeclaration$declarators,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -460,7 +534,7 @@ export function wrapConstDeclaration(data: T.ConstDeclaration, tree: TreeHandle)
 		[WITH]: wrapConstDeclaration$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectConstDeclaration$with$content, [RECEIVER]: node };
+	node.$with = { declarators: O.objectConstDeclaration$with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ConstDeclaration.Parsed;
 }
@@ -469,11 +543,11 @@ function wrapConstDeclaration$with(node: Held, setter: string, args: readonly un
 	const data = node[INPUT] as T.ConstDeclaration;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ConstDeclaration['_content']>) =>
+		case 'declarators':
+			return applySetter(args, (v: NonNullable<T.ConstDeclaration['_declarators']>) =>
 				rebuilt(node, handle, () =>
 					wrapConstDeclaration(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ConstDeclaration, 'content', v) },
+						{ ...$edited(data), _declarators: admitSlot(handle, TSKindId.ConstDeclaration, 'declarators', v) },
 						tree
 					)
 				)
@@ -482,123 +556,13 @@ function wrapConstDeclaration$with(node: Held, setter: string, args: readonly un
 	throw new Error(`const_declaration has no $with.${setter}`);
 }
 
-export function wrapConstSpec(data: T.ConstSpec, tree: TreeHandle): T.ConstSpec.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ConstSpec as const,
-		$with: undefined as unknown as object,
-		names: O.objectConstSpec$names,
-		constSpecGroup: O.objectConstSpec$constSpecGroup,
-		type: data._const_spec_group === undefined ? undefined : O.objectConstSpec$type,
-		value: data._const_spec_group === undefined ? undefined : O.objectConstSpec$value,
-		$has: hasSlot,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapConstSpec$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		names: O.objectConstSpec$with$names,
-		constSpecGroup: O.objectConstSpec$with$constSpecGroup,
-		type: O.objectConstSpec$with$type,
-		value: O.objectConstSpec$with$value,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ConstSpec.Parsed;
-}
-function wrapConstSpec$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ConstSpec;
-	const tree = node[READ_TREE] as TreeHandle;
-	const readGroup_constSpecGroup = () => hydrateSlot<T.ConstSpecGroup | undefined>(node, '_const_spec_group', tree);
-	switch (setter) {
-		case 'names':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ConstSpec['_name']>[number]>) =>
-				rebuilt(node, handle, () =>
-					wrapConstSpec({ ...$edited(data), _name: admitSlot(handle, TSKindId.ConstSpec, 'names', restItems(v)) }, tree)
-				)
-			);
-		case 'constSpecGroup':
-			return applySetter(args, (v: NonNullable<T.ConstSpec['_const_spec_group']>) =>
-				rebuilt(node, handle, () =>
-					wrapConstSpec(
-						{ ...$edited(data), _const_spec_group: admitSlot(handle, TSKindId.ConstSpec, 'constSpecGroup', v) },
-						tree
-					)
-				)
-			);
-		case 'type':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					seatWith(
-						{
-							slot: 'constSpecGroup',
-							stored: '_const_spec_group',
-							make: RAW.buildConstSpecGroup,
-							keys: [
-								{ name: 'type', rest: false },
-								{ name: 'value', rest: false, required: true }
-							]
-						},
-						'type',
-						args,
-						(v: NonNullable<T.ConstSpec['_const_spec_group']>) =>
-							wrapConstSpec(
-								{ ...$edited(data), _const_spec_group: admitSlot(handle, TSKindId.ConstSpec, 'constSpecGroup', v) },
-								tree
-							),
-						() => readGroup_constSpecGroup.call(node)
-					)
-				)
-			);
-		case 'value':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					seatWith(
-						{
-							slot: 'constSpecGroup',
-							stored: '_const_spec_group',
-							make: RAW.buildConstSpecGroup,
-							keys: [
-								{ name: 'type', rest: false },
-								{ name: 'value', rest: false, required: true }
-							]
-						},
-						'value',
-						args,
-						(v: NonNullable<T.ConstSpec['_const_spec_group']>) =>
-							wrapConstSpec(
-								{ ...$edited(data), _const_spec_group: admitSlot(handle, TSKindId.ConstSpec, 'constSpecGroup', v) },
-								tree
-							),
-						() => readGroup_constSpecGroup.call(node)
-					)
-				)
-			);
-	}
-	throw new Error(`const_spec has no $with.${setter}`);
-}
-
 export function wrapVarDeclaration(data: T.VarDeclaration, tree: TreeHandle): T.VarDeclaration.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.VarDeclaration as const,
 		$with: undefined as unknown as object,
-		content: O.objectVarDeclaration$content,
+		declarators: O.objectVarDeclaration$declarators,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -615,7 +579,7 @@ export function wrapVarDeclaration(data: T.VarDeclaration, tree: TreeHandle): T.
 		[WITH]: wrapVarDeclaration$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectVarDeclaration$with$content, [RECEIVER]: node };
+	node.$with = { declarators: O.objectVarDeclaration$with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.VarDeclaration.Parsed;
 }
@@ -624,11 +588,11 @@ function wrapVarDeclaration$with(node: Held, setter: string, args: readonly unkn
 	const data = node[INPUT] as T.VarDeclaration;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.VarDeclaration['_content']>) =>
+		case 'declarators':
+			return applySetter(args, (v: NonNullable<T.VarDeclaration['_declarators']>) =>
 				rebuilt(node, handle, () =>
 					wrapVarDeclaration(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.VarDeclaration, 'content', v) },
+						{ ...$edited(data), _declarators: admitSlot(handle, TSKindId.VarDeclaration, 'declarators', v) },
 						tree
 					)
 				)
@@ -637,67 +601,20 @@ function wrapVarDeclaration$with(node: Held, setter: string, args: readonly unkn
 	throw new Error(`var_declaration has no $with.${setter}`);
 }
 
-export function wrapVarSpec(data: T.VarSpec, tree: TreeHandle): T.VarSpec.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.VarSpec as const,
-		$with: undefined as unknown as object,
-		names: O.objectVarSpec$names,
-		content: O.objectVarSpec$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapVarSpec$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { names: O.objectVarSpec$with$names, content: O.objectVarSpec$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.VarSpec.Parsed;
-}
-function wrapVarSpec$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.VarSpec;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'names':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.VarSpec['_name']>[number]>) =>
-				rebuilt(node, handle, () =>
-					wrapVarSpec({ ...$edited(data), _name: admitSlot(handle, TSKindId.VarSpec, 'names', restItems(v)) }, tree)
-				)
-			);
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.VarSpec['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapVarSpec({ ...$edited(data), _content: admitSlot(handle, TSKindId.VarSpec, 'content', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`var_spec has no $with.${setter}`);
-}
-
-function wrapVarSpecList$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'varSpecs'), undefined);
+function wrapVarSpecList$listRead(this: { readonly varSpecs: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.varSpecs(), 'items'), undefined);
 }
 export function wrapVarSpecList(data: T.VarSpecList, tree: TreeHandle): T.VarSpecList.Parsed {
 	const handle = currentHandle();
-	const listedLength = storedElements(data._var_spec).length;
+	const listView = ownerView(data._var_specs, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
 	const node = {
 		...data,
 		$type: TSKindId.VarSpecList as const,
 		$with: undefined as unknown as object,
 		varSpecs: O.objectVarSpecList$varSpecs,
-		length: listedLength,
+		length: listView.length,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
 		entries: LIST_METHODS.entries,
@@ -727,6 +644,7 @@ export function wrapVarSpecList(data: T.VarSpecList, tree: TreeHandle): T.VarSpe
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
 		separator: O.objectVarSpecList$separator,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -745,13 +663,12 @@ export function wrapVarSpecList(data: T.VarSpecList, tree: TreeHandle): T.VarSpe
 		[WITH]: wrapVarSpecList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		varSpecs: O.objectVarSpecList$with$varSpecs,
-		separator: O.objectVarSpecList$with$separator,
-		[RECEIVER]: node
-	};
+	node.$with = { varSpecs: O.objectVarSpecList$with$varSpecs, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	holdReadItems(node, wrapVarSpecList$listRead);
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapVarSpecList$listRead)
+	);
 	return node as unknown as T.VarSpecList.Parsed;
 }
 function wrapVarSpecList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -760,42 +677,52 @@ function wrapVarSpecList$with(node: Held, setter: string, args: readonly unknown
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'varSpecs':
-			return applySetter(args, (...v: NonNullable<T.VarSpecList['_var_spec']>[number][]) =>
-				rebuilt(node, handle, () =>
-					typeof v[0] === 'object' &&
-					v[0] !== null &&
-					!Array.isArray(v[0]) &&
-					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								wrapVarSpecList(
-									{
-										...$edited(data),
-										_var_spec: admitSlot(
-											handle,
-											TSKindId.VarSpecList,
-											'varSpecs',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
+			return hoistedWith(
+				node,
+				'varSpecs',
+				'_var_specs',
+				'items',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'varSpecs',
+									kind: TSKindId.VarSpecs as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildVarSpecs
+								},
+								(v: NonNullable<T.VarSpecList['_var_specs']>) =>
+									wrapVarSpecList(
+										{ ...$edited(data), _var_specs: admitSlot(handle, TSKindId.VarSpecList, 'varSpecs', v) },
+										tree
+									)
 							)
-						: wrapVarSpecList(
-								{ ...$edited(data), _var_spec: admitSlot(handle, TSKindId.VarSpecList, 'varSpecs', restItems(v)) },
-								tree
-							)
-				)
-			);
-		case 'separator':
-			return applySetter(
-				args,
-				(v: NonNullable<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }['separator']>) =>
-					rebuilt(node, handle, () => wrapVarSpecList({ ...$edited(data), _separator: v }, tree))
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildVarSpecs as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.VarSpecs
 			);
 	}
 	throw new Error(`var_spec_list has no $with.${setter}`);
+}
+
+function wrapVarSpecList$varSpecs$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.VarSpecs | undefined>(this, '_var_specs', tree);
 }
 
 export function wrapFunctionDeclaration(data: T.FunctionDeclaration, tree: TreeHandle): T.FunctionDeclaration.Parsed {
@@ -807,7 +734,7 @@ export function wrapFunctionDeclaration(data: T.FunctionDeclaration, tree: TreeH
 		name: O.objectFunctionDeclaration$name,
 		typeParameters: O.objectFunctionDeclaration$typeParameters,
 		parameters: O.objectFunctionDeclaration$parameters,
-		returnType: O.objectFunctionDeclaration$returnType,
+		results: O.objectFunctionDeclaration$results,
 		body: O.objectFunctionDeclaration$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -829,7 +756,7 @@ export function wrapFunctionDeclaration(data: T.FunctionDeclaration, tree: TreeH
 		name: O.objectFunctionDeclaration$with$name,
 		typeParameters: O.objectFunctionDeclaration$with$typeParameters,
 		parameters: O.objectFunctionDeclaration$with$parameters,
-		returnType: O.objectFunctionDeclaration$with$returnType,
+		results: O.objectFunctionDeclaration$with$results,
 		body: O.objectFunctionDeclaration$with$body,
 		[RECEIVER]: node
 	};
@@ -941,21 +868,35 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 				],
 				TSKindId.ParameterList
 			);
-		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.FunctionDeclaration['_return_type']>) =>
+		case 'results':
+			return applySetter(args, (v: NonNullable<T.FunctionDeclaration['_results']>) =>
 				rebuilt(node, handle, () =>
 					wrapFunctionDeclaration(
-						{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.FunctionDeclaration, 'returnType', v) },
+						{ ...$edited(data), _results: admitSlot(handle, TSKindId.FunctionDeclaration, 'results', v) },
 						tree
 					)
 				)
 			);
 		case 'body':
-			return applySetter(args, (v: NonNullable<T.FunctionDeclaration['_body']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionDeclaration(
-						{ ...$edited(data), _body: admitSlot(handle, TSKindId.FunctionDeclaration, 'body', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'body',
+							kind: TSKindId.Block as const,
+							items: 'statementList',
+							nests: true,
+							optional: true,
+							empty: () => RAW.buildBlock(),
+							make: RAW.buildBlock
+						},
+						(v: NonNullable<T.FunctionDeclaration['_body']>) =>
+							wrapFunctionDeclaration(
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.FunctionDeclaration, 'body', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -982,7 +923,7 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 		receiver: O.objectMethodDeclaration$receiver,
 		name: O.objectMethodDeclaration$name,
 		parameters: O.objectMethodDeclaration$parameters,
-		returnType: O.objectMethodDeclaration$returnType,
+		results: O.objectMethodDeclaration$results,
 		body: O.objectMethodDeclaration$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -1004,7 +945,7 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 		receiver: O.objectMethodDeclaration$with$receiver,
 		name: O.objectMethodDeclaration$with$name,
 		parameters: O.objectMethodDeclaration$with$parameters,
-		returnType: O.objectMethodDeclaration$with$returnType,
+		results: O.objectMethodDeclaration$with$results,
 		body: O.objectMethodDeclaration$with$body,
 		[RECEIVER]: node
 	};
@@ -1113,21 +1054,35 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 				],
 				TSKindId.ParameterList
 			);
-		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_return_type']>) =>
+		case 'results':
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_results']>) =>
 				rebuilt(node, handle, () =>
 					wrapMethodDeclaration(
-						{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.MethodDeclaration, 'returnType', v) },
+						{ ...$edited(data), _results: admitSlot(handle, TSKindId.MethodDeclaration, 'results', v) },
 						tree
 					)
 				)
 			);
 		case 'body':
-			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_body']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapMethodDeclaration(
-						{ ...$edited(data), _body: admitSlot(handle, TSKindId.MethodDeclaration, 'body', v) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'body',
+							kind: TSKindId.Block as const,
+							items: 'statementList',
+							nests: true,
+							optional: true,
+							empty: () => RAW.buildBlock(),
+							make: RAW.buildBlock
+						},
+						(v: NonNullable<T.MethodDeclaration['_body']>) =>
+							wrapMethodDeclaration(
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.MethodDeclaration, 'body', v) },
+								tree
+							)
 					)
 				)
 			);
@@ -1137,7 +1092,10 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 
 function wrapMethodDeclaration$receiver$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ParameterList>(this, '_receiver', tree);
+	return hydrateSlot<{
+		readonly $type: TSKindId.ParameterList;
+		readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
+	}>(this, '_receiver', tree);
 }
 
 function wrapMethodDeclaration$parameters$native(this: object) {
@@ -1333,37 +1291,97 @@ function wrapTypeParameterDeclaration$with(node: Held, setter: string, args: rea
 				node,
 				'bounds',
 				'_bounds',
-				'types',
+				'content',
 				false,
-				undefined,
+				{
+					kind: TSKindId.TypeElemUnion as const,
+					items: 'types',
+					nests: true,
+					optional: false,
+					make: RAW.buildTypeElemUnion,
+					forms: [
+						TSKindId.Identifier,
+						TSKindId.GenericType,
+						TSKindId.QualifiedType,
+						TSKindId.PointerType,
+						TSKindId.StructType,
+						TSKindId.InterfaceType,
+						TSKindId.ArrayType,
+						TSKindId.SliceType,
+						TSKindId.MapType,
+						TSKindId.ChannelTypeBidirectional,
+						TSKindId.ChannelTypeSendOnly,
+						TSKindId.ChannelTypeReceiveOnly,
+						TSKindId.FunctionType,
+						TSKindId.NegatedType,
+						TSKindId.BoolKeyword,
+						TSKindId.StringKeyword,
+						TSKindId.IntKeyword,
+						TSKindId.Int8Keyword,
+						TSKindId.Int16Keyword,
+						TSKindId.Int32Keyword,
+						TSKindId.Int64Keyword,
+						TSKindId.UintKeyword,
+						TSKindId.Uint8Keyword,
+						TSKindId.Uint16Keyword,
+						TSKindId.Uint32Keyword,
+						TSKindId.Uint64Keyword,
+						TSKindId.UintptrKeyword,
+						TSKindId.Float32Keyword,
+						TSKindId.Float64Keyword,
+						TSKindId.RuneKeyword,
+						TSKindId.ParenthesizedType
+					],
+					units: [
+						TSKindId.BoolKeyword,
+						TSKindId.StringKeyword,
+						TSKindId.IntKeyword,
+						TSKindId.Int8Keyword,
+						TSKindId.Int16Keyword,
+						TSKindId.Int32Keyword,
+						TSKindId.Int64Keyword,
+						TSKindId.UintKeyword,
+						TSKindId.Uint8Keyword,
+						TSKindId.Uint16Keyword,
+						TSKindId.Uint32Keyword,
+						TSKindId.Uint64Keyword,
+						TSKindId.UintptrKeyword,
+						TSKindId.Float32Keyword,
+						TSKindId.Float64Keyword,
+						TSKindId.RuneKeyword
+					]
+				},
 				handle,
-				restItems(args),
+				args,
 				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'bounds',
-									kind: TSKindId.TypeConstraint as const,
-									items: 'types',
-									optional: false,
-									make: RAW.buildTypeConstraint
-								},
-								(v: NonNullable<T.TypeParameterDeclaration['_bounds']>) =>
+					args.length === 0
+						? applySetter(args, (v: NonNullable<T.TypeParameterDeclaration['_bounds']>) =>
+								rebuilt(node, handle, () =>
 									wrapTypeParameterDeclaration(
 										{ ...$edited(data), _bounds: admitSlot(handle, TSKindId.TypeParameterDeclaration, 'bounds', v) },
 										tree
 									)
+								)
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((v: NonNullable<T.TypeParameterDeclaration['_bounds']>) =>
+										wrapTypeParameterDeclaration(
+											{ ...$edited(data), _bounds: admitSlot(handle, TSKindId.TypeParameterDeclaration, 'bounds', v) },
+											tree
+										))((list === undefined ? undefined : RAW.buildTypeConstraint(list)) as never)
+								)
+							),
+				(value) =>
+					applySetter([value], (v: NonNullable<T.TypeParameterDeclaration['_bounds']>) =>
+						rebuilt(node, handle, () =>
+							wrapTypeParameterDeclaration(
+								{ ...$edited(data), _bounds: admitSlot(handle, TSKindId.TypeParameterDeclaration, 'bounds', v) },
+								tree
 							)
 						)
 					),
 				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildTypeConstraint as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
 				TSKindId.TypeConstraint
 			);
 	}
@@ -1630,7 +1648,7 @@ export function wrapTypeAlias(data: T.TypeAlias, tree: TreeHandle): T.TypeAlias.
 		$with: undefined as unknown as object,
 		name: O.objectTypeAlias$name,
 		typeParameters: O.objectTypeAlias$typeParameters,
-		type: O.objectTypeAlias$type,
+		value: O.objectTypeAlias$value,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -1650,7 +1668,7 @@ export function wrapTypeAlias(data: T.TypeAlias, tree: TreeHandle): T.TypeAlias.
 	node.$with = {
 		name: O.objectTypeAlias$with$name,
 		typeParameters: O.objectTypeAlias$with$typeParameters,
-		type: O.objectTypeAlias$with$type,
+		value: O.objectTypeAlias$with$value,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1711,10 +1729,10 @@ function wrapTypeAlias$with(node: Held, setter: string, args: readonly unknown[]
 				],
 				TSKindId.TypeParameterList
 			);
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.TypeAlias['_type']>) =>
+		case 'value':
+			return applySetter(args, (v: NonNullable<T.TypeAlias['_value']>) =>
 				rebuilt(node, handle, () =>
-					wrapTypeAlias({ ...$edited(data), _type: admitSlot(handle, TSKindId.TypeAlias, 'type', v) }, tree)
+					wrapTypeAlias({ ...$edited(data), _value: admitSlot(handle, TSKindId.TypeAlias, 'value', v) }, tree)
 				)
 			);
 	}
@@ -1732,7 +1750,7 @@ export function wrapTypeDeclaration(data: T.TypeDeclaration, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.TypeDeclaration as const,
 		$with: undefined as unknown as object,
-		content: O.objectTypeDeclaration$content,
+		declarators: O.objectTypeDeclaration$declarators,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -1749,7 +1767,7 @@ export function wrapTypeDeclaration(data: T.TypeDeclaration, tree: TreeHandle): 
 		[WITH]: wrapTypeDeclaration$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectTypeDeclaration$with$content, [RECEIVER]: node };
+	node.$with = { declarators: O.objectTypeDeclaration$with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeDeclaration.Parsed;
 }
@@ -1758,11 +1776,11 @@ function wrapTypeDeclaration$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.TypeDeclaration;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.TypeDeclaration['_content']>) =>
+		case 'declarators':
+			return applySetter(args, (v: NonNullable<T.TypeDeclaration['_declarators']>) =>
 				rebuilt(node, handle, () =>
 					wrapTypeDeclaration(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.TypeDeclaration, 'content', v) },
+						{ ...$edited(data), _declarators: admitSlot(handle, TSKindId.TypeDeclaration, 'declarators', v) },
 						tree
 					)
 				)
@@ -2019,23 +2037,11 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 				handle,
 				restItems(args),
 				(args) =>
-					applySetter(args, (...args: unknown[]) =>
+					applySetter(args, (v: NonNullable<T.GenericType['_type_arguments']>) =>
 						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'typeArguments',
-									kind: TSKindId.TypeArguments as const,
-									items: 'typeElems',
-									optional: false,
-									make: RAW.buildTypeArguments
-								},
-								(v: NonNullable<T.GenericType['_type_arguments']>) =>
-									wrapGenericType(
-										{ ...$edited(data), _type_arguments: admitSlot(handle, TSKindId.GenericType, 'typeArguments', v) },
-										tree
-									)
+							wrapGenericType(
+								{ ...$edited(data), _type_arguments: admitSlot(handle, TSKindId.GenericType, 'typeArguments', v) },
+								tree
 							)
 						)
 					),
@@ -2045,7 +2051,9 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 						RAW.buildTypeArguments(
 							isNodeOfKind(v, TSKindId.TypeElems)
 								? (v as never)
-								: (RAW.buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))
+								: (RAW.buildTypeElems as unknown as (...items: never[]) => never)(
+										...(v.map((item) => wrapHoisted(item, RAW.buildTypeElem, TSKindId.TypeElem)) as never[])
+									)
 						))(wholeOr(args, [TSKindId.TypeElems]))
 				],
 				TSKindId.TypeArguments
@@ -2144,31 +2152,20 @@ function wrapTypeArguments$with(node: Held, setter: string, args: readonly unkno
 				handle,
 				restItems(args),
 				(args) =>
-					applySetter(args, (...args: unknown[]) =>
+					applySetter(args, (v: NonNullable<T.TypeArguments['_type_elems']>) =>
 						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'typeElems',
-									kind: TSKindId.TypeElems as const,
-									items: 'items',
-									optional: false,
-									make: RAW.buildTypeElems
-								},
-								(v: NonNullable<T.TypeArguments['_type_elems']>) =>
-									wrapTypeArguments(
-										{ ...$edited(data), _type_elems: admitSlot(handle, TSKindId.TypeArguments, 'typeElems', v) },
-										tree
-									)
+							wrapTypeArguments(
+								{ ...$edited(data), _type_elems: admitSlot(handle, TSKindId.TypeArguments, 'typeElems', v) },
+								tree
 							)
 						)
 					),
 				undefined,
 				(args: readonly never[]) => [
-					((v: readonly never[]) => (RAW.buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
+					((v: readonly never[]) =>
+						(RAW.buildTypeElems as unknown as (...items: never[]) => never)(
+							...(v.map((item) => wrapHoisted(item, RAW.buildTypeElem, TSKindId.TypeElem)) as never[])
+						))(args)
 				],
 				TSKindId.TypeElems
 			);
@@ -2368,7 +2365,7 @@ export function wrapStructType(data: T.StructType, tree: TreeHandle): T.StructTy
 		...data,
 		$type: TSKindId.StructType as const,
 		$with: undefined as unknown as object,
-		fieldDeclarationList: O.objectStructType$fieldDeclarationList,
+		members: O.objectStructType$members,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2385,7 +2382,7 @@ export function wrapStructType(data: T.StructType, tree: TreeHandle): T.StructTy
 		[WITH]: wrapStructType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { fieldDeclarationList: O.objectStructType$with$fieldDeclarationList, [RECEIVER]: node };
+	node.$with = { members: O.objectStructType$with$members, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.StructType.Parsed;
 }
@@ -2394,42 +2391,57 @@ function wrapStructType$with(node: Held, setter: string, args: readonly unknown[
 	const data = node[INPUT] as T.StructType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'fieldDeclarationList':
+		case 'members':
 			return hoistedWith(
 				node,
-				'fieldDeclarationList',
-				'_field_declaration_list',
-				'fieldDeclarationListGroup',
+				'members',
+				'_members',
+				'fieldDeclarations',
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.StructType['_field_declaration_list']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapStructType(
+							listSlotWith(
+								node,
+								args,
 								{
-									...$edited(data),
-									_field_declaration_list: admitSlot(handle, TSKindId.StructType, 'fieldDeclarationList', v)
+									slot: 'members',
+									kind: TSKindId.FieldDeclarationList as const,
+									items: 'fieldDeclarations',
+									optional: false,
+									make: RAW.buildFieldDeclarationList
 								},
-								tree
+								(v: NonNullable<T.StructType['_members']>) =>
+									wrapStructType(
+										{ ...$edited(data), _members: admitSlot(handle, TSKindId.StructType, 'members', v) },
+										tree
+									)
 							)
 						)
 					),
 				undefined,
-				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(v, (v: never) => RAW.buildFieldDeclarationList(v), TSKindId.FieldDeclarationList)
-					),
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? RAW.buildFieldDeclarationList()
+							: RAW.buildFieldDeclarationList(
+									isNodeOfKind(v, TSKindId.FieldDeclarations)
+										? (v as never)
+										: (RAW.buildFieldDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.FieldDeclarations]))
+				],
 				TSKindId.FieldDeclarationList
 			);
 	}
 	throw new Error(`struct_type has no $with.${setter}`);
 }
 
-function wrapStructType$fieldDeclarationList$native(this: object) {
+function wrapStructType$members$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.FieldDeclarationList>(this, '_field_declaration_list', tree);
+	return hydrateSlot<T.FieldDeclarationList>(this, '_members', tree);
 }
 
 export function wrapNegatedType(data: T.NegatedType, tree: TreeHandle): T.NegatedType.Parsed {
@@ -2474,21 +2486,53 @@ function wrapNegatedType$with(node: Held, setter: string, args: readonly unknown
 	throw new Error(`negated_type has no $with.${setter}`);
 }
 
+function wrapFieldDeclarationList$listRead(this: { readonly fieldDeclarations: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.fieldDeclarations(), 'items'), undefined);
+}
 export function wrapFieldDeclarationList(
 	data: T.FieldDeclarationList,
 	tree: TreeHandle
 ): T.FieldDeclarationList.Parsed {
 	const handle = currentHandle();
+	const listView = ownerView(data._field_declarations, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
 	const node = {
 		...data,
 		$type: TSKindId.FieldDeclarationList as const,
 		$with: undefined as unknown as object,
-		fieldDeclarationListGroup: O.objectFieldDeclarationList$fieldDeclarationListGroup,
-		fieldDeclarations:
-			data._field_declaration_list_group === undefined ? undefined : O.objectFieldDeclarationList$fieldDeclarations,
-		importSpecListArm:
-			data._field_declaration_list_group === undefined ? undefined : O.objectFieldDeclarationList$importSpecListArm,
-		$has: hasSlot,
+		fieldDeclarations: O.objectFieldDeclarationList$fieldDeclarations,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectFieldDeclarationList$separator,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2497,6 +2541,8 @@ export function wrapFieldDeclarationList(
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -2505,251 +2551,115 @@ export function wrapFieldDeclarationList(
 		[WITH]: wrapFieldDeclarationList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		fieldDeclarationListGroup: O.objectFieldDeclarationList$with$fieldDeclarationListGroup,
-		fieldDeclarations: O.objectFieldDeclarationList$with$fieldDeclarations,
-		importSpecListArm: O.objectFieldDeclarationList$with$importSpecListArm,
-		[RECEIVER]: node
-	};
+	node.$with = { fieldDeclarations: O.objectFieldDeclarationList$with$fieldDeclarations, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapFieldDeclarationList$listRead)
+	);
 	return node as unknown as T.FieldDeclarationList.Parsed;
 }
 function wrapFieldDeclarationList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const data = node[INPUT] as T.FieldDeclarationList;
 	const tree = node[READ_TREE] as TreeHandle;
-	const readGroup_fieldDeclarationListGroup = () =>
-		hydrateSlot<T.FieldDeclarationListGroup | undefined>(node, '_field_declaration_list_group', tree);
 	switch (setter) {
-		case 'fieldDeclarationListGroup':
-			return applySetter(args, (v: NonNullable<T.FieldDeclarationList['_field_declaration_list_group']>) =>
-				rebuilt(node, handle, () =>
-					wrapFieldDeclarationList(
-						{
-							...$edited(data),
-							_field_declaration_list_group: admitSlot(
-								handle,
-								TSKindId.FieldDeclarationList,
-								'fieldDeclarationListGroup',
-								v
-							)
-						},
-						tree
-					)
-				)
-			);
 		case 'fieldDeclarations':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					seatWith(
-						{
-							slot: 'fieldDeclarationListGroup',
-							stored: '_field_declaration_list_group',
-							make: RAW.buildFieldDeclarationListGroup,
-							keys: [
-								{ name: 'fieldDeclarations', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'fieldDeclarations',
-						args,
-						(v: NonNullable<T.FieldDeclarationList['_field_declaration_list_group']>) =>
-							wrapFieldDeclarationList(
+			return hoistedWith(
+				node,
+				'fieldDeclarations',
+				'_field_declarations',
+				'items',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
 								{
-									...$edited(data),
-									_field_declaration_list_group: admitSlot(
-										handle,
-										TSKindId.FieldDeclarationList,
-										'fieldDeclarationListGroup',
-										v
-									)
+									slot: 'fieldDeclarations',
+									kind: TSKindId.FieldDeclarations as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildFieldDeclarations
 								},
-								tree
-							),
-						() => readGroup_fieldDeclarationListGroup.call(node)
-					)
-				)
-			);
-		case 'importSpecListArm':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					seatWith(
-						{
-							slot: 'fieldDeclarationListGroup',
-							stored: '_field_declaration_list_group',
-							make: RAW.buildFieldDeclarationListGroup,
-							keys: [
-								{ name: 'fieldDeclarations', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'importSpecListArm',
-						args,
-						(v: NonNullable<T.FieldDeclarationList['_field_declaration_list_group']>) =>
-							wrapFieldDeclarationList(
-								{
-									...$edited(data),
-									_field_declaration_list_group: admitSlot(
-										handle,
-										TSKindId.FieldDeclarationList,
-										'fieldDeclarationListGroup',
-										v
+								(v: NonNullable<T.FieldDeclarationList['_field_declarations']>) =>
+									wrapFieldDeclarationList(
+										{
+											...$edited(data),
+											_field_declarations: admitSlot(handle, TSKindId.FieldDeclarationList, 'fieldDeclarations', v)
+										},
+										tree
 									)
-								},
-								tree
-							),
-						() => readGroup_fieldDeclarationListGroup.call(node)
-					)
-				)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildFieldDeclarations as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.FieldDeclarations
 			);
 	}
 	throw new Error(`field_declaration_list has no $with.${setter}`);
 }
 
-export function wrapFieldDeclaration(data: T.FieldDeclaration, tree: TreeHandle): T.FieldDeclaration.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FieldDeclaration as const,
-		$with: undefined as unknown as object,
-		names: O.objectFieldDeclaration$names,
-		type: O.objectFieldDeclaration$type,
-		fieldDeclarationArm: O.objectFieldDeclaration$fieldDeclarationArm,
-		tag: O.objectFieldDeclaration$tag,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFieldDeclaration$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		names: O.objectFieldDeclaration$with$names,
-		type: O.objectFieldDeclaration$with$type,
-		fieldDeclarationArm: O.objectFieldDeclaration$with$fieldDeclarationArm,
-		tag: O.objectFieldDeclaration$with$tag,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FieldDeclaration.Parsed;
-}
-function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FieldDeclaration;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'names':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.FieldDeclaration['_name']>[number]>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(restItems(v))
-						? (fillsSlot(data._type) || refuseLostArm(node, handle, '_name', true),
-							wrapFieldDeclaration(
-								{
-									...$edited(data),
-									_field_declaration_arm: undefined,
-									_name: admitSlot(handle, TSKindId.FieldDeclaration, 'names', restItems(v))
-								},
-								tree
-							))
-						: (refuseLostArm(node, handle, '_name', false),
-							wrapFieldDeclaration(
-								{ ...$edited(data), _name: admitSlot(handle, TSKindId.FieldDeclaration, 'names', restItems(v)) },
-								tree
-							))
-				)
-			);
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.FieldDeclaration['_type']>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(v)
-						? (fillsSlot(data._name) || refuseLostArm(node, handle, '_type', true),
-							wrapFieldDeclaration(
-								{
-									...$edited(data),
-									_field_declaration_arm: undefined,
-									_type: admitSlot(handle, TSKindId.FieldDeclaration, 'type', v)
-								},
-								tree
-							))
-						: (refuseLostArm(node, handle, '_type', false),
-							wrapFieldDeclaration(
-								{ ...$edited(data), _type: admitSlot(handle, TSKindId.FieldDeclaration, 'type', v) },
-								tree
-							))
-				)
-			);
-		case 'fieldDeclarationArm':
-			return hoistedWith(
-				node,
-				'fieldDeclarationArm',
-				'_field_declaration_arm',
-				'type',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (v: NonNullable<T.FieldDeclaration['_field_declaration_arm']>) =>
-						rebuilt(node, handle, () =>
-							fillsSlot(v)
-								? wrapFieldDeclaration(
-										{
-											...$edited(data),
-											_name: [],
-											_type: undefined,
-											_field_declaration_arm: admitSlot(handle, TSKindId.FieldDeclaration, 'fieldDeclarationArm', v)
-										},
-										tree
-									)
-								: (refuseLostArm(node, handle, '_field_declaration_arm', false),
-									wrapFieldDeclaration(
-										{
-											...$edited(data),
-											_field_declaration_arm: admitSlot(handle, TSKindId.FieldDeclaration, 'fieldDeclarationArm', v)
-										},
-										tree
-									))
-						)
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildFieldDeclarationArm(v), TSKindId.FieldDeclarationArm)),
-				TSKindId.FieldDeclarationArm
-			);
-		case 'tag':
-			return applySetter(args, (v: NonNullable<T.FieldDeclaration['_tag']>) =>
-				rebuilt(node, handle, () =>
-					wrapFieldDeclaration({ ...$edited(data), _tag: admitSlot(handle, TSKindId.FieldDeclaration, 'tag', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`field_declaration has no $with.${setter}`);
-}
-
-function wrapFieldDeclaration$fieldDeclarationArm$native(this: object) {
+function wrapFieldDeclarationList$fieldDeclarations$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.FieldDeclarationArm | undefined>(this, '_field_declaration_arm', tree);
+	return hydrateSlot<T.FieldDeclarations | undefined>(this, '_field_declarations', tree);
 }
 
+function wrapInterfaceType$listRead(this: { readonly interfaceElems: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.interfaceElems(), 'items'), undefined);
+}
 export function wrapInterfaceType(data: T.InterfaceType, tree: TreeHandle): T.InterfaceType.Parsed {
 	const handle = currentHandle();
+	const listView = ownerView(data._interface_elems, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
 	const node = {
 		...data,
 		$type: TSKindId.InterfaceType as const,
 		$with: undefined as unknown as object,
-		interfaceTypeGroup: O.objectInterfaceType$interfaceTypeGroup,
-		interfaceElems: data._interface_type_group === undefined ? undefined : O.objectInterfaceType$interfaceElems,
-		importSpecListArm: data._interface_type_group === undefined ? undefined : O.objectInterfaceType$importSpecListArm,
-		$has: hasSlot,
+		interfaceElems: O.objectInterfaceType$interfaceElems,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectInterfaceType$separator,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2758,6 +2668,8 @@ export function wrapInterfaceType(data: T.InterfaceType, tree: TreeHandle): T.In
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -2766,90 +2678,69 @@ export function wrapInterfaceType(data: T.InterfaceType, tree: TreeHandle): T.In
 		[WITH]: wrapInterfaceType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		interfaceTypeGroup: O.objectInterfaceType$with$interfaceTypeGroup,
-		interfaceElems: O.objectInterfaceType$with$interfaceElems,
-		importSpecListArm: O.objectInterfaceType$with$importSpecListArm,
-		[RECEIVER]: node
-	};
+	node.$with = { interfaceElems: O.objectInterfaceType$with$interfaceElems, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapInterfaceType$listRead)
+	);
 	return node as unknown as T.InterfaceType.Parsed;
 }
 function wrapInterfaceType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const data = node[INPUT] as T.InterfaceType;
 	const tree = node[READ_TREE] as TreeHandle;
-	const readGroup_interfaceTypeGroup = () =>
-		hydrateSlot<T.InterfaceTypeGroup | undefined>(node, '_interface_type_group', tree);
 	switch (setter) {
-		case 'interfaceTypeGroup':
-			return applySetter(args, (v: NonNullable<T.InterfaceType['_interface_type_group']>) =>
-				rebuilt(node, handle, () =>
-					wrapInterfaceType(
-						{
-							...$edited(data),
-							_interface_type_group: admitSlot(handle, TSKindId.InterfaceType, 'interfaceTypeGroup', v)
-						},
-						tree
-					)
-				)
-			);
 		case 'interfaceElems':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					seatWith(
-						{
-							slot: 'interfaceTypeGroup',
-							stored: '_interface_type_group',
-							make: RAW.buildInterfaceTypeGroup,
-							keys: [
-								{ name: 'interfaceElems', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'interfaceElems',
-						args,
-						(v: NonNullable<T.InterfaceType['_interface_type_group']>) =>
-							wrapInterfaceType(
+			return hoistedWith(
+				node,
+				'interfaceElems',
+				'_interface_elems',
+				'items',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
 								{
-									...$edited(data),
-									_interface_type_group: admitSlot(handle, TSKindId.InterfaceType, 'interfaceTypeGroup', v)
+									slot: 'interfaceElems',
+									kind: TSKindId.InterfaceElems as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildInterfaceElems
 								},
-								tree
-							),
-						() => readGroup_interfaceTypeGroup.call(node)
-					)
-				)
-			);
-		case 'importSpecListArm':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					seatWith(
-						{
-							slot: 'interfaceTypeGroup',
-							stored: '_interface_type_group',
-							make: RAW.buildInterfaceTypeGroup,
-							keys: [
-								{ name: 'interfaceElems', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'importSpecListArm',
-						args,
-						(v: NonNullable<T.InterfaceType['_interface_type_group']>) =>
-							wrapInterfaceType(
-								{
-									...$edited(data),
-									_interface_type_group: admitSlot(handle, TSKindId.InterfaceType, 'interfaceTypeGroup', v)
-								},
-								tree
-							),
-						() => readGroup_interfaceTypeGroup.call(node)
-					)
-				)
+								(v: NonNullable<T.InterfaceType['_interface_elems']>) =>
+									wrapInterfaceType(
+										{
+											...$edited(data),
+											_interface_elems: admitSlot(handle, TSKindId.InterfaceType, 'interfaceElems', v)
+										},
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildInterfaceElems as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.InterfaceElems
 			);
 	}
 	throw new Error(`interface_type has no $with.${setter}`);
+}
+
+function wrapInterfaceType$interfaceElems$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.InterfaceElems | undefined>(this, '_interface_elems', tree);
 }
 
 export function wrapMethodElem(data: T.MethodElem, tree: TreeHandle): T.MethodElem.Parsed {
@@ -2860,7 +2751,7 @@ export function wrapMethodElem(data: T.MethodElem, tree: TreeHandle): T.MethodEl
 		$with: undefined as unknown as object,
 		name: O.objectMethodElem$name,
 		parameters: O.objectMethodElem$parameters,
-		returnType: O.objectMethodElem$returnType,
+		results: O.objectMethodElem$results,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2880,7 +2771,7 @@ export function wrapMethodElem(data: T.MethodElem, tree: TreeHandle): T.MethodEl
 	node.$with = {
 		name: O.objectMethodElem$with$name,
 		parameters: O.objectMethodElem$with$parameters,
-		returnType: O.objectMethodElem$with$returnType,
+		results: O.objectMethodElem$with$results,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2941,13 +2832,10 @@ function wrapMethodElem$with(node: Held, setter: string, args: readonly unknown[
 				],
 				TSKindId.ParameterList
 			);
-		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.MethodElem['_return_type']>) =>
+		case 'results':
+			return applySetter(args, (v: NonNullable<T.MethodElem['_results']>) =>
 				rebuilt(node, handle, () =>
-					wrapMethodElem(
-						{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.MethodElem, 'returnType', v) },
-						tree
-					)
+					wrapMethodElem({ ...$edited(data), _results: admitSlot(handle, TSKindId.MethodElem, 'results', v) }, tree)
 				)
 			);
 	}
@@ -2965,7 +2853,7 @@ export function wrapTypeElem(data: T.TypeElem, tree: TreeHandle): T.TypeElem.Par
 		...data,
 		$type: TSKindId.TypeElem as const,
 		$with: undefined as unknown as object,
-		types: O.objectTypeElem$types,
+		content: O.objectTypeElem$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2982,7 +2870,7 @@ export function wrapTypeElem(data: T.TypeElem, tree: TreeHandle): T.TypeElem.Par
 		[WITH]: wrapTypeElem$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { types: O.objectTypeElem$with$types, [RECEIVER]: node };
+	node.$with = { content: O.objectTypeElem$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeElem.Parsed;
 }
@@ -2991,10 +2879,10 @@ function wrapTypeElem$with(node: Held, setter: string, args: readonly unknown[])
 	const data = node[INPUT] as T.TypeElem;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'types':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeElem['_type']>[number]>) =>
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.TypeElem['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapTypeElem({ ...$edited(data), _type: admitSlot(handle, TSKindId.TypeElem, 'types', restItems(v)) }, tree)
+					wrapTypeElem({ ...$edited(data), _content: admitSlot(handle, TSKindId.TypeElem, 'content', v) }, tree)
 				)
 			);
 	}
@@ -3057,7 +2945,7 @@ export function wrapFunctionType(data: T.FunctionType, tree: TreeHandle): T.Func
 		$type: TSKindId.FunctionType as const,
 		$with: undefined as unknown as object,
 		parameters: O.objectFunctionType$parameters,
-		result: O.objectFunctionType$result,
+		results: O.objectFunctionType$results,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3076,7 +2964,7 @@ export function wrapFunctionType(data: T.FunctionType, tree: TreeHandle): T.Func
 	};
 	node.$with = {
 		parameters: O.objectFunctionType$with$parameters,
-		result: O.objectFunctionType$with$result,
+		results: O.objectFunctionType$with$results,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -3131,10 +3019,10 @@ function wrapFunctionType$with(node: Held, setter: string, args: readonly unknow
 				],
 				TSKindId.ParameterList
 			);
-		case 'result':
-			return applySetter(args, (v: NonNullable<T.FunctionType['_result']>) =>
+		case 'results':
+			return applySetter(args, (v: NonNullable<T.FunctionType['_results']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionType({ ...$edited(data), _result: admitSlot(handle, TSKindId.FunctionType, 'result', v) }, tree)
+					wrapFunctionType({ ...$edited(data), _results: admitSlot(handle, TSKindId.FunctionType, 'results', v) }, tree)
 				)
 			);
 	}
@@ -3146,13 +3034,50 @@ function wrapFunctionType$parameters$native(this: object) {
 	return hydrateSlot<T.ParameterList>(this, '_parameters', tree);
 }
 
+function wrapBlock$listRead(this: { readonly statementList: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.statementList(), 'items'), undefined);
+}
 export function wrapBlock(data: T.Block, tree: TreeHandle): T.Block.Parsed {
 	const handle = currentHandle();
+	const listView = ownerView(data._statement_list, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
 	const node = {
 		...data,
 		$type: TSKindId.Block as const,
 		$with: undefined as unknown as object,
 		statementList: O.objectBlock$statementList,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectBlock$separator,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3161,6 +3086,8 @@ export function wrapBlock(data: T.Block, tree: TreeHandle): T.Block.Parsed {
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -3171,6 +3098,10 @@ export function wrapBlock(data: T.Block, tree: TreeHandle): T.Block.Parsed {
 	};
 	node.$with = { statementList: O.objectBlock$with$statementList, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapBlock$listRead)
+	);
 	return node as unknown as T.Block.Parsed;
 }
 function wrapBlock$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -3183,23 +3114,39 @@ function wrapBlock$with(node: Held, setter: string, args: readonly unknown[]): u
 				node,
 				'statementList',
 				'_statement_list',
-				'content',
+				'items',
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.Block['_statement_list']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapBlock(
-								{ ...$edited(data), _statement_list: admitSlot(handle, TSKindId.Block, 'statementList', v) },
-								tree
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'statementList',
+									kind: TSKindId.StatementList as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildStatementList
+								},
+								(v: NonNullable<T.Block['_statement_list']>) =>
+									wrapBlock(
+										{ ...$edited(data), _statement_list: admitSlot(handle, TSKindId.Block, 'statementList', v) },
+										tree
+									)
 							)
 						)
 					),
 				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildStatementList(v), TSKindId.StatementList)),
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
 				TSKindId.StatementList
 			);
 	}
@@ -3211,13 +3158,48 @@ function wrapBlock$statementList$native(this: object) {
 	return hydrateSlot<T.StatementList | undefined>(this, '_statement_list', tree);
 }
 
+function wrapStatementList$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
 export function wrapStatementList(data: T.StatementList, tree: TreeHandle): T.StatementList.Parsed {
 	const handle = currentHandle();
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.StatementList as const,
 		$with: undefined as unknown as object,
-		content: O.objectStatementList$content,
+		items: O.objectStatementList$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectStatementList$separator,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3226,6 +3208,8 @@ export function wrapStatementList(data: T.StatementList, tree: TreeHandle): T.St
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -3234,8 +3218,14 @@ export function wrapStatementList(data: T.StatementList, tree: TreeHandle): T.St
 		[WITH]: wrapStatementList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectStatementList$with$content, [RECEIVER]: node };
+	node.$with = {
+		items: O.objectStatementList$with$items,
+		separator: O.objectStatementList$with$separator,
+		delimiter: O.objectStatementList$with$delimiter,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(node, wrapStatementList$listRead);
 	return node as unknown as T.StatementList.Parsed;
 }
 function wrapStatementList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -3243,14 +3233,58 @@ function wrapStatementList$with(node: Held, setter: string, args: readonly unkno
 	const data = node[INPUT] as T.StatementList;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.StatementList['_content']>) =>
+		case 'items':
+			return applySetter(args, (...v: NonNullable<T.StatementList['_item']>) =>
 				rebuilt(node, handle, () =>
-					wrapStatementList(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.StatementList, 'content', v) },
-						tree
-					)
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
+						? withOptions(
+								wrapStatementList(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.StatementList,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapStatementList(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.StatementList, 'items', restItems(v)) },
+								tree
+							)
 				)
+			);
+		case 'separator':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['separator']
+					>
+				) => rebuilt(node, handle, () => wrapStatementList({ ...$edited(data), _separator: v }, tree))
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['delimiter']
+					>
+				) => rebuilt(node, handle, () => wrapStatementList({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`statement_list has no $with.${setter}`);
@@ -3363,8 +3397,7 @@ export function wrapReceiveStatement(data: T.ReceiveStatement, tree: TreeHandle)
 		...data,
 		$type: TSKindId.ReceiveStatement as const,
 		$with: undefined as unknown as object,
-		receiveStatementGroup: O.objectReceiveStatement$receiveStatementGroup,
-		right: O.objectReceiveStatement$right,
+		content: O.objectReceiveStatement$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3381,11 +3414,7 @@ export function wrapReceiveStatement(data: T.ReceiveStatement, tree: TreeHandle)
 		[WITH]: wrapReceiveStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		receiveStatementGroup: O.objectReceiveStatement$with$receiveStatementGroup,
-		right: O.objectReceiveStatement$with$right,
-		[RECEIVER]: node
-	};
+	node.$with = { content: O.objectReceiveStatement$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ReceiveStatement.Parsed;
 }
@@ -3394,23 +3423,11 @@ function wrapReceiveStatement$with(node: Held, setter: string, args: readonly un
 	const data = node[INPUT] as T.ReceiveStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'receiveStatementGroup':
-			return applySetter(args, (v: NonNullable<T.ReceiveStatement['_receive_statement_group']>) =>
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.ReceiveStatement['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapReceiveStatement(
-						{
-							...$edited(data),
-							_receive_statement_group: admitSlot(handle, TSKindId.ReceiveStatement, 'receiveStatementGroup', v)
-						},
-						tree
-					)
-				)
-			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.ReceiveStatement['_right']>) =>
-				rebuilt(node, handle, () =>
-					wrapReceiveStatement(
-						{ ...$edited(data), _right: admitSlot(handle, TSKindId.ReceiveStatement, 'right', v) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ReceiveStatement, 'content', v) },
 						tree
 					)
 				)
@@ -3425,7 +3442,7 @@ export function wrapIncStatement(data: T.IncStatement, tree: TreeHandle): T.IncS
 		...data,
 		$type: TSKindId.IncStatement as const,
 		$with: undefined as unknown as object,
-		expression: O.objectIncStatement$expression,
+		argument: O.objectIncStatement$argument,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3442,7 +3459,7 @@ export function wrapIncStatement(data: T.IncStatement, tree: TreeHandle): T.IncS
 		[WITH]: wrapIncStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: O.objectIncStatement$with$expression, [RECEIVER]: node };
+	node.$with = { argument: O.objectIncStatement$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.IncStatement.Parsed;
 }
@@ -3451,11 +3468,11 @@ function wrapIncStatement$with(node: Held, setter: string, args: readonly unknow
 	const data = node[INPUT] as T.IncStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'expression':
-			return applySetter(args, (v: NonNullable<T.IncStatement['_expression']>) =>
+		case 'argument':
+			return applySetter(args, (v: NonNullable<T.IncStatement['_argument']>) =>
 				rebuilt(node, handle, () =>
 					wrapIncStatement(
-						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.IncStatement, 'expression', v) },
+						{ ...$edited(data), _argument: admitSlot(handle, TSKindId.IncStatement, 'argument', v) },
 						tree
 					)
 				)
@@ -3470,7 +3487,7 @@ export function wrapDecStatement(data: T.DecStatement, tree: TreeHandle): T.DecS
 		...data,
 		$type: TSKindId.DecStatement as const,
 		$with: undefined as unknown as object,
-		expression: O.objectDecStatement$expression,
+		argument: O.objectDecStatement$argument,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3487,7 +3504,7 @@ export function wrapDecStatement(data: T.DecStatement, tree: TreeHandle): T.DecS
 		[WITH]: wrapDecStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: O.objectDecStatement$with$expression, [RECEIVER]: node };
+	node.$with = { argument: O.objectDecStatement$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DecStatement.Parsed;
 }
@@ -3496,155 +3513,17 @@ function wrapDecStatement$with(node: Held, setter: string, args: readonly unknow
 	const data = node[INPUT] as T.DecStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'expression':
-			return applySetter(args, (v: NonNullable<T.DecStatement['_expression']>) =>
+		case 'argument':
+			return applySetter(args, (v: NonNullable<T.DecStatement['_argument']>) =>
 				rebuilt(node, handle, () =>
 					wrapDecStatement(
-						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.DecStatement, 'expression', v) },
+						{ ...$edited(data), _argument: admitSlot(handle, TSKindId.DecStatement, 'argument', v) },
 						tree
 					)
 				)
 			);
 	}
 	throw new Error(`dec_statement has no $with.${setter}`);
-}
-
-export function wrapAssignmentStatement(data: T.AssignmentStatement, tree: TreeHandle): T.AssignmentStatement.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.AssignmentStatement as const,
-		$with: undefined as unknown as object,
-		left: O.objectAssignmentStatement$left,
-		operator: O.objectAssignmentStatement$operator,
-		right: O.objectAssignmentStatement$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapAssignmentStatement$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		left: O.objectAssignmentStatement$with$left,
-		operator: O.objectAssignmentStatement$with$operator,
-		right: O.objectAssignmentStatement$with$right,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AssignmentStatement.Parsed;
-}
-function wrapAssignmentStatement$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.AssignmentStatement;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'left':
-			return hoistedWith(
-				node,
-				'left',
-				'_left',
-				'expressions',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'left',
-									kind: TSKindId.ExpressionList as const,
-									items: 'expressions',
-									optional: false,
-									make: RAW.buildExpressionList
-								},
-								(v: NonNullable<T.AssignmentStatement['_left']>) =>
-									wrapAssignmentStatement(
-										{ ...$edited(data), _left: admitSlot(handle, TSKindId.AssignmentStatement, 'left', v) },
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ExpressionList
-			);
-		case 'operator':
-			return applySetter(args, (v: NonNullable<T.AssignmentStatement['_operator']>) =>
-				rebuilt(node, handle, () =>
-					wrapAssignmentStatement(
-						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.AssignmentStatement, 'operator', v) },
-						tree
-					)
-				)
-			);
-		case 'right':
-			return hoistedWith(
-				node,
-				'right',
-				'_right',
-				'expressions',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'right',
-									kind: TSKindId.ExpressionList as const,
-									items: 'expressions',
-									optional: false,
-									make: RAW.buildExpressionList
-								},
-								(v: NonNullable<T.AssignmentStatement['_right']>) =>
-									wrapAssignmentStatement(
-										{ ...$edited(data), _right: admitSlot(handle, TSKindId.AssignmentStatement, 'right', v) },
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ExpressionList
-			);
-	}
-	throw new Error(`assignment_statement has no $with.${setter}`);
-}
-
-function wrapAssignmentStatement$left$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ExpressionList>(this, '_left', tree);
-}
-
-function wrapAssignmentStatement$right$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ExpressionList>(this, '_right', tree);
 }
 
 export function wrapShortVarDeclaration(data: T.ShortVarDeclaration, tree: TreeHandle): T.ShortVarDeclaration.Parsed {
@@ -3781,7 +3660,7 @@ export function wrapLabeledStatement(data: T.LabeledStatement, tree: TreeHandle)
 		$type: TSKindId.LabeledStatement as const,
 		$with: undefined as unknown as object,
 		label: O.objectLabeledStatement$label,
-		statement: O.objectLabeledStatement$statement,
+		body: O.objectLabeledStatement$body,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3800,7 +3679,7 @@ export function wrapLabeledStatement(data: T.LabeledStatement, tree: TreeHandle)
 	};
 	node.$with = {
 		label: O.objectLabeledStatement$with$label,
-		statement: O.objectLabeledStatement$with$statement,
+		body: O.objectLabeledStatement$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -3820,11 +3699,11 @@ function wrapLabeledStatement$with(node: Held, setter: string, args: readonly un
 					)
 				)
 			);
-		case 'statement':
-			return applySetter(args, (v: NonNullable<T.LabeledStatement['_statement']>) =>
+		case 'body':
+			return applySetter(args, (v: NonNullable<T.LabeledStatement['_body']>) =>
 				rebuilt(node, handle, () =>
 					wrapLabeledStatement(
-						{ ...$edited(data), _statement: admitSlot(handle, TSKindId.LabeledStatement, 'statement', v) },
+						{ ...$edited(data), _body: admitSlot(handle, TSKindId.LabeledStatement, 'body', v) },
 						tree
 					)
 				)
@@ -3974,7 +3853,7 @@ export function wrapGotoStatement(data: T.GotoStatement, tree: TreeHandle): T.Go
 		...data,
 		$type: TSKindId.GotoStatement as const,
 		$with: undefined as unknown as object,
-		identifier: O.objectGotoStatement$identifier,
+		label: O.objectGotoStatement$label,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3991,7 +3870,7 @@ export function wrapGotoStatement(data: T.GotoStatement, tree: TreeHandle): T.Go
 		[WITH]: wrapGotoStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { identifier: O.objectGotoStatement$with$identifier, [RECEIVER]: node };
+	node.$with = { label: O.objectGotoStatement$with$label, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.GotoStatement.Parsed;
 }
@@ -4000,13 +3879,10 @@ function wrapGotoStatement$with(node: Held, setter: string, args: readonly unkno
 	const data = node[INPUT] as T.GotoStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'identifier':
-			return applySetter(args, (v: NonNullable<T.GotoStatement['_identifier']>) =>
+		case 'label':
+			return applySetter(args, (v: NonNullable<T.GotoStatement['_label']>) =>
 				rebuilt(node, handle, () =>
-					wrapGotoStatement(
-						{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.GotoStatement, 'identifier', v) },
-						tree
-					)
+					wrapGotoStatement({ ...$edited(data), _label: admitSlot(handle, TSKindId.GotoStatement, 'label', v) }, tree)
 				)
 			);
 	}
@@ -4103,7 +3979,7 @@ export function wrapGoStatement(data: T.GoStatement, tree: TreeHandle): T.GoStat
 		...data,
 		$type: TSKindId.GoStatement as const,
 		$with: undefined as unknown as object,
-		expression: O.objectGoStatement$expression,
+		call: O.objectGoStatement$call,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4120,7 +3996,7 @@ export function wrapGoStatement(data: T.GoStatement, tree: TreeHandle): T.GoStat
 		[WITH]: wrapGoStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: O.objectGoStatement$with$expression, [RECEIVER]: node };
+	node.$with = { call: O.objectGoStatement$with$call, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.GoStatement.Parsed;
 }
@@ -4129,13 +4005,10 @@ function wrapGoStatement$with(node: Held, setter: string, args: readonly unknown
 	const data = node[INPUT] as T.GoStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'expression':
-			return applySetter(args, (v: NonNullable<T.GoStatement['_expression']>) =>
+		case 'call':
+			return applySetter(args, (v: NonNullable<T.GoStatement['_call']>) =>
 				rebuilt(node, handle, () =>
-					wrapGoStatement(
-						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.GoStatement, 'expression', v) },
-						tree
-					)
+					wrapGoStatement({ ...$edited(data), _call: admitSlot(handle, TSKindId.GoStatement, 'call', v) }, tree)
 				)
 			);
 	}
@@ -4148,7 +4021,7 @@ export function wrapDeferStatement(data: T.DeferStatement, tree: TreeHandle): T.
 		...data,
 		$type: TSKindId.DeferStatement as const,
 		$with: undefined as unknown as object,
-		expression: O.objectDeferStatement$expression,
+		call: O.objectDeferStatement$call,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4165,7 +4038,7 @@ export function wrapDeferStatement(data: T.DeferStatement, tree: TreeHandle): T.
 		[WITH]: wrapDeferStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expression: O.objectDeferStatement$with$expression, [RECEIVER]: node };
+	node.$with = { call: O.objectDeferStatement$with$call, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DeferStatement.Parsed;
 }
@@ -4174,13 +4047,10 @@ function wrapDeferStatement$with(node: Held, setter: string, args: readonly unkn
 	const data = node[INPUT] as T.DeferStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'expression':
-			return applySetter(args, (v: NonNullable<T.DeferStatement['_expression']>) =>
+		case 'call':
+			return applySetter(args, (v: NonNullable<T.DeferStatement['_call']>) =>
 				rebuilt(node, handle, () =>
-					wrapDeferStatement(
-						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.DeferStatement, 'expression', v) },
-						tree
-					)
+					wrapDeferStatement({ ...$edited(data), _call: admitSlot(handle, TSKindId.DeferStatement, 'call', v) }, tree)
 				)
 			);
 	}
@@ -4255,27 +4125,43 @@ function wrapIfStatement$with(node: Held, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.IfStatement['_consequence']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapIfStatement(
-								{ ...$edited(data), _consequence: admitSlot(handle, TSKindId.IfStatement, 'consequence', v) },
-								tree
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'consequence',
+									kind: TSKindId.Block as const,
+									items: 'statementList',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
+								(v: NonNullable<T.IfStatement['_consequence']>) =>
+									wrapIfStatement(
+										{ ...$edited(data), _consequence: admitSlot(handle, TSKindId.IfStatement, 'consequence', v) },
+										tree
+									)
 							)
 						)
 					),
 				undefined,
-				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) =>
-								RAW.buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : RAW.buildStatementList(v)),
-							TSKindId.Block
-						)
-					),
-				TSKindId.Block
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? RAW.buildBlock()
+							: RAW.buildBlock(
+									isNodeOfKind(v, TSKindId.StatementList)
+										? (v as never)
+										: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.StatementList]))
+				],
+				TSKindId.Block,
+				undefined,
+				true
 			);
 		case 'alternative':
 			return applySetter(args, (v: NonNullable<T.IfStatement['_alternative']>) =>
@@ -4293,82 +4179,6 @@ function wrapIfStatement$with(node: Held, setter: string, args: readonly unknown
 function wrapIfStatement$consequence$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.Block>(this, '_consequence', tree);
-}
-
-export function wrapForStatement(data: T.ForStatement, tree: TreeHandle): T.ForStatement.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ForStatement as const,
-		$with: undefined as unknown as object,
-		content: O.objectForStatement$content,
-		body: O.objectForStatement$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapForStatement$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectForStatement$with$content, body: O.objectForStatement$with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForStatement.Parsed;
-}
-function wrapForStatement$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ForStatement;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ForStatement['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapForStatement({ ...$edited(data), _content: admitSlot(handle, TSKindId.ForStatement, 'content', v) }, tree)
-				)
-			);
-		case 'body':
-			return hoistedWith(
-				node,
-				'body',
-				'_body',
-				'statementList',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (v: NonNullable<T.ForStatement['_body']>) =>
-						rebuilt(node, handle, () =>
-							wrapForStatement({ ...$edited(data), _body: admitSlot(handle, TSKindId.ForStatement, 'body', v) }, tree)
-						)
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) =>
-								RAW.buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : RAW.buildStatementList(v)),
-							TSKindId.Block
-						)
-					),
-				TSKindId.Block
-			);
-	}
-	throw new Error(`for_statement has no $with.${setter}`);
-}
-
-function wrapForStatement$body$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.Block>(this, '_body', tree);
 }
 
 export function wrapForClause(data: T.ForClause, tree: TreeHandle): T.ForClause.Parsed {
@@ -4435,65 +4245,6 @@ function wrapForClause$with(node: Held, setter: string, args: readonly unknown[]
 	throw new Error(`for_clause has no $with.${setter}`);
 }
 
-export function wrapRangeClause(data: T.RangeClause, tree: TreeHandle): T.RangeClause.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.RangeClause as const,
-		$with: undefined as unknown as object,
-		receiveStatementGroup: O.objectRangeClause$receiveStatementGroup,
-		right: O.objectRangeClause$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapRangeClause$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		receiveStatementGroup: O.objectRangeClause$with$receiveStatementGroup,
-		right: O.objectRangeClause$with$right,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RangeClause.Parsed;
-}
-function wrapRangeClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RangeClause;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'receiveStatementGroup':
-			return applySetter(args, (v: NonNullable<T.RangeClause['_receive_statement_group']>) =>
-				rebuilt(node, handle, () =>
-					wrapRangeClause(
-						{
-							...$edited(data),
-							_receive_statement_group: admitSlot(handle, TSKindId.RangeClause, 'receiveStatementGroup', v)
-						},
-						tree
-					)
-				)
-			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.RangeClause['_right']>) =>
-				rebuilt(node, handle, () =>
-					wrapRangeClause({ ...$edited(data), _right: admitSlot(handle, TSKindId.RangeClause, 'right', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`range_clause has no $with.${setter}`);
-}
-
 export function wrapExpressionSwitchStatement(
 	data: T.ExpressionSwitchStatement,
 	tree: TreeHandle
@@ -4505,7 +4256,7 @@ export function wrapExpressionSwitchStatement(
 		$with: undefined as unknown as object,
 		initializer: O.objectExpressionSwitchStatement$initializer,
 		value: O.objectExpressionSwitchStatement$value,
-		elements: O.objectExpressionSwitchStatement$elements,
+		cases: O.objectExpressionSwitchStatement$cases,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4525,7 +4276,7 @@ export function wrapExpressionSwitchStatement(
 	node.$with = {
 		initializer: O.objectExpressionSwitchStatement$with$initializer,
 		value: O.objectExpressionSwitchStatement$with$value,
-		elements: O.objectExpressionSwitchStatement$with$elements,
+		cases: O.objectExpressionSwitchStatement$with$cases,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
@@ -4554,14 +4305,11 @@ function wrapExpressionSwitchStatement$with(node: Held, setter: string, args: re
 					)
 				)
 			);
-		case 'elements':
-			return applySetter(args, (...v: NonNullable<T.ExpressionSwitchStatement['_elements']>[number][]) =>
+		case 'cases':
+			return applySetter(args, (...v: NonNullable<T.ExpressionSwitchStatement['_cases']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapExpressionSwitchStatement(
-						{
-							...$edited(data),
-							_elements: admitSlot(handle, TSKindId.ExpressionSwitchStatement, 'elements', restItems(v))
-						},
+						{ ...$edited(data), _cases: admitSlot(handle, TSKindId.ExpressionSwitchStatement, 'cases', restItems(v)) },
 						tree
 					)
 				)
@@ -4650,23 +4398,42 @@ function wrapExpressionCase$with(node: Held, setter: string, args: readonly unkn
 				node,
 				'statementList',
 				'_statement_list',
-				'content',
+				'items',
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.ExpressionCase['_statement_list']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapExpressionCase(
-								{ ...$edited(data), _statement_list: admitSlot(handle, TSKindId.ExpressionCase, 'statementList', v) },
-								tree
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'statementList',
+									kind: TSKindId.StatementList as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildStatementList
+								},
+								(v: NonNullable<T.ExpressionCase['_statement_list']>) =>
+									wrapExpressionCase(
+										{
+											...$edited(data),
+											_statement_list: admitSlot(handle, TSKindId.ExpressionCase, 'statementList', v)
+										},
+										tree
+									)
 							)
 						)
 					),
 				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildStatementList(v), TSKindId.StatementList)),
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
 				TSKindId.StatementList
 			);
 	}
@@ -4683,13 +4450,50 @@ function wrapExpressionCase$statementList$native(this: object) {
 	return hydrateSlot<T.StatementList | undefined>(this, '_statement_list', tree);
 }
 
+function wrapDefaultCase$listRead(this: { readonly statementList: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.statementList(), 'items'), undefined);
+}
 export function wrapDefaultCase(data: T.DefaultCase, tree: TreeHandle): T.DefaultCase.Parsed {
 	const handle = currentHandle();
+	const listView = ownerView(data._statement_list, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
 	const node = {
 		...data,
 		$type: TSKindId.DefaultCase as const,
 		$with: undefined as unknown as object,
 		statementList: O.objectDefaultCase$statementList,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectDefaultCase$separator,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4698,6 +4502,8 @@ export function wrapDefaultCase(data: T.DefaultCase, tree: TreeHandle): T.Defaul
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -4708,6 +4514,10 @@ export function wrapDefaultCase(data: T.DefaultCase, tree: TreeHandle): T.Defaul
 	};
 	node.$with = { statementList: O.objectDefaultCase$with$statementList, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapDefaultCase$listRead)
+	);
 	return node as unknown as T.DefaultCase.Parsed;
 }
 function wrapDefaultCase$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -4720,23 +4530,39 @@ function wrapDefaultCase$with(node: Held, setter: string, args: readonly unknown
 				node,
 				'statementList',
 				'_statement_list',
-				'content',
+				'items',
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.DefaultCase['_statement_list']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapDefaultCase(
-								{ ...$edited(data), _statement_list: admitSlot(handle, TSKindId.DefaultCase, 'statementList', v) },
-								tree
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'statementList',
+									kind: TSKindId.StatementList as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildStatementList
+								},
+								(v: NonNullable<T.DefaultCase['_statement_list']>) =>
+									wrapDefaultCase(
+										{ ...$edited(data), _statement_list: admitSlot(handle, TSKindId.DefaultCase, 'statementList', v) },
+										tree
+									)
 							)
 						)
 					),
 				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildStatementList(v), TSKindId.StatementList)),
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
 				TSKindId.StatementList
 			);
 	}
@@ -4757,7 +4583,7 @@ export function wrapTypeSwitchStatement(data: T.TypeSwitchStatement, tree: TreeH
 		initializer: O.objectTypeSwitchStatement$initializer,
 		alias: O.objectTypeSwitchStatement$alias,
 		value: O.objectTypeSwitchStatement$value,
-		elements: O.objectTypeSwitchStatement$elements,
+		cases: O.objectTypeSwitchStatement$cases,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4778,7 +4604,7 @@ export function wrapTypeSwitchStatement(data: T.TypeSwitchStatement, tree: TreeH
 		initializer: O.objectTypeSwitchStatement$with$initializer,
 		alias: O.objectTypeSwitchStatement$with$alias,
 		value: O.objectTypeSwitchStatement$with$value,
-		elements: O.objectTypeSwitchStatement$with$elements,
+		cases: O.objectTypeSwitchStatement$with$cases,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -4847,11 +4673,11 @@ function wrapTypeSwitchStatement$with(node: Held, setter: string, args: readonly
 					)
 				)
 			);
-		case 'elements':
-			return applySetter(args, (...v: NonNullable<T.TypeSwitchStatement['_elements']>[number][]) =>
+		case 'cases':
+			return applySetter(args, (...v: NonNullable<T.TypeSwitchStatement['_cases']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapTypeSwitchStatement(
-						{ ...$edited(data), _elements: admitSlot(handle, TSKindId.TypeSwitchStatement, 'elements', restItems(v)) },
+						{ ...$edited(data), _cases: admitSlot(handle, TSKindId.TypeSwitchStatement, 'cases', restItems(v)) },
 						tree
 					)
 				)
@@ -4871,7 +4697,7 @@ export function wrapTypeCase(data: T.TypeCase, tree: TreeHandle): T.TypeCase.Par
 		...data,
 		$type: TSKindId.TypeCase as const,
 		$with: undefined as unknown as object,
-		types: O.objectTypeCase$types,
+		labels: O.objectTypeCase$labels,
 		statementList: O.objectTypeCase$statementList,
 		$render: objectRender,
 		toString: handleToString,
@@ -4890,7 +4716,7 @@ export function wrapTypeCase(data: T.TypeCase, tree: TreeHandle): T.TypeCase.Par
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		types: O.objectTypeCase$with$types,
+		labels: O.objectTypeCase$with$labels,
 		statementList: O.objectTypeCase$with$statementList,
 		[RECEIVER]: node
 	};
@@ -4902,10 +4728,13 @@ function wrapTypeCase$with(node: Held, setter: string, args: readonly unknown[])
 	const data = node[INPUT] as T.TypeCase;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'types':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeCase['_type']>[number]>) =>
+		case 'labels':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeCase['_labels']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapTypeCase({ ...$edited(data), _type: admitSlot(handle, TSKindId.TypeCase, 'types', restItems(v)) }, tree)
+					wrapTypeCase(
+						{ ...$edited(data), _labels: admitSlot(handle, TSKindId.TypeCase, 'labels', restItems(v)) },
+						tree
+					)
 				)
 			);
 		case 'statementList':
@@ -4913,23 +4742,39 @@ function wrapTypeCase$with(node: Held, setter: string, args: readonly unknown[])
 				node,
 				'statementList',
 				'_statement_list',
-				'content',
+				'items',
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.TypeCase['_statement_list']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapTypeCase(
-								{ ...$edited(data), _statement_list: admitSlot(handle, TSKindId.TypeCase, 'statementList', v) },
-								tree
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'statementList',
+									kind: TSKindId.StatementList as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildStatementList
+								},
+								(v: NonNullable<T.TypeCase['_statement_list']>) =>
+									wrapTypeCase(
+										{ ...$edited(data), _statement_list: admitSlot(handle, TSKindId.TypeCase, 'statementList', v) },
+										tree
+									)
 							)
 						)
 					),
 				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildStatementList(v), TSKindId.StatementList)),
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
 				TSKindId.StatementList
 			);
 	}
@@ -4947,7 +4792,7 @@ export function wrapSelectStatement(data: T.SelectStatement, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.SelectStatement as const,
 		$with: undefined as unknown as object,
-		elements: O.objectSelectStatement$elements,
+		cases: O.objectSelectStatement$cases,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4964,7 +4809,7 @@ export function wrapSelectStatement(data: T.SelectStatement, tree: TreeHandle): 
 		[WITH]: wrapSelectStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectSelectStatement$with$elements, [RECEIVER]: node };
+	node.$with = { cases: O.objectSelectStatement$with$cases, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.SelectStatement.Parsed;
 }
@@ -4973,11 +4818,11 @@ function wrapSelectStatement$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.SelectStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'elements':
-			return applySetter(args, (...v: NonNullable<T.SelectStatement['_elements']>[number][]) =>
+		case 'cases':
+			return applySetter(args, (...v: NonNullable<T.SelectStatement['_cases']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapSelectStatement(
-						{ ...$edited(data), _elements: admitSlot(handle, TSKindId.SelectStatement, 'elements', restItems(v)) },
+						{ ...$edited(data), _cases: admitSlot(handle, TSKindId.SelectStatement, 'cases', restItems(v)) },
 						tree
 					)
 				)
@@ -5037,26 +4882,42 @@ function wrapCommunicationCase$with(node: Held, setter: string, args: readonly u
 				node,
 				'statementList',
 				'_statement_list',
-				'content',
+				'items',
 				true,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.CommunicationCase['_statement_list']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapCommunicationCase(
+							listSlotWith(
+								node,
+								args,
 								{
-									...$edited(data),
-									_statement_list: admitSlot(handle, TSKindId.CommunicationCase, 'statementList', v)
+									slot: 'statementList',
+									kind: TSKindId.StatementList as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildStatementList
 								},
-								tree
+								(v: NonNullable<T.CommunicationCase['_statement_list']>) =>
+									wrapCommunicationCase(
+										{
+											...$edited(data),
+											_statement_list: admitSlot(handle, TSKindId.CommunicationCase, 'statementList', v)
+										},
+										tree
+									)
 							)
 						)
 					),
 				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildStatementList(v), TSKindId.StatementList)),
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
 				TSKindId.StatementList
 			);
 	}
@@ -5116,51 +4977,6 @@ function wrapParenthesizedExpression$with(node: Held, setter: string, args: read
 	throw new Error(`parenthesized_expression has no $with.${setter}`);
 }
 
-export function wrapCallExpression(data: T.CallExpression, tree: TreeHandle): T.CallExpression.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.CallExpression as const,
-		$with: undefined as unknown as object,
-		content: O.objectCallExpression$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapCallExpression$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectCallExpression$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.CallExpression.Parsed;
-}
-function wrapCallExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.CallExpression;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.CallExpression['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapCallExpression(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.CallExpression, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`call_expression has no $with.${setter}`);
-}
-
 export function wrapVariadicArgument(data: T.VariadicArgument, tree: TreeHandle): T.VariadicArgument.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -5214,7 +5030,7 @@ export function wrapSpecialArgumentList(data: T.SpecialArgumentList, tree: TreeH
 		$with: undefined as unknown as object,
 		specialArgumentListGroup: O.objectSpecialArgumentList$specialArgumentListGroup,
 		type: data._special_argument_list_group === undefined ? undefined : O.objectSpecialArgumentList$type,
-		expressions: data._special_argument_list_group === undefined ? undefined : O.objectSpecialArgumentList$expressions,
+		sizes: data._special_argument_list_group === undefined ? undefined : O.objectSpecialArgumentList$sizes,
 		trailingComma:
 			data._special_argument_list_group === undefined ? undefined : O.objectSpecialArgumentList$trailingComma,
 		$has: hasSlot,
@@ -5237,7 +5053,7 @@ export function wrapSpecialArgumentList(data: T.SpecialArgumentList, tree: TreeH
 	node.$with = {
 		specialArgumentListGroup: O.objectSpecialArgumentList$with$specialArgumentListGroup,
 		type: O.objectSpecialArgumentList$with$type,
-		expressions: O.objectSpecialArgumentList$with$expressions,
+		sizes: O.objectSpecialArgumentList$with$sizes,
 		trailingComma: O.objectSpecialArgumentList$with$trailingComma,
 		[RECEIVER]: node
 	};
@@ -5278,7 +5094,7 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 							make: RAW.buildSpecialArgumentListGroup,
 							keys: [
 								{ name: 'type', rest: false, required: true },
-								{ name: 'expressions', rest: true },
+								{ name: 'sizes', rest: true },
 								{ name: 'trailingComma', rest: false }
 							]
 						},
@@ -5301,7 +5117,7 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 					)
 				)
 			);
-		case 'expressions':
+		case 'sizes':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
@@ -5311,11 +5127,11 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 							make: RAW.buildSpecialArgumentListGroup,
 							keys: [
 								{ name: 'type', rest: false, required: true },
-								{ name: 'expressions', rest: true },
+								{ name: 'sizes', rest: true },
 								{ name: 'trailingComma', rest: false }
 							]
 						},
-						'expressions',
+						'sizes',
 						args,
 						(v: NonNullable<T.SpecialArgumentList['_special_argument_list_group']>) =>
 							wrapSpecialArgumentList(
@@ -5344,7 +5160,7 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 							make: RAW.buildSpecialArgumentListGroup,
 							keys: [
 								{ name: 'type', rest: false, required: true },
-								{ name: 'expressions', rest: true },
+								{ name: 'sizes', rest: true },
 								{ name: 'trailingComma', rest: false }
 							]
 						},
@@ -5500,8 +5316,8 @@ export function wrapSelectorExpression(data: T.SelectorExpression, tree: TreeHan
 		...data,
 		$type: TSKindId.SelectorExpression as const,
 		$with: undefined as unknown as object,
-		operand: O.objectSelectorExpression$operand,
-		field: O.objectSelectorExpression$field,
+		object: O.objectSelectorExpression$object,
+		property: O.objectSelectorExpression$property,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -5519,8 +5335,8 @@ export function wrapSelectorExpression(data: T.SelectorExpression, tree: TreeHan
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		operand: O.objectSelectorExpression$with$operand,
-		field: O.objectSelectorExpression$with$field,
+		object: O.objectSelectorExpression$with$object,
+		property: O.objectSelectorExpression$with$property,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -5531,20 +5347,20 @@ function wrapSelectorExpression$with(node: Held, setter: string, args: readonly 
 	const data = node[INPUT] as T.SelectorExpression;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'operand':
-			return applySetter(args, (v: NonNullable<T.SelectorExpression['_operand']>) =>
+		case 'object':
+			return applySetter(args, (v: NonNullable<T.SelectorExpression['_object']>) =>
 				rebuilt(node, handle, () =>
 					wrapSelectorExpression(
-						{ ...$edited(data), _operand: admitSlot(handle, TSKindId.SelectorExpression, 'operand', v) },
+						{ ...$edited(data), _object: admitSlot(handle, TSKindId.SelectorExpression, 'object', v) },
 						tree
 					)
 				)
 			);
-		case 'field':
-			return applySetter(args, (v: NonNullable<T.SelectorExpression['_field']>) =>
+		case 'property':
+			return applySetter(args, (v: NonNullable<T.SelectorExpression['_property']>) =>
 				rebuilt(node, handle, () =>
 					wrapSelectorExpression(
-						{ ...$edited(data), _field: admitSlot(handle, TSKindId.SelectorExpression, 'field', v) },
+						{ ...$edited(data), _property: admitSlot(handle, TSKindId.SelectorExpression, 'property', v) },
 						tree
 					)
 				)
@@ -5559,7 +5375,7 @@ export function wrapIndexExpression(data: T.IndexExpression, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.IndexExpression as const,
 		$with: undefined as unknown as object,
-		operand: O.objectIndexExpression$operand,
+		object: O.objectIndexExpression$object,
 		index: O.objectIndexExpression$index,
 		$render: objectRender,
 		toString: handleToString,
@@ -5578,7 +5394,7 @@ export function wrapIndexExpression(data: T.IndexExpression, tree: TreeHandle): 
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		operand: O.objectIndexExpression$with$operand,
+		object: O.objectIndexExpression$with$object,
 		index: O.objectIndexExpression$with$index,
 		[RECEIVER]: node
 	};
@@ -5590,11 +5406,11 @@ function wrapIndexExpression$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.IndexExpression;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'operand':
-			return applySetter(args, (v: NonNullable<T.IndexExpression['_operand']>) =>
+		case 'object':
+			return applySetter(args, (v: NonNullable<T.IndexExpression['_object']>) =>
 				rebuilt(node, handle, () =>
 					wrapIndexExpression(
-						{ ...$edited(data), _operand: admitSlot(handle, TSKindId.IndexExpression, 'operand', v) },
+						{ ...$edited(data), _object: admitSlot(handle, TSKindId.IndexExpression, 'object', v) },
 						tree
 					)
 				)
@@ -5612,94 +5428,6 @@ function wrapIndexExpression$with(node: Held, setter: string, args: readonly unk
 	throw new Error(`index_expression has no $with.${setter}`);
 }
 
-export function wrapSliceExpression(data: T.SliceExpression, tree: TreeHandle): T.SliceExpression.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.SliceExpression as const,
-		$with: undefined as unknown as object,
-		operand: O.objectSliceExpression$operand,
-		start: O.objectSliceExpression$start,
-		end: O.objectSliceExpression$end,
-		capacity: O.objectSliceExpression$capacity,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapSliceExpression$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		operand: O.objectSliceExpression$with$operand,
-		start: O.objectSliceExpression$with$start,
-		end: O.objectSliceExpression$with$end,
-		capacity: O.objectSliceExpression$with$capacity,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.SliceExpression.Parsed;
-}
-function wrapSliceExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.SliceExpression;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'operand':
-			return applySetter(args, (v: NonNullable<T.SliceExpression['_operand']>) =>
-				rebuilt(node, handle, () =>
-					wrapSliceExpression(
-						{ ...$edited(data), _operand: admitSlot(handle, TSKindId.SliceExpression, 'operand', v) },
-						tree
-					)
-				)
-			);
-		case 'start':
-			return applySetter(args, (v: NonNullable<T.SliceExpression['_start']>) =>
-				rebuilt(node, handle, () =>
-					wrapSliceExpression(
-						{ ...$edited(data), _start: admitSlot(handle, TSKindId.SliceExpression, 'start', v) },
-						tree
-					)
-				)
-			);
-		case 'end':
-			return applySetter(args, (v: NonNullable<T.SliceExpression['_end']>) =>
-				rebuilt(
-					node,
-					handle,
-					() => (
-						fillsSlot(v) || refuseLostArm(node, handle, '_end', false),
-						wrapSliceExpression({ ...$edited(data), _end: admitSlot(handle, TSKindId.SliceExpression, 'end', v) }, tree)
-					)
-				)
-			);
-		case 'capacity':
-			return applySetter(args, (v: NonNullable<T.SliceExpression['_capacity']>) =>
-				rebuilt(
-					node,
-					handle,
-					() => (
-						fillsSlot(v) && (fillsSlot(data._end) || refuseLostArm(node, handle, '_capacity', true)),
-						wrapSliceExpression(
-							{ ...$edited(data), _capacity: admitSlot(handle, TSKindId.SliceExpression, 'capacity', v) },
-							tree
-						)
-					)
-				)
-			);
-	}
-	throw new Error(`slice_expression has no $with.${setter}`);
-}
-
 export function wrapTypeAssertionExpression(
 	data: T.TypeAssertionExpression,
 	tree: TreeHandle
@@ -5709,7 +5437,7 @@ export function wrapTypeAssertionExpression(
 		...data,
 		$type: TSKindId.TypeAssertionExpression as const,
 		$with: undefined as unknown as object,
-		operand: O.objectTypeAssertionExpression$operand,
+		expression: O.objectTypeAssertionExpression$expression,
 		type: O.objectTypeAssertionExpression$type,
 		$render: objectRender,
 		toString: handleToString,
@@ -5728,7 +5456,7 @@ export function wrapTypeAssertionExpression(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		operand: O.objectTypeAssertionExpression$with$operand,
+		expression: O.objectTypeAssertionExpression$with$expression,
 		type: O.objectTypeAssertionExpression$with$type,
 		[RECEIVER]: node
 	};
@@ -5740,11 +5468,11 @@ function wrapTypeAssertionExpression$with(node: Held, setter: string, args: read
 	const data = node[INPUT] as T.TypeAssertionExpression;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'operand':
-			return applySetter(args, (v: NonNullable<T.TypeAssertionExpression['_operand']>) =>
+		case 'expression':
+			return applySetter(args, (v: NonNullable<T.TypeAssertionExpression['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapTypeAssertionExpression(
-						{ ...$edited(data), _operand: admitSlot(handle, TSKindId.TypeAssertionExpression, 'operand', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.TypeAssertionExpression, 'expression', v) },
 						tree
 					)
 				)
@@ -5772,7 +5500,7 @@ export function wrapTypeConversionExpression(
 		$type: TSKindId.TypeConversionExpression as const,
 		$with: undefined as unknown as object,
 		type: O.objectTypeConversionExpression$type,
-		operand: O.objectTypeConversionExpression$operand,
+		expression: O.objectTypeConversionExpression$expression,
 		trailingComma: O.objectTypeConversionExpression$trailingComma,
 		$render: objectRender,
 		toString: handleToString,
@@ -5792,7 +5520,7 @@ export function wrapTypeConversionExpression(
 	};
 	node.$with = {
 		type: O.objectTypeConversionExpression$with$type,
-		operand: O.objectTypeConversionExpression$with$operand,
+		expression: O.objectTypeConversionExpression$with$expression,
 		trailingComma: O.objectTypeConversionExpression$with$trailingComma,
 		[RECEIVER]: node
 	};
@@ -5813,11 +5541,11 @@ function wrapTypeConversionExpression$with(node: Held, setter: string, args: rea
 					)
 				)
 			);
-		case 'operand':
-			return applySetter(args, (v: NonNullable<T.TypeConversionExpression['_operand']>) =>
+		case 'expression':
+			return applySetter(args, (v: NonNullable<T.TypeConversionExpression['_expression']>) =>
 				rebuilt(node, handle, () =>
 					wrapTypeConversionExpression(
-						{ ...$edited(data), _operand: admitSlot(handle, TSKindId.TypeConversionExpression, 'operand', v) },
+						{ ...$edited(data), _expression: admitSlot(handle, TSKindId.TypeConversionExpression, 'expression', v) },
 						tree
 					)
 				)
@@ -5847,7 +5575,7 @@ export function wrapTypeInstantiationExpression(
 		...data,
 		$type: TSKindId.TypeInstantiationExpression as const,
 		$with: undefined as unknown as object,
-		type: O.objectTypeInstantiationExpression$type,
+		function: O.objectTypeInstantiationExpression$function,
 		types: O.objectTypeInstantiationExpression$types,
 		$render: objectRender,
 		toString: handleToString,
@@ -5866,7 +5594,7 @@ export function wrapTypeInstantiationExpression(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		type: O.objectTypeInstantiationExpression$with$type,
+		function: O.objectTypeInstantiationExpression$with$function,
 		types: O.objectTypeInstantiationExpression$with$types,
 		[RECEIVER]: node
 	};
@@ -5878,11 +5606,11 @@ function wrapTypeInstantiationExpression$with(node: Held, setter: string, args: 
 	const data = node[INPUT] as T.TypeInstantiationExpression;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.TypeInstantiationExpression['_type']>) =>
+		case 'function':
+			return applySetter(args, (v: NonNullable<T.TypeInstantiationExpression['_function']>) =>
 				rebuilt(node, handle, () =>
 					wrapTypeInstantiationExpression(
-						{ ...$edited(data), _type: admitSlot(handle, TSKindId.TypeInstantiationExpression, 'type', v) },
+						{ ...$edited(data), _function: admitSlot(handle, TSKindId.TypeInstantiationExpression, 'function', v) },
 						tree
 					)
 				)
@@ -6233,17 +5961,19 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 				'content',
 				false,
 				{
-					kind: TSKindId.LiteralValue as const,
+					kind: TSKindId.ElidedLiteralValue as const,
 					items: 'elements',
 					optional: false,
-					make: RAW.buildLiteralValue,
+					make: RAW.buildElidedLiteralValue,
 					forms: [
 						TSKindId.UnaryExpression,
 						TSKindId.BinaryExpression,
 						TSKindId.SelectorExpression,
 						TSKindId.IndexExpression,
-						TSKindId.SliceExpression,
-						TSKindId.CallExpression,
+						TSKindId.SliceExpressionSimple,
+						TSKindId.SliceExpressionFull,
+						TSKindId.CallExpressionAllocation,
+						TSKindId.CallExpressionCall,
 						TSKindId.TypeAssertionExpression,
 						TSKindId.TypeConversionExpression,
 						TSKindId.TypeInstantiationExpression,
@@ -6252,41 +5982,36 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 						TSKindId.FuncLiteral,
 						TSKindId.RawStringLiteral,
 						TSKindId.InterpretedStringLiteral,
-						TSKindId.IntLiteralArm1,
-						TSKindId.IntLiteralArm2,
-						TSKindId.IntLiteralArm3,
-						TSKindId.IntLiteralArm4,
-						TSKindId.IntLiteralArm5,
-						TSKindId.FloatLiteralArm1,
-						TSKindId.FloatLiteralArm2,
-						TSKindId.FloatLiteralArm3,
-						TSKindId.FloatLiteralArm4Arm1,
-						TSKindId.FloatLiteralArm4Arm2,
-						TSKindId.FloatLiteralArm4Arm3,
-						TSKindId.ImaginaryLiteralArm1,
-						TSKindId.ImaginaryLiteralArm2,
-						TSKindId.ImaginaryLiteralArm3,
-						TSKindId.ImaginaryLiteralArm4,
-						TSKindId.ImaginaryLiteralArm5,
-						TSKindId.ImaginaryLiteralArm6,
-						TSKindId.ImaginaryLiteralArm7,
-						TSKindId.ImaginaryLiteralArm8,
-						TSKindId.ImaginaryLiteralArm9Arm1,
-						TSKindId.ImaginaryLiteralArm9Arm2,
-						TSKindId.ImaginaryLiteralArm9Arm3,
+						TSKindId.IntLiteralDecimal,
+						TSKindId.IntLiteralBinary,
+						TSKindId.IntLiteralOctal,
+						TSKindId.IntLiteralLegacyOctal,
+						TSKindId.IntLiteralHex,
+						TSKindId.FloatLiteralPoint,
+						TSKindId.FloatLiteralLeadingPoint,
+						TSKindId.FloatLiteralScientific,
+						TSKindId.FloatLiteralHex,
+						TSKindId.ImaginaryLiteralDecimal,
+						TSKindId.ImaginaryLiteralBinary,
+						TSKindId.ImaginaryLiteralOctal,
+						TSKindId.ImaginaryLiteralHex,
+						TSKindId.ImaginaryLiteralFloatPoint,
+						TSKindId.ImaginaryLiteralFloatLeadingPoint,
+						TSKindId.ImaginaryLiteralFloatScientific,
+						TSKindId.ImaginaryLiteralFloatHex,
 						TSKindId.RuneLiteralPlain,
-						TSKindId.RuneLiteralEscapedHexByte,
-						TSKindId.RuneLiteralEscapedOctalByte,
-						TSKindId.RuneLiteralEscapedLittleU,
-						TSKindId.RuneLiteralEscapedBigU,
-						TSKindId.RuneLiteralEscapedChar,
+						TSKindId.RuneLiteralEscapedHex,
+						TSKindId.RuneLiteralEscapedOctal,
+						TSKindId.RuneLiteralEscapedUnicodeFixed,
+						TSKindId.RuneLiteralEscapedUnicodeWide,
+						TSKindId.RuneLiteralEscapedSimple,
 						TSKindId.Nil,
 						TSKindId.True,
 						TSKindId.False,
 						TSKindId.Iota,
 						TSKindId.ParenthesizedExpression
 					],
-					units: [TSKindId.IntLiteralArm2, TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota]
+					units: [TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota]
 				},
 				handle,
 				args,
@@ -6325,17 +6050,19 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 				'content',
 				false,
 				{
-					kind: TSKindId.LiteralValue as const,
+					kind: TSKindId.ElidedLiteralValue as const,
 					items: 'elements',
 					optional: false,
-					make: RAW.buildLiteralValue,
+					make: RAW.buildElidedLiteralValue,
 					forms: [
 						TSKindId.UnaryExpression,
 						TSKindId.BinaryExpression,
 						TSKindId.SelectorExpression,
 						TSKindId.IndexExpression,
-						TSKindId.SliceExpression,
-						TSKindId.CallExpression,
+						TSKindId.SliceExpressionSimple,
+						TSKindId.SliceExpressionFull,
+						TSKindId.CallExpressionAllocation,
+						TSKindId.CallExpressionCall,
 						TSKindId.TypeAssertionExpression,
 						TSKindId.TypeConversionExpression,
 						TSKindId.TypeInstantiationExpression,
@@ -6344,41 +6071,36 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 						TSKindId.FuncLiteral,
 						TSKindId.RawStringLiteral,
 						TSKindId.InterpretedStringLiteral,
-						TSKindId.IntLiteralArm1,
-						TSKindId.IntLiteralArm2,
-						TSKindId.IntLiteralArm3,
-						TSKindId.IntLiteralArm4,
-						TSKindId.IntLiteralArm5,
-						TSKindId.FloatLiteralArm1,
-						TSKindId.FloatLiteralArm2,
-						TSKindId.FloatLiteralArm3,
-						TSKindId.FloatLiteralArm4Arm1,
-						TSKindId.FloatLiteralArm4Arm2,
-						TSKindId.FloatLiteralArm4Arm3,
-						TSKindId.ImaginaryLiteralArm1,
-						TSKindId.ImaginaryLiteralArm2,
-						TSKindId.ImaginaryLiteralArm3,
-						TSKindId.ImaginaryLiteralArm4,
-						TSKindId.ImaginaryLiteralArm5,
-						TSKindId.ImaginaryLiteralArm6,
-						TSKindId.ImaginaryLiteralArm7,
-						TSKindId.ImaginaryLiteralArm8,
-						TSKindId.ImaginaryLiteralArm9Arm1,
-						TSKindId.ImaginaryLiteralArm9Arm2,
-						TSKindId.ImaginaryLiteralArm9Arm3,
+						TSKindId.IntLiteralDecimal,
+						TSKindId.IntLiteralBinary,
+						TSKindId.IntLiteralOctal,
+						TSKindId.IntLiteralLegacyOctal,
+						TSKindId.IntLiteralHex,
+						TSKindId.FloatLiteralPoint,
+						TSKindId.FloatLiteralLeadingPoint,
+						TSKindId.FloatLiteralScientific,
+						TSKindId.FloatLiteralHex,
+						TSKindId.ImaginaryLiteralDecimal,
+						TSKindId.ImaginaryLiteralBinary,
+						TSKindId.ImaginaryLiteralOctal,
+						TSKindId.ImaginaryLiteralHex,
+						TSKindId.ImaginaryLiteralFloatPoint,
+						TSKindId.ImaginaryLiteralFloatLeadingPoint,
+						TSKindId.ImaginaryLiteralFloatScientific,
+						TSKindId.ImaginaryLiteralFloatHex,
 						TSKindId.RuneLiteralPlain,
-						TSKindId.RuneLiteralEscapedHexByte,
-						TSKindId.RuneLiteralEscapedOctalByte,
-						TSKindId.RuneLiteralEscapedLittleU,
-						TSKindId.RuneLiteralEscapedBigU,
-						TSKindId.RuneLiteralEscapedChar,
+						TSKindId.RuneLiteralEscapedHex,
+						TSKindId.RuneLiteralEscapedOctal,
+						TSKindId.RuneLiteralEscapedUnicodeFixed,
+						TSKindId.RuneLiteralEscapedUnicodeWide,
+						TSKindId.RuneLiteralEscapedSimple,
 						TSKindId.Nil,
 						TSKindId.True,
 						TSKindId.False,
 						TSKindId.Iota,
 						TSKindId.ParenthesizedExpression
 					],
-					units: [TSKindId.IntLiteralArm2, TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota]
+					units: [TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota]
 				},
 				handle,
 				args,
@@ -6433,7 +6155,7 @@ export function wrapFuncLiteral(data: T.FuncLiteral, tree: TreeHandle): T.FuncLi
 		$type: TSKindId.FuncLiteral as const,
 		$with: undefined as unknown as object,
 		parameters: O.objectFuncLiteral$parameters,
-		returnType: O.objectFuncLiteral$returnType,
+		results: O.objectFuncLiteral$results,
 		body: O.objectFuncLiteral$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -6453,7 +6175,7 @@ export function wrapFuncLiteral(data: T.FuncLiteral, tree: TreeHandle): T.FuncLi
 	};
 	node.$with = {
 		parameters: O.objectFuncLiteral$with$parameters,
-		returnType: O.objectFuncLiteral$with$returnType,
+		results: O.objectFuncLiteral$with$results,
 		body: O.objectFuncLiteral$with$body,
 		[RECEIVER]: node
 	};
@@ -6509,13 +6231,10 @@ function wrapFuncLiteral$with(node: Held, setter: string, args: readonly unknown
 				],
 				TSKindId.ParameterList
 			);
-		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.FuncLiteral['_return_type']>) =>
+		case 'results':
+			return applySetter(args, (v: NonNullable<T.FuncLiteral['_results']>) =>
 				rebuilt(node, handle, () =>
-					wrapFuncLiteral(
-						{ ...$edited(data), _return_type: admitSlot(handle, TSKindId.FuncLiteral, 'returnType', v) },
-						tree
-					)
+					wrapFuncLiteral({ ...$edited(data), _results: admitSlot(handle, TSKindId.FuncLiteral, 'results', v) }, tree)
 				)
 			);
 		case 'body':
@@ -6527,24 +6246,40 @@ function wrapFuncLiteral$with(node: Held, setter: string, args: readonly unknown
 				false,
 				undefined,
 				handle,
-				args,
+				restItems(args),
 				(args) =>
-					applySetter(args, (v: NonNullable<T.FuncLiteral['_body']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapFuncLiteral({ ...$edited(data), _body: admitSlot(handle, TSKindId.FuncLiteral, 'body', v) }, tree)
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statementList',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
+								(v: NonNullable<T.FuncLiteral['_body']>) =>
+									wrapFuncLiteral({ ...$edited(data), _body: admitSlot(handle, TSKindId.FuncLiteral, 'body', v) }, tree)
+							)
 						)
 					),
 				undefined,
-				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) =>
-								RAW.buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : RAW.buildStatementList(v)),
-							TSKindId.Block
-						)
-					),
-				TSKindId.Block
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? RAW.buildBlock()
+							: RAW.buildBlock(
+									isNodeOfKind(v, TSKindId.StatementList)
+										? (v as never)
+										: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.StatementList]))
+				],
+				TSKindId.Block,
+				undefined,
+				true
 			);
 	}
 	throw new Error(`func_literal has no $with.${setter}`);
@@ -6567,7 +6302,7 @@ export function wrapUnaryExpression(data: T.UnaryExpression, tree: TreeHandle): 
 		$type: TSKindId.UnaryExpression as const,
 		$with: undefined as unknown as object,
 		operator: O.objectUnaryExpression$operator,
-		operand: O.objectUnaryExpression$operand,
+		argument: O.objectUnaryExpression$argument,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -6586,7 +6321,7 @@ export function wrapUnaryExpression(data: T.UnaryExpression, tree: TreeHandle): 
 	};
 	node.$with = {
 		operator: O.objectUnaryExpression$with$operator,
-		operand: O.objectUnaryExpression$with$operand,
+		argument: O.objectUnaryExpression$with$argument,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -6606,11 +6341,11 @@ function wrapUnaryExpression$with(node: Held, setter: string, args: readonly unk
 					)
 				)
 			);
-		case 'operand':
-			return applySetter(args, (v: NonNullable<T.UnaryExpression['_operand']>) =>
+		case 'argument':
+			return applySetter(args, (v: NonNullable<T.UnaryExpression['_argument']>) =>
 				rebuilt(node, handle, () =>
 					wrapUnaryExpression(
-						{ ...$edited(data), _operand: admitSlot(handle, TSKindId.UnaryExpression, 'operand', v) },
+						{ ...$edited(data), _argument: admitSlot(handle, TSKindId.UnaryExpression, 'argument', v) },
 						tree
 					)
 				)
@@ -6695,7 +6430,7 @@ export function wrapQualifiedType(data: T.QualifiedType, tree: TreeHandle): T.Qu
 		...data,
 		$type: TSKindId.QualifiedType as const,
 		$with: undefined as unknown as object,
-		package: O.objectQualifiedType$package,
+		qualifier: O.objectQualifiedType$qualifier,
 		name: O.objectQualifiedType$name,
 		$render: objectRender,
 		toString: handleToString,
@@ -6713,7 +6448,11 @@ export function wrapQualifiedType(data: T.QualifiedType, tree: TreeHandle): T.Qu
 		[WITH]: wrapQualifiedType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { package: O.objectQualifiedType$with$package, name: O.objectQualifiedType$with$name, [RECEIVER]: node };
+	node.$with = {
+		qualifier: O.objectQualifiedType$with$qualifier,
+		name: O.objectQualifiedType$with$name,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedType.Parsed;
 }
@@ -6722,11 +6461,11 @@ function wrapQualifiedType$with(node: Held, setter: string, args: readonly unkno
 	const data = node[INPUT] as T.QualifiedType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'package':
-			return applySetter(args, (v: NonNullable<T.QualifiedType['_package']>) =>
+		case 'qualifier':
+			return applySetter(args, (v: NonNullable<T.QualifiedType['_qualifier']>) =>
 				rebuilt(node, handle, () =>
 					wrapQualifiedType(
-						{ ...$edited(data), _package: admitSlot(handle, TSKindId.QualifiedType, 'package', v) },
+						{ ...$edited(data), _qualifier: admitSlot(handle, TSKindId.QualifiedType, 'qualifier', v) },
 						tree
 					)
 				)
@@ -6840,1255 +6579,6 @@ function wrapInterpretedStringLiteral$with(node: Held, setter: string, args: rea
 	throw new Error(`interpreted_string_literal has no $with.${setter}`);
 }
 
-export function wrapEscapeSequenceArm1(data: T.EscapeSequenceArm1, tree: TreeHandle): T.EscapeSequenceArm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.EscapeSequenceArm1 as const,
-		$with: undefined as unknown as object,
-		content: O.objectEscapeSequenceArm1$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapEscapeSequenceArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectEscapeSequenceArm1$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.EscapeSequenceArm1.Parsed;
-}
-function wrapEscapeSequenceArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.EscapeSequenceArm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.EscapeSequenceArm1['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapEscapeSequenceArm1(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceArm1, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`escape_sequence_arm1 has no $with.${setter}`);
-}
-
-export function wrapEscapeSequenceArm2(data: T.EscapeSequenceArm2, tree: TreeHandle): T.EscapeSequenceArm2.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.EscapeSequenceArm2 as const,
-		$with: undefined as unknown as object,
-		content: O.objectEscapeSequenceArm2$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapEscapeSequenceArm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectEscapeSequenceArm2$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.EscapeSequenceArm2.Parsed;
-}
-function wrapEscapeSequenceArm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.EscapeSequenceArm2;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.EscapeSequenceArm2['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapEscapeSequenceArm2(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceArm2, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`escape_sequence_arm2 has no $with.${setter}`);
-}
-
-export function wrapEscapeSequenceArm3(data: T.EscapeSequenceArm3, tree: TreeHandle): T.EscapeSequenceArm3.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.EscapeSequenceArm3 as const,
-		$with: undefined as unknown as object,
-		content: O.objectEscapeSequenceArm3$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapEscapeSequenceArm3$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectEscapeSequenceArm3$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.EscapeSequenceArm3.Parsed;
-}
-function wrapEscapeSequenceArm3$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.EscapeSequenceArm3;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.EscapeSequenceArm3['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapEscapeSequenceArm3(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceArm3, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`escape_sequence_arm3 has no $with.${setter}`);
-}
-
-export function wrapEscapeSequenceArm4(data: T.EscapeSequenceArm4, tree: TreeHandle): T.EscapeSequenceArm4.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.EscapeSequenceArm4 as const,
-		$with: undefined as unknown as object,
-		content: O.objectEscapeSequenceArm4$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapEscapeSequenceArm4$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectEscapeSequenceArm4$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.EscapeSequenceArm4.Parsed;
-}
-function wrapEscapeSequenceArm4$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.EscapeSequenceArm4;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.EscapeSequenceArm4['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapEscapeSequenceArm4(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceArm4, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`escape_sequence_arm4 has no $with.${setter}`);
-}
-
-export function wrapEscapeSequenceArm5(data: T.EscapeSequenceArm5, tree: TreeHandle): T.EscapeSequenceArm5.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.EscapeSequenceArm5 as const,
-		$with: undefined as unknown as object,
-		content: O.objectEscapeSequenceArm5$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapEscapeSequenceArm5$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectEscapeSequenceArm5$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.EscapeSequenceArm5.Parsed;
-}
-function wrapEscapeSequenceArm5$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.EscapeSequenceArm5;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.EscapeSequenceArm5['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapEscapeSequenceArm5(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceArm5, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`escape_sequence_arm5 has no $with.${setter}`);
-}
-
-export function wrapFloatLiteralArm1(data: T.FloatLiteralArm1, tree: TreeHandle): T.FloatLiteralArm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FloatLiteralArm1 as const,
-		$with: undefined as unknown as object,
-		content: O.objectFloatLiteralArm1$content,
-		content2: O.objectFloatLiteralArm1$content2,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFloatLiteralArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		content: O.objectFloatLiteralArm1$with$content,
-		content2: O.objectFloatLiteralArm1$with$content2,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FloatLiteralArm1.Parsed;
-}
-function wrapFloatLiteralArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FloatLiteralArm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.FloatLiteralArm1['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapFloatLiteralArm1(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.FloatLiteralArm1, 'content', v) },
-						tree
-					)
-				)
-			);
-		case 'content2':
-			return applySetter(args, (v: NonNullable<T.FloatLiteralArm1['_content2']>) =>
-				rebuilt(node, handle, () =>
-					wrapFloatLiteralArm1(
-						{ ...$edited(data), _content2: admitSlot(handle, TSKindId.FloatLiteralArm1, 'content2', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`float_literal_arm1 has no $with.${setter}`);
-}
-
-export function wrapFloatLiteralArm3(data: T.FloatLiteralArm3, tree: TreeHandle): T.FloatLiteralArm3.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FloatLiteralArm3 as const,
-		$with: undefined as unknown as object,
-		content: O.objectFloatLiteralArm3$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFloatLiteralArm3$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectFloatLiteralArm3$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FloatLiteralArm3.Parsed;
-}
-function wrapFloatLiteralArm3$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FloatLiteralArm3;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.FloatLiteralArm3['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapFloatLiteralArm3(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.FloatLiteralArm3, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`float_literal_arm3 has no $with.${setter}`);
-}
-
-export function wrapFloatLiteralArm4Arm1(
-	data: T.FloatLiteralArm4Arm1,
-	tree: TreeHandle
-): T.FloatLiteralArm4Arm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FloatLiteralArm4Arm1 as const,
-		$with: undefined as unknown as object,
-		prefix: O.objectFloatLiteralArm4Arm1$prefix,
-		content: O.objectFloatLiteralArm4Arm1$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFloatLiteralArm4Arm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		prefix: O.objectFloatLiteralArm4Arm1$with$prefix,
-		content: O.objectFloatLiteralArm4Arm1$with$content,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FloatLiteralArm4Arm1.Parsed;
-}
-function wrapFloatLiteralArm4Arm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FloatLiteralArm4Arm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'prefix':
-			return applySetter(args, (v: NonNullable<T.FloatLiteralArm4Arm1['_prefix']>) =>
-				rebuilt(node, handle, () =>
-					wrapFloatLiteralArm4Arm1(
-						{ ...$edited(data), _prefix: admitSlot(handle, TSKindId.FloatLiteralArm4Arm1, 'prefix', v) },
-						tree
-					)
-				)
-			);
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.FloatLiteralArm4Arm1['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapFloatLiteralArm4Arm1(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.FloatLiteralArm4Arm1, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`float_literal_arm4_arm1 has no $with.${setter}`);
-}
-
-export function wrapFloatLiteralArm4Arm2(
-	data: T.FloatLiteralArm4Arm2,
-	tree: TreeHandle
-): T.FloatLiteralArm4Arm2.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FloatLiteralArm4Arm2 as const,
-		$with: undefined as unknown as object,
-		prefix: O.objectFloatLiteralArm4Arm2$prefix,
-		content: O.objectFloatLiteralArm4Arm2$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFloatLiteralArm4Arm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		prefix: O.objectFloatLiteralArm4Arm2$with$prefix,
-		content: O.objectFloatLiteralArm4Arm2$with$content,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FloatLiteralArm4Arm2.Parsed;
-}
-function wrapFloatLiteralArm4Arm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FloatLiteralArm4Arm2;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'prefix':
-			return applySetter(args, (v: NonNullable<T.FloatLiteralArm4Arm2['_prefix']>) =>
-				rebuilt(node, handle, () =>
-					wrapFloatLiteralArm4Arm2(
-						{ ...$edited(data), _prefix: admitSlot(handle, TSKindId.FloatLiteralArm4Arm2, 'prefix', v) },
-						tree
-					)
-				)
-			);
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.FloatLiteralArm4Arm2['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapFloatLiteralArm4Arm2(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.FloatLiteralArm4Arm2, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`float_literal_arm4_arm2 has no $with.${setter}`);
-}
-
-export function wrapFloatLiteralArm4Arm3(
-	data: T.FloatLiteralArm4Arm3,
-	tree: TreeHandle
-): T.FloatLiteralArm4Arm3.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FloatLiteralArm4Arm3 as const,
-		$with: undefined as unknown as object,
-		prefix: O.objectFloatLiteralArm4Arm3$prefix,
-		content: O.objectFloatLiteralArm4Arm3$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFloatLiteralArm4Arm3$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		prefix: O.objectFloatLiteralArm4Arm3$with$prefix,
-		content: O.objectFloatLiteralArm4Arm3$with$content,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FloatLiteralArm4Arm3.Parsed;
-}
-function wrapFloatLiteralArm4Arm3$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FloatLiteralArm4Arm3;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'prefix':
-			return applySetter(args, (v: NonNullable<T.FloatLiteralArm4Arm3['_prefix']>) =>
-				rebuilt(node, handle, () =>
-					wrapFloatLiteralArm4Arm3(
-						{ ...$edited(data), _prefix: admitSlot(handle, TSKindId.FloatLiteralArm4Arm3, 'prefix', v) },
-						tree
-					)
-				)
-			);
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.FloatLiteralArm4Arm3['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapFloatLiteralArm4Arm3(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.FloatLiteralArm4Arm3, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`float_literal_arm4_arm3 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm1(
-	data: T.ImaginaryLiteralArm1,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm1 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm1$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm1$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm1.Parsed;
-}
-function wrapImaginaryLiteralArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm1['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm1(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm1, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm1 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm2(
-	data: T.ImaginaryLiteralArm2,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm2.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm2 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm2$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm2$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm2.Parsed;
-}
-function wrapImaginaryLiteralArm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm2;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm2['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm2(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm2, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm2 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm3(
-	data: T.ImaginaryLiteralArm3,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm3.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm3 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm3$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm3$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm3$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm3.Parsed;
-}
-function wrapImaginaryLiteralArm3$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm3;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm3['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm3(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm3, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm3 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm4(
-	data: T.ImaginaryLiteralArm4,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm4.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm4 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm4$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm4$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm4$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm4.Parsed;
-}
-function wrapImaginaryLiteralArm4$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm4;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm4['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm4(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm4, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm4 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm5(
-	data: T.ImaginaryLiteralArm5,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm5.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm5 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm5$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm5$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm5$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm5.Parsed;
-}
-function wrapImaginaryLiteralArm5$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm5;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm5['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm5(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm5, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm5 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm6(
-	data: T.ImaginaryLiteralArm6,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm6.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm6 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm6$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm6$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm6$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm6.Parsed;
-}
-function wrapImaginaryLiteralArm6$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm6;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm6['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm6(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm6, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm6 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm7(
-	data: T.ImaginaryLiteralArm7,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm7.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm7 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm7$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm7$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm7$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm7.Parsed;
-}
-function wrapImaginaryLiteralArm7$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm7;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm7['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm7(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm7, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm7 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm8(
-	data: T.ImaginaryLiteralArm8,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm8.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm8 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm8$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm8$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm8$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm8.Parsed;
-}
-function wrapImaginaryLiteralArm8$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm8;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm8['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm8(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm8, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm8 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm9Arm1(
-	data: T.ImaginaryLiteralArm9Arm1,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm9Arm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm9Arm1 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm9Arm1$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm9Arm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm9Arm1$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm9Arm1.Parsed;
-}
-function wrapImaginaryLiteralArm9Arm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm9Arm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm9Arm1['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm9Arm1(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm9Arm1, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm9_arm1 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm9Arm2(
-	data: T.ImaginaryLiteralArm9Arm2,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm9Arm2.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm9Arm2 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm9Arm2$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm9Arm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm9Arm2$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm9Arm2.Parsed;
-}
-function wrapImaginaryLiteralArm9Arm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm9Arm2;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm9Arm2['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm9Arm2(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm9Arm2, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm9_arm2 has no $with.${setter}`);
-}
-
-export function wrapImaginaryLiteralArm9Arm3(
-	data: T.ImaginaryLiteralArm9Arm3,
-	tree: TreeHandle
-): T.ImaginaryLiteralArm9Arm3.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImaginaryLiteralArm9Arm3 as const,
-		$with: undefined as unknown as object,
-		content: O.objectImaginaryLiteralArm9Arm3$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImaginaryLiteralArm9Arm3$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectImaginaryLiteralArm9Arm3$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImaginaryLiteralArm9Arm3.Parsed;
-}
-function wrapImaginaryLiteralArm9Arm3$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImaginaryLiteralArm9Arm3;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralArm9Arm3['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapImaginaryLiteralArm9Arm3(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralArm9Arm3, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`imaginary_literal_arm9_arm3 has no $with.${setter}`);
-}
-
-export function wrapCommentArm1(data: T.CommentArm1, tree: TreeHandle): T.CommentArm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.CommentArm1 as const,
-		$with: undefined as unknown as object,
-		content: O.objectCommentArm1$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapCommentArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectCommentArm1$with$content, [RECEIVER]: node };
-	return node as unknown as T.CommentArm1.Parsed;
-}
-function wrapCommentArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.CommentArm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.CommentArm1['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapCommentArm1({ ...$edited(data), _content: admitSlot(handle, TSKindId.CommentArm1, 'content', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`comment_arm1 has no $with.${setter}`);
-}
-
-export function wrapCommentArm2(data: T.CommentArm2, tree: TreeHandle): T.CommentArm2.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.CommentArm2 as const,
-		$with: undefined as unknown as object,
-		content: O.objectCommentArm2$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapCommentArm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectCommentArm2$with$content, [RECEIVER]: node };
-	return node as unknown as T.CommentArm2.Parsed;
-}
-function wrapCommentArm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.CommentArm2;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.CommentArm2['_content']>) =>
-				rebuilt(node, handle, () => {
-					const edited = wrapCommentArm2(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.CommentArm2, 'content', v) },
-						tree
-					);
-					checkDelimited(handle, edited, RAW._delimited_buildCommentArm2, [edited.content()]);
-					return edited;
-				})
-			);
-	}
-	throw new Error(`comment_arm2 has no $with.${setter}`);
-}
-
-export function wrapSourceFileArm1(data: T.SourceFileArm1, tree: TreeHandle): T.SourceFileArm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.SourceFileArm1 as const,
-		$with: undefined as unknown as object,
-		statement: O.objectSourceFileArm1$statement,
-		terminator: O.objectSourceFileArm1$terminator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapSourceFileArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		statement: O.objectSourceFileArm1$with$statement,
-		terminator: O.objectSourceFileArm1$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.SourceFileArm1.Parsed;
-}
-function wrapSourceFileArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.SourceFileArm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'statement':
-			return applySetter(args, (v: NonNullable<T.SourceFileArm1['_statement']>) =>
-				rebuilt(node, handle, () =>
-					wrapSourceFileArm1(
-						{ ...$edited(data), _statement: admitSlot(handle, TSKindId.SourceFileArm1, 'statement', v) },
-						tree
-					)
-				)
-			);
-		case 'terminator':
-			return applySetter(args, (v: NonNullable<T.SourceFileArm1['_terminator']>) =>
-				rebuilt(node, handle, () =>
-					wrapSourceFileArm1(
-						{ ...$edited(data), _terminator: admitSlot(handle, TSKindId.SourceFileArm1, 'terminator', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`source_file_arm1 has no $with.${setter}`);
-}
-
-export function wrapSourceFileArm2(data: T.SourceFileArm2, tree: TreeHandle): T.SourceFileArm2.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.SourceFileArm2 as const,
-		$with: undefined as unknown as object,
-		topLevelDeclaration: O.objectSourceFileArm2$topLevelDeclaration,
-		terminator: O.objectSourceFileArm2$terminator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapSourceFileArm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		topLevelDeclaration: O.objectSourceFileArm2$with$topLevelDeclaration,
-		terminator: O.objectSourceFileArm2$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.SourceFileArm2.Parsed;
-}
-function wrapSourceFileArm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.SourceFileArm2;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'topLevelDeclaration':
-			return applySetter(args, (v: NonNullable<T.SourceFileArm2['_top_level_declaration']>) =>
-				rebuilt(node, handle, () =>
-					wrapSourceFileArm2(
-						{
-							...$edited(data),
-							_top_level_declaration: admitSlot(handle, TSKindId.SourceFileArm2, 'topLevelDeclaration', v)
-						},
-						tree
-					)
-				)
-			);
-		case 'terminator':
-			return applySetter(args, (v: NonNullable<T.SourceFileArm2['_terminator']>) =>
-				rebuilt(node, handle, () =>
-					wrapSourceFileArm2(
-						{ ...$edited(data), _terminator: admitSlot(handle, TSKindId.SourceFileArm2, 'terminator', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`source_file_arm2 has no $with.${setter}`);
-}
-
 const wrapImportSpecs$wrapper = {
 	kind: TSKindId.ImportSpec,
 	content: 'module',
@@ -8135,6 +6625,7 @@ export function wrapImportSpecs(data: T.ImportSpecs, tree: TreeHandle): T.Import
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
 		separator: O.objectImportSpecs$separator,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -8156,6 +6647,7 @@ export function wrapImportSpecs(data: T.ImportSpecs, tree: TreeHandle): T.Import
 	node.$with = {
 		items: O.objectImportSpecs$with$items,
 		separator: O.objectImportSpecs$with$separator,
+		delimiter: O.objectImportSpecs$with$delimiter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8179,7 +6671,7 @@ function wrapImportSpecs$with(node: Held, setter: string, args: readonly unknown
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
+							Object.keys(v[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
 								? withOptions(
 										wrapImportSpecs(
 											{
@@ -8205,8 +6697,26 @@ function wrapImportSpecs$with(node: Held, setter: string, args: readonly unknown
 		case 'separator':
 			return applySetter(
 				args,
-				(v: NonNullable<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }['separator']>) =>
-					rebuilt(node, handle, () => wrapImportSpecs({ ...$edited(data), _separator: v }, tree))
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['separator']
+					>
+				) => rebuilt(node, handle, () => wrapImportSpecs({ ...$edited(data), _separator: v }, tree))
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['delimiter']
+					>
+				) => rebuilt(node, handle, () => wrapImportSpecs({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`import_specs has no $with.${setter}`);
@@ -8408,7 +6918,7 @@ function wrapParameterListElements$with(node: Held, setter: string, args: readon
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ParameterListElements['_item']>[number]>) =>
+			return applySetter(args, (...v: NonNullable<T.ParameterListElements['_item']>) =>
 				rebuilt(node, handle, () =>
 					typeof v[0] === 'object' &&
 					v[0] !== null &&
@@ -8445,121 +6955,6 @@ function wrapParameterListElements$with(node: Held, setter: string, args: readon
 			);
 	}
 	throw new Error(`parameter_list_elements has no $with.${setter}`);
-}
-
-function wrapTypeDeclarationElements$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'items'), undefined);
-}
-export function wrapTypeDeclarationElements(
-	data: T.TypeDeclarationElements,
-	tree: TreeHandle
-): T.TypeDeclarationElements.Parsed {
-	const handle = currentHandle();
-	const listedLength = storedElements(data._item).length;
-	const node = {
-		...data,
-		$type: TSKindId.TypeDeclarationElements as const,
-		$with: undefined as unknown as object,
-		items: O.objectTypeDeclarationElements$items,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		separator: O.objectTypeDeclarationElements$separator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapTypeDeclarationElements$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		items: O.objectTypeDeclarationElements$with$items,
-		separator: O.objectTypeDeclarationElements$with$separator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdReadItems(node, wrapTypeDeclarationElements$listRead);
-	return node as unknown as T.TypeDeclarationElements.Parsed;
-}
-function wrapTypeDeclarationElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TypeDeclarationElements;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'items':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeDeclarationElements['_item']>[number]>) =>
-				rebuilt(node, handle, () =>
-					typeof v[0] === 'object' &&
-					v[0] !== null &&
-					!Array.isArray(v[0]) &&
-					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								wrapTypeDeclarationElements(
-									{
-										...$edited(data),
-										_item: admitSlot(
-											handle,
-											TSKindId.TypeDeclarationElements,
-											'items',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
-									},
-									tree
-								),
-								v[0] as object
-							)
-						: wrapTypeDeclarationElements(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TypeDeclarationElements, 'items', restItems(v)) },
-								tree
-							)
-				)
-			);
-		case 'separator':
-			return applySetter(
-				args,
-				(v: NonNullable<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }['separator']>) =>
-					rebuilt(node, handle, () => wrapTypeDeclarationElements({ ...$edited(data), _separator: v }, tree))
-			);
-	}
-	throw new Error(`type_declaration_elements has no $with.${setter}`);
 }
 
 function wrapTypeElems$listRead(this: object): readonly unknown[] {
@@ -8632,28 +7027,48 @@ function wrapTypeElems$with(node: Held, setter: string, args: readonly unknown[]
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeElems['_item']>[number]>) =>
-				rebuilt(node, handle, () =>
-					typeof v[0] === 'object' &&
-					v[0] !== null &&
-					!Array.isArray(v[0]) &&
-					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								wrapTypeElems(
-									{
-										...$edited(data),
-										_item: admitSlot(handle, TSKindId.TypeElems, 'items', restItems(v.slice(1)) as unknown as typeof v)
-									},
-									tree
-								),
-								v[0] as object
-							)
-						: wrapTypeElems(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TypeElems, 'items', restItems(v)) },
-								tree
-							)
-				)
+			return hoistedWith(
+				node,
+				'items',
+				'_item',
+				'content',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeElems['_item']>[number]>) =>
+						rebuilt(node, handle, () =>
+							typeof v[0] === 'object' &&
+							v[0] !== null &&
+							!Array.isArray(v[0]) &&
+							!('$type' in (v[0] as object)) &&
+							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+								? withOptions(
+										wrapTypeElems(
+											{
+												...$edited(data),
+												_item: admitSlot(
+													handle,
+													TSKindId.TypeElems,
+													'items',
+													restItems(v.slice(1)) as unknown as typeof v
+												)
+											},
+											tree
+										),
+										v[0] as object
+									)
+								: wrapTypeElems(
+										{ ...$edited(data), _item: admitSlot(handle, TSKindId.TypeElems, 'items', restItems(v)) },
+										tree
+									)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildTypeElem(v), TSKindId.TypeElem)),
+				TSKindId.TypeElem
 			);
 		case 'delimiter':
 			return applySetter(
@@ -8664,6 +7079,11 @@ function wrapTypeElems$with(node: Held, setter: string, args: readonly unknown[]
 			);
 	}
 	throw new Error(`type_elems has no $with.${setter}`);
+}
+
+function wrapTypeElems$items$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlots<T.TypeElem>(this, '_item', tree);
 }
 
 function wrapFieldDeclarations$listRead(this: object): readonly unknown[] {
@@ -8707,6 +7127,7 @@ export function wrapFieldDeclarations(data: T.FieldDeclarations, tree: TreeHandl
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
 		separator: O.objectFieldDeclarations$separator,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -8728,6 +7149,7 @@ export function wrapFieldDeclarations(data: T.FieldDeclarations, tree: TreeHandl
 	node.$with = {
 		items: O.objectFieldDeclarations$with$items,
 		separator: O.objectFieldDeclarations$with$separator,
+		delimiter: O.objectFieldDeclarations$with$delimiter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8746,7 +7168,7 @@ function wrapFieldDeclarations$with(node: Held, setter: string, args: readonly u
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
+					Object.keys(v[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
 						? withOptions(
 								wrapFieldDeclarations(
 									{
@@ -8771,8 +7193,26 @@ function wrapFieldDeclarations$with(node: Held, setter: string, args: readonly u
 		case 'separator':
 			return applySetter(
 				args,
-				(v: NonNullable<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }['separator']>) =>
-					rebuilt(node, handle, () => wrapFieldDeclarations({ ...$edited(data), _separator: v }, tree))
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['separator']
+					>
+				) => rebuilt(node, handle, () => wrapFieldDeclarations({ ...$edited(data), _separator: v }, tree))
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['delimiter']
+					>
+				) => rebuilt(node, handle, () => wrapFieldDeclarations({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`field_declarations has no $with.${setter}`);
@@ -8819,6 +7259,7 @@ export function wrapInterfaceElems(data: T.InterfaceElems, tree: TreeHandle): T.
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
 		separator: O.objectInterfaceElems$separator,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -8840,6 +7281,7 @@ export function wrapInterfaceElems(data: T.InterfaceElems, tree: TreeHandle): T.
 	node.$with = {
 		items: O.objectInterfaceElems$with$items,
 		separator: O.objectInterfaceElems$with$separator,
+		delimiter: O.objectInterfaceElems$with$delimiter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -8858,7 +7300,7 @@ function wrapInterfaceElems$with(node: Held, setter: string, args: readonly unkn
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
+					Object.keys(v[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
 						? withOptions(
 								wrapInterfaceElems(
 									{
@@ -8883,346 +7325,29 @@ function wrapInterfaceElems$with(node: Held, setter: string, args: readonly unkn
 		case 'separator':
 			return applySetter(
 				args,
-				(v: NonNullable<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }['separator']>) =>
-					rebuilt(node, handle, () => wrapInterfaceElems({ ...$edited(data), _separator: v }, tree))
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['separator']
+					>
+				) => rebuilt(node, handle, () => wrapInterfaceElems({ ...$edited(data), _separator: v }, tree))
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['delimiter']
+					>
+				) => rebuilt(node, handle, () => wrapInterfaceElems({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`interface_elems has no $with.${setter}`);
-}
-
-function wrapStatements$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'items'), undefined);
-}
-export function wrapStatements(data: T.Statements, tree: TreeHandle): T.Statements.Parsed {
-	const handle = currentHandle();
-	const listedLength = storedElements(data._item).length;
-	const node = {
-		...data,
-		$type: TSKindId.Statements as const,
-		$with: undefined as unknown as object,
-		items: O.objectStatements$items,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		separator: O.objectStatements$separator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapStatements$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { items: O.objectStatements$with$items, separator: O.objectStatements$with$separator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdReadItems(node, wrapStatements$listRead);
-	return node as unknown as T.Statements.Parsed;
-}
-function wrapStatements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.Statements;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'items':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Statements['_item']>[number]>) =>
-				rebuilt(node, handle, () =>
-					typeof v[0] === 'object' &&
-					v[0] !== null &&
-					!Array.isArray(v[0]) &&
-					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
-						? withOptions(
-								wrapStatements(
-									{
-										...$edited(data),
-										_item: admitSlot(handle, TSKindId.Statements, 'items', restItems(v.slice(1)) as unknown as typeof v)
-									},
-									tree
-								),
-								v[0] as object
-							)
-						: wrapStatements(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.Statements, 'items', restItems(v)) },
-								tree
-							)
-				)
-			);
-		case 'separator':
-			return applySetter(
-				args,
-				(v: NonNullable<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }['separator']>) =>
-					rebuilt(node, handle, () => wrapStatements({ ...$edited(data), _separator: v }, tree))
-			);
-	}
-	throw new Error(`statements has no $with.${setter}`);
-}
-
-export function wrapCallExpressionArm1(data: T.CallExpressionArm1, tree: TreeHandle): T.CallExpressionArm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.CallExpressionArm1 as const,
-		$with: undefined as unknown as object,
-		function: O.objectCallExpressionArm1$function,
-		arguments: O.objectCallExpressionArm1$arguments,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapCallExpressionArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		function: O.objectCallExpressionArm1$with$function,
-		arguments: O.objectCallExpressionArm1$with$arguments,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.CallExpressionArm1.Parsed;
-}
-function wrapCallExpressionArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.CallExpressionArm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'function':
-			return applySetter(args, (v: NonNullable<T.CallExpressionArm1['_function']>) =>
-				rebuilt(node, handle, () =>
-					wrapCallExpressionArm1(
-						{ ...$edited(data), _function: admitSlot(handle, TSKindId.CallExpressionArm1, 'function', v) },
-						tree
-					)
-				)
-			);
-		case 'arguments':
-			return hoistedWith(
-				node,
-				'arguments',
-				'_arguments',
-				'specialArgumentListGroup',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (v: NonNullable<T.CallExpressionArm1['_arguments']>) =>
-						rebuilt(node, handle, () =>
-							wrapCallExpressionArm1(
-								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.CallExpressionArm1, 'arguments', v) },
-								tree
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildSpecialArgumentList(v), TSKindId.SpecialArgumentList)),
-				TSKindId.SpecialArgumentList
-			);
-	}
-	throw new Error(`call_expression_arm1 has no $with.${setter}`);
-}
-
-function wrapCallExpressionArm1$arguments$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.SpecialArgumentList>(this, '_arguments', tree);
-}
-
-export function wrapCallExpressionArm2(data: T.CallExpressionArm2, tree: TreeHandle): T.CallExpressionArm2.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.CallExpressionArm2 as const,
-		$with: undefined as unknown as object,
-		function: O.objectCallExpressionArm2$function,
-		typeArguments: O.objectCallExpressionArm2$typeArguments,
-		arguments: O.objectCallExpressionArm2$arguments,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapCallExpressionArm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		function: O.objectCallExpressionArm2$with$function,
-		typeArguments: O.objectCallExpressionArm2$with$typeArguments,
-		arguments: O.objectCallExpressionArm2$with$arguments,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.CallExpressionArm2.Parsed;
-}
-function wrapCallExpressionArm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.CallExpressionArm2;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'function':
-			return applySetter(args, (v: NonNullable<T.CallExpressionArm2['_function']>) =>
-				rebuilt(node, handle, () =>
-					wrapCallExpressionArm2(
-						{ ...$edited(data), _function: admitSlot(handle, TSKindId.CallExpressionArm2, 'function', v) },
-						tree
-					)
-				)
-			);
-		case 'typeArguments':
-			return hoistedWith(
-				node,
-				'typeArguments',
-				'_type_arguments',
-				'typeElems',
-				true,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'typeArguments',
-									kind: TSKindId.TypeArguments as const,
-									items: 'typeElems',
-									optional: true,
-									make: RAW.buildTypeArguments
-								},
-								(v: NonNullable<T.CallExpressionArm2['_type_arguments']>) =>
-									wrapCallExpressionArm2(
-										{
-											...$edited(data),
-											_type_arguments: admitSlot(handle, TSKindId.CallExpressionArm2, 'typeArguments', v)
-										},
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: RAW.buildTypeArguments(
-									isNodeOfKind(v, TSKindId.TypeElems)
-										? (v as never)
-										: (RAW.buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(wholeOr(args, [TSKindId.TypeElems]))
-				],
-				TSKindId.TypeArguments
-			);
-		case 'arguments':
-			return hoistedWith(
-				node,
-				'arguments',
-				'_arguments',
-				'elements',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'arguments',
-									kind: TSKindId.ArgumentList as const,
-									items: 'elements',
-									optional: false,
-									make: RAW.buildArgumentList
-								},
-								(v: NonNullable<T.CallExpressionArm2['_arguments']>) =>
-									wrapCallExpressionArm2(
-										{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.CallExpressionArm2, 'arguments', v) },
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? RAW.buildArgumentList()
-							: RAW.buildArgumentList(
-									isNodeOfKind(v, TSKindId.ArgumentListElements)
-										? (v as never)
-										: (RAW.buildArgumentListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(wholeOr(args, [TSKindId.ArgumentListElements]))
-				],
-				TSKindId.ArgumentList
-			);
-	}
-	throw new Error(`call_expression_arm2 has no $with.${setter}`);
-}
-
-function wrapCallExpressionArm2$typeArguments$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TypeArguments | undefined>(this, '_type_arguments', tree);
-}
-
-function wrapCallExpressionArm2$arguments$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ArgumentList>(this, '_arguments', tree);
 }
 
 function wrapArgumentListElements$listRead(this: object): readonly unknown[] {
@@ -9558,14 +7683,18 @@ function wrapLiteralValueElements$with(node: Held, setter: string, args: readonl
 	throw new Error(`literal_value_elements has no $with.${setter}`);
 }
 
-export function wrapImportSpecListGroup(data: T.ImportSpecListGroup, tree: TreeHandle): T.ImportSpecListGroup.Parsed {
+export function wrapSpecialArgumentListGroup(
+	data: T.SpecialArgumentListGroup,
+	tree: TreeHandle
+): T.SpecialArgumentListGroup.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ImportSpecListGroup as const,
+		$type: TSKindId.SpecialArgumentListGroup as const,
 		$with: undefined as unknown as object,
-		importSpecs: O.objectImportSpecListGroup$importSpecs,
-		importSpecListArm: O.objectImportSpecListGroup$importSpecListArm,
+		type: O.objectSpecialArgumentListGroup$type,
+		sizes: O.objectSpecialArgumentListGroup$sizes,
+		trailingComma: O.objectSpecialArgumentListGroup$trailingComma,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -9579,29 +7708,139 @@ export function wrapImportSpecListGroup(data: T.ImportSpecListGroup, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapImportSpecListGroup$with,
+		[WITH]: wrapSpecialArgumentListGroup$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		importSpecs: O.objectImportSpecListGroup$with$importSpecs,
-		importSpecListArm: O.objectImportSpecListGroup$with$importSpecListArm,
+		type: O.objectSpecialArgumentListGroup$with$type,
+		sizes: O.objectSpecialArgumentListGroup$with$sizes,
+		trailingComma: O.objectSpecialArgumentListGroup$with$trailingComma,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImportSpecListGroup.Parsed;
+	return node as unknown as T.SpecialArgumentListGroup.Parsed;
 }
-function wrapImportSpecListGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapSpecialArgumentListGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImportSpecListGroup;
+	const data = node[INPUT] as T.SpecialArgumentListGroup;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'importSpecs':
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.SpecialArgumentListGroup['_type']>) =>
+				rebuilt(node, handle, () =>
+					wrapSpecialArgumentListGroup(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.SpecialArgumentListGroup, 'type', v) },
+						tree
+					)
+				)
+			);
+		case 'sizes':
+			return applySetter(args, (...v: NonNullable<T.SpecialArgumentListGroup['_sizes']>[number][]) =>
+				rebuilt(node, handle, () =>
+					wrapSpecialArgumentListGroup(
+						{ ...$edited(data), _sizes: admitSlot(handle, TSKindId.SpecialArgumentListGroup, 'sizes', restItems(v)) },
+						tree
+					)
+				)
+			);
+		case 'trailingComma':
+			return applySetter(args, (v: NonNullable<T.SpecialArgumentListGroup['_trailing_comma']> | null) =>
+				rebuilt(node, handle, () =>
+					wrapSpecialArgumentListGroup(
+						{
+							...$edited(data),
+							_trailing_comma: admitSlot(handle, TSKindId.SpecialArgumentListGroup, 'trailingComma', blankArmStored(v))
+						},
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`special_argument_list_group has no $with.${setter}`);
+}
+
+function wrapConstSpecList$listRead(this: { readonly constSpecs: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.constSpecs(), 'items'), undefined);
+}
+export function wrapConstSpecList(data: T.ConstSpecList, tree: TreeHandle): T.ConstSpecList.Parsed {
+	const handle = currentHandle();
+	const listView = ownerView(data._const_specs, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
+	const node = {
+		...data,
+		$type: TSKindId.ConstSpecList as const,
+		$with: undefined as unknown as object,
+		constSpecs: O.objectConstSpecList$constSpecs,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectConstSpecList$separator,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapConstSpecList$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { constSpecs: O.objectConstSpecList$with$constSpecs, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapConstSpecList$listRead)
+	);
+	return node as unknown as T.ConstSpecList.Parsed;
+}
+function wrapConstSpecList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ConstSpecList;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'constSpecs':
 			return hoistedWith(
 				node,
-				'importSpecs',
-				'_import_specs',
+				'constSpecs',
+				'_const_specs',
 				'items',
-				false,
+				true,
 				undefined,
 				handle,
 				restItems(args),
@@ -9612,19 +7851,15 @@ function wrapImportSpecListGroup$with(node: Held, setter: string, args: readonly
 								node,
 								args,
 								{
-									slot: 'importSpecs',
-									kind: TSKindId.ImportSpecs as const,
+									slot: 'constSpecs',
+									kind: TSKindId.ConstSpecs as const,
 									items: 'items',
-									optional: false,
-									make: RAW.buildImportSpecs,
-									element: { make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } }
+									optional: true,
+									make: RAW.buildConstSpecs
 								},
-								(v: NonNullable<T.ImportSpecListGroup['_import_specs']>) =>
-									wrapImportSpecListGroup(
-										{
-											...$edited(data),
-											_import_specs: admitSlot(handle, TSKindId.ImportSpecListGroup, 'importSpecs', v)
-										},
+								(v: NonNullable<T.ConstSpecList['_const_specs']>) =>
+									wrapConstSpecList(
+										{ ...$edited(data), _const_specs: admitSlot(handle, TSKindId.ConstSpecList, 'constSpecs', v) },
 										tree
 									)
 							)
@@ -9633,42 +7868,32 @@ function wrapImportSpecListGroup$with(node: Held, setter: string, args: readonly
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(RAW.buildImportSpecs as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+						v.length === 0
+							? undefined
+							: (RAW.buildConstSpecs as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.ImportSpecs
-			);
-		case 'importSpecListArm':
-			return applySetter(args, (v: NonNullable<T.ImportSpecListGroup['_import_spec_list_arm']>) =>
-				rebuilt(node, handle, () =>
-					wrapImportSpecListGroup(
-						{
-							...$edited(data),
-							_import_spec_list_arm: admitSlot(handle, TSKindId.ImportSpecListGroup, 'importSpecListArm', v)
-						},
-						tree
-					)
-				)
+				TSKindId.ConstSpecs
 			);
 	}
-	throw new Error(`import_spec_list_group has no $with.${setter}`);
+	throw new Error(`const_spec_list has no $with.${setter}`);
 }
 
-function wrapImportSpecListGroup$importSpecs$native(this: object) {
+function wrapConstSpecList$constSpecs$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ImportSpecs>(this, '_import_specs', tree);
+	return hydrateSlot<T.ConstSpecs | undefined>(this, '_const_specs', tree);
 }
 
-function wrapConstDeclarationArm$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'constSpecs'), undefined);
+function wrapConstSpecs$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
 }
-export function wrapConstDeclarationArm(data: T.ConstDeclarationArm, tree: TreeHandle): T.ConstDeclarationArm.Parsed {
+export function wrapConstSpecs(data: T.ConstSpecs, tree: TreeHandle): T.ConstSpecs.Parsed {
 	const handle = currentHandle();
-	const listedLength = storedElements(data._const_spec).length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
-		$type: TSKindId.ConstDeclarationArm as const,
+		$type: TSKindId.ConstSpecs as const,
 		$with: undefined as unknown as object,
-		constSpecs: O.objectConstDeclarationArm$constSpecs,
+		items: O.objectConstSpecs$items,
 		length: listedLength,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
@@ -9698,7 +7923,8 @@ export function wrapConstDeclarationArm(data: T.ConstDeclarationArm, tree: TreeH
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
-		separator: O.objectConstDeclarationArm$separator,
+		separator: O.objectConstSpecs$separator,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -9714,51 +7940,44 @@ export function wrapConstDeclarationArm(data: T.ConstDeclarationArm, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapConstDeclarationArm$with,
+		[WITH]: wrapConstSpecs$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		constSpecs: O.objectConstDeclarationArm$with$constSpecs,
-		separator: O.objectConstDeclarationArm$with$separator,
+		items: O.objectConstSpecs$with$items,
+		separator: O.objectConstSpecs$with$separator,
+		delimiter: O.objectConstSpecs$with$delimiter,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	holdReadItems(node, wrapConstDeclarationArm$listRead);
-	return node as unknown as T.ConstDeclarationArm.Parsed;
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(node, wrapConstSpecs$listRead);
+	return node as unknown as T.ConstSpecs.Parsed;
 }
-function wrapConstDeclarationArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapConstSpecs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ConstDeclarationArm;
+	const data = node[INPUT] as T.ConstSpecs;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'constSpecs':
-			return applySetter(args, (...v: NonNullable<T.ConstDeclarationArm['_const_spec']>[number][]) =>
+		case 'items':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ConstSpecs['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
 					typeof v[0] === 'object' &&
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['separator'].includes(k))
+					Object.keys(v[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
 						? withOptions(
-								wrapConstDeclarationArm(
+								wrapConstSpecs(
 									{
 										...$edited(data),
-										_const_spec: admitSlot(
-											handle,
-											TSKindId.ConstDeclarationArm,
-											'constSpecs',
-											restItems(v.slice(1)) as unknown as typeof v
-										)
+										_item: admitSlot(handle, TSKindId.ConstSpecs, 'items', restItems(v.slice(1)) as unknown as typeof v)
 									},
 									tree
 								),
 								v[0] as object
 							)
-						: wrapConstDeclarationArm(
-								{
-									...$edited(data),
-									_const_spec: admitSlot(handle, TSKindId.ConstDeclarationArm, 'constSpecs', restItems(v))
-								},
+						: wrapConstSpecs(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.ConstSpecs, 'items', restItems(v)) },
 								tree
 							)
 				)
@@ -9766,21 +7985,73 @@ function wrapConstDeclarationArm$with(node: Held, setter: string, args: readonly
 		case 'separator':
 			return applySetter(
 				args,
-				(v: NonNullable<{ separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }['separator']>) =>
-					rebuilt(node, handle, () => wrapConstDeclarationArm({ ...$edited(data), _separator: v }, tree))
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['separator']
+					>
+				) => rebuilt(node, handle, () => wrapConstSpecs({ ...$edited(data), _separator: v }, tree))
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['delimiter']
+					>
+				) => rebuilt(node, handle, () => wrapConstSpecs({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
-	throw new Error(`const_declaration_arm has no $with.${setter}`);
+	throw new Error(`const_specs has no $with.${setter}`);
 }
 
-export function wrapConstSpecGroup(data: T.ConstSpecGroup, tree: TreeHandle): T.ConstSpecGroup.Parsed {
+function wrapVarSpecs$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+export function wrapVarSpecs(data: T.VarSpecs, tree: TreeHandle): T.VarSpecs.Parsed {
 	const handle = currentHandle();
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
-		$type: TSKindId.ConstSpecGroup as const,
+		$type: TSKindId.VarSpecs as const,
 		$with: undefined as unknown as object,
-		type: O.objectConstSpecGroup$type,
-		value: O.objectConstSpecGroup$value,
+		items: O.objectVarSpecs$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectVarSpecs$separator,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -9789,84 +8060,127 @@ export function wrapConstSpecGroup(data: T.ConstSpecGroup, tree: TreeHandle): T.
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapConstSpecGroup$with,
+		[WITH]: wrapVarSpecs$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: O.objectConstSpecGroup$with$type, value: O.objectConstSpecGroup$with$value, [RECEIVER]: node };
+	node.$with = {
+		items: O.objectVarSpecs$with$items,
+		separator: O.objectVarSpecs$with$separator,
+		delimiter: O.objectVarSpecs$with$delimiter,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ConstSpecGroup.Parsed;
+	holdReadItems(node, wrapVarSpecs$listRead);
+	return node as unknown as T.VarSpecs.Parsed;
 }
-function wrapConstSpecGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapVarSpecs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ConstSpecGroup;
+	const data = node[INPUT] as T.VarSpecs;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.ConstSpecGroup['_type']>) =>
+		case 'items':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.VarSpecs['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapConstSpecGroup({ ...$edited(data), _type: admitSlot(handle, TSKindId.ConstSpecGroup, 'type', v) }, tree)
-				)
-			);
-		case 'value':
-			return hoistedWith(
-				node,
-				'value',
-				'_value',
-				'expressions',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'value',
-									kind: TSKindId.ExpressionList as const,
-									items: 'expressions',
-									optional: false,
-									make: RAW.buildExpressionList
-								},
-								(v: NonNullable<T.ConstSpecGroup['_value']>) =>
-									wrapConstSpecGroup(
-										{ ...$edited(data), _value: admitSlot(handle, TSKindId.ConstSpecGroup, 'value', v) },
-										tree
-									)
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
+						? withOptions(
+								wrapVarSpecs(
+									{
+										...$edited(data),
+										_item: admitSlot(handle, TSKindId.VarSpecs, 'items', restItems(v.slice(1)) as unknown as typeof v)
+									},
+									tree
+								),
+								v[0] as object
 							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ExpressionList
+						: wrapVarSpecs(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.VarSpecs, 'items', restItems(v)) },
+								tree
+							)
+				)
+			);
+		case 'separator':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['separator']
+					>
+				) => rebuilt(node, handle, () => wrapVarSpecs({ ...$edited(data), _separator: v }, tree))
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['delimiter']
+					>
+				) => rebuilt(node, handle, () => wrapVarSpecs({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
-	throw new Error(`const_spec_group has no $with.${setter}`);
+	throw new Error(`var_specs has no $with.${setter}`);
 }
 
-function wrapConstSpecGroup$value$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ExpressionList>(this, '_value', tree);
+function wrapTypeSpecList$listRead(this: { readonly typeSpecs: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.typeSpecs(), 'items'), undefined);
 }
-
-export function wrapVarSpecArm(data: T.VarSpecArm, tree: TreeHandle): T.VarSpecArm.Parsed {
+export function wrapTypeSpecList(data: T.TypeSpecList, tree: TreeHandle): T.TypeSpecList.Parsed {
 	const handle = currentHandle();
+	const listView = ownerView(data._type_specs, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
 	const node = {
 		...data,
-		$type: TSKindId.VarSpecArm as const,
+		$type: TSKindId.TypeSpecList as const,
 		$with: undefined as unknown as object,
-		type: O.objectVarSpecArm$type,
-		value: O.objectVarSpecArm$value,
+		typeSpecs: O.objectTypeSpecList$typeSpecs,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectTypeSpecList$separator,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -9875,35 +8189,35 @@ export function wrapVarSpecArm(data: T.VarSpecArm, tree: TreeHandle): T.VarSpecA
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapVarSpecArm$with,
+		[WITH]: wrapTypeSpecList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: O.objectVarSpecArm$with$type, value: O.objectVarSpecArm$with$value, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.VarSpecArm.Parsed;
+	node.$with = { typeSpecs: O.objectTypeSpecList$with$typeSpecs, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapTypeSpecList$listRead)
+	);
+	return node as unknown as T.TypeSpecList.Parsed;
 }
-function wrapVarSpecArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapTypeSpecList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.VarSpecArm;
+	const data = node[INPUT] as T.TypeSpecList;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.VarSpecArm['_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapVarSpecArm({ ...$edited(data), _type: admitSlot(handle, TSKindId.VarSpecArm, 'type', v) }, tree)
-				)
-			);
-		case 'value':
+		case 'typeSpecs':
 			return hoistedWith(
 				node,
-				'value',
-				'_value',
-				'expressions',
+				'typeSpecs',
+				'_type_specs',
+				'items',
 				true,
 				undefined,
 				handle,
@@ -9915,14 +8229,17 @@ function wrapVarSpecArm$with(node: Held, setter: string, args: readonly unknown[
 								node,
 								args,
 								{
-									slot: 'value',
-									kind: TSKindId.ExpressionList as const,
-									items: 'expressions',
+									slot: 'typeSpecs',
+									kind: TSKindId.TypeSpecs as const,
+									items: 'items',
 									optional: true,
-									make: RAW.buildExpressionList
+									make: RAW.buildTypeSpecs
 								},
-								(v: NonNullable<T.VarSpecArm['_value']>) =>
-									wrapVarSpecArm({ ...$edited(data), _value: admitSlot(handle, TSKindId.VarSpecArm, 'value', v) }, tree)
+								(v: NonNullable<T.TypeSpecList['_type_specs']>) =>
+									wrapTypeSpecList(
+										{ ...$edited(data), _type_specs: admitSlot(handle, TSKindId.TypeSpecList, 'typeSpecs', v) },
+										tree
+									)
 							)
 						)
 					),
@@ -9931,30 +8248,61 @@ function wrapVarSpecArm$with(node: Held, setter: string, args: readonly unknown[
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+							: (RAW.buildTypeSpecs as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				TSKindId.ExpressionList
+				TSKindId.TypeSpecs
 			);
 	}
-	throw new Error(`var_spec_arm has no $with.${setter}`);
+	throw new Error(`type_spec_list has no $with.${setter}`);
 }
 
-function wrapVarSpecArm$value$native(this: object) {
+function wrapTypeSpecList$typeSpecs$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ExpressionList | undefined>(this, '_value', tree);
+	return hydrateSlot<T.TypeSpecs | undefined>(this, '_type_specs', tree);
 }
 
-export function wrapTypeDeclarationGroup(
-	data: T.TypeDeclarationGroup,
-	tree: TreeHandle
-): T.TypeDeclarationGroup.Parsed {
+function wrapTypeSpecs$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+export function wrapTypeSpecs(data: T.TypeSpecs, tree: TreeHandle): T.TypeSpecs.Parsed {
 	const handle = currentHandle();
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
-		$type: TSKindId.TypeDeclarationGroup as const,
+		$type: TSKindId.TypeSpecs as const,
 		$with: undefined as unknown as object,
-		elements: O.objectTypeDeclarationGroup$elements,
-		importSpecListArm: O.objectTypeDeclarationGroup$importSpecListArm,
+		items: O.objectTypeSpecs$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectTypeSpecs$separator,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -9963,210 +8311,94 @@ export function wrapTypeDeclarationGroup(
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapTypeDeclarationGroup$with,
+		[WITH]: wrapTypeSpecs$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		elements: O.objectTypeDeclarationGroup$with$elements,
-		importSpecListArm: O.objectTypeDeclarationGroup$with$importSpecListArm,
+		items: O.objectTypeSpecs$with$items,
+		separator: O.objectTypeSpecs$with$separator,
+		delimiter: O.objectTypeSpecs$with$delimiter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.TypeDeclarationGroup.Parsed;
+	holdReadItems(node, wrapTypeSpecs$listRead);
+	return node as unknown as T.TypeSpecs.Parsed;
 }
-function wrapTypeDeclarationGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapTypeSpecs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TypeDeclarationGroup;
+	const data = node[INPUT] as T.TypeSpecs;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'elements':
-			return hoistedWith(
-				node,
-				'elements',
-				'_elements',
-				'items',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'elements',
-									kind: TSKindId.TypeDeclarationElements as const,
-									items: 'items',
-									optional: false,
-									make: RAW.buildTypeDeclarationElements
-								},
-								(v: NonNullable<T.TypeDeclarationGroup['_elements']>) =>
-									wrapTypeDeclarationGroup(
-										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.TypeDeclarationGroup, 'elements', v) },
-										tree
-									)
+		case 'items':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeSpecs['_item']>[number]>) =>
+				rebuilt(node, handle, () =>
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
+						? withOptions(
+								wrapTypeSpecs(
+									{
+										...$edited(data),
+										_item: admitSlot(handle, TSKindId.TypeSpecs, 'items', restItems(v.slice(1)) as unknown as typeof v)
+									},
+									tree
+								),
+								v[0] as object
 							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildTypeDeclarationElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.TypeDeclarationElements
-			);
-		case 'importSpecListArm':
-			return applySetter(args, (v: NonNullable<T.TypeDeclarationGroup['_import_spec_list_arm']>) =>
-				rebuilt(node, handle, () =>
-					wrapTypeDeclarationGroup(
-						{
-							...$edited(data),
-							_import_spec_list_arm: admitSlot(handle, TSKindId.TypeDeclarationGroup, 'importSpecListArm', v)
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`type_declaration_group has no $with.${setter}`);
-}
-
-function wrapTypeDeclarationGroup$elements$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TypeDeclarationElements>(this, '_elements', tree);
-}
-
-export function wrapTypeDeclarationArm(data: T.TypeDeclarationArm, tree: TreeHandle): T.TypeDeclarationArm.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.TypeDeclarationArm as const,
-		$with: undefined as unknown as object,
-		typeDeclarationGroup: O.objectTypeDeclarationArm$typeDeclarationGroup,
-		elements: data._type_declaration_group === undefined ? undefined : O.objectTypeDeclarationArm$elements,
-		importSpecListArm:
-			data._type_declaration_group === undefined ? undefined : O.objectTypeDeclarationArm$importSpecListArm,
-		$has: hasSlot,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapTypeDeclarationArm$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		typeDeclarationGroup: O.objectTypeDeclarationArm$with$typeDeclarationGroup,
-		elements: O.objectTypeDeclarationArm$with$elements,
-		importSpecListArm: O.objectTypeDeclarationArm$with$importSpecListArm,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.TypeDeclarationArm.Parsed;
-}
-function wrapTypeDeclarationArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TypeDeclarationArm;
-	const tree = node[READ_TREE] as TreeHandle;
-	const readGroup_typeDeclarationGroup = () =>
-		hydrateSlot<T.TypeDeclarationGroup | undefined>(node, '_type_declaration_group', tree);
-	switch (setter) {
-		case 'typeDeclarationGroup':
-			return applySetter(args, (v: NonNullable<T.TypeDeclarationArm['_type_declaration_group']>) =>
-				rebuilt(node, handle, () =>
-					wrapTypeDeclarationArm(
-						{
-							...$edited(data),
-							_type_declaration_group: admitSlot(handle, TSKindId.TypeDeclarationArm, 'typeDeclarationGroup', v)
-						},
-						tree
-					)
-				)
-			);
-		case 'elements':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					seatWith(
-						{
-							slot: 'typeDeclarationGroup',
-							stored: '_type_declaration_group',
-							make: RAW.buildTypeDeclarationGroup,
-							keys: [
-								{ name: 'elements', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'elements',
-						args,
-						(v: NonNullable<T.TypeDeclarationArm['_type_declaration_group']>) =>
-							wrapTypeDeclarationArm(
-								{
-									...$edited(data),
-									_type_declaration_group: admitSlot(handle, TSKindId.TypeDeclarationArm, 'typeDeclarationGroup', v)
-								},
+						: wrapTypeSpecs(
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TypeSpecs, 'items', restItems(v)) },
 								tree
-							),
-						() => readGroup_typeDeclarationGroup.call(node)
-					)
+							)
 				)
 			);
-		case 'importSpecListArm':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					seatWith(
+		case 'separator':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
 						{
-							slot: 'typeDeclarationGroup',
-							stored: '_type_declaration_group',
-							make: RAW.buildTypeDeclarationGroup,
-							keys: [
-								{ name: 'elements', rest: false, required: true },
-								{ name: 'importSpecListArm', rest: false }
-							]
-						},
-						'importSpecListArm',
-						args,
-						(v: NonNullable<T.TypeDeclarationArm['_type_declaration_group']>) =>
-							wrapTypeDeclarationArm(
-								{
-									...$edited(data),
-									_type_declaration_group: admitSlot(handle, TSKindId.TypeDeclarationArm, 'typeDeclarationGroup', v)
-								},
-								tree
-							),
-						() => readGroup_typeDeclarationGroup.call(node)
-					)
-				)
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['separator']
+					>
+				) => rebuilt(node, handle, () => wrapTypeSpecs({ ...$edited(data), _separator: v }, tree))
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<
+						{
+							separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+							delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+						}['delimiter']
+					>
+				) => rebuilt(node, handle, () => wrapTypeSpecs({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
-	throw new Error(`type_declaration_arm has no $with.${setter}`);
+	throw new Error(`type_specs has no $with.${setter}`);
 }
 
-export function wrapFieldDeclarationListGroup(
-	data: T.FieldDeclarationListGroup,
+export function wrapAssignmentStatementPlain(
+	data: T.AssignmentStatementPlain,
 	tree: TreeHandle
-): T.FieldDeclarationListGroup.Parsed {
+): T.AssignmentStatementPlain.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.FieldDeclarationListGroup as const,
+		$type: TSKindId.AssignmentStatementPlain as const,
 		$with: undefined as unknown as object,
-		fieldDeclarations: O.objectFieldDeclarationListGroup$fieldDeclarations,
-		importSpecListArm: O.objectFieldDeclarationListGroup$importSpecListArm,
+		left: O.objectAssignmentStatementPlain$left,
+		right: O.objectAssignmentStatementPlain$right,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10180,427 +8412,20 @@ export function wrapFieldDeclarationListGroup(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapFieldDeclarationListGroup$with,
+		[WITH]: wrapAssignmentStatementPlain$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		fieldDeclarations: O.objectFieldDeclarationListGroup$with$fieldDeclarations,
-		importSpecListArm: O.objectFieldDeclarationListGroup$with$importSpecListArm,
+		left: O.objectAssignmentStatementPlain$with$left,
+		right: O.objectAssignmentStatementPlain$with$right,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FieldDeclarationListGroup.Parsed;
+	return node as unknown as T.AssignmentStatementPlain.Parsed;
 }
-function wrapFieldDeclarationListGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapAssignmentStatementPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FieldDeclarationListGroup;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'fieldDeclarations':
-			return hoistedWith(
-				node,
-				'fieldDeclarations',
-				'_field_declarations',
-				'items',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'fieldDeclarations',
-									kind: TSKindId.FieldDeclarations as const,
-									items: 'items',
-									optional: false,
-									make: RAW.buildFieldDeclarations
-								},
-								(v: NonNullable<T.FieldDeclarationListGroup['_field_declarations']>) =>
-									wrapFieldDeclarationListGroup(
-										{
-											...$edited(data),
-											_field_declarations: admitSlot(handle, TSKindId.FieldDeclarationListGroup, 'fieldDeclarations', v)
-										},
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildFieldDeclarations as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.FieldDeclarations
-			);
-		case 'importSpecListArm':
-			return applySetter(args, (v: NonNullable<T.FieldDeclarationListGroup['_import_spec_list_arm']>) =>
-				rebuilt(node, handle, () =>
-					wrapFieldDeclarationListGroup(
-						{
-							...$edited(data),
-							_import_spec_list_arm: admitSlot(handle, TSKindId.FieldDeclarationListGroup, 'importSpecListArm', v)
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`field_declaration_list_group has no $with.${setter}`);
-}
-
-function wrapFieldDeclarationListGroup$fieldDeclarations$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.FieldDeclarations>(this, '_field_declarations', tree);
-}
-
-export function wrapFieldDeclarationArm(data: T.FieldDeclarationArm, tree: TreeHandle): T.FieldDeclarationArm.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FieldDeclarationArm as const,
-		$with: undefined as unknown as object,
-		type: O.objectFieldDeclarationArm$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFieldDeclarationArm$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { type: O.objectFieldDeclarationArm$with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FieldDeclarationArm.Parsed;
-}
-function wrapFieldDeclarationArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FieldDeclarationArm;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.FieldDeclarationArm['_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapFieldDeclarationArm(
-						{ ...$edited(data), _type: admitSlot(handle, TSKindId.FieldDeclarationArm, 'type', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`field_declaration_arm has no $with.${setter}`);
-}
-
-export function wrapInterfaceTypeGroup(data: T.InterfaceTypeGroup, tree: TreeHandle): T.InterfaceTypeGroup.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.InterfaceTypeGroup as const,
-		$with: undefined as unknown as object,
-		interfaceElems: O.objectInterfaceTypeGroup$interfaceElems,
-		importSpecListArm: O.objectInterfaceTypeGroup$importSpecListArm,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapInterfaceTypeGroup$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		interfaceElems: O.objectInterfaceTypeGroup$with$interfaceElems,
-		importSpecListArm: O.objectInterfaceTypeGroup$with$importSpecListArm,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.InterfaceTypeGroup.Parsed;
-}
-function wrapInterfaceTypeGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.InterfaceTypeGroup;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'interfaceElems':
-			return hoistedWith(
-				node,
-				'interfaceElems',
-				'_interface_elems',
-				'items',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'interfaceElems',
-									kind: TSKindId.InterfaceElems as const,
-									items: 'items',
-									optional: false,
-									make: RAW.buildInterfaceElems
-								},
-								(v: NonNullable<T.InterfaceTypeGroup['_interface_elems']>) =>
-									wrapInterfaceTypeGroup(
-										{
-											...$edited(data),
-											_interface_elems: admitSlot(handle, TSKindId.InterfaceTypeGroup, 'interfaceElems', v)
-										},
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildInterfaceElems as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.InterfaceElems
-			);
-		case 'importSpecListArm':
-			return applySetter(args, (v: NonNullable<T.InterfaceTypeGroup['_import_spec_list_arm']>) =>
-				rebuilt(node, handle, () =>
-					wrapInterfaceTypeGroup(
-						{
-							...$edited(data),
-							_import_spec_list_arm: admitSlot(handle, TSKindId.InterfaceTypeGroup, 'importSpecListArm', v)
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`interface_type_group has no $with.${setter}`);
-}
-
-function wrapInterfaceTypeGroup$interfaceElems$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.InterfaceElems>(this, '_interface_elems', tree);
-}
-
-export function wrapStatementListGroup(data: T.StatementListGroup, tree: TreeHandle): T.StatementListGroup.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.StatementListGroup as const,
-		$with: undefined as unknown as object,
-		sourceFileText: O.objectStatementListGroup$sourceFileText,
-		emptyLabeledStatement: O.objectStatementListGroup$emptyLabeledStatement,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapStatementListGroup$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		sourceFileText: O.objectStatementListGroup$with$sourceFileText,
-		emptyLabeledStatement: O.objectStatementListGroup$with$emptyLabeledStatement,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.StatementListGroup.Parsed;
-}
-function wrapStatementListGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.StatementListGroup;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'sourceFileText':
-			return applySetter(args, (v: NonNullable<T.StatementListGroup['_source_file_text']>) =>
-				rebuilt(node, handle, () =>
-					wrapStatementListGroup(
-						{
-							...$edited(data),
-							_source_file_text: admitSlot(handle, TSKindId.StatementListGroup, 'sourceFileText', v)
-						},
-						tree
-					)
-				)
-			);
-		case 'emptyLabeledStatement':
-			return applySetter(args, (v: NonNullable<T.StatementListGroup['_empty_labeled_statement']>) =>
-				rebuilt(node, handle, () =>
-					wrapStatementListGroup(
-						{
-							...$edited(data),
-							_empty_labeled_statement: admitSlot(handle, TSKindId.StatementListGroup, 'emptyLabeledStatement', v)
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`statement_list_group has no $with.${setter}`);
-}
-
-export function wrapStatementListArm(data: T.StatementListArm, tree: TreeHandle): T.StatementListArm.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.StatementListArm as const,
-		$with: undefined as unknown as object,
-		statements: O.objectStatementListArm$statements,
-		statementListGroup: O.objectStatementListArm$statementListGroup,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapStatementListArm$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		statements: O.objectStatementListArm$with$statements,
-		statementListGroup: O.objectStatementListArm$with$statementListGroup,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.StatementListArm.Parsed;
-}
-function wrapStatementListArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.StatementListArm;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'statements':
-			return hoistedWith(
-				node,
-				'statements',
-				'_statements',
-				'items',
-				false,
-				undefined,
-				handle,
-				restItems(args),
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'statements',
-									kind: TSKindId.Statements as const,
-									items: 'items',
-									optional: false,
-									make: RAW.buildStatements
-								},
-								(v: NonNullable<T.StatementListArm['_statements']>) =>
-									wrapStatementListArm(
-										{ ...$edited(data), _statements: admitSlot(handle, TSKindId.StatementListArm, 'statements', v) },
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildStatements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.Statements
-			);
-		case 'statementListGroup':
-			return applySetter(args, (v: NonNullable<T.StatementListArm['_statement_list_group']>) =>
-				rebuilt(node, handle, () =>
-					wrapStatementListArm(
-						{
-							...$edited(data),
-							_statement_list_group: admitSlot(handle, TSKindId.StatementListArm, 'statementListGroup', v)
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`statement_list_arm has no $with.${setter}`);
-}
-
-function wrapStatementListArm$statements$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.Statements>(this, '_statements', tree);
-}
-
-export function wrapReceiveStatementGroup(
-	data: T.ReceiveStatementGroup,
-	tree: TreeHandle
-): T.ReceiveStatementGroup.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ReceiveStatementGroup as const,
-		$with: undefined as unknown as object,
-		left: O.objectReceiveStatementGroup$left,
-		operator: O.objectReceiveStatementGroup$operator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapReceiveStatementGroup$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		left: O.objectReceiveStatementGroup$with$left,
-		operator: O.objectReceiveStatementGroup$with$operator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ReceiveStatementGroup.Parsed;
-}
-function wrapReceiveStatementGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ReceiveStatementGroup;
+	const data = node[INPUT] as T.AssignmentStatementPlain;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'left':
@@ -10626,9 +8451,9 @@ function wrapReceiveStatementGroup$with(node: Held, setter: string, args: readon
 									optional: false,
 									make: RAW.buildExpressionList
 								},
-								(v: NonNullable<T.ReceiveStatementGroup['_left']>) =>
-									wrapReceiveStatementGroup(
-										{ ...$edited(data), _left: admitSlot(handle, TSKindId.ReceiveStatementGroup, 'left', v) },
+								(v: NonNullable<T.AssignmentStatementPlain['_left']>) =>
+									wrapAssignmentStatementPlain(
+										{ ...$edited(data), _left: admitSlot(handle, TSKindId.AssignmentStatementPlain, 'left', v) },
 										tree
 									)
 							)
@@ -10641,36 +8466,70 @@ function wrapReceiveStatementGroup$with(node: Held, setter: string, args: readon
 				],
 				TSKindId.ExpressionList
 			);
-		case 'operator':
-			return applySetter(args, (v: NonNullable<T.ReceiveStatementGroup['_operator']>) =>
-				rebuilt(node, handle, () =>
-					wrapReceiveStatementGroup(
-						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.ReceiveStatementGroup, 'operator', v) },
-						tree
-					)
-				)
+		case 'right':
+			return hoistedWith(
+				node,
+				'right',
+				'_right',
+				'expressions',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'right',
+									kind: TSKindId.ExpressionList as const,
+									items: 'expressions',
+									optional: false,
+									make: RAW.buildExpressionList
+								},
+								(v: NonNullable<T.AssignmentStatementPlain['_right']>) =>
+									wrapAssignmentStatementPlain(
+										{ ...$edited(data), _right: admitSlot(handle, TSKindId.AssignmentStatementPlain, 'right', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ExpressionList
 			);
 	}
-	throw new Error(`receive_statement_group has no $with.${setter}`);
+	throw new Error(`assignment_statement_plain has no $with.${setter}`);
 }
 
-function wrapReceiveStatementGroup$left$native(this: object) {
+function wrapAssignmentStatementPlain$left$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.ExpressionList>(this, '_left', tree);
 }
 
-export function wrapSpecialArgumentListGroup(
-	data: T.SpecialArgumentListGroup,
+function wrapAssignmentStatementPlain$right$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ExpressionList>(this, '_right', tree);
+}
+
+export function wrapAssignmentStatementCompound(
+	data: T.AssignmentStatementCompound,
 	tree: TreeHandle
-): T.SpecialArgumentListGroup.Parsed {
+): T.AssignmentStatementCompound.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.SpecialArgumentListGroup as const,
+		$type: TSKindId.AssignmentStatementCompound as const,
 		$with: undefined as unknown as object,
-		type: O.objectSpecialArgumentListGroup$type,
-		expressions: O.objectSpecialArgumentListGroup$expressions,
-		trailingComma: O.objectSpecialArgumentListGroup$trailingComma,
+		left: O.objectAssignmentStatementCompound$left,
+		operator: O.objectAssignmentStatementCompound$operator,
+		right: O.objectAssignmentStatementCompound$right,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10684,58 +8543,277 @@ export function wrapSpecialArgumentListGroup(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapSpecialArgumentListGroup$with,
+		[WITH]: wrapAssignmentStatementCompound$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		type: O.objectSpecialArgumentListGroup$with$type,
-		expressions: O.objectSpecialArgumentListGroup$with$expressions,
-		trailingComma: O.objectSpecialArgumentListGroup$with$trailingComma,
+		left: O.objectAssignmentStatementCompound$with$left,
+		operator: O.objectAssignmentStatementCompound$with$operator,
+		right: O.objectAssignmentStatementCompound$with$right,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.SpecialArgumentListGroup.Parsed;
+	return node as unknown as T.AssignmentStatementCompound.Parsed;
 }
-function wrapSpecialArgumentListGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapAssignmentStatementCompound$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.SpecialArgumentListGroup;
+	const data = node[INPUT] as T.AssignmentStatementCompound;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.SpecialArgumentListGroup['_type']>) =>
+		case 'left':
+			return applySetter(args, (v: NonNullable<T.AssignmentStatementCompound['_left']>) =>
 				rebuilt(node, handle, () =>
-					wrapSpecialArgumentListGroup(
-						{ ...$edited(data), _type: admitSlot(handle, TSKindId.SpecialArgumentListGroup, 'type', v) },
+					wrapAssignmentStatementCompound(
+						{ ...$edited(data), _left: admitSlot(handle, TSKindId.AssignmentStatementCompound, 'left', v) },
 						tree
 					)
 				)
 			);
-		case 'expressions':
-			return applySetter(args, (...v: NonNullable<T.SpecialArgumentListGroup['_expression']>[number][]) =>
+		case 'operator':
+			return applySetter(args, (v: NonNullable<T.AssignmentStatementCompound['_operator']>) =>
 				rebuilt(node, handle, () =>
-					wrapSpecialArgumentListGroup(
-						{
-							...$edited(data),
-							_expression: admitSlot(handle, TSKindId.SpecialArgumentListGroup, 'expressions', restItems(v))
-						},
+					wrapAssignmentStatementCompound(
+						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.AssignmentStatementCompound, 'operator', v) },
 						tree
 					)
 				)
 			);
-		case 'trailingComma':
-			return applySetter(args, (v: NonNullable<T.SpecialArgumentListGroup['_trailing_comma']> | null) =>
+		case 'right':
+			return applySetter(args, (v: NonNullable<T.AssignmentStatementCompound['_right']>) =>
 				rebuilt(node, handle, () =>
-					wrapSpecialArgumentListGroup(
-						{
-							...$edited(data),
-							_trailing_comma: admitSlot(handle, TSKindId.SpecialArgumentListGroup, 'trailingComma', blankArmStored(v))
-						},
+					wrapAssignmentStatementCompound(
+						{ ...$edited(data), _right: admitSlot(handle, TSKindId.AssignmentStatementCompound, 'right', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`special_argument_list_group has no $with.${setter}`);
+	throw new Error(`assignment_statement_compound has no $with.${setter}`);
+}
+
+export function wrapCallExpressionAllocation(
+	data: T.CallExpressionAllocation,
+	tree: TreeHandle
+): T.CallExpressionAllocation.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.CallExpressionAllocation as const,
+		$with: undefined as unknown as object,
+		callee: O.objectCallExpressionAllocation$callee,
+		arguments: O.objectCallExpressionAllocation$arguments,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapCallExpressionAllocation$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		callee: O.objectCallExpressionAllocation$with$callee,
+		arguments: O.objectCallExpressionAllocation$with$arguments,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.CallExpressionAllocation.Parsed;
+}
+function wrapCallExpressionAllocation$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.CallExpressionAllocation;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'callee':
+			return applySetter(args, (v: NonNullable<T.CallExpressionAllocation['_callee']>) =>
+				rebuilt(node, handle, () =>
+					wrapCallExpressionAllocation(
+						{ ...$edited(data), _callee: admitSlot(handle, TSKindId.CallExpressionAllocation, 'callee', v) },
+						tree
+					)
+				)
+			);
+		case 'arguments':
+			return hoistedWith(
+				node,
+				'arguments',
+				'_arguments',
+				'specialArgumentListGroup',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.CallExpressionAllocation['_arguments']>) =>
+						rebuilt(node, handle, () =>
+							wrapCallExpressionAllocation(
+								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.CallExpressionAllocation, 'arguments', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildSpecialArgumentList(v), TSKindId.SpecialArgumentList)),
+				TSKindId.SpecialArgumentList
+			);
+	}
+	throw new Error(`call_expression_allocation has no $with.${setter}`);
+}
+
+function wrapCallExpressionAllocation$arguments$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.SpecialArgumentList>(this, '_arguments', tree);
+}
+
+export function wrapCallExpressionCall(data: T.CallExpressionCall, tree: TreeHandle): T.CallExpressionCall.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.CallExpressionCall as const,
+		$with: undefined as unknown as object,
+		callee: O.objectCallExpressionCall$callee,
+		typeArguments: O.objectCallExpressionCall$typeArguments,
+		arguments: O.objectCallExpressionCall$arguments,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapCallExpressionCall$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		callee: O.objectCallExpressionCall$with$callee,
+		typeArguments: O.objectCallExpressionCall$with$typeArguments,
+		arguments: O.objectCallExpressionCall$with$arguments,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.CallExpressionCall.Parsed;
+}
+function wrapCallExpressionCall$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.CallExpressionCall;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'callee':
+			return applySetter(args, (v: NonNullable<T.CallExpressionCall['_callee']>) =>
+				rebuilt(node, handle, () =>
+					wrapCallExpressionCall(
+						{ ...$edited(data), _callee: admitSlot(handle, TSKindId.CallExpressionCall, 'callee', v) },
+						tree
+					)
+				)
+			);
+		case 'typeArguments':
+			return hoistedWith(
+				node,
+				'typeArguments',
+				'_type_arguments',
+				'typeElems',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (v: NonNullable<T.CallExpressionCall['_type_arguments']>) =>
+						rebuilt(node, handle, () =>
+							wrapCallExpressionCall(
+								{
+									...$edited(data),
+									_type_arguments: admitSlot(handle, TSKindId.CallExpressionCall, 'typeArguments', v)
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: RAW.buildTypeArguments(
+									isNodeOfKind(v, TSKindId.TypeElems)
+										? (v as never)
+										: (RAW.buildTypeElems as unknown as (...items: never[]) => never)(
+												...(v.map((item) => wrapHoisted(item, RAW.buildTypeElem, TSKindId.TypeElem)) as never[])
+											)
+								))(wholeOr(args, [TSKindId.TypeElems]))
+				],
+				TSKindId.TypeArguments
+			);
+		case 'arguments':
+			return hoistedWith(
+				node,
+				'arguments',
+				'_arguments',
+				'elements',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'arguments',
+									kind: TSKindId.ArgumentList as const,
+									items: 'elements',
+									optional: false,
+									make: RAW.buildArgumentList
+								},
+								(v: NonNullable<T.CallExpressionCall['_arguments']>) =>
+									wrapCallExpressionCall(
+										{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.CallExpressionCall, 'arguments', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? RAW.buildArgumentList()
+							: RAW.buildArgumentList(
+									isNodeOfKind(v, TSKindId.ArgumentListElements)
+										? (v as never)
+										: (RAW.buildArgumentListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ArgumentListElements]))
+				],
+				TSKindId.ArgumentList
+			);
+	}
+	throw new Error(`call_expression_call has no $with.${setter}`);
+}
+
+function wrapCallExpressionCall$typeArguments$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TypeArguments | undefined>(this, '_type_arguments', tree);
+}
+
+function wrapCallExpressionCall$arguments$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ArgumentList>(this, '_arguments', tree);
 }
 
 export function wrapChannelTypeBidirectional(
@@ -10747,7 +8825,7 @@ export function wrapChannelTypeBidirectional(
 		...data,
 		$type: TSKindId.ChannelTypeBidirectional as const,
 		$with: undefined as unknown as object,
-		value: O.objectChannelTypeBidirectional$value,
+		element: O.objectChannelTypeBidirectional$element,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10764,7 +8842,7 @@ export function wrapChannelTypeBidirectional(
 		[WITH]: wrapChannelTypeBidirectional$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { value: O.objectChannelTypeBidirectional$with$value, [RECEIVER]: node };
+	node.$with = { element: O.objectChannelTypeBidirectional$with$element, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ChannelTypeBidirectional.Parsed;
 }
@@ -10773,11 +8851,11 @@ function wrapChannelTypeBidirectional$with(node: Held, setter: string, args: rea
 	const data = node[INPUT] as T.ChannelTypeBidirectional;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'value':
-			return applySetter(args, (v: NonNullable<T.ChannelTypeBidirectional['_value']>) =>
+		case 'element':
+			return applySetter(args, (v: NonNullable<T.ChannelTypeBidirectional['_element']>) =>
 				rebuilt(node, handle, () =>
 					wrapChannelTypeBidirectional(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ChannelTypeBidirectional, 'value', v) },
+						{ ...$edited(data), _element: admitSlot(handle, TSKindId.ChannelTypeBidirectional, 'element', v) },
 						tree
 					)
 				)
@@ -10792,7 +8870,7 @@ export function wrapChannelTypeSendOnly(data: T.ChannelTypeSendOnly, tree: TreeH
 		...data,
 		$type: TSKindId.ChannelTypeSendOnly as const,
 		$with: undefined as unknown as object,
-		value: O.objectChannelTypeSendOnly$value,
+		element: O.objectChannelTypeSendOnly$element,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10809,7 +8887,7 @@ export function wrapChannelTypeSendOnly(data: T.ChannelTypeSendOnly, tree: TreeH
 		[WITH]: wrapChannelTypeSendOnly$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { value: O.objectChannelTypeSendOnly$with$value, [RECEIVER]: node };
+	node.$with = { element: O.objectChannelTypeSendOnly$with$element, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ChannelTypeSendOnly.Parsed;
 }
@@ -10818,11 +8896,11 @@ function wrapChannelTypeSendOnly$with(node: Held, setter: string, args: readonly
 	const data = node[INPUT] as T.ChannelTypeSendOnly;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'value':
-			return applySetter(args, (v: NonNullable<T.ChannelTypeSendOnly['_value']>) =>
+		case 'element':
+			return applySetter(args, (v: NonNullable<T.ChannelTypeSendOnly['_element']>) =>
 				rebuilt(node, handle, () =>
 					wrapChannelTypeSendOnly(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ChannelTypeSendOnly, 'value', v) },
+						{ ...$edited(data), _element: admitSlot(handle, TSKindId.ChannelTypeSendOnly, 'element', v) },
 						tree
 					)
 				)
@@ -10840,7 +8918,7 @@ export function wrapChannelTypeReceiveOnly(
 		...data,
 		$type: TSKindId.ChannelTypeReceiveOnly as const,
 		$with: undefined as unknown as object,
-		value: O.objectChannelTypeReceiveOnly$value,
+		element: O.objectChannelTypeReceiveOnly$element,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10857,7 +8935,7 @@ export function wrapChannelTypeReceiveOnly(
 		[WITH]: wrapChannelTypeReceiveOnly$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { value: O.objectChannelTypeReceiveOnly$with$value, [RECEIVER]: node };
+	node.$with = { element: O.objectChannelTypeReceiveOnly$with$element, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ChannelTypeReceiveOnly.Parsed;
 }
@@ -10866,17 +8944,2133 @@ function wrapChannelTypeReceiveOnly$with(node: Held, setter: string, args: reado
 	const data = node[INPUT] as T.ChannelTypeReceiveOnly;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'value':
-			return applySetter(args, (v: NonNullable<T.ChannelTypeReceiveOnly['_value']>) =>
+		case 'element':
+			return applySetter(args, (v: NonNullable<T.ChannelTypeReceiveOnly['_element']>) =>
 				rebuilt(node, handle, () =>
 					wrapChannelTypeReceiveOnly(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ChannelTypeReceiveOnly, 'value', v) },
+						{ ...$edited(data), _element: admitSlot(handle, TSKindId.ChannelTypeReceiveOnly, 'element', v) },
 						tree
 					)
 				)
 			);
 	}
 	throw new Error(`channel_type_receive_only has no $with.${setter}`);
+}
+
+export function wrapCommentLine(data: T.CommentLine, tree: TreeHandle): T.CommentLine.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.CommentLine as const,
+		$with: undefined as unknown as object,
+		content: O.objectCommentLine$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapCommentLine$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectCommentLine$with$content, [RECEIVER]: node };
+	return node as unknown as T.CommentLine.Parsed;
+}
+function wrapCommentLine$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.CommentLine;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.CommentLine['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapCommentLine({ ...$edited(data), _content: admitSlot(handle, TSKindId.CommentLine, 'content', v) }, tree)
+				)
+			);
+	}
+	throw new Error(`comment_line has no $with.${setter}`);
+}
+
+export function wrapCommentBlock(data: T.CommentBlock, tree: TreeHandle): T.CommentBlock.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.CommentBlock as const,
+		$with: undefined as unknown as object,
+		content: O.objectCommentBlock$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapCommentBlock$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectCommentBlock$with$content, [RECEIVER]: node };
+	return node as unknown as T.CommentBlock.Parsed;
+}
+function wrapCommentBlock$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.CommentBlock;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.CommentBlock['_content']>) =>
+				rebuilt(node, handle, () => {
+					const edited = wrapCommentBlock(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.CommentBlock, 'content', v) },
+						tree
+					);
+					checkDelimited(handle, edited, RAW._delimited_buildCommentBlock, [edited.content()]);
+					return edited;
+				})
+			);
+	}
+	throw new Error(`comment_block has no $with.${setter}`);
+}
+
+export function wrapConstSpecImplicit(data: T.ConstSpecImplicit, tree: TreeHandle): T.ConstSpecImplicit.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ConstSpecImplicit as const,
+		$with: undefined as unknown as object,
+		names: O.objectConstSpecImplicit$names,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapConstSpecImplicit$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { names: O.objectConstSpecImplicit$with$names, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ConstSpecImplicit.Parsed;
+}
+function wrapConstSpecImplicit$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ConstSpecImplicit;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'names':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ConstSpecImplicit['_name']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapConstSpecImplicit(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ConstSpecImplicit, 'names', restItems(v)) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`const_spec_implicit has no $with.${setter}`);
+}
+
+export function wrapConstSpecExplicit(data: T.ConstSpecExplicit, tree: TreeHandle): T.ConstSpecExplicit.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ConstSpecExplicit as const,
+		$with: undefined as unknown as object,
+		names: O.objectConstSpecExplicit$names,
+		type: O.objectConstSpecExplicit$type,
+		value: O.objectConstSpecExplicit$value,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapConstSpecExplicit$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		names: O.objectConstSpecExplicit$with$names,
+		type: O.objectConstSpecExplicit$with$type,
+		value: O.objectConstSpecExplicit$with$value,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ConstSpecExplicit.Parsed;
+}
+function wrapConstSpecExplicit$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ConstSpecExplicit;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'names':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ConstSpecExplicit['_name']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapConstSpecExplicit(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ConstSpecExplicit, 'names', restItems(v)) },
+						tree
+					)
+				)
+			);
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.ConstSpecExplicit['_type']>) =>
+				rebuilt(node, handle, () =>
+					wrapConstSpecExplicit(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.ConstSpecExplicit, 'type', v) },
+						tree
+					)
+				)
+			);
+		case 'value':
+			return hoistedWith(
+				node,
+				'value',
+				'_value',
+				'expressions',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'value',
+									kind: TSKindId.ExpressionList as const,
+									items: 'expressions',
+									optional: false,
+									make: RAW.buildExpressionList
+								},
+								(v: NonNullable<T.ConstSpecExplicit['_value']>) =>
+									wrapConstSpecExplicit(
+										{ ...$edited(data), _value: admitSlot(handle, TSKindId.ConstSpecExplicit, 'value', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ExpressionList
+			);
+	}
+	throw new Error(`const_spec_explicit has no $with.${setter}`);
+}
+
+function wrapConstSpecExplicit$value$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ExpressionList>(this, '_value', tree);
+}
+
+export function wrapEscapeSequenceSimple(
+	data: T.EscapeSequenceSimple,
+	tree: TreeHandle
+): T.EscapeSequenceSimple.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.EscapeSequenceSimple as const,
+		$with: undefined as unknown as object,
+		content: O.objectEscapeSequenceSimple$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceSimple$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectEscapeSequenceSimple$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceSimple.Parsed;
+}
+function wrapEscapeSequenceSimple$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.EscapeSequenceSimple;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.EscapeSequenceSimple['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapEscapeSequenceSimple(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceSimple, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`escape_sequence_simple has no $with.${setter}`);
+}
+
+export function wrapEscapeSequenceOctal(data: T.EscapeSequenceOctal, tree: TreeHandle): T.EscapeSequenceOctal.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.EscapeSequenceOctal as const,
+		$with: undefined as unknown as object,
+		content: O.objectEscapeSequenceOctal$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceOctal$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectEscapeSequenceOctal$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceOctal.Parsed;
+}
+function wrapEscapeSequenceOctal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.EscapeSequenceOctal;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.EscapeSequenceOctal['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapEscapeSequenceOctal(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceOctal, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`escape_sequence_octal has no $with.${setter}`);
+}
+
+export function wrapEscapeSequenceHex(data: T.EscapeSequenceHex, tree: TreeHandle): T.EscapeSequenceHex.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.EscapeSequenceHex as const,
+		$with: undefined as unknown as object,
+		content: O.objectEscapeSequenceHex$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceHex$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectEscapeSequenceHex$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceHex.Parsed;
+}
+function wrapEscapeSequenceHex$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.EscapeSequenceHex;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.EscapeSequenceHex['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapEscapeSequenceHex(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceHex, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`escape_sequence_hex has no $with.${setter}`);
+}
+
+export function wrapEscapeSequenceUnicodeFixed(
+	data: T.EscapeSequenceUnicodeFixed,
+	tree: TreeHandle
+): T.EscapeSequenceUnicodeFixed.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.EscapeSequenceUnicodeFixed as const,
+		$with: undefined as unknown as object,
+		content: O.objectEscapeSequenceUnicodeFixed$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceUnicodeFixed$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectEscapeSequenceUnicodeFixed$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceUnicodeFixed.Parsed;
+}
+function wrapEscapeSequenceUnicodeFixed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.EscapeSequenceUnicodeFixed;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.EscapeSequenceUnicodeFixed['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapEscapeSequenceUnicodeFixed(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceUnicodeFixed, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`escape_sequence_unicode_fixed has no $with.${setter}`);
+}
+
+export function wrapEscapeSequenceUnicodeWide(
+	data: T.EscapeSequenceUnicodeWide,
+	tree: TreeHandle
+): T.EscapeSequenceUnicodeWide.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.EscapeSequenceUnicodeWide as const,
+		$with: undefined as unknown as object,
+		content: O.objectEscapeSequenceUnicodeWide$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceUnicodeWide$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectEscapeSequenceUnicodeWide$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceUnicodeWide.Parsed;
+}
+function wrapEscapeSequenceUnicodeWide$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.EscapeSequenceUnicodeWide;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.EscapeSequenceUnicodeWide['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapEscapeSequenceUnicodeWide(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceUnicodeWide, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`escape_sequence_unicode_wide has no $with.${setter}`);
+}
+
+export function wrapFieldDeclarationNamed(
+	data: T.FieldDeclarationNamed,
+	tree: TreeHandle
+): T.FieldDeclarationNamed.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.FieldDeclarationNamed as const,
+		$with: undefined as unknown as object,
+		names: O.objectFieldDeclarationNamed$names,
+		type: O.objectFieldDeclarationNamed$type,
+		tag: O.objectFieldDeclarationNamed$tag,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapFieldDeclarationNamed$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		names: O.objectFieldDeclarationNamed$with$names,
+		type: O.objectFieldDeclarationNamed$with$type,
+		tag: O.objectFieldDeclarationNamed$with$tag,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.FieldDeclarationNamed.Parsed;
+}
+function wrapFieldDeclarationNamed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.FieldDeclarationNamed;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'names':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.FieldDeclarationNamed['_name']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapFieldDeclarationNamed(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.FieldDeclarationNamed, 'names', restItems(v)) },
+						tree
+					)
+				)
+			);
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.FieldDeclarationNamed['_type']>) =>
+				rebuilt(node, handle, () =>
+					wrapFieldDeclarationNamed(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.FieldDeclarationNamed, 'type', v) },
+						tree
+					)
+				)
+			);
+		case 'tag':
+			return applySetter(args, (v: NonNullable<T.FieldDeclarationNamed['_tag']>) =>
+				rebuilt(node, handle, () =>
+					wrapFieldDeclarationNamed(
+						{ ...$edited(data), _tag: admitSlot(handle, TSKindId.FieldDeclarationNamed, 'tag', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`field_declaration_named has no $with.${setter}`);
+}
+
+export function wrapFieldDeclarationEmbedded(
+	data: T.FieldDeclarationEmbedded,
+	tree: TreeHandle
+): T.FieldDeclarationEmbedded.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.FieldDeclarationEmbedded as const,
+		$with: undefined as unknown as object,
+		type: O.objectFieldDeclarationEmbedded$type,
+		tag: O.objectFieldDeclarationEmbedded$tag,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapFieldDeclarationEmbedded$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		type: O.objectFieldDeclarationEmbedded$with$type,
+		tag: O.objectFieldDeclarationEmbedded$with$tag,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.FieldDeclarationEmbedded.Parsed;
+}
+function wrapFieldDeclarationEmbedded$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.FieldDeclarationEmbedded;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.FieldDeclarationEmbedded['_type']>) =>
+				rebuilt(node, handle, () =>
+					wrapFieldDeclarationEmbedded(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.FieldDeclarationEmbedded, 'type', v) },
+						tree
+					)
+				)
+			);
+		case 'tag':
+			return applySetter(args, (v: NonNullable<T.FieldDeclarationEmbedded['_tag']>) =>
+				rebuilt(node, handle, () =>
+					wrapFieldDeclarationEmbedded(
+						{ ...$edited(data), _tag: admitSlot(handle, TSKindId.FieldDeclarationEmbedded, 'tag', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`field_declaration_embedded has no $with.${setter}`);
+}
+
+export function wrapFloatLiteralPoint(data: T.FloatLiteralPoint, tree: TreeHandle): T.FloatLiteralPoint.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.FloatLiteralPoint as const,
+		$with: undefined as unknown as object,
+		integer: O.objectFloatLiteralPoint$integer,
+		fraction: O.objectFloatLiteralPoint$fraction,
+		marker: O.objectFloatLiteralPoint$marker,
+		exponentSign: O.objectFloatLiteralPoint$exponentSign,
+		exponent: O.objectFloatLiteralPoint$exponent,
+		$has: hasSlot,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapFloatLiteralPoint$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		integer: O.objectFloatLiteralPoint$with$integer,
+		fraction: O.objectFloatLiteralPoint$with$fraction,
+		marker: O.objectFloatLiteralPoint$with$marker,
+		exponentSign: O.objectFloatLiteralPoint$with$exponentSign,
+		exponent: O.objectFloatLiteralPoint$with$exponent,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.FloatLiteralPoint.Parsed;
+}
+function wrapFloatLiteralPoint$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.FloatLiteralPoint;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'integer':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralPoint['_integer']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralPoint(
+						{ ...$edited(data), _integer: admitSlot(handle, TSKindId.FloatLiteralPoint, 'integer', v) },
+						tree
+					)
+				)
+			);
+		case 'fraction':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralPoint['_fraction']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralPoint(
+						{ ...$edited(data), _fraction: admitSlot(handle, TSKindId.FloatLiteralPoint, 'fraction', v) },
+						tree
+					)
+				)
+			);
+		case 'marker':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralPoint['_marker']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralPoint(
+						{ ...$edited(data), _marker: admitSlot(handle, TSKindId.FloatLiteralPoint, 'marker', v ?? 'e') },
+						tree
+					)
+				)
+			);
+		case 'exponentSign':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralPoint['_exponent_sign']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralPoint(
+						{ ...$edited(data), _exponent_sign: admitSlot(handle, TSKindId.FloatLiteralPoint, 'exponentSign', v) },
+						tree
+					)
+				)
+			);
+		case 'exponent':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralPoint['_exponent']>) =>
+				rebuilt(node, handle, () =>
+					v === undefined
+						? wrapFloatLiteralPoint(
+								{ ...$edited(data), _marker: undefined, _exponent_sign: undefined, _exponent: undefined },
+								tree
+							)
+						: wrapFloatLiteralPoint(
+								{
+									...$edited(data),
+									_exponent: admitSlot(handle, TSKindId.FloatLiteralPoint, 'exponent', v),
+									_marker: data._marker ?? 'e'
+								},
+								tree
+							)
+				)
+			);
+	}
+	throw new Error(`float_literal_point has no $with.${setter}`);
+}
+
+export function wrapFloatLiteralLeadingPoint(
+	data: T.FloatLiteralLeadingPoint,
+	tree: TreeHandle
+): T.FloatLiteralLeadingPoint.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.FloatLiteralLeadingPoint as const,
+		$with: undefined as unknown as object,
+		fraction: O.objectFloatLiteralLeadingPoint$fraction,
+		marker: O.objectFloatLiteralLeadingPoint$marker,
+		exponentSign: O.objectFloatLiteralLeadingPoint$exponentSign,
+		exponent: O.objectFloatLiteralLeadingPoint$exponent,
+		$has: hasSlot,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapFloatLiteralLeadingPoint$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		fraction: O.objectFloatLiteralLeadingPoint$with$fraction,
+		marker: O.objectFloatLiteralLeadingPoint$with$marker,
+		exponentSign: O.objectFloatLiteralLeadingPoint$with$exponentSign,
+		exponent: O.objectFloatLiteralLeadingPoint$with$exponent,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.FloatLiteralLeadingPoint.Parsed;
+}
+function wrapFloatLiteralLeadingPoint$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.FloatLiteralLeadingPoint;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'fraction':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralLeadingPoint['_fraction']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralLeadingPoint(
+						{ ...$edited(data), _fraction: admitSlot(handle, TSKindId.FloatLiteralLeadingPoint, 'fraction', v) },
+						tree
+					)
+				)
+			);
+		case 'marker':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralLeadingPoint['_marker']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralLeadingPoint(
+						{ ...$edited(data), _marker: admitSlot(handle, TSKindId.FloatLiteralLeadingPoint, 'marker', v ?? 'e') },
+						tree
+					)
+				)
+			);
+		case 'exponentSign':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralLeadingPoint['_exponent_sign']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralLeadingPoint(
+						{
+							...$edited(data),
+							_exponent_sign: admitSlot(handle, TSKindId.FloatLiteralLeadingPoint, 'exponentSign', v)
+						},
+						tree
+					)
+				)
+			);
+		case 'exponent':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralLeadingPoint['_exponent']>) =>
+				rebuilt(node, handle, () =>
+					v === undefined
+						? wrapFloatLiteralLeadingPoint(
+								{ ...$edited(data), _marker: undefined, _exponent_sign: undefined, _exponent: undefined },
+								tree
+							)
+						: wrapFloatLiteralLeadingPoint(
+								{
+									...$edited(data),
+									_exponent: admitSlot(handle, TSKindId.FloatLiteralLeadingPoint, 'exponent', v),
+									_marker: data._marker ?? 'e'
+								},
+								tree
+							)
+				)
+			);
+	}
+	throw new Error(`float_literal_leading_point has no $with.${setter}`);
+}
+
+export function wrapFloatLiteralScientific(
+	data: T.FloatLiteralScientific,
+	tree: TreeHandle
+): T.FloatLiteralScientific.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.FloatLiteralScientific as const,
+		$with: undefined as unknown as object,
+		integer: O.objectFloatLiteralScientific$integer,
+		marker: O.objectFloatLiteralScientific$marker,
+		exponentSign: O.objectFloatLiteralScientific$exponentSign,
+		exponent: O.objectFloatLiteralScientific$exponent,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapFloatLiteralScientific$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		integer: O.objectFloatLiteralScientific$with$integer,
+		marker: O.objectFloatLiteralScientific$with$marker,
+		exponentSign: O.objectFloatLiteralScientific$with$exponentSign,
+		exponent: O.objectFloatLiteralScientific$with$exponent,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.FloatLiteralScientific.Parsed;
+}
+function wrapFloatLiteralScientific$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.FloatLiteralScientific;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'integer':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralScientific['_integer']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralScientific(
+						{ ...$edited(data), _integer: admitSlot(handle, TSKindId.FloatLiteralScientific, 'integer', v) },
+						tree
+					)
+				)
+			);
+		case 'marker':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralScientific['_marker']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralScientific(
+						{ ...$edited(data), _marker: admitSlot(handle, TSKindId.FloatLiteralScientific, 'marker', v) },
+						tree
+					)
+				)
+			);
+		case 'exponentSign':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralScientific['_exponent_sign']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralScientific(
+						{ ...$edited(data), _exponent_sign: admitSlot(handle, TSKindId.FloatLiteralScientific, 'exponentSign', v) },
+						tree
+					)
+				)
+			);
+		case 'exponent':
+			return applySetter(args, (v: NonNullable<T.FloatLiteralScientific['_exponent']>) =>
+				rebuilt(node, handle, () =>
+					wrapFloatLiteralScientific(
+						{ ...$edited(data), _exponent: admitSlot(handle, TSKindId.FloatLiteralScientific, 'exponent', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`float_literal_scientific has no $with.${setter}`);
+}
+
+export function wrapForStatementBare(data: T.ForStatementBare, tree: TreeHandle): T.ForStatementBare.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ForStatementBare as const,
+		$with: undefined as unknown as object,
+		body: O.objectForStatementBare$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapForStatementBare$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { body: O.objectForStatementBare$with$body, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ForStatementBare.Parsed;
+}
+function wrapForStatementBare$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ForStatementBare;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'body':
+			return hoistedWith(
+				node,
+				'body',
+				'_body',
+				'statementList',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statementList',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
+								(v: NonNullable<T.ForStatementBare['_body']>) =>
+									wrapForStatementBare(
+										{ ...$edited(data), _body: admitSlot(handle, TSKindId.ForStatementBare, 'body', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? RAW.buildBlock()
+							: RAW.buildBlock(
+									isNodeOfKind(v, TSKindId.StatementList)
+										? (v as never)
+										: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.StatementList]))
+				],
+				TSKindId.Block,
+				undefined,
+				true
+			);
+	}
+	throw new Error(`for_statement_bare has no $with.${setter}`);
+}
+
+function wrapForStatementBare$body$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.Block>(this, '_body', tree);
+}
+
+export function wrapForStatementCondition(
+	data: T.ForStatementCondition,
+	tree: TreeHandle
+): T.ForStatementCondition.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ForStatementCondition as const,
+		$with: undefined as unknown as object,
+		condition: O.objectForStatementCondition$condition,
+		body: O.objectForStatementCondition$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapForStatementCondition$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		condition: O.objectForStatementCondition$with$condition,
+		body: O.objectForStatementCondition$with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ForStatementCondition.Parsed;
+}
+function wrapForStatementCondition$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ForStatementCondition;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'condition':
+			return applySetter(args, (v: NonNullable<T.ForStatementCondition['_condition']>) =>
+				rebuilt(node, handle, () =>
+					wrapForStatementCondition(
+						{ ...$edited(data), _condition: admitSlot(handle, TSKindId.ForStatementCondition, 'condition', v) },
+						tree
+					)
+				)
+			);
+		case 'body':
+			return hoistedWith(
+				node,
+				'body',
+				'_body',
+				'statementList',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statementList',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
+								(v: NonNullable<T.ForStatementCondition['_body']>) =>
+									wrapForStatementCondition(
+										{ ...$edited(data), _body: admitSlot(handle, TSKindId.ForStatementCondition, 'body', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? RAW.buildBlock()
+							: RAW.buildBlock(
+									isNodeOfKind(v, TSKindId.StatementList)
+										? (v as never)
+										: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.StatementList]))
+				],
+				TSKindId.Block,
+				undefined,
+				true
+			);
+	}
+	throw new Error(`for_statement_condition has no $with.${setter}`);
+}
+
+function wrapForStatementCondition$body$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.Block>(this, '_body', tree);
+}
+
+export function wrapForStatementClause(data: T.ForStatementClause, tree: TreeHandle): T.ForStatementClause.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ForStatementClause as const,
+		$with: undefined as unknown as object,
+		clause: O.objectForStatementClause$clause,
+		body: O.objectForStatementClause$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapForStatementClause$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		clause: O.objectForStatementClause$with$clause,
+		body: O.objectForStatementClause$with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ForStatementClause.Parsed;
+}
+function wrapForStatementClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ForStatementClause;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'clause':
+			return applySetter(args, (v: NonNullable<T.ForStatementClause['_clause']>) =>
+				rebuilt(node, handle, () =>
+					wrapForStatementClause(
+						{ ...$edited(data), _clause: admitSlot(handle, TSKindId.ForStatementClause, 'clause', v) },
+						tree
+					)
+				)
+			);
+		case 'body':
+			return hoistedWith(
+				node,
+				'body',
+				'_body',
+				'statementList',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statementList',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
+								(v: NonNullable<T.ForStatementClause['_body']>) =>
+									wrapForStatementClause(
+										{ ...$edited(data), _body: admitSlot(handle, TSKindId.ForStatementClause, 'body', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? RAW.buildBlock()
+							: RAW.buildBlock(
+									isNodeOfKind(v, TSKindId.StatementList)
+										? (v as never)
+										: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.StatementList]))
+				],
+				TSKindId.Block,
+				undefined,
+				true
+			);
+	}
+	throw new Error(`for_statement_clause has no $with.${setter}`);
+}
+
+function wrapForStatementClause$body$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.Block>(this, '_body', tree);
+}
+
+export function wrapForStatementRange(data: T.ForStatementRange, tree: TreeHandle): T.ForStatementRange.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ForStatementRange as const,
+		$with: undefined as unknown as object,
+		clause: O.objectForStatementRange$clause,
+		body: O.objectForStatementRange$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapForStatementRange$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		clause: O.objectForStatementRange$with$clause,
+		body: O.objectForStatementRange$with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ForStatementRange.Parsed;
+}
+function wrapForStatementRange$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ForStatementRange;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'clause':
+			return applySetter(args, (v: NonNullable<T.ForStatementRange['_clause']>) =>
+				rebuilt(node, handle, () =>
+					wrapForStatementRange(
+						{ ...$edited(data), _clause: admitSlot(handle, TSKindId.ForStatementRange, 'clause', v) },
+						tree
+					)
+				)
+			);
+		case 'body':
+			return hoistedWith(
+				node,
+				'body',
+				'_body',
+				'statementList',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'body',
+									kind: TSKindId.Block as const,
+									items: 'statementList',
+									nests: true,
+									optional: false,
+									make: RAW.buildBlock
+								},
+								(v: NonNullable<T.ForStatementRange['_body']>) =>
+									wrapForStatementRange(
+										{ ...$edited(data), _body: admitSlot(handle, TSKindId.ForStatementRange, 'body', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? RAW.buildBlock()
+							: RAW.buildBlock(
+									isNodeOfKind(v, TSKindId.StatementList)
+										? (v as never)
+										: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.StatementList]))
+				],
+				TSKindId.Block,
+				undefined,
+				true
+			);
+	}
+	throw new Error(`for_statement_range has no $with.${setter}`);
+}
+
+function wrapForStatementRange$body$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.Block>(this, '_body', tree);
+}
+
+export function wrapImaginaryLiteralDecimal(
+	data: T.ImaginaryLiteralDecimal,
+	tree: TreeHandle
+): T.ImaginaryLiteralDecimal.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImaginaryLiteralDecimal as const,
+		$with: undefined as unknown as object,
+		content: O.objectImaginaryLiteralDecimal$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImaginaryLiteralDecimal$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectImaginaryLiteralDecimal$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImaginaryLiteralDecimal.Parsed;
+}
+function wrapImaginaryLiteralDecimal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImaginaryLiteralDecimal;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralDecimal['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralDecimal(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralDecimal, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`imaginary_literal_decimal has no $with.${setter}`);
+}
+
+export function wrapImaginaryLiteralBinary(
+	data: T.ImaginaryLiteralBinary,
+	tree: TreeHandle
+): T.ImaginaryLiteralBinary.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImaginaryLiteralBinary as const,
+		$with: undefined as unknown as object,
+		radixPrefix: O.objectImaginaryLiteralBinary$radixPrefix,
+		content: O.objectImaginaryLiteralBinary$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImaginaryLiteralBinary$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		radixPrefix: O.objectImaginaryLiteralBinary$with$radixPrefix,
+		content: O.objectImaginaryLiteralBinary$with$content,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImaginaryLiteralBinary.Parsed;
+}
+function wrapImaginaryLiteralBinary$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImaginaryLiteralBinary;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'radixPrefix':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralBinary['_radix_prefix']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralBinary(
+						{ ...$edited(data), _radix_prefix: admitSlot(handle, TSKindId.ImaginaryLiteralBinary, 'radixPrefix', v) },
+						tree
+					)
+				)
+			);
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralBinary['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralBinary(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralBinary, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`imaginary_literal_binary has no $with.${setter}`);
+}
+
+export function wrapImaginaryLiteralOctal(
+	data: T.ImaginaryLiteralOctal,
+	tree: TreeHandle
+): T.ImaginaryLiteralOctal.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImaginaryLiteralOctal as const,
+		$with: undefined as unknown as object,
+		radixPrefix: O.objectImaginaryLiteralOctal$radixPrefix,
+		content: O.objectImaginaryLiteralOctal$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImaginaryLiteralOctal$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		radixPrefix: O.objectImaginaryLiteralOctal$with$radixPrefix,
+		content: O.objectImaginaryLiteralOctal$with$content,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImaginaryLiteralOctal.Parsed;
+}
+function wrapImaginaryLiteralOctal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImaginaryLiteralOctal;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'radixPrefix':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralOctal['_radix_prefix']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralOctal(
+						{ ...$edited(data), _radix_prefix: admitSlot(handle, TSKindId.ImaginaryLiteralOctal, 'radixPrefix', v) },
+						tree
+					)
+				)
+			);
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralOctal['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralOctal(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralOctal, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`imaginary_literal_octal has no $with.${setter}`);
+}
+
+export function wrapImaginaryLiteralHex(data: T.ImaginaryLiteralHex, tree: TreeHandle): T.ImaginaryLiteralHex.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImaginaryLiteralHex as const,
+		$with: undefined as unknown as object,
+		radixPrefix: O.objectImaginaryLiteralHex$radixPrefix,
+		content: O.objectImaginaryLiteralHex$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImaginaryLiteralHex$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		radixPrefix: O.objectImaginaryLiteralHex$with$radixPrefix,
+		content: O.objectImaginaryLiteralHex$with$content,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImaginaryLiteralHex.Parsed;
+}
+function wrapImaginaryLiteralHex$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImaginaryLiteralHex;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'radixPrefix':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralHex['_radix_prefix']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralHex(
+						{ ...$edited(data), _radix_prefix: admitSlot(handle, TSKindId.ImaginaryLiteralHex, 'radixPrefix', v) },
+						tree
+					)
+				)
+			);
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralHex['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralHex(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralHex, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`imaginary_literal_hex has no $with.${setter}`);
+}
+
+export function wrapImaginaryLiteralFloatPoint(
+	data: T.ImaginaryLiteralFloatPoint,
+	tree: TreeHandle
+): T.ImaginaryLiteralFloatPoint.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImaginaryLiteralFloatPoint as const,
+		$with: undefined as unknown as object,
+		content: O.objectImaginaryLiteralFloatPoint$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImaginaryLiteralFloatPoint$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectImaginaryLiteralFloatPoint$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImaginaryLiteralFloatPoint.Parsed;
+}
+function wrapImaginaryLiteralFloatPoint$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImaginaryLiteralFloatPoint;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatPoint['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatPoint(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralFloatPoint, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`imaginary_literal_float_point has no $with.${setter}`);
+}
+
+export function wrapImaginaryLiteralFloatLeadingPoint(
+	data: T.ImaginaryLiteralFloatLeadingPoint,
+	tree: TreeHandle
+): T.ImaginaryLiteralFloatLeadingPoint.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImaginaryLiteralFloatLeadingPoint as const,
+		$with: undefined as unknown as object,
+		content: O.objectImaginaryLiteralFloatLeadingPoint$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImaginaryLiteralFloatLeadingPoint$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectImaginaryLiteralFloatLeadingPoint$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImaginaryLiteralFloatLeadingPoint.Parsed;
+}
+function wrapImaginaryLiteralFloatLeadingPoint$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImaginaryLiteralFloatLeadingPoint;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatLeadingPoint['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatLeadingPoint(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralFloatLeadingPoint, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`imaginary_literal_float_leading_point has no $with.${setter}`);
+}
+
+export function wrapImaginaryLiteralFloatScientific(
+	data: T.ImaginaryLiteralFloatScientific,
+	tree: TreeHandle
+): T.ImaginaryLiteralFloatScientific.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImaginaryLiteralFloatScientific as const,
+		$with: undefined as unknown as object,
+		content: O.objectImaginaryLiteralFloatScientific$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImaginaryLiteralFloatScientific$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectImaginaryLiteralFloatScientific$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImaginaryLiteralFloatScientific.Parsed;
+}
+function wrapImaginaryLiteralFloatScientific$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImaginaryLiteralFloatScientific;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatScientific['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatScientific(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralFloatScientific, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`imaginary_literal_float_scientific has no $with.${setter}`);
+}
+
+export function wrapImaginaryLiteralFloatHex(
+	data: T.ImaginaryLiteralFloatHex,
+	tree: TreeHandle
+): T.ImaginaryLiteralFloatHex.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImaginaryLiteralFloatHex as const,
+		$with: undefined as unknown as object,
+		content: O.objectImaginaryLiteralFloatHex$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImaginaryLiteralFloatHex$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectImaginaryLiteralFloatHex$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImaginaryLiteralFloatHex.Parsed;
+}
+function wrapImaginaryLiteralFloatHex$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImaginaryLiteralFloatHex;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.ImaginaryLiteralFloatHex['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapImaginaryLiteralFloatHex(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ImaginaryLiteralFloatHex, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`imaginary_literal_float_hex has no $with.${setter}`);
+}
+
+export function wrapIntLiteralBinary(data: T.IntLiteralBinary, tree: TreeHandle): T.IntLiteralBinary.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.IntLiteralBinary as const,
+		$with: undefined as unknown as object,
+		radixPrefix: O.objectIntLiteralBinary$radixPrefix,
+		content: O.objectIntLiteralBinary$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapIntLiteralBinary$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		radixPrefix: O.objectIntLiteralBinary$with$radixPrefix,
+		content: O.objectIntLiteralBinary$with$content,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntLiteralBinary.Parsed;
+}
+function wrapIntLiteralBinary$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.IntLiteralBinary;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'radixPrefix':
+			return applySetter(args, (v: NonNullable<T.IntLiteralBinary['_radix_prefix']>) =>
+				rebuilt(node, handle, () =>
+					wrapIntLiteralBinary(
+						{ ...$edited(data), _radix_prefix: admitSlot(handle, TSKindId.IntLiteralBinary, 'radixPrefix', v) },
+						tree
+					)
+				)
+			);
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.IntLiteralBinary['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapIntLiteralBinary(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.IntLiteralBinary, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`int_literal_binary has no $with.${setter}`);
+}
+
+export function wrapIntLiteralOctal(data: T.IntLiteralOctal, tree: TreeHandle): T.IntLiteralOctal.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.IntLiteralOctal as const,
+		$with: undefined as unknown as object,
+		radixPrefix: O.objectIntLiteralOctal$radixPrefix,
+		content: O.objectIntLiteralOctal$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapIntLiteralOctal$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		radixPrefix: O.objectIntLiteralOctal$with$radixPrefix,
+		content: O.objectIntLiteralOctal$with$content,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntLiteralOctal.Parsed;
+}
+function wrapIntLiteralOctal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.IntLiteralOctal;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'radixPrefix':
+			return applySetter(args, (v: NonNullable<T.IntLiteralOctal['_radix_prefix']>) =>
+				rebuilt(node, handle, () =>
+					wrapIntLiteralOctal(
+						{ ...$edited(data), _radix_prefix: admitSlot(handle, TSKindId.IntLiteralOctal, 'radixPrefix', v) },
+						tree
+					)
+				)
+			);
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.IntLiteralOctal['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapIntLiteralOctal(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.IntLiteralOctal, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`int_literal_octal has no $with.${setter}`);
+}
+
+export function wrapIntLiteralLegacyOctal(
+	data: T.IntLiteralLegacyOctal,
+	tree: TreeHandle
+): T.IntLiteralLegacyOctal.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.IntLiteralLegacyOctal as const,
+		$with: undefined as unknown as object,
+		content: O.objectIntLiteralLegacyOctal$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapIntLiteralLegacyOctal$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectIntLiteralLegacyOctal$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntLiteralLegacyOctal.Parsed;
+}
+function wrapIntLiteralLegacyOctal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.IntLiteralLegacyOctal;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.IntLiteralLegacyOctal['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapIntLiteralLegacyOctal(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.IntLiteralLegacyOctal, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`int_literal_legacy_octal has no $with.${setter}`);
+}
+
+export function wrapIntLiteralHex(data: T.IntLiteralHex, tree: TreeHandle): T.IntLiteralHex.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.IntLiteralHex as const,
+		$with: undefined as unknown as object,
+		radixPrefix: O.objectIntLiteralHex$radixPrefix,
+		content: O.objectIntLiteralHex$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapIntLiteralHex$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		radixPrefix: O.objectIntLiteralHex$with$radixPrefix,
+		content: O.objectIntLiteralHex$with$content,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntLiteralHex.Parsed;
+}
+function wrapIntLiteralHex$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.IntLiteralHex;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'radixPrefix':
+			return applySetter(args, (v: NonNullable<T.IntLiteralHex['_radix_prefix']>) =>
+				rebuilt(node, handle, () =>
+					wrapIntLiteralHex(
+						{ ...$edited(data), _radix_prefix: admitSlot(handle, TSKindId.IntLiteralHex, 'radixPrefix', v) },
+						tree
+					)
+				)
+			);
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.IntLiteralHex['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapIntLiteralHex(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.IntLiteralHex, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`int_literal_hex has no $with.${setter}`);
+}
+
+export function wrapRangeClauseBare(data: T.RangeClauseBare, tree: TreeHandle): T.RangeClauseBare.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.RangeClauseBare as const,
+		$with: undefined as unknown as object,
+		iterable: O.objectRangeClauseBare$iterable,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapRangeClauseBare$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { iterable: O.objectRangeClauseBare$with$iterable, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RangeClauseBare.Parsed;
+}
+function wrapRangeClauseBare$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.RangeClauseBare;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'iterable':
+			return applySetter(args, (v: NonNullable<T.RangeClauseBare['_iterable']>) =>
+				rebuilt(node, handle, () =>
+					wrapRangeClauseBare(
+						{ ...$edited(data), _iterable: admitSlot(handle, TSKindId.RangeClauseBare, 'iterable', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`range_clause_bare has no $with.${setter}`);
+}
+
+export function wrapRangeClauseAssign(data: T.RangeClauseAssign, tree: TreeHandle): T.RangeClauseAssign.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.RangeClauseAssign as const,
+		$with: undefined as unknown as object,
+		key: O.objectRangeClauseAssign$key,
+		value: O.objectRangeClauseAssign$value,
+		iterable: O.objectRangeClauseAssign$iterable,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapRangeClauseAssign$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		key: O.objectRangeClauseAssign$with$key,
+		value: O.objectRangeClauseAssign$with$value,
+		iterable: O.objectRangeClauseAssign$with$iterable,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RangeClauseAssign.Parsed;
+}
+function wrapRangeClauseAssign$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.RangeClauseAssign;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'key':
+			return applySetter(args, (v: NonNullable<T.RangeClauseAssign['_key']>) =>
+				rebuilt(node, handle, () =>
+					wrapRangeClauseAssign(
+						{ ...$edited(data), _key: admitSlot(handle, TSKindId.RangeClauseAssign, 'key', v) },
+						tree
+					)
+				)
+			);
+		case 'value':
+			return applySetter(args, (v: NonNullable<T.RangeClauseAssign['_value']>) =>
+				rebuilt(node, handle, () =>
+					wrapRangeClauseAssign(
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.RangeClauseAssign, 'value', v) },
+						tree
+					)
+				)
+			);
+		case 'iterable':
+			return applySetter(args, (v: NonNullable<T.RangeClauseAssign['_iterable']>) =>
+				rebuilt(node, handle, () =>
+					wrapRangeClauseAssign(
+						{ ...$edited(data), _iterable: admitSlot(handle, TSKindId.RangeClauseAssign, 'iterable', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`range_clause_assign has no $with.${setter}`);
+}
+
+export function wrapRangeClauseDefine(data: T.RangeClauseDefine, tree: TreeHandle): T.RangeClauseDefine.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.RangeClauseDefine as const,
+		$with: undefined as unknown as object,
+		key: O.objectRangeClauseDefine$key,
+		value: O.objectRangeClauseDefine$value,
+		iterable: O.objectRangeClauseDefine$iterable,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapRangeClauseDefine$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		key: O.objectRangeClauseDefine$with$key,
+		value: O.objectRangeClauseDefine$with$value,
+		iterable: O.objectRangeClauseDefine$with$iterable,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RangeClauseDefine.Parsed;
+}
+function wrapRangeClauseDefine$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.RangeClauseDefine;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'key':
+			return applySetter(args, (v: NonNullable<T.RangeClauseDefine['_key']>) =>
+				rebuilt(node, handle, () =>
+					wrapRangeClauseDefine(
+						{ ...$edited(data), _key: admitSlot(handle, TSKindId.RangeClauseDefine, 'key', v) },
+						tree
+					)
+				)
+			);
+		case 'value':
+			return applySetter(args, (v: NonNullable<T.RangeClauseDefine['_value']>) =>
+				rebuilt(node, handle, () =>
+					wrapRangeClauseDefine(
+						{ ...$edited(data), _value: admitSlot(handle, TSKindId.RangeClauseDefine, 'value', v) },
+						tree
+					)
+				)
+			);
+		case 'iterable':
+			return applySetter(args, (v: NonNullable<T.RangeClauseDefine['_iterable']>) =>
+				rebuilt(node, handle, () =>
+					wrapRangeClauseDefine(
+						{ ...$edited(data), _iterable: admitSlot(handle, TSKindId.RangeClauseDefine, 'iterable', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`range_clause_define has no $with.${setter}`);
 }
 
 export function wrapRuneLiteralPlain(data: T.RuneLiteralPlain, tree: TreeHandle): T.RuneLiteralPlain.Parsed {
@@ -10924,16 +11118,16 @@ function wrapRuneLiteralPlain$with(node: Held, setter: string, args: readonly un
 	throw new Error(`rune_literal_plain has no $with.${setter}`);
 }
 
-export function wrapRuneLiteralEscapedHexByte(
-	data: T.RuneLiteralEscapedHexByte,
+export function wrapRuneLiteralEscapedHex(
+	data: T.RuneLiteralEscapedHex,
 	tree: TreeHandle
-): T.RuneLiteralEscapedHexByte.Parsed {
+): T.RuneLiteralEscapedHex.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.RuneLiteralEscapedHexByte as const,
+		$type: TSKindId.RuneLiteralEscapedHex as const,
 		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralEscapedHexByte$content,
+		content: O.objectRuneLiteralEscapedHex$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10947,41 +11141,41 @@ export function wrapRuneLiteralEscapedHexByte(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapRuneLiteralEscapedHexByte$with,
+		[WITH]: wrapRuneLiteralEscapedHex$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectRuneLiteralEscapedHexByte$with$content, [RECEIVER]: node };
+	node.$with = { content: O.objectRuneLiteralEscapedHex$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralEscapedHexByte.Parsed;
+	return node as unknown as T.RuneLiteralEscapedHex.Parsed;
 }
-function wrapRuneLiteralEscapedHexByte$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapRuneLiteralEscapedHex$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralEscapedHexByte;
+	const data = node[INPUT] as T.RuneLiteralEscapedHex;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedHexByte['_content']>) =>
+			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedHex['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapRuneLiteralEscapedHexByte(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedHexByte, 'content', v) },
+					wrapRuneLiteralEscapedHex(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedHex, 'content', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`rune_literal_escaped_hex_byte has no $with.${setter}`);
+	throw new Error(`rune_literal_escaped_hex has no $with.${setter}`);
 }
 
-export function wrapRuneLiteralEscapedOctalByte(
-	data: T.RuneLiteralEscapedOctalByte,
+export function wrapRuneLiteralEscapedOctal(
+	data: T.RuneLiteralEscapedOctal,
 	tree: TreeHandle
-): T.RuneLiteralEscapedOctalByte.Parsed {
+): T.RuneLiteralEscapedOctal.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.RuneLiteralEscapedOctalByte as const,
+		$type: TSKindId.RuneLiteralEscapedOctal as const,
 		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralEscapedOctalByte$content,
+		content: O.objectRuneLiteralEscapedOctal$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10995,41 +11189,41 @@ export function wrapRuneLiteralEscapedOctalByte(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapRuneLiteralEscapedOctalByte$with,
+		[WITH]: wrapRuneLiteralEscapedOctal$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectRuneLiteralEscapedOctalByte$with$content, [RECEIVER]: node };
+	node.$with = { content: O.objectRuneLiteralEscapedOctal$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralEscapedOctalByte.Parsed;
+	return node as unknown as T.RuneLiteralEscapedOctal.Parsed;
 }
-function wrapRuneLiteralEscapedOctalByte$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapRuneLiteralEscapedOctal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralEscapedOctalByte;
+	const data = node[INPUT] as T.RuneLiteralEscapedOctal;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedOctalByte['_content']>) =>
+			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedOctal['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapRuneLiteralEscapedOctalByte(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedOctalByte, 'content', v) },
+					wrapRuneLiteralEscapedOctal(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedOctal, 'content', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`rune_literal_escaped_octal_byte has no $with.${setter}`);
+	throw new Error(`rune_literal_escaped_octal has no $with.${setter}`);
 }
 
-export function wrapRuneLiteralEscapedLittleU(
-	data: T.RuneLiteralEscapedLittleU,
+export function wrapRuneLiteralEscapedUnicodeFixed(
+	data: T.RuneLiteralEscapedUnicodeFixed,
 	tree: TreeHandle
-): T.RuneLiteralEscapedLittleU.Parsed {
+): T.RuneLiteralEscapedUnicodeFixed.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.RuneLiteralEscapedLittleU as const,
+		$type: TSKindId.RuneLiteralEscapedUnicodeFixed as const,
 		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralEscapedLittleU$content,
+		content: O.objectRuneLiteralEscapedUnicodeFixed$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11043,41 +11237,41 @@ export function wrapRuneLiteralEscapedLittleU(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapRuneLiteralEscapedLittleU$with,
+		[WITH]: wrapRuneLiteralEscapedUnicodeFixed$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectRuneLiteralEscapedLittleU$with$content, [RECEIVER]: node };
+	node.$with = { content: O.objectRuneLiteralEscapedUnicodeFixed$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralEscapedLittleU.Parsed;
+	return node as unknown as T.RuneLiteralEscapedUnicodeFixed.Parsed;
 }
-function wrapRuneLiteralEscapedLittleU$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapRuneLiteralEscapedUnicodeFixed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralEscapedLittleU;
+	const data = node[INPUT] as T.RuneLiteralEscapedUnicodeFixed;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedLittleU['_content']>) =>
+			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedUnicodeFixed['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapRuneLiteralEscapedLittleU(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedLittleU, 'content', v) },
+					wrapRuneLiteralEscapedUnicodeFixed(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedUnicodeFixed, 'content', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`rune_literal_escaped_little_u has no $with.${setter}`);
+	throw new Error(`rune_literal_escaped_unicode_fixed has no $with.${setter}`);
 }
 
-export function wrapRuneLiteralEscapedBigU(
-	data: T.RuneLiteralEscapedBigU,
+export function wrapRuneLiteralEscapedUnicodeWide(
+	data: T.RuneLiteralEscapedUnicodeWide,
 	tree: TreeHandle
-): T.RuneLiteralEscapedBigU.Parsed {
+): T.RuneLiteralEscapedUnicodeWide.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.RuneLiteralEscapedBigU as const,
+		$type: TSKindId.RuneLiteralEscapedUnicodeWide as const,
 		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralEscapedBigU$content,
+		content: O.objectRuneLiteralEscapedUnicodeWide$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11091,41 +11285,41 @@ export function wrapRuneLiteralEscapedBigU(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapRuneLiteralEscapedBigU$with,
+		[WITH]: wrapRuneLiteralEscapedUnicodeWide$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectRuneLiteralEscapedBigU$with$content, [RECEIVER]: node };
+	node.$with = { content: O.objectRuneLiteralEscapedUnicodeWide$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralEscapedBigU.Parsed;
+	return node as unknown as T.RuneLiteralEscapedUnicodeWide.Parsed;
 }
-function wrapRuneLiteralEscapedBigU$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapRuneLiteralEscapedUnicodeWide$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralEscapedBigU;
+	const data = node[INPUT] as T.RuneLiteralEscapedUnicodeWide;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedBigU['_content']>) =>
+			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedUnicodeWide['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapRuneLiteralEscapedBigU(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedBigU, 'content', v) },
+					wrapRuneLiteralEscapedUnicodeWide(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedUnicodeWide, 'content', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`rune_literal_escaped_big_u has no $with.${setter}`);
+	throw new Error(`rune_literal_escaped_unicode_wide has no $with.${setter}`);
 }
 
-export function wrapRuneLiteralEscapedChar(
-	data: T.RuneLiteralEscapedChar,
+export function wrapRuneLiteralEscapedSimple(
+	data: T.RuneLiteralEscapedSimple,
 	tree: TreeHandle
-): T.RuneLiteralEscapedChar.Parsed {
+): T.RuneLiteralEscapedSimple.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.RuneLiteralEscapedChar as const,
+		$type: TSKindId.RuneLiteralEscapedSimple as const,
 		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralEscapedChar$content,
+		content: O.objectRuneLiteralEscapedSimple$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11139,29 +11333,869 @@ export function wrapRuneLiteralEscapedChar(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapRuneLiteralEscapedChar$with,
+		[WITH]: wrapRuneLiteralEscapedSimple$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: O.objectRuneLiteralEscapedChar$with$content, [RECEIVER]: node };
+	node.$with = { content: O.objectRuneLiteralEscapedSimple$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralEscapedChar.Parsed;
+	return node as unknown as T.RuneLiteralEscapedSimple.Parsed;
 }
-function wrapRuneLiteralEscapedChar$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapRuneLiteralEscapedSimple$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralEscapedChar;
+	const data = node[INPUT] as T.RuneLiteralEscapedSimple;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedChar['_content']>) =>
+			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedSimple['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapRuneLiteralEscapedChar(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedChar, 'content', v) },
+					wrapRuneLiteralEscapedSimple(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedSimple, 'content', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`rune_literal_escaped_char has no $with.${setter}`);
+	throw new Error(`rune_literal_escaped_simple has no $with.${setter}`);
+}
+
+export function wrapSliceExpressionSimple(
+	data: T.SliceExpressionSimple,
+	tree: TreeHandle
+): T.SliceExpressionSimple.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.SliceExpressionSimple as const,
+		$with: undefined as unknown as object,
+		object: O.objectSliceExpressionSimple$object,
+		start: O.objectSliceExpressionSimple$start,
+		stop: O.objectSliceExpressionSimple$stop,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapSliceExpressionSimple$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		object: O.objectSliceExpressionSimple$with$object,
+		start: O.objectSliceExpressionSimple$with$start,
+		stop: O.objectSliceExpressionSimple$with$stop,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.SliceExpressionSimple.Parsed;
+}
+function wrapSliceExpressionSimple$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.SliceExpressionSimple;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'object':
+			return applySetter(args, (v: NonNullable<T.SliceExpressionSimple['_object']>) =>
+				rebuilt(node, handle, () =>
+					wrapSliceExpressionSimple(
+						{ ...$edited(data), _object: admitSlot(handle, TSKindId.SliceExpressionSimple, 'object', v) },
+						tree
+					)
+				)
+			);
+		case 'start':
+			return applySetter(args, (v: NonNullable<T.SliceExpressionSimple['_start']>) =>
+				rebuilt(node, handle, () =>
+					wrapSliceExpressionSimple(
+						{ ...$edited(data), _start: admitSlot(handle, TSKindId.SliceExpressionSimple, 'start', v) },
+						tree
+					)
+				)
+			);
+		case 'stop':
+			return applySetter(args, (v: NonNullable<T.SliceExpressionSimple['_stop']>) =>
+				rebuilt(node, handle, () =>
+					wrapSliceExpressionSimple(
+						{ ...$edited(data), _stop: admitSlot(handle, TSKindId.SliceExpressionSimple, 'stop', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`slice_expression_simple has no $with.${setter}`);
+}
+
+export function wrapSliceExpressionFull(data: T.SliceExpressionFull, tree: TreeHandle): T.SliceExpressionFull.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.SliceExpressionFull as const,
+		$with: undefined as unknown as object,
+		object: O.objectSliceExpressionFull$object,
+		start: O.objectSliceExpressionFull$start,
+		stop: O.objectSliceExpressionFull$stop,
+		capacity: O.objectSliceExpressionFull$capacity,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapSliceExpressionFull$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		object: O.objectSliceExpressionFull$with$object,
+		start: O.objectSliceExpressionFull$with$start,
+		stop: O.objectSliceExpressionFull$with$stop,
+		capacity: O.objectSliceExpressionFull$with$capacity,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.SliceExpressionFull.Parsed;
+}
+function wrapSliceExpressionFull$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.SliceExpressionFull;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'object':
+			return applySetter(args, (v: NonNullable<T.SliceExpressionFull['_object']>) =>
+				rebuilt(node, handle, () =>
+					wrapSliceExpressionFull(
+						{ ...$edited(data), _object: admitSlot(handle, TSKindId.SliceExpressionFull, 'object', v) },
+						tree
+					)
+				)
+			);
+		case 'start':
+			return applySetter(args, (v: NonNullable<T.SliceExpressionFull['_start']>) =>
+				rebuilt(node, handle, () =>
+					wrapSliceExpressionFull(
+						{ ...$edited(data), _start: admitSlot(handle, TSKindId.SliceExpressionFull, 'start', v) },
+						tree
+					)
+				)
+			);
+		case 'stop':
+			return applySetter(args, (v: NonNullable<T.SliceExpressionFull['_stop']>) =>
+				rebuilt(node, handle, () =>
+					wrapSliceExpressionFull(
+						{ ...$edited(data), _stop: admitSlot(handle, TSKindId.SliceExpressionFull, 'stop', v) },
+						tree
+					)
+				)
+			);
+		case 'capacity':
+			return applySetter(args, (v: NonNullable<T.SliceExpressionFull['_capacity']>) =>
+				rebuilt(node, handle, () =>
+					wrapSliceExpressionFull(
+						{ ...$edited(data), _capacity: admitSlot(handle, TSKindId.SliceExpressionFull, 'capacity', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`slice_expression_full has no $with.${setter}`);
+}
+
+export function wrapVarSpecTyped(data: T.VarSpecTyped, tree: TreeHandle): T.VarSpecTyped.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.VarSpecTyped as const,
+		$with: undefined as unknown as object,
+		names: O.objectVarSpecTyped$names,
+		type: O.objectVarSpecTyped$type,
+		value: O.objectVarSpecTyped$value,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapVarSpecTyped$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		names: O.objectVarSpecTyped$with$names,
+		type: O.objectVarSpecTyped$with$type,
+		value: O.objectVarSpecTyped$with$value,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.VarSpecTyped.Parsed;
+}
+function wrapVarSpecTyped$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.VarSpecTyped;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'names':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.VarSpecTyped['_name']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapVarSpecTyped(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.VarSpecTyped, 'names', restItems(v)) },
+						tree
+					)
+				)
+			);
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.VarSpecTyped['_type']>) =>
+				rebuilt(node, handle, () =>
+					wrapVarSpecTyped({ ...$edited(data), _type: admitSlot(handle, TSKindId.VarSpecTyped, 'type', v) }, tree)
+				)
+			);
+		case 'value':
+			return hoistedWith(
+				node,
+				'value',
+				'_value',
+				'expressions',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'value',
+									kind: TSKindId.ExpressionList as const,
+									items: 'expressions',
+									optional: true,
+									make: RAW.buildExpressionList
+								},
+								(v: NonNullable<T.VarSpecTyped['_value']>) =>
+									wrapVarSpecTyped(
+										{ ...$edited(data), _value: admitSlot(handle, TSKindId.VarSpecTyped, 'value', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ExpressionList
+			);
+	}
+	throw new Error(`var_spec_typed has no $with.${setter}`);
+}
+
+function wrapVarSpecTyped$value$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ExpressionList | undefined>(this, '_value', tree);
+}
+
+export function wrapVarSpecInferred(data: T.VarSpecInferred, tree: TreeHandle): T.VarSpecInferred.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.VarSpecInferred as const,
+		$with: undefined as unknown as object,
+		names: O.objectVarSpecInferred$names,
+		value: O.objectVarSpecInferred$value,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapVarSpecInferred$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		names: O.objectVarSpecInferred$with$names,
+		value: O.objectVarSpecInferred$with$value,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.VarSpecInferred.Parsed;
+}
+function wrapVarSpecInferred$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.VarSpecInferred;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'names':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.VarSpecInferred['_name']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapVarSpecInferred(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.VarSpecInferred, 'names', restItems(v)) },
+						tree
+					)
+				)
+			);
+		case 'value':
+			return hoistedWith(
+				node,
+				'value',
+				'_value',
+				'expressions',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'value',
+									kind: TSKindId.ExpressionList as const,
+									items: 'expressions',
+									optional: false,
+									make: RAW.buildExpressionList
+								},
+								(v: NonNullable<T.VarSpecInferred['_value']>) =>
+									wrapVarSpecInferred(
+										{ ...$edited(data), _value: admitSlot(handle, TSKindId.VarSpecInferred, 'value', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ExpressionList
+			);
+	}
+	throw new Error(`var_spec_inferred has no $with.${setter}`);
+}
+
+function wrapVarSpecInferred$value$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ExpressionList>(this, '_value', tree);
+}
+
+function wrapElidedLiteralValue$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.elements(), 'items'), undefined);
+}
+export function wrapElidedLiteralValue(data: T.ElidedLiteralValue, tree: TreeHandle): T.ElidedLiteralValue.Parsed {
+	const handle = currentHandle();
+	const listView = ownerView(data._elements, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
+	const node = {
+		...data,
+		$type: TSKindId.ElidedLiteralValue as const,
+		$with: undefined as unknown as object,
+		elements: O.objectElidedLiteralValue$elements,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapElidedLiteralValue$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { elements: O.objectElidedLiteralValue$with$elements, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapElidedLiteralValue$listRead)
+	);
+	return node as unknown as T.ElidedLiteralValue.Parsed;
+}
+function wrapElidedLiteralValue$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ElidedLiteralValue;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'elements':
+			return hoistedWith(
+				node,
+				'elements',
+				'_elements',
+				'items',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'elements',
+									kind: TSKindId.LiteralValueElements as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildLiteralValueElements
+								},
+								(v: NonNullable<T.ElidedLiteralValue['_elements']>) =>
+									wrapElidedLiteralValue(
+										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.ElidedLiteralValue, 'elements', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildLiteralValueElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.LiteralValueElements
+			);
+	}
+	throw new Error(`elided_literal_value has no $with.${setter}`);
+}
+
+function wrapElidedLiteralValue$elements$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.LiteralValueElements | undefined>(this, '_elements', tree);
+}
+
+export function wrapReceiveStatementAssign(
+	data: T.ReceiveStatementAssign,
+	tree: TreeHandle
+): T.ReceiveStatementAssign.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ReceiveStatementAssign as const,
+		$with: undefined as unknown as object,
+		left: O.objectReceiveStatementAssign$left,
+		values: O.objectReceiveStatementAssign$values,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapReceiveStatementAssign$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		left: O.objectReceiveStatementAssign$with$left,
+		values: O.objectReceiveStatementAssign$with$values,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ReceiveStatementAssign.Parsed;
+}
+function wrapReceiveStatementAssign$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ReceiveStatementAssign;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'left':
+			return hoistedWith(
+				node,
+				'left',
+				'_left',
+				'expressions',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'left',
+									kind: TSKindId.ExpressionList as const,
+									items: 'expressions',
+									optional: false,
+									make: RAW.buildExpressionList
+								},
+								(v: NonNullable<T.ReceiveStatementAssign['_left']>) =>
+									wrapReceiveStatementAssign(
+										{ ...$edited(data), _left: admitSlot(handle, TSKindId.ReceiveStatementAssign, 'left', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ExpressionList
+			);
+		case 'values':
+			return applySetter(args, (v: NonNullable<T.ReceiveStatementAssign['_values']>) =>
+				rebuilt(node, handle, () =>
+					wrapReceiveStatementAssign(
+						{ ...$edited(data), _values: admitSlot(handle, TSKindId.ReceiveStatementAssign, 'values', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`receive_statement_assign has no $with.${setter}`);
+}
+
+function wrapReceiveStatementAssign$left$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ExpressionList>(this, '_left', tree);
+}
+
+export function wrapReceiveStatementDefine(
+	data: T.ReceiveStatementDefine,
+	tree: TreeHandle
+): T.ReceiveStatementDefine.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ReceiveStatementDefine as const,
+		$with: undefined as unknown as object,
+		left: O.objectReceiveStatementDefine$left,
+		values: O.objectReceiveStatementDefine$values,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapReceiveStatementDefine$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		left: O.objectReceiveStatementDefine$with$left,
+		values: O.objectReceiveStatementDefine$with$values,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ReceiveStatementDefine.Parsed;
+}
+function wrapReceiveStatementDefine$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ReceiveStatementDefine;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'left':
+			return hoistedWith(
+				node,
+				'left',
+				'_left',
+				'expressions',
+				false,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'left',
+									kind: TSKindId.ExpressionList as const,
+									items: 'expressions',
+									optional: false,
+									make: RAW.buildExpressionList
+								},
+								(v: NonNullable<T.ReceiveStatementDefine['_left']>) =>
+									wrapReceiveStatementDefine(
+										{ ...$edited(data), _left: admitSlot(handle, TSKindId.ReceiveStatementDefine, 'left', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(RAW.buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ExpressionList
+			);
+		case 'values':
+			return applySetter(args, (v: NonNullable<T.ReceiveStatementDefine['_values']>) =>
+				rebuilt(node, handle, () =>
+					wrapReceiveStatementDefine(
+						{ ...$edited(data), _values: admitSlot(handle, TSKindId.ReceiveStatementDefine, 'values', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`receive_statement_define has no $with.${setter}`);
+}
+
+function wrapReceiveStatementDefine$left$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ExpressionList>(this, '_left', tree);
+}
+
+function wrapDefaultCommunicationCase$listRead(this: { readonly statementList: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.statementList(), 'items'), undefined);
+}
+export function wrapDefaultCommunicationCase(
+	data: T.DefaultCommunicationCase,
+	tree: TreeHandle
+): T.DefaultCommunicationCase.Parsed {
+	const handle = currentHandle();
+	const listView = ownerView(data._statement_list, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
+	const node = {
+		...data,
+		$type: TSKindId.DefaultCommunicationCase as const,
+		$with: undefined as unknown as object,
+		statementList: O.objectDefaultCommunicationCase$statementList,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		separator: O.objectDefaultCommunicationCase$separator,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapDefaultCommunicationCase$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { statementList: O.objectDefaultCommunicationCase$with$statementList, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapDefaultCommunicationCase$listRead)
+	);
+	return node as unknown as T.DefaultCommunicationCase.Parsed;
+}
+function wrapDefaultCommunicationCase$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.DefaultCommunicationCase;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'statementList':
+			return hoistedWith(
+				node,
+				'statementList',
+				'_statement_list',
+				'items',
+				true,
+				undefined,
+				handle,
+				restItems(args),
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'statementList',
+									kind: TSKindId.StatementList as const,
+									items: 'items',
+									optional: true,
+									make: RAW.buildStatementList
+								},
+								(v: NonNullable<T.DefaultCommunicationCase['_statement_list']>) =>
+									wrapDefaultCommunicationCase(
+										{
+											...$edited(data),
+											_statement_list: admitSlot(handle, TSKindId.DefaultCommunicationCase, 'statementList', v)
+										},
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.StatementList
+			);
+	}
+	throw new Error(`default_communication_case has no $with.${setter}`);
+}
+
+function wrapDefaultCommunicationCase$statementList$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.StatementList | undefined>(this, '_statement_list', tree);
+}
+
+export function wrapTypeElemUnion(data: T.TypeElemUnion, tree: TreeHandle): T.TypeElemUnion.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.TypeElemUnion as const,
+		$with: undefined as unknown as object,
+		types: O.objectTypeElemUnion$types,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapTypeElemUnion$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { types: O.objectTypeElemUnion$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.TypeElemUnion.Parsed;
+}
+function wrapTypeElemUnion$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.TypeElemUnion;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...v: TwoOrMoreArray<NonNullable<T.TypeElemUnion['_types']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapTypeElemUnion(
+						{ ...$edited(data), _types: admitSlot(handle, TSKindId.TypeElemUnion, 'types', restItems(v)) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`type_elem_union has no $with.${setter}`);
 }
 
 export function wrapTypeConstraint(data: T.TypeConstraint, tree: TreeHandle): T.TypeConstraint.Parsed {
@@ -11170,7 +12204,7 @@ export function wrapTypeConstraint(data: T.TypeConstraint, tree: TreeHandle): T.
 		...data,
 		$type: TSKindId.TypeConstraint as const,
 		$with: undefined as unknown as object,
-		types: O.objectTypeConstraint$types,
+		content: O.objectTypeConstraint$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11187,7 +12221,7 @@ export function wrapTypeConstraint(data: T.TypeConstraint, tree: TreeHandle): T.
 		[WITH]: wrapTypeConstraint$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { types: O.objectTypeConstraint$with$types, [RECEIVER]: node };
+	node.$with = { content: O.objectTypeConstraint$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypeConstraint.Parsed;
 }
@@ -11196,11 +12230,11 @@ function wrapTypeConstraint$with(node: Held, setter: string, args: readonly unkn
 	const data = node[INPUT] as T.TypeConstraint;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'types':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.TypeConstraint['_type']>[number]>) =>
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.TypeConstraint['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapTypeConstraint(
-						{ ...$edited(data), _type: admitSlot(handle, TSKindId.TypeConstraint, 'types', restItems(v)) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.TypeConstraint, 'content', v) },
 						tree
 					)
 				)
@@ -11209,14 +12243,15 @@ function wrapTypeConstraint$with(node: Held, setter: string, args: readonly unkn
 	throw new Error(`type_constraint has no $with.${setter}`);
 }
 
-function viewSourceFile$elements(this: RecordHandle) {
-	return viewSlots<T.SourceFileArm1 | T.SourceFileArm2>(this, 2, true);
-}
-function viewSourceFile$topLevelDeclaration(this: RecordHandle) {
-	return viewSlot<T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration | undefined>(
+function viewSourceFile$statements(this: RecordHandle) {
+	return viewSlots<T.Statement | T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>(
 		this,
-		3
+		2,
+		true
 	);
+}
+function viewSourceFile$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'statements'), undefined);
 }
 function viewSourceFile(data: RecordPosition, tree: TreeHandle): T.SourceFile.Parsed {
 	const node = {
@@ -11228,8 +12263,38 @@ function viewSourceFile(data: RecordPosition, tree: TreeHandle): T.SourceFile.Pa
 		$_layout: data.$_layout,
 		$errors: (data as { readonly $errors?: unknown }).$errors,
 		$save: handleSave,
-		elements: viewSourceFile$elements,
-		topLevelDeclaration: viewSourceFile$topLevelDeclaration,
+		statements: viewSourceFile$statements,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: listSeparator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -11239,14 +12304,24 @@ function viewSourceFile(data: RecordPosition, tree: TreeHandle): T.SourceFile.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: $with$elements, topLevelDeclaration: $with$topLevelDeclaration, [RECEIVER]: node };
+	node.$with = {
+		statements: $with$statements,
+		separator: $with$separator,
+		delimiter: $with$delimiter,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewSourceFile$listRead);
 	return node as unknown as T.SourceFile.Parsed;
 }
 
-function viewPackageClause$identifier(this: RecordHandle) {
+function viewPackageClause$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
 function viewPackageClause(data: RecordPosition, tree: TreeHandle): T.PackageClause.Parsed {
@@ -11257,7 +12332,7 @@ function viewPackageClause(data: RecordPosition, tree: TreeHandle): T.PackageCla
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		identifier: viewPackageClause$identifier,
+		name: viewPackageClause$name,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -11269,12 +12344,12 @@ function viewPackageClause(data: RecordPosition, tree: TreeHandle): T.PackageCla
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { identifier: $with$identifier, [RECEIVER]: node };
+	node.$with = { name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.PackageClause.Parsed;
 }
 
-function viewImportDeclaration$content(this: RecordHandle) {
+function viewImportDeclaration$names(this: RecordHandle) {
 	return viewSlot<T.ImportSpec | T.ImportSpecList>(this, 2);
 }
 function viewImportDeclaration(data: RecordPosition, tree: TreeHandle): T.ImportDeclaration.Parsed {
@@ -11285,7 +12360,7 @@ function viewImportDeclaration(data: RecordPosition, tree: TreeHandle): T.Import
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		content: viewImportDeclaration$content,
+		names: viewImportDeclaration$names,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -11297,7 +12372,7 @@ function viewImportDeclaration(data: RecordPosition, tree: TreeHandle): T.Import
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$with = { names: $with$names, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportDeclaration.Parsed;
 }
@@ -11334,14 +12409,22 @@ function viewImportSpec(data: RecordPosition, tree: TreeHandle): T.ImportSpec.Pa
 	return node as unknown as T.ImportSpec.Parsed;
 }
 
-function viewImportSpecList$importSpecListGroup(this: RecordHandle) {
-	return viewSlot<T.ImportSpecListGroup | undefined>(this, 2);
-}
 function viewImportSpecList$importSpecs(this: RecordHandle) {
-	return groupField(viewSlot<T.ImportSpecListGroup | undefined>(this, 2), 'importSpecs');
+	return hoistRead(viewSlot<T.ImportSpecs | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
-function viewImportSpecList$importSpecListArm(this: RecordHandle) {
-	return groupField(viewSlot<T.ImportSpecListGroup | undefined>(this, 2), 'importSpecListArm');
+function viewImportSpecList$importSpecs$native(this: RecordHandle) {
+	return viewSlot<T.ImportSpecs | undefined>(this, 2);
+}
+const viewImportSpecList$wrapper = {
+	kind: TSKindId.ImportSpec,
+	content: 'module',
+	decorations: [{ accessor: 'name', storage: '_name', many: false }]
+};
+function viewImportSpecList$listRead(this: { readonly importSpecs: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.importSpecs(), 'items'), viewImportSpecList$wrapper);
+}
+function viewImportSpecList$separator(this: { readonly importSpecs: () => unknown }): unknown {
+	return (this.importSpecs() as { readonly separator?: () => unknown } | null | undefined)?.separator?.();
 }
 function viewImportSpecList(data: RecordPosition, tree: TreeHandle): T.ImportSpecList.Parsed {
 	const node = {
@@ -11349,13 +12432,41 @@ function viewImportSpecList(data: RecordPosition, tree: TreeHandle): T.ImportSpe
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
-		importSpecListGroup: viewImportSpecList$importSpecListGroup,
-		importSpecs: undefined as typeof viewImportSpecList$importSpecs | undefined,
-		importSpecListArm: undefined as typeof viewImportSpecList$importSpecListArm | undefined,
+		importSpecs: viewImportSpecList$importSpecs,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: viewImportSpecList$separator,
 		$with: undefined as unknown as object,
-		$has: hasSlot,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11364,22 +12475,21 @@ function viewImportSpecList(data: RecordPosition, tree: TreeHandle): T.ImportSpe
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = {
-		importSpecListGroup: $with$importSpecListGroup,
-		importSpecs: $with$importSpecs,
-		importSpecListArm: $with$importSpecListArm,
-		[RECEIVER]: node
-	};
+	node.$with = { importSpecs: $with$importSpecs, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	node.importSpecs = recordPresent(node, 2) ? viewImportSpecList$importSpecs : undefined;
-	node.importSpecListArm = recordPresent(node, 2) ? viewImportSpecList$importSpecListArm : undefined;
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewImportSpecList$listRead);
 	return node as unknown as T.ImportSpecList.Parsed;
 }
 
-function viewConstDeclaration$content(this: RecordHandle) {
-	return viewSlot<T.ConstSpec | T.ConstDeclarationArm>(this, 2);
+function viewConstDeclaration$declarators(this: RecordHandle) {
+	return viewSlot<T.ConstSpec | T.ConstSpecList>(this, 2);
 }
 function viewConstDeclaration(data: RecordPosition, tree: TreeHandle): T.ConstDeclaration.Parsed {
 	const node = {
@@ -11389,7 +12499,7 @@ function viewConstDeclaration(data: RecordPosition, tree: TreeHandle): T.ConstDe
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		content: viewConstDeclaration$content,
+		declarators: viewConstDeclaration$declarators,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -11401,61 +12511,12 @@ function viewConstDeclaration(data: RecordPosition, tree: TreeHandle): T.ConstDe
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$with = { declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ConstDeclaration.Parsed;
 }
 
-function viewConstSpec$names(this: RecordHandle) {
-	return viewSlots<T.Identifier>(this, 2, true);
-}
-function viewConstSpec$constSpecGroup(this: RecordHandle) {
-	return viewSlot<T.ConstSpecGroup | undefined>(this, 3);
-}
-function viewConstSpec$type(this: RecordHandle) {
-	return groupField(viewSlot<T.ConstSpecGroup | undefined>(this, 3), 'type');
-}
-function viewConstSpec$value(this: RecordHandle) {
-	return groupField(viewSlot<T.ConstSpecGroup | undefined>(this, 3), 'value');
-}
-function viewConstSpec(data: RecordPosition, tree: TreeHandle): T.ConstSpec.Parsed {
-	const node = {
-		$type: TSKindId.ConstSpec as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		names: viewConstSpec$names,
-		constSpecGroup: viewConstSpec$constSpecGroup,
-		type: undefined as typeof viewConstSpec$type | undefined,
-		value: undefined as typeof viewConstSpec$value | undefined,
-		$with: undefined as unknown as object,
-		$has: hasSlot,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = {
-		names: $with$names,
-		constSpecGroup: $with$constSpecGroup,
-		type: $with$type,
-		value: $with$value,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.type = recordPresent(node, 3) ? viewConstSpec$type : undefined;
-	node.value = recordPresent(node, 3) ? viewConstSpec$value : undefined;
-	return node as unknown as T.ConstSpec.Parsed;
-}
-
-function viewVarDeclaration$content(this: RecordHandle) {
+function viewVarDeclaration$declarators(this: RecordHandle) {
 	return viewSlot<T.VarSpec | T.VarSpecList>(this, 2);
 }
 function viewVarDeclaration(data: RecordPosition, tree: TreeHandle): T.VarDeclaration.Parsed {
@@ -11466,7 +12527,7 @@ function viewVarDeclaration(data: RecordPosition, tree: TreeHandle): T.VarDeclar
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		content: viewVarDeclaration$content,
+		declarators: viewVarDeclaration$declarators,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -11478,48 +12539,22 @@ function viewVarDeclaration(data: RecordPosition, tree: TreeHandle): T.VarDeclar
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$with = { declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.VarDeclaration.Parsed;
 }
 
-function viewVarSpec$names(this: RecordHandle) {
-	return viewSlots<T.Identifier>(this, 2, true);
-}
-function viewVarSpec$content(this: RecordHandle) {
-	return viewSlot<T.VarSpecArm | T.ExpressionList>(this, 3);
-}
-function viewVarSpec(data: RecordPosition, tree: TreeHandle): T.VarSpec.Parsed {
-	const node = {
-		$type: TSKindId.VarSpec as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		names: viewVarSpec$names,
-		content: viewVarSpec$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { names: $with$names, content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.VarSpec.Parsed;
-}
-
 function viewVarSpecList$varSpecs(this: RecordHandle) {
-	return viewSlots<T.VarSpec>(this, 2, true);
+	return hoistRead(viewSlot<T.VarSpecs | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
-function viewVarSpecList$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'varSpecs'), undefined);
+function viewVarSpecList$varSpecs$native(this: RecordHandle) {
+	return viewSlot<T.VarSpecs | undefined>(this, 2);
+}
+function viewVarSpecList$listRead(this: { readonly varSpecs: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.varSpecs(), 'items'), undefined);
+}
+function viewVarSpecList$separator(this: { readonly varSpecs: () => unknown }): unknown {
+	return (this.varSpecs() as { readonly separator?: () => unknown } | null | undefined)?.separator?.();
 }
 function viewVarSpecList(data: RecordPosition, tree: TreeHandle): T.VarSpecList.Parsed {
 	const node = {
@@ -11527,7 +12562,7 @@ function viewVarSpecList(data: RecordPosition, tree: TreeHandle): T.VarSpecList.
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
 		varSpecs: viewVarSpecList$varSpecs,
 		length: 0,
@@ -11559,7 +12594,8 @@ function viewVarSpecList(data: RecordPosition, tree: TreeHandle): T.VarSpecList.
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
-		separator: listSeparator,
+		delimiter: undefined as unknown,
+		separator: viewVarSpecList$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -11573,9 +12609,11 @@ function viewVarSpecList(data: RecordPosition, tree: TreeHandle): T.VarSpecList.
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { varSpecs: $with$varSpecs, separator: $with$separator, [RECEIVER]: node };
+	node.$with = { varSpecs: $with$varSpecs, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	node.length = recordLength(node, 2, true);
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewVarSpecList$listRead);
 	return node as unknown as T.VarSpecList.Parsed;
 }
@@ -11593,8 +12631,19 @@ function viewFunctionDeclaration$typeParameters(this: RecordHandle) {
 function viewFunctionDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(viewSlot<T.ParameterList>(this, 4), [listElementsHop('elements', 'items')], true);
 }
-function viewFunctionDeclaration$returnType(this: RecordHandle) {
-	return viewSlot<T.ParameterList | T.SimpleType | undefined>(this, 5);
+function viewFunctionDeclaration$results(this: RecordHandle) {
+	return viewSlot<
+		| {
+				readonly $type: TSKindId.ParameterList;
+				readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
+		  }
+		| {
+				readonly $type: TSKindId.ParameterDeclaration;
+				readonly names: () => readonly [];
+				readonly type: () => T.SimpleType;
+		  }
+		| undefined
+	>(this, 5);
 }
 function viewFunctionDeclaration$body(this: RecordHandle) {
 	return viewSlot<T.Block | undefined>(this, 6);
@@ -11616,7 +12665,7 @@ function viewFunctionDeclaration(data: RecordPosition, tree: TreeHandle): T.Func
 		name: viewFunctionDeclaration$name,
 		typeParameters: viewFunctionDeclaration$typeParameters,
 		parameters: viewFunctionDeclaration$parameters,
-		returnType: viewFunctionDeclaration$returnType,
+		results: viewFunctionDeclaration$results,
 		body: viewFunctionDeclaration$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -11633,7 +12682,7 @@ function viewFunctionDeclaration(data: RecordPosition, tree: TreeHandle): T.Func
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		parameters: $with$parameters,
-		returnType: $with$returnType,
+		results: $with$results,
 		body: $with$body,
 		[RECEIVER]: node
 	};
@@ -11642,7 +12691,14 @@ function viewFunctionDeclaration(data: RecordPosition, tree: TreeHandle): T.Func
 }
 
 function viewMethodDeclaration$receiver(this: RecordHandle) {
-	return hoistRead(viewSlot<T.ParameterList>(this, 2), [listElementsHop('elements', 'items')], true);
+	return hoistRead(
+		viewSlot<{
+			readonly $type: TSKindId.ParameterList;
+			readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
+		}>(this, 2),
+		[listElementsHop('elements', 'items')],
+		true
+	);
 }
 function viewMethodDeclaration$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 3);
@@ -11650,14 +12706,28 @@ function viewMethodDeclaration$name(this: RecordHandle) {
 function viewMethodDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(viewSlot<T.ParameterList>(this, 4), [listElementsHop('elements', 'items')], true);
 }
-function viewMethodDeclaration$returnType(this: RecordHandle) {
-	return viewSlot<T.ParameterList | T.SimpleType | undefined>(this, 5);
+function viewMethodDeclaration$results(this: RecordHandle) {
+	return viewSlot<
+		| {
+				readonly $type: TSKindId.ParameterList;
+				readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
+		  }
+		| {
+				readonly $type: TSKindId.ParameterDeclaration;
+				readonly names: () => readonly [];
+				readonly type: () => T.SimpleType;
+		  }
+		| undefined
+	>(this, 5);
 }
 function viewMethodDeclaration$body(this: RecordHandle) {
 	return viewSlot<T.Block | undefined>(this, 6);
 }
 function viewMethodDeclaration$receiver$native(this: RecordHandle) {
-	return viewSlot<T.ParameterList>(this, 2);
+	return viewSlot<{
+		readonly $type: TSKindId.ParameterList;
+		readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
+	}>(this, 2);
 }
 function viewMethodDeclaration$parameters$native(this: RecordHandle) {
 	return viewSlot<T.ParameterList>(this, 4);
@@ -11673,7 +12743,7 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 		receiver: viewMethodDeclaration$receiver,
 		name: viewMethodDeclaration$name,
 		parameters: viewMethodDeclaration$parameters,
-		returnType: viewMethodDeclaration$returnType,
+		results: viewMethodDeclaration$results,
 		body: viewMethodDeclaration$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -11690,7 +12760,7 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 		receiver: $with$receiver,
 		name: $with$name,
 		parameters: $with$parameters,
-		returnType: $with$returnType,
+		results: $with$results,
 		body: $with$body,
 		[RECEIVER]: node
 	};
@@ -11778,10 +12848,10 @@ function viewTypeParameterDeclaration$bounds(this: RecordHandle) {
 		viewSlot<T.TypeConstraint>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, true);
+				return viewSlot<T.TypeElemUnion | T.Type>(this, 2);
 			}
 		],
-		true
+		false
 	);
 }
 function viewTypeParameterDeclaration$bounds$native(this: RecordHandle) {
@@ -11960,7 +13030,7 @@ function viewTypeAlias$typeParameters(this: RecordHandle) {
 		true
 	);
 }
-function viewTypeAlias$type(this: RecordHandle) {
+function viewTypeAlias$value(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 4);
 }
 function viewTypeAlias$typeParameters$native(this: RecordHandle) {
@@ -11976,7 +13046,7 @@ function viewTypeAlias(data: RecordPosition, tree: TreeHandle): T.TypeAlias.Pars
 		$_layout: data.$_layout,
 		name: viewTypeAlias$name,
 		typeParameters: viewTypeAlias$typeParameters,
-		type: viewTypeAlias$type,
+		value: viewTypeAlias$value,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -11988,13 +13058,13 @@ function viewTypeAlias(data: RecordPosition, tree: TreeHandle): T.TypeAlias.Pars
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, typeParameters: $with$typeParameters, type: $with$type, [RECEIVER]: node };
+	node.$with = { name: $with$name, typeParameters: $with$typeParameters, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeAlias.Parsed;
 }
 
-function viewTypeDeclaration$content(this: RecordHandle) {
-	return viewSlot<T.TypeSpec | T.TypeAlias | T.TypeDeclarationArm>(this, 2);
+function viewTypeDeclaration$declarators(this: RecordHandle) {
+	return viewSlot<T.TypeSpec | T.TypeAlias | T.TypeSpecList>(this, 2);
 }
 function viewTypeDeclaration(data: RecordPosition, tree: TreeHandle): T.TypeDeclaration.Parsed {
 	const node = {
@@ -12004,7 +13074,7 @@ function viewTypeDeclaration(data: RecordPosition, tree: TreeHandle): T.TypeDecl
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		content: viewTypeDeclaration$content,
+		declarators: viewTypeDeclaration$declarators,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12016,7 +13086,7 @@ function viewTypeDeclaration(data: RecordPosition, tree: TreeHandle): T.TypeDecl
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$with = { declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeDeclaration.Parsed;
 }
@@ -12124,7 +13194,21 @@ function viewGenericType$type(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.QualifiedType>(this, 2);
 }
 function viewGenericType$typeArguments(this: RecordHandle) {
-	return hoistRead(viewSlot<T.TypeArguments>(this, 3), [listElementsHop('typeElems', 'items')], true);
+	return hoistRead(
+		viewSlot<T.TypeArguments>(this, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.TypeElems>(this, 2);
+			},
+			function (this: RecordHandle) {
+				return viewSlots<T.TypeElem>(this, 2, true);
+			},
+			function (this: RecordHandle) {
+				return viewSlot<T.TypeElemUnion | T.Type>(this, 2);
+			}
+		],
+		true
+	);
 }
 function viewGenericType$typeArguments$native(this: RecordHandle) {
 	return viewSlot<T.TypeArguments>(this, 3);
@@ -12156,7 +13240,18 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 }
 
 function viewTypeArguments$typeElems(this: RecordHandle) {
-	return hoistRead(viewSlot<T.TypeElems>(this, 2), [listElementsHop(undefined, 'items')], true);
+	return hoistRead(
+		viewSlot<T.TypeElems>(this, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.TypeElem>(this, 2, true);
+			},
+			function (this: RecordHandle) {
+				return viewSlot<T.TypeElemUnion | T.Type>(this, 2);
+			}
+		],
+		true
+	);
 }
 function viewTypeArguments$typeElems$native(this: RecordHandle) {
 	return viewSlot<T.TypeElems>(this, 2);
@@ -12341,18 +13436,10 @@ function viewSliceType(data: RecordPosition, tree: TreeHandle): T.SliceType.Pars
 	return node as unknown as T.SliceType.Parsed;
 }
 
-function viewStructType$fieldDeclarationList(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.FieldDeclarationList>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.FieldDeclarationListGroup | undefined>(this, 2);
-			}
-		],
-		false
-	);
+function viewStructType$members(this: RecordHandle) {
+	return hoistRead(viewSlot<T.FieldDeclarationList>(this, 2), [listElementsHop('fieldDeclarations', 'items')], true);
 }
-function viewStructType$fieldDeclarationList$native(this: RecordHandle) {
+function viewStructType$members$native(this: RecordHandle) {
 	return viewSlot<T.FieldDeclarationList>(this, 2);
 }
 function viewStructType(data: RecordPosition, tree: TreeHandle): T.StructType.Parsed {
@@ -12363,7 +13450,7 @@ function viewStructType(data: RecordPosition, tree: TreeHandle): T.StructType.Pa
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		fieldDeclarationList: viewStructType$fieldDeclarationList,
+		members: viewStructType$members,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12375,7 +13462,7 @@ function viewStructType(data: RecordPosition, tree: TreeHandle): T.StructType.Pa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { fieldDeclarationList: $with$fieldDeclarationList, [RECEIVER]: node };
+	node.$with = { members: $with$members, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.StructType.Parsed;
 }
@@ -12408,14 +13495,17 @@ function viewNegatedType(data: RecordPosition, tree: TreeHandle): T.NegatedType.
 	return node as unknown as T.NegatedType.Parsed;
 }
 
-function viewFieldDeclarationList$fieldDeclarationListGroup(this: RecordHandle) {
-	return viewSlot<T.FieldDeclarationListGroup | undefined>(this, 2);
-}
 function viewFieldDeclarationList$fieldDeclarations(this: RecordHandle) {
-	return groupField(viewSlot<T.FieldDeclarationListGroup | undefined>(this, 2), 'fieldDeclarations');
+	return hoistRead(viewSlot<T.FieldDeclarations | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
-function viewFieldDeclarationList$importSpecListArm(this: RecordHandle) {
-	return groupField(viewSlot<T.FieldDeclarationListGroup | undefined>(this, 2), 'importSpecListArm');
+function viewFieldDeclarationList$fieldDeclarations$native(this: RecordHandle) {
+	return viewSlot<T.FieldDeclarations | undefined>(this, 2);
+}
+function viewFieldDeclarationList$listRead(this: { readonly fieldDeclarations: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.fieldDeclarations(), 'items'), undefined);
+}
+function viewFieldDeclarationList$separator(this: { readonly fieldDeclarations: () => unknown }): unknown {
+	return (this.fieldDeclarations() as { readonly separator?: () => unknown } | null | undefined)?.separator?.();
 }
 function viewFieldDeclarationList(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationList.Parsed {
 	const node = {
@@ -12423,13 +13513,41 @@ function viewFieldDeclarationList(data: RecordPosition, tree: TreeHandle): T.Fie
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
-		fieldDeclarationListGroup: viewFieldDeclarationList$fieldDeclarationListGroup,
-		fieldDeclarations: undefined as typeof viewFieldDeclarationList$fieldDeclarations | undefined,
-		importSpecListArm: undefined as typeof viewFieldDeclarationList$importSpecListArm | undefined,
+		fieldDeclarations: viewFieldDeclarationList$fieldDeclarations,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: viewFieldDeclarationList$separator,
 		$with: undefined as unknown as object,
-		$has: hasSlot,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -12438,93 +13556,30 @@ function viewFieldDeclarationList(data: RecordPosition, tree: TreeHandle): T.Fie
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = {
-		fieldDeclarationListGroup: $with$fieldDeclarationListGroup,
-		fieldDeclarations: $with$fieldDeclarations,
-		importSpecListArm: $with$importSpecListArm,
-		[RECEIVER]: node
-	};
+	node.$with = { fieldDeclarations: $with$fieldDeclarations, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	node.fieldDeclarations = recordPresent(node, 2) ? viewFieldDeclarationList$fieldDeclarations : undefined;
-	node.importSpecListArm = recordPresent(node, 2) ? viewFieldDeclarationList$importSpecListArm : undefined;
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewFieldDeclarationList$listRead);
 	return node as unknown as T.FieldDeclarationList.Parsed;
 }
 
-function viewFieldDeclaration$names(this: RecordHandle) {
-	return viewSlots<T.Identifier>(this, 2, true);
-}
-function viewFieldDeclaration$type(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 3);
-}
-function viewFieldDeclaration$fieldDeclarationArm(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.FieldDeclarationArm | undefined>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<
-					| {
-							readonly $type: TSKindId.PointerType;
-							readonly type: () => T.Identifier | T.QualifiedType | T.GenericType;
-					  }
-					| T.Identifier
-					| T.QualifiedType
-					| T.GenericType
-				>(this, 2);
-			}
-		],
-		false
-	);
-}
-function viewFieldDeclaration$tag(this: RecordHandle) {
-	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral | undefined>(this, 5);
-}
-function viewFieldDeclaration$fieldDeclarationArm$native(this: RecordHandle) {
-	return viewSlot<T.FieldDeclarationArm | undefined>(this, 4);
-}
-function viewFieldDeclaration(data: RecordPosition, tree: TreeHandle): T.FieldDeclaration.Parsed {
-	const node = {
-		$type: TSKindId.FieldDeclaration as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		names: viewFieldDeclaration$names,
-		type: viewFieldDeclaration$type,
-		fieldDeclarationArm: viewFieldDeclaration$fieldDeclarationArm,
-		tag: viewFieldDeclaration$tag,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = {
-		names: $with$names,
-		type: $with$type,
-		fieldDeclarationArm: $with$fieldDeclarationArm,
-		tag: $with$tag,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FieldDeclaration.Parsed;
-}
-
-function viewInterfaceType$interfaceTypeGroup(this: RecordHandle) {
-	return viewSlot<T.InterfaceTypeGroup | undefined>(this, 2);
-}
 function viewInterfaceType$interfaceElems(this: RecordHandle) {
-	return groupField(viewSlot<T.InterfaceTypeGroup | undefined>(this, 2), 'interfaceElems');
+	return hoistRead(viewSlot<T.InterfaceElems | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
-function viewInterfaceType$importSpecListArm(this: RecordHandle) {
-	return groupField(viewSlot<T.InterfaceTypeGroup | undefined>(this, 2), 'importSpecListArm');
+function viewInterfaceType$interfaceElems$native(this: RecordHandle) {
+	return viewSlot<T.InterfaceElems | undefined>(this, 2);
+}
+function viewInterfaceType$listRead(this: { readonly interfaceElems: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.interfaceElems(), 'items'), undefined);
+}
+function viewInterfaceType$separator(this: { readonly interfaceElems: () => unknown }): unknown {
+	return (this.interfaceElems() as { readonly separator?: () => unknown } | null | undefined)?.separator?.();
 }
 function viewInterfaceType(data: RecordPosition, tree: TreeHandle): T.InterfaceType.Parsed {
 	const node = {
@@ -12532,13 +13587,41 @@ function viewInterfaceType(data: RecordPosition, tree: TreeHandle): T.InterfaceT
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
-		interfaceTypeGroup: viewInterfaceType$interfaceTypeGroup,
-		interfaceElems: undefined as typeof viewInterfaceType$interfaceElems | undefined,
-		importSpecListArm: undefined as typeof viewInterfaceType$importSpecListArm | undefined,
+		interfaceElems: viewInterfaceType$interfaceElems,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: viewInterfaceType$separator,
 		$with: undefined as unknown as object,
-		$has: hasSlot,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -12547,17 +13630,16 @@ function viewInterfaceType(data: RecordPosition, tree: TreeHandle): T.InterfaceT
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = {
-		interfaceTypeGroup: $with$interfaceTypeGroup,
-		interfaceElems: $with$interfaceElems,
-		importSpecListArm: $with$importSpecListArm,
-		[RECEIVER]: node
-	};
+	node.$with = { interfaceElems: $with$interfaceElems, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	node.interfaceElems = recordPresent(node, 2) ? viewInterfaceType$interfaceElems : undefined;
-	node.importSpecListArm = recordPresent(node, 2) ? viewInterfaceType$importSpecListArm : undefined;
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewInterfaceType$listRead);
 	return node as unknown as T.InterfaceType.Parsed;
 }
 
@@ -12567,8 +13649,19 @@ function viewMethodElem$name(this: RecordHandle) {
 function viewMethodElem$parameters(this: RecordHandle) {
 	return hoistRead(viewSlot<T.ParameterList>(this, 3), [listElementsHop('elements', 'items')], true);
 }
-function viewMethodElem$returnType(this: RecordHandle) {
-	return viewSlot<T.ParameterList | T.SimpleType | undefined>(this, 4);
+function viewMethodElem$results(this: RecordHandle) {
+	return viewSlot<
+		| {
+				readonly $type: TSKindId.ParameterList;
+				readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
+		  }
+		| {
+				readonly $type: TSKindId.ParameterDeclaration;
+				readonly names: () => readonly [];
+				readonly type: () => T.SimpleType;
+		  }
+		| undefined
+	>(this, 4);
 }
 function viewMethodElem$parameters$native(this: RecordHandle) {
 	return viewSlot<T.ParameterList>(this, 3);
@@ -12583,7 +13676,7 @@ function viewMethodElem(data: RecordPosition, tree: TreeHandle): T.MethodElem.Pa
 		$_layout: data.$_layout,
 		name: viewMethodElem$name,
 		parameters: viewMethodElem$parameters,
-		returnType: viewMethodElem$returnType,
+		results: viewMethodElem$results,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12595,13 +13688,13 @@ function viewMethodElem(data: RecordPosition, tree: TreeHandle): T.MethodElem.Pa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, parameters: $with$parameters, returnType: $with$returnType, [RECEIVER]: node };
+	node.$with = { name: $with$name, parameters: $with$parameters, results: $with$results, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MethodElem.Parsed;
 }
 
-function viewTypeElem$types(this: RecordHandle) {
-	return viewSlots<T.Type>(this, 2, true);
+function viewTypeElem$content(this: RecordHandle) {
+	return viewSlot<T.TypeElemUnion | T.Type>(this, 2);
 }
 function viewTypeElem(data: RecordPosition, tree: TreeHandle): T.TypeElem.Parsed {
 	const node = {
@@ -12611,7 +13704,7 @@ function viewTypeElem(data: RecordPosition, tree: TreeHandle): T.TypeElem.Parsed
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		types: viewTypeElem$types,
+		content: viewTypeElem$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12623,7 +13716,7 @@ function viewTypeElem(data: RecordPosition, tree: TreeHandle): T.TypeElem.Parsed
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeElem.Parsed;
 }
@@ -12663,8 +13756,19 @@ function viewMapType(data: RecordPosition, tree: TreeHandle): T.MapType.Parsed {
 function viewFunctionType$parameters(this: RecordHandle) {
 	return hoistRead(viewSlot<T.ParameterList>(this, 2), [listElementsHop('elements', 'items')], true);
 }
-function viewFunctionType$result(this: RecordHandle) {
-	return viewSlot<T.ParameterList | T.SimpleType | undefined>(this, 3);
+function viewFunctionType$results(this: RecordHandle) {
+	return viewSlot<
+		| {
+				readonly $type: TSKindId.ParameterList;
+				readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
+		  }
+		| {
+				readonly $type: TSKindId.ParameterDeclaration;
+				readonly names: () => readonly [];
+				readonly type: () => T.SimpleType;
+		  }
+		| undefined
+	>(this, 3);
 }
 function viewFunctionType$parameters$native(this: RecordHandle) {
 	return viewSlot<T.ParameterList>(this, 2);
@@ -12678,7 +13782,7 @@ function viewFunctionType(data: RecordPosition, tree: TreeHandle): T.FunctionTyp
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		parameters: viewFunctionType$parameters,
-		result: viewFunctionType$result,
+		results: viewFunctionType$results,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12690,24 +13794,22 @@ function viewFunctionType(data: RecordPosition, tree: TreeHandle): T.FunctionTyp
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { parameters: $with$parameters, result: $with$result, [RECEIVER]: node };
+	node.$with = { parameters: $with$parameters, results: $with$results, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FunctionType.Parsed;
 }
 
 function viewBlock$statementList(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.StatementList | undefined>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementListArm | T.EmptyLabeledStatement>(this, 2);
-			}
-		],
-		false
-	);
+	return hoistRead(viewSlot<T.StatementList | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
 function viewBlock$statementList$native(this: RecordHandle) {
 	return viewSlot<T.StatementList | undefined>(this, 2);
+}
+function viewBlock$listRead(this: { readonly statementList: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.statementList(), 'items'), undefined);
+}
+function viewBlock$separator(this: { readonly statementList: () => unknown }): unknown {
+	return (this.statementList() as { readonly separator?: () => unknown } | null | undefined)?.separator?.();
 }
 function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 	const node = {
@@ -12715,9 +13817,40 @@ function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
 		statementList: viewBlock$statementList,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: viewBlock$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12727,15 +13860,24 @@ function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { statementList: $with$statementList, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewBlock$listRead);
 	return node as unknown as T.Block.Parsed;
 }
 
-function viewStatementList$content(this: RecordHandle) {
-	return viewSlot<T.StatementListArm | T.EmptyLabeledStatement>(this, 2);
+function viewStatementList$items(this: RecordHandle) {
+	return viewSlots<T.Statement | T.EmptyLabeledStatement>(this, 2, true);
+}
+function viewStatementList$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
 }
 function viewStatementList(data: RecordPosition, tree: TreeHandle): T.StatementList.Parsed {
 	const node = {
@@ -12745,7 +13887,38 @@ function viewStatementList(data: RecordPosition, tree: TreeHandle): T.StatementL
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		content: viewStatementList$content,
+		items: viewStatementList$items,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: listSeparator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12755,10 +13928,15 @@ function viewStatementList(data: RecordPosition, tree: TreeHandle): T.StatementL
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$with = { items: $with$items, separator: $with$separator, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewStatementList$listRead);
 	return node as unknown as T.StatementList.Parsed;
 }
 
@@ -12822,11 +14000,8 @@ function viewSendStatement(data: RecordPosition, tree: TreeHandle): T.SendStatem
 	return node as unknown as T.SendStatement.Parsed;
 }
 
-function viewReceiveStatement$receiveStatementGroup(this: RecordHandle) {
-	return viewSlot<T.ReceiveStatementGroup | undefined>(this, 2);
-}
-function viewReceiveStatement$right(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3);
+function viewReceiveStatement$content(this: RecordHandle) {
+	return viewSlot<T.ReceiveStatementAssign | T.ReceiveStatementDefine | T.Expression>(this, 2);
 }
 function viewReceiveStatement(data: RecordPosition, tree: TreeHandle): T.ReceiveStatement.Parsed {
 	const node = {
@@ -12836,8 +14011,7 @@ function viewReceiveStatement(data: RecordPosition, tree: TreeHandle): T.Receive
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		receiveStatementGroup: viewReceiveStatement$receiveStatementGroup,
-		right: viewReceiveStatement$right,
+		content: viewReceiveStatement$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12849,12 +14023,12 @@ function viewReceiveStatement(data: RecordPosition, tree: TreeHandle): T.Receive
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { receiveStatementGroup: $with$receiveStatementGroup, right: $with$right, [RECEIVER]: node };
+	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ReceiveStatement.Parsed;
 }
 
-function viewIncStatement$expression(this: RecordHandle) {
+function viewIncStatement$argument(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
 function viewIncStatement(data: RecordPosition, tree: TreeHandle): T.IncStatement.Parsed {
@@ -12865,7 +14039,7 @@ function viewIncStatement(data: RecordPosition, tree: TreeHandle): T.IncStatemen
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		expression: viewIncStatement$expression,
+		argument: viewIncStatement$argument,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12877,12 +14051,12 @@ function viewIncStatement(data: RecordPosition, tree: TreeHandle): T.IncStatemen
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: $with$expression, [RECEIVER]: node };
+	node.$with = { argument: $with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.IncStatement.Parsed;
 }
 
-function viewDecStatement$expression(this: RecordHandle) {
+function viewDecStatement$argument(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
 function viewDecStatement(data: RecordPosition, tree: TreeHandle): T.DecStatement.Parsed {
@@ -12893,7 +14067,7 @@ function viewDecStatement(data: RecordPosition, tree: TreeHandle): T.DecStatemen
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		expression: viewDecStatement$expression,
+		argument: viewDecStatement$argument,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12905,67 +14079,9 @@ function viewDecStatement(data: RecordPosition, tree: TreeHandle): T.DecStatemen
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: $with$expression, [RECEIVER]: node };
+	node.$with = { argument: $with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.DecStatement.Parsed;
-}
-
-function viewAssignmentStatement$left(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ExpressionList>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, true);
-			}
-		],
-		true
-	);
-}
-function viewAssignmentStatement$operator(this: RecordHandle) {
-	return childSlot(this, 3);
-}
-function viewAssignmentStatement$right(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ExpressionList>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, true);
-			}
-		],
-		true
-	);
-}
-function viewAssignmentStatement$left$native(this: RecordHandle) {
-	return viewSlot<T.ExpressionList>(this, 2);
-}
-function viewAssignmentStatement$right$native(this: RecordHandle) {
-	return viewSlot<T.ExpressionList>(this, 4);
-}
-function viewAssignmentStatement(data: RecordPosition, tree: TreeHandle): T.AssignmentStatement.Parsed {
-	const node = {
-		$type: TSKindId.AssignmentStatement as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		left: viewAssignmentStatement$left,
-		operator: viewAssignmentStatement$operator,
-		right: viewAssignmentStatement$right,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { left: $with$left, operator: $with$operator, right: $with$right, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.AssignmentStatement.Parsed;
 }
 
 function viewShortVarDeclaration$left(this: RecordHandle) {
@@ -13025,7 +14141,7 @@ function viewShortVarDeclaration(data: RecordPosition, tree: TreeHandle): T.Shor
 function viewLabeledStatement$label(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
-function viewLabeledStatement$statement(this: RecordHandle) {
+function viewLabeledStatement$body(this: RecordHandle) {
 	return viewSlot<T.Statement>(this, 3);
 }
 function viewLabeledStatement(data: RecordPosition, tree: TreeHandle): T.LabeledStatement.Parsed {
@@ -13037,7 +14153,7 @@ function viewLabeledStatement(data: RecordPosition, tree: TreeHandle): T.Labeled
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		label: viewLabeledStatement$label,
-		statement: viewLabeledStatement$statement,
+		body: viewLabeledStatement$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13049,7 +14165,7 @@ function viewLabeledStatement(data: RecordPosition, tree: TreeHandle): T.Labeled
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { label: $with$label, statement: $with$statement, [RECEIVER]: node };
+	node.$with = { label: $with$label, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.LabeledStatement.Parsed;
 }
@@ -13138,7 +14254,7 @@ function viewContinueStatement(data: RecordPosition, tree: TreeHandle): T.Contin
 	return node as unknown as T.ContinueStatement.Parsed;
 }
 
-function viewGotoStatement$identifier(this: RecordHandle) {
+function viewGotoStatement$label(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
 function viewGotoStatement(data: RecordPosition, tree: TreeHandle): T.GotoStatement.Parsed {
@@ -13149,7 +14265,7 @@ function viewGotoStatement(data: RecordPosition, tree: TreeHandle): T.GotoStatem
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		identifier: viewGotoStatement$identifier,
+		label: viewGotoStatement$label,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13161,7 +14277,7 @@ function viewGotoStatement(data: RecordPosition, tree: TreeHandle): T.GotoStatem
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { identifier: $with$identifier, [RECEIVER]: node };
+	node.$with = { label: $with$label, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.GotoStatement.Parsed;
 }
@@ -13205,7 +14321,7 @@ function viewReturnStatement(data: RecordPosition, tree: TreeHandle): T.ReturnSt
 	return node as unknown as T.ReturnStatement.Parsed;
 }
 
-function viewGoStatement$expression(this: RecordHandle) {
+function viewGoStatement$call(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
 function viewGoStatement(data: RecordPosition, tree: TreeHandle): T.GoStatement.Parsed {
@@ -13216,7 +14332,7 @@ function viewGoStatement(data: RecordPosition, tree: TreeHandle): T.GoStatement.
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		expression: viewGoStatement$expression,
+		call: viewGoStatement$call,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13228,12 +14344,12 @@ function viewGoStatement(data: RecordPosition, tree: TreeHandle): T.GoStatement.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: $with$expression, [RECEIVER]: node };
+	node.$with = { call: $with$call, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.GoStatement.Parsed;
 }
 
-function viewDeferStatement$expression(this: RecordHandle) {
+function viewDeferStatement$call(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
 function viewDeferStatement(data: RecordPosition, tree: TreeHandle): T.DeferStatement.Parsed {
@@ -13244,7 +14360,7 @@ function viewDeferStatement(data: RecordPosition, tree: TreeHandle): T.DeferStat
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		expression: viewDeferStatement$expression,
+		call: viewDeferStatement$call,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13256,7 +14372,7 @@ function viewDeferStatement(data: RecordPosition, tree: TreeHandle): T.DeferStat
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: $with$expression, [RECEIVER]: node };
+	node.$with = { call: $with$call, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.DeferStatement.Parsed;
 }
@@ -13268,18 +14384,7 @@ function viewIfStatement$condition(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 3);
 }
 function viewIfStatement$consequence(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.Block>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementList | undefined>(this, 2);
-			},
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementListArm | T.EmptyLabeledStatement>(this, 2);
-			}
-		],
-		false
-	);
+	return hoistRead(viewSlot<T.Block>(this, 4), [listElementsHop('statementList', 'items')], true);
 }
 function viewIfStatement$alternative(this: RecordHandle) {
 	return viewSlot<T.Block | T.IfStatement | undefined>(this, 5);
@@ -13321,52 +14426,6 @@ function viewIfStatement(data: RecordPosition, tree: TreeHandle): T.IfStatement.
 	return node as unknown as T.IfStatement.Parsed;
 }
 
-function viewForStatement$content(this: RecordHandle) {
-	return viewSlot<T.Expression | T.ForClause | T.RangeClause | undefined>(this, 2);
-}
-function viewForStatement$body(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.Block>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementList | undefined>(this, 2);
-			},
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementListArm | T.EmptyLabeledStatement>(this, 2);
-			}
-		],
-		false
-	);
-}
-function viewForStatement$body$native(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 3);
-}
-function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatement.Parsed {
-	const node = {
-		$type: TSKindId.ForStatement as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewForStatement$content,
-		body: viewForStatement$body,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ForStatement.Parsed;
-}
-
 function viewForClause$initializer(this: RecordHandle) {
 	return viewSlot<T.SimpleStatement | undefined>(this, 2);
 }
@@ -13403,45 +14462,13 @@ function viewForClause(data: RecordPosition, tree: TreeHandle): T.ForClause.Pars
 	return node as unknown as T.ForClause.Parsed;
 }
 
-function viewRangeClause$receiveStatementGroup(this: RecordHandle) {
-	return viewSlot<T.ReceiveStatementGroup | undefined>(this, 2);
-}
-function viewRangeClause$right(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3);
-}
-function viewRangeClause(data: RecordPosition, tree: TreeHandle): T.RangeClause.Parsed {
-	const node = {
-		$type: TSKindId.RangeClause as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		receiveStatementGroup: viewRangeClause$receiveStatementGroup,
-		right: viewRangeClause$right,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { receiveStatementGroup: $with$receiveStatementGroup, right: $with$right, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.RangeClause.Parsed;
-}
-
 function viewExpressionSwitchStatement$initializer(this: RecordHandle) {
 	return viewSlot<T.SimpleStatement | undefined>(this, 2);
 }
 function viewExpressionSwitchStatement$value(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 3);
 }
-function viewExpressionSwitchStatement$elements(this: RecordHandle) {
+function viewExpressionSwitchStatement$cases(this: RecordHandle) {
 	return viewSlots<T.ExpressionCase | T.DefaultCase>(this, 4, true);
 }
 function viewExpressionSwitchStatement(data: RecordPosition, tree: TreeHandle): T.ExpressionSwitchStatement.Parsed {
@@ -13454,7 +14481,7 @@ function viewExpressionSwitchStatement(data: RecordPosition, tree: TreeHandle): 
 		$_layout: data.$_layout,
 		initializer: viewExpressionSwitchStatement$initializer,
 		value: viewExpressionSwitchStatement$value,
-		elements: viewExpressionSwitchStatement$elements,
+		cases: viewExpressionSwitchStatement$cases,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13466,7 +14493,7 @@ function viewExpressionSwitchStatement(data: RecordPosition, tree: TreeHandle): 
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { initializer: $with$initializer, value: $with$value, elements: $with$elements, [RECEIVER]: node };
+	node.$with = { initializer: $with$initializer, value: $with$value, cases: $with$cases, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.ExpressionSwitchStatement.Parsed;
 }
@@ -13483,15 +14510,7 @@ function viewExpressionCase$value(this: RecordHandle) {
 	);
 }
 function viewExpressionCase$statementList(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.StatementList | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementListArm | T.EmptyLabeledStatement>(this, 2);
-			}
-		],
-		false
-	);
+	return hoistRead(viewSlot<T.StatementList | undefined>(this, 3), [listElementsHop(undefined, 'items')], true);
 }
 function viewExpressionCase$value$native(this: RecordHandle) {
 	return viewSlot<T.ExpressionList>(this, 2);
@@ -13526,18 +14545,16 @@ function viewExpressionCase(data: RecordPosition, tree: TreeHandle): T.Expressio
 }
 
 function viewDefaultCase$statementList(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.StatementList | undefined>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementListArm | T.EmptyLabeledStatement>(this, 2);
-			}
-		],
-		false
-	);
+	return hoistRead(viewSlot<T.StatementList | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
 function viewDefaultCase$statementList$native(this: RecordHandle) {
 	return viewSlot<T.StatementList | undefined>(this, 2);
+}
+function viewDefaultCase$listRead(this: { readonly statementList: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.statementList(), 'items'), undefined);
+}
+function viewDefaultCase$separator(this: { readonly statementList: () => unknown }): unknown {
+	return (this.statementList() as { readonly separator?: () => unknown } | null | undefined)?.separator?.();
 }
 function viewDefaultCase(data: RecordPosition, tree: TreeHandle): T.DefaultCase.Parsed {
 	const node = {
@@ -13545,9 +14562,40 @@ function viewDefaultCase(data: RecordPosition, tree: TreeHandle): T.DefaultCase.
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
 		statementList: viewDefaultCase$statementList,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: viewDefaultCase$separator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13557,10 +14605,16 @@ function viewDefaultCase(data: RecordPosition, tree: TreeHandle): T.DefaultCase.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { statementList: $with$statementList, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewDefaultCase$listRead);
 	return node as unknown as T.DefaultCase.Parsed;
 }
 
@@ -13581,7 +14635,7 @@ function viewTypeSwitchStatement$alias(this: RecordHandle) {
 function viewTypeSwitchStatement$value(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 4);
 }
-function viewTypeSwitchStatement$elements(this: RecordHandle) {
+function viewTypeSwitchStatement$cases(this: RecordHandle) {
 	return viewSlots<T.TypeCase | T.DefaultCase>(this, 5, true);
 }
 function viewTypeSwitchStatement$alias$native(this: RecordHandle) {
@@ -13598,7 +14652,7 @@ function viewTypeSwitchStatement(data: RecordPosition, tree: TreeHandle): T.Type
 		initializer: viewTypeSwitchStatement$initializer,
 		alias: viewTypeSwitchStatement$alias,
 		value: viewTypeSwitchStatement$value,
-		elements: viewTypeSwitchStatement$elements,
+		cases: viewTypeSwitchStatement$cases,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13614,26 +14668,18 @@ function viewTypeSwitchStatement(data: RecordPosition, tree: TreeHandle): T.Type
 		initializer: $with$initializer,
 		alias: $with$alias,
 		value: $with$value,
-		elements: $with$elements,
+		cases: $with$cases,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeSwitchStatement.Parsed;
 }
 
-function viewTypeCase$types(this: RecordHandle) {
+function viewTypeCase$labels(this: RecordHandle) {
 	return viewSlots<T.Type>(this, 2, true);
 }
 function viewTypeCase$statementList(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.StatementList | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementListArm | T.EmptyLabeledStatement>(this, 2);
-			}
-		],
-		false
-	);
+	return hoistRead(viewSlot<T.StatementList | undefined>(this, 3), [listElementsHop(undefined, 'items')], true);
 }
 function viewTypeCase$statementList$native(this: RecordHandle) {
 	return viewSlot<T.StatementList | undefined>(this, 3);
@@ -13646,7 +14692,7 @@ function viewTypeCase(data: RecordPosition, tree: TreeHandle): T.TypeCase.Parsed
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		types: viewTypeCase$types,
+		labels: viewTypeCase$labels,
 		statementList: viewTypeCase$statementList,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -13659,13 +14705,13 @@ function viewTypeCase(data: RecordPosition, tree: TreeHandle): T.TypeCase.Parsed
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { types: $with$types, statementList: $with$statementList, [RECEIVER]: node };
+	node.$with = { labels: $with$labels, statementList: $with$statementList, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeCase.Parsed;
 }
 
-function viewSelectStatement$elements(this: RecordHandle) {
-	return viewSlots<T.CommunicationCase | T.DefaultCase>(this, 2, true);
+function viewSelectStatement$cases(this: RecordHandle) {
+	return viewSlots<T.CommunicationCase | T.DefaultCommunicationCase>(this, 2, true);
 }
 function viewSelectStatement(data: RecordPosition, tree: TreeHandle): T.SelectStatement.Parsed {
 	const node = {
@@ -13675,7 +14721,7 @@ function viewSelectStatement(data: RecordPosition, tree: TreeHandle): T.SelectSt
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		elements: viewSelectStatement$elements,
+		cases: viewSelectStatement$cases,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13687,7 +14733,7 @@ function viewSelectStatement(data: RecordPosition, tree: TreeHandle): T.SelectSt
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: $with$elements, [RECEIVER]: node };
+	node.$with = { cases: $with$cases, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.SelectStatement.Parsed;
 }
@@ -13696,15 +14742,7 @@ function viewCommunicationCase$communication(this: RecordHandle) {
 	return viewSlot<T.SendStatement | T.ReceiveStatement>(this, 2);
 }
 function viewCommunicationCase$statementList(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.StatementList | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementListArm | T.EmptyLabeledStatement>(this, 2);
-			}
-		],
-		false
-	);
+	return hoistRead(viewSlot<T.StatementList | undefined>(this, 3), [listElementsHop(undefined, 'items')], true);
 }
 function viewCommunicationCase$statementList$native(this: RecordHandle) {
 	return viewSlot<T.StatementList | undefined>(this, 3);
@@ -13763,34 +14801,6 @@ function viewParenthesizedExpression(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.ParenthesizedExpression.Parsed;
 }
 
-function viewCallExpression$content(this: RecordHandle) {
-	return viewSlot<T.CallExpressionArm1 | T.CallExpressionArm2>(this, 2);
-}
-function viewCallExpression(data: RecordPosition, tree: TreeHandle): T.CallExpression.Parsed {
-	const node = {
-		$type: TSKindId.CallExpression as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewCallExpression$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.CallExpression.Parsed;
-}
-
 function viewVariadicArgument$expression(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
@@ -13825,8 +14835,8 @@ function viewSpecialArgumentList$specialArgumentListGroup(this: RecordHandle) {
 function viewSpecialArgumentList$type(this: RecordHandle) {
 	return groupField(viewSlot<T.SpecialArgumentListGroup | undefined>(this, 2), 'type');
 }
-function viewSpecialArgumentList$expressions(this: RecordHandle) {
-	return groupField(viewSlot<T.SpecialArgumentListGroup | undefined>(this, 2), 'expressions');
+function viewSpecialArgumentList$sizes(this: RecordHandle) {
+	return groupField(viewSlot<T.SpecialArgumentListGroup | undefined>(this, 2), 'sizes');
 }
 function viewSpecialArgumentList$trailingComma(this: RecordHandle) {
 	return groupField(viewSlot<T.SpecialArgumentListGroup | undefined>(this, 2), 'trailingComma');
@@ -13841,7 +14851,7 @@ function viewSpecialArgumentList(data: RecordPosition, tree: TreeHandle): T.Spec
 		$_layout: data.$_layout,
 		specialArgumentListGroup: viewSpecialArgumentList$specialArgumentListGroup,
 		type: undefined as typeof viewSpecialArgumentList$type | undefined,
-		expressions: undefined as typeof viewSpecialArgumentList$expressions | undefined,
+		sizes: undefined as typeof viewSpecialArgumentList$sizes | undefined,
 		trailingComma: undefined as typeof viewSpecialArgumentList$trailingComma | undefined,
 		$with: undefined as unknown as object,
 		$has: hasSlot,
@@ -13858,13 +14868,13 @@ function viewSpecialArgumentList(data: RecordPosition, tree: TreeHandle): T.Spec
 	node.$with = {
 		specialArgumentListGroup: $with$specialArgumentListGroup,
 		type: $with$type,
-		expressions: $with$expressions,
+		sizes: $with$sizes,
 		trailingComma: $with$trailingComma,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	node.type = recordPresent(node, 2) ? viewSpecialArgumentList$type : undefined;
-	node.expressions = recordPresent(node, 2) ? viewSpecialArgumentList$expressions : undefined;
+	node.sizes = recordPresent(node, 2) ? viewSpecialArgumentList$sizes : undefined;
 	node.trailingComma = recordPresent(node, 2) ? viewSpecialArgumentList$trailingComma : undefined;
 	return node as unknown as T.SpecialArgumentList.Parsed;
 }
@@ -13939,10 +14949,10 @@ function viewArgumentList(data: RecordPosition, tree: TreeHandle): T.ArgumentLis
 	return node as unknown as T.ArgumentList.Parsed;
 }
 
-function viewSelectorExpression$operand(this: RecordHandle) {
+function viewSelectorExpression$object(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
-function viewSelectorExpression$field(this: RecordHandle) {
+function viewSelectorExpression$property(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 3);
 }
 function viewSelectorExpression(data: RecordPosition, tree: TreeHandle): T.SelectorExpression.Parsed {
@@ -13953,8 +14963,8 @@ function viewSelectorExpression(data: RecordPosition, tree: TreeHandle): T.Selec
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		operand: viewSelectorExpression$operand,
-		field: viewSelectorExpression$field,
+		object: viewSelectorExpression$object,
+		property: viewSelectorExpression$property,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13966,12 +14976,12 @@ function viewSelectorExpression(data: RecordPosition, tree: TreeHandle): T.Selec
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { operand: $with$operand, field: $with$field, [RECEIVER]: node };
+	node.$with = { object: $with$object, property: $with$property, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.SelectorExpression.Parsed;
 }
 
-function viewIndexExpression$operand(this: RecordHandle) {
+function viewIndexExpression$object(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
 function viewIndexExpression$index(this: RecordHandle) {
@@ -13985,7 +14995,7 @@ function viewIndexExpression(data: RecordPosition, tree: TreeHandle): T.IndexExp
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		operand: viewIndexExpression$operand,
+		object: viewIndexExpression$object,
 		index: viewIndexExpression$index,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -13998,58 +15008,12 @@ function viewIndexExpression(data: RecordPosition, tree: TreeHandle): T.IndexExp
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { operand: $with$operand, index: $with$index, [RECEIVER]: node };
+	node.$with = { object: $with$object, index: $with$index, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.IndexExpression.Parsed;
 }
 
-function viewSliceExpression$operand(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
-}
-function viewSliceExpression$start(this: RecordHandle) {
-	return viewSlot<T.Expression | undefined>(this, 3);
-}
-function viewSliceExpression$end(this: RecordHandle) {
-	return viewSlot<T.Expression | undefined>(this, 4);
-}
-function viewSliceExpression$capacity(this: RecordHandle) {
-	return viewSlot<T.Expression | undefined>(this, 5);
-}
-function viewSliceExpression(data: RecordPosition, tree: TreeHandle): T.SliceExpression.Parsed {
-	const node = {
-		$type: TSKindId.SliceExpression as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		operand: viewSliceExpression$operand,
-		start: viewSliceExpression$start,
-		end: viewSliceExpression$end,
-		capacity: viewSliceExpression$capacity,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = {
-		operand: $with$operand,
-		start: $with$start,
-		end: $with$end,
-		capacity: $with$capacity,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.SliceExpression.Parsed;
-}
-
-function viewTypeAssertionExpression$operand(this: RecordHandle) {
+function viewTypeAssertionExpression$expression(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
 function viewTypeAssertionExpression$type(this: RecordHandle) {
@@ -14063,7 +15027,7 @@ function viewTypeAssertionExpression(data: RecordPosition, tree: TreeHandle): T.
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		operand: viewTypeAssertionExpression$operand,
+		expression: viewTypeAssertionExpression$expression,
 		type: viewTypeAssertionExpression$type,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -14076,7 +15040,7 @@ function viewTypeAssertionExpression(data: RecordPosition, tree: TreeHandle): T.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { operand: $with$operand, type: $with$type, [RECEIVER]: node };
+	node.$with = { expression: $with$expression, type: $with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeAssertionExpression.Parsed;
 }
@@ -14098,7 +15062,7 @@ function viewTypeConversionExpression$type(this: RecordHandle) {
 		| T.ParenthesizedType
 	>(this, 2);
 }
-function viewTypeConversionExpression$operand(this: RecordHandle) {
+function viewTypeConversionExpression$expression(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 3);
 }
 function viewTypeConversionExpression$trailingComma(this: RecordHandle) {
@@ -14113,7 +15077,7 @@ function viewTypeConversionExpression(data: RecordPosition, tree: TreeHandle): T
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		type: viewTypeConversionExpression$type,
-		operand: viewTypeConversionExpression$operand,
+		expression: viewTypeConversionExpression$expression,
 		trailingComma: viewTypeConversionExpression$trailingComma,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -14126,12 +15090,12 @@ function viewTypeConversionExpression(data: RecordPosition, tree: TreeHandle): T
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: $with$type, operand: $with$operand, trailingComma: $with$trailingComma, [RECEIVER]: node };
+	node.$with = { type: $with$type, expression: $with$expression, trailingComma: $with$trailingComma, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeConversionExpression.Parsed;
 }
 
-function viewTypeInstantiationExpression$type(this: RecordHandle) {
+function viewTypeInstantiationExpression$function(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 2);
 }
 function viewTypeInstantiationExpression$types(this: RecordHandle) {
@@ -14148,7 +15112,7 @@ function viewTypeInstantiationExpression(data: RecordPosition, tree: TreeHandle)
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		type: viewTypeInstantiationExpression$type,
+		function: viewTypeInstantiationExpression$function,
 		types: viewTypeInstantiationExpression$types,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -14161,7 +15125,7 @@ function viewTypeInstantiationExpression(data: RecordPosition, tree: TreeHandle)
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: $with$type, types: $with$types, [RECEIVER]: node };
+	node.$with = { function: $with$function, types: $with$types, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeInstantiationExpression.Parsed;
 }
@@ -14281,7 +15245,7 @@ function viewLiteralValue(data: RecordPosition, tree: TreeHandle): T.LiteralValu
 }
 
 function viewLiteralElement$content(this: RecordHandle) {
-	return viewSlot<T.Expression | T.LiteralValue>(this, 2);
+	return viewSlot<T.Expression | T.ElidedLiteralValue>(this, 2);
 }
 function viewLiteralElement(data: RecordPosition, tree: TreeHandle): T.LiteralElement.Parsed {
 	const node = {
@@ -14313,7 +15277,7 @@ function viewKeyedElement$key(this: RecordHandle) {
 		viewSlot<T.LiteralElement>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression | T.LiteralValue>(this, 2);
+				return viewSlot<T.Expression | T.ElidedLiteralValue>(this, 2);
 			}
 		],
 		false
@@ -14324,7 +15288,7 @@ function viewKeyedElement$value(this: RecordHandle) {
 		viewSlot<T.LiteralElement>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression | T.LiteralValue>(this, 2);
+				return viewSlot<T.Expression | T.ElidedLiteralValue>(this, 2);
 			}
 		],
 		false
@@ -14365,22 +15329,22 @@ function viewKeyedElement(data: RecordPosition, tree: TreeHandle): T.KeyedElemen
 function viewFuncLiteral$parameters(this: RecordHandle) {
 	return hoistRead(viewSlot<T.ParameterList>(this, 2), [listElementsHop('elements', 'items')], true);
 }
-function viewFuncLiteral$returnType(this: RecordHandle) {
-	return viewSlot<T.ParameterList | T.SimpleType | undefined>(this, 3);
+function viewFuncLiteral$results(this: RecordHandle) {
+	return viewSlot<
+		| {
+				readonly $type: TSKindId.ParameterList;
+				readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
+		  }
+		| {
+				readonly $type: TSKindId.ParameterDeclaration;
+				readonly names: () => readonly [];
+				readonly type: () => T.SimpleType;
+		  }
+		| undefined
+	>(this, 3);
 }
 function viewFuncLiteral$body(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.Block>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementList | undefined>(this, 2);
-			},
-			function (this: RecordHandle) {
-				return viewSlot<T.StatementListArm | T.EmptyLabeledStatement>(this, 2);
-			}
-		],
-		false
-	);
+	return hoistRead(viewSlot<T.Block>(this, 4), [listElementsHop('statementList', 'items')], true);
 }
 function viewFuncLiteral$parameters$native(this: RecordHandle) {
 	return viewSlot<T.ParameterList>(this, 2);
@@ -14397,7 +15361,7 @@ function viewFuncLiteral(data: RecordPosition, tree: TreeHandle): T.FuncLiteral.
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		parameters: viewFuncLiteral$parameters,
-		returnType: viewFuncLiteral$returnType,
+		results: viewFuncLiteral$results,
 		body: viewFuncLiteral$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -14410,7 +15374,7 @@ function viewFuncLiteral(data: RecordPosition, tree: TreeHandle): T.FuncLiteral.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { parameters: $with$parameters, returnType: $with$returnType, body: $with$body, [RECEIVER]: node };
+	node.$with = { parameters: $with$parameters, results: $with$results, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.FuncLiteral.Parsed;
 }
@@ -14418,7 +15382,7 @@ function viewFuncLiteral(data: RecordPosition, tree: TreeHandle): T.FuncLiteral.
 function viewUnaryExpression$operator(this: RecordHandle) {
 	return childSlot(this, 2);
 }
-function viewUnaryExpression$operand(this: RecordHandle) {
+function viewUnaryExpression$argument(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 3);
 }
 function viewUnaryExpression(data: RecordPosition, tree: TreeHandle): T.UnaryExpression.Parsed {
@@ -14430,7 +15394,7 @@ function viewUnaryExpression(data: RecordPosition, tree: TreeHandle): T.UnaryExp
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		operator: viewUnaryExpression$operator,
-		operand: viewUnaryExpression$operand,
+		argument: viewUnaryExpression$argument,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -14442,7 +15406,7 @@ function viewUnaryExpression(data: RecordPosition, tree: TreeHandle): T.UnaryExp
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { operator: $with$operator, operand: $with$operand, [RECEIVER]: node };
+	node.$with = { operator: $with$operator, argument: $with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.UnaryExpression.Parsed;
 }
@@ -14483,7 +15447,7 @@ function viewBinaryExpression(data: RecordPosition, tree: TreeHandle): T.BinaryE
 	return node as unknown as T.BinaryExpression.Parsed;
 }
 
-function viewQualifiedType$package(this: RecordHandle) {
+function viewQualifiedType$qualifier(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
 function viewQualifiedType$name(this: RecordHandle) {
@@ -14497,7 +15461,7 @@ function viewQualifiedType(data: RecordPosition, tree: TreeHandle): T.QualifiedT
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		package: viewQualifiedType$package,
+		qualifier: viewQualifiedType$qualifier,
 		name: viewQualifiedType$name,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -14510,7 +15474,7 @@ function viewQualifiedType(data: RecordPosition, tree: TreeHandle): T.QualifiedT
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { package: $with$package, name: $with$name, [RECEIVER]: node };
+	node.$with = { qualifier: $with$qualifier, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedType.Parsed;
 }
@@ -14571,772 +15535,6 @@ function viewInterpretedStringLiteral(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.InterpretedStringLiteral.Parsed;
 }
 
-function viewEscapeSequenceArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewEscapeSequenceArm1(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm1.Parsed {
-	const node = {
-		$type: TSKindId.EscapeSequenceArm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewEscapeSequenceArm1$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.EscapeSequenceArm1.Parsed;
-}
-
-function viewEscapeSequenceArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewEscapeSequenceArm2(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm2.Parsed {
-	const node = {
-		$type: TSKindId.EscapeSequenceArm2 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewEscapeSequenceArm2$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.EscapeSequenceArm2.Parsed;
-}
-
-function viewEscapeSequenceArm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewEscapeSequenceArm3(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm3.Parsed {
-	const node = {
-		$type: TSKindId.EscapeSequenceArm3 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewEscapeSequenceArm3$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.EscapeSequenceArm3.Parsed;
-}
-
-function viewEscapeSequenceArm4$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewEscapeSequenceArm4(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm4.Parsed {
-	const node = {
-		$type: TSKindId.EscapeSequenceArm4 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewEscapeSequenceArm4$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.EscapeSequenceArm4.Parsed;
-}
-
-function viewEscapeSequenceArm5$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewEscapeSequenceArm5(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm5.Parsed {
-	const node = {
-		$type: TSKindId.EscapeSequenceArm5 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewEscapeSequenceArm5$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.EscapeSequenceArm5.Parsed;
-}
-
-function viewFloatLiteralArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewFloatLiteralArm1$content2(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
-}
-function viewFloatLiteralArm1(data: RecordPosition, tree: TreeHandle): T.FloatLiteralArm1.Parsed {
-	const node = {
-		$type: TSKindId.FloatLiteralArm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewFloatLiteralArm1$content,
-		content2: viewFloatLiteralArm1$content2,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, content2: $with$content2, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
-	return node as unknown as T.FloatLiteralArm1.Parsed;
-}
-
-function viewFloatLiteralArm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewFloatLiteralArm3(data: RecordPosition, tree: TreeHandle): T.FloatLiteralArm3.Parsed {
-	const node = {
-		$type: TSKindId.FloatLiteralArm3 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewFloatLiteralArm3$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.FloatLiteralArm3.Parsed;
-}
-
-function viewFloatLiteralArm4Arm1$prefix(this: RecordHandle) {
-	return viewSlot<'x' | 'X'>(this, 2);
-}
-function viewFloatLiteralArm4Arm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
-}
-function viewFloatLiteralArm4Arm1(data: RecordPosition, tree: TreeHandle): T.FloatLiteralArm4Arm1.Parsed {
-	const node = {
-		$type: TSKindId.FloatLiteralArm4Arm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		prefix: viewFloatLiteralArm4Arm1$prefix,
-		content: viewFloatLiteralArm4Arm1$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { prefix: $with$prefix, content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
-	return node as unknown as T.FloatLiteralArm4Arm1.Parsed;
-}
-
-function viewFloatLiteralArm4Arm2$prefix(this: RecordHandle) {
-	return viewSlot<'x' | 'X'>(this, 2);
-}
-function viewFloatLiteralArm4Arm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
-}
-function viewFloatLiteralArm4Arm2(data: RecordPosition, tree: TreeHandle): T.FloatLiteralArm4Arm2.Parsed {
-	const node = {
-		$type: TSKindId.FloatLiteralArm4Arm2 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		prefix: viewFloatLiteralArm4Arm2$prefix,
-		content: viewFloatLiteralArm4Arm2$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { prefix: $with$prefix, content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
-	return node as unknown as T.FloatLiteralArm4Arm2.Parsed;
-}
-
-function viewFloatLiteralArm4Arm3$prefix(this: RecordHandle) {
-	return viewSlot<'x' | 'X'>(this, 2);
-}
-function viewFloatLiteralArm4Arm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3);
-}
-function viewFloatLiteralArm4Arm3(data: RecordPosition, tree: TreeHandle): T.FloatLiteralArm4Arm3.Parsed {
-	const node = {
-		$type: TSKindId.FloatLiteralArm4Arm3 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		prefix: viewFloatLiteralArm4Arm3$prefix,
-		content: viewFloatLiteralArm4Arm3$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { prefix: $with$prefix, content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4);
-	return node as unknown as T.FloatLiteralArm4Arm3.Parsed;
-}
-
-function viewImaginaryLiteralArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm1(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm1.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm1$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm1.Parsed;
-}
-
-function viewImaginaryLiteralArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm2(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm2.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm2 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm2$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm2.Parsed;
-}
-
-function viewImaginaryLiteralArm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm3(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm3.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm3 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm3$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm3.Parsed;
-}
-
-function viewImaginaryLiteralArm4$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm4(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm4.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm4 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm4$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm4.Parsed;
-}
-
-function viewImaginaryLiteralArm5$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm5(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm5.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm5 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm5$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm5.Parsed;
-}
-
-function viewImaginaryLiteralArm6$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm6(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm6.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm6 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm6$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm6.Parsed;
-}
-
-function viewImaginaryLiteralArm7$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm7(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm7.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm7 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm7$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm7.Parsed;
-}
-
-function viewImaginaryLiteralArm8$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm8(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm8.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm8 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm8$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm8.Parsed;
-}
-
-function viewImaginaryLiteralArm9Arm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm9Arm1(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm9Arm1.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm9Arm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm9Arm1$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm9Arm1.Parsed;
-}
-
-function viewImaginaryLiteralArm9Arm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm9Arm2(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm9Arm2.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm9Arm2 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm9Arm2$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm9Arm2.Parsed;
-}
-
-function viewImaginaryLiteralArm9Arm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewImaginaryLiteralArm9Arm3(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralArm9Arm3.Parsed {
-	const node = {
-		$type: TSKindId.ImaginaryLiteralArm9Arm3 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewImaginaryLiteralArm9Arm3$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.ImaginaryLiteralArm9Arm3.Parsed;
-}
-
-function viewCommentArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewCommentArm1(data: RecordPosition, tree: TreeHandle): T.CommentArm1.Parsed {
-	const node = {
-		$type: TSKindId.CommentArm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewCommentArm1$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.CommentArm1.Parsed;
-}
-
-function viewCommentArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewCommentArm2(data: RecordPosition, tree: TreeHandle): T.CommentArm2.Parsed {
-	const node = {
-		$type: TSKindId.CommentArm2 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewCommentArm2$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.CommentArm2.Parsed;
-}
-
-function viewSourceFileArm1$statement(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 2);
-}
-function viewSourceFileArm1$terminator(this: RecordHandle) {
-	return viewSlot<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(this, 3);
-}
-function viewSourceFileArm1(data: RecordPosition, tree: TreeHandle): T.SourceFileArm1.Parsed {
-	const node = {
-		$type: TSKindId.SourceFileArm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		statement: viewSourceFileArm1$statement,
-		terminator: viewSourceFileArm1$terminator,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { statement: $with$statement, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.SourceFileArm1.Parsed;
-}
-
-function viewSourceFileArm2$topLevelDeclaration(this: RecordHandle) {
-	return viewSlot<T.PackageClause | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>(this, 2);
-}
-function viewSourceFileArm2$terminator(this: RecordHandle) {
-	return viewSlot<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(this, 3);
-}
-function viewSourceFileArm2(data: RecordPosition, tree: TreeHandle): T.SourceFileArm2.Parsed {
-	const node = {
-		$type: TSKindId.SourceFileArm2 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		topLevelDeclaration: viewSourceFileArm2$topLevelDeclaration,
-		terminator: viewSourceFileArm2$terminator,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { topLevelDeclaration: $with$topLevelDeclaration, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.SourceFileArm2.Parsed;
-}
-
 function viewImportSpecs$items(this: RecordHandle) {
 	return viewSlots<T.ImportSpec>(this, 2, true);
 }
@@ -15386,6 +15584,7 @@ function viewImportSpecs(data: RecordPosition, tree: TreeHandle): T.ImportSpecs.
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
 		separator: listSeparator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -15400,9 +15599,10 @@ function viewImportSpecs(data: RecordPosition, tree: TreeHandle): T.ImportSpecs.
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: $with$items, separator: $with$separator, [RECEIVER]: node };
+	node.$with = { items: $with$items, separator: $with$separator, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
 	holdReadItems(node, viewImportSpecs$listRead);
 	return node as unknown as T.ImportSpecs.Parsed;
 }
@@ -15539,72 +15739,18 @@ function viewParameterListElements(data: RecordPosition, tree: TreeHandle): T.Pa
 	return node as unknown as T.ParameterListElements.Parsed;
 }
 
-function viewTypeDeclarationElements$items(this: RecordHandle) {
-	return viewSlots<T.TypeSpec | T.TypeAlias>(this, 2, true);
-}
-function viewTypeDeclarationElements$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'items'), undefined);
-}
-function viewTypeDeclarationElements(data: RecordPosition, tree: TreeHandle): T.TypeDeclarationElements.Parsed {
-	const node = {
-		$type: TSKindId.TypeDeclarationElements as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		items: viewTypeDeclarationElements$items,
-		length: 0,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		separator: listSeparator,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { items: $with$items, separator: $with$separator, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.length = recordLength(node, 2, true);
-	holdReadItems(node, viewTypeDeclarationElements$listRead);
-	return node as unknown as T.TypeDeclarationElements.Parsed;
-}
-
 function viewTypeElems$items(this: RecordHandle) {
+	return hoistRead(
+		viewSlots<T.TypeElem>(this, 2, true),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.TypeElemUnion | T.Type>(this, 2);
+			}
+		],
+		true
+	);
+}
+function viewTypeElems$items$native(this: RecordHandle) {
 	return viewSlots<T.TypeElem>(this, 2, true);
 }
 function viewTypeElems$listRead(this: object): readonly unknown[] {
@@ -15714,6 +15860,7 @@ function viewFieldDeclarations(data: RecordPosition, tree: TreeHandle): T.FieldD
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
 		separator: listSeparator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -15728,9 +15875,10 @@ function viewFieldDeclarations(data: RecordPosition, tree: TreeHandle): T.FieldD
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: $with$items, separator: $with$separator, [RECEIVER]: node };
+	node.$with = { items: $with$items, separator: $with$separator, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
 	holdReadItems(node, viewFieldDeclarations$listRead);
 	return node as unknown as T.FieldDeclarations.Parsed;
 }
@@ -15779,6 +15927,7 @@ function viewInterfaceElems(data: RecordPosition, tree: TreeHandle): T.Interface
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
 		separator: listSeparator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -15793,166 +15942,12 @@ function viewInterfaceElems(data: RecordPosition, tree: TreeHandle): T.Interface
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: $with$items, separator: $with$separator, [RECEIVER]: node };
+	node.$with = { items: $with$items, separator: $with$separator, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
 	holdReadItems(node, viewInterfaceElems$listRead);
 	return node as unknown as T.InterfaceElems.Parsed;
-}
-
-function viewStatements$items(this: RecordHandle) {
-	return viewSlots<T.Statement>(this, 2, true);
-}
-function viewStatements$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'items'), undefined);
-}
-function viewStatements(data: RecordPosition, tree: TreeHandle): T.Statements.Parsed {
-	const node = {
-		$type: TSKindId.Statements as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		items: viewStatements$items,
-		length: 0,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		separator: listSeparator,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { items: $with$items, separator: $with$separator, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.length = recordLength(node, 2, true);
-	holdReadItems(node, viewStatements$listRead);
-	return node as unknown as T.Statements.Parsed;
-}
-
-function viewCallExpressionArm1$function(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2);
-}
-function viewCallExpressionArm1$arguments(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.SpecialArgumentList>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.SpecialArgumentListGroup | undefined>(this, 2);
-			}
-		],
-		false
-	);
-}
-function viewCallExpressionArm1$arguments$native(this: RecordHandle) {
-	return viewSlot<T.SpecialArgumentList>(this, 3);
-}
-function viewCallExpressionArm1(data: RecordPosition, tree: TreeHandle): T.CallExpressionArm1.Parsed {
-	const node = {
-		$type: TSKindId.CallExpressionArm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		function: viewCallExpressionArm1$function,
-		arguments: viewCallExpressionArm1$arguments,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { function: $with$function, arguments: $with$arguments, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.CallExpressionArm1.Parsed;
-}
-
-function viewCallExpressionArm2$function(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2);
-}
-function viewCallExpressionArm2$typeArguments(this: RecordHandle) {
-	return hoistRead(viewSlot<T.TypeArguments | undefined>(this, 3), [listElementsHop('typeElems', 'items')], true);
-}
-function viewCallExpressionArm2$arguments(this: RecordHandle) {
-	return hoistRead(viewSlot<T.ArgumentList>(this, 4), [listElementsHop('elements', 'items')], true);
-}
-function viewCallExpressionArm2$typeArguments$native(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3);
-}
-function viewCallExpressionArm2$arguments$native(this: RecordHandle) {
-	return viewSlot<T.ArgumentList>(this, 4);
-}
-function viewCallExpressionArm2(data: RecordPosition, tree: TreeHandle): T.CallExpressionArm2.Parsed {
-	const node = {
-		$type: TSKindId.CallExpressionArm2 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		function: viewCallExpressionArm2$function,
-		typeArguments: viewCallExpressionArm2$typeArguments,
-		arguments: viewCallExpressionArm2$arguments,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = {
-		function: $with$function,
-		typeArguments: $with$typeArguments,
-		arguments: $with$arguments,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.CallExpressionArm2.Parsed;
 }
 
 function viewArgumentListElements$items(this: RecordHandle) {
@@ -16153,25 +16148,26 @@ function viewLiteralValueElements(data: RecordPosition, tree: TreeHandle): T.Lit
 	return node as unknown as T.LiteralValueElements.Parsed;
 }
 
-function viewImportSpecListGroup$importSpecs(this: RecordHandle) {
-	return hoistRead(viewSlot<T.ImportSpecs>(this, 2), [listElementsHop(undefined, 'items')], true);
+function viewSpecialArgumentListGroup$type(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 2);
 }
-function viewImportSpecListGroup$importSpecListArm(this: RecordHandle) {
-	return viewSlot<T.ImportSpecListArm | undefined>(this, 3);
+function viewSpecialArgumentListGroup$sizes(this: RecordHandle) {
+	return viewSlots<T.Expression>(this, 3, true);
 }
-function viewImportSpecListGroup$importSpecs$native(this: RecordHandle) {
-	return viewSlot<T.ImportSpecs>(this, 2);
+function viewSpecialArgumentListGroup$trailingComma(this: RecordHandle) {
+	return blankArmRead(childSlot(this, 4));
 }
-function viewImportSpecListGroup(data: RecordPosition, tree: TreeHandle): T.ImportSpecListGroup.Parsed {
+function viewSpecialArgumentListGroup(data: RecordPosition, tree: TreeHandle): T.SpecialArgumentListGroup.Parsed {
 	const node = {
-		$type: TSKindId.ImportSpecListGroup as const,
+		$type: TSKindId.SpecialArgumentListGroup as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		importSpecs: viewImportSpecListGroup$importSpecs,
-		importSpecListArm: viewImportSpecListGroup$importSpecListArm,
+		type: viewSpecialArgumentListGroup$type,
+		sizes: viewSpecialArgumentListGroup$sizes,
+		trailingComma: viewSpecialArgumentListGroup$trailingComma,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16183,26 +16179,32 @@ function viewImportSpecListGroup(data: RecordPosition, tree: TreeHandle): T.Impo
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { importSpecs: $with$importSpecs, importSpecListArm: $with$importSpecListArm, [RECEIVER]: node };
+	node.$with = { type: $with$type, sizes: $with$sizes, trailingComma: $with$trailingComma, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ImportSpecListGroup.Parsed;
+	return node as unknown as T.SpecialArgumentListGroup.Parsed;
 }
 
-function viewConstDeclarationArm$constSpecs(this: RecordHandle) {
-	return viewSlots<T.ConstSpec>(this, 2, true);
+function viewConstSpecList$constSpecs(this: RecordHandle) {
+	return hoistRead(viewSlot<T.ConstSpecs | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
-function viewConstDeclarationArm$listRead(this: object): readonly unknown[] {
-	return listItems(ownerElements(this, 'constSpecs'), undefined);
+function viewConstSpecList$constSpecs$native(this: RecordHandle) {
+	return viewSlot<T.ConstSpecs | undefined>(this, 2);
 }
-function viewConstDeclarationArm(data: RecordPosition, tree: TreeHandle): T.ConstDeclarationArm.Parsed {
+function viewConstSpecList$listRead(this: { readonly constSpecs: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.constSpecs(), 'items'), undefined);
+}
+function viewConstSpecList$separator(this: { readonly constSpecs: () => unknown }): unknown {
+	return (this.constSpecs() as { readonly separator?: () => unknown } | null | undefined)?.separator?.();
+}
+function viewConstSpecList(data: RecordPosition, tree: TreeHandle): T.ConstSpecList.Parsed {
 	const node = {
-		$type: TSKindId.ConstDeclarationArm as const,
+		$type: TSKindId.ConstSpecList as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
-		constSpecs: viewConstDeclarationArm$constSpecs,
+		constSpecs: viewConstSpecList$constSpecs,
 		length: 0,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
@@ -16232,6 +16234,75 @@ function viewConstDeclarationArm(data: RecordPosition, tree: TreeHandle): T.Cons
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: viewConstSpecList$separator,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { constSpecs: $with$constSpecs, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewConstSpecList$listRead);
+	return node as unknown as T.ConstSpecList.Parsed;
+}
+
+function viewConstSpecs$items(this: RecordHandle) {
+	return viewSlots<T.ConstSpec>(this, 2, true);
+}
+function viewConstSpecs$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+function viewConstSpecs(data: RecordPosition, tree: TreeHandle): T.ConstSpecs.Parsed {
+	const node = {
+		$type: TSKindId.ConstSpecs as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewConstSpecs$items,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
 		separator: listSeparator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -16246,17 +16317,234 @@ function viewConstDeclarationArm(data: RecordPosition, tree: TreeHandle): T.Cons
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { constSpecs: $with$constSpecs, separator: $with$separator, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	node.$with = { items: $with$items, separator: $with$separator, delimiter: $with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
-	holdReadItems(node, viewConstDeclarationArm$listRead);
-	return node as unknown as T.ConstDeclarationArm.Parsed;
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewConstSpecs$listRead);
+	return node as unknown as T.ConstSpecs.Parsed;
 }
 
-function viewConstSpecGroup$type(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 2);
+function viewVarSpecs$items(this: RecordHandle) {
+	return viewSlots<T.VarSpec>(this, 2, true);
 }
-function viewConstSpecGroup$value(this: RecordHandle) {
+function viewVarSpecs$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+function viewVarSpecs(data: RecordPosition, tree: TreeHandle): T.VarSpecs.Parsed {
+	const node = {
+		$type: TSKindId.VarSpecs as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewVarSpecs$items,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: listSeparator,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { items: $with$items, separator: $with$separator, delimiter: $with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewVarSpecs$listRead);
+	return node as unknown as T.VarSpecs.Parsed;
+}
+
+function viewTypeSpecList$typeSpecs(this: RecordHandle) {
+	return hoistRead(viewSlot<T.TypeSpecs | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
+}
+function viewTypeSpecList$typeSpecs$native(this: RecordHandle) {
+	return viewSlot<T.TypeSpecs | undefined>(this, 2);
+}
+function viewTypeSpecList$listRead(this: { readonly typeSpecs: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.typeSpecs(), 'items'), undefined);
+}
+function viewTypeSpecList$separator(this: { readonly typeSpecs: () => unknown }): unknown {
+	return (this.typeSpecs() as { readonly separator?: () => unknown } | null | undefined)?.separator?.();
+}
+function viewTypeSpecList(data: RecordPosition, tree: TreeHandle): T.TypeSpecList.Parsed {
+	const node = {
+		$type: TSKindId.TypeSpecList as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: (data as Partial<RecordHandle>).$cache,
+		$_layout: data.$_layout,
+		typeSpecs: viewTypeSpecList$typeSpecs,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: viewTypeSpecList$separator,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { typeSpecs: $with$typeSpecs, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewTypeSpecList$listRead);
+	return node as unknown as T.TypeSpecList.Parsed;
+}
+
+function viewTypeSpecs$items(this: RecordHandle) {
+	return viewSlots<T.TypeSpec | T.TypeAlias>(this, 2, true);
+}
+function viewTypeSpecs$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+function viewTypeSpecs(data: RecordPosition, tree: TreeHandle): T.TypeSpecs.Parsed {
+	const node = {
+		$type: TSKindId.TypeSpecs as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewTypeSpecs$items,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: listSeparator,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { items: $with$items, separator: $with$separator, delimiter: $with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewTypeSpecs$listRead);
+	return node as unknown as T.TypeSpecs.Parsed;
+}
+
+function viewAssignmentStatementPlain$left(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ExpressionList>(this, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Expression>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewAssignmentStatementPlain$right(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ExpressionList>(this, 3),
 		[
@@ -16267,19 +16555,22 @@ function viewConstSpecGroup$value(this: RecordHandle) {
 		true
 	);
 }
-function viewConstSpecGroup$value$native(this: RecordHandle) {
+function viewAssignmentStatementPlain$left$native(this: RecordHandle) {
+	return viewSlot<T.ExpressionList>(this, 2);
+}
+function viewAssignmentStatementPlain$right$native(this: RecordHandle) {
 	return viewSlot<T.ExpressionList>(this, 3);
 }
-function viewConstSpecGroup(data: RecordPosition, tree: TreeHandle): T.ConstSpecGroup.Parsed {
+function viewAssignmentStatementPlain(data: RecordPosition, tree: TreeHandle): T.AssignmentStatementPlain.Parsed {
 	const node = {
-		$type: TSKindId.ConstSpecGroup as const,
+		$type: TSKindId.AssignmentStatementPlain as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		type: viewConstSpecGroup$type,
-		value: viewConstSpecGroup$value,
+		left: viewAssignmentStatementPlain$left,
+		right: viewAssignmentStatementPlain$right,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16291,17 +16582,328 @@ function viewConstSpecGroup(data: RecordPosition, tree: TreeHandle): T.ConstSpec
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: $with$type, value: $with$value, [RECEIVER]: node };
+	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ConstSpecGroup.Parsed;
+	return node as unknown as T.AssignmentStatementPlain.Parsed;
 }
 
-function viewVarSpecArm$type(this: RecordHandle) {
+function viewAssignmentStatementCompound$left(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2);
+}
+function viewAssignmentStatementCompound$operator(this: RecordHandle) {
+	return childSlot(this, 3);
+}
+function viewAssignmentStatementCompound$right(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 4);
+}
+function viewAssignmentStatementCompound(data: RecordPosition, tree: TreeHandle): T.AssignmentStatementCompound.Parsed {
+	const node = {
+		$type: TSKindId.AssignmentStatementCompound as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		left: viewAssignmentStatementCompound$left,
+		operator: viewAssignmentStatementCompound$operator,
+		right: viewAssignmentStatementCompound$right,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { left: $with$left, operator: $with$operator, right: $with$right, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.AssignmentStatementCompound.Parsed;
+}
+
+function viewCallExpressionAllocation$callee(this: RecordHandle) {
+	return viewSlot<T.Identifier>(this, 2);
+}
+function viewCallExpressionAllocation$arguments(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.SpecialArgumentList>(this, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.SpecialArgumentListGroup | undefined>(this, 2);
+			}
+		],
+		false
+	);
+}
+function viewCallExpressionAllocation$arguments$native(this: RecordHandle) {
+	return viewSlot<T.SpecialArgumentList>(this, 3);
+}
+function viewCallExpressionAllocation(data: RecordPosition, tree: TreeHandle): T.CallExpressionAllocation.Parsed {
+	const node = {
+		$type: TSKindId.CallExpressionAllocation as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		callee: viewCallExpressionAllocation$callee,
+		arguments: viewCallExpressionAllocation$arguments,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { callee: $with$callee, arguments: $with$arguments, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.CallExpressionAllocation.Parsed;
+}
+
+function viewCallExpressionCall$callee(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2);
+}
+function viewCallExpressionCall$typeArguments(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.TypeArguments | undefined>(this, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.TypeElems>(this, 2);
+			},
+			function (this: RecordHandle) {
+				return viewSlots<T.TypeElem>(this, 2, true);
+			},
+			function (this: RecordHandle) {
+				return viewSlot<T.TypeElemUnion | T.Type>(this, 2);
+			}
+		],
+		true
+	);
+}
+function viewCallExpressionCall$arguments(this: RecordHandle) {
+	return hoistRead(viewSlot<T.ArgumentList>(this, 4), [listElementsHop('elements', 'items')], true);
+}
+function viewCallExpressionCall$typeArguments$native(this: RecordHandle) {
+	return viewSlot<T.TypeArguments | undefined>(this, 3);
+}
+function viewCallExpressionCall$arguments$native(this: RecordHandle) {
+	return viewSlot<T.ArgumentList>(this, 4);
+}
+function viewCallExpressionCall(data: RecordPosition, tree: TreeHandle): T.CallExpressionCall.Parsed {
+	const node = {
+		$type: TSKindId.CallExpressionCall as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		callee: viewCallExpressionCall$callee,
+		typeArguments: viewCallExpressionCall$typeArguments,
+		arguments: viewCallExpressionCall$arguments,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = {
+		callee: $with$callee,
+		typeArguments: $with$typeArguments,
+		arguments: $with$arguments,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.CallExpressionCall.Parsed;
+}
+
+function viewChannelTypeBidirectional$element(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 2);
 }
-function viewVarSpecArm$value(this: RecordHandle) {
+function viewChannelTypeBidirectional(data: RecordPosition, tree: TreeHandle): T.ChannelTypeBidirectional.Parsed {
+	const node = {
+		$type: TSKindId.ChannelTypeBidirectional as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		element: viewChannelTypeBidirectional$element,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { element: $with$element, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ChannelTypeBidirectional.Parsed;
+}
+
+function viewChannelTypeSendOnly$element(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 2);
+}
+function viewChannelTypeSendOnly(data: RecordPosition, tree: TreeHandle): T.ChannelTypeSendOnly.Parsed {
+	const node = {
+		$type: TSKindId.ChannelTypeSendOnly as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		element: viewChannelTypeSendOnly$element,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { element: $with$element, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ChannelTypeSendOnly.Parsed;
+}
+
+function viewChannelTypeReceiveOnly$element(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 2);
+}
+function viewChannelTypeReceiveOnly(data: RecordPosition, tree: TreeHandle): T.ChannelTypeReceiveOnly.Parsed {
+	const node = {
+		$type: TSKindId.ChannelTypeReceiveOnly as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		element: viewChannelTypeReceiveOnly$element,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { element: $with$element, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ChannelTypeReceiveOnly.Parsed;
+}
+
+function viewCommentLine$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewCommentLine(data: RecordPosition, tree: TreeHandle): T.CommentLine.Parsed {
+	const node = {
+		$type: TSKindId.CommentLine as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewCommentLine$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.CommentLine.Parsed;
+}
+
+function viewCommentBlock$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewCommentBlock(data: RecordPosition, tree: TreeHandle): T.CommentBlock.Parsed {
+	const node = {
+		$type: TSKindId.CommentBlock as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewCommentBlock$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.CommentBlock.Parsed;
+}
+
+function viewConstSpecImplicit$names(this: RecordHandle) {
+	return viewSlots<T.Identifier>(this, 2, true);
+}
+function viewConstSpecImplicit(data: RecordPosition, tree: TreeHandle): T.ConstSpecImplicit.Parsed {
+	const node = {
+		$type: TSKindId.ConstSpecImplicit as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		names: viewConstSpecImplicit$names,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { names: $with$names, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ConstSpecImplicit.Parsed;
+}
+
+function viewConstSpecExplicit$names(this: RecordHandle) {
+	return viewSlots<T.Identifier>(this, 2, true);
+}
+function viewConstSpecExplicit$type(this: RecordHandle) {
+	return viewSlot<T.Type | undefined>(this, 3);
+}
+function viewConstSpecExplicit$value(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ExpressionList | undefined>(this, 3),
+		viewSlot<T.ExpressionList>(this, 4),
 		[
 			function (this: RecordHandle) {
 				return viewSlots<T.Expression>(this, 2, true);
@@ -16310,19 +16912,20 @@ function viewVarSpecArm$value(this: RecordHandle) {
 		true
 	);
 }
-function viewVarSpecArm$value$native(this: RecordHandle) {
-	return viewSlot<T.ExpressionList | undefined>(this, 3);
+function viewConstSpecExplicit$value$native(this: RecordHandle) {
+	return viewSlot<T.ExpressionList>(this, 4);
 }
-function viewVarSpecArm(data: RecordPosition, tree: TreeHandle): T.VarSpecArm.Parsed {
+function viewConstSpecExplicit(data: RecordPosition, tree: TreeHandle): T.ConstSpecExplicit.Parsed {
 	const node = {
-		$type: TSKindId.VarSpecArm as const,
+		$type: TSKindId.ConstSpecExplicit as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		type: viewVarSpecArm$type,
-		value: viewVarSpecArm$value,
+		names: viewConstSpecExplicit$names,
+		type: viewConstSpecExplicit$type,
+		value: viewConstSpecExplicit$value,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16334,30 +16937,24 @@ function viewVarSpecArm(data: RecordPosition, tree: TreeHandle): T.VarSpecArm.Pa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: $with$type, value: $with$value, [RECEIVER]: node };
+	node.$with = { names: $with$names, type: $with$type, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.VarSpecArm.Parsed;
+	return node as unknown as T.ConstSpecExplicit.Parsed;
 }
 
-function viewTypeDeclarationGroup$elements(this: RecordHandle) {
-	return hoistRead(viewSlot<T.TypeDeclarationElements>(this, 2), [listElementsHop(undefined, 'items')], true);
+function viewEscapeSequenceSimple$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
 }
-function viewTypeDeclarationGroup$importSpecListArm(this: RecordHandle) {
-	return viewSlot<T.ImportSpecListArm | undefined>(this, 3);
-}
-function viewTypeDeclarationGroup$elements$native(this: RecordHandle) {
-	return viewSlot<T.TypeDeclarationElements>(this, 2);
-}
-function viewTypeDeclarationGroup(data: RecordPosition, tree: TreeHandle): T.TypeDeclarationGroup.Parsed {
+function viewEscapeSequenceSimple(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceSimple.Parsed {
 	const node = {
-		$type: TSKindId.TypeDeclarationGroup as const,
+		$type: TSKindId.EscapeSequenceSimple as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		elements: viewTypeDeclarationGroup$elements,
-		importSpecListArm: viewTypeDeclarationGroup$importSpecListArm,
+		$verbatim: undefined as string | undefined,
+		content: viewEscapeSequenceSimple$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16369,31 +16966,272 @@ function viewTypeDeclarationGroup(data: RecordPosition, tree: TreeHandle): T.Typ
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: $with$elements, importSpecListArm: $with$importSpecListArm, [RECEIVER]: node };
+	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.TypeDeclarationGroup.Parsed;
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.EscapeSequenceSimple.Parsed;
 }
 
-function viewTypeDeclarationArm$typeDeclarationGroup(this: RecordHandle) {
-	return viewSlot<T.TypeDeclarationGroup | undefined>(this, 2);
+function viewEscapeSequenceOctal$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
 }
-function viewTypeDeclarationArm$elements(this: RecordHandle) {
-	return groupField(viewSlot<T.TypeDeclarationGroup | undefined>(this, 2), 'elements');
-}
-function viewTypeDeclarationArm$importSpecListArm(this: RecordHandle) {
-	return groupField(viewSlot<T.TypeDeclarationGroup | undefined>(this, 2), 'importSpecListArm');
-}
-function viewTypeDeclarationArm(data: RecordPosition, tree: TreeHandle): T.TypeDeclarationArm.Parsed {
+function viewEscapeSequenceOctal(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceOctal.Parsed {
 	const node = {
-		$type: TSKindId.TypeDeclarationArm as const,
+		$type: TSKindId.EscapeSequenceOctal as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		typeDeclarationGroup: viewTypeDeclarationArm$typeDeclarationGroup,
-		elements: undefined as typeof viewTypeDeclarationArm$elements | undefined,
-		importSpecListArm: undefined as typeof viewTypeDeclarationArm$importSpecListArm | undefined,
+		$verbatim: undefined as string | undefined,
+		content: viewEscapeSequenceOctal$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.EscapeSequenceOctal.Parsed;
+}
+
+function viewEscapeSequenceHex$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewEscapeSequenceHex(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceHex.Parsed {
+	const node = {
+		$type: TSKindId.EscapeSequenceHex as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewEscapeSequenceHex$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.EscapeSequenceHex.Parsed;
+}
+
+function viewEscapeSequenceUnicodeFixed$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewEscapeSequenceUnicodeFixed(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceUnicodeFixed.Parsed {
+	const node = {
+		$type: TSKindId.EscapeSequenceUnicodeFixed as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewEscapeSequenceUnicodeFixed$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.EscapeSequenceUnicodeFixed.Parsed;
+}
+
+function viewEscapeSequenceUnicodeWide$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewEscapeSequenceUnicodeWide(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceUnicodeWide.Parsed {
+	const node = {
+		$type: TSKindId.EscapeSequenceUnicodeWide as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewEscapeSequenceUnicodeWide$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.EscapeSequenceUnicodeWide.Parsed;
+}
+
+function viewFieldDeclarationNamed$names(this: RecordHandle) {
+	return viewSlots<T.Identifier>(this, 2, true);
+}
+function viewFieldDeclarationNamed$type(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 3);
+}
+function viewFieldDeclarationNamed$tag(this: RecordHandle) {
+	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral | undefined>(this, 4);
+}
+function viewFieldDeclarationNamed(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationNamed.Parsed {
+	const node = {
+		$type: TSKindId.FieldDeclarationNamed as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		names: viewFieldDeclarationNamed$names,
+		type: viewFieldDeclarationNamed$type,
+		tag: viewFieldDeclarationNamed$tag,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { names: $with$names, type: $with$type, tag: $with$tag, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.FieldDeclarationNamed.Parsed;
+}
+
+function viewFieldDeclarationEmbedded$type(this: RecordHandle) {
+	return viewSlot<
+		| {
+				readonly $type: TSKindId.PointerType;
+				readonly type: () =>
+					| T.Identifier
+					| T.QualifiedType
+					| T.GenericType
+					| TSKindId.BoolKeyword
+					| TSKindId.StringKeyword
+					| TSKindId.IntKeyword
+					| TSKindId.Int8Keyword
+					| TSKindId.Int16Keyword
+					| TSKindId.Int32Keyword
+					| TSKindId.Int64Keyword
+					| TSKindId.UintKeyword
+					| TSKindId.Uint8Keyword
+					| TSKindId.Uint16Keyword
+					| TSKindId.Uint32Keyword
+					| TSKindId.Uint64Keyword
+					| TSKindId.UintptrKeyword
+					| TSKindId.Float32Keyword
+					| TSKindId.Float64Keyword
+					| TSKindId.RuneKeyword;
+		  }
+		| T.Identifier
+		| T.QualifiedType
+		| T.GenericType
+		| TSKindId.BoolKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.Int8Keyword
+		| TSKindId.Int16Keyword
+		| TSKindId.Int32Keyword
+		| TSKindId.Int64Keyword
+		| TSKindId.UintKeyword
+		| TSKindId.Uint8Keyword
+		| TSKindId.Uint16Keyword
+		| TSKindId.Uint32Keyword
+		| TSKindId.Uint64Keyword
+		| TSKindId.UintptrKeyword
+		| TSKindId.Float32Keyword
+		| TSKindId.Float64Keyword
+		| TSKindId.RuneKeyword
+	>(this, 2);
+}
+function viewFieldDeclarationEmbedded$tag(this: RecordHandle) {
+	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral | undefined>(this, 3);
+}
+function viewFieldDeclarationEmbedded(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationEmbedded.Parsed {
+	const node = {
+		$type: TSKindId.FieldDeclarationEmbedded as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		type: viewFieldDeclarationEmbedded$type,
+		tag: viewFieldDeclarationEmbedded$tag,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { type: $with$type, tag: $with$tag, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.FieldDeclarationEmbedded.Parsed;
+}
+
+function viewFloatLiteralPoint$integer(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewFloatLiteralPoint$fraction(this: RecordHandle) {
+	return viewSlot<string | undefined>(this, 3);
+}
+function viewFloatLiteralPoint$marker(this: RecordHandle) {
+	return viewSlot<'e' | 'E' | undefined>(this, 4);
+}
+function viewFloatLiteralPoint$exponentSign(this: RecordHandle) {
+	return viewSlot<'-' | '+' | undefined>(this, 5);
+}
+function viewFloatLiteralPoint$exponent(this: RecordHandle) {
+	return viewSlot<string | undefined>(this, 6);
+}
+function viewFloatLiteralPoint(data: RecordPosition, tree: TreeHandle): T.FloatLiteralPoint.Parsed {
+	const node = {
+		$type: TSKindId.FloatLiteralPoint as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		integer: viewFloatLiteralPoint$integer,
+		fraction: viewFloatLiteralPoint$fraction,
+		marker: viewFloatLiteralPoint$marker,
+		exponentSign: viewFloatLiteralPoint$exponentSign,
+		exponent: viewFloatLiteralPoint$exponent,
 		$with: undefined as unknown as object,
 		$has: hasSlot,
 		$render: handleRender,
@@ -16407,36 +17245,92 @@ function viewTypeDeclarationArm(data: RecordPosition, tree: TreeHandle): T.TypeD
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		typeDeclarationGroup: $with$typeDeclarationGroup,
-		elements: $with$elements,
-		importSpecListArm: $with$importSpecListArm,
+		integer: $with$integer,
+		fraction: $with$fraction,
+		marker: $with$marker,
+		exponentSign: $with$exponentSign,
+		exponent: $with$exponent,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	node.elements = recordPresent(node, 2) ? viewTypeDeclarationArm$elements : undefined;
-	node.importSpecListArm = recordPresent(node, 2) ? viewTypeDeclarationArm$importSpecListArm : undefined;
-	return node as unknown as T.TypeDeclarationArm.Parsed;
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 7);
+	return node as unknown as T.FloatLiteralPoint.Parsed;
 }
 
-function viewFieldDeclarationListGroup$fieldDeclarations(this: RecordHandle) {
-	return hoistRead(viewSlot<T.FieldDeclarations>(this, 2), [listElementsHop(undefined, 'items')], true);
+function viewFloatLiteralLeadingPoint$fraction(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
 }
-function viewFieldDeclarationListGroup$importSpecListArm(this: RecordHandle) {
-	return viewSlot<T.ImportSpecListArm | undefined>(this, 3);
+function viewFloatLiteralLeadingPoint$marker(this: RecordHandle) {
+	return viewSlot<'e' | 'E' | undefined>(this, 3);
 }
-function viewFieldDeclarationListGroup$fieldDeclarations$native(this: RecordHandle) {
-	return viewSlot<T.FieldDeclarations>(this, 2);
+function viewFloatLiteralLeadingPoint$exponentSign(this: RecordHandle) {
+	return viewSlot<'-' | '+' | undefined>(this, 4);
 }
-function viewFieldDeclarationListGroup(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationListGroup.Parsed {
+function viewFloatLiteralLeadingPoint$exponent(this: RecordHandle) {
+	return viewSlot<string | undefined>(this, 5);
+}
+function viewFloatLiteralLeadingPoint(data: RecordPosition, tree: TreeHandle): T.FloatLiteralLeadingPoint.Parsed {
 	const node = {
-		$type: TSKindId.FieldDeclarationListGroup as const,
+		$type: TSKindId.FloatLiteralLeadingPoint as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		fieldDeclarations: viewFieldDeclarationListGroup$fieldDeclarations,
-		importSpecListArm: viewFieldDeclarationListGroup$importSpecListArm,
+		$verbatim: undefined as string | undefined,
+		fraction: viewFloatLiteralLeadingPoint$fraction,
+		marker: viewFloatLiteralLeadingPoint$marker,
+		exponentSign: viewFloatLiteralLeadingPoint$exponentSign,
+		exponent: viewFloatLiteralLeadingPoint$exponent,
+		$with: undefined as unknown as object,
+		$has: hasSlot,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = {
+		fraction: $with$fraction,
+		marker: $with$marker,
+		exponentSign: $with$exponentSign,
+		exponent: $with$exponent,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 6);
+	return node as unknown as T.FloatLiteralLeadingPoint.Parsed;
+}
+
+function viewFloatLiteralScientific$integer(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewFloatLiteralScientific$marker(this: RecordHandle) {
+	return viewSlot<'e' | 'E'>(this, 3);
+}
+function viewFloatLiteralScientific$exponentSign(this: RecordHandle) {
+	return viewSlot<'-' | '+' | undefined>(this, 4);
+}
+function viewFloatLiteralScientific$exponent(this: RecordHandle) {
+	return viewSlot<string>(this, 5);
+}
+function viewFloatLiteralScientific(data: RecordPosition, tree: TreeHandle): T.FloatLiteralScientific.Parsed {
+	const node = {
+		$type: TSKindId.FloatLiteralScientific as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		integer: viewFloatLiteralScientific$integer,
+		marker: viewFloatLiteralScientific$marker,
+		exponentSign: viewFloatLiteralScientific$exponentSign,
+		exponent: viewFloatLiteralScientific$exponent,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16449,31 +17343,32 @@ function viewFieldDeclarationListGroup(data: RecordPosition, tree: TreeHandle): 
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		fieldDeclarations: $with$fieldDeclarations,
-		importSpecListArm: $with$importSpecListArm,
+		integer: $with$integer,
+		marker: $with$marker,
+		exponentSign: $with$exponentSign,
+		exponent: $with$exponent,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FieldDeclarationListGroup.Parsed;
+	node.$verbatim = viewSlot<string | undefined>(node, 6);
+	return node as unknown as T.FloatLiteralScientific.Parsed;
 }
 
-function viewFieldDeclarationArm$type(this: RecordHandle) {
-	return viewSlot<
-		| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
-		| T.Identifier
-		| T.QualifiedType
-		| T.GenericType
-	>(this, 2);
+function viewForStatementBare$body(this: RecordHandle) {
+	return hoistRead(viewSlot<T.Block>(this, 2), [listElementsHop('statementList', 'items')], true);
 }
-function viewFieldDeclarationArm(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationArm.Parsed {
+function viewForStatementBare$body$native(this: RecordHandle) {
+	return viewSlot<T.Block>(this, 2);
+}
+function viewForStatementBare(data: RecordPosition, tree: TreeHandle): T.ForStatementBare.Parsed {
 	const node = {
-		$type: TSKindId.FieldDeclarationArm as const,
+		$type: TSKindId.ForStatementBare as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		type: viewFieldDeclarationArm$type,
+		body: viewForStatementBare$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16485,30 +17380,30 @@ function viewFieldDeclarationArm(data: RecordPosition, tree: TreeHandle): T.Fiel
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: $with$type, [RECEIVER]: node };
+	node.$with = { body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FieldDeclarationArm.Parsed;
+	return node as unknown as T.ForStatementBare.Parsed;
 }
 
-function viewInterfaceTypeGroup$interfaceElems(this: RecordHandle) {
-	return hoistRead(viewSlot<T.InterfaceElems>(this, 2), [listElementsHop(undefined, 'items')], true);
+function viewForStatementCondition$condition(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2);
 }
-function viewInterfaceTypeGroup$importSpecListArm(this: RecordHandle) {
-	return viewSlot<T.ImportSpecListArm | undefined>(this, 3);
+function viewForStatementCondition$body(this: RecordHandle) {
+	return hoistRead(viewSlot<T.Block>(this, 3), [listElementsHop('statementList', 'items')], true);
 }
-function viewInterfaceTypeGroup$interfaceElems$native(this: RecordHandle) {
-	return viewSlot<T.InterfaceElems>(this, 2);
+function viewForStatementCondition$body$native(this: RecordHandle) {
+	return viewSlot<T.Block>(this, 3);
 }
-function viewInterfaceTypeGroup(data: RecordPosition, tree: TreeHandle): T.InterfaceTypeGroup.Parsed {
+function viewForStatementCondition(data: RecordPosition, tree: TreeHandle): T.ForStatementCondition.Parsed {
 	const node = {
-		$type: TSKindId.InterfaceTypeGroup as const,
+		$type: TSKindId.ForStatementCondition as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		interfaceElems: viewInterfaceTypeGroup$interfaceElems,
-		importSpecListArm: viewInterfaceTypeGroup$importSpecListArm,
+		condition: viewForStatementCondition$condition,
+		body: viewForStatementCondition$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16520,27 +17415,30 @@ function viewInterfaceTypeGroup(data: RecordPosition, tree: TreeHandle): T.Inter
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { interfaceElems: $with$interfaceElems, importSpecListArm: $with$importSpecListArm, [RECEIVER]: node };
+	node.$with = { condition: $with$condition, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.InterfaceTypeGroup.Parsed;
+	return node as unknown as T.ForStatementCondition.Parsed;
 }
 
-function viewStatementListGroup$sourceFileText(this: RecordHandle) {
-	return viewSlot<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(this, 2);
+function viewForStatementClause$clause(this: RecordHandle) {
+	return viewSlot<T.ForClause>(this, 2);
 }
-function viewStatementListGroup$emptyLabeledStatement(this: RecordHandle) {
-	return viewSlot<T.EmptyLabeledStatement | undefined>(this, 3);
+function viewForStatementClause$body(this: RecordHandle) {
+	return hoistRead(viewSlot<T.Block>(this, 3), [listElementsHop('statementList', 'items')], true);
 }
-function viewStatementListGroup(data: RecordPosition, tree: TreeHandle): T.StatementListGroup.Parsed {
+function viewForStatementClause$body$native(this: RecordHandle) {
+	return viewSlot<T.Block>(this, 3);
+}
+function viewForStatementClause(data: RecordPosition, tree: TreeHandle): T.ForStatementClause.Parsed {
 	const node = {
-		$type: TSKindId.StatementListGroup as const,
+		$type: TSKindId.ForStatementClause as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		sourceFileText: viewStatementListGroup$sourceFileText,
-		emptyLabeledStatement: viewStatementListGroup$emptyLabeledStatement,
+		clause: viewForStatementClause$clause,
+		body: viewForStatementClause$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16552,34 +17450,30 @@ function viewStatementListGroup(data: RecordPosition, tree: TreeHandle): T.State
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = {
-		sourceFileText: $with$sourceFileText,
-		emptyLabeledStatement: $with$emptyLabeledStatement,
-		[RECEIVER]: node
-	};
+	node.$with = { clause: $with$clause, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.StatementListGroup.Parsed;
+	return node as unknown as T.ForStatementClause.Parsed;
 }
 
-function viewStatementListArm$statements(this: RecordHandle) {
-	return hoistRead(viewSlot<T.Statements>(this, 2), [listElementsHop(undefined, 'items')], true);
+function viewForStatementRange$clause(this: RecordHandle) {
+	return viewSlot<T.RangeClause>(this, 2);
 }
-function viewStatementListArm$statementListGroup(this: RecordHandle) {
-	return viewSlot<T.StatementListGroup | undefined>(this, 3);
+function viewForStatementRange$body(this: RecordHandle) {
+	return hoistRead(viewSlot<T.Block>(this, 3), [listElementsHop('statementList', 'items')], true);
 }
-function viewStatementListArm$statements$native(this: RecordHandle) {
-	return viewSlot<T.Statements>(this, 2);
+function viewForStatementRange$body$native(this: RecordHandle) {
+	return viewSlot<T.Block>(this, 3);
 }
-function viewStatementListArm(data: RecordPosition, tree: TreeHandle): T.StatementListArm.Parsed {
+function viewForStatementRange(data: RecordPosition, tree: TreeHandle): T.ForStatementRange.Parsed {
 	const node = {
-		$type: TSKindId.StatementListArm as const,
+		$type: TSKindId.ForStatementRange as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		statements: viewStatementListArm$statements,
-		statementListGroup: viewStatementListArm$statementListGroup,
+		clause: viewForStatementRange$clause,
+		body: viewForStatementRange$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16591,38 +17485,24 @@ function viewStatementListArm(data: RecordPosition, tree: TreeHandle): T.Stateme
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { statements: $with$statements, statementListGroup: $with$statementListGroup, [RECEIVER]: node };
+	node.$with = { clause: $with$clause, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.StatementListArm.Parsed;
+	return node as unknown as T.ForStatementRange.Parsed;
 }
 
-function viewReceiveStatementGroup$left(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ExpressionList>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, true);
-			}
-		],
-		true
-	);
+function viewImaginaryLiteralDecimal$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
 }
-function viewReceiveStatementGroup$operator(this: RecordHandle) {
-	return childSlot(this, 3);
-}
-function viewReceiveStatementGroup$left$native(this: RecordHandle) {
-	return viewSlot<T.ExpressionList>(this, 2);
-}
-function viewReceiveStatementGroup(data: RecordPosition, tree: TreeHandle): T.ReceiveStatementGroup.Parsed {
+function viewImaginaryLiteralDecimal(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralDecimal.Parsed {
 	const node = {
-		$type: TSKindId.ReceiveStatementGroup as const,
+		$type: TSKindId.ImaginaryLiteralDecimal as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		left: viewReceiveStatementGroup$left,
-		operator: viewReceiveStatementGroup$operator,
+		$verbatim: undefined as string | undefined,
+		content: viewImaginaryLiteralDecimal$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16634,31 +17514,29 @@ function viewReceiveStatementGroup(data: RecordPosition, tree: TreeHandle): T.Re
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: $with$left, operator: $with$operator, [RECEIVER]: node };
+	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ReceiveStatementGroup.Parsed;
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.ImaginaryLiteralDecimal.Parsed;
 }
 
-function viewSpecialArgumentListGroup$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
+function viewImaginaryLiteralBinary$radixPrefix(this: RecordHandle) {
+	return viewSlot<'0b' | '0B'>(this, 2);
 }
-function viewSpecialArgumentListGroup$expressions(this: RecordHandle) {
-	return viewSlots<T.Expression>(this, 3, true);
+function viewImaginaryLiteralBinary$content(this: RecordHandle) {
+	return viewSlot<string>(this, 3);
 }
-function viewSpecialArgumentListGroup$trailingComma(this: RecordHandle) {
-	return blankArmRead(childSlot(this, 4));
-}
-function viewSpecialArgumentListGroup(data: RecordPosition, tree: TreeHandle): T.SpecialArgumentListGroup.Parsed {
+function viewImaginaryLiteralBinary(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralBinary.Parsed {
 	const node = {
-		$type: TSKindId.SpecialArgumentListGroup as const,
+		$type: TSKindId.ImaginaryLiteralBinary as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		type: viewSpecialArgumentListGroup$type,
-		expressions: viewSpecialArgumentListGroup$expressions,
-		trailingComma: viewSpecialArgumentListGroup$trailingComma,
+		$verbatim: undefined as string | undefined,
+		radixPrefix: viewImaginaryLiteralBinary$radixPrefix,
+		content: viewImaginaryLiteralBinary$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16670,28 +17548,29 @@ function viewSpecialArgumentListGroup(data: RecordPosition, tree: TreeHandle): T
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = {
-		type: $with$type,
-		expressions: $with$expressions,
-		trailingComma: $with$trailingComma,
-		[RECEIVER]: node
-	};
+	node.$with = { radixPrefix: $with$radixPrefix, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.SpecialArgumentListGroup.Parsed;
+	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	return node as unknown as T.ImaginaryLiteralBinary.Parsed;
 }
 
-function viewChannelTypeBidirectional$value(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
+function viewImaginaryLiteralOctal$radixPrefix(this: RecordHandle) {
+	return viewSlot<'0o' | '0O'>(this, 2);
 }
-function viewChannelTypeBidirectional(data: RecordPosition, tree: TreeHandle): T.ChannelTypeBidirectional.Parsed {
+function viewImaginaryLiteralOctal$content(this: RecordHandle) {
+	return viewSlot<string>(this, 3);
+}
+function viewImaginaryLiteralOctal(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralOctal.Parsed {
 	const node = {
-		$type: TSKindId.ChannelTypeBidirectional as const,
+		$type: TSKindId.ImaginaryLiteralOctal as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		value: viewChannelTypeBidirectional$value,
+		$verbatim: undefined as string | undefined,
+		radixPrefix: viewImaginaryLiteralOctal$radixPrefix,
+		content: viewImaginaryLiteralOctal$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16703,23 +17582,29 @@ function viewChannelTypeBidirectional(data: RecordPosition, tree: TreeHandle): T
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { value: $with$value, [RECEIVER]: node };
+	node.$with = { radixPrefix: $with$radixPrefix, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ChannelTypeBidirectional.Parsed;
+	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	return node as unknown as T.ImaginaryLiteralOctal.Parsed;
 }
 
-function viewChannelTypeSendOnly$value(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
+function viewImaginaryLiteralHex$radixPrefix(this: RecordHandle) {
+	return viewSlot<'0x' | '0X'>(this, 2);
 }
-function viewChannelTypeSendOnly(data: RecordPosition, tree: TreeHandle): T.ChannelTypeSendOnly.Parsed {
+function viewImaginaryLiteralHex$content(this: RecordHandle) {
+	return viewSlot<string>(this, 3);
+}
+function viewImaginaryLiteralHex(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralHex.Parsed {
 	const node = {
-		$type: TSKindId.ChannelTypeSendOnly as const,
+		$type: TSKindId.ImaginaryLiteralHex as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		value: viewChannelTypeSendOnly$value,
+		$verbatim: undefined as string | undefined,
+		radixPrefix: viewImaginaryLiteralHex$radixPrefix,
+		content: viewImaginaryLiteralHex$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16731,23 +17616,25 @@ function viewChannelTypeSendOnly(data: RecordPosition, tree: TreeHandle): T.Chan
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { value: $with$value, [RECEIVER]: node };
+	node.$with = { radixPrefix: $with$radixPrefix, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ChannelTypeSendOnly.Parsed;
+	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	return node as unknown as T.ImaginaryLiteralHex.Parsed;
 }
 
-function viewChannelTypeReceiveOnly$value(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
+function viewImaginaryLiteralFloatPoint$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
 }
-function viewChannelTypeReceiveOnly(data: RecordPosition, tree: TreeHandle): T.ChannelTypeReceiveOnly.Parsed {
+function viewImaginaryLiteralFloatPoint(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralFloatPoint.Parsed {
 	const node = {
-		$type: TSKindId.ChannelTypeReceiveOnly as const,
+		$type: TSKindId.ImaginaryLiteralFloatPoint as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		value: viewChannelTypeReceiveOnly$value,
+		$verbatim: undefined as string | undefined,
+		content: viewImaginaryLiteralFloatPoint$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16759,9 +17646,338 @@ function viewChannelTypeReceiveOnly(data: RecordPosition, tree: TreeHandle): T.C
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { value: $with$value, [RECEIVER]: node };
+	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ChannelTypeReceiveOnly.Parsed;
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.ImaginaryLiteralFloatPoint.Parsed;
+}
+
+function viewImaginaryLiteralFloatLeadingPoint$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewImaginaryLiteralFloatLeadingPoint(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.ImaginaryLiteralFloatLeadingPoint.Parsed {
+	const node = {
+		$type: TSKindId.ImaginaryLiteralFloatLeadingPoint as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewImaginaryLiteralFloatLeadingPoint$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.ImaginaryLiteralFloatLeadingPoint.Parsed;
+}
+
+function viewImaginaryLiteralFloatScientific$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewImaginaryLiteralFloatScientific(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.ImaginaryLiteralFloatScientific.Parsed {
+	const node = {
+		$type: TSKindId.ImaginaryLiteralFloatScientific as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewImaginaryLiteralFloatScientific$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.ImaginaryLiteralFloatScientific.Parsed;
+}
+
+function viewImaginaryLiteralFloatHex$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewImaginaryLiteralFloatHex(data: RecordPosition, tree: TreeHandle): T.ImaginaryLiteralFloatHex.Parsed {
+	const node = {
+		$type: TSKindId.ImaginaryLiteralFloatHex as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewImaginaryLiteralFloatHex$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.ImaginaryLiteralFloatHex.Parsed;
+}
+
+function viewIntLiteralBinary$radixPrefix(this: RecordHandle) {
+	return viewSlot<'0b' | '0B'>(this, 2);
+}
+function viewIntLiteralBinary$content(this: RecordHandle) {
+	return viewSlot<string>(this, 3);
+}
+function viewIntLiteralBinary(data: RecordPosition, tree: TreeHandle): T.IntLiteralBinary.Parsed {
+	const node = {
+		$type: TSKindId.IntLiteralBinary as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		radixPrefix: viewIntLiteralBinary$radixPrefix,
+		content: viewIntLiteralBinary$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { radixPrefix: $with$radixPrefix, content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	return node as unknown as T.IntLiteralBinary.Parsed;
+}
+
+function viewIntLiteralOctal$radixPrefix(this: RecordHandle) {
+	return viewSlot<'0o' | '0O'>(this, 2);
+}
+function viewIntLiteralOctal$content(this: RecordHandle) {
+	return viewSlot<string>(this, 3);
+}
+function viewIntLiteralOctal(data: RecordPosition, tree: TreeHandle): T.IntLiteralOctal.Parsed {
+	const node = {
+		$type: TSKindId.IntLiteralOctal as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		radixPrefix: viewIntLiteralOctal$radixPrefix,
+		content: viewIntLiteralOctal$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { radixPrefix: $with$radixPrefix, content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	return node as unknown as T.IntLiteralOctal.Parsed;
+}
+
+function viewIntLiteralLegacyOctal$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewIntLiteralLegacyOctal(data: RecordPosition, tree: TreeHandle): T.IntLiteralLegacyOctal.Parsed {
+	const node = {
+		$type: TSKindId.IntLiteralLegacyOctal as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewIntLiteralLegacyOctal$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.IntLiteralLegacyOctal.Parsed;
+}
+
+function viewIntLiteralHex$radixPrefix(this: RecordHandle) {
+	return viewSlot<'0x' | '0X'>(this, 2);
+}
+function viewIntLiteralHex$content(this: RecordHandle) {
+	return viewSlot<string>(this, 3);
+}
+function viewIntLiteralHex(data: RecordPosition, tree: TreeHandle): T.IntLiteralHex.Parsed {
+	const node = {
+		$type: TSKindId.IntLiteralHex as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		radixPrefix: viewIntLiteralHex$radixPrefix,
+		content: viewIntLiteralHex$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { radixPrefix: $with$radixPrefix, content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 4);
+	return node as unknown as T.IntLiteralHex.Parsed;
+}
+
+function viewRangeClauseBare$iterable(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2);
+}
+function viewRangeClauseBare(data: RecordPosition, tree: TreeHandle): T.RangeClauseBare.Parsed {
+	const node = {
+		$type: TSKindId.RangeClauseBare as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		iterable: viewRangeClauseBare$iterable,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { iterable: $with$iterable, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.RangeClauseBare.Parsed;
+}
+
+function viewRangeClauseAssign$key(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2);
+}
+function viewRangeClauseAssign$value(this: RecordHandle) {
+	return viewSlot<T.Expression | undefined>(this, 3);
+}
+function viewRangeClauseAssign$iterable(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 4);
+}
+function viewRangeClauseAssign(data: RecordPosition, tree: TreeHandle): T.RangeClauseAssign.Parsed {
+	const node = {
+		$type: TSKindId.RangeClauseAssign as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		key: viewRangeClauseAssign$key,
+		value: viewRangeClauseAssign$value,
+		iterable: viewRangeClauseAssign$iterable,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { key: $with$key, value: $with$value, iterable: $with$iterable, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.RangeClauseAssign.Parsed;
+}
+
+function viewRangeClauseDefine$key(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2);
+}
+function viewRangeClauseDefine$value(this: RecordHandle) {
+	return viewSlot<T.Expression | undefined>(this, 3);
+}
+function viewRangeClauseDefine$iterable(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 4);
+}
+function viewRangeClauseDefine(data: RecordPosition, tree: TreeHandle): T.RangeClauseDefine.Parsed {
+	const node = {
+		$type: TSKindId.RangeClauseDefine as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		key: viewRangeClauseDefine$key,
+		value: viewRangeClauseDefine$value,
+		iterable: viewRangeClauseDefine$iterable,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { key: $with$key, value: $with$value, iterable: $with$iterable, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.RangeClauseDefine.Parsed;
 }
 
 function viewRuneLiteralPlain$content(this: RecordHandle) {
@@ -16794,19 +18010,19 @@ function viewRuneLiteralPlain(data: RecordPosition, tree: TreeHandle): T.RuneLit
 	return node as unknown as T.RuneLiteralPlain.Parsed;
 }
 
-function viewRuneLiteralEscapedHexByte$content(this: RecordHandle) {
+function viewRuneLiteralEscapedHex$content(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
 }
-function viewRuneLiteralEscapedHexByte(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedHexByte.Parsed {
+function viewRuneLiteralEscapedHex(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedHex.Parsed {
 	const node = {
-		$type: TSKindId.RuneLiteralEscapedHexByte as const,
+		$type: TSKindId.RuneLiteralEscapedHex as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralEscapedHexByte$content,
+		content: viewRuneLiteralEscapedHex$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16821,22 +18037,22 @@ function viewRuneLiteralEscapedHexByte(data: RecordPosition, tree: TreeHandle): 
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralEscapedHexByte.Parsed;
+	return node as unknown as T.RuneLiteralEscapedHex.Parsed;
 }
 
-function viewRuneLiteralEscapedOctalByte$content(this: RecordHandle) {
+function viewRuneLiteralEscapedOctal$content(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
 }
-function viewRuneLiteralEscapedOctalByte(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedOctalByte.Parsed {
+function viewRuneLiteralEscapedOctal(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedOctal.Parsed {
 	const node = {
-		$type: TSKindId.RuneLiteralEscapedOctalByte as const,
+		$type: TSKindId.RuneLiteralEscapedOctal as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralEscapedOctalByte$content,
+		content: viewRuneLiteralEscapedOctal$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16851,22 +18067,25 @@ function viewRuneLiteralEscapedOctalByte(data: RecordPosition, tree: TreeHandle)
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralEscapedOctalByte.Parsed;
+	return node as unknown as T.RuneLiteralEscapedOctal.Parsed;
 }
 
-function viewRuneLiteralEscapedLittleU$content(this: RecordHandle) {
+function viewRuneLiteralEscapedUnicodeFixed$content(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
 }
-function viewRuneLiteralEscapedLittleU(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedLittleU.Parsed {
+function viewRuneLiteralEscapedUnicodeFixed(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.RuneLiteralEscapedUnicodeFixed.Parsed {
 	const node = {
-		$type: TSKindId.RuneLiteralEscapedLittleU as const,
+		$type: TSKindId.RuneLiteralEscapedUnicodeFixed as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralEscapedLittleU$content,
+		content: viewRuneLiteralEscapedUnicodeFixed$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16881,22 +18100,25 @@ function viewRuneLiteralEscapedLittleU(data: RecordPosition, tree: TreeHandle): 
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralEscapedLittleU.Parsed;
+	return node as unknown as T.RuneLiteralEscapedUnicodeFixed.Parsed;
 }
 
-function viewRuneLiteralEscapedBigU$content(this: RecordHandle) {
+function viewRuneLiteralEscapedUnicodeWide$content(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
 }
-function viewRuneLiteralEscapedBigU(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedBigU.Parsed {
+function viewRuneLiteralEscapedUnicodeWide(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.RuneLiteralEscapedUnicodeWide.Parsed {
 	const node = {
-		$type: TSKindId.RuneLiteralEscapedBigU as const,
+		$type: TSKindId.RuneLiteralEscapedUnicodeWide as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralEscapedBigU$content,
+		content: viewRuneLiteralEscapedUnicodeWide$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16911,22 +18133,22 @@ function viewRuneLiteralEscapedBigU(data: RecordPosition, tree: TreeHandle): T.R
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralEscapedBigU.Parsed;
+	return node as unknown as T.RuneLiteralEscapedUnicodeWide.Parsed;
 }
 
-function viewRuneLiteralEscapedChar$content(this: RecordHandle) {
+function viewRuneLiteralEscapedSimple$content(this: RecordHandle) {
 	return viewSlot<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(this, 2);
 }
-function viewRuneLiteralEscapedChar(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedChar.Parsed {
+function viewRuneLiteralEscapedSimple(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedSimple.Parsed {
 	const node = {
-		$type: TSKindId.RuneLiteralEscapedChar as const,
+		$type: TSKindId.RuneLiteralEscapedSimple as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralEscapedChar$content,
+		content: viewRuneLiteralEscapedSimple$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16941,21 +18163,423 @@ function viewRuneLiteralEscapedChar(data: RecordPosition, tree: TreeHandle): T.R
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralEscapedChar.Parsed;
+	return node as unknown as T.RuneLiteralEscapedSimple.Parsed;
 }
 
-function viewTypeConstraint$types(this: RecordHandle) {
-	return viewSlots<T.Type>(this, 2, true);
+function viewSliceExpressionSimple$object(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2);
 }
-function viewTypeConstraint(data: RecordPosition, tree: TreeHandle): T.TypeConstraint.Parsed {
+function viewSliceExpressionSimple$start(this: RecordHandle) {
+	return viewSlot<T.Expression | undefined>(this, 3);
+}
+function viewSliceExpressionSimple$stop(this: RecordHandle) {
+	return viewSlot<T.Expression | undefined>(this, 4);
+}
+function viewSliceExpressionSimple(data: RecordPosition, tree: TreeHandle): T.SliceExpressionSimple.Parsed {
 	const node = {
-		$type: TSKindId.TypeConstraint as const,
+		$type: TSKindId.SliceExpressionSimple as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		types: viewTypeConstraint$types,
+		object: viewSliceExpressionSimple$object,
+		start: viewSliceExpressionSimple$start,
+		stop: viewSliceExpressionSimple$stop,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { object: $with$object, start: $with$start, stop: $with$stop, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.SliceExpressionSimple.Parsed;
+}
+
+function viewSliceExpressionFull$object(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2);
+}
+function viewSliceExpressionFull$start(this: RecordHandle) {
+	return viewSlot<T.Expression | undefined>(this, 3);
+}
+function viewSliceExpressionFull$stop(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 4);
+}
+function viewSliceExpressionFull$capacity(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 5);
+}
+function viewSliceExpressionFull(data: RecordPosition, tree: TreeHandle): T.SliceExpressionFull.Parsed {
+	const node = {
+		$type: TSKindId.SliceExpressionFull as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		object: viewSliceExpressionFull$object,
+		start: viewSliceExpressionFull$start,
+		stop: viewSliceExpressionFull$stop,
+		capacity: viewSliceExpressionFull$capacity,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = {
+		object: $with$object,
+		start: $with$start,
+		stop: $with$stop,
+		capacity: $with$capacity,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.SliceExpressionFull.Parsed;
+}
+
+function viewVarSpecTyped$names(this: RecordHandle) {
+	return viewSlots<T.Identifier>(this, 2, true);
+}
+function viewVarSpecTyped$type(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 3);
+}
+function viewVarSpecTyped$value(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ExpressionList | undefined>(this, 4),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Expression>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewVarSpecTyped$value$native(this: RecordHandle) {
+	return viewSlot<T.ExpressionList | undefined>(this, 4);
+}
+function viewVarSpecTyped(data: RecordPosition, tree: TreeHandle): T.VarSpecTyped.Parsed {
+	const node = {
+		$type: TSKindId.VarSpecTyped as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		names: viewVarSpecTyped$names,
+		type: viewVarSpecTyped$type,
+		value: viewVarSpecTyped$value,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { names: $with$names, type: $with$type, value: $with$value, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.VarSpecTyped.Parsed;
+}
+
+function viewVarSpecInferred$names(this: RecordHandle) {
+	return viewSlots<T.Identifier>(this, 2, true);
+}
+function viewVarSpecInferred$value(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ExpressionList>(this, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Expression>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewVarSpecInferred$value$native(this: RecordHandle) {
+	return viewSlot<T.ExpressionList>(this, 3);
+}
+function viewVarSpecInferred(data: RecordPosition, tree: TreeHandle): T.VarSpecInferred.Parsed {
+	const node = {
+		$type: TSKindId.VarSpecInferred as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		names: viewVarSpecInferred$names,
+		value: viewVarSpecInferred$value,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { names: $with$names, value: $with$value, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.VarSpecInferred.Parsed;
+}
+
+function viewElidedLiteralValue$elements(this: RecordHandle) {
+	return hoistRead(viewSlot<T.LiteralValueElements | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
+}
+function viewElidedLiteralValue$elements$native(this: RecordHandle) {
+	return viewSlot<T.LiteralValueElements | undefined>(this, 2);
+}
+function viewElidedLiteralValue$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.elements(), 'items'), undefined);
+}
+function viewElidedLiteralValue(data: RecordPosition, tree: TreeHandle): T.ElidedLiteralValue.Parsed {
+	const node = {
+		$type: TSKindId.ElidedLiteralValue as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: (data as Partial<RecordHandle>).$cache,
+		$_layout: data.$_layout,
+		elements: viewElidedLiteralValue$elements,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { elements: $with$elements, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewElidedLiteralValue$listRead);
+	return node as unknown as T.ElidedLiteralValue.Parsed;
+}
+
+function viewReceiveStatementAssign$left(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ExpressionList>(this, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Expression>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewReceiveStatementAssign$values(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 3);
+}
+function viewReceiveStatementAssign$left$native(this: RecordHandle) {
+	return viewSlot<T.ExpressionList>(this, 2);
+}
+function viewReceiveStatementAssign(data: RecordPosition, tree: TreeHandle): T.ReceiveStatementAssign.Parsed {
+	const node = {
+		$type: TSKindId.ReceiveStatementAssign as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		left: viewReceiveStatementAssign$left,
+		values: viewReceiveStatementAssign$values,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { left: $with$left, values: $with$values, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ReceiveStatementAssign.Parsed;
+}
+
+function viewReceiveStatementDefine$left(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ExpressionList>(this, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.Expression>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewReceiveStatementDefine$values(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 3);
+}
+function viewReceiveStatementDefine$left$native(this: RecordHandle) {
+	return viewSlot<T.ExpressionList>(this, 2);
+}
+function viewReceiveStatementDefine(data: RecordPosition, tree: TreeHandle): T.ReceiveStatementDefine.Parsed {
+	const node = {
+		$type: TSKindId.ReceiveStatementDefine as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		left: viewReceiveStatementDefine$left,
+		values: viewReceiveStatementDefine$values,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { left: $with$left, values: $with$values, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ReceiveStatementDefine.Parsed;
+}
+
+function viewDefaultCommunicationCase$statementList(this: RecordHandle) {
+	return hoistRead(viewSlot<T.StatementList | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
+}
+function viewDefaultCommunicationCase$statementList$native(this: RecordHandle) {
+	return viewSlot<T.StatementList | undefined>(this, 2);
+}
+function viewDefaultCommunicationCase$listRead(this: { readonly statementList: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.statementList(), 'items'), undefined);
+}
+function viewDefaultCommunicationCase$separator(this: { readonly statementList: () => unknown }): unknown {
+	return (this.statementList() as { readonly separator?: () => unknown } | null | undefined)?.separator?.();
+}
+function viewDefaultCommunicationCase(data: RecordPosition, tree: TreeHandle): T.DefaultCommunicationCase.Parsed {
+	const node = {
+		$type: TSKindId.DefaultCommunicationCase as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: (data as Partial<RecordHandle>).$cache,
+		$_layout: data.$_layout,
+		statementList: viewDefaultCommunicationCase$statementList,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		separator: viewDefaultCommunicationCase$separator,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { statementList: $with$statementList, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewDefaultCommunicationCase$listRead);
+	return node as unknown as T.DefaultCommunicationCase.Parsed;
+}
+
+function viewTypeElemUnion$types(this: RecordHandle) {
+	return viewSlots<T.Type>(this, 2, true);
+}
+function viewTypeElemUnion(data: RecordPosition, tree: TreeHandle): T.TypeElemUnion.Parsed {
+	const node = {
+		$type: TSKindId.TypeElemUnion as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		types: viewTypeElemUnion$types,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16968,6 +18592,34 @@ function viewTypeConstraint(data: RecordPosition, tree: TreeHandle): T.TypeConst
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.TypeElemUnion.Parsed;
+}
+
+function viewTypeConstraint$content(this: RecordHandle) {
+	return viewSlot<T.TypeElemUnion | T.Type>(this, 2);
+}
+function viewTypeConstraint(data: RecordPosition, tree: TreeHandle): T.TypeConstraint.Parsed {
+	const node = {
+		$type: TSKindId.TypeConstraint as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		content: viewTypeConstraint$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeConstraint.Parsed;
 }
@@ -16987,6 +18639,9 @@ function $with$alias(this: Received<RecordPosition>, ...args: unknown[]): unknow
 function $with$alternative(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.alternative'), _wrap, 'alternative', args);
 }
+function $with$argument(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.argument'), _wrap, 'argument', args);
+}
 function $with$arguments(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.arguments'), _wrap, 'arguments', args);
 }
@@ -16996,11 +18651,23 @@ function $with$body(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$bounds(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.bounds'), _wrap, 'bounds', args);
 }
+function $with$call(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.call'), _wrap, 'call', args);
+}
+function $with$callee(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.callee'), _wrap, 'callee', args);
+}
 function $with$capacity(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.capacity'), _wrap, 'capacity', args);
 }
+function $with$cases(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.cases'), _wrap, 'cases', args);
+}
 function $with$channel(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.channel'), _wrap, 'channel', args);
+}
+function $with$clause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.clause'), _wrap, 'clause', args);
 }
 function $with$communication(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.communication'), _wrap, 'communication', args);
@@ -17011,17 +18678,14 @@ function $with$condition(this: Received<RecordPosition>, ...args: unknown[]): un
 function $with$consequence(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.consequence'), _wrap, 'consequence', args);
 }
-function $with$constSpecGroup(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.constSpecGroup'), _wrap, 'constSpecGroup', args);
-}
 function $with$constSpecs(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.constSpecs'), _wrap, 'constSpecs', args);
 }
 function $with$content(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.content'), _wrap, 'content', args);
 }
-function $with$content2(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.content2'), _wrap, 'content2', args);
+function $with$declarators(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.declarators'), _wrap, 'declarators', args);
 }
 function $with$delimiter(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.delimiter'), _wrap, 'delimiter', args);
@@ -17032,11 +18696,11 @@ function $with$element(this: Received<RecordPosition>, ...args: unknown[]): unkn
 function $with$elements(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.elements'), _wrap, 'elements', args);
 }
-function $with$emptyLabeledStatement(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.emptyLabeledStatement'), _wrap, 'emptyLabeledStatement', args);
+function $with$exponent(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.exponent'), _wrap, 'exponent', args);
 }
-function $with$end(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.end'), _wrap, 'end', args);
+function $with$exponentSign(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.exponentSign'), _wrap, 'exponentSign', args);
 }
 function $with$expression(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.expression'), _wrap, 'expression', args);
@@ -17047,32 +18711,14 @@ function $with$expressionList(this: Received<RecordPosition>, ...args: unknown[]
 function $with$expressions(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.expressions'), _wrap, 'expressions', args);
 }
-function $with$field(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.field'), _wrap, 'field', args);
-}
-function $with$fieldDeclarationArm(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.fieldDeclarationArm'), _wrap, 'fieldDeclarationArm', args);
-}
-function $with$fieldDeclarationList(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.fieldDeclarationList'), _wrap, 'fieldDeclarationList', args);
-}
-function $with$fieldDeclarationListGroup(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.fieldDeclarationListGroup'), _wrap, 'fieldDeclarationListGroup', args);
-}
 function $with$fieldDeclarations(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.fieldDeclarations'), _wrap, 'fieldDeclarations', args);
 }
+function $with$fraction(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.fraction'), _wrap, 'fraction', args);
+}
 function $with$function(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.function'), _wrap, 'function', args);
-}
-function $with$identifier(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.identifier'), _wrap, 'identifier', args);
-}
-function $with$importSpecListArm(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.importSpecListArm'), _wrap, 'importSpecListArm', args);
-}
-function $with$importSpecListGroup(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.importSpecListGroup'), _wrap, 'importSpecListGroup', args);
 }
 function $with$importSpecs(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.importSpecs'), _wrap, 'importSpecs', args);
@@ -17083,14 +18729,17 @@ function $with$index(this: Received<RecordPosition>, ...args: unknown[]): unknow
 function $with$initializer(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.initializer'), _wrap, 'initializer', args);
 }
+function $with$integer(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.integer'), _wrap, 'integer', args);
+}
 function $with$interfaceElems(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.interfaceElems'), _wrap, 'interfaceElems', args);
 }
-function $with$interfaceTypeGroup(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.interfaceTypeGroup'), _wrap, 'interfaceTypeGroup', args);
-}
 function $with$items(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.items'), _wrap, 'items', args);
+}
+function $with$iterable(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.iterable'), _wrap, 'iterable', args);
 }
 function $with$key(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.key'), _wrap, 'key', args);
@@ -17098,11 +18747,20 @@ function $with$key(this: Received<RecordPosition>, ...args: unknown[]): unknown 
 function $with$label(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.label'), _wrap, 'label', args);
 }
+function $with$labels(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.labels'), _wrap, 'labels', args);
+}
 function $with$left(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.left'), _wrap, 'left', args);
 }
 function $with$length(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.length'), _wrap, 'length', args);
+}
+function $with$marker(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.marker'), _wrap, 'marker', args);
+}
+function $with$members(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.members'), _wrap, 'members', args);
 }
 function $with$module(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.module'), _wrap, 'module', args);
@@ -17113,35 +18771,32 @@ function $with$name(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$names(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.names'), _wrap, 'names', args);
 }
-function $with$operand(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.operand'), _wrap, 'operand', args);
+function $with$object(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.object'), _wrap, 'object', args);
 }
 function $with$operator(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.operator'), _wrap, 'operator', args);
 }
-function $with$package(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.package'), _wrap, 'package', args);
-}
 function $with$parameters(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.parameters'), _wrap, 'parameters', args);
 }
-function $with$prefix(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.prefix'), _wrap, 'prefix', args);
+function $with$property(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.property'), _wrap, 'property', args);
+}
+function $with$qualifier(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.qualifier'), _wrap, 'qualifier', args);
+}
+function $with$radixPrefix(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.radixPrefix'), _wrap, 'radixPrefix', args);
 }
 function $with$rawStringLiteralContent(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.rawStringLiteralContent'), _wrap, 'rawStringLiteralContent', args);
 }
-function $with$receiveStatementGroup(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.receiveStatementGroup'), _wrap, 'receiveStatementGroup', args);
-}
 function $with$receiver(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.receiver'), _wrap, 'receiver', args);
 }
-function $with$result(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.result'), _wrap, 'result', args);
-}
-function $with$returnType(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.returnType'), _wrap, 'returnType', args);
+function $with$results(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.results'), _wrap, 'results', args);
 }
 function $with$right(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.right'), _wrap, 'right', args);
@@ -17149,8 +18804,8 @@ function $with$right(this: Received<RecordPosition>, ...args: unknown[]): unknow
 function $with$separator(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.separator'), _wrap, 'separator', args);
 }
-function $with$sourceFileText(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.sourceFileText'), _wrap, 'sourceFileText', args);
+function $with$sizes(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.sizes'), _wrap, 'sizes', args);
 }
 function $with$specialArgumentListGroup(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.specialArgumentListGroup'), _wrap, 'specialArgumentListGroup', args);
@@ -17158,26 +18813,17 @@ function $with$specialArgumentListGroup(this: Received<RecordPosition>, ...args:
 function $with$start(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.start'), _wrap, 'start', args);
 }
-function $with$statement(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.statement'), _wrap, 'statement', args);
-}
 function $with$statementList(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.statementList'), _wrap, 'statementList', args);
-}
-function $with$statementListGroup(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.statementListGroup'), _wrap, 'statementListGroup', args);
 }
 function $with$statements(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.statements'), _wrap, 'statements', args);
 }
+function $with$stop(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.stop'), _wrap, 'stop', args);
+}
 function $with$tag(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.tag'), _wrap, 'tag', args);
-}
-function $with$terminator(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.terminator'), _wrap, 'terminator', args);
-}
-function $with$topLevelDeclaration(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.topLevelDeclaration'), _wrap, 'topLevelDeclaration', args);
 }
 function $with$trailingComma(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.trailingComma'), _wrap, 'trailingComma', args);
@@ -17188,9 +18834,6 @@ function $with$type(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$typeArguments(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.typeArguments'), _wrap, 'typeArguments', args);
 }
-function $with$typeDeclarationGroup(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.typeDeclarationGroup'), _wrap, 'typeDeclarationGroup', args);
-}
 function $with$typeElems(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.typeElems'), _wrap, 'typeElems', args);
 }
@@ -17200,6 +18843,9 @@ function $with$typeParameterDeclarations(this: Received<RecordPosition>, ...args
 function $with$typeParameters(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.typeParameters'), _wrap, 'typeParameters', args);
 }
+function $with$typeSpecs(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.typeSpecs'), _wrap, 'typeSpecs', args);
+}
 function $with$types(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.types'), _wrap, 'types', args);
 }
@@ -17208,6 +18854,9 @@ function $with$update(this: Received<RecordPosition>, ...args: unknown[]): unkno
 }
 function $with$value(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.value'), _wrap, 'value', args);
+}
+function $with$values(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.values'), _wrap, 'values', args);
 }
 function $with$varSpecs(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.varSpecs'), _wrap, 'varSpecs', args);
@@ -17264,9 +18913,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ImportSpec]: (d, t) => wrapImportSpec(d as unknown as T.ImportSpec, t),
 	[TSKindId.ImportSpecList]: (d, t) => wrapImportSpecList(d as unknown as T.ImportSpecList, t),
 	[TSKindId.ConstDeclaration]: (d, t) => wrapConstDeclaration(d as unknown as T.ConstDeclaration, t),
-	[TSKindId.ConstSpec]: (d, t) => wrapConstSpec(d as unknown as T.ConstSpec, t),
 	[TSKindId.VarDeclaration]: (d, t) => wrapVarDeclaration(d as unknown as T.VarDeclaration, t),
-	[TSKindId.VarSpec]: (d, t) => wrapVarSpec(d as unknown as T.VarSpec, t),
 	[TSKindId.VarSpecList]: (d, t) => wrapVarSpecList(d as unknown as T.VarSpecList, t),
 	[TSKindId.FunctionDeclaration]: (d, t) => wrapFunctionDeclaration(d as unknown as T.FunctionDeclaration, t),
 	[TSKindId.MethodDeclaration]: (d, t) => wrapMethodDeclaration(d as unknown as T.MethodDeclaration, t),
@@ -17274,7 +18921,9 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeParameterDeclaration]: (d, t) =>
 		wrapTypeParameterDeclaration(d as unknown as T.TypeParameterDeclaration, t),
 	[TSKindId.ParameterList]: (d, t) => wrapParameterList(d as unknown as T.ParameterList, t),
+	[286]: (d, t) => wrapParameterList(d as unknown as T.ParameterList, t),
 	[TSKindId.ParameterDeclaration]: (d, t) => wrapParameterDeclaration(d as unknown as T.ParameterDeclaration, t),
+	[288]: (d, t) => wrapParameterDeclaration(d as unknown as T.ParameterDeclaration, t),
 	[TSKindId.VariadicParameterDeclaration]: (d, t) =>
 		wrapVariadicParameterDeclaration(d as unknown as T.VariadicParameterDeclaration, t),
 	[TSKindId.TypeAlias]: (d, t) => wrapTypeAlias(d as unknown as T.TypeAlias, t),
@@ -17285,7 +18934,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.GenericType]: (d, t) => wrapGenericType(d as unknown as T.GenericType, t),
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.PointerType]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
-	[269]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
+	[294]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
 	[TSKindId.ArrayType]: (d, t) => wrapArrayType(d as unknown as T.ArrayType, t),
 	[TSKindId.ImplicitLengthArrayType]: (d, t) =>
 		wrapImplicitLengthArrayType(d as unknown as T.ImplicitLengthArrayType, t),
@@ -17293,7 +18942,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.StructType]: (d, t) => wrapStructType(d as unknown as T.StructType, t),
 	[TSKindId.NegatedType]: (d, t) => wrapNegatedType(d as unknown as T.NegatedType, t),
 	[TSKindId.FieldDeclarationList]: (d, t) => wrapFieldDeclarationList(d as unknown as T.FieldDeclarationList, t),
-	[TSKindId.FieldDeclaration]: (d, t) => wrapFieldDeclaration(d as unknown as T.FieldDeclaration, t),
 	[TSKindId.InterfaceType]: (d, t) => wrapInterfaceType(d as unknown as T.InterfaceType, t),
 	[TSKindId.MethodElem]: (d, t) => wrapMethodElem(d as unknown as T.MethodElem, t),
 	[TSKindId.TypeElem]: (d, t) => wrapTypeElem(d as unknown as T.TypeElem, t),
@@ -17306,7 +18954,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ReceiveStatement]: (d, t) => wrapReceiveStatement(d as unknown as T.ReceiveStatement, t),
 	[TSKindId.IncStatement]: (d, t) => wrapIncStatement(d as unknown as T.IncStatement, t),
 	[TSKindId.DecStatement]: (d, t) => wrapDecStatement(d as unknown as T.DecStatement, t),
-	[TSKindId.AssignmentStatement]: (d, t) => wrapAssignmentStatement(d as unknown as T.AssignmentStatement, t),
 	[TSKindId.ShortVarDeclaration]: (d, t) => wrapShortVarDeclaration(d as unknown as T.ShortVarDeclaration, t),
 	[TSKindId.LabeledStatement]: (d, t) => wrapLabeledStatement(d as unknown as T.LabeledStatement, t),
 	[TSKindId.EmptyLabeledStatement]: (d, t) => wrapEmptyLabeledStatement(d as unknown as T.EmptyLabeledStatement, t),
@@ -17317,9 +18964,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.GoStatement]: (d, t) => wrapGoStatement(d as unknown as T.GoStatement, t),
 	[TSKindId.DeferStatement]: (d, t) => wrapDeferStatement(d as unknown as T.DeferStatement, t),
 	[TSKindId.IfStatement]: (d, t) => wrapIfStatement(d as unknown as T.IfStatement, t),
-	[TSKindId.ForStatement]: (d, t) => wrapForStatement(d as unknown as T.ForStatement, t),
 	[TSKindId.ForClause]: (d, t) => wrapForClause(d as unknown as T.ForClause, t),
-	[TSKindId.RangeClause]: (d, t) => wrapRangeClause(d as unknown as T.RangeClause, t),
 	[TSKindId.ExpressionSwitchStatement]: (d, t) =>
 		wrapExpressionSwitchStatement(d as unknown as T.ExpressionSwitchStatement, t),
 	[TSKindId.ExpressionCase]: (d, t) => wrapExpressionCase(d as unknown as T.ExpressionCase, t),
@@ -17330,13 +18975,11 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.CommunicationCase]: (d, t) => wrapCommunicationCase(d as unknown as T.CommunicationCase, t),
 	[TSKindId.ParenthesizedExpression]: (d, t) =>
 		wrapParenthesizedExpression(d as unknown as T.ParenthesizedExpression, t),
-	[TSKindId.CallExpression]: (d, t) => wrapCallExpression(d as unknown as T.CallExpression, t),
 	[TSKindId.VariadicArgument]: (d, t) => wrapVariadicArgument(d as unknown as T.VariadicArgument, t),
 	[TSKindId.SpecialArgumentList]: (d, t) => wrapSpecialArgumentList(d as unknown as T.SpecialArgumentList, t),
 	[TSKindId.ArgumentList]: (d, t) => wrapArgumentList(d as unknown as T.ArgumentList, t),
 	[TSKindId.SelectorExpression]: (d, t) => wrapSelectorExpression(d as unknown as T.SelectorExpression, t),
 	[TSKindId.IndexExpression]: (d, t) => wrapIndexExpression(d as unknown as T.IndexExpression, t),
-	[TSKindId.SliceExpression]: (d, t) => wrapSliceExpression(d as unknown as T.SliceExpression, t),
 	[TSKindId.TypeAssertionExpression]: (d, t) =>
 		wrapTypeAssertionExpression(d as unknown as T.TypeAssertionExpression, t),
 	[TSKindId.TypeConversionExpression]: (d, t) =>
@@ -17354,88 +18997,104 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.RawStringLiteral]: (d, t) => wrapRawStringLiteral(d as unknown as T.RawStringLiteral, t),
 	[TSKindId.InterpretedStringLiteral]: (d, t) =>
 		wrapInterpretedStringLiteral(d as unknown as T.InterpretedStringLiteral, t),
-	[TSKindId.EscapeSequenceArm1]: (d, t) => wrapEscapeSequenceArm1(d as unknown as T.EscapeSequenceArm1, t),
-	[TSKindId.EscapeSequenceArm2]: (d, t) => wrapEscapeSequenceArm2(d as unknown as T.EscapeSequenceArm2, t),
-	[TSKindId.EscapeSequenceArm3]: (d, t) => wrapEscapeSequenceArm3(d as unknown as T.EscapeSequenceArm3, t),
-	[TSKindId.EscapeSequenceArm4]: (d, t) => wrapEscapeSequenceArm4(d as unknown as T.EscapeSequenceArm4, t),
-	[TSKindId.EscapeSequenceArm5]: (d, t) => wrapEscapeSequenceArm5(d as unknown as T.EscapeSequenceArm5, t),
-	[TSKindId.FloatLiteralArm1]: (d, t) => wrapFloatLiteralArm1(d as unknown as T.FloatLiteralArm1, t),
-	[TSKindId.FloatLiteralArm3]: (d, t) => wrapFloatLiteralArm3(d as unknown as T.FloatLiteralArm3, t),
-	[TSKindId.FloatLiteralArm4Arm1]: (d, t) => wrapFloatLiteralArm4Arm1(d as unknown as T.FloatLiteralArm4Arm1, t),
-	[TSKindId.FloatLiteralArm4Arm2]: (d, t) => wrapFloatLiteralArm4Arm2(d as unknown as T.FloatLiteralArm4Arm2, t),
-	[TSKindId.FloatLiteralArm4Arm3]: (d, t) => wrapFloatLiteralArm4Arm3(d as unknown as T.FloatLiteralArm4Arm3, t),
-	[TSKindId.ImaginaryLiteralArm1]: (d, t) => wrapImaginaryLiteralArm1(d as unknown as T.ImaginaryLiteralArm1, t),
-	[TSKindId.ImaginaryLiteralArm2]: (d, t) => wrapImaginaryLiteralArm2(d as unknown as T.ImaginaryLiteralArm2, t),
-	[TSKindId.ImaginaryLiteralArm3]: (d, t) => wrapImaginaryLiteralArm3(d as unknown as T.ImaginaryLiteralArm3, t),
-	[TSKindId.ImaginaryLiteralArm4]: (d, t) => wrapImaginaryLiteralArm4(d as unknown as T.ImaginaryLiteralArm4, t),
-	[TSKindId.ImaginaryLiteralArm5]: (d, t) => wrapImaginaryLiteralArm5(d as unknown as T.ImaginaryLiteralArm5, t),
-	[TSKindId.ImaginaryLiteralArm6]: (d, t) => wrapImaginaryLiteralArm6(d as unknown as T.ImaginaryLiteralArm6, t),
-	[TSKindId.ImaginaryLiteralArm7]: (d, t) => wrapImaginaryLiteralArm7(d as unknown as T.ImaginaryLiteralArm7, t),
-	[TSKindId.ImaginaryLiteralArm8]: (d, t) => wrapImaginaryLiteralArm8(d as unknown as T.ImaginaryLiteralArm8, t),
-	[TSKindId.ImaginaryLiteralArm9Arm1]: (d, t) =>
-		wrapImaginaryLiteralArm9Arm1(d as unknown as T.ImaginaryLiteralArm9Arm1, t),
-	[TSKindId.ImaginaryLiteralArm9Arm2]: (d, t) =>
-		wrapImaginaryLiteralArm9Arm2(d as unknown as T.ImaginaryLiteralArm9Arm2, t),
-	[TSKindId.ImaginaryLiteralArm9Arm3]: (d, t) =>
-		wrapImaginaryLiteralArm9Arm3(d as unknown as T.ImaginaryLiteralArm9Arm3, t),
-	[TSKindId.CommentArm1]: (d, t) => wrapCommentArm1(d as unknown as T.CommentArm1, t),
-	[TSKindId.CommentArm2]: (d, t) => wrapCommentArm2(d as unknown as T.CommentArm2, t),
-	[TSKindId.SourceFileArm1]: (d, t) => wrapSourceFileArm1(d as unknown as T.SourceFileArm1, t),
-	[TSKindId.SourceFileArm2]: (d, t) => wrapSourceFileArm2(d as unknown as T.SourceFileArm2, t),
 	[TSKindId.ImportSpecs]: (d, t) => wrapImportSpecs(d as unknown as T.ImportSpecs, t),
 	[TSKindId.TypeParameterDeclarations]: (d, t) =>
 		wrapTypeParameterDeclarations(d as unknown as T.TypeParameterDeclarations, t),
 	[TSKindId.ParameterListElements]: (d, t) => wrapParameterListElements(d as unknown as T.ParameterListElements, t),
-	[TSKindId.TypeDeclarationElements]: (d, t) =>
-		wrapTypeDeclarationElements(d as unknown as T.TypeDeclarationElements, t),
+	[287]: (d, t) => wrapParameterListElements(d as unknown as T.ParameterListElements, t),
 	[TSKindId.TypeElems]: (d, t) => wrapTypeElems(d as unknown as T.TypeElems, t),
 	[TSKindId.FieldDeclarations]: (d, t) => wrapFieldDeclarations(d as unknown as T.FieldDeclarations, t),
 	[TSKindId.InterfaceElems]: (d, t) => wrapInterfaceElems(d as unknown as T.InterfaceElems, t),
-	[TSKindId.Statements]: (d, t) => wrapStatements(d as unknown as T.Statements, t),
-	[TSKindId.CallExpressionArm1]: (d, t) => wrapCallExpressionArm1(d as unknown as T.CallExpressionArm1, t),
-	[TSKindId.CallExpressionArm2]: (d, t) => wrapCallExpressionArm2(d as unknown as T.CallExpressionArm2, t),
 	[TSKindId.ArgumentListElements]: (d, t) => wrapArgumentListElements(d as unknown as T.ArgumentListElements, t),
 	[TSKindId.Types]: (d, t) => wrapTypes(d as unknown as T.Types, t),
 	[TSKindId.LiteralValueElements]: (d, t) => wrapLiteralValueElements(d as unknown as T.LiteralValueElements, t),
-	[TSKindId.ImportSpecListGroup]: (d, t) => wrapImportSpecListGroup(d as unknown as T.ImportSpecListGroup, t),
-	[TSKindId.ConstDeclarationArm]: (d, t) => wrapConstDeclarationArm(d as unknown as T.ConstDeclarationArm, t),
-	[TSKindId.ConstSpecGroup]: (d, t) => wrapConstSpecGroup(d as unknown as T.ConstSpecGroup, t),
-	[TSKindId.VarSpecArm]: (d, t) => wrapVarSpecArm(d as unknown as T.VarSpecArm, t),
-	[TSKindId.TypeDeclarationGroup]: (d, t) => wrapTypeDeclarationGroup(d as unknown as T.TypeDeclarationGroup, t),
-	[TSKindId.TypeDeclarationArm]: (d, t) => wrapTypeDeclarationArm(d as unknown as T.TypeDeclarationArm, t),
-	[TSKindId.FieldDeclarationListGroup]: (d, t) =>
-		wrapFieldDeclarationListGroup(d as unknown as T.FieldDeclarationListGroup, t),
-	[TSKindId.FieldDeclarationArm]: (d, t) => wrapFieldDeclarationArm(d as unknown as T.FieldDeclarationArm, t),
-	[TSKindId.InterfaceTypeGroup]: (d, t) => wrapInterfaceTypeGroup(d as unknown as T.InterfaceTypeGroup, t),
-	[TSKindId.StatementListGroup]: (d, t) => wrapStatementListGroup(d as unknown as T.StatementListGroup, t),
-	[TSKindId.StatementListArm]: (d, t) => wrapStatementListArm(d as unknown as T.StatementListArm, t),
-	[TSKindId.ReceiveStatementGroup]: (d, t) => wrapReceiveStatementGroup(d as unknown as T.ReceiveStatementGroup, t),
 	[TSKindId.SpecialArgumentListGroup]: (d, t) =>
 		wrapSpecialArgumentListGroup(d as unknown as T.SpecialArgumentListGroup, t),
+	[TSKindId.ConstSpecList]: (d, t) => wrapConstSpecList(d as unknown as T.ConstSpecList, t),
+	[TSKindId.ConstSpecs]: (d, t) => wrapConstSpecs(d as unknown as T.ConstSpecs, t),
+	[TSKindId.VarSpecs]: (d, t) => wrapVarSpecs(d as unknown as T.VarSpecs, t),
+	[TSKindId.TypeSpecList]: (d, t) => wrapTypeSpecList(d as unknown as T.TypeSpecList, t),
+	[TSKindId.TypeSpecs]: (d, t) => wrapTypeSpecs(d as unknown as T.TypeSpecs, t),
+	[TSKindId.AssignmentStatementPlain]: (d, t) =>
+		wrapAssignmentStatementPlain(d as unknown as T.AssignmentStatementPlain, t),
+	[TSKindId.AssignmentStatementCompound]: (d, t) =>
+		wrapAssignmentStatementCompound(d as unknown as T.AssignmentStatementCompound, t),
+	[TSKindId.CallExpressionAllocation]: (d, t) =>
+		wrapCallExpressionAllocation(d as unknown as T.CallExpressionAllocation, t),
+	[TSKindId.CallExpressionCall]: (d, t) => wrapCallExpressionCall(d as unknown as T.CallExpressionCall, t),
 	[TSKindId.ChannelTypeBidirectional]: (d, t) =>
 		wrapChannelTypeBidirectional(d as unknown as T.ChannelTypeBidirectional, t),
 	[TSKindId.ChannelTypeSendOnly]: (d, t) => wrapChannelTypeSendOnly(d as unknown as T.ChannelTypeSendOnly, t),
 	[TSKindId.ChannelTypeReceiveOnly]: (d, t) => wrapChannelTypeReceiveOnly(d as unknown as T.ChannelTypeReceiveOnly, t),
+	[TSKindId.CommentLine]: (d, t) => wrapCommentLine(d as unknown as T.CommentLine, t),
+	[TSKindId.CommentBlock]: (d, t) => wrapCommentBlock(d as unknown as T.CommentBlock, t),
+	[TSKindId.ConstSpecImplicit]: (d, t) => wrapConstSpecImplicit(d as unknown as T.ConstSpecImplicit, t),
+	[TSKindId.ConstSpecExplicit]: (d, t) => wrapConstSpecExplicit(d as unknown as T.ConstSpecExplicit, t),
+	[TSKindId.EscapeSequenceSimple]: (d, t) => wrapEscapeSequenceSimple(d as unknown as T.EscapeSequenceSimple, t),
+	[TSKindId.EscapeSequenceOctal]: (d, t) => wrapEscapeSequenceOctal(d as unknown as T.EscapeSequenceOctal, t),
+	[TSKindId.EscapeSequenceHex]: (d, t) => wrapEscapeSequenceHex(d as unknown as T.EscapeSequenceHex, t),
+	[TSKindId.EscapeSequenceUnicodeFixed]: (d, t) =>
+		wrapEscapeSequenceUnicodeFixed(d as unknown as T.EscapeSequenceUnicodeFixed, t),
+	[TSKindId.EscapeSequenceUnicodeWide]: (d, t) =>
+		wrapEscapeSequenceUnicodeWide(d as unknown as T.EscapeSequenceUnicodeWide, t),
+	[TSKindId.FieldDeclarationNamed]: (d, t) => wrapFieldDeclarationNamed(d as unknown as T.FieldDeclarationNamed, t),
+	[TSKindId.FieldDeclarationEmbedded]: (d, t) =>
+		wrapFieldDeclarationEmbedded(d as unknown as T.FieldDeclarationEmbedded, t),
+	[TSKindId.FloatLiteralPoint]: (d, t) => wrapFloatLiteralPoint(d as unknown as T.FloatLiteralPoint, t),
+	[TSKindId.FloatLiteralLeadingPoint]: (d, t) =>
+		wrapFloatLiteralLeadingPoint(d as unknown as T.FloatLiteralLeadingPoint, t),
+	[TSKindId.FloatLiteralScientific]: (d, t) => wrapFloatLiteralScientific(d as unknown as T.FloatLiteralScientific, t),
+	[TSKindId.ForStatementBare]: (d, t) => wrapForStatementBare(d as unknown as T.ForStatementBare, t),
+	[TSKindId.ForStatementCondition]: (d, t) => wrapForStatementCondition(d as unknown as T.ForStatementCondition, t),
+	[TSKindId.ForStatementClause]: (d, t) => wrapForStatementClause(d as unknown as T.ForStatementClause, t),
+	[TSKindId.ForStatementRange]: (d, t) => wrapForStatementRange(d as unknown as T.ForStatementRange, t),
+	[TSKindId.ImaginaryLiteralDecimal]: (d, t) =>
+		wrapImaginaryLiteralDecimal(d as unknown as T.ImaginaryLiteralDecimal, t),
+	[TSKindId.ImaginaryLiteralBinary]: (d, t) => wrapImaginaryLiteralBinary(d as unknown as T.ImaginaryLiteralBinary, t),
+	[TSKindId.ImaginaryLiteralOctal]: (d, t) => wrapImaginaryLiteralOctal(d as unknown as T.ImaginaryLiteralOctal, t),
+	[TSKindId.ImaginaryLiteralHex]: (d, t) => wrapImaginaryLiteralHex(d as unknown as T.ImaginaryLiteralHex, t),
+	[TSKindId.ImaginaryLiteralFloatPoint]: (d, t) =>
+		wrapImaginaryLiteralFloatPoint(d as unknown as T.ImaginaryLiteralFloatPoint, t),
+	[TSKindId.ImaginaryLiteralFloatLeadingPoint]: (d, t) =>
+		wrapImaginaryLiteralFloatLeadingPoint(d as unknown as T.ImaginaryLiteralFloatLeadingPoint, t),
+	[TSKindId.ImaginaryLiteralFloatScientific]: (d, t) =>
+		wrapImaginaryLiteralFloatScientific(d as unknown as T.ImaginaryLiteralFloatScientific, t),
+	[TSKindId.ImaginaryLiteralFloatHex]: (d, t) =>
+		wrapImaginaryLiteralFloatHex(d as unknown as T.ImaginaryLiteralFloatHex, t),
+	[TSKindId.IntLiteralBinary]: (d, t) => wrapIntLiteralBinary(d as unknown as T.IntLiteralBinary, t),
+	[TSKindId.IntLiteralOctal]: (d, t) => wrapIntLiteralOctal(d as unknown as T.IntLiteralOctal, t),
+	[TSKindId.IntLiteralLegacyOctal]: (d, t) => wrapIntLiteralLegacyOctal(d as unknown as T.IntLiteralLegacyOctal, t),
+	[TSKindId.IntLiteralHex]: (d, t) => wrapIntLiteralHex(d as unknown as T.IntLiteralHex, t),
+	[TSKindId.RangeClauseBare]: (d, t) => wrapRangeClauseBare(d as unknown as T.RangeClauseBare, t),
+	[TSKindId.RangeClauseAssign]: (d, t) => wrapRangeClauseAssign(d as unknown as T.RangeClauseAssign, t),
+	[TSKindId.RangeClauseDefine]: (d, t) => wrapRangeClauseDefine(d as unknown as T.RangeClauseDefine, t),
 	[TSKindId.RuneLiteralPlain]: (d, t) => wrapRuneLiteralPlain(d as unknown as T.RuneLiteralPlain, t),
-	[TSKindId.RuneLiteralEscapedHexByte]: (d, t) =>
-		wrapRuneLiteralEscapedHexByte(d as unknown as T.RuneLiteralEscapedHexByte, t),
-	[TSKindId.RuneLiteralEscapedOctalByte]: (d, t) =>
-		wrapRuneLiteralEscapedOctalByte(d as unknown as T.RuneLiteralEscapedOctalByte, t),
-	[TSKindId.RuneLiteralEscapedLittleU]: (d, t) =>
-		wrapRuneLiteralEscapedLittleU(d as unknown as T.RuneLiteralEscapedLittleU, t),
-	[TSKindId.RuneLiteralEscapedBigU]: (d, t) => wrapRuneLiteralEscapedBigU(d as unknown as T.RuneLiteralEscapedBigU, t),
-	[TSKindId.RuneLiteralEscapedChar]: (d, t) => wrapRuneLiteralEscapedChar(d as unknown as T.RuneLiteralEscapedChar, t),
+	[TSKindId.RuneLiteralEscapedHex]: (d, t) => wrapRuneLiteralEscapedHex(d as unknown as T.RuneLiteralEscapedHex, t),
+	[TSKindId.RuneLiteralEscapedOctal]: (d, t) =>
+		wrapRuneLiteralEscapedOctal(d as unknown as T.RuneLiteralEscapedOctal, t),
+	[TSKindId.RuneLiteralEscapedUnicodeFixed]: (d, t) =>
+		wrapRuneLiteralEscapedUnicodeFixed(d as unknown as T.RuneLiteralEscapedUnicodeFixed, t),
+	[TSKindId.RuneLiteralEscapedUnicodeWide]: (d, t) =>
+		wrapRuneLiteralEscapedUnicodeWide(d as unknown as T.RuneLiteralEscapedUnicodeWide, t),
+	[TSKindId.RuneLiteralEscapedSimple]: (d, t) =>
+		wrapRuneLiteralEscapedSimple(d as unknown as T.RuneLiteralEscapedSimple, t),
+	[TSKindId.SliceExpressionSimple]: (d, t) => wrapSliceExpressionSimple(d as unknown as T.SliceExpressionSimple, t),
+	[TSKindId.SliceExpressionFull]: (d, t) => wrapSliceExpressionFull(d as unknown as T.SliceExpressionFull, t),
+	[TSKindId.VarSpecTyped]: (d, t) => wrapVarSpecTyped(d as unknown as T.VarSpecTyped, t),
+	[TSKindId.VarSpecInferred]: (d, t) => wrapVarSpecInferred(d as unknown as T.VarSpecInferred, t),
+	[TSKindId.ElidedLiteralValue]: (d, t) => wrapElidedLiteralValue(d as unknown as T.ElidedLiteralValue, t),
+	[TSKindId.ReceiveStatementAssign]: (d, t) => wrapReceiveStatementAssign(d as unknown as T.ReceiveStatementAssign, t),
+	[TSKindId.ReceiveStatementDefine]: (d, t) => wrapReceiveStatementDefine(d as unknown as T.ReceiveStatementDefine, t),
+	[TSKindId.DefaultCommunicationCase]: (d, t) =>
+		wrapDefaultCommunicationCase(d as unknown as T.DefaultCommunicationCase, t),
+	[TSKindId.TypeElemUnion]: (d, t) => wrapTypeElemUnion(d as unknown as T.TypeElemUnion, t),
 	[TSKindId.TypeConstraint]: (d, t) => wrapTypeConstraint(d as unknown as T.TypeConstraint, t),
 	[TSKindId.SourceFileText]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.Identifier]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.RawStringLiteralContent]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.InterpretedStringLiteralContent]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.IntLiteralArm1]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.IntLiteralArm3]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.IntLiteralArm4]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.IntLiteralArm5]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.FloatLiteralArm2]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.ImportSpecListArm]: (d, t) => wrapLeaf(d, t),
+	[TSKindId.FloatLiteralHex]: (d, t) => wrapLeaf(d, t),
+	[TSKindId.IntLiteralDecimal]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.Error]: (d, t) => wrapError(d, t)
 };
 
@@ -17446,16 +19105,16 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ImportSpec]: viewImportSpec,
 	[TSKindId.ImportSpecList]: viewImportSpecList,
 	[TSKindId.ConstDeclaration]: viewConstDeclaration,
-	[TSKindId.ConstSpec]: viewConstSpec,
 	[TSKindId.VarDeclaration]: viewVarDeclaration,
-	[TSKindId.VarSpec]: viewVarSpec,
 	[TSKindId.VarSpecList]: viewVarSpecList,
 	[TSKindId.FunctionDeclaration]: viewFunctionDeclaration,
 	[TSKindId.MethodDeclaration]: viewMethodDeclaration,
 	[TSKindId.TypeParameterList]: viewTypeParameterList,
 	[TSKindId.TypeParameterDeclaration]: viewTypeParameterDeclaration,
 	[TSKindId.ParameterList]: viewParameterList,
+	[286]: viewParameterList,
 	[TSKindId.ParameterDeclaration]: viewParameterDeclaration,
+	[288]: viewParameterDeclaration,
 	[TSKindId.VariadicParameterDeclaration]: viewVariadicParameterDeclaration,
 	[TSKindId.TypeAlias]: viewTypeAlias,
 	[TSKindId.TypeDeclaration]: viewTypeDeclaration,
@@ -17465,14 +19124,13 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.GenericType]: viewGenericType,
 	[TSKindId.TypeArguments]: viewTypeArguments,
 	[TSKindId.PointerType]: viewPointerType,
-	[269]: viewPointerType,
+	[294]: viewPointerType,
 	[TSKindId.ArrayType]: viewArrayType,
 	[TSKindId.ImplicitLengthArrayType]: viewImplicitLengthArrayType,
 	[TSKindId.SliceType]: viewSliceType,
 	[TSKindId.StructType]: viewStructType,
 	[TSKindId.NegatedType]: viewNegatedType,
 	[TSKindId.FieldDeclarationList]: viewFieldDeclarationList,
-	[TSKindId.FieldDeclaration]: viewFieldDeclaration,
 	[TSKindId.InterfaceType]: viewInterfaceType,
 	[TSKindId.MethodElem]: viewMethodElem,
 	[TSKindId.TypeElem]: viewTypeElem,
@@ -17485,7 +19143,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ReceiveStatement]: viewReceiveStatement,
 	[TSKindId.IncStatement]: viewIncStatement,
 	[TSKindId.DecStatement]: viewDecStatement,
-	[TSKindId.AssignmentStatement]: viewAssignmentStatement,
 	[TSKindId.ShortVarDeclaration]: viewShortVarDeclaration,
 	[TSKindId.LabeledStatement]: viewLabeledStatement,
 	[TSKindId.EmptyLabeledStatement]: viewEmptyLabeledStatement,
@@ -17496,9 +19153,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.GoStatement]: viewGoStatement,
 	[TSKindId.DeferStatement]: viewDeferStatement,
 	[TSKindId.IfStatement]: viewIfStatement,
-	[TSKindId.ForStatement]: viewForStatement,
 	[TSKindId.ForClause]: viewForClause,
-	[TSKindId.RangeClause]: viewRangeClause,
 	[TSKindId.ExpressionSwitchStatement]: viewExpressionSwitchStatement,
 	[TSKindId.ExpressionCase]: viewExpressionCase,
 	[TSKindId.DefaultCase]: viewDefaultCase,
@@ -17507,13 +19162,11 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.SelectStatement]: viewSelectStatement,
 	[TSKindId.CommunicationCase]: viewCommunicationCase,
 	[TSKindId.ParenthesizedExpression]: viewParenthesizedExpression,
-	[TSKindId.CallExpression]: viewCallExpression,
 	[TSKindId.VariadicArgument]: viewVariadicArgument,
 	[TSKindId.SpecialArgumentList]: viewSpecialArgumentList,
 	[TSKindId.ArgumentList]: viewArgumentList,
 	[TSKindId.SelectorExpression]: viewSelectorExpression,
 	[TSKindId.IndexExpression]: viewIndexExpression,
-	[TSKindId.SliceExpression]: viewSliceExpression,
 	[TSKindId.TypeAssertionExpression]: viewTypeAssertionExpression,
 	[TSKindId.TypeConversionExpression]: viewTypeConversionExpression,
 	[TSKindId.TypeInstantiationExpression]: viewTypeInstantiationExpression,
@@ -17527,70 +19180,95 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.QualifiedType]: viewQualifiedType,
 	[TSKindId.RawStringLiteral]: viewRawStringLiteral,
 	[TSKindId.InterpretedStringLiteral]: viewInterpretedStringLiteral,
-	[TSKindId.EscapeSequenceArm1]: viewEscapeSequenceArm1,
-	[TSKindId.EscapeSequenceArm2]: viewEscapeSequenceArm2,
-	[TSKindId.EscapeSequenceArm3]: viewEscapeSequenceArm3,
-	[TSKindId.EscapeSequenceArm4]: viewEscapeSequenceArm4,
-	[TSKindId.EscapeSequenceArm5]: viewEscapeSequenceArm5,
-	[TSKindId.FloatLiteralArm1]: viewFloatLiteralArm1,
-	[TSKindId.FloatLiteralArm3]: viewFloatLiteralArm3,
-	[TSKindId.FloatLiteralArm4Arm1]: viewFloatLiteralArm4Arm1,
-	[TSKindId.FloatLiteralArm4Arm2]: viewFloatLiteralArm4Arm2,
-	[TSKindId.FloatLiteralArm4Arm3]: viewFloatLiteralArm4Arm3,
-	[TSKindId.ImaginaryLiteralArm1]: viewImaginaryLiteralArm1,
-	[TSKindId.ImaginaryLiteralArm2]: viewImaginaryLiteralArm2,
-	[TSKindId.ImaginaryLiteralArm3]: viewImaginaryLiteralArm3,
-	[TSKindId.ImaginaryLiteralArm4]: viewImaginaryLiteralArm4,
-	[TSKindId.ImaginaryLiteralArm5]: viewImaginaryLiteralArm5,
-	[TSKindId.ImaginaryLiteralArm6]: viewImaginaryLiteralArm6,
-	[TSKindId.ImaginaryLiteralArm7]: viewImaginaryLiteralArm7,
-	[TSKindId.ImaginaryLiteralArm8]: viewImaginaryLiteralArm8,
-	[TSKindId.ImaginaryLiteralArm9Arm1]: viewImaginaryLiteralArm9Arm1,
-	[TSKindId.ImaginaryLiteralArm9Arm2]: viewImaginaryLiteralArm9Arm2,
-	[TSKindId.ImaginaryLiteralArm9Arm3]: viewImaginaryLiteralArm9Arm3,
-	[TSKindId.CommentArm1]: viewCommentArm1,
-	[TSKindId.CommentArm2]: viewCommentArm2,
-	[TSKindId.SourceFileArm1]: viewSourceFileArm1,
-	[TSKindId.SourceFileArm2]: viewSourceFileArm2,
 	[TSKindId.ImportSpecs]: viewImportSpecs,
 	[TSKindId.TypeParameterDeclarations]: viewTypeParameterDeclarations,
 	[TSKindId.ParameterListElements]: viewParameterListElements,
-	[TSKindId.TypeDeclarationElements]: viewTypeDeclarationElements,
+	[287]: viewParameterListElements,
 	[TSKindId.TypeElems]: viewTypeElems,
 	[TSKindId.FieldDeclarations]: viewFieldDeclarations,
 	[TSKindId.InterfaceElems]: viewInterfaceElems,
-	[TSKindId.Statements]: viewStatements,
-	[TSKindId.CallExpressionArm1]: viewCallExpressionArm1,
-	[TSKindId.CallExpressionArm2]: viewCallExpressionArm2,
 	[TSKindId.ArgumentListElements]: viewArgumentListElements,
 	[TSKindId.Types]: viewTypes,
 	[TSKindId.LiteralValueElements]: viewLiteralValueElements,
-	[TSKindId.ImportSpecListGroup]: viewImportSpecListGroup,
-	[TSKindId.ConstDeclarationArm]: viewConstDeclarationArm,
-	[TSKindId.ConstSpecGroup]: viewConstSpecGroup,
-	[TSKindId.VarSpecArm]: viewVarSpecArm,
-	[TSKindId.TypeDeclarationGroup]: viewTypeDeclarationGroup,
-	[TSKindId.TypeDeclarationArm]: viewTypeDeclarationArm,
-	[TSKindId.FieldDeclarationListGroup]: viewFieldDeclarationListGroup,
-	[TSKindId.FieldDeclarationArm]: viewFieldDeclarationArm,
-	[TSKindId.InterfaceTypeGroup]: viewInterfaceTypeGroup,
-	[TSKindId.StatementListGroup]: viewStatementListGroup,
-	[TSKindId.StatementListArm]: viewStatementListArm,
-	[TSKindId.ReceiveStatementGroup]: viewReceiveStatementGroup,
 	[TSKindId.SpecialArgumentListGroup]: viewSpecialArgumentListGroup,
+	[TSKindId.ConstSpecList]: viewConstSpecList,
+	[TSKindId.ConstSpecs]: viewConstSpecs,
+	[TSKindId.VarSpecs]: viewVarSpecs,
+	[TSKindId.TypeSpecList]: viewTypeSpecList,
+	[TSKindId.TypeSpecs]: viewTypeSpecs,
+	[TSKindId.AssignmentStatementPlain]: viewAssignmentStatementPlain,
+	[TSKindId.AssignmentStatementCompound]: viewAssignmentStatementCompound,
+	[TSKindId.CallExpressionAllocation]: viewCallExpressionAllocation,
+	[TSKindId.CallExpressionCall]: viewCallExpressionCall,
 	[TSKindId.ChannelTypeBidirectional]: viewChannelTypeBidirectional,
 	[TSKindId.ChannelTypeSendOnly]: viewChannelTypeSendOnly,
 	[TSKindId.ChannelTypeReceiveOnly]: viewChannelTypeReceiveOnly,
+	[TSKindId.CommentLine]: viewCommentLine,
+	[TSKindId.CommentBlock]: viewCommentBlock,
+	[TSKindId.ConstSpecImplicit]: viewConstSpecImplicit,
+	[TSKindId.ConstSpecExplicit]: viewConstSpecExplicit,
+	[TSKindId.EscapeSequenceSimple]: viewEscapeSequenceSimple,
+	[TSKindId.EscapeSequenceOctal]: viewEscapeSequenceOctal,
+	[TSKindId.EscapeSequenceHex]: viewEscapeSequenceHex,
+	[TSKindId.EscapeSequenceUnicodeFixed]: viewEscapeSequenceUnicodeFixed,
+	[TSKindId.EscapeSequenceUnicodeWide]: viewEscapeSequenceUnicodeWide,
+	[TSKindId.FieldDeclarationNamed]: viewFieldDeclarationNamed,
+	[TSKindId.FieldDeclarationEmbedded]: viewFieldDeclarationEmbedded,
+	[TSKindId.FloatLiteralPoint]: viewFloatLiteralPoint,
+	[TSKindId.FloatLiteralLeadingPoint]: viewFloatLiteralLeadingPoint,
+	[TSKindId.FloatLiteralScientific]: viewFloatLiteralScientific,
+	[TSKindId.ForStatementBare]: viewForStatementBare,
+	[TSKindId.ForStatementCondition]: viewForStatementCondition,
+	[TSKindId.ForStatementClause]: viewForStatementClause,
+	[TSKindId.ForStatementRange]: viewForStatementRange,
+	[TSKindId.ImaginaryLiteralDecimal]: viewImaginaryLiteralDecimal,
+	[TSKindId.ImaginaryLiteralBinary]: viewImaginaryLiteralBinary,
+	[TSKindId.ImaginaryLiteralOctal]: viewImaginaryLiteralOctal,
+	[TSKindId.ImaginaryLiteralHex]: viewImaginaryLiteralHex,
+	[TSKindId.ImaginaryLiteralFloatPoint]: viewImaginaryLiteralFloatPoint,
+	[TSKindId.ImaginaryLiteralFloatLeadingPoint]: viewImaginaryLiteralFloatLeadingPoint,
+	[TSKindId.ImaginaryLiteralFloatScientific]: viewImaginaryLiteralFloatScientific,
+	[TSKindId.ImaginaryLiteralFloatHex]: viewImaginaryLiteralFloatHex,
+	[TSKindId.IntLiteralBinary]: viewIntLiteralBinary,
+	[TSKindId.IntLiteralOctal]: viewIntLiteralOctal,
+	[TSKindId.IntLiteralLegacyOctal]: viewIntLiteralLegacyOctal,
+	[TSKindId.IntLiteralHex]: viewIntLiteralHex,
+	[TSKindId.RangeClauseBare]: viewRangeClauseBare,
+	[TSKindId.RangeClauseAssign]: viewRangeClauseAssign,
+	[TSKindId.RangeClauseDefine]: viewRangeClauseDefine,
 	[TSKindId.RuneLiteralPlain]: viewRuneLiteralPlain,
-	[TSKindId.RuneLiteralEscapedHexByte]: viewRuneLiteralEscapedHexByte,
-	[TSKindId.RuneLiteralEscapedOctalByte]: viewRuneLiteralEscapedOctalByte,
-	[TSKindId.RuneLiteralEscapedLittleU]: viewRuneLiteralEscapedLittleU,
-	[TSKindId.RuneLiteralEscapedBigU]: viewRuneLiteralEscapedBigU,
-	[TSKindId.RuneLiteralEscapedChar]: viewRuneLiteralEscapedChar,
+	[TSKindId.RuneLiteralEscapedHex]: viewRuneLiteralEscapedHex,
+	[TSKindId.RuneLiteralEscapedOctal]: viewRuneLiteralEscapedOctal,
+	[TSKindId.RuneLiteralEscapedUnicodeFixed]: viewRuneLiteralEscapedUnicodeFixed,
+	[TSKindId.RuneLiteralEscapedUnicodeWide]: viewRuneLiteralEscapedUnicodeWide,
+	[TSKindId.RuneLiteralEscapedSimple]: viewRuneLiteralEscapedSimple,
+	[TSKindId.SliceExpressionSimple]: viewSliceExpressionSimple,
+	[TSKindId.SliceExpressionFull]: viewSliceExpressionFull,
+	[TSKindId.VarSpecTyped]: viewVarSpecTyped,
+	[TSKindId.VarSpecInferred]: viewVarSpecInferred,
+	[TSKindId.ElidedLiteralValue]: viewElidedLiteralValue,
+	[TSKindId.ReceiveStatementAssign]: viewReceiveStatementAssign,
+	[TSKindId.ReceiveStatementDefine]: viewReceiveStatementDefine,
+	[TSKindId.DefaultCommunicationCase]: viewDefaultCommunicationCase,
+	[TSKindId.TypeElemUnion]: viewTypeElemUnion,
 	[TSKindId.TypeConstraint]: viewTypeConstraint
 };
 
 export const nativeSlots: NativeSlots = Object.freeze({
+	[TSKindId.ImportSpecList]: Object.freeze({
+		importSpecs(this: object) {
+			return isRecordPosition(this)
+				? viewImportSpecList$importSpecs$native.call(this as unknown as RecordHandle)
+				: wrapImportSpecList$importSpecs$native.call(this);
+		}
+	}),
+	[TSKindId.VarSpecList]: Object.freeze({
+		varSpecs(this: object) {
+			return isRecordPosition(this)
+				? viewVarSpecList$varSpecs$native.call(this as unknown as RecordHandle)
+				: wrapVarSpecList$varSpecs$native.call(this);
+		}
+	}),
 	[TSKindId.FunctionDeclaration]: Object.freeze({
 		typeParameters(this: object) {
 			return isRecordPosition(this)
@@ -17636,6 +19314,13 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapParameterList$elements$native.call(this);
 		}
 	}),
+	[286]: Object.freeze({
+		elements(this: object) {
+			return isRecordPosition(this)
+				? viewParameterList$elements$native.call(this as unknown as RecordHandle)
+				: wrapParameterList$elements$native.call(this);
+		}
+	}),
 	[TSKindId.TypeAlias]: Object.freeze({
 		typeParameters(this: object) {
 			return isRecordPosition(this)
@@ -17665,17 +19350,24 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.StructType]: Object.freeze({
-		fieldDeclarationList(this: object) {
+		members(this: object) {
 			return isRecordPosition(this)
-				? viewStructType$fieldDeclarationList$native.call(this as unknown as RecordHandle)
-				: wrapStructType$fieldDeclarationList$native.call(this);
+				? viewStructType$members$native.call(this as unknown as RecordHandle)
+				: wrapStructType$members$native.call(this);
 		}
 	}),
-	[TSKindId.FieldDeclaration]: Object.freeze({
-		fieldDeclarationArm(this: object) {
+	[TSKindId.FieldDeclarationList]: Object.freeze({
+		fieldDeclarations(this: object) {
 			return isRecordPosition(this)
-				? viewFieldDeclaration$fieldDeclarationArm$native.call(this as unknown as RecordHandle)
-				: wrapFieldDeclaration$fieldDeclarationArm$native.call(this);
+				? viewFieldDeclarationList$fieldDeclarations$native.call(this as unknown as RecordHandle)
+				: wrapFieldDeclarationList$fieldDeclarations$native.call(this);
+		}
+	}),
+	[TSKindId.InterfaceType]: Object.freeze({
+		interfaceElems(this: object) {
+			return isRecordPosition(this)
+				? viewInterfaceType$interfaceElems$native.call(this as unknown as RecordHandle)
+				: wrapInterfaceType$interfaceElems$native.call(this);
 		}
 	}),
 	[TSKindId.MethodElem]: Object.freeze({
@@ -17697,18 +19389,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewBlock$statementList$native.call(this as unknown as RecordHandle)
 				: wrapBlock$statementList$native.call(this);
-		}
-	}),
-	[TSKindId.AssignmentStatement]: Object.freeze({
-		left(this: object) {
-			return isRecordPosition(this)
-				? viewAssignmentStatement$left$native.call(this as unknown as RecordHandle)
-				: wrapAssignmentStatement$left$native.call(this);
-		},
-		right(this: object) {
-			return isRecordPosition(this)
-				? viewAssignmentStatement$right$native.call(this as unknown as RecordHandle)
-				: wrapAssignmentStatement$right$native.call(this);
 		}
 	}),
 	[TSKindId.ShortVarDeclaration]: Object.freeze({
@@ -17735,13 +19415,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewIfStatement$consequence$native.call(this as unknown as RecordHandle)
 				: wrapIfStatement$consequence$native.call(this);
-		}
-	}),
-	[TSKindId.ForStatement]: Object.freeze({
-		body(this: object) {
-			return isRecordPosition(this)
-				? viewForStatement$body$native.call(this as unknown as RecordHandle)
-				: wrapForStatement$body$native.call(this);
 		}
 	}),
 	[TSKindId.ExpressionCase]: Object.freeze({
@@ -17836,79 +19509,133 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapFuncLiteral$body$native.call(this);
 		}
 	}),
-	[TSKindId.CallExpressionArm1]: Object.freeze({
-		arguments(this: object) {
+	[TSKindId.TypeElems]: Object.freeze({
+		items(this: object) {
 			return isRecordPosition(this)
-				? viewCallExpressionArm1$arguments$native.call(this as unknown as RecordHandle)
-				: wrapCallExpressionArm1$arguments$native.call(this);
+				? viewTypeElems$items$native.call(this as unknown as RecordHandle)
+				: wrapTypeElems$items$native.call(this);
 		}
 	}),
-	[TSKindId.CallExpressionArm2]: Object.freeze({
+	[TSKindId.ConstSpecList]: Object.freeze({
+		constSpecs(this: object) {
+			return isRecordPosition(this)
+				? viewConstSpecList$constSpecs$native.call(this as unknown as RecordHandle)
+				: wrapConstSpecList$constSpecs$native.call(this);
+		}
+	}),
+	[TSKindId.TypeSpecList]: Object.freeze({
+		typeSpecs(this: object) {
+			return isRecordPosition(this)
+				? viewTypeSpecList$typeSpecs$native.call(this as unknown as RecordHandle)
+				: wrapTypeSpecList$typeSpecs$native.call(this);
+		}
+	}),
+	[TSKindId.AssignmentStatementPlain]: Object.freeze({
+		left(this: object) {
+			return isRecordPosition(this)
+				? viewAssignmentStatementPlain$left$native.call(this as unknown as RecordHandle)
+				: wrapAssignmentStatementPlain$left$native.call(this);
+		},
+		right(this: object) {
+			return isRecordPosition(this)
+				? viewAssignmentStatementPlain$right$native.call(this as unknown as RecordHandle)
+				: wrapAssignmentStatementPlain$right$native.call(this);
+		}
+	}),
+	[TSKindId.CallExpressionAllocation]: Object.freeze({
+		arguments(this: object) {
+			return isRecordPosition(this)
+				? viewCallExpressionAllocation$arguments$native.call(this as unknown as RecordHandle)
+				: wrapCallExpressionAllocation$arguments$native.call(this);
+		}
+	}),
+	[TSKindId.CallExpressionCall]: Object.freeze({
 		typeArguments(this: object) {
 			return isRecordPosition(this)
-				? viewCallExpressionArm2$typeArguments$native.call(this as unknown as RecordHandle)
-				: wrapCallExpressionArm2$typeArguments$native.call(this);
+				? viewCallExpressionCall$typeArguments$native.call(this as unknown as RecordHandle)
+				: wrapCallExpressionCall$typeArguments$native.call(this);
 		},
 		arguments(this: object) {
 			return isRecordPosition(this)
-				? viewCallExpressionArm2$arguments$native.call(this as unknown as RecordHandle)
-				: wrapCallExpressionArm2$arguments$native.call(this);
+				? viewCallExpressionCall$arguments$native.call(this as unknown as RecordHandle)
+				: wrapCallExpressionCall$arguments$native.call(this);
 		}
 	}),
-	[TSKindId.ImportSpecListGroup]: Object.freeze({
-		importSpecs(this: object) {
-			return isRecordPosition(this)
-				? viewImportSpecListGroup$importSpecs$native.call(this as unknown as RecordHandle)
-				: wrapImportSpecListGroup$importSpecs$native.call(this);
-		}
-	}),
-	[TSKindId.ConstSpecGroup]: Object.freeze({
+	[TSKindId.ConstSpecExplicit]: Object.freeze({
 		value(this: object) {
 			return isRecordPosition(this)
-				? viewConstSpecGroup$value$native.call(this as unknown as RecordHandle)
-				: wrapConstSpecGroup$value$native.call(this);
+				? viewConstSpecExplicit$value$native.call(this as unknown as RecordHandle)
+				: wrapConstSpecExplicit$value$native.call(this);
 		}
 	}),
-	[TSKindId.VarSpecArm]: Object.freeze({
+	[TSKindId.ForStatementBare]: Object.freeze({
+		body(this: object) {
+			return isRecordPosition(this)
+				? viewForStatementBare$body$native.call(this as unknown as RecordHandle)
+				: wrapForStatementBare$body$native.call(this);
+		}
+	}),
+	[TSKindId.ForStatementCondition]: Object.freeze({
+		body(this: object) {
+			return isRecordPosition(this)
+				? viewForStatementCondition$body$native.call(this as unknown as RecordHandle)
+				: wrapForStatementCondition$body$native.call(this);
+		}
+	}),
+	[TSKindId.ForStatementClause]: Object.freeze({
+		body(this: object) {
+			return isRecordPosition(this)
+				? viewForStatementClause$body$native.call(this as unknown as RecordHandle)
+				: wrapForStatementClause$body$native.call(this);
+		}
+	}),
+	[TSKindId.ForStatementRange]: Object.freeze({
+		body(this: object) {
+			return isRecordPosition(this)
+				? viewForStatementRange$body$native.call(this as unknown as RecordHandle)
+				: wrapForStatementRange$body$native.call(this);
+		}
+	}),
+	[TSKindId.VarSpecTyped]: Object.freeze({
 		value(this: object) {
 			return isRecordPosition(this)
-				? viewVarSpecArm$value$native.call(this as unknown as RecordHandle)
-				: wrapVarSpecArm$value$native.call(this);
+				? viewVarSpecTyped$value$native.call(this as unknown as RecordHandle)
+				: wrapVarSpecTyped$value$native.call(this);
 		}
 	}),
-	[TSKindId.TypeDeclarationGroup]: Object.freeze({
+	[TSKindId.VarSpecInferred]: Object.freeze({
+		value(this: object) {
+			return isRecordPosition(this)
+				? viewVarSpecInferred$value$native.call(this as unknown as RecordHandle)
+				: wrapVarSpecInferred$value$native.call(this);
+		}
+	}),
+	[TSKindId.ElidedLiteralValue]: Object.freeze({
 		elements(this: object) {
 			return isRecordPosition(this)
-				? viewTypeDeclarationGroup$elements$native.call(this as unknown as RecordHandle)
-				: wrapTypeDeclarationGroup$elements$native.call(this);
+				? viewElidedLiteralValue$elements$native.call(this as unknown as RecordHandle)
+				: wrapElidedLiteralValue$elements$native.call(this);
 		}
 	}),
-	[TSKindId.FieldDeclarationListGroup]: Object.freeze({
-		fieldDeclarations(this: object) {
-			return isRecordPosition(this)
-				? viewFieldDeclarationListGroup$fieldDeclarations$native.call(this as unknown as RecordHandle)
-				: wrapFieldDeclarationListGroup$fieldDeclarations$native.call(this);
-		}
-	}),
-	[TSKindId.InterfaceTypeGroup]: Object.freeze({
-		interfaceElems(this: object) {
-			return isRecordPosition(this)
-				? viewInterfaceTypeGroup$interfaceElems$native.call(this as unknown as RecordHandle)
-				: wrapInterfaceTypeGroup$interfaceElems$native.call(this);
-		}
-	}),
-	[TSKindId.StatementListArm]: Object.freeze({
-		statements(this: object) {
-			return isRecordPosition(this)
-				? viewStatementListArm$statements$native.call(this as unknown as RecordHandle)
-				: wrapStatementListArm$statements$native.call(this);
-		}
-	}),
-	[TSKindId.ReceiveStatementGroup]: Object.freeze({
+	[TSKindId.ReceiveStatementAssign]: Object.freeze({
 		left(this: object) {
 			return isRecordPosition(this)
-				? viewReceiveStatementGroup$left$native.call(this as unknown as RecordHandle)
-				: wrapReceiveStatementGroup$left$native.call(this);
+				? viewReceiveStatementAssign$left$native.call(this as unknown as RecordHandle)
+				: wrapReceiveStatementAssign$left$native.call(this);
+		}
+	}),
+	[TSKindId.ReceiveStatementDefine]: Object.freeze({
+		left(this: object) {
+			return isRecordPosition(this)
+				? viewReceiveStatementDefine$left$native.call(this as unknown as RecordHandle)
+				: wrapReceiveStatementDefine$left$native.call(this);
+		}
+	}),
+	[TSKindId.DefaultCommunicationCase]: Object.freeze({
+		statementList(this: object) {
+			return isRecordPosition(this)
+				? viewDefaultCommunicationCase$statementList$native.call(this as unknown as RecordHandle)
+				: wrapDefaultCommunicationCase$statementList$native.call(this);
 		}
 	})
 });

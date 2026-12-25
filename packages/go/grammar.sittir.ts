@@ -1,9 +1,11 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
-import type { FieldRule, GrammarRule, SeqRule } from '@sittir/model/grammar-json';
+import type { FieldRule, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
-import { arm, copy, edit, enrich, field, prec, preference, reauthored, replace, role, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference, reauthored, replace, role, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+
+const PRIMITIVE_TYPES = ['bool', 'string', 'int', 'int8', 'int16', 'int32', 'int64', 'uint', 'uint8', 'uint16', 'uint32', 'uint64', 'uintptr', 'float32', 'float64', 'rune'] as const;
 
 const GENERIC_TYPE_MISREAD = [
 	{ text: 'type C interface { ~pkg.List[int] }\n', form: ['~', { symbol: 'generic_type' }], kind: 'negated_type', read: 'generic_type' }
@@ -25,28 +27,168 @@ const SPLIT_OPERATOR_WITNESSES = [
 	{ text: 'x := a<-b\n', counterpart: 'x := a < -b\n', form: [{ symbol: 'identifier' }, '<', { symbol: 'unary_expression' }], kind: 'binary_expression', production: LONGEST_TOKEN }
 ] as const;
 
+const SOURCE_FILE_GAP = [
+	{
+		text: 'x++\n',
+		form: [{ symbol: '_statement' }, '\n'],
+		kind: 'source_file',
+		meaning:
+			'Go spec, Source file organization: SourceFile = PackageClause ";" { ImportDecl ";" } { TopLevelDecl ";" }. The `;` separates the parts of one file (go/ast: File.Decls, one list). Upstream gives statements and declarations an arm each, with a terminator inside it, so a file reads as a list of pairs.'
+	}
+] as const;
+
+const LIST_PRODUCTION = 'Go spec, Semicolons: to allow complex statements to occupy a single line, a semicolon may be omitted before a closing `)` or `}`';
+
+const CONST_LIST_WITNESSES = [{ text: 'const (a = 1; b = 2)\n', form: ['const', '(', { symbol: 'const_spec' }, ';', { symbol: 'const_spec' }, ')'], kind: 'const_declaration' }] as const;
+
+const VAR_LIST_WITNESSES = [{ text: 'var (a = 1; b = 2)\n', form: ['(', { symbol: 'var_spec' }, ';', { symbol: 'var_spec' }, ')'], kind: 'var_spec_list' }] as const;
+
+const TYPE_LIST_GAP = [
+	{
+		text: 'type (A int; B = C)\n',
+		form: ['type', '(', { symbol: 'type_spec' }, ';', { symbol: 'type_alias' }, ')'],
+		kind: 'type_declaration',
+		meaning:
+			'Go spec, Type declarations: TypeDecl = "type" ( TypeSpec | "(" { TypeSpec ";" } ")" ), as ImportDecl and VarDecl are built (go/ast: GenDecl.Specs). Upstream has a kind for the parenthesized list of the last two and spells this one inside the declaration.'
+	}
+] as const;
+
+const PARAMETER_PRODUCTION =
+	'Go spec, Function types: the final incoming parameter in a function signature may have a type prefixed with `...`; a result and a receiver are no incoming parameters (cmd/compile: "can only use ... with final parameter in list")';
+
+const VARIADIC_BEFORE_LAST_WITNESSES = [
+	{
+		text: 'func f(a ...int, b int) {}\n',
+		form: ['(', { symbol: 'variadic_parameter_declaration' }, ',', { symbol: 'parameter_declaration' }, ')'],
+		kind: 'parameter_list',
+		production: PARAMETER_PRODUCTION
+	}
+] as const;
+
+const RESULT_GAP_MEANING =
+	'Go spec, Function types: Result = Parameters | Type. A type alone is one unnamed result, as `(int)` is (go/ast: FuncType.Results holds a Field with no Names for both). Upstream puts the bare type where the parameter list stands.';
+
+const variadicResult = (text: string, form: readonly (string | { readonly symbol: string })[], kind: string) => ({ text, form, kind, production: PARAMETER_PRODUCTION }) as const;
+
+const bareResult = (text: string, form: readonly (string | { readonly symbol: string })[], kind: string) => ({ text, form, kind, meaning: RESULT_GAP_MEANING }) as const;
+
+const ASSIGNMENT_WITNESSES = [
+	{
+		text: 'func f() { a, b += 1, 2 }\n',
+		form: [{ symbol: 'expression_list' }, '+=', { symbol: 'expression_list' }],
+		kind: 'assignment_statement',
+		production:
+			'Go spec, Assignment statements: in an assignment operation x op= y, both the left- and right-hand expression lists must contain exactly one single-valued expression (cmd/compile: "syntax error: unexpected op=, expected := or = or comma")'
+	}
+] as const;
+
+const RANGE_VARIABLES_WITNESSES = [
+	{
+		text: 'func f() { for a, b, c := range x {} }\n',
+		form: [{ symbol: 'expression_list' }, ':=', 'range', { symbol: '_expression' }],
+		kind: 'range_clause',
+		production:
+			'Go spec, For statements with range clause: the iteration variables are at most two for every range expression (cmd/compile: "range clause permits at most two iteration variables")'
+	}
+] as const;
+
+const DECIMAL_INTEGER_GAP = [
+	{
+		text: 'x := 0\n',
+		form: ['0'],
+		kind: 'int_literal',
+		meaning: 'Go spec, Integer literals: decimal_lit = "0" | ( "1" … "9" ) [ [ "_" ] decimal_digits ]. `0` is a decimal literal as `1` is; upstream spells it as an alternative of its own, so a decimal number has two forms.'
+	}
+] as const;
+
+const HEX_FLOAT_GAP = [
+	{
+		text: 'x := 0x1p-2\n',
+		form: ['0', 'x', '1', 'p', '-', '2'],
+		kind: 'float_literal',
+		meaning: 'Go spec, Floating-point literals: hex_float_lit = "0" ( "x" | "X" ) hex_mantissa hex_exponent, one notation. Upstream spells one alternative for each shape its mantissa takes.'
+	}
+] as const;
+
+const IMAGINARY_GAP = [
+	{
+		text: 'x := 0123i\n',
+		form: ['0', '1', '2', '3', 'i'],
+		kind: 'imaginary_literal',
+		meaning:
+			'Go spec, Imaginary literals: imaginary_lit = (decimal_digits | int_lit | float_lit) "i"; for backward compatibility, an integer part of decimal digits alone is a decimal integer, even if it starts with a leading `0`, so `0123i` is `123i`. Upstream\'s alternatives also read it as octal.'
+	}
+] as const;
+
+const ESCAPE_PRODUCTION =
+	'Go spec, Rune literals and String literals: escaped_char is `\\` with one of `a b f n r t v \\ "`, octal_byte_value takes exactly three octal digits and hex_byte_value exactly two hex digits; "all other sequences starting with a backslash are illegal"';
+
+const ESCAPE_WITNESSES = [{ text: 'x := "\\q"\n', form: ['\\', 'q'], kind: 'escape_sequence', production: ESCAPE_PRODUCTION }] as const;
+
+const ESCAPE_MISREAD = [{ text: 'x := "\\x414"\n', form: ['\\', 'x41'], kind: 'escape_sequence', nodeText: '\\x41' }] as const;
+
+const DECIMAL_DIGITS = /[0-9](_?[0-9])*/;
+const BINARY_DIGITS = /_?[01](_?[01])*/;
+const OCTAL_DIGITS = /_?[0-7](_?[0-7])*/;
+const HEX_DIGITS = /_?[0-9a-fA-F](_?[0-9a-fA-F])*/;
+const POINT_FLOAT = /[0-9](_?[0-9])*\.([0-9](_?[0-9])*)?([eE][+-]?[0-9](_?[0-9])*)?/;
+const LEADING_POINT_FLOAT = /\.[0-9](_?[0-9])*([eE][+-]?[0-9](_?[0-9])*)?/;
+const SCIENTIFIC_FLOAT = /[0-9](_?[0-9])*[eE][+-]?[0-9](_?[0-9])*/;
+const HEX_FLOAT = /0[xX](_?[0-9a-fA-F](_?[0-9a-fA-F])*(\.([0-9a-fA-F](_?[0-9a-fA-F])*)?)?|\.[0-9a-fA-F](_?[0-9a-fA-F])*)[pP][+-]?[0-9](_?[0-9])*/;
+
+const exponentPart = () => seq(field('marker', choice('e', 'E')), field('exponent_sign', optional(choice('-', '+'))), field('exponent', DECIMAL_DIGITS));
+
+const pointFloat = () => seq(field('integer', DECIMAL_DIGITS), '.', field('fraction', optional(DECIMAL_DIGITS)), optional(exponentPart()));
+
+const leadingPointFloat = () => seq('.', field('fraction', DECIMAL_DIGITS), optional(exponentPart()));
+
+const scientificFloat = () => seq(field('integer', DECIMAL_DIGITS), exponentPart());
+
+type Symbols = Readonly<Record<string, SymbolRule<string>>>;
+
+const terminator = ($: Symbols) => choice($.source_file_text, ';', '\0');
+
+const terminatedSpecs = ($: Symbols, spec: GrammarRule) => seq(field('item', spec), repeat(seq(terminator($), field('item', spec))), optional(terminator($)));
+
+const withoutVariadic = () =>
+	edit(copy('parameter_list', { name: '_parameter_list_without_variadic' }), {
+		'elements:': edit(copy('parameter_list_elements', { name: '_parameter_list_elements_without_variadic' }), { 'item:': narrow.except(match('variadic_parameter_declaration')) })
+	});
+
+const orPredeclared = ($: Symbols, original: unknown) => choice(original as GrammarRule, ...PRIMITIVE_TYPES.map((word) => alias(word, $.identifier)));
+
+const unnamedResult = ($: Symbols) => edit(copy('parameter_declaration', { name: '_result_type_parameter' }), { 0: blank(), 'type:': $._simple_type });
+
+const withResults = ($: Symbols, holder: GrammarRule) =>
+	edit(holder, { 'result:/(parameter_list)': withoutVariadic(), 'result:/(_simple_type)': unnamedResult($) }, { 'result:/(parameter_list)': arm.default });
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	externals: ($, previous) => previous.concat([role($._longest_token, 'sentinel')]),
 	options: {
 		indent: preference('\t'),
 		body: { before: preference('indent'), after: preference('dedent') },
+		terminator: { kind: preference('source_file_text'), before: preference('tight') },
 		_: {
 			...sharedPunctuation,
 			'":"/before': preference('tight')
 		},
 		pointer_type: { '"*"/after': preference('tight') },
 		unary_expression: { 'operator:/after': preference('tight') },
-		const_declaration_arm: { 'const_spec:/separator/kind': preference('source_file_text') },
-		field_declarations: { 'item:/separator/kind': preference('source_file_text'), after: preference('tight') },
 		import_spec: { '"."/after': preference('space') },
-		import_specs: { 'item:/separator/kind': preference('source_file_text') },
-		interface_elems: { 'item:/separator/kind': preference('source_file_text') },
-		special_argument_list_group: { 'trailing_comma:': preference('blank'), 'expression:/start': preference('tight') },
-		statements: { 'item:/separator/before': preference('tight'), 'item:/separator/kind': preference('source_file_text'), before: preference('indent'), after: preference('dedent') },
+		field_declarations: { after: preference('tight') },
+		special_argument_list_group: { 'trailing_comma:': preference('blank'), 'sizes:/start': preference('tight') },
+		statement_list: { before: preference('indent'), after: preference('dedent') },
 		type_conversion_expression: { 'trailing_comma:': preference('blank') },
-		type_declaration_elements: { 'item:/separator/kind': preference('source_file_text') },
-		var_spec_list: { 'var_spec:/separator/kind': preference('source_file_text') },
+		int_literal_binary: { 'radix_prefix:': preference('0b') },
+		int_literal_octal: { 'radix_prefix:': preference('0o') },
+		int_literal_hex: { 'radix_prefix:': preference('0x') },
+		imaginary_literal_binary: { 'radix_prefix:': preference('0b') },
+		imaginary_literal_octal: { 'radix_prefix:': preference('0o') },
+		imaginary_literal_hex: { 'radix_prefix:': preference('0x') },
+		float_literal_point: { 'marker:': preference('e') },
+		float_literal_leading_point: { 'marker:': preference('e') },
+		float_literal_scientific: { 'marker:': preference('e') },
 		index_expression: { '"["/before': preference('tight') },
 		slice_expression: { '"["/before': preference('tight'), '":"/after': preference('tight') },
 		map_type: { '"["/before': preference('tight'), '"]"/after': preference('tight') },
@@ -65,7 +207,8 @@ export default grammar(enrich(base), wire({
 		type_parameter_list: { before: preference('tight'), '"["/after': preference('tight'), '"]"/before': preference('tight') },
 		binary_expression: { 'operator:/after': preference('space') },
 		short_var_declaration: { '":="/after': preference('space') },
-		assignment_statement: { 'operator:/after': preference('space') },
+		assignment_statement_plain: { '"="/after': preference('space') },
+		assignment_statement_compound: { 'operator:/after': preference('space') },
 		var_spec: { '"="/after': preference('space') },
 		keyed_element: { '":"/after': preference('space') },
 		return_statement: { '"return"/after': preference('space') },
@@ -78,10 +221,30 @@ export default grammar(enrich(base), wire({
 		labeled_statement: { '":"/after': preference('newline') },
 		parameter_list: { after: preference('space') },
 		_labels: {
+			'source_file/statements:/separator/kind': 'terminator/kind',
+			'source_file/statements:/separator/before': 'terminator/before',
+			'import_specs/item:/separator/kind': 'terminator/kind',
+			'import_specs/item:/separator/before': 'terminator/before',
+			'const_specs/item:/separator/kind': 'terminator/kind',
+			'const_specs/item:/separator/before': 'terminator/before',
+			'var_specs/item:/separator/kind': 'terminator/kind',
+			'var_specs/item:/separator/before': 'terminator/before',
+			'type_specs/item:/separator/kind': 'terminator/kind',
+			'type_specs/item:/separator/before': 'terminator/before',
+			'field_declarations/item:/separator/kind': 'terminator/kind',
+			'field_declarations/item:/separator/before': 'terminator/before',
+			'interface_elems/item:/separator/kind': 'terminator/kind',
+			'interface_elems/item:/separator/before': 'terminator/before',
+			'statement_list/item:/separator/kind': 'terminator/kind',
+			'statement_list/item:/separator/before': 'terminator/before',
 			'interface_type/"{"/after': 'body/before',
 			'interface_type/"}"/before': 'body/after',
-			'const_declaration_arm/"("/after': 'body/before',
-			'const_declaration_arm/")"/before': 'body/after',
+			'const_spec_list/"("/after': 'body/before',
+			'const_spec_list/")"/before': 'body/after',
+			'var_spec_list/"("/after': 'body/before',
+			'var_spec_list/")"/before': 'body/after',
+			'type_spec_list/"("/after': 'body/before',
+			'type_spec_list/")"/before': 'body/after',
 			'expression_case/":"/after': 'body/before',
 			'default_case/":"/after': 'body/before',
 			'type_case/":"/after': 'body/before',
@@ -91,31 +254,67 @@ export default grammar(enrich(base), wire({
 			'field_declaration_list/"}"/before': 'body/after'
 		}
 	},
-	expectDiagnostics: {
-		'token-interior-unstructurable': ['int_literal_arm1', 'int_literal_arm4', 'int_literal_arm5'],
-		'unclassifiable-shape': ['field_declaration', 'slice_expression'],
-		'union-slot-mixed-row': ['field_declaration'],
-		'portable-kind-unclaimed': [
-			'call_expression_arm1',
-			'communication_case',
-			'const_spec_group',
-			'field_declaration_arm',
-			'field_declaration_list_group',
-			'for_clause',
-			'import_spec_list_group',
-			'interface_type_group',
-			'literal_value',
-			'map_type',
-			'range_clause',
-			'send_statement',
-			'source_file_arm1',
-			'source_file_arm2',
-			'statement_list_arm',
-			'type_declaration_group',
-			'var_spec_arm'
-		]
-	},
 	rules: {
+		source_file: reauthored('semantic-gap', SOURCE_FILE_GAP, ($) => {
+			const item = () => field('statements', choice($._statement, $._top_level_declaration));
+			return seq(repeat(seq(item(), terminator($))), optional(item()));
+		}),
+		const_declaration: reauthored('rejects-valid-syntax', CONST_LIST_WITNESSES, ($) => seq('const', field('declarators', choice($.const_spec, $.const_spec_list)))),
+		const_spec_list: vocabulary(($) => seq('(', optional(field('const_specs', $.const_specs)), ')')),
+		const_specs: vocabulary(($) => terminatedSpecs($, $.const_spec)),
+		var_spec_list: reauthored('rejects-valid-syntax', VAR_LIST_WITNESSES, ($) => seq('(', optional(field('var_specs', $.var_specs)), ')')),
+		var_specs: vocabulary(($) => terminatedSpecs($, $.var_spec)),
+		type_declaration: reauthored('semantic-gap', TYPE_LIST_GAP, ($) => seq('type', field('declarators', choice($.type_spec, $.type_alias, $.type_spec_list)))),
+		type_spec_list: vocabulary(($) => seq('(', optional(field('type_specs', $.type_specs)), ')')),
+		type_specs: vocabulary(($) => terminatedSpecs($, choice($.type_spec, $.type_alias))),
+		parameter_list_elements: reauthored('accepts-invalid-syntax', VARIADIC_BEFORE_LAST_WITNESSES, ($) =>
+			seq(
+				repeat(seq(field('item', $.parameter_declaration), ',')),
+				field('item', choice($.parameter_declaration, $.variadic_parameter_declaration)),
+				optional(',')
+			)
+		),
+		function_declaration: reauthored(
+			[
+				['accepts-invalid-syntax', [variadicResult('func h() (...int) {}\n', ['func', { symbol: 'identifier' }, { symbol: 'parameter_list' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'function_declaration')]],
+				['semantic-gap', [bareResult('func h() int {}\n', ['func', { symbol: 'identifier' }, { symbol: 'parameter_list' }, { symbol: '_simple_type' }, { symbol: 'block' }], 'function_declaration')]]
+			],
+			($, original) => withResults($, original)
+		),
+		method_declaration: reauthored(
+			[
+				[
+					'accepts-invalid-syntax',
+					[
+						variadicResult('func (r T) m() (...int) {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'method_declaration'),
+						variadicResult('func (r ...T) m() {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'method_declaration')
+					]
+				],
+				['semantic-gap', [bareResult('func (r T) m() int {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: '_simple_type' }, { symbol: 'block' }], 'method_declaration')]]
+			],
+			($, original) => edit(withResults($, original), { 'receiver:': withoutVariadic() })
+		),
+		method_elem: reauthored(
+			[
+				['accepts-invalid-syntax', [variadicResult('type I interface { m() (...int) }\n', [{ symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: 'parameter_list' }], 'method_elem')]],
+				['semantic-gap', [bareResult('type I interface { m() int }\n', [{ symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: '_simple_type' }], 'method_elem')]]
+			],
+			($, original) => withResults($, original)
+		),
+		func_literal: reauthored(
+			[
+				['accepts-invalid-syntax', [variadicResult('x := func() (...int) {}\n', ['func', { symbol: 'parameter_list' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'func_literal')]],
+				['semantic-gap', [bareResult('x := func() int {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_simple_type' }, { symbol: 'block' }], 'func_literal')]]
+			],
+			($, original) => withResults($, original)
+		),
+		function_type: reauthored(
+			[
+				['accepts-invalid-syntax', [variadicResult('type F func() (...int)\n', ['func', { symbol: 'parameter_list' }, { symbol: 'parameter_list' }], 'function_type')]],
+				['semantic-gap', [bareResult('type F func() int\n', ['func', { symbol: 'parameter_list' }, { symbol: '_simple_type' }], 'function_type')]]
+			],
+			($, original) => withResults($, original)
+		),
 		generic_type: reauthored('misreads-valid-syntax', GENERIC_TYPE_MISREAD, ($, original) =>
 			replace(original, '0', field('type', choice($._type_identifier, $.qualified_type)))
 		),
@@ -143,42 +342,165 @@ export default grammar(enrich(base), wire({
 		),
 		binary_expression: reauthored('accepts-invalid-syntax', SPLIT_OPERATOR_WITNESSES, ($, original) =>
 			replace(original, '4/1', choice(field('operator', '||'), seq(choice('++', '--', '<-'), $._longest_token)))
+		),
+		assignment_statement: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($) =>
+			choice(
+				seq(field('left', $.expression_list), '=', field('right', $.expression_list)),
+				seq(field('left', $._expression), field('operator', choice('*=', '/=', '%=', '<<=', '>>=', '&=', '&^=', '+=', '-=', '|=', '^=')), field('right', $._expression))
+			)
+		),
+		range_clause: reauthored('accepts-invalid-syntax', RANGE_VARIABLES_WITNESSES, ($) =>
+			choice(
+				seq('range', field('iterable', $._expression)),
+				seq(field('key', $._expression), optional($._range_clause_optional1), '=', 'range', field('iterable', $._expression)),
+				seq(field('key', $._expression), optional($._range_clause_optional1), ':=', 'range', field('iterable', $._expression))
+			)
+		),
+		_range_clause_optional1: vocabulary(($) => seq(',', field('value', $._expression))),
+		int_literal: reauthored('semantic-gap', DECIMAL_INTEGER_GAP, () =>
+			token(
+				choice(
+					/0|[1-9](_?[0-9])*/,
+					seq(field('radix_prefix', choice('0b', '0B')), BINARY_DIGITS),
+					seq(field('radix_prefix', choice('0o', '0O')), OCTAL_DIGITS),
+					seq('0', OCTAL_DIGITS),
+					seq(field('radix_prefix', choice('0x', '0X')), HEX_DIGITS)
+				)
+			)
+		),
+		float_literal: reauthored('semantic-gap', HEX_FLOAT_GAP, () => token(choice(pointFloat(), leadingPointFloat(), scientificFloat(), HEX_FLOAT))),
+		imaginary_literal: reauthored('semantic-gap', IMAGINARY_GAP, () =>
+			token(
+				choice(
+					seq(DECIMAL_DIGITS, 'i'),
+					seq(field('radix_prefix', choice('0b', '0B')), BINARY_DIGITS, 'i'),
+					seq(field('radix_prefix', choice('0o', '0O')), OCTAL_DIGITS, 'i'),
+					seq(field('radix_prefix', choice('0x', '0X')), HEX_DIGITS, 'i'),
+					seq(POINT_FLOAT, 'i'),
+					seq(LEADING_POINT_FLOAT, 'i'),
+					seq(SCIENTIFIC_FLOAT, 'i'),
+					seq(HEX_FLOAT, 'i')
+				)
+			)
+		),
+		primitive_type: vocabulary(() => choice(...PRIMITIVE_TYPES)),
+		escape_sequence: reauthored(
+			[
+				['accepts-invalid-syntax', ESCAPE_WITNESSES],
+				['misreads-valid-syntax', ESCAPE_MISREAD]
+			],
+			() =>
+				token.immediate(
+					seq('\\', choice(/[abfnrtv\\"]/, field('content', /[0-7]{3}/), field('content', /x[0-9a-fA-F]{2}/), field('content', /u[0-9a-fA-F]{4}/), field('content', /U[0-9a-fA-F]{8}/)))
+				)
 		)
 	},
 	edits: {
-		channel_type: { 0: variant('bidirectional'), 1: variant('send_only'), 2: variant('receive_only') },
-		const_declaration: { '1/1': arm.default },
-		field_declaration_arm: {
-			'.': ($, arm) => {
-				const type = (arm as unknown as SeqRule<readonly [GrammarRule, FieldRule]>).members[1];
-				return field('type', choice(replace(copy($.pointer_type), 'type:', type.content), type.content));
+		_expression: { '.': orPredeclared },
+		_simple_type: { '.': ($, original) => choice(original as GrammarRule, prec.dynamic(-1, $.primitive_type)) },
+		labeled_statement: { 'label:': orPredeclared },
+		empty_labeled_statement: { 'label:': orPredeclared },
+		method_elem: { 'name:': orPredeclared },
+		qualified_type: { 'package:': orPredeclared },
+		type_parameter_declaration: { 'name:': orPredeclared },
+		variadic_parameter_declaration: { 'name:': orPredeclared },
+		parameter_declaration: { 'name:': orPredeclared },
+		field_declaration_named: { 'name:': orPredeclared },
+		assignment_statement: { 0: variant('plain', { default: true }), 1: variant('compound') },
+		call_expression: { 0: variant('allocation'), 1: variant('call', { default: true }) },
+		channel_type: [
+			{ '0/1': field('element'), '1/2': field('element'), '2/2': field('element') },
+			{ 0: variant('bidirectional', { default: true }), 1: variant('send_only'), 2: variant('receive_only') }
+		],
+		comment: { 0: variant('line', { default: true }), 1: variant('block') },
+		const_declaration: { 'declarators:/(const_spec_list)': arm.default },
+		const_spec: { '1/0': variant('explicit', { default: true }), 1: variant('implicit', { absent: true }) },
+		default_case: [{ 0: alias('default_case_label') }, { 0: field('labels') }],
+		escape_sequence: {
+			0: variant('simple', { default: true }),
+			1: variant('octal'),
+			2: variant('hex'),
+			3: variant('unicode_fixed'),
+			4: variant('unicode_wide')
+		},
+		field_declaration: { '0/0': variant('named', { default: true }), '0/1': variant('embedded') },
+		field_declaration_embedded: {
+			'0/0': blank(),
+			'0/1': ($, original) => {
+				const type = (original as FieldRule).content;
+				const held = choice(type, $.primitive_type);
+				return field('type', choice(replace(copy($.pointer_type), 'type:', held), held));
 			}
 		},
-		func_literal: { 'result:/(parameter_list)': arm.default },
-		function_declaration: { 'result:/(parameter_list)': arm.default },
-		function_type: { 'result:/(parameter_list)': arm.default },
-		literal_element: { '(literal_value)': arm.default },
-		method_declaration: { 'result:/(parameter_list)': arm.default },
-		method_elem: { 'result:/(parameter_list)': arm.default },
+		float_literal: {
+			0: variant('point', { default: true }),
+			1: variant('leading_point'),
+			2: variant('scientific'),
+			3: variant('hex')
+		},
+		for_statement: [
+			{ '1/0/0': field('condition'), '1/0/1': field('clause'), '1/0/2': field('clause') },
+			{ '1/0/0': variant('condition'), '1/0/1': variant('clause'), '1/0/2': variant('range'), 1: variant('bare', { absent: true, default: true }) }
+		],
+		imaginary_literal: {
+			0: variant('decimal', { default: true }),
+			1: variant('binary'),
+			2: variant('octal'),
+			3: variant('hex'),
+			4: variant('float_point'),
+			5: variant('float_leading_point'),
+			6: variant('float_scientific'),
+			7: variant('float_hex')
+		},
+		import_declaration: [{ 1: field('names') }, { 'names:/(import_spec_list)': arm.default }],
+		int_literal: {
+			0: variant('decimal', { default: true }),
+			1: variant('binary'),
+			2: variant('octal'),
+			3: variant('legacy_octal'),
+			4: variant('hex')
+		},
+		literal_element: [
+			{ '(literal_value)': ($) => alias(copy('literal_value'), $.elided_literal_value) },
+			{ '(literal_value)': arm.default }
+		],
+		package_clause: { 1: field('name') },
+		range_clause: { 0: variant('bare', { default: true }), 1: variant('assign'), 2: variant('define') },
+		receive_statement: {
+			'.': ($) =>
+				choice(
+					variant('bare', field('right', $._expression), { default: true }),
+					variant('assign', seq(field('left', $.expression_list), '=', field('right', $._expression))),
+					variant('define', seq(field('left', $.expression_list), ':=', field('right', $._expression)))
+				)
+		},
 		rune_literal: {
 			0: variant('plain', { default: true }),
 			1: variant('escaped'),
-			'1/0': variant('hex_byte', { default: true }),
-			'1/1': variant('octal_byte'),
-			'1/2': variant('little_u'),
-			'1/3': variant('big_u'),
-			'1/4': variant('char'),
+			'1/0': variant('hex'),
+			'1/1': variant('octal'),
+			'1/2': variant('unicode_fixed'),
+			'1/3': variant('unicode_wide'),
+			'1/4': variant('simple', { default: true }),
 			'1/0/0/1/1': field('content', /x[0-9a-fA-F]{2}/),
 			'1/1/0/1/1': field('content', /[0-7]{3}/),
 			'1/2/0/1/1': field('content', /u[0-9a-fA-F]{4}/),
 			'1/3/0/1/1': field('content', /U[0-9a-fA-F]{8}/)
 		},
-		source_file: { '0/0/0/0/1': field('terminator'), '0/0/0/1/1': field('terminator') },
-		special_argument_list_group: { 0: field('type'), '1/0/1': field('expression'), '2/0': field('trailing_comma') },
+		select_statement: { 'elements:/(default_case)': ($) => alias(copy.base('default_case'), $.default_communication_case) },
+		slice_expression: { '2/0': variant('simple', { default: true }), '2/1': variant('full') },
+		special_argument_list_group: { 0: field('type'), '1/0/1': field('sizes'), '2/0': field('trailing_comma') },
 		type_conversion_expression: { '3/0': field('trailing_comma') },
-		var_declaration: { '1/1': arm.default },
-		// The extras' `\s` also matches `\n`, so the lexer reads a whole run of
-		// line breaks as this terminator; the rule says what the lexer reads.
+		type_declaration: { 'declarators:/(type_spec_list)': arm.default },
+		type_elem: {
+			'.': ($) =>
+				choice(
+					variant('term', field('type', $._type), { default: true }),
+					variant('union', seq(field('type', $._type), repeat1(seq('|', field('type', $._type)))))
+				)
+		},
+		var_declaration: [{ 1: field('declarators') }, { 'declarators:/(var_spec_list)': arm.default }],
+		var_spec: { '1/0': variant('typed', { default: true }), '1/1': variant('inferred') },
 		source_file_text: { '.': /\n+/ }
 	}
 }));
