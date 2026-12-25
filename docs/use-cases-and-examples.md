@@ -132,4 +132,4 @@ Use per-kind exported types for language-specific code, or `Engine<LanguageAPI>`
 
 Use the grammar-specific engine for queries, edits and anything a single language's syntax decides, and `project` to read one of its nodes as a structure. The [runtime example](../packages/common/README.md#the-portable-engine) shows both halves, and which languages build what they read.
 
-See [shared types](../packages/types/README.md), the generated declarations, and [architecture](architecture.md) for the type families and runtime boundaries.
+See [shared types](../packages/types/README.md), the generated declarations, and [architecture](../.claude/architecture.md) for the type families and runtime boundaries.

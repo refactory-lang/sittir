@@ -29,4 +29,4 @@ using rs = await rust.createEngine();
 identifier(rs, 'value').$render(); // "value"
 ```
 
-These types describe syntax and engine contracts, not the target language's semantic type system. Vocabulary declarations also live here. The engine selected with `api: 'portable'` parses into them and builds from them. See the [usage guide](../../docs/use-cases-and-examples.md) and [architecture](../../docs/architecture.md).
+These types describe syntax and engine contracts, not the target language's semantic type system. Vocabulary declarations also live here. The engine selected with `api: 'portable'` parses into them and builds from them. See the [usage guide](../../docs/use-cases-and-examples.md) and [architecture](../../.claude/architecture.md).

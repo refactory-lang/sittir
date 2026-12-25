@@ -12,7 +12,7 @@ The render-options design specified a per-call `reformat`, and it was never buil
 
 ## Decided by the maintainer (2026-11-05)
 
-- **The default render doesn't change.** Untouched nodes render as their source bytes. Gaps that rebuilt parents render keep their stored deviations from the options. Everything else comes from the options.
+- **The default render doesn't change.** Untouched nodes render as their source bytes. A gap a rebuilt parent writes comes from the options; what is kept from the source is its comments, their line breaks, and the blank lines between list items (`2026-11-15-parsed-comments-at-parse-design.md`).
 - **Reformat is per call:** `engine.render(node, { reformat: true })`.
   - It renders the whole node from the options: per-call options, then engine options, then the grammar's defaults.
   - It drops stored layout deviations, preference choices (delimiters, separators, optional tokens such as a leading `|` or a trailing comma) and the tree's inferred layer.
@@ -56,7 +56,7 @@ The render-options design specified a per-call `reformat`, and it was never buil
 ### Trivia for a reformat
 
 - A reformat places sides with their line facts and blank-line facts only. It computes no layout runs and no deviations.
-- It uses the same lazy placement as the default render, one layout owner at a time, so it places only the layout owners it renders. A reformat of the whole tree places them all.
+- In object storage it uses the same lazy placement as the default render, one layout owner at a time. In arena storage the parse has placed every comment.
 - **Written trivia renders.** An entry a caller wrote, a layout member included, is the caller's own choice, not the source's, so reformat keeps it.
 
 ### `styleFrom`

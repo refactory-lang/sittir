@@ -139,7 +139,7 @@ clause as the default arm.
 				// into a synthesized hidden kind (_visibility_modifier_public_scope) so
 				// the polymorph variant's render template naturally references the
 				// group via the children slot. Closes bug #3 (`pub()` → `pub`).
-				// See: docs/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md
+				// See: docs/archive/superpowers/specs/2026-05-15-024-assembled-group-synthesis-design.md
 ```
 
 ### `path` (`packages/rust/grammar.sittir.ts:237`)

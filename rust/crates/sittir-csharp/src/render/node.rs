@@ -55209,6 +55209,7 @@ fn render_binary_expression<N: BinaryExpressionFields + ?Sized>(node: &N, w: &mu
     w.edge(::sittir_core::types::KindId(404), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::sittir_core::types::ItemIndex(0), w, |w| left.render(w))?;
     w.site_at(options::SITE_BINARY_EXPRESSION_OPERATOR_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::BOTH);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     w.site_at(options::SITE_BINARY_EXPRESSION_OPERATOR_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::BOTH);
@@ -55240,6 +55241,7 @@ fn render_prefix_unary_expression<N: PrefixUnaryExpressionFields + ?Sized>(node:
     let expression = node.expression();
     let operator = node.operator();
     w.edge(::sittir_core::types::KindId(406), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(134)]) { w.site_at(options::SITE_PREFIX_UNARY_EXPRESSION_PLUS_PLUS_BEFORE); }
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(135)]) { w.site_at(options::SITE_PREFIX_UNARY_EXPRESSION_DASH_DASH_BEFORE); }
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(127)]) { w.site_at(options::SITE_PREFIX_UNARY_EXPRESSION_PLUS_BEFORE); }

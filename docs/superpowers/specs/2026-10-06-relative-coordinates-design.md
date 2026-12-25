@@ -1,7 +1,7 @@
 # Relative coordinates and node identity
 
 **Status:** Design spec, written 2026-10-06 against master `0ca8e9e28`. It replaces
-`2026-09-29-relative-spans-design.md`, re-based on the typed reader's tree-and-index coordinates
+`docs/archive/superpowers/specs/2026-09-29-relative-spans-design.md`, re-based on the typed reader's tree-and-index coordinates
 as the shared-arena spec's ruling 6.2 asks. Every choice below was ruled by the maintainer in the
 2026-10-06 design discussion. Two parts of its snapshot step are not built: `$cst()`, and parity fixtures made
 with `$snapshot()`. Both wait for the TextRef switch, which changes the same nodes.
@@ -28,14 +28,13 @@ a handle the engine mints into a node table.
 
 1. **Relative points exist only in snapshot data.** A read's coordinate is its tree and index;
    points relative to the parent are computed when a snapshot is taken, while the tree is loaded.
-2. **Identity is the tree and the index.** One registry per tree maps an index to its wrapper, and
-   queries and accessors share it.
+2. **Identity is the tree and the index.** Two reads of one node may give two objects;
+   `a.$equals(b)` compares their places (`2026-12-01-one-view-per-kind-design.md`).
 3. **The tree's descendant index is named `index`.** Points keep tree-sitter's `{ row, column }`.
 4. **The method is `$snapshot()`**, and the two coordinate forms are **tree-backed** and
-   **snapshot**. `$detach`, `$unbind`, `$pop` and `$pluck` were rejected: the engine's `attach`
-   crosses a node to an engine, and "bound to this engine" is engine vocabulary.
-5. **No render cache.** An untouched node already renders as a slice of its source; the edited-index
-   set (§ Edits and folding) removes the walk that proves it untouched.
+   **snapshot**. `$detach`, `$unbind`, `$pop` and `$pluck` were rejected.
+5. **No render cache.** An untouched node already renders as a slice of its source; the written sides
+   the tree keeps (§ Edits and folding) say whether it is untouched.
 6. **Arena storage holds both kinds of node.** Built nodes write their records eagerly, and every
    member reads and writes the records directly. Object storage and object construction stay beside records as options, so the object encoder stays (shared arena, ruling 15).
 
@@ -70,30 +69,23 @@ every visible node, named or anonymous.
   walk started at a node whose index is `s` reports `d` for a node whose index is `s + d`: both
   numberings add the same visible-descendant counts below the start node. The native query walks
   from its start node and adds `s`.
-- **Stability.** An index is stable for the life of its tree version. A tree version never changes:
-  an edit produces a draft, and `$commit()` a new version with its own indexes.
+- **Stability.** An index is stable for the life of its tree. A parsed tree never changes: an edit
+  produces a draft.
 
-### Identity: the index registry
+### Identity
 
-- **One wrapper per node.** Each tree keeps, on the JavaScript side, a map from index to a weak
-  reference to the node's wrapper. An accessor that hydrates a coordinate, an index read and a
-  query all look there first and register what they wrap. A node reached through a query is the node its
-  parent's accessor returns.
-- **Per surface.** The registry is per tree and per surface. Attaching a parsed node to another
-  engine's surface wraps it again from its index there; no identity is promised across surfaces.
+- **A node is its place.** Nothing maps an index to a wrapper, so two reads of one node, through an
+  accessor and through a query, may give two objects. `a.$equals(b)` compares their places.
 - **No ancestor hydration.** A query returns indexes and hydrates only its matches.
 - **A match stored as a scalar** is the stored value its accessor returns: a fixed-text leaf is its
   kind id, and an enum member its member id. Such a match is plain data, not wrapped.
 
 ### Edits and folding
 
-- **The edited set.** Each tree keeps a sorted set of edited indexes. An in-place trivia write adds
-  its node's index. A draft is a new node and adds nothing.
-- **The fold check.** A tree-backed node renders as its source bytes when no edited index lies in
-  `[index, end)`: one binary search. This replaces the projection walk (`canFold`,
-  `isUntouchedBelow`) that decides today whether a subtree may cross as one coordinate.
-- **Where it lives.** The set is JavaScript-side only. Native code receives a coordinate when the
-  range is clean and data otherwise.
+- **Written sides are kept natively,** by place (`sittir-core/src/trivia_store.rs`). A draft is a new
+  node and adds nothing there.
+- **The fold check.** A tree-backed node renders as its source bytes when no side within
+  `[index, end)` was written.
 
 ### Lines for tree-backed nodes
 
@@ -107,7 +99,7 @@ reader stamps neither.
 `$snapshot()` is a member of parsed nodes only. It returns a new graph of plain values with geometry,
 not registered and not `===` the original.
 
-- **A clean range** (no edited index in `[index, end)`) is one native call: the subtree is read from
+- **A clean range** (no written side in `[index, end)`) is one native call: the subtree is read from
   its index at full depth into snapshot data, each node with its relative span and each leaf with
   its text.
 - **An edited parsed node** contributes its own data, takes its span from its index, and its slots
@@ -133,26 +125,9 @@ never wraps, as it refuses a caller's byte after the first byte it measures.
 row, and its column is added to the base's column. A point with a row offset above 0 is on a later
 line, and its column is measured from that line's start.
 
-**What a snapshot's runs are measured in:** one record, the full-depth render of the node enclosing
-the snapshot's own. That is the nearest node whose span reaches past it on both sides, or the root
-where none does, so the record holds the runs at the snapshot's edges.
-
-- A full-depth render records every region in it at once (the layout-deviations plan, § Regions,
-  "Computing a region"), so a snapshot renders one record, linear in its enclosing node's size,
-  however deep the tree. The record is kept on the tree by its node, so a later snapshot with the
-  same enclosing node renders none.
-- A run that record holds no frame for is measured in its region, as an edit's runs are.
-- When the record's render refuses, every run is measured in its region, so the other regions keep
-  their baselines and a refusing region stores its runs' source classes, as it does for an edit.
-
-Measured with rust, release, on a `let` statement: one snapshot, every `let` statement's snapshot,
-and the root's snapshot, against measuring each region alone:
-
-| source | one snapshot | every snapshot | the root's |
-|---|---|---|---|
-| 23 lines | 0.61 → 0.22 ms | 0.5 → 0.2 ms (1) | 0.9 → 0.3 ms |
-| 1,416 lines | 3.72 → 3.03 ms | 18.8 → 9.8 ms (77) | 82.6 → 22.5 ms |
-| 17,004 lines | 45.8 → 34.3 ms | 225 → 115 ms (924) | 1053 → 297 ms |
+**No whitespace is measured.** A parsed tree keeps its comments and the blank lines between list
+items, and no other whitespace (`2026-11-15-parsed-comments-at-parse-design.md`), so a snapshot
+carries those and no runs.
 
 ### Rendering snapshot data
 
@@ -302,13 +277,11 @@ the table gives each of its nodes its own sides.
 
 - **Shared arena.** This is its ruling 6.2. Its § Relationship to other designs points here, and its
   record step builds § The record wire.
-- **Typed reader.** Its one-reader step takes the index, the registry and the fold check; its query
-  item changes from a path walk to the registry.
+- **Typed reader.** Its one-reader step takes the index and the fold check.
 - **Trivia ownership.** Its render rules for built and detached trees are kept; `$sameLine` becomes a
   resolved join.
-- **Binding generator.** `attach` re-wraps a parsed node from its index; its "row" is this design's
-  `index`.
-- **Edit model.** A node's identity across `$commit()` is the edit model's question. Tree-sitter's
+- **Binding generator.** Its "row" is this design's `index`.
+- **Edit model.** A node's identity across a reparse is the edit model's question. Tree-sitter's
   `Node::id()` survives an incremental reparse for reused nodes, best effort, and is the natural input
   to an old-to-new index map. Nothing here stores it.
 

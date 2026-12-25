@@ -1,6 +1,6 @@
 # Portable types: the vocabulary over a grammar map of features and slot overrides
 
-Status: design, approved by the maintainer (2026-11-05).
+Status: built. Approved by the maintainer (2026-11-05); amended on 2026-12-04: what only one language has is an area feature, written by hand in the shared vocabulary (bindings spec § 4.1, "Contract features and area features"), not a feature generated into its package.
 
 ## Why
 
@@ -32,7 +32,7 @@ These layers are hard to follow and to change. They also give the wrong answer a
 - **Content is only added, never subtracted.** A feature is the unit of addition: a grammar that has a feature holds every path and member in it. Where a grammar would hold only part of a feature, the feature is decomposed into sub-features along that line, and the grammar has the ones it fully holds. The core counts the same way: core content a grammar lacks moves into a feature. So G carries no list of paths and no removed members.
 - **No generic language holds every feature.** Agnostic code targets the core or a standard composition: authored feature packages, such as object-oriented or c-like, that combine standard feature sets. A grammar's feature set is made of packages, single features and its own language features.
 - **Features nest and compose without limit.** A feature extends any number of features, at any depth. A standard composition is a feature with no content of its own, so features and compositions are one concept. Folders are where a feature's files live. They don't limit what it extends.
-- **A language ships its own features.** What only one language has, its conventions and edge cases, forms language features. They're generated and shipped with the grammar package, and they work like vocabulary features: the grammar's feature set includes them, and they're additions only. Content already in the shared vocabulary stays there, including content only one grammar claims today. Language features cover only what the vocabulary doesn't have.
+- **A language has features of its own.** What only one language has, its conventions and edge cases, forms that language's area features (`packages/types/src/vocabulary/features/`, for example `python-declarations`). They work like every vocabulary feature: the grammar's feature set includes them, and they're additions only. Content already in the shared vocabulary stays there, including content only one grammar claims today. Language features cover only what the vocabulary doesn't have.
 - **A grammar's composition states what the language has.** It stays authored, and a guard holds the grammar's claims equal to it. Each gap is closed before the work lands: by writing the missing claim where the language has the construct, or by splitting the feature where it doesn't.
 - **Read types are honest.** Where the portable reader returns a raw low-level node for a claimed kind, the read type says so.
 - **The motive is fewer layers.** Type-check time is not a constraint, but it is measured.
@@ -79,10 +79,10 @@ These layers are hard to follow and to change. They also give the wrong answer a
 
 ### The grammar map G (generated per grammar)
 
-`G` holds two things and nothing else.
-1. **Its feature set:** the standard packages and vocabulary features the grammar has, plus its own language features. That's the one source for gating, of paths and of members.
+`G` holds the features and the overrides below, and the facts of each path that the builders and reads take: its inputs, nodes, modifiers, facts, decided members, narrowings and tails (`packages/types/src/vocabulary/map.ts`; the generated-builders spec defines them).
+1. **Its feature set:** the standard packages and vocabulary features the grammar has, its own area features included. That's the one source for gating, of paths and of members.
    - A grammar's paths and members are exactly those of the core and its features. Naming a path or member from a feature the grammar lacks is a type error that names the feature.
-   - The authored per-grammar composition names the packages and vocabulary features, and generation adds the language features. A guard holds the grammar's claims equal to its composition: the grammar claims every path and member its features hold, and nothing in a feature it lacks.
+   - The authored per-grammar composition names them all. A guard holds the grammar's claims equal to its composition: the grammar claims every path and member its features hold, and nothing in a feature it lacks.
    - Where a grammar's claims and its features disagree today, the gap closes before the work lands. If the language has the construct, the claim is written. If it doesn't, the content moves into a feature or sub-feature the grammar doesn't have.
 2. **Its slot overrides,** read and input. There's an entry only where the grammar's exact set differs from the member's default:
    - role arms expanded to the paths the slot actually yields;
@@ -102,17 +102,17 @@ These layers are hard to follow and to change. They also give the wrong answer a
 - **Packages are features.** A standard composition is an authored feature with no content of its own that extends the features it combines, any of which may themselves be compositions. Examples are object-oriented and c-like.
 - **Composition is unlimited.** Any feature extends any number of features at any depth. A piece that needs two parents (protected constructors, say) extends both.
 - **Where they live:** packages are part of the shared vocabulary, beside the features they combine.
-- **Membership:** a grammar has a feature when it holds the feature's own content and every feature it extends. A grammar's feature set is itself a composition: the features it has, its language features included.
-- **Content outside a composition:** under a composition, a value whose path lies outside it reads as its nearest ancestor inside the composition, as `SubKindOf` makes a refinement assignable to its parent today. Content with no ancestor there reads as an opaque member of its namespace. That covers paths in language features and paths in vocabulary features the composition doesn't include.
+- **Membership:** a grammar has a feature when it holds the feature's own content and every feature it extends. A grammar's feature set is itself a composition: the features it has, its area features included.
+- **Content outside a composition:** under a composition, a value whose path lies outside it reads as its nearest ancestor inside the composition, as `SubKindOf` makes a refinement assignable to its parent today. Content with no ancestor there reads as an opaque member of its namespace. That covers paths in every feature the composition doesn't include.
 
-### Language features (generated, shipped with the grammar)
+### Area features (authored, in the vocabulary)
 
-- **What they hold:** paths and members only one language has, for its conventions and edge cases. Like a vocabulary feature, a language feature can add paths and add members to vocabulary paths.
-- **Where they come from:** the grammar's claims name each path and member, and the read and input types come from the same model facts as overrides. A language feature has no defaults to fit, because its exact types are its interface.
-- **Additions only:** a language feature never shadows, renames or replaces vocabulary content.
-- **The boundary:** a construct that agnostic code would want in a second language belongs in the vocabulary as an authored feature. When a second language needs a language feature's construct, the construct moves into the vocabulary and both grammars claim it.
-- **Paths:** a language feature's paths are vocabulary-derived: they sit in a vocabulary namespace, with kind and subkind beneath it, so a python-only statement is still a `statement`. The feature itself belongs to its grammar. If two grammars' language features add the same path, the path belongs in the vocabulary.
-- **Under a contract:** a value at a language feature's path reads like any content outside the composition, as an opaque member of its namespace or as its nearest ancestor inside the composition. Agnostic code knows it's a statement, say, and can keep it, pass it through and place it wherever a statement goes. It can't look inside the grammar-only part or build one.
+- **What they hold:** paths and members only one language has, for its conventions and edge cases, one feature per area (`RustDeclarations`, `PythonStatements`). Like every vocabulary feature, an area feature can add paths and add members to vocabulary paths.
+- **Where they come from:** they are written by hand, and the grammar's claims name each path and member.
+- **Additions only:** an area feature never shadows, renames or replaces vocabulary content.
+- **The boundary:** a construct that stands on its own and that more than one language holds is a contract feature. When a second language needs an area feature's construct, the construct becomes one and both grammars claim it.
+- **Paths:** an area feature's paths sit in a vocabulary namespace, with kind and subkind beneath it, so a python-only statement is still a `statement`.
+- **Under a contract:** a value at an area feature's path reads like any content outside the composition, as an opaque member of its namespace or as its nearest ancestor inside the composition. Agnostic code knows it's a statement, say, and can keep it, pass it through and place it wherever a statement goes. It can't look inside the grammar-only part or build one.
 
 ### Unmapped
 

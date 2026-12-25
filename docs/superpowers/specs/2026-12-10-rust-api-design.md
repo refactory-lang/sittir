@@ -39,7 +39,7 @@ The API is for Rust developers who build linters, codemods and formatters on sit
   - `Engine::parse_records` reads the whole tree into the engine's arena in one walk and keeps no tree.
 - **serde** is already a dependency of `sittir-core` and every grammar crate.
 - **The JSON form was built once and then turned off.**
-  - The maintainer ruled its shape on 2026-10-16 and 10-17 (`docs/superpowers/plans/2026-10-17-leaf-render-and-node-json.md`), and JavaScript wrote and revived it.
+  - The maintainer ruled its shape on 2026-10-16 and 10-17 (`docs/archive/superpowers/plans/2026-10-17-leaf-render-and-node-json.md`), and JavaScript wrote and revived it.
   - On 2026-10-26 the public record builders plan set the boundary "No JSON". Since then every node's `toJSON` and `engine.reviver` refuse by name (`common/src/json-refusal.ts`).
 
 ## Goals

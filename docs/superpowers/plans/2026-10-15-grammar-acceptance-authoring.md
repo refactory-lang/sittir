@@ -260,6 +260,16 @@ formal_parameters: reauthored('accepts-invalid-syntax', [/* six witnesses */], (
 - [ ] **Steps 1–5:** As in Task 2.1.
   - Valid neighbours: `[A, B?]`, `[A, ...B[]]`, `[...A[], B]`, `[a: A, b?: B, ...c: C[]]` and `[]`.
 
+### Task 2.7: type arguments before `<` or `>`
+
+**Rule:** `instantiation_expression`, as the left operand of `<`, `>`, `>=`, `>>` and `>>>`.
+**Witness judge:** tsc 7.1. It refuses `a<T> > b`, `a<T> >= b`, `a<T> >> b` and `a<T> >>> b` (TS1109) and `a<T> < b` (TS1005), and reads `a<T> == b` and `a<T> && b`.
+
+- The authored rule isn't designed yet. `a<T> + b` and `a<T> - b` already read as two comparisons, as in tsc.
+
+- [ ] **Steps 1–5:** As in Task 2.1.
+  - Valid neighbours: `a<T> == b`, `a<T> && b`, `a<T> + b`, `a<T>(b)` and `x = a<T>`.
+
 ## Stage 3: Python authoring
 
 The same pattern applies, in `packages/python/grammar.sittir.ts`, with the test in `packages/python/src/__tests__/acceptance.test.ts`.

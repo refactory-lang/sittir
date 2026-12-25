@@ -182,7 +182,7 @@ The October rulings on patterns and flags apply to both execution sites. The fol
   - Look-around and back-references are refused, as in the original implementation (the user, 2026-12-24). So is an inline flag such as `(?i:a)`, which the original implementation took: it is a flag, wherever it is written.
   - A condition only asks whether a pattern matches, so every other pattern has an equal in Rust's `regex`. Native translates to it, needs no second library and answers in time linear in the text.
   - The recorder refuses, and names the construct. So the JavaScript interpreter refuses the same patterns. `filter` takes any JavaScript, look-around included.
-  - Two differences remain, and `match` documents them. A character newer than one side's Unicode tables can be judged differently. A pattern that native cannot compile gets a diagnostic: one that grows too large, such as `\p{L}{1,300}`, or one with a property `regex` doesn't know.
+  - Three differences remain, and `match` documents them. A character that one side's Unicode tables don't have, or that a later Unicode version put in another class, can be judged differently: U+0295 is a lowercase letter in Unicode 16 and another letter in 17. Node alone finds `/\B/u` inside a surrogate pair (`a🎉b`, at index 2); Bun, the standard and native don't. A pattern that native cannot compile gets a diagnostic: one that grows too large, such as `\p{L}{1,300}`, or one with a property `regex` doesn't know.
   - Use explicit classes for Unicode letters and digits under `u`. The following substitutions cover these common cases.
 
     | Rust today | ECMAScript `u` |

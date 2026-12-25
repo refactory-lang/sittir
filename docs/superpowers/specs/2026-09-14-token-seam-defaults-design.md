@@ -1,6 +1,6 @@
 # Token seam defaults — space unless declared tight
 
-**Status:** Design spec. Extends the render-options design (`2026-09-04-render-options-design.md`) and the punctuation seam spacing that landed with it; nothing here changes the preference mechanism, only what a seam does when no preference names it.
+**Status:** Built. § Problem describes the writer before it. How a preference is addressed is in `2026-09-09-preference-address-design.md`; nothing here changes that, only what a seam does when no preference names it.
 
 ---
 
@@ -64,7 +64,7 @@ Tight beats space in every case: `return;` is a declared `space` after `return` 
 - Stamping each tight site as hazard-free or checked (`site_checked`) is deferred: the word half of the guard cannot fire on a site whose own token is punctuation and the merge-pair half must keep running there, so it changes no output byte; it is a performance follow-up gated on `sittir tool bench`.
 - `packages/codegen/src/emitters/render-body.ts`: an optional slot carries its own `<slot>_before` and `<slot>_after` seams inside its presence gate (`gateOptionalSlotSeams`), so an absent slot contributes no seam to the boundary it does not occupy.
 - The generated `Options` types do not change shape: token defaults are not options, they are defaults; a seam stays addressable by the same key it has today.
-- The seam census (`.sittir/seam-census.json`) keeps its `resolution` (static or runtime) and gains `origin` per boundary — `preference`, `token-default` or `fallback` — so the count of fallback seams is the measure of what the token defaults do not yet cover.
+- The seam census (`.sittir/seam-census.json`) keeps its `resolution` (static or runtime) and gains `origin` per boundary — `preference`, `literal-default`, `word-default`, `cascade` or `fallback` — so the count of fallback seams is the measure of what the token defaults do not yet cover.
 
 ## Verification
 

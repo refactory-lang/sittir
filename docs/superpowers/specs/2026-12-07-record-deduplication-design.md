@@ -1,6 +1,6 @@
 # Record deduplication and common text references: design
 
-**Status:** the user ruled the representation, 2026-12-08, and it is settled (§ Rulings; the brief's §15). It is reopened only for a concrete correctness issue that makes it impossible. The plan: `docs/superpowers/plans/2026-12-08-record-deduplication.md`. The brief: `docs/superpowers/notes/2026-12-07-record-deduplication-brief.md`. The evidence: the census, `docs/superpowers/probes/2026-12-07-textref-census/`, and the candidates, `docs/superpowers/probes/2026-12-07-textref-candidates/`.
+**Status:** built and merged on 2026-12-14. The user ruled the representation, 2026-12-08 (§ Rulings; the brief's §15). The rendered-text design (`2026-12-16-textref-rendered-text-design.md`, approved by the user on 2026-12-20) replaces its § Ownership and lifetime when the switch lands: each TextRef then has one owner, and only the text behind it is counted. The plan: `docs/archive/superpowers/plans/2026-12-08-record-deduplication.md`. The brief: `docs/superpowers/notes/2026-12-07-record-deduplication-brief.md`. The evidence: the census, `docs/superpowers/probes/2026-12-07-textref-census/`, and the candidates, `docs/superpowers/probes/2026-12-07-textref-candidates/`.
 
 ## Intent
 

@@ -1,6 +1,6 @@
 # A shared grammar rule library
 
-**Status:** approved by the maintainer, 2026-11-20 ("Approved, write the plan"). A peer of its own builds it, on `feat/rule-library`, stacked on the body PR ("Stacked on the body PR").
+**Status:** approved by the maintainer, 2026-11-20 ("Approved, write the plan"). The groundwork of the four grammars is on master since 2026-12-11. No library rule exists yet: the rest is the plan's, from Task 2.
 
 ## Why
 
