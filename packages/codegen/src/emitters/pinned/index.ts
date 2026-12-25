@@ -76,12 +76,15 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/records.ts': emitRecords
 };
 
+const WIDTHS: { readonly [M in EmitModule]?: number } = { 'src/render/node.rs': 240 };
+
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {
 	const pinned = await loadPinnedBuild();
 	const { module } = request;
+	const render = { layout: { width: WIDTHS[module] } };
 	using engine = module.endsWith('.rs')
-		? await pinned.common.createEngine(pinned.rust.default)
-		: await pinned.common.createEngine(pinned.typescript.default);
+		? await pinned.common.createEngine(pinned.rust.default, { render })
+		: await pinned.common.createEngine(pinned.typescript.default, { render });
 	const emitter: PinnedEmitter<M> = EMITTERS[module];
 	try {
 		const { root, diagnostics } = emitter(

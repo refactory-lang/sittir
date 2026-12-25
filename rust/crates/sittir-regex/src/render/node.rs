@@ -20,7 +20,7 @@ use super::options;
 use super::{field_ids as field, kind_ids as kind};
 use ::sittir_core::VerbatimNode;
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]
 pub enum AnyNode {
     #[kind(kind::PATTERN)]
@@ -536,7 +536,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, codec_only)]
 pub enum TriviaNode {
     #[kind(kind::_TIGHT)]
@@ -638,7 +638,7 @@ impl ::sittir_core::trivia::TriviaSeam for TriviaNode {
 
 pub type NodeLayout = ::sittir_core::layout::NodeLayout<TriviaNode>;
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = PatternContentNodeSlotRecord)]
 pub enum PatternContentNodeSlot {
     #[kind(kind::ALTERNATION)]
@@ -718,7 +718,7 @@ impl ::sittir_core::render::Render for PatternContentNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = LookaroundAssertionContentNodeSlotRecord)]
 pub enum LookaroundAssertionContentNodeSlot {
     #[kind(kind::_LOOKAHEAD_ASSERTION)]
@@ -798,7 +798,7 @@ impl ::sittir_core::render::Render for LookaroundAssertionContentNodeSlotRecord<
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LookaheadAssertionOperatorNodeSlot {
     #[kind(kind::EQ)]
@@ -840,7 +840,7 @@ impl ::sittir_core::render::Render for LookaheadAssertionOperatorNodeSlot {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CharacterClassClassAtomsNodeSlotRecord)]
 pub enum CharacterClassClassAtomsNodeSlot {
     #[kind(kind::CLASS_CHARACTER, kind::DASH)]
@@ -980,7 +980,7 @@ impl ::sittir_core::render::Render for CharacterClassClassAtomsNodeSlotRecord<'_
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ClassRangeStartNodeSlotRecord)]
 pub enum ClassRangeStartNodeSlot {
     #[kind(kind::CLASS_CHARACTER)]
@@ -1090,7 +1090,7 @@ impl ::sittir_core::render::Render for ClassRangeStartNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ClassRangeEndNodeSlotRecord)]
 pub enum ClassRangeEndNodeSlot {
     #[kind(kind::CLASS_CHARACTER)]
@@ -1200,7 +1200,7 @@ impl ::sittir_core::render::Render for ClassRangeEndNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NamedCapturingGroupOperatorNodeSlot {
     #[kind(kind::LPAREN_QMARK_LT)]
@@ -1242,7 +1242,7 @@ impl ::sittir_core::render::Render for NamedCapturingGroupOperatorNodeSlot {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CountQuantifierContentNodeSlotRecord)]
 pub enum CountQuantifierContentNodeSlot {
     #[kind(kind::COUNT_QUANTIFIER_ARM)]
@@ -1332,7 +1332,7 @@ impl ::sittir_core::render::Render for CountQuantifierContentNodeSlotRecord<'_> 
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CharacterClassEscapeContentNodeSlotRecord)]
 pub enum CharacterClassEscapeContentNodeSlot {
     #[kind(kind::CHARACTER_CLASS_ESCAPE_TEXT1)]
@@ -1432,7 +1432,7 @@ impl ::sittir_core::render::Render for CharacterClassEscapeContentNodeSlotRecord
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TermGroupQuantifierNodeSlotRecord)]
 pub enum TermGroupQuantifierNodeSlot {
     #[kind(kind::ZERO_OR_MORE)]
@@ -1532,7 +1532,7 @@ impl ::sittir_core::render::Render for TermGroupQuantifierNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TermGroupContentNodeSlotRecord)]
 pub enum TermGroupContentNodeSlot {
     #[kind(kind::LOOKAROUND_ASSERTION)]
@@ -1822,8 +1822,8 @@ impl ::sittir_core::render::Render for TermGroupContentNodeSlotRecord<'_> {
 }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PATTERN, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = PatternFields, prepare = PatternPrepare, view = PatternNodeRecord, prepare_fn = prepare_pattern)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::PATTERN, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = PatternFields, prepare = PatternPrepare, view = PatternNodeRecord, prepare_fn = prepare_pattern)]
 pub struct PatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -1903,8 +1903,8 @@ fn prepare_pattern<N: PatternPrepare + ?Sized>(node: &mut N, overlay: &mut N::Ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ALTERNATION, words = 3, order = [terms], edges = ([slot(terms)], [slot(terms)]), fields = AlternationFields, prepare = AlternationPrepare, view = AlternationNodeRecord, prepare_fn = prepare_alternation)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ALTERNATION, words = 3, order = [terms], edges =([slot(terms)], [slot(terms)]), fields = AlternationFields, prepare = AlternationPrepare, view = AlternationNodeRecord, prepare_fn = prepare_alternation)]
 pub struct AlternationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -1978,8 +1978,8 @@ fn prepare_alternation<N: AlternationPrepare + ?Sized>(node: &mut N, overlay: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TERM, words = 3, order = [term_group], edges = ([slot(term_group)], [slot(term_group)]), fields = TermFields, prepare = TermPrepare, view = TermNodeRecord, prepare_fn = prepare_term)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TERM, words = 3, order = [term_group], edges =([slot(term_group)], [slot(term_group)]), fields = TermFields, prepare = TermPrepare, view = TermNodeRecord, prepare_fn = prepare_term)]
 pub struct TermNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2053,7 +2053,7 @@ fn prepare_term<N: TermPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay,
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum AnyCharacterNode {
     #[kind(kind::ANY_CHARACTER)]
@@ -2084,7 +2084,7 @@ impl ::sittir_core::render::Render for AnyCharacterNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum StartAssertionNode {
     #[kind(kind::START_ASSERTION)]
@@ -2115,7 +2115,7 @@ impl ::sittir_core::render::Render for StartAssertionNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum EndAssertionNode {
     #[kind(kind::END_ASSERTION)]
@@ -2146,7 +2146,7 @@ impl ::sittir_core::render::Render for EndAssertionNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BoundaryAssertionNode {
     #[kind(kind::BOUNDARY_ASSERTION)]
@@ -2177,7 +2177,7 @@ impl ::sittir_core::render::Render for BoundaryAssertionNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NonBoundaryAssertionNode {
     #[kind(kind::NON_BOUNDARY_ASSERTION)]
@@ -2208,8 +2208,8 @@ impl ::sittir_core::render::Render for NonBoundaryAssertionNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LOOKAROUND_ASSERTION, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = LookaroundAssertionFields, prepare = LookaroundAssertionPrepare, view = LookaroundAssertionNodeRecord, prepare_fn = prepare_lookaround_assertion)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::LOOKAROUND_ASSERTION, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = LookaroundAssertionFields, prepare = LookaroundAssertionPrepare, view = LookaroundAssertionNodeRecord, prepare_fn = prepare_lookaround_assertion)]
 pub struct LookaroundAssertionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2282,8 +2282,8 @@ fn prepare_lookaround_assertion<N: LookaroundAssertionPrepare + ?Sized>(node: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_LOOKAHEAD_ASSERTION, layout = [kind::LPAREN_QMARK, kind::EQ, kind::BANG, kind::RPAREN], words = 4, order = [operator, pattern], edges = ([token(kind::LPAREN_QMARK)], [token(kind::RPAREN)]), fields = LookaheadAssertionFields, prepare = LookaheadAssertionPrepare, view = LookaheadAssertionNodeRecord, prepare_fn = prepare_lookahead_assertion)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_LOOKAHEAD_ASSERTION, layout = [kind::LPAREN_QMARK, kind::EQ, kind::BANG, kind::RPAREN], words = 4, order = [operator, pattern], edges =([token(kind::LPAREN_QMARK)], [token(kind::RPAREN)]), fields = LookaheadAssertionFields, prepare = LookaheadAssertionPrepare, view = LookaheadAssertionNodeRecord, prepare_fn = prepare_lookahead_assertion)]
 pub struct LookaheadAssertionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2360,8 +2360,8 @@ fn prepare_lookahead_assertion<N: LookaheadAssertionPrepare + ?Sized>(node: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_LOOKBEHIND_ASSERTION, layout = [kind::LPAREN_QMARK_LT, kind::EQ, kind::BANG, kind::RPAREN], words = 4, order = [operator, pattern], edges = ([token(kind::LPAREN_QMARK_LT)], [token(kind::RPAREN)]), fields = LookbehindAssertionFields, prepare = LookbehindAssertionPrepare, view = LookbehindAssertionNodeRecord, prepare_fn = prepare_lookbehind_assertion)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::_LOOKBEHIND_ASSERTION, layout = [kind::LPAREN_QMARK_LT, kind::EQ, kind::BANG, kind::RPAREN], words = 4, order = [operator, pattern], edges =([token(kind::LPAREN_QMARK_LT)], [token(kind::RPAREN)]), fields = LookbehindAssertionFields, prepare = LookbehindAssertionPrepare, view = LookbehindAssertionNodeRecord, prepare_fn = prepare_lookbehind_assertion)]
 pub struct LookbehindAssertionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2438,7 +2438,7 @@ fn prepare_lookbehind_assertion<N: LookbehindAssertionPrepare + ?Sized>(node: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::PATTERN_CHARACTER, text, words = 2, fields = PatternCharacterFields, prepare = PatternCharacterPrepare, view = PatternCharacterNodeRecord, prepare_fn = prepare_pattern_character)]
 pub struct PatternCharacterNode {
     #[wire(key = "$_layout")]
@@ -2509,8 +2509,8 @@ fn prepare_pattern_character<N: PatternCharacterPrepare + ?Sized>(node: &mut N, 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHARACTER_CLASS, layout = [kind::LBRACK, kind::RBRACK], words = 4, order = [negation, leading, class_atoms, trailing], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = CharacterClassFields, prepare = CharacterClassPrepare, view = CharacterClassNodeRecord, prepare_fn = prepare_character_class)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CHARACTER_CLASS, layout = [kind::LBRACK, kind::RBRACK], words = 4, order = [negation, leading, class_atoms, trailing], edges =([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = CharacterClassFields, prepare = CharacterClassPrepare, view = CharacterClassNodeRecord, prepare_fn = prepare_character_class)]
 pub struct CharacterClassNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2593,8 +2593,8 @@ fn prepare_character_class<N: CharacterClassPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::POSIX_CHARACTER_CLASS, layout = [kind::LBRACK_COLON, kind::COLON_RBRACK], words = 3, order = [posix_class_name], edges = ([token(kind::LBRACK_COLON)], [token(kind::COLON_RBRACK)]), fields = PosixCharacterClassFields, prepare = PosixCharacterClassPrepare, view = PosixCharacterClassNodeRecord, prepare_fn = prepare_posix_character_class)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::POSIX_CHARACTER_CLASS, layout = [kind::LBRACK_COLON, kind::COLON_RBRACK], words = 3, order = [posix_class_name], edges =([token(kind::LBRACK_COLON)], [token(kind::COLON_RBRACK)]), fields = PosixCharacterClassFields, prepare = PosixCharacterClassPrepare, view = PosixCharacterClassNodeRecord, prepare_fn = prepare_posix_character_class)]
 pub struct PosixCharacterClassNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2667,7 +2667,7 @@ fn prepare_posix_character_class<N: PosixCharacterClassPrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::POSIX_CLASS_NAME, text, words = 2, fields = PosixClassNameFields, prepare = PosixClassNamePrepare, view = PosixClassNameNodeRecord, prepare_fn = prepare_posix_class_name)]
 pub struct PosixClassNameNode {
     #[wire(key = "$_layout")]
@@ -2738,8 +2738,8 @@ fn prepare_posix_class_name<N: PosixClassNamePrepare + ?Sized>(node: &mut N, ove
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CLASS_RANGE, layout = [kind::DASH], words = 4, order = [start, end], edges = ([slot(start)], [slot(end)]), fields = ClassRangeFields, prepare = ClassRangePrepare, view = ClassRangeNodeRecord, prepare_fn = prepare_class_range)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CLASS_RANGE, layout = [kind::DASH], words = 4, order = [start, end], edges =([slot(start)], [slot(end)]), fields = ClassRangeFields, prepare = ClassRangePrepare, view = ClassRangeNodeRecord, prepare_fn = prepare_class_range)]
 pub struct ClassRangeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2816,7 +2816,7 @@ fn prepare_class_range<N: ClassRangePrepare + ?Sized>(node: &mut N, overlay: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::CLASS_CHARACTER, text, words = 2, fields = ClassCharacterFields, prepare = ClassCharacterPrepare, view = ClassCharacterNodeRecord, prepare_fn = prepare_class_character)]
 pub struct ClassCharacterNode {
     #[wire(key = "$_layout")]
@@ -2887,8 +2887,8 @@ fn prepare_class_character<N: ClassCharacterPrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ANONYMOUS_CAPTURING_GROUP, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [pattern], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = AnonymousCapturingGroupFields, prepare = AnonymousCapturingGroupPrepare, view = AnonymousCapturingGroupNodeRecord, prepare_fn = prepare_anonymous_capturing_group)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ANONYMOUS_CAPTURING_GROUP, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [pattern], edges =([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = AnonymousCapturingGroupFields, prepare = AnonymousCapturingGroupPrepare, view = AnonymousCapturingGroupNodeRecord, prepare_fn = prepare_anonymous_capturing_group)]
 pub struct AnonymousCapturingGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -2961,8 +2961,8 @@ fn prepare_anonymous_capturing_group<N: AnonymousCapturingGroupPrepare + ?Sized>
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NAMED_CAPTURING_GROUP, layout = [kind::LPAREN_QMARK_LT, kind::LPAREN_QMARK_P_LT, kind::GT, kind::RPAREN], words = 5, order = [operator, group_name, pattern], edges = ([slot(operator)], [token(kind::RPAREN)]), fields = NamedCapturingGroupFields, prepare = NamedCapturingGroupPrepare, view = NamedCapturingGroupNodeRecord, prepare_fn = prepare_named_capturing_group)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NAMED_CAPTURING_GROUP, layout = [kind::LPAREN_QMARK_LT, kind::LPAREN_QMARK_P_LT, kind::GT, kind::RPAREN], words = 5, order = [operator, group_name, pattern], edges =([slot(operator)], [token(kind::RPAREN)]), fields = NamedCapturingGroupFields, prepare = NamedCapturingGroupPrepare, view = NamedCapturingGroupNodeRecord, prepare_fn = prepare_named_capturing_group)]
 pub struct NamedCapturingGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3043,8 +3043,8 @@ fn prepare_named_capturing_group<N: NamedCapturingGroupPrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NON_CAPTURING_GROUP, layout = [kind::LPAREN_QMARK_COLON, kind::RPAREN], words = 3, order = [pattern], edges = ([token(kind::LPAREN_QMARK_COLON)], [token(kind::RPAREN)]), fields = NonCapturingGroupFields, prepare = NonCapturingGroupPrepare, view = NonCapturingGroupNodeRecord, prepare_fn = prepare_non_capturing_group)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NON_CAPTURING_GROUP, layout = [kind::LPAREN_QMARK_COLON, kind::RPAREN], words = 3, order = [pattern], edges =([token(kind::LPAREN_QMARK_COLON)], [token(kind::RPAREN)]), fields = NonCapturingGroupFields, prepare = NonCapturingGroupPrepare, view = NonCapturingGroupNodeRecord, prepare_fn = prepare_non_capturing_group)]
 pub struct NonCapturingGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3117,7 +3117,7 @@ fn prepare_non_capturing_group<N: NonCapturingGroupPrepare + ?Sized>(node: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::FLAGS, text, words = 2, fields = FlagsFields, prepare = FlagsPrepare, view = FlagsNodeRecord, prepare_fn = prepare_flags)]
 pub struct FlagsNode {
     #[wire(key = "$_layout")]
@@ -3188,8 +3188,8 @@ fn prepare_flags<N: FlagsPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ZERO_OR_MORE, layout = [kind::STAR], words = 3, order = [lazy], edges = ([token(kind::STAR)], [slot(lazy), token(kind::STAR)]), fields = ZeroOrMoreFields, prepare = ZeroOrMorePrepare, view = ZeroOrMoreNodeRecord, prepare_fn = prepare_zero_or_more)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ZERO_OR_MORE, layout = [kind::STAR], words = 3, order = [lazy], edges =([token(kind::STAR)], [slot(lazy), token(kind::STAR)]), fields = ZeroOrMoreFields, prepare = ZeroOrMorePrepare, view = ZeroOrMoreNodeRecord, prepare_fn = prepare_zero_or_more)]
 pub struct ZeroOrMoreNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3259,8 +3259,8 @@ fn prepare_zero_or_more<N: ZeroOrMorePrepare + ?Sized>(node: &mut N, overlay: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ONE_OR_MORE, layout = [kind::PLUS], words = 3, order = [lazy], edges = ([token(kind::PLUS)], [slot(lazy), token(kind::PLUS)]), fields = OneOrMoreFields, prepare = OneOrMorePrepare, view = OneOrMoreNodeRecord, prepare_fn = prepare_one_or_more)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::ONE_OR_MORE, layout = [kind::PLUS], words = 3, order = [lazy], edges =([token(kind::PLUS)], [slot(lazy), token(kind::PLUS)]), fields = OneOrMoreFields, prepare = OneOrMorePrepare, view = OneOrMoreNodeRecord, prepare_fn = prepare_one_or_more)]
 pub struct OneOrMoreNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3330,8 +3330,8 @@ fn prepare_one_or_more<N: OneOrMorePrepare + ?Sized>(node: &mut N, overlay: &mut
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::OPTIONAL, layout = [kind::QMARK], words = 3, order = [lazy], edges = ([token(kind::QMARK)], [slot(lazy), token(kind::QMARK)]), fields = OptionalFields, prepare = OptionalPrepare, view = OptionalNodeRecord, prepare_fn = prepare_optional)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::OPTIONAL, layout = [kind::QMARK], words = 3, order = [lazy], edges =([token(kind::QMARK)], [slot(lazy), token(kind::QMARK)]), fields = OptionalFields, prepare = OptionalPrepare, view = OptionalNodeRecord, prepare_fn = prepare_optional)]
 pub struct OptionalNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3401,8 +3401,8 @@ fn prepare_optional<N: OptionalPrepare + ?Sized>(node: &mut N, overlay: &mut N::
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COUNT_QUANTIFIER, layout = [kind::LBRACE, kind::COMMA, kind::RBRACE], words = 4, order = [content, lazy], edges = ([token(kind::LBRACE)], [slot(lazy), token(kind::RBRACE)]), fields = CountQuantifierFields, prepare = CountQuantifierPrepare, view = CountQuantifierNodeRecord, prepare_fn = prepare_count_quantifier)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::COUNT_QUANTIFIER, layout = [kind::LBRACE, kind::COMMA, kind::RBRACE], words = 4, order = [content, lazy], edges =([token(kind::LBRACE)], [slot(lazy), token(kind::RBRACE)]), fields = CountQuantifierFields, prepare = CountQuantifierPrepare, view = CountQuantifierNodeRecord, prepare_fn = prepare_count_quantifier)]
 pub struct CountQuantifierNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3478,8 +3478,8 @@ fn prepare_count_quantifier<N: CountQuantifierPrepare + ?Sized>(node: &mut N, ov
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::BACKREFERENCE_ESCAPE, layout = [kind::BSLASHK, kind::LT, kind::GT], words = 3, order = [group_name], edges = ([token(kind::BSLASHK)], [token(kind::GT)]), fields = BackreferenceEscapeFields, prepare = BackreferenceEscapePrepare, view = BackreferenceEscapeNodeRecord, prepare_fn = prepare_backreference_escape)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::BACKREFERENCE_ESCAPE, layout = [kind::BSLASHK, kind::LT, kind::GT], words = 3, order = [group_name], edges =([token(kind::BSLASHK)], [token(kind::GT)]), fields = BackreferenceEscapeFields, prepare = BackreferenceEscapePrepare, view = BackreferenceEscapeNodeRecord, prepare_fn = prepare_backreference_escape)]
 pub struct BackreferenceEscapeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3552,8 +3552,8 @@ fn prepare_backreference_escape<N: BackreferenceEscapePrepare + ?Sized>(node: &m
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NAMED_GROUP_BACKREFERENCE, layout = [kind::LPAREN_QMARK_P_EQ, kind::RPAREN], words = 3, order = [group_name], edges = ([token(kind::LPAREN_QMARK_P_EQ)], [token(kind::RPAREN)]), fields = NamedGroupBackreferenceFields, prepare = NamedGroupBackreferencePrepare, view = NamedGroupBackreferenceNodeRecord, prepare_fn = prepare_named_group_backreference)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::NAMED_GROUP_BACKREFERENCE, layout = [kind::LPAREN_QMARK_P_EQ, kind::RPAREN], words = 3, order = [group_name], edges =([token(kind::LPAREN_QMARK_P_EQ)], [token(kind::RPAREN)]), fields = NamedGroupBackreferenceFields, prepare = NamedGroupBackreferencePrepare, view = NamedGroupBackreferenceNodeRecord, prepare_fn = prepare_named_group_backreference)]
 pub struct NamedGroupBackreferenceNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3626,7 +3626,7 @@ fn prepare_named_group_backreference<N: NamedGroupBackreferencePrepare + ?Sized>
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::DECIMAL_ESCAPE, text, words = 2, fields = DecimalEscapeFields, prepare = DecimalEscapePrepare, view = DecimalEscapeNodeRecord, prepare_fn = prepare_decimal_escape)]
 pub struct DecimalEscapeNode {
     #[wire(key = "$_layout")]
@@ -3697,8 +3697,8 @@ fn prepare_decimal_escape<N: DecimalEscapePrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHARACTER_CLASS_ESCAPE, words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = CharacterClassEscapeFields, prepare = CharacterClassEscapePrepare, view = CharacterClassEscapeNodeRecord, prepare_fn = prepare_character_class_escape)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CHARACTER_CLASS_ESCAPE, words = 3, order = [content], edges =([slot(content)], [slot(content)]), fields = CharacterClassEscapeFields, prepare = CharacterClassEscapePrepare, view = CharacterClassEscapeNodeRecord, prepare_fn = prepare_character_class_escape)]
 pub struct CharacterClassEscapeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -3771,7 +3771,7 @@ fn prepare_character_class_escape<N: CharacterClassEscapePrepare + ?Sized>(node:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::CHARACTER_CLASS_ESCAPE_TEXT1, text, words = 2, fields = CharacterClassEscapeText1Fields, prepare = CharacterClassEscapeText1Prepare, view = CharacterClassEscapeText1NodeRecord, prepare_fn = prepare_character_class_escape_text1)]
 pub struct CharacterClassEscapeText1Node {
     #[wire(key = "$_layout")]
@@ -3842,7 +3842,7 @@ fn prepare_character_class_escape_text1<N: CharacterClassEscapeText1Prepare + ?S
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::CHARACTER_CLASS_ESCAPE_TEXT2, text, words = 2, fields = CharacterClassEscapeText2Fields, prepare = CharacterClassEscapeText2Prepare, view = CharacterClassEscapeText2NodeRecord, prepare_fn = prepare_character_class_escape_text2)]
 pub struct CharacterClassEscapeText2Node {
     #[wire(key = "$_layout")]
@@ -3913,7 +3913,7 @@ fn prepare_character_class_escape_text2<N: CharacterClassEscapeText2Prepare + ?S
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::UNICODE_CHARACTER_ESCAPE, text, words = 2, fields = UnicodeCharacterEscapeFields, prepare = UnicodeCharacterEscapePrepare, view = UnicodeCharacterEscapeNodeRecord, prepare_fn = prepare_unicode_character_escape)]
 pub struct UnicodeCharacterEscapeNode {
     #[wire(key = "$_layout")]
@@ -3984,8 +3984,8 @@ fn prepare_unicode_character_escape<N: UnicodeCharacterEscapePrepare + ?Sized>(n
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::UNICODE_PROPERTY_VALUE_EXPRESSION, words = 4, order = [unicode_property_value_expression_group, unicode_property_value], edges = ([slot(unicode_property_value_expression_group), slot(unicode_property_value)], [slot(unicode_property_value)]), fields = UnicodePropertyValueExpressionFields, prepare = UnicodePropertyValueExpressionPrepare, view = UnicodePropertyValueExpressionNodeRecord, prepare_fn = prepare_unicode_property_value_expression)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::UNICODE_PROPERTY_VALUE_EXPRESSION, words = 4, order = [unicode_property_value_expression_group, unicode_property_value], edges =([slot(unicode_property_value_expression_group), slot(unicode_property_value)], [slot(unicode_property_value)]), fields = UnicodePropertyValueExpressionFields, prepare = UnicodePropertyValueExpressionPrepare, view = UnicodePropertyValueExpressionNodeRecord, prepare_fn = prepare_unicode_property_value_expression)]
 pub struct UnicodePropertyValueExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -4063,7 +4063,7 @@ fn prepare_unicode_property_value_expression<N: UnicodePropertyValueExpressionPr
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::UNICODE_PROPERTY_VALUE, displays = [kind::_UNICODE_PROPERTY_NAME], text, words = 2, fields = UnicodePropertyValueFields, prepare = UnicodePropertyValuePrepare, view = UnicodePropertyValueNodeRecord, prepare_fn = prepare_unicode_property_value)]
 pub struct UnicodePropertyValueNode {
     #[wire(key = "$type")]
@@ -4136,7 +4136,7 @@ fn prepare_unicode_property_value<N: UnicodePropertyValuePrepare + ?Sized>(node:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::CONTROL_ESCAPE, text, words = 2, fields = ControlEscapeFields, prepare = ControlEscapePrepare, view = ControlEscapeNodeRecord, prepare_fn = prepare_control_escape)]
 pub struct ControlEscapeNode {
     #[wire(key = "$_layout")]
@@ -4207,7 +4207,7 @@ fn prepare_control_escape<N: ControlEscapePrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::CONTROL_LETTER_ESCAPE, text, words = 2, fields = ControlLetterEscapeFields, prepare = ControlLetterEscapePrepare, view = ControlLetterEscapeNodeRecord, prepare_fn = prepare_control_letter_escape)]
 pub struct ControlLetterEscapeNode {
     #[wire(key = "$_layout")]
@@ -4278,8 +4278,8 @@ fn prepare_control_letter_escape<N: ControlLetterEscapePrepare + ?Sized>(node: &
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IDENTITY_ESCAPE, stamp = kind::decided_kind, interior = "^\\\\(?<content>(?:[^kdDsSpPwWbfnrtv0-9]))$", affixes = ("\\", ""), words = 4, fields = IdentityEscapeFields, prepare = IdentityEscapePrepare, view = IdentityEscapeNodeRecord, prepare_fn = prepare_identity_escape)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::IDENTITY_ESCAPE, stamp = kind::decided_kind, interior = "^\\\\(?<content>(?:[^kdDsSpPwWbfnrtv0-9]))$", affixes =("\\", ""), words = 4, fields = IdentityEscapeFields, prepare = IdentityEscapePrepare, view = IdentityEscapeNodeRecord, prepare_fn = prepare_identity_escape)]
 pub struct IdentityEscapeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -4352,7 +4352,7 @@ fn prepare_identity_escape<N: IdentityEscapePrepare + ?Sized>(node: &mut N, over
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::GROUP_NAME, text, words = 2, fields = GroupNameFields, prepare = GroupNamePrepare, view = GroupNameNodeRecord, prepare_fn = prepare_group_name)]
 pub struct GroupNameNode {
     #[wire(key = "$_layout")]
@@ -4423,7 +4423,7 @@ fn prepare_group_name<N: GroupNamePrepare + ?Sized>(node: &mut N, overlay: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::DECIMAL_DIGITS, text, words = 2, fields = DecimalDigitsFields, prepare = DecimalDigitsPrepare, view = DecimalDigitsNodeRecord, prepare_fn = prepare_decimal_digits)]
 pub struct DecimalDigitsNode {
     #[wire(key = "$_layout")]
@@ -4494,7 +4494,7 @@ fn prepare_decimal_digits<N: DecimalDigitsPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LazyNode {
     #[kind(kind::_LAZY)]
@@ -4525,8 +4525,8 @@ impl ::sittir_core::render::Render for LazyNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TERM_GROUP, words = 4, order = [content, quantifier], edges = ([slot(content)], [slot(quantifier), slot(content)]), fields = TermGroupFields, prepare = TermGroupPrepare, view = TermGroupNodeRecord, prepare_fn = prepare_term_group)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::TERM_GROUP, words = 4, order = [content, quantifier], edges =([slot(content)], [slot(quantifier), slot(content)]), fields = TermGroupFields, prepare = TermGroupPrepare, view = TermGroupNodeRecord, prepare_fn = prepare_term_group)]
 pub struct TermGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -4603,8 +4603,8 @@ fn prepare_term_group<N: TermGroupPrepare + ?Sized>(node: &mut N, overlay: &mut 
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COUNT_QUANTIFIER_GROUP, layout = [kind::COMMA], words = 3, order = [decimal_digits], edges = ([token(kind::COMMA)], [slot(decimal_digits), token(kind::COMMA)]), fields = CountQuantifierGroupFields, prepare = CountQuantifierGroupPrepare, view = CountQuantifierGroupNodeRecord, prepare_fn = prepare_count_quantifier_group)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::COUNT_QUANTIFIER_GROUP, layout = [kind::COMMA], words = 3, order = [decimal_digits], edges =([token(kind::COMMA)], [slot(decimal_digits), token(kind::COMMA)]), fields = CountQuantifierGroupFields, prepare = CountQuantifierGroupPrepare, view = CountQuantifierGroupNodeRecord, prepare_fn = prepare_count_quantifier_group)]
 pub struct CountQuantifierGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -4678,8 +4678,8 @@ fn prepare_count_quantifier_group<N: CountQuantifierGroupPrepare + ?Sized>(node:
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COUNT_QUANTIFIER_ARM, words = 4, order = [decimal_digits, count_quantifier_group], edges = ([slot(decimal_digits)], [slot(count_quantifier_group), slot(decimal_digits)]), fields = CountQuantifierArmFields, prepare = CountQuantifierArmPrepare, view = CountQuantifierArmNodeRecord, prepare_fn = prepare_count_quantifier_arm)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::COUNT_QUANTIFIER_ARM, words = 4, order = [decimal_digits, count_quantifier_group], edges =([slot(decimal_digits)], [slot(count_quantifier_group), slot(decimal_digits)]), fields = CountQuantifierArmFields, prepare = CountQuantifierArmPrepare, view = CountQuantifierArmNodeRecord, prepare_fn = prepare_count_quantifier_arm)]
 pub struct CountQuantifierArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -4757,8 +4757,8 @@ fn prepare_count_quantifier_arm<N: CountQuantifierArmPrepare + ?Sized>(node: &mu
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHARACTER_CLASS_ESCAPE_ARM, layout = [kind::LBRACE, kind::RBRACE], words = 4, order = [character_class_escape_text2, unicode_property_value_expression], edges = ([slot(character_class_escape_text2)], [token(kind::RBRACE)]), fields = CharacterClassEscapeArmFields, prepare = CharacterClassEscapeArmPrepare, view = CharacterClassEscapeArmNodeRecord, prepare_fn = prepare_character_class_escape_arm)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::CHARACTER_CLASS_ESCAPE_ARM, layout = [kind::LBRACE, kind::RBRACE], words = 4, order = [character_class_escape_text2, unicode_property_value_expression], edges =([slot(character_class_escape_text2)], [token(kind::RBRACE)]), fields = CharacterClassEscapeArmFields, prepare = CharacterClassEscapeArmPrepare, view = CharacterClassEscapeArmNodeRecord, prepare_fn = prepare_character_class_escape_arm)]
 pub struct CharacterClassEscapeArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -4835,8 +4835,8 @@ fn prepare_character_class_escape_arm<N: CharacterClassEscapeArmPrepare + ?Sized
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::UNICODE_PROPERTY_VALUE_EXPRESSION_GROUP, layout = [kind::EQ], words = 3, order = [unicode_property_name], edges = ([slot(unicode_property_name)], [token(kind::EQ)]), fields = UnicodePropertyValueExpressionGroupFields, prepare = UnicodePropertyValueExpressionGroupPrepare, view = UnicodePropertyValueExpressionGroupNodeRecord, prepare_fn = prepare_unicode_property_value_expression_group)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::UNICODE_PROPERTY_VALUE_EXPRESSION_GROUP, layout = [kind::EQ], words = 3, order = [unicode_property_name], edges =([slot(unicode_property_name)], [token(kind::EQ)]), fields = UnicodePropertyValueExpressionGroupFields, prepare = UnicodePropertyValueExpressionGroupPrepare, view = UnicodePropertyValueExpressionGroupNodeRecord, prepare_fn = prepare_unicode_property_value_expression_group)]
 pub struct UnicodePropertyValueExpressionGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -4910,7 +4910,7 @@ fn prepare_unicode_property_value_expression_group<N: UnicodePropertyValueExpres
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NegationNode {
     #[kind(kind::_NEGATION)]
@@ -4941,8 +4941,8 @@ impl ::sittir_core::render::Render for NegationNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INLINE_FLAGS_GROUP_ENABLE, layout = [kind::LPAREN_QMARK, kind::COLON, kind::RPAREN], words = 4, order = [enabled, pattern], edges = ([token(kind::LPAREN_QMARK)], [token(kind::RPAREN)]), fields = InlineFlagsGroupEnableFields, prepare = InlineFlagsGroupEnablePrepare, view = InlineFlagsGroupEnableNodeRecord, prepare_fn = prepare_inline_flags_group_enable)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::INLINE_FLAGS_GROUP_ENABLE, layout = [kind::LPAREN_QMARK, kind::COLON, kind::RPAREN], words = 4, order = [enabled, pattern], edges =([token(kind::LPAREN_QMARK)], [token(kind::RPAREN)]), fields = InlineFlagsGroupEnableFields, prepare = InlineFlagsGroupEnablePrepare, view = InlineFlagsGroupEnableNodeRecord, prepare_fn = prepare_inline_flags_group_enable)]
 pub struct InlineFlagsGroupEnableNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -5020,8 +5020,8 @@ fn prepare_inline_flags_group_enable<N: InlineFlagsGroupEnablePrepare + ?Sized>(
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INLINE_FLAGS_GROUP_TOGGLE, layout = [kind::LPAREN_QMARK, kind::DASH, kind::COLON, kind::RPAREN], words = 5, order = [enabled, disabled, pattern], edges = ([token(kind::LPAREN_QMARK)], [token(kind::RPAREN)]), fields = InlineFlagsGroupToggleFields, prepare = InlineFlagsGroupTogglePrepare, view = InlineFlagsGroupToggleNodeRecord, prepare_fn = prepare_inline_flags_group_toggle)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::INLINE_FLAGS_GROUP_TOGGLE, layout = [kind::LPAREN_QMARK, kind::DASH, kind::COLON, kind::RPAREN], words = 5, order = [enabled, disabled, pattern], edges =([token(kind::LPAREN_QMARK)], [token(kind::RPAREN)]), fields = InlineFlagsGroupToggleFields, prepare = InlineFlagsGroupTogglePrepare, view = InlineFlagsGroupToggleNodeRecord, prepare_fn = prepare_inline_flags_group_toggle)]
 pub struct InlineFlagsGroupToggleNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -5103,8 +5103,8 @@ fn prepare_inline_flags_group_toggle<N: InlineFlagsGroupTogglePrepare + ?Sized>(
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INLINE_FLAGS_GROUP_DISABLE, layout = [kind::LPAREN_QMARK, kind::DASH, kind::COLON, kind::RPAREN], words = 4, order = [disabled, pattern], edges = ([token(kind::LPAREN_QMARK)], [token(kind::RPAREN)]), fields = InlineFlagsGroupDisableFields, prepare = InlineFlagsGroupDisablePrepare, view = InlineFlagsGroupDisableNodeRecord, prepare_fn = prepare_inline_flags_group_disable)]
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::INLINE_FLAGS_GROUP_DISABLE, layout = [kind::LPAREN_QMARK, kind::DASH, kind::COLON, kind::RPAREN], words = 4, order = [disabled, pattern], edges =([token(kind::LPAREN_QMARK)], [token(kind::RPAREN)]), fields = InlineFlagsGroupDisableFields, prepare = InlineFlagsGroupDisablePrepare, view = InlineFlagsGroupDisableNodeRecord, prepare_fn = prepare_inline_flags_group_disable)]
 pub struct InlineFlagsGroupDisableNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -5182,7 +5182,7 @@ fn prepare_inline_flags_group_disable<N: InlineFlagsGroupDisablePrepare + ?Sized
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TightNode {
     #[kind(kind::_TIGHT)]
@@ -5213,7 +5213,7 @@ impl ::sittir_core::render::Render for TightNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum NewlineNode {
     #[kind(kind::_NEWLINE)]
@@ -5244,7 +5244,7 @@ impl ::sittir_core::render::Render for NewlineNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BlanklineNode {
     #[kind(kind::_BLANKLINE)]
@@ -5275,7 +5275,7 @@ impl ::sittir_core::render::Render for BlanklineNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DoubleBlanklineNode {
     #[kind(kind::_DOUBLE_BLANKLINE)]
@@ -5306,7 +5306,7 @@ impl ::sittir_core::render::Render for DoubleBlanklineNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum CaretNode {
     #[kind(kind::CARET)]
@@ -5337,7 +5337,7 @@ impl ::sittir_core::render::Render for CaretNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LparenQmarkNode {
     #[kind(kind::LPAREN_QMARK)]
@@ -5368,7 +5368,7 @@ impl ::sittir_core::render::Render for LparenQmarkNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum EqNode {
     #[kind(kind::EQ)]
@@ -5399,7 +5399,7 @@ impl ::sittir_core::render::Render for EqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BangNode {
     #[kind(kind::BANG)]
@@ -5430,7 +5430,7 @@ impl ::sittir_core::render::Render for BangNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum RparenNode {
     #[kind(kind::RPAREN)]
@@ -5461,7 +5461,7 @@ impl ::sittir_core::render::Render for RparenNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LparenQmarkLtNode {
     #[kind(kind::LPAREN_QMARK_LT)]
@@ -5492,7 +5492,7 @@ impl ::sittir_core::render::Render for LparenQmarkLtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LbrackNode {
     #[kind(kind::LBRACK)]
@@ -5523,7 +5523,7 @@ impl ::sittir_core::render::Render for LbrackNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DashNode {
     #[kind(kind::DASH)]
@@ -5554,7 +5554,7 @@ impl ::sittir_core::render::Render for DashNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BslashDashNode {
     #[kind(kind::BSLASH_DASH)]
@@ -5585,7 +5585,7 @@ impl ::sittir_core::render::Render for BslashDashNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum RbrackNode {
     #[kind(kind::RBRACK)]
@@ -5616,7 +5616,7 @@ impl ::sittir_core::render::Render for RbrackNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LbrackColonNode {
     #[kind(kind::LBRACK_COLON)]
@@ -5647,7 +5647,7 @@ impl ::sittir_core::render::Render for LbrackColonNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ColonRbrackNode {
     #[kind(kind::COLON_RBRACK)]
@@ -5678,7 +5678,7 @@ impl ::sittir_core::render::Render for ColonRbrackNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LparenNode {
     #[kind(kind::LPAREN)]
@@ -5709,7 +5709,7 @@ impl ::sittir_core::render::Render for LparenNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LparenQmarkPLtNode {
     #[kind(kind::LPAREN_QMARK_P_LT)]
@@ -5740,7 +5740,7 @@ impl ::sittir_core::render::Render for LparenQmarkPLtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum GtNode {
     #[kind(kind::GT)]
@@ -5771,7 +5771,7 @@ impl ::sittir_core::render::Render for GtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LparenQmarkColonNode {
     #[kind(kind::LPAREN_QMARK_COLON)]
@@ -5802,7 +5802,7 @@ impl ::sittir_core::render::Render for LparenQmarkColonNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum StarNode {
     #[kind(kind::STAR)]
@@ -5833,7 +5833,7 @@ impl ::sittir_core::render::Render for StarNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum PlusNode {
     #[kind(kind::PLUS)]
@@ -5864,7 +5864,7 @@ impl ::sittir_core::render::Render for PlusNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum QmarkNode {
     #[kind(kind::QMARK)]
@@ -5895,7 +5895,7 @@ impl ::sittir_core::render::Render for QmarkNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LbraceNode {
     #[kind(kind::LBRACE)]
@@ -5926,7 +5926,7 @@ impl ::sittir_core::render::Render for LbraceNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum CommaNode {
     #[kind(kind::COMMA)]
@@ -5957,7 +5957,7 @@ impl ::sittir_core::render::Render for CommaNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum RbraceNode {
     #[kind(kind::RBRACE)]
@@ -5988,7 +5988,7 @@ impl ::sittir_core::render::Render for RbraceNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BslashkNode {
     #[kind(kind::BSLASHK)]
@@ -6019,7 +6019,7 @@ impl ::sittir_core::render::Render for BslashkNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LtNode {
     #[kind(kind::LT)]
@@ -6050,7 +6050,7 @@ impl ::sittir_core::render::Render for LtNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LparenQmarkPEqNode {
     #[kind(kind::LPAREN_QMARK_P_EQ)]
@@ -6081,7 +6081,7 @@ impl ::sittir_core::render::Render for LparenQmarkPEqNode {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum ColonNode {
     #[kind(kind::COLON)]
@@ -6115,8 +6115,12 @@ impl ::sittir_core::render::Render for ColonNode {
 fn render_pattern<N: PatternFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let content = node.content();
     w.root_edge(::sittir_core::types::KindId(51), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before, true);
-    if content.kind_in(&*w, &[::sittir_core::types::KindId(52)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if content.kind_in(&*w, &[::sittir_core::types::KindId(53)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    if content.kind_in(&*w, &[::sittir_core::types::KindId(52)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
+    if content.kind_in(&*w, &[::sittir_core::types::KindId(53)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.root_edge(::sittir_core::types::KindId(51), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after, true);
     Ok(())
@@ -6169,8 +6173,12 @@ fn render_lookahead_assertion<N: LookaheadAssertionFields + ?Sized>(node: &N, w:
     let pattern = node.pattern();
     w.text("(?")?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(8)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(9)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(8)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(9)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
@@ -6183,8 +6191,12 @@ fn render_lookbehind_assertion<N: LookbehindAssertionFields + ?Sized>(node: &N, 
     let pattern = node.pattern();
     w.text("(?<")?;
     w.site_at(options::SITE_LOOKBEHIND_ASSERTION_LPAREN_QMARK_LT_AFTER);
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(8)]) { w.site_at(options::SITE_LOOKBEHIND_ASSERTION_EQ_BEFORE); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(9)]) { w.site_at(options::SITE_LOOKBEHIND_ASSERTION_BANG_BEFORE); }
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(8)]) {
+        w.site_at(options::SITE_LOOKBEHIND_ASSERTION_EQ_BEFORE);
+    }
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(9)]) {
+        w.site_at(options::SITE_LOOKBEHIND_ASSERTION_BANG_BEFORE);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
@@ -6246,10 +6258,18 @@ fn render_class_range<N: ClassRangeFields + ?Sized>(node: &N, w: &mut dyn ::sitt
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_start", ::sittir_core::types::ItemIndex(0), w, |w| start.render(w))?;
     w.text("-")?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
-    if end.kind_in(&*w, &[::sittir_core::types::KindId(14), ::sittir_core::types::KindId(20)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if end.kind_in(&*w, &[::sittir_core::types::KindId(73)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if end.kind_in(&*w, &[::sittir_core::types::KindId(76)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if end.kind_in(&*w, &[::sittir_core::types::KindId(14)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    if end.kind_in(&*w, &[::sittir_core::types::KindId(14), ::sittir_core::types::KindId(20)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
+    if end.kind_in(&*w, &[::sittir_core::types::KindId(73)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
+    if end.kind_in(&*w, &[::sittir_core::types::KindId(76)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
+    if end.kind_in(&*w, &[::sittir_core::types::KindId(14)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_end", ::sittir_core::types::ItemIndex(0), w, |w| end.render(w))?;
     Ok(())
 }
@@ -6273,8 +6293,12 @@ fn render_named_capturing_group<N: NamedCapturingGroupFields + ?Sized>(node: &N,
     let operator = node.operator();
     let pattern = node.pattern();
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(11)]) { w.site_at(options::SITE_NAMED_CAPTURING_GROUP_LPAREN_QMARK_LT_AFTER); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(22)]) { w.site_at(options::SITE_NAMED_CAPTURING_GROUP_LPAREN_QMARK_P_LT_AFTER); }
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(11)]) {
+        w.site_at(options::SITE_NAMED_CAPTURING_GROUP_LPAREN_QMARK_LT_AFTER);
+    }
+    if operator.kind_in(&*w, &[::sittir_core::types::KindId(22)]) {
+        w.site_at(options::SITE_NAMED_CAPTURING_GROUP_LPAREN_QMARK_P_LT_AFTER);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_group_name", ::sittir_core::types::ItemIndex(0), w, |w| group_name.render(w))?;
     w.site_at(options::SITE_NAMED_CAPTURING_GROUP_GT_BEFORE);
     w.text(">")?;
@@ -6422,10 +6446,18 @@ fn render_term_group<N: TermGroupFields + ?Sized>(node: &N, w: &mut dyn ::sittir
     let content = node.content();
     let quantifier = View::new(node.quantifier(), "{}");
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    if quantifier.kind_in(&*w, &[::sittir_core::types::KindId(67)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if quantifier.kind_in(&*w, &[::sittir_core::types::KindId(68)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if quantifier.kind_in(&*w, &[::sittir_core::types::KindId(69)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if quantifier.kind_in(&*w, &[::sittir_core::types::KindId(70)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    if quantifier.kind_in(&*w, &[::sittir_core::types::KindId(67)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
+    if quantifier.kind_in(&*w, &[::sittir_core::types::KindId(68)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
+    if quantifier.kind_in(&*w, &[::sittir_core::types::KindId(69)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
+    if quantifier.kind_in(&*w, &[::sittir_core::types::KindId(70)]) {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_quantifier", ::sittir_core::types::ItemIndex(0), w, |w| quantifier.render(w))?;
     Ok(())
 }
@@ -6548,19 +6580,31 @@ fn render_negation(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_co
 }
 
 fn render_tight(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(47)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(47)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_newline(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(48)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(48)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_blankline(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(49)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::BLANKLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(49)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::BLANKLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_double_blankline(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(50)), ::sittir_core::layout::TriviaRole::Owner, w, |w| { w.seam(::sittir_core::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE); Ok::<(), ::sittir_core::render::RenderError>(()) })
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(50)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE);
+        Ok::<(), ::sittir_core::render::RenderError>(())
+    })
 }
 
 fn render_caret(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {

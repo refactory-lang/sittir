@@ -1,5 +1,5 @@
 import type { EmitInputs, EmitModule } from './inputs/index.ts';
-import type { NodeRsEmitInput, NodeRsItem, RecordsEmitInput, RustAttributeInput, RustDeclarationInput, RustFieldInput, RustTypeInput, RustVariantInput } from './inputs/render-module.ts';
+import type { NodeRsEmitInput, NodeRsItem, RecordsEmitInput, RenderFunctionInput, RenderListInput, RenderStatementInput, RenderViewInput, RustArgumentInput, RustAttributeInput, RustDeclarationInput, RustFieldInput, RustTypeInput, RustVariantInput, SeparatorSpacingInput } from './inputs/render-module.ts';
 import type { RenderOptionsEmitInput } from './inputs/render-options.ts';
 import { generatedNotice } from '../util/generated-source.ts';
 import { rustCharLiteral, rustStringLiteral } from '../util/string-literal.ts';
@@ -48,7 +48,6 @@ import {
 	isSurfaceHiddenIn,
 	isKindIdStored,
 	isDelimiterToken,
-	fixedTextOfKind,
 	tightSlotArmsOf,
 	type SlotArmsCtx,
 	type TightSlotArms
@@ -63,6 +62,7 @@ import {
 	enumKindArgs,
 	envelopeListOf,
 	flankArgs,
+	kindArg,
 	presenceKeyword,
 	readNames,
 	separatorKindArgs,
@@ -80,11 +80,12 @@ import { listViewOwners, wrappedItemLists } from './factories.ts';
 import { interiorOf } from '../compiler/model/interior.ts';
 import { ENVELOPE_PINS, assertEnvelopeExtrasPinned, type EnvelopeClaims, type EnvelopePin } from './envelope-claims.ts';
 import { boxPayloads, boxedPayloadsOf, choicePayloadsOf, nodeSizesOf, PAYLOAD_CEILING_BYTES } from './boxed-payloads.ts';
+import { orderedKindIds, rustArg } from './rust-arguments.ts';
 import { coreModuleType, coreType, rustType } from './rust-types.ts';
 import { getNodeProjection } from './node-projection-cache.ts';
 import { RECORD_HEADER_WORDS, recordArgs, recordLayoutOf, slotRecordForm, type RecordLayout, type RecordPlace } from './record-layout.ts';
 import { acceptedNodeKinds } from './node-common.ts';
-import { classifyPrimitiveField, fieldTypeComponents, kindEnumAltIdPairs, listDelimitersOf, type ListDelimiters } from './shared.ts';
+import { classifyPrimitiveField, fieldTypeComponents, kindEnumAltIdPairs, listDelimitersOf } from './shared.ts';
 import { slotLiteralValues, isSlotBearingCompound, isTextLeaf } from '../compiler/model/shared.ts';
 import type { EmittedTemplates } from './templates.ts';
 import {
@@ -126,7 +127,7 @@ import {
 	whitespaceTextOf,
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
-import { escapeBraces, doubledFlanks, liftGates, mentions, printRustBody, references, isWhitespaceOnly, joinArmConst, templateOf, bodyEdgeParts, bodySlotOrder, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type KindEdge, type ViewKind } from './render-body.ts';
+import { escapeBraces, doubledFlanks, joinArmMember, liftGates, mentions, references, renderStatements, isWhitespaceOnly, templateOf, bodyEdgeParts, bodySlotOrder, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type KindEdge, type ViewKind } from './render-body.ts';
 import { type Body } from '@sittir/model/render-body';
 import { generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { findEntryForLiteralText } from '@sittir/model/symbol-table';
@@ -531,12 +532,15 @@ function fixedTextSeam(text: string): LayoutKindsRef | undefined {
 	return isWhitespaceOnly(text) ? layoutKindsRefOfText(text) : undefined;
 }
 
-function literalWrite(valueExpr: string, fixed: string | undefined): string {
-	const ref = fixed === undefined ? undefined : fixedTextSeam(fixed);
-	const seam = ref === undefined ? undefined : rustLayoutKinds(ref);
-	if (fixed === undefined || seam === undefined) return `w.text(${valueExpr})`;
-	const write = fixed === INDENT_TEXT ? `w.indent(); w.seam(${seam});` : isDepthText(fixed) ? `w.dedent(${seam});` : `w.seam(${seam});`;
-	return `{ ${write} Ok::<(), ::sittir_core::render::RenderError>(()) }`;
+function fixedWrites(fixed: FixedLiteral): RenderStatementInput[] {
+	const seam = fixedTextSeam(fixed.text);
+	const write: RenderStatementInput[] =
+		seam === undefined
+			? [{ tag: 'text', text: fixed.text }]
+			: fixed.text === INDENT_TEXT
+				? [{ tag: 'indent' }, { tag: 'seam', kinds: seam }]
+				: [{ tag: isDepthText(fixed.text) ? 'dedent' : 'seam', kinds: seam }];
+	return fixed.immediate ? [{ tag: 'seam', kinds: { member: 'TIGHT' } }, ...write] : write;
 }
 
 function tokenSeamsOf(fixed: FixedLiterals): ReadonlyMap<number, LayoutKindsRef> {
@@ -566,14 +570,13 @@ function renderTypedDispatch(
 	boxed: BoxedPayloads,
 	armSeams: ReadonlyMap<string, readonly ArmSeams[]>,
 	joins: JoinFacts
-): string[] {
+): NodeRsItem[] {
 	const structsByKind = new Map(structs.map((s) => [s.kind, s]));
+	const functions: NodeRsItem[] = [
+		...payloadNodes.flatMap((node) => (layoutNodeOf(node) === node ? renderTypedKindFn(node, structsByKind, nodeMap, kindIdByKind, plan, armSeams, joins) : [])),
+		...[...fixed.values()].map((literal) => renderFixedLiteralFn(literal, plan))
+	];
 	const lines: string[] = [];
-
-	for (const node of payloadNodes) {
-		if (layoutNodeOf(node) === node) lines.push(...renderTypedKindFn(node, structsByKind, nodeMap, kindIdByKind, plan, armSeams, joins));
-	}
-	for (const literal of fixed.values()) lines.push(...renderFixedLiteralFn(literal, plan));
 
 	for (const { supertypeNode } of supertypes) lines.push(...emitSupertypeRenderHelper(supertypeNode, nodeMap, fixed, boxed));
 
@@ -635,7 +638,7 @@ function renderTypedDispatch(
 	];
 	lines.push(...anyNode(nativeSubject('AnyNode')), ...recordViewImpls('AnyNode', anyNode));
 
-	return lines;
+	return [...functions, textItem(lines)];
 }
 function rustTypedRenderFnName(typeName: string): string {
 	return `render_${rustSnakeIdent(typeName)}`;
@@ -654,7 +657,7 @@ function renderTypedKindFn(
 	armSeams: ReadonlyMap<string, readonly ArmSeams[]>,
 	joins: JoinFacts,
 	modelType: ModelType = node.modelType
-): string[] {
+): NodeRsItem[] {
 	switch (modelType) {
 		case 'branch':
 		case 'lexedPattern':
@@ -663,9 +666,9 @@ function renderTypedKindFn(
 			const n = node as Extract<StorageNode, { readonly modelType: 'branch' | 'lexedPattern' | 'envelope' | 'list' }>;
 			const struct = structsByKind.get(n.kind);
 			if (struct === undefined) {
-				return renderTypedBranchFallbackFn(n);
+				return [renderTypedBranchFallbackFn(n)];
 			}
-			return renderTypedBranchFn(n, struct, nodeMap, kindIdByKind, plan, armSeams, joins);
+			return [renderTypedBranchFn(n, struct, nodeMap, kindIdByKind, plan, armSeams, joins)];
 		}
 		case 'polymorph':
 		case 'supertypeEnvelope': {
@@ -673,15 +676,15 @@ function renderTypedKindFn(
 			if (n instanceof AssembledSupertype) return [];
 			const struct = structsByKind.get(n.kind);
 			if (struct === undefined) {
-				return renderTypedBranchFallbackFn(n);
+				return [renderTypedBranchFallbackFn(n)];
 			}
-			return renderTypedBranchFn(n, struct, nodeMap, kindIdByKind, plan, armSeams, joins);
+			return [renderTypedBranchFn(n, struct, nodeMap, kindIdByKind, plan, armSeams, joins)];
 		}
 		case 'pattern':
 		case 'keyword':
 		case 'punctuation':
 		case 'enum':
-			return renderTypedLeafFn(node as Extract<StorageNode, { readonly modelType: 'pattern' | 'keyword' | 'punctuation' | 'enum' }>, nodeMap, kindIdByKind.get(node.kind));
+			return [renderTypedLeafFn(node as Extract<StorageNode, { readonly modelType: 'pattern' | 'keyword' | 'punctuation' | 'enum' }>, nodeMap, kindIdByKind.get(node.kind))];
 		case 'supertype':
 			return [];
 		case 'alias':
@@ -693,31 +696,12 @@ function renderTypedKindFn(
 	}
 }
 
-function renderTypedBranchFallbackFn(node: AssembledNode): string[] {
-	const slotModel = renderSlotModelOf(node);
-	const allSlots = [...slotModel.named, ...slotModel.unnamed];
-	const lines = [
-		`fn ${rustTypedRenderFnName(node.typeName)}<N: ${rustNodeFieldsTraitName(node)} + ?Sized>(${allSlots.length === 0 ? '_node' : 'node'}: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {`
-	];
-	for (const slot of allSlots) {
-		const slotIdent = rustFieldIdent(slot.storageName);
-		if (isMultiple(slot)) {
-			lines.push(
-				`    let ${slotIdent} = node.${slotIdent}();`,
-				`    for index in 0..::sittir_core::view::SlotItems::count(&${slotIdent}) {`,
-				`        if let Some(item) = ::sittir_core::view::SlotItems::item(&${slotIdent}, index) { ::sittir_core::view::Slot::write_slot(&item, "", "", w)?; }`,
-				`    }`
-			);
-		} else {
-			lines.push(`    ::sittir_core::view::Slot::write_slot(&node.${slotIdent}(), "", "", w)?;`);
-		}
-	}
-	lines.push(`    Ok(())`, `}`, '');
-	return lines;
-}
+const renderFunctionOf = (node: AssembledNode): Pick<RenderFunctionInput, 'name' | 'fields'> => ({ name: rustTypedRenderFnName(node.typeName), fields: rustNodeFieldsTraitName(node) });
 
-function leafTextWrite(node: AssembledNode, on: string): string {
-	return literalWrite(`${on}.text()`, fixedTextOfKind(node));
+function renderTypedBranchFallbackFn(node: AssembledNode): NodeRsItem {
+	const slotModel = renderSlotModelOf(node);
+	const body = [...slotModel.named, ...slotModel.unnamed].map((slot): RenderStatementInput => ({ tag: isMultiple(slot) ? 'writeItems' : 'write', read: rustFieldIdent(slot.storageName) }));
+	return { kind: 'render', ...renderFunctionOf(node), views: [], body };
 }
 
 function isImmediateLeaf(node: AssembledNode): boolean {
@@ -725,27 +709,15 @@ function isImmediateLeaf(node: AssembledNode): boolean {
 	return isLexicalToken(nodeStorage) && nodeStorage.immediate;
 }
 
-function leafEdgesCall(node: AssembledNode, nodeMap: NodeMap, kindId: number | undefined): string | undefined {
+function leafFunctionKindId(node: AssembledNode, nodeMap: NodeMap, kindId: number | undefined): number | undefined {
 	const nodeStorage = storageNodeOf(node);
-	if (nodeStorage instanceof AssembledLeaf && kindId !== undefined && (nodeStorage.freeText === true || leafEdgesOf(nodeStorage, nodeMap) !== undefined)) {
-		return `w.leaf_kind(::sittir_core::types::KindId(${kindId}));`;
-	}
-	return undefined;
+	return nodeStorage instanceof AssembledLeaf && (nodeStorage.freeText === true || leafEdgesOf(nodeStorage, nodeMap) !== undefined) ? kindId : undefined;
 }
 
-function renderTypedLeafFn(node: AssembledNode, nodeMap: NodeMap, kindId: number | undefined): string[] {
-	const fnName = rustTypedRenderFnName(node.typeName);
-	const typeName = rustNodeStructName(node);
-	const body = storageNodeOf(node) instanceof AssembledEnum ? `t.render(w)` : leafTextWrite(node, 't');
-	const edges = leafEdgesCall(node, nodeMap, kindId);
-	const params = storageNodeOf(node) instanceof AssembledEnum ? `t: &${typeName}` : `<N: ${rustNodeFieldsTraitName(node)} + ?Sized>(t: &N`;
-	return [
-		`fn ${fnName}${storageNodeOf(node) instanceof AssembledEnum ? `(${params}` : params}, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {`,
-		...(edges === undefined ? [] : [`    ${edges}`]),
-		`    ${body}`,
-		`}`,
-		``
-	];
+function renderTypedLeafFn(node: AssembledNode, nodeMap: NodeMap, kindId: number | undefined): NodeRsItem {
+	const written = leafFunctionKindId(node, nodeMap, kindId);
+	const at = { kind: 'renderLeaf', name: rustTypedRenderFnName(node.typeName), ...(written === undefined ? {} : { kindId: written }) } as const;
+	return storageNodeOf(node) instanceof AssembledEnum ? { ...at, writes: 'choice', type: rustNodeStructName(node) } : { ...at, writes: 'text', fields: rustNodeFieldsTraitName(node) };
 }
 
 function renderTypedBranchFn(
@@ -756,65 +728,9 @@ function renderTypedBranchFn(
 	plan: RenderPlan,
 	armSeams: ReadonlyMap<string, readonly ArmSeams[]>,
 	joins: JoinFacts
-): string[] {
-	return [
-		`fn ${rustTypedRenderFnName(node.typeName)}<N: ${rustNodeFieldsTraitName(node)} + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {`,
-		...buildTypedTemplateBody(
-			struct,
-			nodeMap,
-			renderSlotModelOf(node),
-			node,
-			kindIdByKind,
-			plan,
-			armSeams,
-			joins
-		),
-		`}`,
-		''
-	];
-}
-
-function separatorTextFn(
-	candidates: readonly { readonly name: string; readonly text: string }[],
-	fallbackSeparator: string,
-	kindIdByKind: ReadonlyMap<string, number>
-): string | undefined {
-	const arms: string[] = [];
-	for (const { name, text } of candidates) {
-		const id = kindIdByKind.get(name);
-		if (id === undefined) continue;
-		arms.push(`KindId(${id}) => ${rustStringLiteral(text)}`);
-	}
-	if (arms.length === 0) return undefined;
-	return `|kind| match kind { ${[...arms, `_ => ${fallbackSeparator}`].join(', ')} }`;
-}
-
-const LEADING = '::sittir_core::view::Leading';
-
-function leadingExprOf(mode: ListDelimiters['leadingDelimiter'], written: `${typeof LEADING}::${'Written' | 'OpensItems'}`): string {
-	if (mode === 'optional') return `${written}.if_asked(node.delimiter())`;
-	return mode === 'mandatory' ? written : `${LEADING}::No`;
-}
-
-const TRAILING_ALWAYS = '::sittir_core::view::Trailing::Always';
-
-function trailingExprOf(mode: ListDelimiters['trailingDelimiter']): string {
-	if (mode === 'optional') return '::sittir_core::view::Trailing::of(node.delimiter())';
-	return mode === 'mandatory' ? TRAILING_ALWAYS : '::sittir_core::view::Trailing::No';
-}
-
-function buildTypedTemplateBody(
-	struct: EmittedStruct,
-	nodeMap: NodeMap,
-	slotModel: RenderSlotModel,
-	node: AssembledNode,
-	kindIdByKind: ReadonlyMap<string, number>,
-	plan: RenderPlan,
-	armSeams: ReadonlyMap<string, readonly ArmSeams[]>,
-	joins: JoinFacts
-): string[] {
-	const lines: string[] = [];
-
+): NodeRsItem {
+	const slotModel = renderSlotModelOf(node);
+	const nodeStorage = storageNodeOf(node);
 	const shapeByName = new Map<string, NodeSlotShape>();
 	const slotByName = new Map<string, AssembledNonterminal>();
 	const slotByStorage = new Map<string, AssembledNonterminal>();
@@ -824,103 +740,51 @@ function buildTypedTemplateBody(
 		slotByStorage.set(f.storageName, f);
 	}
 
-	const bound = new Set<string>();
-	const bind = (ident: string, expr: string): void => {
-		bound.add(ident);
-		lines.push(`    let ${ident} = ${expr};`);
-	};
-	if (struct.hasVariant) bind('variant', '""');
-
-	for (const f of struct.fields) {
-		const rIdent = rustFieldIdent(f.storageName);
-		const ident = rustFieldIdent(f.name);
+	const viewOf = (f: EmittedField): RenderViewInput => {
+		const read = rustFieldIdent(f.storageName);
+		const at = { field: rustFieldIdent(f.name) };
 		const flanks = struct.flanks.get(f.name);
-		const template = rustStringLiteral(templateOf(flanks));
+		const template = templateOf(flanks);
 		const shape = shapeByName.get(f.name);
 		if (shape?.tag === 'presence') {
-			if (shape.count === true) {
-				bind(ident, `node.${rIdent}()`);
-				continue;
-			}
-			if (shape.kind !== undefined) {
-				const variant = `${rustNodeStructName(shape.kind)}::${rustNodeVariantName(shape.kind)}`;
-				const unit = seatedKindsOf(plan).has(shape.kind.display.name) ? `${variant}(::sittir_core::options::Edges::default())` : variant;
-				bind(ident, `View::new(::sittir_core::view::Presence::new(node.${rIdent}(), ${unit}), ${template})`);
-				continue;
-			}
-			const keyword = `${flanks?.prefix ?? ''}${shape.text}${flanks?.suffix ?? ''}`;
-			bind(ident, `View::new(node.${rIdent}(), ${rustStringLiteral(escapeBraces(keyword))})`);
-			continue;
+			if (shape.count === true) return { ...at, tag: 'read', read };
+			if (shape.kind === undefined) return { ...at, tag: 'template', read, template: escapeBraces(`${flanks?.prefix ?? ''}${shape.text}${flanks?.suffix ?? ''}`) };
+			const presence = { ...at, tag: 'presence', read, type: rustNodeStructName(shape.kind), variant: rustNodeVariantName(shape.kind), template } as const;
+			return seatedKindsOf(plan).has(shape.kind.display.name) ? { ...presence, edged: true } : presence;
 		}
-		if (shape?.tag === 'text') {
-			if (f.required) bind(ident, `node.${rIdent}()`);
-			else bind(ident, `View::new(node.${rIdent}(), ${template})`);
-			continue;
-		}
+		if (shape?.tag === 'text') return f.required ? { ...at, tag: 'read', read } : { ...at, tag: 'template', read, template };
 		if (f.view === 'list' || f.multiple) {
-			const items = f.hasNodeField ? `node.${rIdent}()` : 'NO_ITEMS';
-			const nodeStorage = storageNodeOf(node);
 			const listSlot = slotByStorage.get(f.storageName);
 			const delimiters = listDelimitersOf(listSlot, nodeStorage);
-			const fieldSepLiteral = rustStringLiteral(delimiters.separator);
 			const separatedList = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
-			const opensItems = listSlot?.singleElementNeedsLeading === true;
-			const leadingOption = leadingExprOf(delimiters.leadingDelimiter, opensItems ? `${LEADING}::OpensItems` : `${LEADING}::Written`);
-			const leadingExpr = opensItems ? `if ::sittir_core::view::SlotItems::count(&${items}) == 1 { ${LEADING}::OpensItems } else { ${leadingOption} }` : leadingOption;
-			const trailingOption = trailingExprOf(delimiters.trailingDelimiter);
 			const noTrailingKinds = separatedList?.singleElementNoTrailingKinds ?? [];
-			const loneWithoutSeparator =
-				noTrailingKinds.length === 0
-					? ''
-					: ` && !::sittir_core::view::KindTest::kind_in(&::sittir_core::view::SlotItems::item(&${items}, 0), &*w, ${rustKindIdSlice(noTrailingKinds, nodeMap, kindIdByKind, node.kind)})`;
-			const trailingExpr = separatedList?.singleElementNeedsTrailing
-				? `if ::sittir_core::view::SlotItems::count(&${items}) == 1${loneWithoutSeparator} { ${TRAILING_ALWAYS} } else { ${trailingOption} }`
-				: trailingOption;
-			const separatorSite = separatedList === undefined ? undefined : separatorSiteOf(plan, separatedList);
-			const fallback =
-				separatorSite?.defaultText === undefined ? fieldSepLiteral : rustStringLiteral(separatorSite.defaultText);
-			const separatorText =
-				separatedList !== undefined && separatedList.separatorCandidateKindNames.length > 0
-					? separatorTextFn(separatorCandidateTexts(separatedList, nodeMap), fallback, kindIdByKind)
-					: undefined;
-			const wireKey = rustStringLiteral(slotWireKey(f.storageName));
-			const spacing = spacingFieldExprs(plan, node, f.name);
-			const spaced = (side: { readonly stamped?: string; readonly site?: string }): string =>
-				`SeparatorSpacing { stamped: ${side.stamped ?? 'None'}, site: ${side.site ?? 'None'} }`;
-			bound.add(ident);
-			if (separatorText !== undefined) lines.push(`    let ${ident}_separator: fn(KindId) -> &'static str = ${separatorText};`);
-			lines.push(`    let ${ident} = ListView {`);
-			lines.push(`        items: ${items},`);
-			lines.push(`        template: ${template},`);
-			if (separatorText !== undefined) {
-				lines.push(`        token: node.separator_kind().map_or(${fallback}, ${ident}_separator),`);
-			} else {
-				lines.push(`        token: ${fieldSepLiteral},`);
-			}
-			lines.push(`        before: ${spaced(spacing.before)},`);
-			lines.push(`        after: ${spaced(spacing.after)},`);
-			lines.push(`        leading: ${leadingExpr},`);
-			lines.push(`        trailing: ${trailingExpr},`);
-			lines.push(`        head: ${spacing.head ?? 'None'},`);
-			lines.push(`        tail: ${spacing.tail ?? 'None'},`);
-			lines.push(
-				`        units: ${f.hasNodeField ? `::sittir_core::layout::BodyLayout::list_units(node.layout(), ${wireKey})` : 'None'},`
-			);
-			lines.push(`        join: ${joinArmConst(joinArmOf(joins, slotByName.get(f.name)?.sourceRuleIds ?? []))},`);
-			lines.push(`    };`);
-			continue;
+			const candidates = separatedList === undefined ? [] : separatorCandidateTexts(separatedList, nodeMap).flatMap(({ name, text }) => {
+				const kindId = kindIdByKind.get(name);
+				return kindId === undefined ? [] : [{ kindId, text }];
+			});
+			const declared = separatedList === undefined ? undefined : separatorSiteOf(plan, separatedList)?.defaultText;
+			return {
+				...at,
+				tag: 'list',
+				...(f.hasNodeField ? { items: { read, units: slotWireKey(f.storageName) } } : {}),
+				template,
+				...(candidates.length === 0 ? { separator: delimiters.separator } : { separator: declared ?? delimiters.separator, candidates }),
+				...listSpacingOf(plan, node, f.name),
+				leading: { mode: delimiters.leadingDelimiter, ...(listSlot?.singleElementNeedsLeading === true ? { opensItems: true } : {}) },
+				trailing: {
+					mode: delimiters.trailingDelimiter,
+					...(separatedList?.singleElementNeedsTrailing === true
+						? { singleElement: { exceptKindIds: noTrailingKinds.length === 0 ? [] : gatedKindIds(noTrailingKinds, nodeMap, kindIdByKind, node.kind) } }
+						: {})
+				},
+				join: joinArmMember(joinArmOf(joins, slotByName.get(f.name)?.sourceRuleIds ?? []))
+			};
 		}
-		if (f.required) {
-			bind(ident, f.hasNodeField ? `node.${rIdent}()` : '""');
-			continue;
-		}
-		bind(
-			ident,
-			f.hasNodeField && f.backingNodeField === undefined
-				? `View::new(node.${rIdent}(), ${template})`
-				: `View::new(None::<&str>, ${template})`
-		);
-	}
+		if (f.required) return f.hasNodeField ? { ...at, tag: 'read', read } : { ...at, tag: 'empty' };
+		return f.hasNodeField && f.backingNodeField === undefined ? { ...at, tag: 'template', read, template } : { ...at, tag: 'template', template };
+	};
+	const views: RenderViewInput[] = [...(struct.hasVariant ? [{ field: 'variant', tag: 'empty' } as const] : []), ...struct.fields.map(viewOf)];
+	const bound = new Set(views.map(({ field }) => field));
 
 	const seamFieldNames = new Set(
 		synthesizedSpacingSites(plan, node).filter((s) => s.spacing.at === 'seam').map((site) =>
@@ -945,14 +809,16 @@ function buildTypedTemplateBody(
 		if (process.env.SEAM_FLANK_CENSUS) console.error(`SEAM2 ${struct.kind} ${flank}`);
 		else throw new Error(`render body for '${struct.kind}' emits two seams at one flank: ${flank}`);
 	}
-	const nodeStorage = storageNodeOf(node);
-	lines.push(
-		...printRustBody(struct.body, {
+	return {
+		kind: 'render',
+		...renderFunctionOf(node),
+		views,
+		body: renderStatements(struct.body, {
 			field: rustFieldIdent,
 			optional: (name) => isOptionalField(struct, name),
 			edge: kindEdgeWriterOf(plan, node),
-			site: (name) => `options::${seamSiteOf(plan, node, struct.kind, name).constName}`,
-			kinds: (names) => rustKindIdSlice(names, nodeMap, kindIdByKind, struct.kind),
+			site: (name) => seamSiteOf(plan, node, struct.kind, name).constName,
+			kindIds: (names) => gatedKindIds(names, nodeMap, kindIdByKind, struct.kind),
 			unitSlot: (name) => {
 				const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
 				if (f === undefined) return undefined;
@@ -967,8 +833,7 @@ function buildTypedTemplateBody(
 			},
 			innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite({ ...joins, rules: nodeMap.normalizedRules })?.key === name
 		})
-	);
-	return lines;
+	};
 }
 
 function isOptionalField(struct: EmittedStruct, name: string): boolean {
@@ -982,12 +847,12 @@ function seamSiteOf(plan: RenderPlan, node: AssembledNode | undefined, kind: str
 	return site;
 }
 
-function rustKindIdSlice(
+function gatedKindIds(
 	names: readonly string[],
 	nodeMap: NodeMap,
 	kindIdByKind: ReadonlyMap<string, number>,
 	ownerKind: string
-): string {
+): readonly number[] {
 	const ids = new Set<number>();
 	for (const name of names) {
 		const direct = kindIdByKind.get(name);
@@ -1002,7 +867,7 @@ function rustKindIdSlice(
 			`render body for '${ownerKind}' gates a literal on kinds [${names.join(', ')}], none of which has a kind id`
 		);
 	}
-	return rustKindIds([...ids]);
+	return orderedKindIds([...ids]);
 }
 
 type RenderPlan = RenderOptionsPlan;
@@ -1333,11 +1198,15 @@ function readPrintOf(
 	};
 }
 
-const NODE_DERIVE = 'Debug, Clone, PartialEq, ::sittir_core::Node';
-const NODE_DERIVE_UNIT = 'Debug, Clone, Copy, PartialEq, ::sittir_core::Node';
-const NODE_DERIVE_ENUM_KIND = 'Debug, Clone, Copy, PartialEq, Eq, ::sittir_core::Node';
-export const DECIDED_STAMP = 'stamp = kind::decided_kind';
-const CHOICE_ARGS = `choice, ${DECIDED_STAMP}`;
+const nodeDerive = (...traits: readonly string[]): RustAttributeInput => ({
+	name: 'derive',
+	args: [...['Debug', 'Clone', ...traits].map((name) => rustArg.path(name)), rustArg.absolute('sittir_core', 'Node')]
+});
+const NODE_DERIVE = nodeDerive('PartialEq');
+const NODE_DERIVE_UNIT = nodeDerive('Copy', 'PartialEq');
+const NODE_DERIVE_ENUM_KIND = nodeDerive('Copy', 'PartialEq', 'Eq');
+export const DECIDED_STAMP = rustArg.named('stamp', rustArg.path('kind', 'decided_kind'));
+const CHOICE_ARGS = [rustArg.path('choice'), DECIDED_STAMP];
 
 interface Declared {
 	readonly declaration: RustDeclarationInput;
@@ -1350,12 +1219,14 @@ const textItem = (lines: readonly string[]): NodeRsItem => ({ kind: 'text', text
 
 const declaredItems = ({ declaration, support }: Declared, boxed: BoxedPayloads): NodeRsItem[] => [{ kind: 'declaration', ...declaration }, textItem(support(boxed))];
 
-function nodeDeclaration(read: ReadPrint, derive: string, args: string, name: string): Pick<RustDeclarationInput, 'attributes' | 'name'> {
+function nodeDeclaration(read: ReadPrint, derive: RustAttributeInput, args: readonly RustArgumentInput[], name: string): Pick<RustDeclarationInput, 'attributes' | 'name'> {
 	read.nodes.add(name);
-	return { attributes: [{ name: 'derive', args: derive }, { name: 'node', args }], name };
+	return { attributes: [derive, { name: 'node', args }], name };
 }
 
-const verbatimVariant = (role: 'verbatim' | 'error'): RustVariantInput => ({ attributes: [{ name: 'node', args: role }], name: 'Verbatim', payload: rustType('VerbatimNode') });
+const nodeRole = (role: 'verbatim' | 'error' | 'blank' | 'edged' | 'text'): RustAttributeInput => ({ name: 'node', args: [rustArg.path(role)] });
+
+const verbatimVariant = (role: 'verbatim' | 'error'): RustVariantInput => ({ attributes: [nodeRole(role)], name: 'Verbatim', payload: rustType('VerbatimNode') });
 
 function admit(read: ReadPrint, typeName: string, ids: readonly number[]): void {
 	const known = read.admitted.get(typeName);
@@ -1376,8 +1247,8 @@ function variantKindAttributes(
 	if (variant?.modelType === 'supertypeEnvelope') {
 		const extras = ids.filter((id) => id !== variant.aliasTypeId);
 		read.envelopeExtras.set(`${enumName}.${variantName}`, { display: variant.aliasTypeId, extras });
-		const decodes = extras.length === 0 ? '' : `, decodes(${extras.map((id) => read.ctx.names.kind(id)).join(', ')})`;
-		return [{ name: 'kind', args: `${variantKindArgs([variant.aliasTypeId], true, read.ctx)}${decodes}` }];
+		const decodes = extras.length === 0 ? [] : [rustArg.call('decodes', ...extras.map((id) => kindArg(id, read.ctx)))];
+		return [{ name: 'kind', args: [...variantKindArgs([variant.aliasTypeId], true, read.ctx), ...decodes] }];
 	}
 	return ids.length === 0 ? [] : [kindAttribute(ids, read)];
 }
@@ -1471,7 +1342,9 @@ function renderNodeSupport(
 	return {
 		items: [
 			...declared.flatMap((each) => declaredItems(each, boxed)),
-			textItem([...seatTargetLines, '', ...dispatch, ...renderNodeEntry()]),
+			textItem(seatTargetLines),
+			...dispatch,
+			textItem(renderNodeEntry()),
 			...ceilings,
 			textItem([grammarNodesStatement(read.nodes)]),
 			...sizes
@@ -1708,7 +1581,7 @@ function emitSupertypeNodeEnum(
 
 	const declaration: RustDeclarationInput = {
 		tag: 'enum',
-		...nodeDeclaration(read, NODE_DERIVE, viewed ? `${CHOICE_ARGS}, ${viewArg(enumName)}` : CHOICE_ARGS, enumName),
+		...nodeDeclaration(read, NODE_DERIVE, viewed ? [...CHOICE_ARGS, viewArg(enumName)] : CHOICE_ARGS, enumName),
 		variants: [
 			...validSubtypes.map(({ subKind, subNode, variant }): RustVariantInput => {
 				const attributes = variantKindAttributes(enumName, variant, subNode, claimedBy.get(variant) ?? [], read);
@@ -2266,14 +2139,9 @@ function literalSeamedArm(pattern: string, write: string, seams: LiteralArmSeams
 }
 
 function rustKindIdList(ids: readonly number[]): string {
-	return `[${[...new Set(ids)]
-		.sort((a, b) => a - b)
+	return `[${orderedKindIds(ids)
 		.map((id) => `::sittir_core::types::KindId(${id})`)
 		.join(', ')}]`;
-}
-
-function rustKindIds(ids: readonly number[]): string {
-	return `&${rustKindIdList(ids)}`;
 }
 
 function unitKindIdsOf(
@@ -2379,19 +2247,19 @@ function emitPerSlotChildEnum(
 		if (unit.seams === undefined && !unit.siteImmediate) return [];
 		const claimed = claimedBy.get(variant) ?? [];
 		const ids = [...(unit.fixed.ownId === undefined ? [] : [unit.fixed.ownId]), ...claimed, ...alternatesOf(claimed, altIds)];
-		return [{ kinds: rustKindIds(ids), before: unit.seams?.before, immediate: unit.siteImmediate, after: unit.seams?.after }];
+		return [{ kindIds: orderedKindIds(ids), before: unit.seams?.before, immediate: unit.siteImmediate, after: unit.seams?.after }];
 	});
 	const nodeArmSeams = nodeKinds.flatMap(({ kind, node }): ArmSeams[] =>
 		!startsTight(kind, node)
 			? []
-			: [{ kinds: rustKindIds([...(claimedBy.get(rustTypeIdent(node.typeName)) ?? []), ...acceptedIdsOf(kind, node)]), immediate: true }]
+			: [{ kindIds: orderedKindIds([...(claimedBy.get(rustTypeIdent(node.typeName)) ?? []), ...acceptedIdsOf(kind, node)]), immediate: true }]
 	);
 	const holderSeams = modelSlot !== undefined && !isMultiple(modelSlot);
 	read.armSeams.set(choiceKey(entry.typeName, entry.fieldName), holderSeams ? [...nodeArmSeams, ...unitArmSeams] : []);
 	const viewed = nodeKinds.length > 0 || admitsVerbatim;
 	const declaration: RustDeclarationInput = {
 		tag: 'enum',
-		...nodeDeclaration(read, NODE_DERIVE, viewed ? `${CHOICE_ARGS}, ${viewArg(enumName)}` : CHOICE_ARGS, enumName),
+		...nodeDeclaration(read, NODE_DERIVE, viewed ? [...CHOICE_ARGS, viewArg(enumName)] : CHOICE_ARGS, enumName),
 		variants: [
 			...nodeKinds.map(({ node }): RustVariantInput => {
 				const variant = rustTypeIdent(node.typeName);
@@ -2401,7 +2269,7 @@ function emitPerSlotChildEnum(
 				const claimed = claimedBy.get(variant) ?? [];
 				return fixedVariant(unit.fixed, variantKindAttributes(enumName, variant, undefined, [...claimed, ...alternatesOf(claimed, altIds)], read));
 			}),
-			...(blank ? [{ attributes: [{ name: 'node', args: 'blank' }], name: BLANK_VARIANT }] : []),
+			...(blank ? [{ attributes: [nodeRole('blank')], name: BLANK_VARIANT }] : []),
 			...(admitsVerbatim ? [verbatimVariant('verbatim')] : [])
 		]
 	};
@@ -2494,7 +2362,7 @@ function renderAnyNode(
 
 	const declaration: RustDeclarationInput = {
 		tag: 'enum',
-		...nodeDeclaration(read, NODE_DERIVE, `${CHOICE_ARGS}, ${viewArg('AnyNode')}`, 'AnyNode'),
+		...nodeDeclaration(read, NODE_DERIVE, [...CHOICE_ARGS, viewArg('AnyNode')], 'AnyNode'),
 		variants: [
 			...payloadNodes.map((node): RustVariantInput => {
 				const variant = rustNodeVariantName(node);
@@ -2672,7 +2540,7 @@ function renderTriviaNodeSupport(
 
 	const declaration: RustDeclarationInput = {
 		tag: 'enum',
-		...nodeDeclaration(read, NODE_DERIVE, `${CHOICE_ARGS}, codec_only`, TRIVIA_NODE),
+		...nodeDeclaration(read, NODE_DERIVE, [...CHOICE_ARGS, rustArg.path('codec_only')], TRIVIA_NODE),
 		variants: [
 			...extrasNodes.map((node): RustVariantInput => {
 				const id = kindIdByKind.get(node.kind);
@@ -2684,7 +2552,7 @@ function renderTriviaNodeSupport(
 			}),
 			...depthVariants.map(({ variant, id }): RustVariantInput => ({ attributes: [kindAttribute([id], read)], name: variant })),
 			verbatimVariant('verbatim'),
-			{ attributes: [{ name: 'node', args: 'text' }, kindAttribute(textIds, read)], name: 'Text', payload: triviaText }
+			{ attributes: [nodeRole('text'), kindAttribute(textIds, read)], name: 'Text', payload: triviaText }
 		]
 	};
 	const lines: string[] = [];
@@ -2735,7 +2603,7 @@ function renderTriviaNodeSupport(
 		`    fn from_layout(${layoutMembers.length > 0 ? 'text' : '_text'}: ${TRIVIA_TEXT}) -> Option<Self> {`
 	);
 	for (const { id, member } of layoutMembers) {
-		lines.push(`        if text.kind == ${variantKindArgs([id], false, read.ctx)} { return Some(${member}); }`);
+		lines.push(`        if text.kind == kind::${read.ctx.names.kind(id)} { return Some(${member}); }`);
 	}
 	lines.push('        None', '    }', '}', '');
 
@@ -2968,22 +2836,10 @@ function separatorSideOf(site: ReturnType<typeof synthesizedSpacingSites>[number
 	return site.spacing.at === 'separator' ? (site.spacing.side ?? 'after') : undefined;
 }
 
-function spacingFieldExprs(
-	plan: RenderPlan,
-	node: AssembledNode | undefined,
-	fieldName: string
-): {
-	readonly before: { readonly stamped?: string; readonly site?: string };
-	readonly after: { readonly stamped?: string; readonly site?: string };
-	readonly head?: string;
-	readonly tail?: string;
-} {
-	const sites = listSitesOf(plan, node, fieldName);
-	const id = (site: SpacingSite | undefined): string | undefined =>
-		site === undefined ? undefined : `Some(options::${site.constName})`;
-	const separator = (site: SpacingSite | undefined) =>
-		site === undefined ? {} : { stamped: `node.${rustFieldIdent(site.fieldIdent)}()`, site: id(site) };
-	return { before: separator(sites.before), after: separator(sites.after), head: id(sites.head), tail: id(sites.tail) };
+function listSpacingOf(plan: RenderPlan, node: AssembledNode, fieldName: string): Pick<RenderListInput, 'before' | 'after' | 'head' | 'tail'> {
+	const { before, after, head, tail } = listSitesOf(plan, node, fieldName);
+	const separator = (site: SpacingSite | undefined): SeparatorSpacingInput => (site === undefined ? {} : { stamped: rustFieldIdent(site.fieldIdent), site: site.constName });
+	return { before: separator(before), after: separator(after), ...(head === undefined ? {} : { head: head.constName }), ...(tail === undefined ? {} : { tail: tail.constName }) };
 }
 
 function listSitesOf(
@@ -3107,9 +2963,9 @@ function seatThroughSlotOf(node: AssembledNode, nodeMap: NodeMap, plan: RenderPl
 	return reaches(node.kind) && wrapper !== undefined && slotElementsReach(wrapper, nodeMap, reaches) ? wrapper : undefined;
 }
 
-function seatThroughArg(node: AssembledNode, nodeMap: NodeMap, plan: RenderPlan): string {
+function seatThroughArg(node: AssembledNode, nodeMap: NodeMap, plan: RenderPlan): RustArgumentInput[] {
 	const wrapper = seatThroughSlotOf(node, nodeMap, plan);
-	return wrapper === undefined ? '' : `, seat_through = ${rustFieldIdent(wrapper.name!)}`;
+	return wrapper === undefined ? [] : [rustArg.named('seat_through', rustArg.path(rustFieldIdent(wrapper.name!)))];
 }
 
 function seatTargetStructImpl(
@@ -3533,9 +3389,9 @@ function bodyFactsArg(
 	placeOf: ReadonlyMap<string, RecordPlace>,
 	slotModel: RenderSlotModel,
 	ctx: ReadFactsCtx
-): string {
+): RustArgumentInput[] {
 	const nodeStorage = storageNodeOf(node);
-	if (body === undefined || !(nodeStorage instanceof AbstractAssembledCompound) || node.modelType === 'supertypeEnvelope' || nodeStorage instanceof AssembledLexedPattern || isTextLeaf(nodeStorage) || interiorOf(nodeStorage) !== undefined) return '';
+	if (body === undefined || !(nodeStorage instanceof AbstractAssembledCompound) || node.modelType === 'supertypeEnvelope' || nodeStorage instanceof AssembledLexedPattern || isTextLeaf(nodeStorage) || interiorOf(nodeStorage) !== undefined) return [];
 	const { storageByName } = collectSlotEmissionMetadata(nodeStorage, slotModel);
 	const held = new Map(
 		printedSlots.flatMap(({ slot, forceOptional }) => {
@@ -3552,17 +3408,17 @@ function bodyFactsArg(
 	};
 	const tokens = layoutTokens(nodeStorage, ctx, printedSlots.map(({ slot }) => slot));
 	const optional = (name: string): boolean => slotOf(name)?.optional === true;
-	const kindsOf = (part: EdgePartSpec): string =>
-		'kinds' in part && part.kinds !== undefined ? `, ${rustKindIdSlice(part.kinds, ctx.nodeMap, buildKindIdByKind(ctx.kindEntries), node.kind)}` : '';
-	const printed = (part: EdgePartSpec): string => {
-		if ('cell' in part) return `slot(${fieldOf(part.cell)}${kindsOf(part)})`;
-		const token = ctx.names.kind(edgeTokenId(node, part.token, tokens));
-		return 'guarded' in part ? `guarded(${fieldOf(part.guarded)}, ${token}${kindsOf(part)})` : `token(${token})`;
+	const kindsOf = (part: EdgePartSpec): RustArgumentInput[] =>
+		'kinds' in part && part.kinds !== undefined ? [rustArg.kindIds(gatedKindIds(part.kinds, ctx.nodeMap, buildKindIdByKind(ctx.kindEntries), node.kind))] : [];
+	const printed = (part: EdgePartSpec): RustArgumentInput => {
+		if ('cell' in part) return rustArg.call('slot', rustArg.path(fieldOf(part.cell)), ...kindsOf(part));
+		const token = kindArg(edgeTokenId(node, part.token, tokens), ctx);
+		return 'guarded' in part ? rustArg.call('guarded', rustArg.path(fieldOf(part.guarded)), token, ...kindsOf(part)) : rustArg.call('token', token);
 	};
-	const side = (edge: 'before' | 'after'): string => `[${bodyEdgeParts(body, edge, optional).map(printed).join(', ')}]`;
+	const side = (edge: 'before' | 'after'): RustArgumentInput => rustArg.list(bodyEdgeParts(body, edge, optional).map(printed));
 	const written = bodySlotOrder(body).flatMap((name) => slotOf(name)?.field ?? []);
 	const order = [...new Set([...written, ...[...held.values()].map(({ field }) => field)])];
-	return `, order = [${order.join(', ')}], edges = (${side('before')}, ${side('after')})`;
+	return [rustArg.named('order', rustArg.list(order.map((field) => rustArg.path(field)))), rustArg.named('edges', rustArg.tuple(side('before'), side('after')))];
 }
 
 function renderNodeDataStruct(
@@ -3593,7 +3449,18 @@ function renderNodeDataStruct(
 		defaulted: defaulted.some(({ ident }) => ident === field),
 		...delimitedPrepareFlags(node, slot)
 	});
-	const declared = nodeDeclaration(read, NODE_DERIVE, `${nodeArgs(node, ownId, read.ctx, printedSlots.map(({ slot }) => slot))}, words = ${layout.words}${bodyFactsArg(node, templateBody, printedSlots, placeOf, slotModel, read.ctx)}, fields = ${rustNodeFieldsTraitName(node)}, prepare = ${rustNodePrepareTraitName(node)}, ${viewArg(structName)}, prepare_fn = ${rustTypedPrepareFnName(node.typeName)}${seatThroughArg(node, nodeMap, plan)}${facetArg(node, nodeMap)}`, structName);
+	const args = [
+		...nodeArgs(node, ownId, read.ctx, printedSlots.map(({ slot }) => slot)),
+		rustArg.named('words', rustArg.number(layout.words)),
+		...bodyFactsArg(node, templateBody, printedSlots, placeOf, slotModel, read.ctx),
+		rustArg.named('fields', rustArg.path(rustNodeFieldsTraitName(node))),
+		rustArg.named('prepare', rustArg.path(rustNodePrepareTraitName(node))),
+		viewArg(structName),
+		rustArg.named('prepare_fn', rustArg.path(rustTypedPrepareFnName(node.typeName))),
+		...seatThroughArg(node, nodeMap, plan),
+		...facetArg(node, nodeMap)
+	];
+	const declared = nodeDeclaration(read, NODE_DERIVE, args, structName);
 	if (displayIds.length > 0) fields.push(KIND_FIELD);
 	if (isCompoundOf(node)) {
 		fields.push(LAYOUT_FIELD);
@@ -3728,9 +3595,9 @@ function delimiterTokenFacets(node: AssembledNode, nodeMap: NodeMap): DelimiterT
 	return { facet: facet[0]!, content: node.slots.find((slot) => slot.delimiterRole === 'content'), gate };
 }
 
-function facetArg(node: AssembledNode, nodeMap: NodeMap): string {
+function facetArg(node: AssembledNode, nodeMap: NodeMap): RustArgumentInput[] {
 	const facets = delimiterTokenFacets(node, nodeMap);
-	return facets === undefined ? '' : `, facet = ${rustFieldIdent(facets.facet.storageName)}`;
+	return facets === undefined ? [] : [rustArg.named('facet', rustArg.path(rustFieldIdent(facets.facet.storageName)))];
 }
 
 function delimiterTokenImpl(structName: string, node: AssembledNode, nodeMap: NodeMap): string[] {
@@ -3904,7 +3771,7 @@ function fixedLiteralOf(fixed: FixedLiterals, kind: string, text?: string): Fixe
 
 function fixedVariant({ edged, variant }: FixedLiteral, attributes: readonly RustAttributeInput[]): RustVariantInput {
 	return edged
-		? { attributes: [...attributes, { name: 'node', args: 'edged' }], name: variant, payload: coreModuleType('options', 'Edges') }
+		? { attributes: [...attributes, nodeRole('edged')], name: variant, payload: coreModuleType('options', 'Edges') }
 		: { attributes, name: variant };
 }
 
@@ -3933,18 +3800,16 @@ function fixedSeatArm(path: string, fixed: FixedLiteral): string {
 	return `${path}(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(${fixed.ownId})).map(|site| (edges, site)),`;
 }
 
-function renderFixedLiteralFn(fixed: FixedLiteral, plan: RenderPlan): string[] {
-	const write = literalWrite(rustStringLiteral(fixed.text), fixed.text);
-	const body = fixed.immediate ? `{ w.seam(${TIGHT_KINDS}); ${write} }` : write;
-	const ownKind = fixed.ownId === undefined ? 'None' : `Some(::sittir_core::types::KindId(${fixed.ownId}))`;
-	const depth = fixed.ownId !== undefined && fixed.ownId !== 0 && (fixed.ownId === plan.indentId || fixed.ownId === plan.dedentId);
-	return [
-		`fn ${fixed.renderFn}(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {`,
-		...(depth ? [`    if w.standalone_depth(::sittir_core::types::KindId(${fixed.ownId})) {`, '        return Ok(());', '    }'] : []),
-		`    ${layoutRenderCall('None', ownKind, fixed.owner, body)}`,
-		'}',
-		''
-	];
+function renderFixedLiteralFn(fixed: FixedLiteral, plan: RenderPlan): NodeRsItem {
+	const { ownId } = fixed;
+	const depth = ownId !== undefined && ownId !== 0 && (ownId === plan.indentId || ownId === plan.dedentId);
+	return {
+		kind: 'renderFixed',
+		name: fixed.renderFn,
+		...(ownId === undefined ? {} : { own: { kindId: ownId, ...(depth ? { depth } : {}) } }),
+		role: fixed.owner ? 'Owner' : 'Token',
+		body: fixedWrites(fixed)
+	};
 }
 
 function layoutRenderCall(layout: string, ownKind: string, owner: boolean, body: string, layoutType = 'NodeLayout'): string {
@@ -3972,8 +3837,8 @@ function recordViewImpls(typeName: string, emit: (subject: RenderSubject) => str
 	return ['::sittir_core::records_codec! {', ...emit({ type: `${view}<'_>`, path: view, view: true }), '}', ''];
 }
 
-function viewArg(typeName: string): string {
-	return `view = ${rustRecordViewName(typeName)}`;
+function viewArg(typeName: string): RustArgumentInput {
+	return rustArg.named('view', rustArg.path(rustRecordViewName(typeName)));
 }
 
 function payloadExpr(subject: RenderSubject, boxed: boolean): string {
@@ -4013,7 +3878,7 @@ function renderFixedLiteralNode(typeName: string, fixed: FixedLiteral, read: Rea
 }
 
 const wireField = (key: string, attributes: readonly RustAttributeInput[], name: string, type: RustTypeInput): RustFieldInput => ({
-	attributes: [{ name: 'wire', args: `key = ${rustStringLiteral(key)}` }, ...attributes],
+	attributes: [{ name: 'wire', args: [rustArg.named('key', rustArg.text(key))] }, ...attributes],
 	public: true,
 	name,
 	type
@@ -4046,7 +3911,7 @@ function spaceAttr(
 	if (place === undefined || !('run' in place) || place.run === undefined) {
 		throw new Error(`render: '${node.kind}' spacing site '${site.address}' spaces '${site.slot}', which is none of its list slots`);
 	}
-	return { name: 'space', args: `slot = ${place.word}, side = ${side}, site = options::${site.constName}` };
+	return { name: 'space', args: [rustArg.named('slot', rustArg.number(place.word)), rustArg.named('side', rustArg.path(side)), rustArg.named('site', rustArg.path('options', site.constName))] };
 }
 
 function slotHoldsNodes(slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
@@ -4122,11 +3987,11 @@ interface PrepareFlags {
 }
 
 function slotAttr(slot: AssembledNonterminal, owner: AssembledNode, node: AssembledNode, nodeMap: NodeMap, read: ReadPrint, place: RecordPlace | undefined, prepare: PrepareFlags): RustAttributeInput {
-	const facts = node.modelType === 'supertypeEnvelope' ? '' : interiorOf(node) !== undefined ? captureArgs(slot) : slotArgs(slot, owner, nodeSlotShapeOf(slot, nodeMap), read.ctx);
-	const flags = [prepare.seated ? 'seated' : '', prepare.defaulted ? 'defaulted' : '', prepare.delimiter ? 'delimiter' : '', prepare.bounded ? 'bounded' : ''].filter((flag) => flag !== '').join(', ');
+	const facts = node.modelType === 'supertypeEnvelope' ? [] : interiorOf(node) !== undefined ? captureArgs(slot) : slotArgs(slot, owner, nodeSlotShapeOf(slot, nodeMap), read.ctx);
+	const flags = (['seated', 'defaulted', 'delimiter', 'bounded'] as const).filter((flag) => prepare[flag]).map((flag) => rustArg.path(flag));
 	const least = place !== undefined && 'count' in place ? countLeastOf(slot) : 0;
-	const args = [facts, place === undefined ? '' : recordArgs(place), least > 0 ? `least = ${least}` : '', flags].filter((part) => part !== '').join(', ');
-	return { name: 'slot', ...(args === '' ? {} : { args }) };
+	const args = [...facts, ...(place === undefined ? [] : recordArgs(place)), ...(least > 0 ? [rustArg.named('least', rustArg.number(least))] : []), ...flags];
+	return { name: 'slot', ...(args.length === 0 ? {} : { args }) };
 }
 
 function readsItsSlots(node: AssembledNode): boolean {
@@ -4253,7 +4118,7 @@ function presenceKindOf(slot: AssembledNonterminal, nodeMap: NodeMap): { kind?: 
 }
 
 function slotCarrier(inner: RustTypeInput, adjacent: boolean): RustTypeInput {
-	return coreType('SlotValue', inner, ...(adjacent ? [rustType('true')] : []));
+	return coreType('SlotValue', inner, ...(adjacent ? [true as const] : []));
 }
 
 function rustNodeSlotType(
@@ -4594,8 +4459,8 @@ function renderEnumType(node: AssembledEnum, kindEntries: readonly KindEnumEntry
 		tag: 'enum',
 		...nodeDeclaration(read, NODE_DERIVE_ENUM_KIND, enumKindArgs(ownId, read.ctx), enumName),
 		variants: arms.map((arm) => {
-			const folded = arm.ids.flatMap((id) => foldedTokens(read.ctx.folds, id, read.ctx.kindEntries, read.ctx.nodeMap)).map((id) => `folded(${read.ctx.names.kind(id)})`);
-			return { attributes: [{ name: 'kind', args: [variantKindArgs(arm.ids, false, read.ctx), ...folded].join(', ') }], name: arm.variant };
+			const folded = arm.ids.flatMap((id) => foldedTokens(read.ctx.folds, id, read.ctx.kindEntries, read.ctx.nodeMap)).map((id) => rustArg.call('folded', kindArg(id, read.ctx)));
+			return { attributes: [{ name: 'kind', args: [...variantKindArgs(arm.ids, false, read.ctx), ...folded] }], name: arm.variant };
 		})
 	};
 	admit(read, enumName, [ownId, ...arms.flatMap((arm) => arm.ids)]);

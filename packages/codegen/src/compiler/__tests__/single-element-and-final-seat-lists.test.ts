@@ -20,7 +20,8 @@ import { readBindings, resolveModifiers, resolveRoutes } from '../../bindings/in
 import { slotModelOf } from '../../bindings/input.ts';
 import { modifierPlansOf } from '../../emitters/overlays/portable/modifiers.ts';
 import { EMPTY_VOCABULARY, modifierVocabulary } from '../../__tests__/helpers/vocabulary.ts';
-import { nodeRsText } from '../../emitters/__tests__/node-rs-text.ts';
+import type { RenderListInput } from '../../emitters/inputs/render-module.ts';
+import { listViewOf } from '../../emitters/__tests__/render-functions.ts';
 
 const MAPPING = {
 	extras: '/\\s/',
@@ -53,13 +54,10 @@ const listOf = (nodeMap: NodeMap, kind: string): AssembledList => {
 	return node as AssembledList;
 };
 const annotated = (rule: unknown): boolean => JSON.stringify(rule).includes('"variantOf"');
-const trailingOf = async (nodeMap: NodeMap, generatedIdTables: GeneratedIdTables, kind: string): Promise<string> => {
+const trailingOf = (nodeMap: NodeMap, generatedIdTables: GeneratedIdTables, kind: string): RenderListInput['trailing'] => {
 	nodeMap.scc = computeNodeSCC(nodeMap);
 	const body = slot(canonicalSeparatedListField(listOf(nodeMap, kind)).name);
-	const rs = await nodeRsText(emitRenderModule('rust', emittedTemplates({ [kind]: body }), nodeMap, generatedIdTables, { joins: NO_JOINS }));
-	const fn = rs.slice(rs.indexOf(`fn render_${kind}<`));
-	const at = fn.indexOf('trailing:');
-	return fn.slice(at, fn.indexOf('\n', at));
+	return listViewOf(emitRenderModule('rust', emittedTemplates({ [kind]: body }), nodeMap, generatedIdTables, { joins: NO_JOINS }), `render_${kind}`).trailing;
 };
 
 describe('a separated list whose last position takes a kind of its own', () => {
@@ -156,13 +154,9 @@ describe('a terminated list beside a lone element written without its separator'
 		expect(list.singleElementNoTrailingKinds).toEqual(['rest']);
 	});
 
-	it('renders one element with its separator unless that element is of the lone kind', async () => {
+	it('renders one element with its separator unless that element is of the lone kind', () => {
 		const rest = nodeMap.nodes.get('rest')!.kindId!;
-		expect(await trailingOf(nodeMap, generatedIdTables, 'tuple_elements')).toMatch(
-			new RegExp(
-				`^trailing: if ::sittir_core::view::SlotItems::count\\(&node\\.(\\w+)\\(\\)\\) == 1 && !::sittir_core::view::KindTest::kind_in\\(&::sittir_core::view::SlotItems::item\\(&node\\.\\1\\(\\), 0\\), &\\*w, &\\[::sittir_core::types::KindId\\(${rest}\\)\\]\\) \\{ ::sittir_core::view::Trailing::Always \\} else \\{ ::sittir_core::view::Trailing::of\\(node\\.delimiter\\(\\)\\) \\},$`
-			)
-		);
+		expect(trailingOf(nodeMap, generatedIdTables, 'tuple_elements')).toEqual({ mode: 'optional', singleElement: { exceptKindIds: [rest] } });
 	});
 
 	it('binds the trailing-comma modifier as a separator written after one lone element or after two elements', async () => {
@@ -189,7 +183,7 @@ describe('a terminated list beside a lone element written without its separator'
 		expect(rules).not.toBe(TUPLE.rules);
 		const plain = assemblePredicted(await evaluateTempGrammar({ ...TUPLE, rules }, ''));
 		expect(listOf(plain.nodeMap, 'tuple_elements').singleElementNoTrailingKinds).toEqual([]);
-		expect(await trailingOf(plain.nodeMap, plain.generatedIdTables, 'tuple_elements')).toMatch(/^trailing: if ::sittir_core::view::SlotItems::count\(&node\.\w+\(\)\) == 1 \{ ::sittir_core::view::Trailing::Always \} else \{ ::sittir_core::view::Trailing::of\(node\.delimiter\(\)\) \},$/);
+		expect(trailingOf(plain.nodeMap, plain.generatedIdTables, 'tuple_elements')).toEqual({ mode: 'optional', singleElement: { exceptKindIds: [] } });
 	}, 120_000);
 });
 
