@@ -168,10 +168,9 @@ export function emitKindIds(
 		parserTablesNotice(input.grammar),
 		'Per-kind numeric ID constants matching the TS-side `TSKindId` enum.',
 		'',
-		'IDs come from `enum ts_symbol_identifiers` in parser.c (KindID',
-		'runtime migration design, 2026-04-30). Use these constants when',
-		'matching on `KindId` values; the inner u16 is the parser.c-derived',
-		'symbol id.'
+		'IDs come from `enum ts_symbol_identifiers` in parser.c. Use these',
+		'constants when matching on `KindId` values; the inner u16 is the',
+		'parser.c-derived symbol id.'
 	].map((line) => t.lineComment(line === '' ? '' : ` ${line}`));
 	const assertion = t.constItem({
 		name: '_',

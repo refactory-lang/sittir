@@ -1,4 +1,6 @@
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
+import type { RustDeclarationInput, RustTypeInput } from './inputs/render-module.ts';
+import { rustType } from './rust-types.ts';
 
 export const PAYLOAD_CEILING_BYTES = 256;
 
@@ -13,15 +15,6 @@ interface Layout {
 	readonly align: number;
 	readonly niche: Niche | undefined;
 }
-
-interface RustType {
-	readonly name: string;
-	readonly args: readonly RustType[];
-}
-
-type Declaration =
-	| { readonly tag: 'struct'; readonly fields: readonly RustType[] }
-	| { readonly tag: 'enum'; readonly variants: readonly (RustType | undefined)[] };
 
 type Bias = 'start' | 'end';
 
@@ -157,48 +150,16 @@ function taggedLayout(variants: readonly (readonly Layout[])[]): Layout {
 	return layoutOf(roundUp(size, align), align, { offset: 0, width: tag, available: (1n << BigInt(8 * tag)) - BigInt(variants.length) });
 }
 
-function parseType(text: string): RustType {
-	const tokens = text.match(/[A-Za-z_][\w:]*|[<>,]/g) ?? [];
-	let at = 0;
-	const parse = (): RustType => {
-		const name = tokens[at++]!.split('::').at(-1)!;
-		const args: RustType[] = [];
-		if (tokens[at] === '<') {
-			at++;
-			while (tokens[at] !== '>') {
-				if (tokens[at] === ',') at++;
-				else args.push(parse());
-			}
-			at++;
-		}
-		return { name, args };
-	};
-	return parse();
-}
+type Declarations = ReadonlyMap<string, RustDeclarationInput>;
 
-function declarationsOf(nodeRs: string): ReadonlyMap<string, Declaration> {
-	const declarations = new Map<string, Declaration>();
-	for (const [, tag, name, body] of nodeRs.matchAll(/^pub (struct|enum) (\w+) \{\n(.*?)^\}/gms)) {
-		const lines = body!.split('\n');
-		declarations.set(
-			name!,
-			tag === 'struct'
-				? { tag: 'struct', fields: lines.flatMap((line) => /^ {4}(?:pub )?\w+: (.+),$/.exec(line)?.slice(1, 2) ?? []).map(parseType) }
-				: {
-						tag: 'enum',
-						variants: lines.flatMap((line) => {
-							const variant = /^ {4}\w+(?:\((.+)\))?,$/.exec(line);
-							return variant === null ? [] : [variant[1] === undefined ? undefined : parseType(variant[1])];
-						})
-					}
-		);
-	}
-	return declarations;
-}
+const byName = (declarations: readonly RustDeclarationInput[]): Declarations => new Map(declarations.map((declaration) => [declaration.name, declaration]));
+
+const heldTypes = (declaration: RustDeclarationInput): readonly RustTypeInput[] =>
+	declaration.tag === 'struct' ? declaration.fields.map(({ type }) => type) : declaration.variants.flatMap(({ payload }) => payload ?? []);
 
 const BY_REFERENCE = new Set(['Box', 'Vec', 'NonEmptyVec', 'String']);
 
-function heldByValue(type: RustType, declarations: ReadonlyMap<string, Declaration>): string[] {
+function heldByValue(type: RustTypeInput, declarations: Declarations): string[] {
 	if (BY_REFERENCE.has(type.name)) return [];
 	if (declarations.has(type.name)) return [type.name];
 	return type.args.flatMap((arg) => heldByValue(arg, declarations));
@@ -209,13 +170,12 @@ interface HeldEdge {
 	readonly payload: boolean;
 }
 
-function unboundedPayloads(declarations: ReadonlyMap<string, Declaration>, payloads: ReadonlySet<string>): ReadonlySet<string> {
+function unboundedPayloads(declarations: Declarations, payloads: ReadonlySet<string>): ReadonlySet<string> {
 	const edges = new Map<string, readonly HeldEdge[]>();
 	for (const [name, declaration] of declarations) {
-		const types = declaration.tag === 'struct' ? declaration.fields : declaration.variants.filter((variant) => variant !== undefined);
 		edges.set(
 			name,
-			types.flatMap((type): HeldEdge[] =>
+			heldTypes(declaration).flatMap((type): HeldEdge[] =>
 				declaration.tag === 'enum' && type.args.length === 0 && payloads.has(type.name)
 					? [{ to: type.name, payload: true }]
 					: heldByValue(type, declarations).map((to) => ({ to, payload: false }))
@@ -253,24 +213,36 @@ function unboundedPayloads(declarations: ReadonlyMap<string, Declaration>, paylo
 	return unbounded;
 }
 
-export function boxedPayloadsOf(nodeRs: string, payloads: ReadonlySet<string>): string[] {
-	const declarations = declarationsOf(nodeRs);
-	const unbounded = unboundedPayloads(declarations, payloads);
+export function choicePayloadsOf(choices: readonly RustDeclarationInput[]): ReadonlySet<string> {
+	return new Set(choices.flatMap(heldTypes).flatMap(({ name }) => (LEAVES.has(name) ? [] : [name])));
+}
+
+export function boxedPayloadsOf(declarations: readonly RustDeclarationInput[], payloads: ReadonlySet<string>): ReadonlySet<string> {
+	const declared = byName(declarations);
+	const unbounded = unboundedPayloads(declared, payloads);
 	const boxed = (name: string): boolean => payloads.has(name) && (unbounded.has(name) || named(name).size > PAYLOAD_CEILING_BYTES);
-	const named = layoutsOf(declarations, boxed);
-	return [...payloads].filter(boxed).sort();
+	const named = layoutsOf(declared, boxed);
+	return new Set([...payloads].filter(boxed).sort());
 }
 
-export function nodeSizesOf(nodeRs: string): ReadonlyMap<string, number> {
-	const declarations = declarationsOf(nodeRs);
-	const named = layoutsOf(declarations, () => false);
-	return new Map([...declarations.keys()].sort().map((name) => [name, named(name).size]));
+export function boxPayloads(declaration: RustDeclarationInput, boxed: ReadonlySet<string>): RustDeclarationInput {
+	if (declaration.tag === 'struct') return declaration;
+	const variants = declaration.variants.map((variant) =>
+		variant.payload !== undefined && boxed.has(variant.payload.name) ? { ...variant, payload: rustType('Box', variant.payload) } : variant
+	);
+	return { ...declaration, variants };
 }
 
-function layoutsOf(declarations: ReadonlyMap<string, Declaration>, boxed: (name: string) => boolean): (name: string) => Layout {
+export function nodeSizesOf(declarations: readonly RustDeclarationInput[]): ReadonlyMap<string, number> {
+	const declared = byName(declarations);
+	const named = layoutsOf(declared, () => false);
+	return new Map([...declared.keys()].sort().map((name) => [name, named(name).size]));
+}
+
+function layoutsOf(declarations: Declarations, boxed: (name: string) => boolean): (name: string) => Layout {
 	const sized = new Map<string, Layout>();
 	const open: string[] = [];
-	const typeLayout = (type: RustType): Layout => {
+	const typeLayout = (type: RustTypeInput): Layout => {
 		switch (type.name) {
 			case 'Option':
 				return enumLayout([[], [typeLayout(type.args[0]!)]]);
@@ -290,13 +262,13 @@ function layoutsOf(declarations: ReadonlyMap<string, Declaration>, boxed: (name:
 			throw emitShapeFailure({
 				code: 'payload-type-undeclared',
 				ownerKind: name,
-				message: `${name} is held as an enum payload, but the emitted node.rs declares no struct or enum of that name, so its size cannot be computed`,
+				message: `${name} is held as an enum payload, but node.rs declares no struct or enum of that name, so its size cannot be computed`,
 				details: { type: name }
 			});
 		const layout =
 			declaration.tag === 'struct'
-				? structLayout(declaration.fields.map(typeLayout))
-				: enumLayout(declaration.variants.map((variant) => (variant === undefined ? [] : [variant.args.length === 0 && boxed(variant.name) ? POINTER : typeLayout(variant)])));
+				? structLayout(declaration.fields.map(({ type }) => typeLayout(type)))
+				: enumLayout(declaration.variants.map(({ payload }) => (payload === undefined ? [] : [payload.args.length === 0 && boxed(payload.name) ? POINTER : typeLayout(payload)])));
 		open.pop();
 		sized.set(name, layout);
 		return layout;

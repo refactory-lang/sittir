@@ -640,6 +640,15 @@ jobs:
       # level, with the one-time frames, must fit ENCODE_STACK_BUDGET. Over
       # it, the step fails with the costliest paths and the largest limit
       # that fits. It only disassembles, so cross-compiled legs run it too.
+      # It reads node.rs and codec.rs with sittir's own rust engine, so the
+      # engine's packages are built, and a cross-compiled leg also builds the
+      # addon for the host it runs on.
+      - name: build the rust engine's packages
+        run: pnpm --filter "@sittir/rust..." run build
+      - name: host addon for encode-stack (cross-compiled targets)
+        if: matrix.cross == true
+        shell: bash
+        run: npx tsx scripts/build-native.mts rust --release $NATIVE_BUILD_FLAGS
       - name: encode stack budget
         shell: bash
         run: npx tsx packages/cli/src/cli.ts tool encode-stack

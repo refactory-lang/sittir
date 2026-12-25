@@ -302,7 +302,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const renderModule =
 			draft === undefined
 				? undefined
-				: { emit: completeRenderModule(draft.grammar, draft.emit, await moduleText('src/render/options.rs', join(renderModuleSrcDir(cfg.grammar), 'options.rs'), draft.emit.optionsInput)) };
+				: { emit: await completeRenderModule(draft.grammar, draft.emit, moduleText) };
 		const nativeCrate = nativeCrateInput(cfg.grammar, parserNameOf(grammarPackage(cfg.grammar)));
 		const result: GeneratedFiles = {
 			renderEngine,

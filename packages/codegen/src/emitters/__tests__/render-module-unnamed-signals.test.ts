@@ -11,6 +11,7 @@ import type { SeqRule } from '@sittir/model/rule';
 import { emitRenderModule } from '../render-module.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';
+import { nodeRsText } from './node-rs-text.ts';
 
 function makeRepeatedUnnamedChoiceNodeMap(kindEntries: readonly GeneratedKindEntry[]): NodeMap {
 	const parentRule: SeqRule<'link'> = {
@@ -68,20 +69,20 @@ function makeOptionalUnnamedHelperNodeMap(kindEntries: readonly GeneratedKindEnt
 }
 
 describe('render-module unnamed structural signals', () => {
-	it('keeps unnamed repeated choice aliases wired to node storage via isUnnamed', () => {
+	it('keeps unnamed repeated choice aliases wired to node storage via isUnnamed', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeRepeatedUnnamedChoiceNodeMap);
 		const parent = nodeMap.nodes.get('mixed_parent');
 		expect(parent?.modelType).toBe('branch');
 		if (!parent || parent.modelType !== 'branch') throw new Error('expected mixed_parent branch');
 		(parent.slots[0] as unknown as { source: 'grammar' }).source = 'grammar';
 
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ mixed_parent: slot('identifier') }),
 			nodeMap,
 			generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		expect(parent.slots[0]!.values.every((value) => value.multiplicity === 'nonEmptyArray')).toBe(true);
 		expect(emitted).toContain('pub content: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<MixedParentContentNodeSlot>>,');
@@ -90,7 +91,7 @@ describe('render-module unnamed structural signals', () => {
 		expect(emitted).not.toContain('items: NO_ITEMS,');
 	});
 
-	it('skips hoisting unnamed helper internals even if their source drifts', () => {
+	it('skips hoisting unnamed helper internals even if their source drifts', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeOptionalUnnamedHelperNodeMap);
 		const helper = nodeMap.nodes.get('_helper');
 		expect(helper?.modelType).toBe('branch');
@@ -99,13 +100,13 @@ describe('render-module unnamed structural signals', () => {
 		expect(innerUnnamed).toBeDefined();
 		(innerUnnamed! as unknown as { source: 'grammar' }).source = 'grammar';
 
-		const emitted = emitRenderModule(
+		const emitted = await nodeRsText(emitRenderModule(
 			'rust',
 			emittedTemplates({ parent_helper: slot('value') }),
 			nodeMap,
 			generatedIdTables,
 			{ joins: NO_JOINS }
-		).nodeRs.contents;
+		));
 
 		const start = emitted.indexOf('pub struct ParentHelperNode');
 		const end = emitted.indexOf('}', start);
