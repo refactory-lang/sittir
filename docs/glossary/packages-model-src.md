@@ -476,7 +476,7 @@ How a container reads as its element: the element slot's kinds and terminals, an
 
 ### `packages/model/src/node-model-portable.ts::SlotStep`
 
-One step of a member's build path: a slot of an owning kind, narrowed to its first, last or only node when the step is anchored (`slotAnchor`).
+One step of a member's build path: a slot of an owning kind, narrowed to its first, last or only value, a node or a unit, or to every one after the first (`rest`), when the step is anchored (`slotAnchor`).
 
 ### `packages/model/src/node-model-portable.ts::ModelSlot`
 
@@ -3033,7 +3033,7 @@ By kind id, each slot of the kind under its accessor. Nodes that share a kind id
 
 ### `packages/model/src/portable-table.ts::PortableSlotStep::anchor`
 
-The anchor a binding's `.` pins on a step that holds a list: `first`, `last` or `only`. The walk takes that item of the list (`anchored`, none for `only` unless the list holds exactly one) before the step's `kinds` filter, so python's `doc` reads the string that opens a body: `def f():⏎    "s"⏎    x` reads `doc: "s"`, and `def f():⏎    x⏎    "s"` reads none, because the first statement is not a string and the filter does not look past it. The table stamps it only on a `many` step that another step follows; a step that ends its route reads the whole list. Where an anchored route takes the first item of a list route of the same arm, that list route is `anchored` (`PortableSlotRoute::anchored`).
+The anchor a binding pins on a step that holds a list: `first`, `last` or `only`, or `rest`, every item after the first. The walk takes those items of the list (`anchored`, none for `only` unless the list holds exactly one) before the step's `kinds` filter, so python's `doc` reads the string that opens a body: `def f():⏎    "s"⏎    x` reads `doc: "s"`, and `def f():⏎    x⏎    "s"` reads none, because the first statement is not a string and the filter does not look past it. The table stamps `first`, `last` and `only` on a `many` step that another step follows, and `rest` also on the step that ends its route: python's setter reads its `parameter` from the items after `self`. Any other step that ends its route reads the whole list. Where an anchored route takes the first item of a list route of the same arm, that list route is `anchored` (`PortableSlotRoute::anchored`).
 
 ### `packages/model/src/portable-table.ts::PortableSlotRoute::anchored`
 

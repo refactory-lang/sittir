@@ -63,3 +63,35 @@ export const noFormBuildsError = (language: string, path: string, given: object 
 	];
 	return new Error(`portable build: no ${language} form of ${path} builds this structure (${stated.join(', ')})${needed.length === 0 ? '' : `; it needs ${needed.join(', or ')}`}`);
 };
+
+export const unrouted = (owner: string, slot: string): never => {
+	throw new Error(`${owner} has no slot ${slot}`);
+};
+
+export const unbuilt = (owner: string, value: { readonly $path?: string }): never => {
+	throw new Error(`${owner} takes no ${value.$path ?? (typeof value === 'object' ? 'structure with no $path' : typeof value)}`);
+};
+
+export const unset = (owner: string, fact: string): never => {
+	throw new Error(`${owner}: $at names ${fact}, which it does not set`);
+};
+
+export function refuseUnheld(owner: string, structure: unknown, slots: readonly string[] = [], modifiers: readonly string[] = [], facts: readonly string[] = []): void {
+	if (typeof structure !== 'object' || structure === null) return;
+	for (const key in structure) {
+		const value = (structure as Readonly<Record<string, unknown>>)[key];
+		if (value === undefined || key === '$path') continue;
+		if (key === '$modifiers') {
+			const modifier = [(value ?? []) as string | readonly string[]].flat().find((name) => !modifiers.includes(name));
+			if (modifier !== undefined) throw new Error(`${owner} builds no modifier ${modifier}`);
+		} else if (key === '$at') {
+			for (const fact in value) if ((value as Readonly<Record<string, unknown>>)[fact] !== undefined && !facts.includes(fact)) unset(owner, fact);
+		} else if (!slots.includes(key)) unrouted(owner, key);
+	}
+}
+
+export function refuseOtherPath(path: string, structure: unknown): void {
+	if (typeof structure !== 'object' || structure === null) return;
+	const given = structure as { readonly $path?: string };
+	if (given.$path !== undefined && given.$path !== path) unbuilt(path, given);
+}

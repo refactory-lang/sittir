@@ -1,4 +1,5 @@
 import { asciiJson } from '../../../util/generated-source.ts';
+import { patternRefusal } from '@sittir/common/engine';
 import type { PortableCondition, PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
@@ -97,7 +98,7 @@ function comparisonOf(predicate: PredicateFact, model: SlotModel, typeOf: TypeOf
 		return `${operator} does not compare one capture with ${single ? 'one text' : 'kind names'}`;
 	const [text] = texts as [string];
 	if (operator === 'eq') return (subject) => ({ op: 'eq', text, ...subject });
-	if (operator === 'match') return (subject) => ({ op: 'match', pattern: text, ...subject });
+	if (operator === 'match') return patternRefusal(text) ?? ((subject) => ({ op: 'match', pattern: text, ...subject }));
 	const kinds = [...new Set(texts.flatMap((kind) => readAs(model, kind)))];
 	const untyped = kinds.filter((kind) => typeOf(kind) === undefined);
 	if (untyped.length > 0) return `${operator} names ${untyped.join(', ')}, which has no type`;

@@ -23,6 +23,7 @@ import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
 import { nodeEquals } from './equals.ts';
 import { refuse, slotItems } from './query-holds.ts';
+import { patternRefusal } from './query-pattern.ts';
 import { portablePathOf, readsAs } from './portable/classify.ts';
 import { kindOf, type KindTest } from './language.ts';
 
@@ -66,7 +67,7 @@ export interface QueryHooks {
 export const BATCH_LIMITS: readonly number[] = [1, 4, 16, 64, 256];
 
 const NO_TREE =
-	'query: this node holds no parsed tree (a built node, a $with draft, or a copy that lost its tree); $commit() it, then $query()';
+	'query: this node holds no parsed tree (a built node, a $with draft, or a copy that lost its tree); render it, parse the text, and query the root that parse returns';
 
 export function queryFacet(node: object, hooks: QueryHooks): object {
 	const tree = treeOf(node) ?? handleArenaOf(node)?.tree;
@@ -695,6 +696,8 @@ function slotRef(slot: string, subject: SlotSubject, is: (flag: string) => Cond)
 			if (!(pattern instanceof RegExp)) refuse(`query: ${slot}.match takes a RegExp`);
 			if (pattern.flags.replace(/u/g, '') !== '')
 				refuse(`query: ${slot}.match: flags ${pattern.flags} have no native equivalent`);
+			const refusal = patternRefusal(pattern.source);
+			if (refusal !== undefined) refuse(`query: ${slot}.match: ${refusal}`);
 			return cond({ op: 'match', slots: subject.slots, pattern: pattern.source });
 		}
 	});

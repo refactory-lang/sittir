@@ -197,6 +197,8 @@ A keyword flag is a boolean on the strict builders (`static: …includes('static
 
 A modifier a container sets on what it unwraps is among its element path's modifiers. Rust's `expression.call.macro` has `'terminated'`, which an expression statement sets on the macro call it unwraps: `a!();` reads `{ $path: 'expression.call.macro', $modifiers: ['terminated'], … }`, and an item macro (`foo! { }`) reads with no modifiers (the user, 2026-11-16: "Flag `terminated` on the macro call"). The build takes the expression-statement seat for a macro call with `terminated` and the item seat for one without, so both round-trip (bindings spec §9).
 
+**A name the path doesn't have is refused, in every mode** (the user, 2026-12-25): a modifier, a `$at` fact or a `$` key that the path doesn't hold, and a `$path` that names another path than the builder's. The types refuse these already. A structure from JSON or from untyped code has no types, and there a misspelled modifier would vanish without a word.
+
 ### 4. Lists
 
 **The case.** The loose list builders, measured:

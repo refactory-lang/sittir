@@ -124,7 +124,7 @@ On a successful owner change revoke the old token before reusing storage. Outsta
 
 ### List operations on drafts
 
-Retire the proposed `$edit` namespace from the [node API](2026-10-02-node-query-traversal-modification-api-design.md), [in-place editing](../../archive/superpowers/specs/2026-11-26-set-in-place-design.md) and [portable transforms](2026-12-10-portable-transforms-design.md) designs. Both callbacks already provide an editing scope. Let `xs` be `draft.parameters`. Both editors use the same array API. This supersedes the restricted list interface, custom `move`, strict splice bounds and early expiration of removed items.
+Retire the proposed `$edit` namespace from the [node API](2026-10-02-node-query-traversal-modification-api-design.md), [in-place editing](../../archive/superpowers/specs/2026-11-26-set-in-place-design.md) and [projects](2026-12-25-projects-design.md#12-what-the-codemods-stand-on) designs. Both callbacks already provide an editing scope. Let `xs` be `draft.parameters`. Both editors use the same array API. This supersedes the restricted list interface, custom `move`, strict splice bounds and early expiration of removed items.
 
 | Intent | Expression | Result inside the callback |
 | --- | --- | --- |

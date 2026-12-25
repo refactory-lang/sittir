@@ -11,7 +11,7 @@
 
 **Tech stack:** Rust (`sittir-core`, the `napi_engine!` macro), napi-rs, TypeScript in `packages/{types,common,codegen}`, and the oxc reference harness on `bench/oxc-reference`.
 
-**Spec:** `docs/superpowers/specs/2026-11-10-native-file-io-and-format-batch-design.md`. Read it first. The batch's surface mirrors `engine.styleFrom` as `docs/superpowers/specs/2026-10-02-layout-table-design.md` ("Detection") defines it. `styleFrom` itself isn't part of this plan.
+**Spec:** the [file spec](../specs/2026-11-10-native-file-io-and-format-batch-design.md) for Tasks 1 to 7, and the [formatting spec](../specs/2026-12-25-formatting-design.md#13-formatting-files), section 13, for Tasks 8 and 9. Read them first. `engine.styleFrom` isn't part of this plan.
 
 **Facts this plan starts from (master de1b914cd, re-anchored by the executor at each task's start):**
 - `engine.read`, `write` and `create` throw `unimplementedVerb` (`packages/common/src/create-engine.ts:105`).
@@ -332,6 +332,8 @@ const CROSSINGS = {
 
 ### Task 8: `engine.applyStyle` and `engine.checkStyle`
 
+**Waits for `reformat`** ([formatting spec](../specs/2026-12-25-formatting-design.md#11-reformat), no plan yet; the user, 2026-12-25). Without it a render copies an untouched file, so the batch could only change line ends. Both calls render each file with `{ reformat: true }` over the engine's options, and the first test below compares with that render of one file at a time.
+
 **Files:**
 - Create: `rust/crates/sittir-core/src/format_batch.rs` (the schedule and the worker loop, generic over the grammar as the probe's `parse_render_batch` is)
 - Modify: `napi_engine.rs` (`style_files`, an `AsyncTask`, with a `check` flag)
@@ -376,7 +378,7 @@ isSourcePath(path: string): path is SourcePath<API>
 
 ```ts
 it('applies style byte-identically to write, at every thread count')
-	// engines with threads 1, 2 and 4, each on a fresh copy: every file equals `await engine.write(p, await engine.read(p))` on its own; results deep-equal across counts
+	// engines with threads 1, 2 and 4, each on a fresh copy: every file equals `engine.render(await engine.read(p), { reformat: true })` on its own; results deep-equal across counts
 it('checkStyle reports and writes nothing')         // every file's bytes and mtime unchanged; `changed` equals applyStyle's
 it('refuses a file and goes on')                    // a missing path → unreadable; not UTF-8 → encoding; a read-only file under applyStyle → unwritable; the rest formatted
 it('formats a file with parse errors')              // errors deep-equal (await engine.read(p)).$errors
@@ -399,7 +401,7 @@ it('isSourcePath narrows by the file types')        // rust: 'a.rs' true, 'a.txt
   - **Native `style_files`:**
     - Capture the engine's options and `threads` on the JavaScript thread. An absent `threads` is `std::thread::available_parallelism()`, and a count above the file count is cut to it.
     - In the task's `compute`, stat each file. A failed stat is refused as unreadable. Then `schedule`, and run `std::thread::scope` with one `Engine` per thread, built from the captured options.
-    - Per file: read, parse (the parse frees tree-sitter's tree and claims no process tree id), render with the engine's render options over the tree's layer, compare, write with `Replace` unless `check`, then release the parse before the next file.
+    - Per file: read, parse (the parse frees tree-sitter's tree and claims no process tree id), render with `reformat` and the engine's render options, compare, write with `Replace` unless `check`, then release the parse before the next file.
     - A worker's panic rejects the batch, naming the file. Files already written stay written, each whole.
   - **Merge:** native results come back by index, and TypeScript merges them with its own refusals in argument order.
 - [ ] **Step 5:** Run `pnpm run regen:all`, then both test files and `type-check:tests`. Expected: PASS.
