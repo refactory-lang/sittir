@@ -31,6 +31,7 @@ const isNative = (plan: QueryPlan<QuerySubject>): plan is QueryPlan => {
 		case 'is':
 			return !('self' in plan);
 		case 'present':
+		case 'absent':
 		case 'count':
 		case 'delimiter':
 			return true;

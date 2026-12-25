@@ -124,6 +124,13 @@ statements[0] FunctionItem fn f(a: u8, /* c */ b: u8) -> u8 { g(g(a), g(a)) }
 			where: (c) => c.async!.eq(true),
 			plan: { op: 'present', ...slotOf('FunctionItem', 'async') },
 			selects: []
+		},
+		{
+			name: 'a keyword that is not there, asked as false',
+			kind: 'FunctionItem',
+			where: (c) => c.async!.eq(false),
+			plan: { op: 'absent', ...slotOf('FunctionItem', 'async') },
+			selects: ['statements[0]']
 		}
 	]
 };
@@ -207,6 +214,13 @@ statements[0] FunctionItem fn k(mut n: u8, o: u8) {}
 			where: (c) => c.mutable!.eq(true),
 			plan: { op: 'present', ...slotOf('Parameter', 'mutable') },
 			selects: ['statements[0].parameters.elements.items[0].content']
+		},
+		{
+			name: 'a keyword that is not set',
+			kind: 'Parameter',
+			where: (c) => c.mutable!.eq(false),
+			plan: { op: 'absent', ...slotOf('Parameter', 'mutable') },
+			selects: ['statements[0].parameters.elements.items[1].content']
 		}
 	]
 };

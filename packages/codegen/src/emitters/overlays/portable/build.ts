@@ -1155,6 +1155,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 				case 'eq':
 				case 'match':
 				case 'present':
+				case 'absent':
 					return 'slots' in plan && JSON.stringify(plan.slots) === openerSlots;
 				case 'not':
 					return readsOpener(plan.of);
@@ -1170,7 +1171,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const spelled = entries.filter(({ test }) => test.every((condition) => condition.via.length === 0 && readsOpener(condition.plan)));
 		const readAs = (member: string | null, preference: string | null): string | undefined => {
 			const text = tokenText(token, member, preference);
-			const holding = spelled.filter(({ test }) => test.every((condition) => holds(condition.plan, { texts: () => [text] })));
+			const holding = spelled.filter(({ test }) => test.every((condition) => holds(condition.plan, { texts: () => [text], empty: () => false })));
 			return holding.find((at) => !holding.some((other) => other.refines.includes(at.path)))?.path;
 		};
 		return { node, open, token, input, preferred, entries, decided: spelled.length === entries.length, readAs };

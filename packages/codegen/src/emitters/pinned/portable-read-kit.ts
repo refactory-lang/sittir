@@ -379,6 +379,7 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 			case 'is':
 				return !('self' in plan);
 			case 'present':
+			case 'absent':
 			case 'delimiter':
 			case 'child':
 				return true;
@@ -409,6 +410,16 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 			case 'present': {
 				const item = fresh('item');
 				return some(subjectsOf(reached, plan), binary(textOf(id(item)), '!==', id('undefined')), item);
+			}
+			case 'absent': {
+				const holds = (at: string, known: number | undefined): Operand => {
+					if (known !== undefined && plan.slots[known] === undefined) return t.false;
+					const nothing = binary(dot(subjectsOf({ node: at, ...(known === undefined ? {} : { kind: known }) }, plan), 'length'), '===', num(0));
+					return known !== undefined ? nothing : and([paren(kindIn(dot(id(at), '$type'), Object.keys(plan.slots).map(Number))), nothing]);
+				};
+				if (reached.node !== undefined) return holds(reached.node, reached.kind);
+				const holder = fresh('holder');
+				return some(call(dot(listOf(reached), 'filter'), value('isNode')), holds(holder, undefined), holder);
 			}
 			case 'count':
 				return binary(dot(subjectsOf(reached, plan), 'length'), '>=', num(plan.min));

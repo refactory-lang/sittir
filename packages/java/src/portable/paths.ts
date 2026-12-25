@@ -530,7 +530,7 @@ export const pathOf304 = (node: any): any => {
 		node_modifiers_items
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 259 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
-		!presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
+		presentItems(node_body).length === 0;
 	const held9 = holds2(node_modifiers_items);
 	const held10 = holds3(node_modifiers_items);
 	const held11 = holds4(node_modifiers_items);

@@ -215,6 +215,24 @@ describe('where', () => {
 		expect(plans.map(([plan]) => conditionReads(readRowsOf('python', hooks.querySlots), prefix!, { up: 0, via: [], plan }))).toEqual(natively);
 	});
 
+	it.each(['arena', 'object'] as const)('views a repeated keyword as its keywords, one by one, each by its kind id, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(python, { nodeStorage });
+		const [prefix] = engine.parse('from ...a import b\n').$query().$descendants.ofType(engine.kinds.ImportPrefix);
+		const { dots } = prefix!.$query();
+		expect(prefix!.dots()).toBe(3);
+		expect([...dots]).toEqual([K.Dot, K.Dot, K.Dot]);
+		expect([...dots.ofType(K.Dot)]).toEqual([K.Dot, K.Dot, K.Dot]);
+		expect(Array.from(dots.slice(1))).toEqual([K.Dot, K.Dot]);
+		expect([dots.at(0), dots.at(-1), dots.at(3)]).toEqual([K.Dot, K.Dot, undefined]);
+		expect([dots.includes(K.Dot), dots.some(() => true), dots.reduce((n) => n + 1, 0)]).toEqual([true, true, 3]);
+		expect(dots.findIndex((dot, index) => dot === K.Dot && index === 2)).toBe(2);
+	});
+
+	it('views the one keyword of a slot that is set or not as true or false', () => {
+		const [first, second] = descendants().ofType(K.FunctionDefinition);
+		expect([[...first!.$query().async], [...second!.$query().async]]).toEqual([[first!.async()], [second!.async()]]);
+	});
+
 	it('evaluates over a slot view and over the children', () => {
 		const defs = [
 			...root

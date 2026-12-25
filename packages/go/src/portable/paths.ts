@@ -239,7 +239,7 @@ export const pathOf145 = (node: any): any => {
 	const held1 = holds1(node_name_items);
 	if (held1) return 'declaration.function.private';
 	const node_body = node.body();
-	const held3 = !presentItems(node_body).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held3 = presentItems(node_body).length === 0;
 	if (!held3) return 'declaration.function';
 	return 'declaration.function.signature';
 };

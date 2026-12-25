@@ -165,7 +165,7 @@ function slotConditionOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSubj
 
 function absenceTestOf(owner: string, slot: string, subjectOf: SlotSubjectOf): QueryPlan | string {
 	const subject = subjectOf(owner, slot);
-	return subject === undefined ? `no number for ${owner}'s slot ${slot}` : { op: 'not', of: { op: 'present', ...subject } };
+	return subject === undefined ? `no number for ${owner}'s slot ${slot}` : { op: 'absent', ...subject };
 }
 
 function separatedTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSubjectOf): PortableCondition | string {
