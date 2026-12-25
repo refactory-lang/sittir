@@ -1265,7 +1265,11 @@ type BareArms<
 	NsMap,
 	Visited extends number[],
 	Nodes
-> = T extends unknown ? (unknown extends Nodes ? BareArm<T, Scalars, Strings, Depth, NsMap, Visited> : Exclude<BareArm<T, Scalars, Strings, Depth, NsMap, Visited>, Exclude<HeldPlacedIds<T, NsMap>, Nodes>>) : never;
+> = T extends unknown
+	? [Exclude<HeldPlacedIds<T, NsMap>, Nodes>] extends [never]
+		? BareArm<T, Scalars, Strings, Depth, NsMap, Visited>
+		: Exclude<BareArm<T, Scalars, Strings, Depth, NsMap, Visited>, Exclude<HeldPlacedIds<T, NsMap>, Nodes>>
+	: never;
 
 /** @internal — the kind ids placed in the slot a holder reaches bare through `T`. */
 type HeldPlacedIds<T, NsMap> = T extends { readonly $type: infer K extends keyof NsMap & number } ? (NsMap[K] extends { readonly HeldBare: infer Key } ? PlacedIdsAt<T, Key> : never) : never;
