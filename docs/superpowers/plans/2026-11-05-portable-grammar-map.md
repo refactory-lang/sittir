@@ -12,7 +12,7 @@
 
 **Tech stack:** TypeScript (`@sittir/types`, `@sittir/codegen` emitters, `@sittir/common`, `@sittir/tools`), vitest typecheck tests (`*.test-d.ts`), the generated grammar packages.
 
-**Spec:** `docs/superpowers/specs/2026-11-05-portable-type-layers-design.md` (approved 2026-11-05). Read it first. This plan argues from it and doesn't restate it.
+**Spec:** the [portable API spec, section 6](../specs/2026-12-25-portable-api-design.md#6-the-types). Read it first. This plan argues from it and doesn't restate it.
 
 **Executor:** sittir-design. **Reviewer:** sittir-brainstorm, at the end of every task.
 
@@ -265,7 +265,7 @@ The admission census (`tool portable-admission`) owns both counts. It already re
 
 ### Task 7: Standard packages and `PortableEngine<C>`
 
-**Status:** partly done: the c-like and object-oriented packages landed in #1158; PortableEngine<C> is not started. `PortableEngine<C>` is the type of the generated portable engine (`build`, `parse`, `project`, `render`, `kinds`, `is`) over a composition, per the generated-portable-builders spec: one type, shared with the single-grammar engine.
+**Status:** partly done: the c-like and object-oriented packages landed in #1158; PortableEngine<C> is not started. `PortableEngine<C>` is the type of the generated portable engine (`build`, `parse`, `project`, `render`, `kinds`, `is`) over a composition, per the [portable API spec, section 6](../specs/2026-12-25-portable-api-design.md#6-the-types): one type, shared with the single-grammar engine.
 
 **Files:**
 - Create: the approved packages, each a feature folder under `packages/types/src/vocabulary/features/` with no content of its own

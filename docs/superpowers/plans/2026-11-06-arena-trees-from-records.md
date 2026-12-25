@@ -815,7 +815,7 @@ An earlier comparison of each storage's own counter read the other way, 7–14 t
   - The scope's form (`keep`, a returned value, or no scope) is still open.
   - The `scope` JSDoc still says "Parsed trees are left alone", which "Close it" made false.
 - `engine.commit()` and its `keep` came in with #924 on 2026-11-02 (`bff4a3ced`). The maintainer had ruled on 2026-11-01 that the commit scope ships with #924, that explicit release stays the contract, and that the scope is specified first. No spec followed. #1227 extends the scope to parses, as ruled 2026-11-21 ("Close it"), and the maintainer doubts `keep` itself: "I don't know if I even like keep".
-- The node API spec (`2026-10-02-node-query-traversal-modification-api-design.md`) already gives `engine.commit(...drafts)` and `$commit()` another meaning: committing edit drafts into a new tree version. The two uses share one name.
+- The node API spec of that time, since replaced, gave `engine.commit(...drafts)` and `$commit()` another meaning: committing edit drafts into a new tree version. The two uses share one name.
 - A tree that's never released keeps its records until the engine is disposed, built or parsed, under the explicit-release contract; Step 1 is how a caller bounds them. The views read from it are no longer this task's: under `specs/2026-12-01-one-view-per-kind-design.md` nothing engine-wide holds a view, parsed or built.
 - Object storage's dispose drops the tree's wrapper registry and cuts nothing (the maintainer, 2026-12-01: "No cut; reads keep working"). There a `$with` copy holds its source's child wrappers themselves, so cutting them at the source's dispose would break a copy that outlives its source. Reads after an object dispose keep working; arena's refuse.
 

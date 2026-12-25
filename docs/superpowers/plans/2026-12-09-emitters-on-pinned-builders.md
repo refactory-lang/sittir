@@ -523,7 +523,7 @@ May split into two PRs (objects and records, then raw) if the diff passes review
 
 **Status:** not started. It waits for two changes of sittir-engine-api, since both edit the same emitter: one-slot kinds inside a slot (`fix/one-slot-kinds-inside-a-slot`), then the follow-up that places a node no single kind of the slot takes, in the slot's declared default or in a list of one (issue 1556). It comes before Task 15.
 
-**Ruled** (the user, 2026-12-23): "I don't like using generated tables at run time", then, for this module, "Close it, generate code". The portable builders already follow the rule ("Nothing interprets a table at run time", `docs/superpowers/specs/2026-11-13-portable-generated-builders-design.md`). It replaces Task 13's **Tables** and Task 14's shared copy of the fixed helpers, which still read them.
+**Ruled** (the user, 2026-12-23): "I don't like using generated tables at run time", then, for this module, "Close it, generate code". The portable builders already follow the rule ([portable API spec, section 9](../specs/2026-12-25-portable-api-design.md#9-the-generated-code)). It replaces Task 13's **Tables** and Task 14's shared copy of the fixed helpers, which still read them.
 
 **Today.** A loose builder turns a value's kind id into a kind name and looks for the name in the slot's list. If it isn't there, a second table says which one-slot kind of the slot takes it. The builder is then found by name in a third. The generator knows each of these answers when it writes the call.
 

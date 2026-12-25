@@ -1,6 +1,6 @@
 # Binding generator: implementation plan
 
-**Spec:** `docs/superpowers/specs/2026-10-06-binding-generator-design.md`, over the bindings spec (`2026-09-13-bindings-and-vocabulary-design.md`). **Probe:** `docs/superpowers/probes/2026-10-06-binding-generator/`.
+**Spec:** the [portable API spec](../specs/2026-12-25-portable-api-design.md), over the bindings spec (`2026-09-13-bindings-and-vocabulary-design.md`). **Probe:** `docs/superpowers/probes/2026-10-06-binding-generator/`.
 
 Each stage is one PR off the previous one, with its own gate. Every stage also passes the standing gates:
 - `validate:native` rows equal to the baseline on all five grammars;
@@ -71,7 +71,7 @@ Everything portable is emitted by one overlay, `packages/codegen/src/emitters/ov
 
 - Per bound grammar, a namespace tree by vocabulary path, built from the stage-2 routes: `kinds.<path>` and `is.<path>`.
 - One name per path: a kind is named only by its full vocabulary path (`is.expression.binary.add`). There are no short aliases, so a name keeps its meaning as the vocabulary grows and never reads as a flag.
-- `is.<path>` is compiled from the read entries under the path into a kind set plus a `QueryPlan`, evaluated with `holds`, and a mask of the path's flags, tested against the node's bitflag. It tests each fact its path names, not the path as a prefix (bindings spec §3.3), so it sits under every path that names its facts: `is.declaration.method.public` passes a public getter, and a flag's guard sits under every path of its kind. A claim a child's kind decides compiles to the plan's `is` op, and a step toward a captured child may carry a `first` or `last` anchor (one-query-evaluator spec §1). It takes a node from either engine. Its overloads narrow a grammar node to the row's grammar types and, once stage 6 gives portable nodes, a portable node to the vocabulary interface.
+- `is.<path>` is compiled from the read entries under the path into a kind set plus a `QueryPlan`, evaluated with `holds`, and a mask of the path's flags, tested against the node's bitflag. It tests each fact its path names, not the path as a prefix (bindings spec §3.3), so it sits under every path that names its facts: `is.declaration.method.public` passes a public getter, and a flag's guard sits under every path of its kind. A claim a child's kind decides compiles to the plan's `is` op, and a step toward a captured child may carry a `first` or `last` anchor ([queries spec](../specs/2026-12-25-queries-design.md#10-two-evaluators-one-meaning)). It takes a node from either engine. Its overloads narrow a grammar node to the row's grammar types and, once stage 6 gives portable nodes, a portable node to the vocabulary interface.
 - `createEngine(lang, { api: 'portable' })` is accepted and exposes `kinds` and `is`; `parse`, `render` and `build` refuse until their stages land.
 - Emitted for every bound grammar, whatever its rejection count.
 - Gate:
