@@ -6,6 +6,8 @@
  * Compile-time only: `pnpm --filter @sittir/python type-check`.
  */
 
+import { createEngine } from '@sittir/common';
+import python from '../src/index.ts';
 import type * as T from '../src/types.ts';
 
 declare const fn: T.FunctionDefinition.Parsed;
@@ -38,4 +40,18 @@ export function anArrayThatMayBeEmptyMayLeaveTheSlotOut(): unknown {
 	// @ts-expect-error the array may have been empty
 	const [first] = set;
 	return set === undefined ? first : set[0];
+}
+
+const { build } = await createEngine(python);
+declare const bound: T.TypeParameter.Bound;
+
+export function anEmptyArrayIsRefusedWhereTheListIsNeverEmpty(): void {
+	build.typeParameter(['int']);
+	build.typeParameter({ types: ['int'] });
+	// @ts-expect-error the brackets hold at least one type
+	build.typeParameter([]);
+	// @ts-expect-error the brackets hold at least one type
+	build.typeParameter({ types: [] });
+	// @ts-expect-error the brackets hold at least one type
+	bound.$with.types([]);
 }

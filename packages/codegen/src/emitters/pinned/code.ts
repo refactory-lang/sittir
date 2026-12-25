@@ -148,7 +148,7 @@ export function codeKit(t: B, kinds: PinnedKinds) {
 	const defaultImport = (source: string, name: string) => t.importStatement.clauseFrom({ importClause: t.importClause.defaultImport({ identifier: id(name) }), source: str(source) });
 	const literal = (text: string) => t.literalType(str(text));
 	const member = (name: string, type: Annotated) => t.propertySignature({ readonly: true, name, type: t.typeAnnotation(type) });
-	const lambda = (names: readonly string[], body: Expression, type?: string) => {
+	const lambda = (names: readonly string[], body: Expression | Built<B['statementBlock']>, type?: string) => {
 		const [first, ...rest] = names.map((name) => t.requiredParameter({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }) }));
 		return t.arrowFunction.callSignature({ parameters: first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...rest)), body });
 	};

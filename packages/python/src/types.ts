@@ -3493,7 +3493,7 @@ export interface TypeParameter {
 		readonly _types: 'types';
 	};
 	readonly __inputHints__?: {
-		readonly types: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
+		readonly types: NonEmptyArray<Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType>;
 	};
 	readonly __wrapperHints__?: {
 		readonly types: Types;
@@ -5061,14 +5061,9 @@ export interface GenericType {
 		readonly _type_parameter: 'typeParameter';
 	};
 	readonly __inputHints__?: {
-		readonly type_parameter: readonly (
-			| Expression
-			| SplatType
-			| GenericType
-			| UnionType
-			| ConstrainedType
-			| MemberType
-		)[];
+		readonly type_parameter: NonEmptyArray<
+			Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType
+		>;
 	};
 	readonly __wrapperHints__?: {
 		readonly type_parameter: TypeParameter;
@@ -7294,7 +7289,7 @@ export interface WithClauseParenthesized {
 		readonly _with_items: 'withItems';
 	};
 	readonly __inputHints__?: {
-		readonly with_items: readonly (Exclude<Expression, NamedExpression> | AsPattern)[];
+		readonly with_items: NonEmptyArray<Exclude<Expression, NamedExpression> | AsPattern>;
 	};
 	readonly __wrapperHints__?: {
 		readonly with_items: WithClauseWithItems;
@@ -19625,7 +19620,7 @@ export namespace ComparisonOperator {
 		config:
 			| ConfigOf<T.ComparisonOperator>
 			| (OmitEach<NonNullable<ConfigOf<T.ComparisonOperator>>, 'comparators'> & {
-					comparators: ReadonlyArray<
+					comparators: NonEmptyArray<
 						| T.ComparisonOperatorComparator.BuildArgs[0]
 						| (NonNullable<ConfigOf<T.ComparisonOperator>> extends infer Q
 								? Q extends { readonly comparators?: infer E }
@@ -19641,7 +19636,7 @@ export namespace ComparisonOperator {
 		config:
 			| T.ComparisonOperator.Loose
 			| (OmitEach<NonNullable<T.ComparisonOperator.Loose>, 'comparators'> & {
-					comparators: ReadonlyArray<
+					comparators: NonEmptyArray<
 						| T.ComparisonOperatorComparator.LooseArgs[0]
 						| (NonNullable<T.ComparisonOperator.Loose> extends infer Q
 								? Q extends { readonly comparators?: infer E }

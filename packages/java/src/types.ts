@@ -4311,7 +4311,7 @@ export interface TryWithResourcesStatement {
 		readonly _finally_clause: 'finallyClause';
 	};
 	readonly __inputHints__?: {
-		readonly resources: readonly (ResourceArm | Identifier | FieldAccess)[];
+		readonly resources: NonEmptyArray<ResourceArm | Identifier | FieldAccess>;
 		readonly body: readonly Statement[];
 	};
 	readonly __wrapperHints__?: {
@@ -4361,7 +4361,7 @@ export interface ResourceSpecification {
 		readonly _resources: 'resources';
 	};
 	readonly __inputHints__?: {
-		readonly resources: readonly (ResourceArm | Identifier | FieldAccess)[];
+		readonly resources: NonEmptyArray<ResourceArm | Identifier | FieldAccess>;
 	};
 	readonly __wrapperHints__?: {
 		readonly resources: Resources;

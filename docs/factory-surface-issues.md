@@ -203,8 +203,9 @@ Where the slot takes one it builds the literal, so typescript's `arguments(75)`
 is `(75)`, although 75 is also a kind id of the text `super`. There only the types
 can refuse a kind id: an enum's own, the other id of a member's text (python's
 `Underscore` beside `WildcardPattern`), or an unrelated one (`TSKindId.Plus`).
-Where the slot takes no number, the node fails when it renders, or at the
-builder call under `verifyStructure: 'runtime'`. Numbering below is kept
+Where the slot takes no number, a loose builder refuses it at the call and
+names the slot; a strict one builds the node, which fails when it renders, or
+at the call under `verifyStructure: 'runtime'`. Numbering below is kept
 stable for the open rows that cite rules 3/4/5/7 by number.
 
 The loose surface never chooses a kind by looking at a value's shape. The

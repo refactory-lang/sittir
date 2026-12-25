@@ -10033,6 +10033,8 @@ list, or a spread-shaped parent whose sole slot is the seat (python
 `union_pattern`): the elements arrive as rest arguments and are mapped in
 place, options object included, which the key test leaves alone. The
 type admits the parent's own input or the group's config per element. The
+array it admits is as long as the slot asks (`slotMinimum`): `[]` only where
+the slot may be left out or its list may be empty. The
 element type it keeps is read from every branch of the type the previous
 seats produced (distributed through `infer Q`), so a slot that seats several
 groups admits each group's config.
